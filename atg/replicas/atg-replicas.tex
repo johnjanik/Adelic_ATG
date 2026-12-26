@@ -1,0 +1,727 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Arithmetic measurements on replicas},pdfsubject={Paired exchanges, shared settings and the cost of arithmetic readouts}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}REPLICA MEASUREMENTS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Arithmetic measurements on replicas}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tw}{\mathsf T}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PT}{\mathsf P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\Ak}{\mathbb A_{\mathbb Q}}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\OO}{\operatorname{O}}
+
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\zz}{\zeta}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\meas}{\lambda}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\idop}{\mathrm I}
+\newcommand{\Dden}{\mathscr D}
+\newcommand{\Uzero}{U_0}
+\newcommand{\ang}{\operatorname{av}}
+
+\newcommand{\eqM}{\sim_{\rm M}}
+\newcommand{\Zt}{\Z_2}
+\newcommand{\Qt}{\Q_2}
+\newcommand{\rr}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\operatorname{Pr}}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\supps}{\operatorname{supp}}
+\newcommand{\pos}{\mathcal P}
+
+\newcommand{\ooM}{\mathcal M}
+\newcommand{\scrR}{\mathcal R}
+\newcommand{\scrL}{\mathcal L}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Xavg}{\mathsf E}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cond}{\operatorname{E}}
+\newcommand{\prb}{\operatorname{Pr}}
+\newcommand{\alg}{\operatorname{alg}}
+\newcommand{\lten}{\mathbin{\otimes}}
+\newcommand{\ov}{\overline}
+\newcommand{\epss}{\varepsilon}
+\heading{01}{Arithmetic measurements on replicas}{NOTE 34 \quad / \quad ADELIC ATG}
+Does the replicated modular geometry require an independent choice between measuring the original position and measuring an arithmetic output on each copy?
+
+\panel{\topic{Answer}The inclusions supply independent settings. The trace, the arithmetic state and invariance under replica exchanges alone leave a shared setting possible. For consistent exchangeable averages of the pair swaps that are conditional expectations, there are exactly two possibilities with fair marginals. A single two-pair overlap tests independence even for a larger class of expectations (pages 17--21).}
+
+\subh{When the same local observation is retained}
+The order of two real depths is a fair bit for both states. It is central for the simultaneous rational shifts. If a replicated setting retains this one-copy bit even just through the conditional expectation back to its own record, the complete word of settings is forced. Its distribution is the product law. No statistical independence premise is needed.
+
+For a noisy local bit there is a weaker conclusion. With exchangeability and consistency under deletion, \emph{any} chance that two settings disagree gives every finite word positive probability. The probabilities have an exponential lower bound. Nonconstant local calibration already forces such disagreement. The settings can remain correlated.
+
+\subh{When the measurement has to respect the paired inclusion}
+A second argument needs no visible setting variable. Measure position in one batch and the arithmetic output in another. Apply the two-record exchange expectation separately to corresponding pairs and fill the second input with a fixed state. The resulting single measurement recovers, by linear processing, all mixed words of the two readouts.
+
+\[
+\begin{array}{lcc}
+\toprule
+ \text{Readouts on the 64 cells of [33]}& \text{Rank on two trials}&
+              \text{Bits per trial in the limit}\\
+\midrule
+ \text{Shared choice}&4109&0\\
+ \text{Paired exchange and reference input}&4225&\log_2(65/64)\\
+ \text{Independent choices}&4225&\log_2(65/64)\\
+\bottomrule
+\end{array}
+\]
+The cost is measured against the original position readout. Requiring this cost to vanish for an ambient implementation is a further comparison. Pages 16--23 explain precisely where it enters.
+
+\newpage
+\heading{02}{What the modular inclusions contain}{FIELDS WITHIN A RECORD AND REPEATED TRIALS}
+Use the first shell of [29, pp.~5--6]. A complete record has \(s\ge2\) fields, real depths \(\mathbf t\in I^s\), \(I=(0,\log2)\), and finite labels \(x\in F^s\), \(F=\widehat{\Z}\). On the diagonal the normalized trace and the arithmetic state have laws
+\[
+   d\tau_s\ \propto\ e^{-\sum_i t_i}\,d\mathbf t\,dx,\qquad
+   d\psi_s\ \propto\ d\mathbf t\,dx .
+\]
+The labels are independent Haar variables under each law. Write \(B\) for the one-field corner. For \(d\) fields take the relative modular fixed algebra
+\[
+ \N_d=\left\{X\in B^{\bt d}:
+  \left(\mathop{\bar\otimes}_{i=1}^d\sigma_{u_i}^{\psi_1}\right)(X)=X
+                     \quad\text{if }\sum_i u_i=0\right\}.
+\]
+The one-field modular character of a rational shift \(q\) is \(q^{-iu}\). Relative invariance forces all \(q_i\) to agree. Thus \(\N_d\) has the full diagonal and simultaneous partial shifts
+\[
+       (\mathbf t,x)\longmapsto(\mathbf t-\log q\,\one,qx)
+\]
+where both endpoints belong to the shell. The restricted modular character is \(q^{-idu}\). The centralizer is the diagonal, since different positive \(q\)'s give distinct characters.
+
+\subh{Two levels of replication}
+For \(n\) records, both \(\N_s^{\bt n}\) and the smaller synchronized algebra \(\N_{sn}\) have the same diagonal and the same two probability laws there. They have different moving arrows. On \(\N_{sn}\), separately at each prime, one can permute the \(n\) finite records, moving all \(s\) fields together and leaving the ordered depths in place. This preserves the common shift and its domain. Compact group averaging gives the state-preserving inclusions of [23, pp.~8, 13--16].
+
+\panel{The number of copies used to define an exchange and the number of trials in an ATG power have different roles. Repeating a fixed two-record inclusion \(n\) times supplies \(n\) disjoint pair exchanges. Swapping the two entire batches uses a single permutation.}
+
+No embedding of a moving one-record arrow with all other arrows idle is used. Such embeddings generally leave the synchronized algebra.
+
+\newpage
+\heading{03}{A setting already in the geometry}{ONE FAIR BIT FOR THE TRACE AND THE ARITHMETIC STATE}
+On one record use the spectral projection
+\[
+                 Z=\one_{\{t_1<t_2\}} .                            \tag{1}
+\]
+The two depths are independent and identically distributed with continuous laws under each reference state. Hence each gives \(Z\) mass \(1/2\). It commutes with the diagonal and is unchanged by subtracting the same \(\log q\) from both depths. Thus \(Z\in Z(\N_s)\), the center. It is fixed by modular time and by every finite prime exchange.
+
+In \(n\) records write \(Z_i\) for (1) on record \(i\). They belong to the center in both models of page 2. The joint setting projections
+\[
+      C_w=\prod_{i:w_i=1}Z_i\prod_{j:w_j=0}(1-Z_j),
+                       \qquad w\in\{0,1\}^n                        \tag{2}
+\]
+have mass \(2^{-n}\) under both states. Even in the primewise unordered algebra the ordered depths remain visible. Every setting word survives.
+
+\subh{A shared setting has the same symmetries}
+Consider instead the single projection
+\[
+        B_n=\one_{\{\sum_{i=1}^n(t_{i1}-t_{i2})<0\}} .
+\]
+Give word \(1^n\) effect \(B_n\), word \(0^n\) effect \(1-B_n\), and other words zero. The sum has a continuous symmetric law. Both probabilities are \(1/2\). Every difference is invariant under the appropriate shifts, so these are again central projections. The rule is symmetric in records and fixed by every finite exchange. Its setting \emph{laws} are consistent on deleting trials. Its projections change when a new trial is added.
+
+\panel{\topic{Scope}The order in (1) uses two specified fields of the measured model. Interchanging them reverses the convention. There is no claim that an unmarked factor selects those fields. Both constructions are independent of finite labels. To randomize a test that includes the real depths themselves, use separate control records in the product state.}
+
+The replica exchange expectations fix both sets of projections pointwise. A requirement that a setting always record the single-trial event (1) after conditioning is much more specific. It distinguishes the two rules.
+
+\newpage
+\heading{04}{When the local setting is sharp}{A UNIQUENESS THEOREM FROM ONE-RECORD EXPECTATIONS}
+Let \(F_w\ge0\), \(\sum_w F_w=1\), be any setting measurement on \(n\) records, with marginal effects \(G_i=\sum_{w_i=1}F_w\). Its effects can belong to either algebra on page 2. Write \(E_i\) for the faithful normal expectation onto the diagonal of record \(i\). Take the identity graph coefficient and integrate the other records using either product law.
+
+\panel{\topic{Theorem}Suppose, for each record, the local conditional expectation recovers its own sharp setting,
+\[
+                         E_i(G_i)=Z_i .                            \tag{3}
+\]
+Then \(G_i=Z_i\) and \(F_w=C_w\) for every word. In particular the settings are independent and fair under both states. It is enough to use one of the two states in (3).}
+
+\topic{Proof}Fix \(i\), put \(P=Z_i\) and \(G=G_i\). Bimodularity gives
+\[
+ E_i((1-P)G(1-P))=0,\qquad E_i(P(1-G)P)=0 .
+\]
+Faithfulness and positivity force \(G^{1/2}(1-P)=0\) and \((1-G)^{1/2}P=0\). Thus \(G=P\). For every \(i\), \(F_w\) is dominated by \(Z_i\) or \(1-Z_i\) according to the bit. These projections commute, so \(F_w=C_w F_w C_w\). Multiplying \(\sum_v F_v=1\) on both sides by \(C_w\) gives equality. The product probabilities follow from page 3. \markend
+
+\subh{What kind of consistency implies (3)?}
+If the one-record experiment reads \(Z\) and a replicated experiment restricts to it through the local conditional expectations, then (3) is simply the one-record part of that requirement. It also holds if restricting effects by summing over every other outcome gives the original projection embedded in the larger diagonal.
+
+Equal scalar probabilities \(\psi(G_i)=\psi(Z_i)\), even together with their trace counterparts, are insufficient. The shared setting of page 3 has these equalities. Already at two trials its disagreement probability is zero, whereas (3) gives \(1/2\).
+
+\newpage
+\heading{05}{Noisy settings still have to disagree}{AN EXACT LOWER BOUND FROM LOCAL CALIBRATION}
+Fix one product law. Let \(X_i\) be the complete diagonal control record and \(Y_i\in\{0,1\}\) the setting. Use the diagonal expectation of \(F_w\) as the conditional probability of word \(w\) given all \(X_i\). The controls are independent with common law \(\nu\). Assume joint permutation symmetry at each \(n\) and
+\[
+                 \Ex[Y_i\mid X_i]=f(X_i)
+\]
+for the same \(0\le f\le1\) at all arities. Only the setting laws need be consistent under deletion. Set \(p=\int f\,d\nu\), \(v=\Var f\) and \(d=\Prb(Y_1\ne Y_2)\), independent of \(n\ge2\).
+
+\panel{\topic{Theorem}For independent \(X,X'\) of law \(\nu\),
+\[
+       d\ \ge\ \Ex|f(X)-f(X')|\ \ge\ 2v .                         \tag{4}
+\]
+The first bound is sharp for every \(f\). In particular a single shared setting is possible only for constant local calibration.}
+
+\topic{Proof}For \(j\ne1\) let \(b_j=\Ex[Y_1\mid X_1,X_j]-f(X_1)\). These are orthogonal in \(L^2\), since conditional on \(X_1\) they are independent with mean zero. Each is a conditional projection of \(Y_1-f(X_1)\). Symmetry and the projection inequality yield
+\[
+        (n-1)\norm{b_2}_2^2\le\Ex[(Y_1-f(X_1))^2]=p(1-p)-v .
+\]
+Apply conditional Jensen to \(|Y_1-Y_2|\) given \(X_1,X_2\). The two conditional means differ from \(f(X_1), f(X_2)\) by errors bounded in \(L^1\) by the corresponding \(L^2\) norms. Hence
+\[
+ d\ge\Ex|f(X)-f(X')|-2\sqrt{(p(1-p)-v)/(n-1)} .
+\]
+Let \(n\) grow. The second bound in (4) uses \(|u|\ge u^2\) for \(|u|\le1\). \markend
+
+\topic{Attainment}With one shared independent uniform number \(T\) on \([0,1]\), use \(Y_i=\one_{\{T\le f(X_i)\}}\). The disagreement probability is the expected length between the two thresholds. Integrating out \(T\) gives a diagonal measurement on the original records. For central \(f\) it is central as well.
+
+\newpage
+\heading{06}{A two-trial test for every word}{EXCHANGEABILITY AND CONSISTENCY UNDER DELETION}
+Consider setting laws \(\mu_n\) on \(\{0,1\}^n\) invariant under permutations. Summing out the last bit of \(\mu_{n+1}\) gives \(\mu_n\). We impose no factorization on these laws.
+
+\panel{\topic{Dichotomy}If \(d=\mu_2(01)+\mu_2(10)=0\), then the only possible words are \(0^n,1^n\). If \(d>0\), every word occurs. For any specified word \(w\) with \(a\) zeros and \(b\) ones,
+\[
+               \mu_n(w)\ \ge\ (d/2)^{\max(a,b)} .                 \tag{5}
+\]
+Every nonconstant calibration on page 5 therefore gives full support.}
+
+\topic{Proof}For zero disagreement apply the pair condition to every pair. Otherwise fix \(n=a+b\) and extend to \(M\ge\max(2,n)\) trials. Write \(J\) for the number of ones and \(x=J/M\). Given \(J\), all placements are equally likely. Counting two draws without replacement gives
+\[
+                      \Ex[x(1-x)]=\frac{M-1}{2M}d .
+\]
+Sampling \(n\) positions without replacement gives law \(\mu_n\) by deletion. Sampling with replacement instead gives probability \(x^b(1-x)^a\) conditionally on \(J\). The difference after averaging is at most the chance of a repeated index, at most \(\binom n2/M\). Put \(l=\max(a,b)\). By Jensen,
+\[
+     \Ex[x^b(1-x)^a]\ \ge\ \Ex[(x(1-x))^l]
+                     \ \ge\ \big(\Ex[x(1-x)]\big)^l.
+\]
+Let \(M\) tend to infinity. For balanced words \(a=b\), (5) is sharp for independent settings of any common bias. \markend
+
+\subh{Full support permits correlated settings}
+Flip the fair bit (1) with probability \(1/4\) in its local calibration. Then \(f=1/4+Z/2\). The shared threshold on page 5 produces all zeros with weight \(1/4\), all ones with weight \(1/4\), and independent fair settings with weight \(1/2\). This mixture has \(d=1/4\), half the independent value. The bound (4) is attained. Each word has probability at least \(2^{-n-1}\).
+
+This argument uses consistent laws for arbitrarily many trials. A uniform distribution on words of fixed Hamming weight at one arity can have disagreement and miss most words.
+
+\newpage
+\heading{07}{What a readout costs}{THE TWO-SITE COMPARISON OF NOTE 33}
+Use an \(N\)-cell grid. The position effects are \(D_i=e_i e_i^*\). For an arithmetic partition with projections \(P_a\) and a unitary \(V\), write \(A_a=V^*P_aV\). These are the effects for the second readout on the original input. More generally we allow any finite collection \(A_a\ge0\), \(\sum_a A_a=I\). An effect is read as the linear functional \(X\mapsto\Tr(A_aX)\).
+
+Let \(\Dir,\Obs\) be the spans of the two families inside \(M_N\), and set
+\[
+    \scrR=\Dir+\Obs,\quad m=\dim\Obs,\quad
+        t=\dim(\Dir\cap\Obs),\qquad r=\dim\scrR=N+m-t .
+\]
+For a partition and a unitary on the grid, \(m\le N\) counts nonempty classes. Assume \(m\le N\) in every zero-cost assertion for a shared choice. The letters \(D,O\) in a word stand for the two families.
+
+\panel{\topic{Ranks}Write \(\scrL_n\) for the span of readout rows. The two designs of [33, p.~16] give
+\[
+\begin{array}{ll}
+  \scrL_n^{\rm batch}=\Dir^{\otimes n}+\Obs^{\otimes n},
+     &\dim\scrL_n^{\rm batch}=N^n+m^n-t^n,\\
+  \scrL_n^{\rm all}=\scrR^{\otimes n},
+     &\dim\scrL_n^{\rm all}=r^n .
+\end{array}                                                       \tag{6}
+\]
+Extend a common basis of the intersection to bases of both spaces. The two tensor powers share exactly the \(t^n\) words from the common basis.}
+
+\topic{Interpretation}The rows and the entries of the input matrix are the two ATG sites. The supply extracts the \(N^n\) diagonal entries. For tensor powers of a fixed rational readout of rank \(r\ge N\), the extra cost is \(\log_2(r/N)\) bits per trial, including the two errors [33, pp.~2, 10]. The batch sequence fits into two direct copies at every power. Page 12 treats varying readouts.
+
+The span describes separate experiments on fresh inputs. Simultaneously measuring two noncommuting sharp observables on a single system is a different requirement. We also distinguish independent statistical sampling from the availability of all words in the linear span.
+
+\newpage
+\heading{08}{One fixed measurement suffices}{THE TWO-RECORD EXCHANGE WITH A REFERENCE INPUT}
+On a pair of records let \(\Sigma\) interchange the two tensor factors. Use the state-preserving conditional expectation onto the fixed algebra,
+\[
+                 \Pair(X)=\tfrac12(X+\Sigma X\Sigma^*) .
+\]
+On a one-prime grid this is the ordinary swap average on the position diagonal. On all matrix effects we use its spatial flip extension. A flip of complete records is available without separately exchanging prime components.
+
+\begin{center}
+ \includegraphics[width=.99\linewidth]{sources.pdf}
+\end{center}
+
+Place the signal in the first slot, a fixed reference state \(\varphi\) in the other. Read position on the first output and the arithmetic result on the second. The effective measurement is
+\[
+  K_{ia}=(\id\otimes\varphi)\Pair(D_i\otimes A_a)
+          =\tfrac12\big(\varphi(A_a)D_i+\varphi(D_i)A_a\big).       \tag{7}
+\]
+These positive effects sum to the identity. They can also be obtained by random routing of the signal and the reference. The swap decision can be erased.
+
+\panel{\topic{Exact recovery}Both families are in the span of this single measurement,
+\[
+       D_i=2\sum_a K_{ia}-\varphi(D_i)I,\qquad
+       A_a=2\sum_i K_{ia}-\varphi(A_a)I .                           \tag{8}
+\]
+Conversely (7) is a row operation on the stacked families. Hence \(\Span\{K_{ia}\}=\scrR\).}
+
+The negative coefficients in (8) are valid in a linear ATG restriction. They recover expectation values from distributions. They need not be stochastic postprocessing of a single outcome. For the 64-cell example use normalized trace as the reference. Every coefficient above is dyadic.
+
+\newpage
+\heading{09}{What preservation of the paired inclusion forces}{A MINIMALITY RESULT FOR LINEAR OBSERVATIONS}
+Let \(L_n\) be a linear space of matrix effects and their linear combinations on \(n\) records. Suppose it contains both homogeneous families in (6). On two such batches group corresponding records into pairs and put
+\[
+         \Pair_n=\prod_{j=1}^n\tfrac12(\id+\Ad\Sigma_{j,n+j}).
+\]
+The swaps commute. This is the product of the two-record expectations and averages over the subgroup of the replica permutations generated by those disjoint transpositions.
+
+\panel{\topic{Theorem}The smallest \(L_n\) containing the two homogeneous families for which
+\[
+                       \Pair_n(L_n\otimes L_n)
+                                \ \subseteq\ L_n\otimes L_n        \tag{9}
+\]
+is \(\scrR^{\otimes n}\). For the lower bound it suffices that the reference slices of \(\Pair_n(\Dir^{\otimes n}\otimes\Obs^{\otimes n})\) belong to \(L_n\).}
+
+\topic{Proof}A slice on the second batch maps \(L_n\otimes L_n\) into \(L_n\). For reference \(\varphi^{\otimes n}\) the indicated slices of product rows are precisely
+\[
+                    K_{i_1a_1}\otimes\cdots\otimes K_{i_na_n}.
+\]
+They span \(\scrR^{\otimes n}\) by (8). Conversely permuting any of \(2n\) copies of \(\scrR\) preserves its tensor power. In particular the average does. \markend
+
+\topic{Failure on two trials}If \(m>t\) and \(N>t\), take nonzero \(D\) and \(A\) from complements of the intersection in \(\Dir\) and \(\Obs\). Then \(D\otimes A\) is missing from the batch span in the basis of page 7. It is recovered by (8) on each pair. Therefore the batch span fails (9).
+
+\subh{The precise premise}
+The first batch can be tested one way and the second the other way. Equation (9) asks that the observation space on two separately accessible batches be stable under the paired expectation. It does not posit any mixed settings \emph{within} either batch. With one setting imposed on all \(2n\) trials together, the cross term \(\Dir^{\otimes n}\otimes\Obs^{\otimes n}\) need never be supplied.
+
+\newpage
+\heading{10}{Which exchange is retained?}{WHY TWO WEAKER AVERAGES CAN MISS THE COST}
+The swap of entire batches has expectation \((\id+\Ad\Sigma_{\rm batch})/2\). Every \(L_n\otimes L_n\) is invariant under it. Its reference slices on the two homogeneous families recover their sum by (8) with one whole batch in place of a record. The resulting rank is the first line of (6).
+
+\subh{Even one full permutation average can be too weak}
+On a single prime let \(H_{2n}\) average over all permutations of \(2n\) slots. This corresponds to retaining the fully unordered observation. Take \(L_n\) to be the sum of the batch space and the following spaces indexed by subsets \(S\subseteq\{1,\ldots,n\}\),
+\[
+             \operatorname{Sym}^{|S|}(\scrR)
+               \ \text{on }S,\qquad I\ \text{on every remaining slot}.
+\]
+Here a symmetric tensor is fixed under permutations of its slots. This construction is invariant under record permutations, closed under adding identity spectators and mapped into the lower-arity spaces by single-slot linear slices.
+
+\panel{\topic{Counterexample}We have
+\[
+        H_{2n}(L_n\otimes L_n)\subseteq L_n\otimes L_n,\qquad
+  \dim L_n\le N^n+m^n+2^n\binom{n+r-1}{r-1} .                     \tag{10}
+\]
+For fixed \(r\), \(2\le N\) and \(m\le N\) this has zero excess exponential rate.}
+
+Indeed every fully symmetric tensor is invariant under permutations of either half separately. It thus belongs to \(\operatorname{Sym}^n(\scrR)\otimes\operatorname{Sym}^n(\scrR)\). Counting monomials gives (10). For rational effects use unnormalized orbit sums of tensor words from a fixed rational basis containing \(I\). Each has at most \(r^n\) terms and a common denominator of at most exponential size. With one row per such generator the same count bounds the supply cost by direct row assignment and dyadic rounding.
+
+The construction retains linear statistics. It need not be an algebra. The average over the larger group erases the pairing information. Stability under that single expectation does not imply stability under the individual exchanges or the smaller subgroup average in (9).
+
+\newpage
+\heading{11}{When the settings are hidden}{EXACT ROW SPACE OF A CORRELATED EXCHANGE EXPERIMENT}
+In (7) use any distribution \(\mu_n\) for the \(n\) swap bits, independent of the signal. The reference inputs have law \(\varphi^{\otimes n}\). The only recorded indices are the two lists of outcomes. The resulting effects are
+\[
+ K^{\mu_n}_{\mathbf i,\mathbf a}
+   =\sum_w\mu_n(w)\bigotimes_{j=1}^n
+   \begin{cases}
+       \varphi(A_{a_j})D_{i_j},&w_j=0,\\
+       \varphi(D_{i_j})A_{a_j},&w_j=1 .
+   \end{cases}                                                    \tag{11}
+\]
+The cases specify the \(j\)-th tensor factor. Put \(R_0=\Dir,\ R_1=\Obs\).
+
+\panel{\topic{Support theorem}Erasing the swap decisions retains precisely the span
+\[
+           \Span K^{\mu_n}
+            =\sum_{\mu_n(w)>0} R_{w_1}\otimes\cdots\otimes R_{w_n}. \tag{12}
+\]
+No sample of the swap word is needed as an additional output.}
+
+\topic{Proof}The upper inclusion is immediate. For a supported word expand each requested factor as a multiple of \(I\) plus an element in the kernel of \(\varphi\). For a resulting product row let \(S\) be the slots with centered factors \(B_j\).
+
+Use the linear combination of outcomes giving \(B_j\) on its requested side of the pair and sum all outcomes on the other side. Sum both sides for \(j\notin S\). A mismatched swap on \(S\) now contributes \(\varphi(B_j)=0\). Thus the resulting row is the desired product multiplied by
+\[
+                   \mu_n\{v:v|_S=w|_S\}\ \ge\ \mu_n(w)>0 .
+\]
+Divide by this number in the linear span. This proves the converse. \markend
+
+For the laws on page 6, one positive disagreement probability consequently gives the full rank \(r^n\) at every arity. A fair shared bit gives just the batch rank. Equation (12) concerns exact linear information. In an asymptotic comparison we also have to control denominators, amplitudes and both errors.
+
+\newpage
+\heading{12}{The rate with both ATG errors}{A SEQUENCE OF MEASUREMENTS CAN DEPEND ON THE POWER}
+Use fixed real dyadic effects and a reference giving dyadic coefficients in (7). Assume \(\mu_n\) has a common denominator \(2^{e_n}\) with \(e_n=O(n)\). Compare (11) to \(D^{\otimes n}\) by the same powerwise budget as [33, p.~2]. Here \(D\) is the matrix of diagonal extraction. For a varying law this is a comparison of sequences. Independent trials give the usual ATG comparison of two fixed tensors.
+
+\panel{\topic{Rate theorem}For full support the optimal extra bits per copy equal \(\log_2(r/N)\). With support on the two constant words and \(m\le N\) the rate is zero. This holds for the correlated mixture with local noise on page 6 as well as for fair independent settings in the full-support case.}
+
+\topic{Upper bound}Choose a rational basis \(B\) of \(\scrR\) from \(I\) and centered effects. In \(B^{\otimes n}\) all target rows have coordinates bounded by \(2^{O(n)}\), using (11). Assign one supply rank unit to each of the \(r^n\) basis words. This uses \(\ceil{r^n/N^n}\) copies. Rounding rational factors to sufficiently many linear-in-\(n\) places gives any requested low error. For two constant words use the two separate bases as on page 7.
+
+\topic{Lower bound}Choose an integer matrix \(C\) with \(BC=hI_r\) for a fixed positive integer \(h\). Apply the page 11 row combinations without division, then \(C^{\otimes n}\) on columns, then multiply by \(2^{e_n}\). The target becomes diagonal of size \(R=r^n\) with entries \(h^n 2^{e_n}q_j\), where \(q_j>0\) are cylinder probabilities. These are integers in \([1,2^{an}]\) for some fixed \(a\).
+
+Every transformation has dyadic height \(O(n)\) and exponential dimensions. Choose the initial accuracy exponent \(c\) large enough that the transformed high error is divisible by \(2^{\ceil{an}+1}\) and the low error has operator norm at most \(2^{-n}\). Subtracting the high error from the diagonal gives an integral nonsingular matrix. Indeed, divide each row by the exact power of two in its diagonal target entry. The result is the identity modulo two.
+
+For \(L\) supply copies the approximant has rank at most \(LN^n\). If \(LN^n<R\) its norm is at most \(2^{bn}\) for some fixed \(b\), by the height and dimension bounds. Increasing \(b\) if needed, the determinant estimate of [33, p.~10] gives \(1\le 2^{bnLN^n-n(R-LN^n)}\). Hence \(LN^n\ge R/(b+1)\). This proves the lower rate. \markend
+
+\topic{Limit of a rank argument}A law giving weight \(2^{-n^2}\) to independent trials and the rest to a shared bit has full support, yet the change from the shared law is absorbed by every fixed low-error tolerance for large \(n\). These laws violate deletion consistency and linear denominator height.
+
+\newpage
+\heading{13}{How many choices are enough?}{A SHARED SETTING WITHIN EACH BLOCK OF TRIALS}
+Partition \(n\) trials into \(b_n\) nonempty blocks of lengths \(l_1,\ldots,l_{b_n}\). Use one independent fair bit per block. Within the block every swap is identical. The reference readout matrices now factor across blocks. Put
+\[
+          R(l)=N^l+m^l-t^l,\qquad
+          g(l)=\log_2\!\left(1+(m/N)^l-(t/N)^l\right).
+\]
+By (6) and (12), the rank and normalized logarithmic rank ratio are
+\[
+            \prod_j R(l_j),\qquad
+            \frac1n\sum_j g(l_j).                                \tag{13}
+\]
+For a fixed block length \(l\), repeated independently, the ATG rate per trial is \(g(l)/l\) for rational measurements. This is a tensor power with a fixed block as the object.
+
+\panel{\topic{Threshold}Suppose \(m>t,\ m\le N\). For the dyadic model on page 12 the comparison has zero asymptotic overhead exactly when \(b_n=o(n)\). It is possible to detect the obstruction without giving every trial a separate switch.}
+
+\topic{Proof}For \(b_n=o(n)\), the \(2^{b_n}\) allowed words each require at most one direct copy by row assignment. The maps have linear height, allowing rounding as on page 12. Conversely, on a subsequence with \(b_n\ge\delta n\), at least \(\delta n/2\) blocks have length at most \(2/\delta\). On this finite set of lengths the positive \(g(l)\)'s have a positive minimum.
+
+For clarity, the lower rank bound here also survives the two errors. Use a common basis of \(\Dir\cap\Obs\) containing \(I\), then extend separately to bases of \(\Dir,\Obs\) by centered elements. Clear fixed denominators for centered vectors. The resulting words compatible with some allowed setting word form a basis of (12). Apply the extraction on page 12 to those words and the corresponding columns of \(C^{\otimes n}\). All cylinder probabilities used are positive multiples of \(2^{-b_n}\). The same determinant bound proves the claim. \markend
+
+At \(N=64,\ m=7,\ t=6\), a shared bit per two trials costs
+\(\tfrac12\log_2(4109/4096)\) bits per trial. A single shared bit for the whole run has zero rate.
+
+\newpage
+\heading{14}{The 64-cell arithmetic test}{TWO SETTINGS WITH ONE NEW LINEAR DIRECTION}
+Here is the finite model of [33, pp.~4--9]. Use
+\[
+       2^{-3}\Z_2/2^3\Z_2\simeq\Z/64\Z,\quad i\longleftrightarrow i/8 .
+\]
+Let \(S_j=2^{-j}\Z_2\setminus2^{1-j}\Z_2\). On \(S_1\) take the projection \(Q\) onto odd functions constant on \(8\Z_2\)-cosets and changing sign under translation by four. On \(S_3\) take \(Q'\) onto odd functions constant on \(2\Z_2\)-cosets and changing sign under translation by one. Both are zero elsewhere. Dilation \(Tf(x)=f(4x)/2\) identifies these subspaces on the local field. Exchange them by
+\[
+                   W=I-Q-Q'+TQ+T^*Q' .
+\]
+The local Fourier transform interchanges the two projections and conjugates \(T\) to \(T^*\) [33, p.~4]. Hence \(W\) commutes with it. The matrix on the grid is a dyadic orthogonal involution with denominator 16. It fixes every integral position vector.
+
+\subh{Seven arithmetic outcomes}
+Take the seven valuation classes, counting the zero cell separately. The only changes on pulling their projections back by \(W\) are
+\[
+             A_1=P_{S_1}-Q+Q',\qquad A_3=P_{S_3}+Q-Q'.
+\]
+Use the sphere index on these two rows. The projections \(Q,Q'\) have nonzero off-diagonal entries on disjoint supports. A linear combination of valuation outcomes therefore becomes diagonal exactly when its weights on \(S_1,S_3\) agree. This gives \(m=7,\ t=6,\ r=65\).
+
+\panel{\topic{Concrete witness}On cells \(4,36,60,28\) use the two amplitude lists
+\[
+                   (1,-1,1,-1)/2,\qquad (1,-1,-1,1)/2 .
+\]
+The first is even and fixed. The second lies in \(Q\) and moves to \(S_3\). Equal input probabilities give probabilities one and zero for the ball \(\tfrac12\Z_2\).}
+
+In the complete record take every other finite component integral and the real factor supported on \((1/4,1/2)^s\). The same binary answer is the half-scale window of [33]. The seven-class partition is a local calculation. The binary window alone already realizes \(r=65\), with \(m=2,\ t=1\) and a different batch rank.
+
+\newpage
+\heading{15}{If the readouts form an algebra}{WHAT ORDINARY MULTIPLICATION ALREADY FORCES}
+Let \(\mathcal A\) be the unital matrix algebra generated by \(\Dir\) and \(\Obs\). If the retained space on \(n\) trials is required to be a von Neumann algebra containing \(\Dir^{\otimes n}\) and \(\Obs^{\otimes n}\), its minimum is
+\[
+                         \mathcal A^{\otimes n}.
+\]
+Indeed summing all outcomes except one supplies each family on any slot with identities elsewhere. Products on disjoint slots give all setting words. Taking also products on the same slot generates \(\mathcal A\) there. The reverse inclusion follows because \(\mathcal A^{\otimes n}\) contains the initial families.
+
+\subh{The size of the generated algebra}
+Join two distinct input cells \(i,j\) when some \((A_a)_{ij}\ne0\). A diagonal cut on each side of that \(A_a\) produces a nonzero multiple of the matrix unit \(e_{ij}\). Taking adjoints and multiplying along paths gives every matrix unit within each connected component. All generators are block diagonal on those components. If their sizes are \(d_c\),
+\[
+                   \mathcal A=\bigoplus_c M_{d_c},\qquad
+                   \dim\mathcal A=\sum_c d_c^2 .                  \tag{14}
+\]
+For the example on page 14, \(Q\) consists of two rank-one signed projections supported on four cells each. Each corresponding \(Q'\) block has sixteen cells, since each of its four cosets contains four grid cells. All entries within each such projection block are nonzero. There are 24 remaining singletons.
+
+\panel{The generated algebra has dimension \(2\cdot4^2+2\cdot16^2+24=568\). Measuring a linear basis of that algebra costs \(\log_2(568/64)\) extra bits per trial. The paired experiment only needs 65 linear directions and costs \(\log_2(65/64)\).}
+
+This is an algebra on the finite amplitude space. Being given the position centralizer on the first shell does not place arbitrary ambient pullbacks \(V^*P_aV\) inside it. Indeed an inclusion in that abelian algebra would already make every pullback diagonal. The algebra argument applies when the two families really are retained in a common observation algebra on the input space.
+
+\newpage
+\heading{16}{A single paired event detects phase}{THE CALCULATION ON THE AMBIENT RECORDS}
+Return to \(\HH=L^2(\R^s\times\AF^s)\). Let \(E_0\) average position densities under \(\GL_s(\widehat{\Z})\) on the finite components, leaving the real coordinates visible. For a unitary \(U\) and an invariant event \(B\) put \(A_B=U^*M_{\one_B}U\). Use one reference state \(\varphi\) on the second input. Sum over the position output of the first arm in (7). On unit vector \(f\) the probability of the remaining event is
+\[
+               k_B(f)=\tfrac12\big(\langle f,A_B f\rangle+
+                                            \varphi(A_B)\big).    \tag{15}
+\]
+The reference can be arbitrary and fixed throughout. Equation (15) uses the flip of two complete Hilbert spaces. It holds for infinite position spaces as well.
+
+\panel{\topic{Example}Use the normalized matrix trace on the local grid of page 14. The ball \(\tfrac12\Z_2\) has 16 of the 64 cells, hence \(\varphi(A_B)=1/4\). The two signs give the paired probability table
+\[
+     \begin{pmatrix}5/8&1/8\\3/8&7/8\end{pmatrix}.
+\]
+Its determinant is \(1/2\). It still costs one bit per copy compared with two identical probability columns across the cut between the phase and the answer. This comparison has a different supply from (6).}
+
+\subh{A test for arbitrary complex implementations}
+For every pair of unit inputs \(f,g\) with \(|f|^2=|g|^2\), form the two columns of the binary table from (15). Round each yes probability down to a multiple of \(2^{-l}\), and take its complement for no. Compare the table with two repetitions of its first column. By bipartite rank monotonicity and rational restriction, zero ATG overhead at every \(l\) is equivalent to \(k_B(f)=k_B(g)\).
+
+In (15) the constant cancels and the difference is half the original difference. Testing all invariant events therefore gives precisely phase independence of \(E_0|Uf|^2\). One can use the countable grid tests of [33, pp.~11--13] as well, using all precisions. No joint measurement of the two sharp observables is needed.
+
+\newpage
+\heading{17}{A shared swap is itself an expectation}{THE TWO INCLUSIONS AGREE ON EVERY INDIVIDUAL PAIR}
+Fix the exchange \(\gamma\) on a pair of complete records. For instance exchange their labels at two, including the auxiliary fields, with the depths fixed. On the simultaneous two-record algebra \(M=\N_{2s}\) this is a state-preserving involution [23, pp.~13--14]. Write \(E=(\id+\gamma)/2\). The following argument also applies to the spatial flip of page 8.
+
+On \(M^{\bt n}\) let \(\gamma_i\) be the exchange on pair \(i\). Compare the maps
+\[
+   T_n^{\rm pair}=\prod_i\frac{\id+\gamma_i}{2},\qquad
+   T_n^{\rm shared}=\frac{\id+\gamma_1\cdots\gamma_n}{2}.           \tag{16}
+\]
+Both are normal conditional expectations, since they average finite groups of state-preserving automorphisms. Both preserve the trace and arithmetic state and commute with modular time. Both commute with every \(\gamma_i\), respect permutations of the pairs and restrict to the same \(E\) on each single pair. In fact both families respect the addition of idle pairs in the spatial powers.
+
+\panel{\topic{Two-pair test}Take a nonzero diagonal \(h\) with \(\gamma h=-h\). One example is the difference of the two indicators of even parity in the data field at two. Then
+\[
+              T_2^{\rm pair}(h\otimes h)=0,\qquad
+              T_2^{\rm shared}(h\otimes h)=h\otimes h .            \tag{17}
+\]
+Thus knowing every single-pair restriction, even as an operator identity, need not fix the joint expectation.}
+
+Both maps also act on the synchronized algebra \(\N_{2sn}\) by restriction. The diagonal witness there is unchanged. The assertion about idle embeddings on moving arrows belongs only to the spatial powers. This distinction avoids the obstruction of [23, p.~16].
+
+\subh{Why this differs from page 4}
+The marginal of a swap average on a pair is a randomization. It is compatible with a shared source of randomness. Recovering a particular sharp local projection by conditioning retains the individual source of the choice. That extra information is what yields the uniqueness on page 4.
+
+\newpage
+\heading{18}{A dichotomy for conditional expectations}{WHEN TWO PAIRS DETERMINE ALL REPLICA SETTINGS}
+Consider randomizations built from the specified pair exchanges,
+\[
+              T_n=\sum_{w\in\{0,1\}^n}\mu_n(w)\prod_i\gamma_i^{w_i}.
+\]
+Assume permutation symmetry of the pairs, consistency on deleting pairs and \(T_1=E\). It suffices to impose these conditions on the actions on diagonal labels. Indeed, take the cylinder in which the first member of every pair has even parity and the second has odd parity. Its translates are disjoint and have positive probability. Applying \(T_n\) to its indicator displays every coefficient on a separate cylinder. Thus the conditions give exchangeable consistent laws with fair one-bit marginals.
+
+\panel{\topic{Classification}If every \(T_n\) is a conditional expectation, then the family is exactly one of the two families in (16). Killing \(h\otimes h\) for a single witness as in (17) forces the independent family at every arity.}
+
+\topic{Proof}Idempotence and the cylinder test give \(\mu_n*\mu_n=\mu_n\) for addition of words modulo two. Its nonempty support is closed under addition and hence is a subgroup. At a word of maximum probability the convolution identity expresses that maximum as an average over all translated support values. Every such value must equal the maximum, proving uniformity.
+
+If \(d=0\), page 6 and fairness give the shared subgroup. If \(d>0\), (5) forces full support, so uniformity gives independent fair switches. On \(h\otimes h\) the scalar is \(1-2d\), giving the stated test. \markend
+
+\topic{Why the extension matters}At three pairs the uniform law on \(000,011,101,110\) is symmetric, idempotent and independent on every two pairs. It preserves \(h^{\otimes3}\). It cannot extend symmetrically even to four pairs. Every three-bit subword would have even parity, forcing all four bits equal and then zero.
+
+\subh{If the fixed algebra itself is supplied}
+There is an even more general uniqueness statement. Require that a state-preserving conditional expectation have range in the common fixed algebra and fix that algebra pointwise. It must equal \(T_n^{\rm pair}\). Indeed both are orthogonal projections in the faithful state's \(L^2\) space onto the closure of the same range, by bimodularity. This argument needs no randomization ansatz.
+
+Commuting with the individual averages allows the shared family. Having range fixed by each individual exchange excludes it. The classification above concerns mixtures of the specified swaps. It does not classify arbitrary channels or all intermediate von Neumann algebras.
+
+\newpage
+\heading{19}{One scalar tests a larger class}{INTERMEDIATE CONDITIONAL EXPECTATIONS WITHOUT A SWAP FORMULA}
+Keep the exchange at two from page 17. Use either \(M_n=M^{\bt n}\) or \(M_n=\N_{2sn}\). Let \(\mathcal F_n\) be the common fixed algebra of the individual exchanges \(\gamma_i\). Assume \(T_n\) is a normal conditional expectation preserving both states, with
+\[
+       \mathcal F_n\subseteq \operatorname{ran}T_n\subseteq M_n,
+                    \qquad T_1=E.
+\]
+Assume covariance under permutations of the pairs. On diagonal inputs require consistency under adding idle pairs. In particular, the result on a function of any \(k\) pairs is the same diagonal output as for \(T_k\), on those pairs alone. There is no such requirement on moving arrows. We do not assume any decomposition into random swaps.
+
+\subh{A measurable comparison of two labels}
+Compare the two data labels at the prime two by the first binary digit at which they differ, starting at the units digit. Write \(h=1\) if the first label has zero at that digit, and \(-1\) otherwise. Equal labels form a null set. Then \(h=h^*\), \(h^2=1\), \(\gamma h=-h\). Use \(h_i\) for this observable on pair \(i\) and \(H_S=\prod_{i\in S}h_i\).
+
+\panel{\topic{Endpoint theorem}For the normalized trace \(\tau\) on two pairs, set
+\[
+          \eta=\tau\big(H_{\{1,2\}}T_2(H_{\{1,2\}})\big)
+                    =\norm{T_2(H_{\{1,2\}})}_{2,\tau}^{\,2}.       \tag{18}
+\]
+Then \(0\le\eta\le1\). Across all arities we have
+\[
+\begin{aligned}
+      \eta=0&\quad\Longleftrightarrow\quad T_n=T_n^{\rm pair}\quad\text{for all }n,\\
+      \eta=1&\quad\Longleftrightarrow\quad T_n=T_n^{\rm shared}\quad\text{for all }n .
+\end{aligned}
+\]}
+
+The trace expectation is an orthogonal projection. Thus the two extreme values mean that \(H_{\{1,2\}}\) is killed or fixed, respectively. Either decision is unchanged if one uses the faithful arithmetic state instead. The numerical overlap in the interior need not be the same.
+
+Using the unitary sign matters. The simpler parity difference of (17) vanishes on a set of positive measure. The next argument needs a sign with full support.
+
+\newpage
+\heading{20}{From the two-pair overlap to every arity}{PROOF OF THE ENDPOINT THEOREM}
+\topic{A finite decomposition}Decompose \(X\in M_n\) using the commuting projections \((\id\pm\gamma_i)/2\). A component which is odd precisely on \(S\) becomes fixed by all exchanges on multiplication by \(H_S\). Hence
+\[
+           X=\sum_{S\subseteq[n]}H_S X_S,\qquad X_S\in\mathcal F_n .
+\]
+The expectation is bimodular over its range, so only \(T_n(H_S)\) remains to be determined. This argument includes the moving operators of the synchronized algebra.
+
+\topic{The shared endpoint}If \(\eta=1\), every product of two distinct signs is fixed by consistency. Every even product is therefore fixed, since the range is an algebra. Each individual sign has zero expectation by \(T_1=E\). Bimodularity kills all odd products. This is exactly the second map in (16).
+
+\topic{The independent endpoint}If \(\eta=0\), every product of two distinct signs is killed. We show that \(T_k(h^{\otimes k})=0\) for all \(k\ge1\). Fix any \(k\) normal states \(\rho_1,\ldots,\rho_k\) on the one-pair diagonal. Form \(k\) blocks of \(L\) pairs, using \(\rho_j\) on each slot in block \(j\). Let \(\omega_L\) be the product of these states composed with \(T_{kL}\) on the diagonal. This is a state. Set
+\[
+             B_j=L^{-1}\sum_{i\ \text{in block }j}h_i .
+\]
+The off-diagonal terms in \(B_j^2\) have zero expectation, so \(\omega_L(B_j^2)=1/L\). Each \(B_j\) has norm at most one. Cauchy--Schwarz now gives
+\[
+ \left|(\rho_1\otimes\cdots\otimes\rho_k)
+                 (T_k(h^{\otimes k}))\right|
+      =|\omega_L(B_1\cdots B_k)|\le L^{-1/2}.
+\]
+For the equality expand the product. Each summand selects one pair per block and has the same evaluation by permutation covariance and diagonal consistency.
+
+Let \(L\to\infty\). Product states separate diagonal functions, as seen by integration over measurable rectangles. Thus the output vanishes. Consistency puts this result on every nonempty subset \(S\). The finite decomposition gives exactly \(T_n^{\rm pair}\). Both converses follow from (17). \markend
+
+\newpage
+\heading{21}{A conditional expectation between the endpoints}{ONE SHARED SWITCH FOR EACH DEPTH CLASS}
+There are genuine examples with \(0<\eta<1\) outside the scalar mixtures of page 18. On a pair with two or more fields per record put
+\[
+           P=\one_{\{t_{11}+t_{21}<t_{12}+t_{22}\}},
+\]
+where the first index specifies the record within the pair. This projection is central for simultaneous shifts, fixed by \(\gamma\) and fair for both states. It is also unchanged by interchanging the two records. Write \(P_0=1-P,\ P_1=P\).
+
+For \(a=0,1\) let \(\alpha_a(X)=P_a\gamma(X)+(1-P_a)X\) on \(M\). These are commuting involutive automorphisms, because the cutting projections are central and invariant. Both preserve the two states. Average the group of four repeated automorphisms
+\[
+        T_n=\tfrac14\sum_{u,v=0}^1
+                    (\alpha_0^u\alpha_1^v)^{\bt n}.
+\]
+This preserves both states, has \(T_1=E\), commutes with pair permutations, respects idle embeddings on the spatial powers and fixes \(\mathcal F_n\) pointwise. It also restricts to the synchronized algebra. Indeed on each assignment of the \(n\) depth classes the action is a subset of the pair exchanges, with central invariant cutting projections.
+
+\panel{\topic{Computation}The same bit is used on all pairs of class zero and another independent bit on all pairs of class one. Therefore
+\[
+   T_2(h\otimes h)=(P_0\otimes P_0+P_1\otimes P_1)(h\otimes h),
+                  \qquad \eta=\tfrac12 .
+\]
+The output is a cut of \(h\otimes h\). No scalar mixture of pair swaps can give that cut.}
+
+\subh{What is lost on forgetting the depths?}
+For a signal depending only on the finite labels the classes are independent fair marks. Integrating them out gives weight \(1/4\) to always keeping, \(1/4\) to always swapping and \(1/2\) to independent fair swaps. This is the correlated law of page 6. Its two-pair contrast multiplier is \(1/2\), so the reduced map is no longer idempotent. The full conditional expectation above remains idempotent.
+
+This example separates a statement about the retained modular algebra from a statement about the marginal setting law after the controls are forgotten.
+
+\newpage
+\heading{22}{Why the ambient comparison remains a choice}{THE SAME MODULAR DATA FOR TWO IMPLEMENTATIONS}
+On the complete record let \(U\) act by the \(W\) of page 14 on one auxiliary two-adic scalar and by the identity elsewhere. The full additive Fourier transform commutes with \(U\). Every integral finite configuration, including every shell record of the measured window, lies in the strip on which \(U\) is the identity.
+
+Consequently the identity automorphism on the measured algebra fits this implementation on the shell. Its replicas preserve both states, all the relative modular inclusions, the ordered depths, the finite exchanges and the local bits (1). The same assertions hold for the ambient identity implementation. Yet the two implementations differ on the test (15).
+
+\panel{\topic{Two uses of the flip}The repeated operation \(U\otimes U\) commutes with a flip of the two complete records for every \(U\). The paired experiment (7) reads one record before the operation and a second after the operation. Its two arms have different functions. Covariance of the repeated operation alone does not test that experiment.}
+
+\subh{Which part of the argument is intrinsic?}
+On the measured diagonal the replica expectation is an actual modular inclusion. On the ambient amplitude space, the spatial swap is defined by the tensor product itself and agrees with the corresponding exchange on positions. Requiring a proposed space of ambient measurements to carry that expectation as in (9) is a condition on the space of measurements. It cannot be inferred merely from the action on the shell.
+
+Even when (9) is imposed and the mixed readouts are available, their ATG cost can be positive. The example satisfies the original amplitude comparison at every fixed refinement [33, pp.~6--7]. One must still justify why the paired measurement should be simulable from input position probabilities at zero additional cost.
+
+\topic{Direction of implication}If that simulation holds on the binary tests of page 16, then phase independence follows. Under the Fourier and modular hypotheses of [32] this fixes every rational position window for the same implementation. The step to the usual conclusions about prime independence concerns the closed unit averages and finite Haar seeds specified in [29--32].
+
+\newpage
+\heading{23}{Which implication answers the question?}{THREE MEANINGS OF INDEPENDENT MEASUREMENT}
+\renewcommand{\arraystretch}{1.18}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ \textbf{What is given} & \textbf{What follows}\\
+\midrule
+ Trace, arithmetic state, simultaneous shifts and finite replica symmetries
+ & A fair central setting is available in each record. A common fair setting obeys the same symmetries.\\[5pt]
+ One sharp setting recovered by the expectations back to individual records
+ & The joint measurement is uniquely the product of its local projections. Both reference laws give independent bits.\\[5pt]
+ A nonconstant local calibration with compatible exchangeable setting laws
+ & Equation (5) gives an exponential lower bound on the probability of each word. Correlations can remain.\\[5pt]
+ Two homogeneous readouts and stability on two batches under the paired expectation
+ & All mixed readouts are recovered in the linear span, even with the swap decisions erased.\\[5pt]
+ Stability only under the full unordered average on two batches
+ & A family of zero asymptotic cost can pass this test and fail paired stability.\\[5pt]
+ Exchangeable, consistent fair swap averages that are conditional expectations
+ & The two-pair contrast (17) distinguishes a shared switch from independent switches at every arity.\\[5pt]
+ General intermediate expectations satisfying the consistency on page 19
+ & One scalar detects both extreme cases. A rule controlled by the depths realizes an intermediate value.\\[5pt]
+ Both homogeneous readouts in one retained von Neumann algebra
+ & Products already give all words. The generated algebra can be much larger than the required linear span.\\[5pt]
+ Zero extra ATG cost for the measured binary tables of (15)
+ & Phase independence on the ambient representation, hence the window conclusion under [32].\\
+\bottomrule
+\end{tabularx}}
+
+\subh{A narrower next question}
+We can remove the direct postulate that an observer freely selects a setting at each slot. A single fixed two-arm experiment with its paired exchange expectation suffices. The outstanding issue is the comparison with the original position supply.
+
+Does the arithmetic representation identify a state-preserving reduction to position probabilities that remains sufficient when one record is routed to a reference arm? The new test for such a reduction is (15). Any proposed derivation from the shell alone must distinguish the two implementations of page 22, which agree on every shell observation.
+
+\newpage
+\heading{24}{Experiments and sources}{REPRODUCING THE RESULTS}
+Open \texttt{replicas.html} locally. The four experiments compare laws of the setting bits, ranks for different groupings, outcomes of the paired measurement and the two-pair overlap (18). The Python calculator and checks use the standard library with Python 3.10 or later.
+
+{\small\begin{verbatim}
+python3 replicas.py settings 4 1/4
+python3 replicas.py ranks 8 2
+python3 replicas.py ranks 8 8 --binary
+python3 replicas.py paired
+python3 check_replicas.py
+\end{verbatim}}
+
+\topic{Settings}The arguments are the number of trials and a local error probability between zero and \(1/2\). Use a common uniform threshold with \(f=\epsilon+(1-2\epsilon)Z\), as in (4). The calculator gives the probabilities of individual words and their total masses by number of ones.
+
+\topic{Ranks}Choose the number of trials and the maximum block length. Use consecutive full blocks and one shorter last block if needed. The default uses the seven valuation classes. The binary option retains the half-integral ball only. The paired command gives the exact two columns of (15) for the signs on page 14.
+
+\topic{Verification}The finite checks use the matrix in \texttt{../phase/phase.py}. They compute projection spans and connected components, verify (7)--(8) and the ranks of several small correlated measurements, enumerate control laws, test the depth-controlled expectation, enumerate small swap subgroups and compare block ranks. These tests have finite scope. The mathematical arguments in the note have not been independently peer reviewed.
+
+\subh{Sources within Adelic ATG}
+{\small
+\textbf{[22--23]} \emph{Modular inclusions and local tensor maps}, pp.~2, 12--15, 21, and \emph{Adelic symmetry and tensor locality}, pp.~8--9, 13--19, 27. These give the site exchanges, relative modular algebra and distinction between replica number and ATG power.
+
+\textbf{[29--30]} \emph{Modular time and the full reversible graph}, pp.~2--7, 10, 14, and \emph{Arithmetic precision for auxiliary systems}, pp.~7--11. These specify the first shell and the action on complete records.
+
+\textbf{[32--33]} \emph{Rational windows without dilation arrows}, pp.~2--7, 12--16, and \emph{Tensor comparison and phase independence}, pp.~2--16. These specify the ambient representation, the Fourier example, the ATG comparison with both errors and the two original rank formulas. For the original order see also \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}, Definition 5.1 and Lemma 5.2}.}
+\end{document}

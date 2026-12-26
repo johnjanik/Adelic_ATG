@@ -65,6 +65,8 @@ The thirty-second note, [Rational windows without dilation arrows](windows/atg-w
 
 The thirty-third note, [Tensor comparison and phase independence](phase/atg-phase.pdf), constructs an exact dyadic Fourier operation at two that passes reversible ATG comparison while a phase changes an averaged window probability from one to zero. It computes the one-bit cost of the measured table and proves a criterion using at most two phase changes per input. The [interactive experiments](phase/phase.html) and [calculator and checks](phase/) compare the window probabilities, the precision of the readout and the effect of choosing measurements independently in each replica.
 
+The thirty-fourth note, [Arithmetic measurements on replicas](replicas/atg-replicas.pdf), separates the availability of independent settings from the requirement to use them. It proves a two-pair criterion for consistent conditional expectations and shows how a paired exchange with a reference input recovers every mixed readout. The [interactive experiments](replicas/replicas.html) and [calculator and checks](replicas/) compare setting laws, block ranks, the paired window test and an expectation controlled by the real depths.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 33 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
+[Guide to all 34 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
 
 ## A three-prime experiment
 
@@ -73,6 +73,7 @@ flowchart TD
 | 31 | Test whether Fourier symmetry forces common translation invariance and determine which rational windows recover every finite comparison. | [Fourier duality](atg/duality/README.md) |
 | 32 | Recover rational position windows from phase independence of output probabilities, while leaving arrows free to change. | [Rational windows](atg/windows/README.md) |
 | 33 | Separate the cost of comparing amplitudes from the cost of reading a phase in averaged arithmetic probabilities. | [Phase independence](atg/phase/README.md) |
+| 34 | Determine when replicated inclusions force independent arithmetic measurements and test the answer with two pairs. | [Measurements on replicas](atg/replicas/README.md) |
 
 ## How to apply the framework
 
@@ -110,7 +111,11 @@ The condition concerns inputs anywhere in the ambient additive space. In the [ph
 
 With the original position readout available, the result depends on when we can choose the measurement. In the [replica experiment](atg/phase/phase.html), a shared choice for the batch has zero asymptotic overhead. Independent choices have positive cost.
 
-**Can the arithmetic observations and replicated modular inclusions intrinsically require an independent choice of readout in each replica?**
+[Note 34](atg/replicas/atg-replicas.pdf) shows that even conditional expectations agreeing on every individual pair can use a shared switch. Retaining the algebra fixed by each separate exchange as the exact range forces the independent average. For a larger class of consistent expectations, a single two-pair overlap detects the independent and shared cases. An [experiment with the real depths](atg/replicas/replicas.html) gives an intermediate value of $1/2$.
+
+One fixed experiment recovers every mixed readout by linear processing. Place the signal and a reference in two arms, average their exchange, then measure position on one arm and the arithmetic output on the other. Repeating the paired expectation suffices even after erasing its swap decisions.
+
+**Can arithmetic modular sufficiency require the paired experiment to be simulable from input position probabilities at zero additional ATG cost?**
 
 ## Working with the notes
 

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic measurements on replicas · Adelic ATG 34</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+aside{align-self:start}
+.grid section{min-width:0}
+h3{font-size:.96rem;margin-top:1rem}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td{overflow-wrap:anywhere}
+.track{display:flex;overflow:hidden;height:27px;margin:5px 0 8px;border-radius:6px}
+.track b:first-child{background:var(--teal)}.track b+b{background:var(--rust)}
+.labels{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.94rem}
+#rankdata{table-layout:fixed}
+#rankdata th{width:31%}
+#rankdata td{font: .89rem/1.4 ui-monospace,monospace}
+.bars{margin:12px 0 16px}
+.bars .line{background:#edf2f2;margin:5px 0 11px;height:17px;border-radius:3px}
+.bars .line b{display:block;height:100%;background:currentColor;border-radius:3px}
+.values b{font-size:clamp(1.05rem,2.1vw,1.38rem)}
+@media(max-width:500px){.labels,td,th{font-size:.83rem}#rankdata td{font-size:.79rem}.values{gap:9px}th,td{padding:7px 3px}}
+#words{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+#words div{min-width:0;display:grid;place-items:center;background:var(--mint);border-radius:6px;padding:.55rem 0}
+#words b{font:700 1rem ui-monospace,monospace;letter-spacing:.1em}
+#words div.shared{background:var(--peach);color:var(--rust)}
+#words div.zero{background:#f1f3f2;color:#69828f}
+#words span{font-size:.84rem}
+#groups{margin:18px 0;display:flex;flex-wrap:wrap;gap:6px}#groups div{display:flex;gap:3px;flex-wrap:wrap;border:2px solid currentColor;border-radius:7px;padding:5px}
+#groups b{min-width:1.45rem;text-align:center;font-size:.82rem;background:var(--mint);border-radius:3px}
+#groups .red b{background:var(--peach)}
+#rankdata th{width:34%}
+#rankdata tr.selected {color:var(--teal);background:var(--mint)}
+#rankdata td,.values b{overflow-wrap:anywhere}
+#routes{display:flex;gap:10px;margin:12px 0}
+#routes div{padding:12px;background:var(--mint);border-radius:6px;width:50%;font-size:.95rem}
+#routes div+div{background:var(--peach)}
+#routes b{display:block}
+@media(max-width:450px){#words b{letter-spacing:.03em;font-size:.88rem}#words span{font-size:.8rem}#routes div{font-size:.85rem}}
+@media(max-width:490px){nav{display:grid;grid-template-columns:1fr 1fr;text-align:left}nav button{text-align:left;max-width:100%;padding:5px}}
+#eta{color:var(--teal);font-size:1.9rem}
+#cuts td{padding:11px 10px}
+#cuts td.in{background:var(--mint);color:var(--teal)}
+#cuts td.out{background:var(--peach);color:var(--rust)}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="over"><span>Arithmetic Tensor Geometry</span><span>Adèle classes &nbsp; / &nbsp; Note 34</span></div>
+ <h1>Who chooses the measurement?</h1>
+ <p class="intro">A record can be read in two ways. Observe the original position or the arithmetic output. See why the same one-trial probabilities can produce very different experiments on replicas.</p>
+</header>
+<nav aria-label="Experiments">
+ <button aria-controls="settings" aria-pressed="true">1 · Settings</button>
+ <button aria-controls="ranks" aria-pressed="false">2 · Rank cost</button>
+ <button aria-controls="pair" aria-pressed="false">3 · Paired test</button>
+ <button aria-controls="overlap" aria-pressed="false">4 · Overlap</button>
+</nav>
+<section id="settings">
+ <div class="grid">
+  <aside class="panel">
+   <span class="tag">01 &nbsp; / &nbsp; Local calibration</span>
+   <h2>How often do trials disagree?</h2>
+   <p>Each record has a fair bit Z given by the order of two real depths. Set the probability of reading the output to ε when Z = 0 and 1 − ε when Z = 1.</p>
+   <label for="noise">Error ε <output id="eps" for="noise"></output></label>
+   <input type="range" min="0" max="8" value="4" id="noise">
+   <div class="controls">
+    <button id="local" data-error="0">Independent</button>
+    <button id="noisy" data-error="4">Noisy</button>
+    <button id="shared" data-error="8">Shared</button>
+   </div>
+   <label for="arity">Number of trials</label>
+   <select id="arity"><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+   <div class="formula">Use the same uniform threshold in every trial. Read the output if the threshold falls below that trial’s probability.</div>
+  </aside>
+  <section class="panel">
+   <span class="tag">Probability of each setting word</span>
+   <h2 id="wordtitle"></h2>
+   <p class="note">0 selects position, 1 selects arithmetic output. The two uniform words are highlighted in orange.</p>
+   <div id="words"></div>
+   <div class="values" aria-live="polite">
+    <div><small>Output per trial</small><b>½</b></div>
+    <div><small>Pair disagreement</small><b id="different"></b></div>
+    <div><small>Possible words</small><b id="support"></b></div>
+   </div>
+   <p class="note" id="law"></p>
+  </section>
+ </div>
+ <div class="strip"><p><strong>Two trials can suffice.</strong> When setting laws are symmetric and agree on deleting trials at every size, a positive chance of disagreement guarantees that every finite word occurs. The example uses a common threshold and attains the minimum disagreement for its calibration.</p></div>
+</section>
+<section id="ranks" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <span class="tag">02 &nbsp; / &nbsp; 64 input positions</span>
+   <h2>Share one bit per block</h2>
+   <p>Use one independent choice for each block. Every trial in the block uses that same choice.</p>
+   <label for="trials">Trials n <output for="trials" id="nv"></output></label>
+   <input type="range" min="2" max="20" value="8" id="trials">
+   <label for="block">Block length <output for="block" id="bv"></output></label>
+   <input type="range" min="1" max="8" value="2" id="block">
+   <div class="controls"><button id="one">One per trial</button><button id="all">One per batch</button></div>
+   <label for="readout">Arithmetic readout</label>
+   <select id="readout"><option value="7">Seven valuation classes</option><option value="2">Half-integral ball only</option></select>
+   <div class="formula" id="blockformula"></div>
+  </aside>
+  <section class="panel">
+   <span class="tag">Blocks of trials</span>
+   <h2 id="blocktitle"></h2>
+   <div id="groups"></div>
+   <p class="note">Each outline marks one setting shared by the numbered trials. Colors separate adjacent blocks.</p>
+   <table id="rankdata">
+    <thead><tr><th>Readouts</th><th>Exact rank</th></tr></thead>
+    <tbody>
+     <tr><th>Position</th><td id="base"></td></tr>
+     <tr><th>One batch</th><td id="batch"></td></tr>
+     <tr class="selected"><th>Your blocks</th><td id="chosen"></td></tr>
+     <tr><th>Independent</th><td id="ind"></td></tr>
+    </tbody>
+   </table>
+   <div class="values" aria-live="polite">
+    <div><small>Blocks</small><b id="count"></b></div>
+    <div><small>Possible words</small><b id="howmany"></b></div>
+    <div><small>Bits per trial</small><b id="bits"></b></div>
+   </div>
+   <p class="note">Bits per trial are the base-two logarithm of your rank divided by the position rank, scaled by 1/n. Repeating this design gives the corresponding asymptotic rate.</p>
+  </section>
+ </div>
+ <div class="strip"><p><strong>For two trials and seven classes</strong>, sharing one setting gives rank 4,109. Independent pair exchanges give rank 4,225. A single shared choice for an ever larger batch has vanishing cost per trial.</p></div>
+</section>
+<section id="pair" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <span class="tag">03 &nbsp; / &nbsp; Hidden swap</span>
+   <h2>Recover a window probability</h2>
+   <p>In the 64-cell example four cells each have probability ¼. Rotate the phases of the last two together. The unpaired window probability is cos²(θ/2).</p>
+   <label for="angle">Relative phase θ <output id="theta" for="angle"></output></label>
+   <input id="angle" type="range" min="0" max="180" value="0">
+   <div class="controls"><button id="even" data-angle="0">Even · 0°</button><button id="half" data-angle="90">90°</button><button id="odd" data-angle="180">Odd · 180°</button></div>
+   <label for="reference">Reference inside the ball <output for="reference" id="ref"></output></label>
+   <input type="range" min="0" max="8" value="2" id="reference">
+   <button id="trace">Use normalized trace</button>
+   <p class="hint">The trace assigns 16 of the 64 cells to this ball, giving q = ¼.</p>
+  </aside>
+  <section class="panel">
+   <span class="tag">Two inputs and two fixed readouts</span>
+   <h2>Keep or swap with equal weight</h2>
+   <div id="routes"><div class="green"><b>Keep · ½</b>Signal → position<br>Reference → output</div><div class="red"><b>Swap · ½</b>Reference → position<br>Signal → output</div></div>
+   <p class="note">Discard the swap bit and the position result. The remaining probability is k = (p + q)/2.</p>
+   <div class="bars" id="bars"></div>
+   <div class="formula" aria-live="polite" id="recovery"></div>
+   <table><thead><tr><th>Paired answer</th><th>Even</th><th>Odd</th></tr></thead>
+    <tbody><tr><th>Inside</th><td id="ep"></td><td id="op"></td></tr>
+     <tr><th>Outside</th><td id="em"></td><td id="om"></td></tr></tbody>
+   </table>
+   <small>The two columns have determinant ½ for every reference. The difference between the two signs survives the averaging.</small>
+  </section>
+ </div>
+ <div class="strip"><p><strong>Linear recovery.</strong> The signed formula reconstructs expectation values from distributions. Each arm performs one fixed measurement. The paired test alone says nothing about whether its output is available at zero cost from the input positions.</p></div>
+</section>
+<section id="overlap" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <span class="tag">04 &nbsp; / &nbsp; Conditional expectations</span>
+   <h2>Test two pairs at once</h2>
+   <p>Give each pair a sign h from the order of its two labels at the prime two. A swap reverses the sign. A separate comparison of real depths assigns a fair class to each pair.</p>
+   <label for="switches">How are swaps chosen?</label>
+   <select id="switches">
+    <option value="pair">One fair switch per pair</option>
+    <option selected value="depth">One fair switch per depth class</option>
+    <option value="shared">One fair switch for everyone</option>
+   </select>
+   <div class="formula">Each switch acts with probability ½. For every rule, the average of one sign is zero. The product of the two signs tells the rules apart.</div>
+  </aside>
+  <section class="panel">
+   <span class="tag">Averaging the product h₁h₂</span>
+   <h2 id="overlapTitle"></h2>
+   <p class="note">Each depth combination has probability ¼. An unchanged product contributes 1 to the overlap. A product averaging to zero contributes 0.</p>
+   <table id="cuts">
+    <thead><tr><th>First pair</th><th>Second class 0</th><th>Second class 1</th></tr></thead>
+    <tbody>
+     <tr><th>Class 0</th><td id="c00"></td><td id="c01"></td></tr>
+     <tr><th>Class 1</th><td id="c10"></td><td id="c11"></td></tr>
+    </tbody>
+   </table>
+   <div class="values" aria-live="polite">
+    <div><small>Overlap η</small><b id="eta"></b></div>
+    <div><small>Disagreement</small><b id="disagr"></b></div>
+    <div><small>After forgetting depths</small><b id="idem"></b></div>
+   </div>
+   <p class="note" id="explain"></p>
+  </section>
+ </div>
+ <div class="strip"><p><strong>When the test is decisive.</strong> Assume a consistent family at every size, symmetric in pairs, fixing the common invariant algebra and acting on one pair by a fair swap average. For the state-preserving conditional expectations specified on page 19, η = 0 forces independent switches and η = 1 forces a shared switch.</p></div>
+</section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Arithmetic measurements on replicas</span><span>Experiments from pages 3–6, 13, 16 and 19–21</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value);
+function put(id,v){ el(id).textContent=v }
+function frac(u,v){
+  let a=u,b=v;
+  while(b){const m=a%b;a=b;b=m}
+  return v===a?String(u/a):(u/a)+'/'+(v/a);
+}
+function fmt(x){return Number(x.toPrecision(6)).toString()}
+function settings(){
+ const n=num('arity'),e=num('noise'),L=2**n;
+ let html='';
+ for(let i=0;i<L;i++){
+   const uniform=i===0||i===L-1, top=16-2*e+(uniform?e*L:0);
+   const word=i.toString(2).padStart(n,'0');
+   html+='<div class="'+(uniform?'shared':top?'':'zero')+'"><b>'+word+'</b><span>'+frac(top,L*16)+'</span></div>';
+ }
+ el('words').innerHTML=html;
+ put('eps',frac(e,16));put('different',frac(8-e,16));put('support',(e===8?2:L)+' of '+L);
+ put('wordtitle',e===8?'A single shared setting':e===0?'Each word has equal probability':'Correlated settings with full support');
+ put('law',e===8?'Only the two uniform words occur. Each trial is still fair.':e===0?'The threshold has no effect. Every trial follows its own local depth bit.':'With probability '+frac(16-2*e,16)+' the trials follow their individual depth bits. Otherwise they all use the same setting.');
+ for(const b of document.querySelectorAll('[data-error]'))b.setAttribute('aria-pressed',e===Number(b.dataset.error));
+}
+function ranks(){
+ const n=num('trials'),m=BigInt(num('readout'));
+ el('block').max=n;
+ const block=Math.min(n,num('block'));
+ const rank=l=>64n**BigInt(l)+m**BigInt(l)-(m-1n)**BigInt(l);
+ let total=1n,cost=0,html='',count=0;
+ for(let j=0;j<n;j+=block){
+   const size=Math.min(block,n-j),base=64n**BigInt(size),r=rank(size);
+   total*=r;cost+=Math.log1p(Number(r-base)/Number(base))/Math.LN2;
+   html+='<div class="'+(count%2?'red':'green')+'">';
+   for(let k=0;k<size;k++)html+='<b>'+(j+k+1)+'</b>';
+   html+='</div>';count++;
+ }
+ el('groups').innerHTML=html;put('nv',n);put('bv',block);
+ put('blocktitle',count===1?'One shared choice':count+' independent choices');
+ put('base',(64n**BigInt(n)).toString());put('batch',rank(n).toString());
+ put('chosen',total.toString());put('ind',(65n**BigInt(n)).toString());
+ put('count',count);put('howmany',2**count);put('bits',fmt(cost/n));
+ put('blockformula','A block of length ℓ has rank 64^ℓ + '+m+'^ℓ − '+(m-1n)+'^ℓ. Multiply ranks across the blocks.');
+}
+function pair(){
+ const a=num('angle'),q=num('reference'),p=a===90?0.5:(1+Math.cos(a*Math.PI/180))/2,k=(p+q/8)/2;
+ put('theta',a+'°');put('ref',frac(q,8));
+ let html='';
+ for(const [label,name,x,cls] of [['Signal p','signal',p,'green'],['Reference q','dummy',q/8,'green'],['Paired k','paired',k,'red']]){
+  html+='<div class="labels"><span>'+label+'</span><b class="'+cls+'" id="'+name+'">'+x.toFixed(6)+'</b></div><div class="line '+cls+'"><b style="width:'+100*x+'%"></b></div>';
+ }
+ el('bars').innerHTML=html;
+ put('recovery','Recover p = 2k − q = '+(2*k-q/8).toFixed(6)+'.');
+ put('ep',frac(q+8,16));put('em',frac(8-q,16));put('op',frac(q,16));put('om',frac(16-q,16));
+ for(const b of document.querySelectorAll('[data-angle]'))b.setAttribute('aria-pressed',a===Number(b.dataset.angle));
+}
+function overlap(){
+ const how=el('switches').value;
+ let sum=0;
+ for(const key of ['00','01','10','11']){
+  const keep=how==='shared'||(how==='depth' && key[0]===key[1]);
+  if(keep)sum++;
+  put('c'+key,keep?'Unchanged':'Zero');el('c'+key).className=keep?'in':'out';
+ }
+ put('overlapTitle',sum===0?'No product survives':sum===4?'Every product survives':'Only matching classes survive');
+ put('eta',frac(sum,4));put('disagr',frac(4-sum,8));
+ put('idem',sum===2?'Changes again':'Idempotent');
+ put('explain',sum===2?'With both depths visible the operation is idempotent. If the depth classes are forgotten, one application multiplies the product by ½. A second leaves ¼ of the original product.':sum===0?'Each pair uses an independent fair switch. Averaging the two signs separately kills their product in every depth class.':'Both pairs are always swapped together. Their two sign changes cancel in every depth class.');
+}
+el('switches').addEventListener('input',overlap);overlap();
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{
+  for(const other of document.querySelectorAll('nav button')){
+    const selected=other===btn;
+    other.setAttribute('aria-pressed',selected);
+    el(other.getAttribute('aria-controls')).hidden=!selected;
+  }
+};
+for(const b of document.querySelectorAll('[data-error]')) b.onclick=()=>{el('noise').value=b.dataset.error;settings()};
+for(const b of document.querySelectorAll('[data-angle]')) b.onclick=()=>{el('angle').value=b.dataset.angle;pair()};
+el('one').onclick=()=>{el('block').value=1;ranks()};
+el('all').onclick=()=>{el('block').value=num('trials');ranks()};
+el('trace').onclick=()=>{el('reference').value=2;pair()};
+for(const [ids,fn] of [[['noise','arity'],settings],[['trials','block','readout'],ranks],[['angle','reference'],pair]]){
+  for(const id of ids)el(id).addEventListener('input',fn);
+  fn();
+}
+</script>
+</body>
+</html>
