@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rational windows without dilation arrows · Adelic ATG 32</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}.wide{margin:18px 0}
+legend{font-weight:700}b.teal{color:var(--teal)}.values b{font-size:clamp(1.1rem,2.1vw,1.34rem)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:.86rem;margin:12px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;background:currentColor}
+.track{display:flex;width:100%;height:38px;border-radius:5px;margin:5px 0 13px;overflow:hidden}
+.track span{display:flex;align-items:center;justify-content:center;color:white;font-weight:690;font-size:.9rem;white-space:nowrap;background:var(--teal)}
+.track span+span{background:var(--rust)}
+#plot{margin:0 0 8px}
+#plot svg{max-width:565px;margin:auto}
+.residues{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0 20px}
+.residues span{border-radius:4px;display:grid;place-items:center;background:#edf2f2;font-size:.85rem;line-height:2.12}
+.residues span.in{font-weight:650;color:white;background:var(--teal)}
+#dual span.in{background:var(--rust)}
+h3{font-size:1rem;margin-top:1.1rem}
+table{border-collapse:collapse;width:100%;font-size:.91rem;margin:.75rem 0}
+th,td{padding:7px 2px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-size:.81rem}td:first-child,th:first-child{text-align:left}
+.sum{color:var(--teal);font-weight:700}
+@media(max-width:430px){nav button{font-size:.81rem}.track{height:32px}.residues{grid-template-columns:repeat(6,1fr)}table{font-size:.8rem}th{font-size:.74rem}.key{gap:9px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Research note 32</span><span>Interactive experiments</span></div>
+<h1>Rational windows without dilation arrows</h1>
+<p class="intro">Can two inputs with the same position probabilities give different output measurements? Vary the phase, inspect a rational ball and follow a sign change through Fourier space.</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-controls="phase" aria-pressed="true">Relative phase</button>
+<button aria-controls="balls" aria-pressed="false">Rational balls</button>
+<button aria-controls="sign" aria-pressed="false">Sign at three</button>
+</nav>
+<section class="grid" id="phase">
+<aside class="panel">
+<div class="tag">01 &nbsp; / &nbsp; Two Fourier packets</div>
+<h2>Keep the input law fixed</h2>
+<p class="note">Two disjoint packets carry half the input probability each. A rotation mixes them while commuting with Fourier transformation.</p>
+<label for="angle">Relative input phase <output for="angle" id="phaseVal"></output></label>
+<input id="angle" type="range" min="0" max="360" step="1" value="0">
+<div class="controls"><button id="same">In phase</button><button id="opposite">Opposite phase</button></div>
+<label for="rotation">Mixing angle <output for="rotation" id="rotVal"></output></label>
+<input id="rotation" type="range" min="0" max="90" value="45">
+<div class="controls"><button id="identity">Identity</button><button id="mix">Equal mixing</button></div>
+<div class="formula" id="swing"></div>
+<p class="hint">The finite window at 1/3 contains the packet of order three. Both real coordinates are taken inside the corresponding real window.</p>
+</aside>
+<article class="panel">
+<div class="tag">Position probabilities</div>
+<h2 id="headline" aria-live="polite"></h2>
+<div class="key"><span class="green"><i class="dot"></i>Order 3 · inside</span><span class="red"><i class="dot"></i>Order 5 · outside</span></div>
+<small>Before rotation</small>
+<div class="track"><span style="width:50%">50%</span><span style="width:50%">50%</span></div>
+<small>After rotation</small>
+<div class="track"><span id="three"></span><span id="five"></span></div>
+<div id="plot"></div>
+<small>Probability inside the window as the relative phase varies. The orange point shows the selected input.</small>
+<div class="values"><div><small>Inside</small><b id="inside"></b></div><div><small>Outside</small><b id="outside"></b></div><div><small>Finite concentration</small><b id="score"></b></div></div>
+</article>
+</section>
+<section class="grid" id="balls" hidden>
+<aside class="panel">
+<div class="tag">02 &nbsp; / &nbsp; Reciprocal windows</div>
+<h2>Choose a rational scale</h2>
+<p class="note">Reduce the fraction to a/b. Multiplication by b identifies the quotient between the outer and inner balls with residues modulo ab in each field.</p>
+<label for="numer">Numerator <output id="numVal" for="numer"></output></label>
+<input id="numer" type="range" min="1" max="6" value="2">
+<label for="denom">Denominator <output id="denVal" for="denom"></output></label>
+<input id="denom" type="range" min="1" max="6" value="3">
+<label for="fields">Number of fields</label>
+<select id="fields"><option>2</option><option>3</option><option>4</option></select>
+<div class="controls"><button id="invert">Take reciprocal</button><button id="reduce">Try 4/6</button></div>
+<div id="reduced" class="formula"></div>
+</aside>
+<article class="panel">
+<div class="tag">Chinese remainder theorem</div>
+<h2 id="quotient" aria-live="polite"></h2>
+<h3 id="primary"></h3><div id="direct" class="residues"></div>
+<h3 id="reciprocal"></h3><div id="dual" class="residues"></div>
+<small>Each grid shows one coordinate. Choose independently in every field to obtain the whole subgroup. The reciprocal grid consists of the characters that are one on every selected position.</small>
+<div class="values"><div><small>Window order</small><b id="order"></b></div><div><small>Reciprocal order</small><b id="index"></b></div><div><small>Quotient size</small><b id="size"></b></div></div>
+<div class="formula" id="explain"></div>
+</article>
+</section>
+<section class="grid" id="sign" hidden>
+<aside class="panel">
+<div class="tag">03 &nbsp; / &nbsp; Averaged density</div>
+<h2>Follow the ternary sign</h2>
+<p class="note">Start with one packet in the first outer sphere. A reversible sign spreads its Fourier mass to deeper spheres. The same operation applied again brings the packet back.</p>
+<label for="depth">Spheres shown <output id="depthLabel" for="depth"></output></label>
+<input id="depth" type="range" min="1" max="8" value="4">
+<label for="copies">Independent copies <output id="copyLabel" for="copies"></output></label>
+<input id="copies" type="range" min="1" max="24" value="1">
+<div class="formula" id="gain" aria-live="polite"></div>
+<p class="hint">The full ratio includes all spheres, regardless of how many rows are visible. The gain is measured in bits of log concentration.</p>
+</aside>
+<article class="panel">
+<div class="tag">Local calculation &nbsp; / &nbsp; Two fields</div>
+<h2>Where the Fourier mass goes</h2>
+<table><thead><tr><th>Sphere</th><th>Volume</th><th>Mass</th><th>Contribution</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Each contribution is eight times the squared mass divided by the sphere volume. This gives the ratio to the original concentration of 1/8.</p>
+<div class="values"><div><small>Forward ratio</small><b>167/240</b></div><div><small>Reverse ratio</small><b>240/167</b></div><div><small>Bits per copy</small><b>0.523186</b></div></div>
+<small id="tail"></small>
+</article>
+</section>
+<div class="strip"><p id="summary"></p></div>
+<footer><span>Arithmetic Tensor Geometry &nbsp; / &nbsp; Adèle classes</span><span>Note 32 &nbsp; · &nbsp; Pages 14, 18 and 21–22</span></footer>
+</main>
+<script>
+"use strict";
+const node=id=>document.getElementById(id),num=id=>Number(node(id).value);
+const show=(id,t)=>node(id).textContent=t;
+const range=n=>Array.from({length:n},(_,i)=>i);
+const summaries={
+ phase:"This operation leaves the entire first shell unchanged. Its probabilities outside the shell can depend on a phase that is invisible to the classical input law.",
+ balls:"Fourier duality makes the two candidate windows annihilators. Their volumes and the coprimality of the reduced numerator and denominator determine the two subgroups.",
+ sign:"The sign fixes every rotation-invariant amplitude but changes the averaged density of other inputs. The reverse gain grows exponentially on independent copies."
+};
+function tab(id){
+ for(const button of document.querySelectorAll("nav button")){
+   const target=button.getAttribute("aria-controls");
+   node(target).hidden=target!==id;
+   button.setAttribute("aria-pressed",String(id===target));
+ }
+ show("summary",summaries[id]);
+}
+for(const button of document.querySelectorAll("nav button")){
+ button.onclick=()=>tab(button.getAttribute("aria-controls"));
+}
+const rad=x=>x*Math.PI/180, pct=x=>(100*x).toFixed(1)+"%";
+function phase(){
+ const a=num("rotation"),t=num("angle"),s=Math.sin(rad(2*a));
+ const p=x=>(1-s*Math.cos(rad(x)))/2,x=p(t),y=1-x;
+ show("phaseVal",t+"°");show("rotVal",a+"°");
+ show("inside",pct(x));show("outside",pct(y));show("score",(x*x/8+y*y/24).toFixed(7));
+ show("headline",pct(x)+" reaches the 1/3 window");
+ for(const [name,v] of [["three",x],["five",y]]){
+   node(name).style.width=(100*v)+"%";show(name,v>=.22?pct(v):"");
+ }
+ show("swing",a===0||a===90?"The probability stays at 50% for all phases.":"Changing only the phase varies the probability from "+pct(p(0))+" to "+pct(p(180))+".");
+ const coord=u=>(58+u*1.14)+","+(151-131*p(u));
+ let graph='<svg viewBox="0 0 512 183" role="img" aria-label="Output probability by phase">';
+ for(const v of [0,.5,1]){
+   const h=151-131*v;
+   graph+='<path d="M58 '+h+' H469" stroke="#ccdedc"/><text x="49" y="'+(h+5)+'" text-anchor="end" fill="#476270">'+(100*v)+'%</text>';
+ }
+ for(const u of [0,90,180,270,360])graph+='<text x="'+(58+1.14*u)+'" y="174" text-anchor="middle" fill="#476270">'+u+'°</text>';
+ graph+='<polyline points="'+range(181).map(u=>coord(2*u)).join(" ")+'" stroke="#066860" stroke-width="3.3" fill="none"/>';
+ graph+='<circle cx="'+(58+t*1.14)+'" cy="'+(151-131*x)+'" r="7" stroke="white" stroke-width="2" fill="#a74420"/></svg>';
+ node("plot").innerHTML=graph;
+}
+function gcd(x,y){return y?gcd(y,x%y):x;}
+function balls(){
+ const i=num("numer"),j=num("denom"),s=num("fields"),g=gcd(i,j),a=i/g,b=j/g,m=a*b;
+ show("numVal",i);show("denVal",j);
+ show("reduced",i+"/"+j+" reduces to "+a+"/"+b+". The quotient has "+m+" residues in each field.");
+ show("quotient","Residues modulo "+m);
+ show("primary","Position subgroup · multiples of "+a);
+ show("reciprocal","Reciprocal subgroup · multiples of "+b);
+ for(const [id,k] of [["direct",a],["dual",b]]){
+   node(id).innerHTML=range(m).map(v=>'<span class="'+(v%k===0?"in":"")+'">'+v+'</span>').join("");
+ }
+ show("order",b**s);show("index",a**s);show("size",m**s);
+ show("explain","The only subgroup of order "+(b**s)+" in this quotient is the subgroup of multiples of "+a+". Its annihilator has order "+(a**s)+".");
+}
+function sign(){
+ const n=num("depth"),k=num("copies"),g=240/167;
+ show("depthLabel",n);show("copyLabel",k);
+ let text="";
+ for(let j=1;j<=n;j++){
+   const mass=j===1?"5/6":"1/"+(3**j),c=j===1?"25/36":"1/"+(9**(2*j-1));
+   text+="<tr><td>"+j+"</td><td>"+(8*9**(j-1))+"</td><td>"+mass+"</td><td>"+c+"</td></tr>";
+ }
+ node("rows").innerHTML=text+'<tr class="sum"><td>All</td><td>∞</td><td>1</td><td>167/240</td></tr>';
+ show("tail","Contribution after sphere "+n+" to the forward ratio is "+(1/(720*81**(n-1))).toExponential(6)+". Each later term is 1/81 of its predecessor.");
+ show("gain","Reverse factor for "+k+(k===1?" copy":" copies")+" is "+(g**k).toFixed(5)+"×, a gain of "+(k*Math.log2(g)).toFixed(4)+" bits.");
+}
+for(const [ids,fn] of [[["angle","rotation"],phase],[["numer","denom","fields"],balls],[["depth","copies"],sign]]){
+ for(const id of ids)node(id).oninput=fn;
+ fn();
+}
+for(const [button,id,v] of [["same","angle",0],["opposite","angle",180],["identity","rotation",0],["mix","rotation",45]]){
+ node(button).onclick=()=>{node(id).value=v;phase();};
+}
+node("invert").onclick=()=>{const x=num("denom");node("denom").value=num("numer");node("numer").value=x;balls();};
+node("reduce").onclick=()=>{node("numer").value=4;node("denom").value=6;balls();};
+tab("phase");
+</script>
+</body>
+</html>

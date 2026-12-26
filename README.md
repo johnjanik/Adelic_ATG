@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 31 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
+[Guide to all 32 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
 
 ## A three-prime experiment
 
@@ -71,6 +71,7 @@ flowchart TD
 | 29 | Determine when modular time forces locality of a reversible map on the data and Haar seeds. | [The full reversible graph](atg/graph/README.md) |
 | 30 | Recover the finite precision of auxiliary systems and test its preservation by changing the common origin of two inputs. | [Auxiliary precision](atg/filtration/README.md) |
 | 31 | Test whether Fourier symmetry forces common translation invariance and determine which rational windows recover every finite comparison. | [Fourier duality](atg/duality/README.md) |
+| 32 | Recover rational position windows from phase independence of output probabilities, while leaving arrows free to change. | [Rational windows](atg/windows/README.md) |
 
 ## How to apply the framework
 
@@ -100,7 +101,11 @@ For a reversible modular operation, one [common translation test](atg/filtration
 
 The [Fourier window experiment](atg/duality/duality.html) shows where the missing information lives. On the complete records, a window scaled by a reduced rational $a/b$ detects agreement modulo $b$. If the same Fourier implementation keeps such windows as position measurements, modular time recovers every level as soon as the denominators contain arbitrarily high powers of each prime. Requiring the implementation to preserve the full rational arrows even up to phases goes further and excludes every nontrivial randomized unit average.
 
-**Can the geometry select operations that preserve the position measurements beyond the first shell while still allowing nonlinear arithmetic averages?**
+[Note 32](atg/windows/atg-windows.pdf) shows that the same Fourier implementation fixes every rational position window if the joint output law of the real coordinates and the finite ATG size depends only on the input position density. It suffices to check that one concentration statistic ignores every change of input phase. This still allows the nonlinear sign at two.
+
+The condition concerns inputs anywhere in the ambient additive space. In the [phase experiment](atg/windows/windows.html) a Fourier-compatible operation acts as the identity on the original shell. Outside it, two packets have the same input position probabilities while the probability of the $1/3$ window moves from zero to one.
+
+**Can ATG’s original tensor comparisons require phase independence of the averaged output statistics on the ambient records?**
 
 ## Working with the notes
 

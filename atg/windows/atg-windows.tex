@@ -1,0 +1,672 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Rational windows without dilation arrows},pdfsubject={A one-sided comparison over integral changes of basis recovers position measurements}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}RATIONAL WINDOWS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Rational windows without dilation arrows}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tw}{\mathsf T}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PT}{\mathsf P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\Ak}{\mathbb A_{\mathbb Q}}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\OO}{\operatorname{O}}
+
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\zz}{\zeta}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\meas}{\lambda}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\idop}{\mathrm I}
+\newcommand{\Dden}{\mathscr D}
+\newcommand{\Uzero}{U_0}
+\newcommand{\ang}{\operatorname{av}}
+\heading{01}{Rational windows without dilation arrows}{NOTE 32 \quad / \quad ADELIC ATG}
+Can adelic geometry require a reversible implementation to preserve the position measurements of [31] while allowing it to change the rational shifts between them?
+
+\panel{\topic{Answer}Yes for an implementation that gives a well-defined classical output law for the real coordinates and the finite ATG size on the ambient records. Even the phase independence of one scalar statistic suffices. The trace, arithmetic state, modular arrows inside the first shell and Fourier symmetry alone leave this independence open. We give counterexamples to the unconditional implication.}
+
+\subh{A test with no list of windows}
+Let \(s\ge2\) be the number of fields, including the seeds. At the finite places average the position density of a wavefunction \(f\) over all changes of basis that cost zero in both directions. Call this average \(E_0|f|^2\). Form the concentration
+\[
+                     \cc(f)=\int (E_0|f|^2)^2 .
+\]
+Suppose that changing the complex phase of \(f\) point by point never changes \(\cc(Uf)\). Under the hypotheses on page 2, the very same \(U\) must then fix every rational position window. Equivalently it suffices to have
+\[
+             \cc(Uf)\le\cc(f)\quad\text{for every }f
+                         \text{ of finite concentration}.          \tag{1}
+\]
+The conclusion includes equality. The quantifier over ambient inputs matters. A probability law specified only on the original shell need not pass either test.
+
+\subh{Why the distinction matters}
+The fair sign at two survives (1). Preserving even the reciprocal-integer arrows from the shell up to phases would exclude it. The fair sign at three can fix every rotation-invariant wavefunction while increasing concentration by a factor \(240/167\) on a particular input.
+
+A separate result uses the resolution operator already present in the calibrated Dirac construction. Its replicated spectral projections suffice to recover the geometry on the shell but permit movement of position measurements outside it.
+
+{\small\color{teal}Pages 2--7 set up the theorem. For the shortest proof from classical output probabilities, continue with pages 13--14, using the first two steps of page 11. Pages 8--12 give the scalar criteria. Pages 15--22 give examples, limitations and the operational interpretation. Page 23 lists sources and checks.}
+
+\newpage
+\heading{02}{The ambient representation}{WHICH IMPLEMENTATION IS BEING TESTED?}
+Write \(F=\Zh,\ G=F^s,\ X=\AF^s\), with \(s\ge2\). Use self-dual additive Haar measure \(dx\) on \(X\), normalized by \(\vol(G)=1\). Put \(J=(1/2,1)\) and use the product representation
+\[
+  \HH=L^2(\R^s\times X,dr\,dx),\qquad
+  \Omega=J^s\times G,\qquad P=M_{\one_{\Omega}} .
+\]
+Here \(M\) denotes multiplication. The product Fourier transform \(\FF\) has real kernel \(e^{-2\pi i r\cdot u}\) and integral finite conductor. Thus \(G^\perp=G\). For \(q\in\Ql\), define
+\[
+  (D_q f)(r,x)=f(r/q,x/q),\qquad
+  P_q=M_{\one_{qJ^s\times qG}}=D_q P D_q^* .
+\]
+The product formula makes \(D_q\) unitary. \(P_q\) is a position measurement. \(D_qP\) also specifies how amplitudes travel from the shell to that measurement.
+
+\subh{Standing hypotheses}
+On \(\Omega\) use the algebra \(\N_s\) of [29, p.~5] generated by its diagonal and the simultaneous partial rational shifts. Equivalently this is the corresponding corner of the measured crossed product, with the graph labels retained. The trace integrates the diagonal against normalized \(dr\,dx\). The arithmetic state uses normalized \(\prod_i (dr_i/r_i)\,dx\).
+
+Let \(\alpha\) preserve both functionals as a normal automorphism. Its restriction to the diagonal is pullback by an invertible measured map \(C(r,x)=(\rho(r,x),Z(r,x))\), since that diagonal is the arithmetic centralizer. Assume that a unitary \(U\) on \(\HH\) commutes with \(\FF\), preserves \(P\), and implements this diagonal change on \(P\HH\). We do not prescribe phases on the modular arrows.
+
+\panel{\topic{Scope}The additive variables here are the complete records themselves, as in [31, pp.~5--15]. The measured extension of [20] puts its stabilized Fourier transform on a separate base. Its domain and modular symmetries by themselves do not impose (1) on this representation.}
+
+We give the proof for scalar wavefunctions. All conclusions about equality of maps and sets are modulo Haar null sets.
+
+\newpage
+\heading{03}{A scalar from zero-cost changes of basis}{AVERAGING THE POSITION DENSITY}
+Equip \(\Q_p^s\) with the maximum norm. The local gain for the test \(\diag(1,A)\), divided by the scalar price parameter, is
+\[
+                         \log\max(1,\norm A_p).
+\]
+Indeed the operator norm is the largest absolute value of an entry. Scaling by an entry of largest norm gives a contraction. A coordinate input and an output coordinate projection attain the matching lower bound by the local ATG rules of [2, p.~2]. Thus invertible \(A\) and its inverse both have zero price exactly when \(A\in\GL_s(\Z_p)\).
+
+\topic{The compact group}Take \(K=\GL_s(F)=\prod_p\GL_s(\Z_p)\) with Haar probability \(dk\). This is also the group of continuous additive automorphisms of \(G\). Such maps are \(F\)-linear by density of the integers, and preserve the prime factors by the idempotents of \(F\). The action on \(G\) extends by clearing denominators to all of \(X\). Keep the real variable visible.
+
+For a position density \(a\ge0\), write
+\[
+           E_0a(r,x)=\int_K a(r,kx)\dd k .
+\]
+This is the trace-preserving conditional expectation onto the invariant position algebra \(\Rad\). For \(f\in\HH\), Tonelli's theorem and Haar invariance give
+\[
+ \cc(f)=\int_{\R^s\times X}(E_0|f|^2)^2\dd r\dd x
+       =\int_K\int_{\R^s\times X}|f(r,x)|^2|f(r,kx)|^2\dd r\dd x\dd k .
+                                                                    \tag{2}
+\]
+This is an overlap of two densities. On continuous space its value need not be at most one.
+
+\panel{\topic{Asymptotic formulation}For \(N\) independent replicas use \(K^N\), one change of frame per complete record. The concentration of \(f^{\otimes N}\) is \(\cc(f)^N\). Thus for a fixed \(U\), allowing a factor \(e^{o(N)}\) on the right of (1) for tensor powers gives precisely (1), by taking roots.}
+
+This identity explains the relevance of an asymptotic comparison. The choice to test the averaged squared density of every ambient wavefunction does not follow from the local price calculation. The distinction will be witnessed on page 18.
+
+\newpage
+\heading{04}{The rational content of a record}{THE FINITE ORBITS AND THEIR HAAR VOLUMES}
+For \(x\in X\), put \(\nu_p(x)=\min_i v_p(x_i)\). Almost every record has a well-defined positive rational content
+\[
+                              c(x)=\prod_p p^{\nu_p(x)} .
+\]
+Indeed, on \(G\) the event \(\nu_p\ge1\) has probability \(p^{-s}\). The sum is finite for \(s\ge2\), so only finitely many occur almost surely. A zero local vector is also null. Now exhaust \(X\) by the countable family \(m^{-1}G\) and clear denominators.
+
+\topic{Content classes}Write \(\Sigma_c=\{x:c(x)=c\}\). On \(\Sigma_1\) every local vector has at least one unit entry. Elementary integral row operations take it to the first basis vector. Thus \(K\) acts transitively on \(\Sigma_1\), and on each \(\Sigma_c=c\Sigma_1\). The finite product formula and the Euler product give
+\[
+           w_c=\vol(\Sigma_c)=\frac{c^{-s}}{\zeta(s)},\qquad
+           \zeta(s)=\prod_p(1-p^{-s})^{-1}.                        \tag{3}
+\]
+In particular distinct positive rationals have distinct weights. This is the part of the proof that uses at least two fields. A single field has zero probability of being primitive at every prime.
+
+\subh{Decomposition by denominators}
+Let \(D_b^{\,f}\) denote the set of exact denominator \(b\), meaning that \(b\) is the least positive integer with \(bx\in G\). Then
+\[
+ D_b^{\,f}=\coprod_{\substack{a\ge1\\(a,b)=1}}\Sigma_{a/b},
+ \qquad n^{-1}G=\coprod_{b\mid n}D_b^{\,f},\qquad
+ \vol(D_b^{\,f})=b^s\prod_{p\mid b}(1-p^{-s}).
+\]
+The volume follows by summing (3) or counting primitive residue vectors modulo \(b\). At fixed \(b\) the weights decrease strictly with the allowed numerators.
+
+\panel{The invariant position algebra consists of functions of \(r,c(x)\). A rational ball is a union of content classes because \(x\in qG\) exactly when \(c(x)/q\) is a positive integer. Our task is to force the operation to preserve these projections without naming them in (1).}
+
+\newpage
+\heading{05}{A rigidity theorem for position measurements}{TWO WAYS TO TEST ONE IMPLEMENTATION}
+Let \(\M=L^\infty(\R^s\times X)\) denote the full position multiplication algebra. Its subalgebra \(\Rad\) consists of the positions invariant under \(K\). We keep the hypotheses on page 2 throughout.
+
+\panel{\topic{Theorem}The following statements about \(U\) are equivalent.
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item \(\cc(Uf)\le\cc(f)\) whenever \(\cc(f)<\infty\).
+\item \(\cc(Uf)=\cc(f)\) for every \(f\), allowing infinity.
+\item \(U^*\Rad U\subseteq\Rad\).
+\item There is a real coordinate permutation \(\sigma\) such that for all bounded measurable \(a\),
+\[
+             U M_{a(r,c(x))} U^*=M_{a(\sigma r,c(x))}.             \tag{4}
+\]
+\item \(\cc(Uf)\) depends only on \(|f|^2\) for all \(f\), allowing infinity.
+\item \(U^*\Rad U\subseteq\M\). Equivalently, the averaged output density \(E_0|Uf|^2\) depends only on the input density \(|f|^2\).
+\end{enumerate}
+In particular \(UP_qU^*=P_q\) for every positive rational \(q\).}
+
+Given (4), \(qJ^s\) is symmetric in its real coordinates and \(qG\) is a union of content classes. This proves the last assertion. Also (4) carries the averaged density to its real permutation, proving 2 and 3. Statement 2 gives 1 and 5. Statement 3 gives 6. These implications use no comparison between arrows.
+
+\subh{Two proofs with a common beginning}
+Pages 6--7 recover particular fixed vectors from the modular and Fourier assumptions alone. Pages 8--11 prove \(1\Rightarrow3\Rightarrow4\). This route uses a derivative, minimum concentration and unequal Haar masses.
+
+Pages 12--14 prove \(5\Rightarrow6\Rightarrow4\), including the probability interpretation of 6. This route uses phase changes and the annihilator of a subgroup. A useful feature of 6 is that the input can retain every finite direction. Only the output probabilities after averaging over the zero-cost changes of frame have to ignore input phases.
+
+\newpage
+\heading{06}{The real coordinates on the shell}{NORMALIZING THE IMPLEMENTATION}
+We include the needed rigidity argument from [31, p.~12]. The trace-preserving pullback on \(P\HH\) is unitary. Dividing \(U|_{P\HH}\) by this pullback leaves a multiplication operator, so
+\[
+                     (Uf)(Y)=v(Y)f(CY),\qquad |v|=1
+                       \quad (Y=(r,x)\in\Omega).
+\]
+On the shell the finite Fourier kernel equals one. Commutation with \(P\FF P\) gives, for \(Y'=(u,y)\),
+\[
+       v(Y)\overline{v(Y')}\,e^{-2\pi i\rho(Y)\cdot\rho(Y')}
+                             =e^{-2\pi i r\cdot u}.
+\]
+Taking the four pairings of two independent rows and two independent columns cancels the phases. Writing differences within each pair as \(\Delta\), this says
+\[
+       \Delta\rho_{\rm row}\cdot\Delta\rho_{\rm col}
+                   -\Delta r_{\rm row}\cdot\Delta u_{\rm col}\in\Z
+                                                         \quad\text{a.e.}
+\]
+
+\topic{Removing the integer}Restrict the columns to one positive-measure set where both \(u\) and \(\rho(Y')\) lie in respective boxes of side \(\eta<1/s\). The absolute value above is at most \(s\eta\), since row coordinates range in intervals of length \(1/2\). Select \(s\) typical pairs of such columns. Their output differences span \(\R^s\) almost surely by absolute continuity of the restricted output marginal. Fubini gives the identities for almost all rows simultaneously. Solving this linear system and fixing one row gives \(\rho(Y)=Ar+d\).
+
+This affine map takes the closed cube onto itself by equality of the supports of the two real marginals. Its action on vertices and edges gives a permutation with possible reflections around the midpoint in each coordinate. The arithmetic density relative to trace is proportional to \(\prod_i r_i^{-1}\). Varying one coordinate at a time rules out any reflection. Thus \(\rho=\sigma r\), and the kernel equation gives a constant phase \(v\).
+
+\panel{Compose \(U\) on the left with the inverse real permutation and inverse constant phase. Both commute with Fourier transform, preserve the windows and leave (1) and statements 3, 5 and 6 unchanged. The normalized \(U_0\) fixes the real variables on the shell and acts there by a measurable family of Haar-preserving label pullbacks. We restore \(\sigma\) at the end.}
+
+\newpage
+\heading{07}{What modular time gives for free}{VECTORS ON EVERY OUTER BALL}
+Write \(T_n=M_{\one_{\R^s\times n^{-1}G}}\) for \(n\ge1\). We first obtain fixed vectors supported there. At this step we use neither (1) nor normalization of the invariant algebra.
+
+\topic{Initial projections}For \(n\ge2\), the simultaneous shift \((n+1)/n\) has initial set
+\[
+                 B_n\times nG,\qquad B_n=(1/2,n/(n+1))^s .
+\]
+The modular eigencharacter of this shift is \(t\mapsto ((n+1)/n)^{-ist}\). The arithmetic density gives this factor on its graph. The Fourier coefficients of the crossed product show that the eigenspace consists exactly of diagonal multiples of this shift, since all simultaneous rational labels have different characters. Thus the supremum of the initial projections in the eigenspace is its full initial projection [29, p.~5]. A state-preserving automorphism fixes this supremum.
+
+The normalization on page 6 preserves each \(B_n\). Let \(B=(1/2,2/3)^s\), a common open subbox. It follows that for every \(f\) supported in \(B\),
+\[
+     U_0(f\otimes\one_{nG})=f\otimes\one_{nG}
+                    \quad(f\in L^2(B),\ n\ge1).                  \tag{5}
+\]
+For \(n=1\) this follows directly from the normalization. Although \(B\) is small, there is no demand for finer real localization as \(n\) grows.
+
+\subh{Transform the vectors}
+Since \(G\) is self-annihilating, \(\FF_f\one_{nG}=n^{-s}\one_{n^{-1}G}\). Commuting (5) with Fourier transformation therefore gives
+\[
+            U_0(\widehat f\otimes\one_{n^{-1}G})
+                                =\widehat f\otimes\one_{n^{-1}G}.
+\]
+Taking finite linear combinations over divisors gives the same identity for each \(\one_{D_b^{\,f}}\), by the partition on page 4.
+
+\panel{At this stage a whole family of fixed vectors is intrinsic. In particular one can take \(f\) smooth and compactly supported in \(B\). The problem is to pass from these particular vectors to every vector supported on their position sets.}
+
+\newpage
+\heading{08}{A derivative enlarges the fixed space}{USING THE COMPARISON IN ONE DIRECTION}
+Assume (1). Take a bounded fixed vector \(g\) of \(U_0\) in \(\HH\) with finite concentration. For any \(h\in\HH\) of finite concentration, differentiate (1) at \(g+th\) for real \(t\) at zero. The difference has a minimum zero there. Since
+\[
+      \left.\frac{d}{dt}\cc(g+th)\right|_{t=0}
+                  =4\operatorname{Re}\langle (E_0|g|^2)g,h\rangle ,
+\]
+testing \(h\) and \(ih\) and using density gives
+\[
+                   U_0\big((E_0|g|^2)g\big)=(E_0|g|^2)g .           \tag{6}
+\]
+The integrals in the quartic polynomial are finite by Cauchy--Schwarz for \(E_0\) followed by ordinary H\"older. The vector on the left is square integrable since \(g\) is bounded. Unitarity turns the adjoint fixed-vector identity into (6).
+
+\subh{Arbitrary real functions on each denominator}
+Choose \(0\le f\in C_c^\infty(B)\), positive on a ball, normalized to have integral one. Put \(z=\widehat f\). Then \(z(0)=1\), \(|z(u)|<1\) for \(u\ne0\) by strictness of the triangle inequality for nonconstant phases, and \(z\) is rapidly decreasing. Modulating \(f\) gives every translate \(z(\,\cdot-v)\).
+
+By page 7, \(z\otimes\one_{D_b^{\,f}}\) and all its real translates are fixed. These functions are invariant under \(K\), so (6) replaces \(z\) by \(|z|^2z\). Iteration gives all translates of
+\[
+                 z_j=|z|^{3^j-1}z,\qquad j\ge1 .
+\]
+The functions \(z_j/\int|z|^{3^j}\) form an approximate identity. Their absolute integrals equal one. Outside any neighborhood of zero their mass tends to zero by comparing the strict supremum there to a larger lower bound on a small ball at zero, using integrability of \(|z|\). Their phases approach one near zero uniformly in \(j\), so the integrals tend to one.
+
+\panel{Convolving a compactly supported continuous function with these kernels gives an \(L^2\) limit of linear combinations of translates, and converges to that function in \(L^2\). The fixed space is closed. Thus \(U_0\) fixes \(a\otimes\one_{D_b^{\,f}}\) for every \(a\in L^2(\R^s)\) and every \(b\).}
+
+\newpage
+\heading{09}{From fixed amplitudes to support projections}{A DISJOINTNESS ARGUMENT}
+For a measurable \(A\subset\R^s\) of positive finite volume and \(b\ge1\), let
+\[
+               S=A\times D_b^{\,f},\qquad g=\one_S .
+\]
+By page 8, \(U_0g=g\). If \(h\) vanishes on \(S\) and has finite concentration, then \(E_0|h|^2\) also vanishes there, since \(S\) is \(K\)-invariant. For any real \(t\) and phase \(\theta\),
+\[
+           \cc(g+t e^{i\theta}h)=\cc(g)+t^4\cc(h).
+\]
+
+\topic{Compare the outputs}Apply (1) and average in \(\theta\). Writing \(k=U_0h\), expansion of the square on the left gives
+\[
+\begin{split}
+  \int_0^{2\pi}\cc(g+t e^{i\theta} k)\frac{d\theta}{2\pi}
+   ={}&\cc(g)+t^4\cc(k)\\
+      &+2t^2\int \big(\one_S E_0|k|^2
+                            +|E_0(\overline g k)|^2\big).
+\end{split}                                                        \tag{7}
+\]
+Both quadratic contributions are nonnegative. Divide the inequality after cancellation by \(t^2\) and let \(t\) tend to zero. We get
+\[
+                    \int_S |U_0 h|^2=0 .
+\]
+Bounded finite-support approximants off \(S\) give the same conclusion for every \(h\) supported off \(S\), by \(L^2\) continuity.
+
+\subh{Get the other direction without an inverse test}
+Partition the complement of \(S\) into countably many sets of the same form, cutting the real directions into finite boxes if necessary. A function supported on \(S\) vanishes on every one of those sets, so its image does also. Consequently \(U_0\) commutes with \(M_{\one_S}\).
+
+\panel{We now have every measurable real cut and each exact denominator projection. In particular \(U_0\) fixes all outer balls \(n^{-1}G\) as measurements. Combined with the real cuts, this already suffices for the transverse conclusion of [31]. To fix \(qG\) for arbitrary numerators we still have to distinguish the different contents within each denominator.}
+
+\newpage
+\heading{10}{The minimizers rule out mixing}{A SINGLE INCLUSION OF OBSERVABLE ALGEBRAS}
+Fix \(S=A\times D_b^{\,f}\) as on page 9. For \(f\) supported there, Cauchy--Schwarz gives
+\[
+              \cc(f)\ge\frac{\norm f_2^4}{\vol(S)} .
+\]
+Equality holds precisely when \(E_0|f|^2\) is constant on \(S\). By unitarity, support preservation and (1), \(U_0\) takes every minimizer to a minimizer of the same norm. In particular
+\[
+    E_0|f|^2=\one_S\quad\Longrightarrow\quad E_0|U_0f|^2=\one_S.    \tag{8}
+\]
+
+\topic{Use every orientation in each fiber}Write
+\[
+ L^2(S)= L^2\left(A,dr\,;\,\bigoplus_{c=a/b,\,(a,b)=1}H_c\right),
+                \qquad H_c=L^2(\Sigma_c,dx).
+\]
+A minimizer in (8) has components of norm \(\sqrt{w_c}\) at almost every \(r\in A\), since averaging on an orbit uses its normalized measure. These directions in \(H_c\) can be chosen independently.
+
+Take a content \(d\) of denominator \(b\). Set \(E_d=M_{\one_{\Sigma_d}}\) on the finite variables. By page 9, \(U_0^*E_dU_0\) is decomposable over \(r\), since it commutes with the real multiplication algebra. Write its restriction at \(r\) as \(L(r)\). For any constant choice \(v=(\sqrt{w_c}\,v_c)_c\), \(\norm{v_c}=1\), equation (8) gives
+\[
+                           \langle v,L(r)v\rangle=w_d .             \tag{9}
+\]
+Use a countable dense set of choices and continuity to obtain this simultaneously for every choice at almost every \(r\). The sum of the weights is finite.
+
+Vary two phases independently in (9) and extract their mixed coefficient. Every off-diagonal block of \(L(r)\) is zero. Varying a single unit vector then gives constant quadratic form on its unit sphere. Polarization makes each diagonal block scalar. Since \(L(r)\) is a projection these scalars are zero or one.
+
+\panel{Hence \(U_0^* E_d U_0\in\Rad\). Real projections and the countable content partition generate \(\Rad\). This proves \(1\Rightarrow3\), including the original real permutation.}
+
+\newpage
+\heading{11}{Why every content stays fixed}{TRACE WEIGHTS FROM THE FIXED VECTORS}
+Now assume just \(U^*\Rad U\subseteq\Rad\) and the page 2 hypotheses. Use \(U_0\) and page 7 directly. This proof requires no concentration inequality and no differentiability.
+
+\topic{Recover all denominators}For each \(b\), take
+\[
+                 g_b=\widehat f\otimes\one_{D_b^{\,f}}
+\]
+with \(f\) the indicator of a smaller open rectangle in \(B\). Its transform is a product of phased sinc functions, nonzero almost everywhere. The vector \(g_b\) is fixed. Denote its support projection by \(Q_b\). Since \(U_0^*Q_bU_0\) is a multiplication projection fixing \(g_b\), it dominates \(Q_b\). Both families of projections sum to the identity, forcing equality term by term.
+
+\topic{Recover the real variables}Translate \(f\) within \(B\) by a small vector \(t\). This shows that \(\chi_t(r)g_b\) is also fixed, where \(\chi_t(r)=e^{-2\pi i t\cdot r}\). Thus \(U_0^*M_{\chi_t}U_0\) is multiplication and agrees with \(M_{\chi_t}\) on every \(g_b\). Their supports cover the space. These characters generate the real multiplication algebra, so \(U_0\) commutes with it.
+
+\subh{Separate the contents by their masses}
+On denominator \(b\), write \(c=a/b\) in lowest terms. Each \(U_0^*E_d U_0\), for \(d\) of this denominator, consists at each real point of some collection of the input classes \(\Sigma_c\). These collections partition the classes. Testing against \(g_b\) restricted to arbitrary real subsets yields
+\[
+                   \sum_{c\text{ assigned to }d\text{ at }r}w_c
+                                     =w_d\quad\text{a.e.}
+\]
+Indeed \(|\widehat f|^2\) cancels because it is positive almost everywhere.
+
+The largest mass \(w_{1/b}\) can only be assigned to itself. There is no room left for any other class there. Remove it and repeat with the next largest mass. Listing the allowed positive numerators in increasing order exhausts all classes. Thus \(U_0\) fixes every \(E_d\) and (4) follows. \markend
+
+\panel{If the inclusion has the other direction, apply the same argument to the adjoint. The adjoint fixes the same normalized vectors. No permutation of the prime labels or normalization of the Haar weights was put into the conclusion.}
+
+\newpage
+\heading{12}{When a probability law is well defined}{A SECOND ROUTE USING PHASES}
+Two scalar wavefunctions with the same position density differ by multiplication by a measurable phase. For \(A\in\Rad\) the expectation \(\langle Uf,A\,Uf\rangle\) depends only on \(|f|^2\) exactly when \(U^*AU\) commutes with every phase multiplier. Indeed equality of quadratic forms for every input gives equality of the conjugated operators by polarization. Multipliers are maximal abelian. Testing all \(A\in\Rad\) gives precisely the equivalence in statement 6.
+
+\panel{\topic{A weaker-looking test}Suppose only that \(\cc(Uf)\) is unchanged by rephasing \(f\). This does not compare input and output concentrations. Yet this one scalar condition already forces the full probability statement 6.}
+
+\topic{Proof}For bounded real \(\varphi\) set \(V_t=UM_{\exp(it\varphi)}U^*\). Each \(V_t\) preserves \(\cc\) exactly. For \(f,h\) of finite concentration, let \(a=E_0|f|^2\), \(b=E_0|h|^2\) and \(d=E_0(\overline f h)\). Then
+\[
+ \cc(f+h)+\cc(f-h)-2\cc(f)-2\cc(h)
+                 =4\int ab+8\int(\operatorname{Re}d)^2 .          \tag{10}
+\]
+This vanishes exactly when \(a,b\) have disjoint supports, since \(|d|^2\le ab\). Thus \(V_t\) preserves disjointness of the smallest invariant position sets supporting the two vectors.
+
+For any projection \(Q\in\Rad\), take countable dense families of finite-concentration vectors in \(Q\HH\) and \((1-Q)\HH\). Such families exist by truncation on finite-volume invariant sets. The unions of the invariant supports of their respective images are disjoint. As the two images span \(\HH\), they fill the two corresponding support spaces. It follows that \(V_t Q V_t^*\) is a projection of \(\Rad\).
+
+The path is norm continuous. Distinct projections in an abelian algebra have norm distance one, so it is constant. Consequently \(V_t\) commutes with every \(Q\). Conjugate back by \(U\) and use all bounded phase arguments. This proves \(U^*\Rad U\subseteq\M\). \markend
+
+The comparison here is operational. An implementation that gives well-defined averaged probabilities for every classical input density, independent of the chosen complex amplitudes, automatically passes it.
+
+\newpage
+\heading{13}{From phases to finite position sets}{REMOVING THE REAL VARIABLE}
+Assume only \(U^*\Rad U\subseteq\M\), with the page 2 hypotheses. The first two arguments of page 11 apply unchanged. They used only that the conjugates were multiplication operators. Thus the normalized \(U_0\) commutes with each exact denominator projection and every real multiplier. No scalar contraction is used.
+
+\topic{The same finite unitary at every real point}Write \(U_0\) as a measurable family of finite unitaries \(W_r\) over \(r\). Commutation with Fourier gives
+\[
+                   W_r\FF_f=\FF_f W_u
+                           \quad\text{for almost every }(r,u).
+\]
+To see this, pair against a countable dense set of finite test vectors and restrict the real input and output to bounded boxes. The two scalar kernels agree by uniqueness of square integrable kernels there. The common exponential factor \(e^{-2\pi i r\cdot u}\) never vanishes. Exhausting the boxes and applying Fubini gives \(W_r=W\) almost everywhere for a fixed unitary \(W\) commuting with \(\FF_f\).
+
+By page 7, \(W\) fixes each \(\one_{n^{-1}G}\). It commutes with their multiplication projections by the denominator result. Fourier transformation also gives \(W\one_{nG}=\one_{nG}\).
+
+\subh{Where can one rational ball go?}
+Fix \(q=a/b\) in lowest terms. Write
+\[
+  W^*M_{\one_{qG}}W=M_{\one_{B}},\qquad
+  W^*M_{\one_{q^{-1}G}}W=M_{\one_{B'}} .
+\]
+These are position projections by statement 6. Since \(qG\subseteq b^{-1}G\) and \(q^{-1}G\subseteq a^{-1}G\), we have
+\[
+            B\subseteq b^{-1}G,\quad B'\subseteq a^{-1}G,\qquad
+            W^*\one_{qG}=\one_B,\quad W^*\one_{q^{-1}G}=\one_{B'} .
+\]
+The vector identities follow by applying the projections to the respective fixed outer indicators.
+
+\panel{Unitarity and Fourier commutation now give
+\[
+           \vol(B)=q^{-s},\quad \vol(B')=q^s,\qquad
+                  \FF_f\one_B=q^{-s}\one_{B'}.                     \tag{11}
+\]
+The candidate sets may so far have arbitrary angular shapes. The reciprocal identity eliminates this freedom.}
+
+\newpage
+\heading{14}{The reciprocal windows determine each other}{AN EQUALITY CASE AND THE CHINESE REMAINDER THEOREM}
+Consider (11). For almost every \(\xi\in B'\), the integral of the character at \(\xi\) over \(B\) equals the full volume of \(B\). Since its values have modulus one, that character equals one almost everywhere on \(B\). In particular the phase in this assertion is fixed.
+
+\topic{Recover a subgroup}Let
+\[
+             H=\{\xi\in X:\chi_\xi(x)=1\text{ for a.e. }x\in B\}.
+\]
+This is a closed subgroup by continuity of the Fourier transform of \(\one_B\), and \(B'\subseteq H\) modulo null sets. Positive measure makes \(H\) open. Intersect the conull sets of \(B\) for a countable dense subset of \(H\) and use continuity in \(\xi\). This gives \(B\subseteq H^\perp\) almost everywhere.
+
+The annihilator of the open subgroup is compact. It too has positive measure and hence is open. For clarity, any measurable subgroup of positive Haar measure contains a neighborhood of zero, by continuity at zero of the overlap of a finite positive-measure subset with its translates. Duality now makes \(H\) compact open. The product of its volume and that of its annihilator is one. In (11) the two lower bounds already multiply to one, so
+\[
+                             B=H^\perp,\qquad B'=H .
+\]
+
+\topic{Recover the numerator}Since \(B'\subseteq a^{-1}G\), taking annihilators gives \(aG\subseteq B\). Work in the finite quotient
+\[
+           aG\subseteq B\subseteq b^{-1}G,\qquad
+         b^{-1}G/aG\simeq(\Z/ab\Z)^s,\qquad
+                      [B:aG]=b^s .
+\]
+The order of the component modulo \(a\) is coprime to \(b\). Any subgroup of order \(b^s\) therefore projects trivially there and fills the component modulo \(b\). The unique possibility is \(B=qG\). This proves the desired rigidity for every rational ball.
+
+\panel{The balls \(p^jG\) alone would restrict the other primes to be integral. To recover the unrestricted event \(\nu_p\ge j\), take the union of \((p^j/m)G\) over positive \(m\) coprime to \(p\). These events determine the content, so \(W\) fixes all its projections. Restoring the real permutation proves (4).\markend}
+
+\newpage
+\heading{15}{From windows to the output metric}{THE CONSEQUENCES INSIDE THE SHELL}
+The projections \(T_n\) from page 7 fix only finite variables, with no real cutoff. Since \(U_0\) commutes with \(T_n\) and \(\FF\), on \(P\HH\) it commutes with
+\[
+   P\FF^* T_n \FF P = 1\otimes \mathbb E_n,\qquad
+   (\mathbb E_n h)(x)=\int_{nG}h(x+t)\frac{dt}{\vol(nG)} .
+\]
+This is the orthogonal projection onto the functions of residues modulo \(n\) in the finite variables. At almost every real point the label pullback therefore permutes these \(n^s\) equal-measure cells. This still permits an apparent dependence on the real point.
+
+\topic{Remove the real dependence}For any multiple \(m\) of \(n\), the modular source on \(B_m\times mG\) and the fixed real coordinates give \(Z(r,mG)\subseteq mG\) there, in the measured sense. Thus the permutation modulo \(n\) fixes zero on every \(B_m\), since \(mG\) has positive mass. This observation alone leaves other residue classes to determine.
+
+By the theorem, the pullback already preserves agreement of residues at each fixed \(r\). To compare different real points, use the full \(P_{1/n}\), which is also fixed. The kernel of \(P\FF^*P_{1/n}\FF P\) is a nonvanishing archimedean factor times \(\one_{x-y\in nG}\) up to normalization [31, p.~6]. Its real factor is unchanged since \(U_0\) fixes \(r\). Comparing kernels gives
+\[
+       Z(r,x)\equiv Z(u,y)\pmod{nG}
+                \quad\Longleftrightarrow\quad x\equiv y\pmod{nG}
+\]
+for almost every independent pair. Hence the permutation at each modulus is fixed across the real points.
+
+\panel{By inverse limits \(Z(r,x)=\Phi(x)\) for a homeomorphism preserving every congruence in both directions. The modular shifts give \(\Phi(cx)=c\Phi(x)\) for \(c\in F\) by [29, p.~6]. The prime idempotents give locality. The ATG transverse distance, its integer dilations and their common translation symmetries follow.}
+
+For closed unit-subgroup averages with finitely many Haar seeds, [29, p.~10] then gives independence across primes, the original Haar probability rings and vanishing dilation slopes.
+
+\newpage
+\heading{16}{Why this leaves the arrows free}{A NONLINEAR OPERATION THAT SATISFIES THE COMPARISON}
+Use three fields at two, with data \(y\), Haar seeds \(z_1,z_2\) and \(v=v_2\). Leave the seeds and all odd primes unchanged. For nonzero \(y\) put \(n=v(y)\) and send \(y\) to \((-1)^e y\), where
+\[
+ e=\begin{cases}
+       [z_1/y]_2 & n\le\min_i v(z_i),\\
+       \lfloor [z_j/z_i]_4/2\rfloor
+                          & t=v(z_i)=\min_i v(z_i)< n .
+    \end{cases}
+\]
+Here \([\,\cdot\,]_m\) is the least residue, \(i\) is the first minimizing seed index and \(j\) is the other. Zero data stay zero. This is [31, p.~14]. The first branch takes a fair low bit. In the second the other ratio is Haar on \(\Z_2\) or \(2\Z_2\) given the pivot, and its second bit is fair.
+
+The map is homogeneous. If the minimum difference valuation between two tuples is \(d\), then \(n\ge d\) leaves both data unchanged modulo \(2^{d+1}\). Otherwise the branch is unchanged and the ratios agree to at least \(d-n\) digits in the first case and \(d-t\ge2\) in the second. Thus it is an isometry, with bijective finite reductions.
+
+\topic{An extension preserving all content measurements}For any homogeneous label isometry use the local extension of [31, p.~10]. Write \(L=L^2(\Z_p^s)\), \(L_0=L\ominus\C\one_{\Z_p^s}\). For local pullback \(V\), put \(V\) on \(L_0\), \(\FF_p V\FF_p^*\) on \(\FF_p L_0\), and identity elsewhere. These subspaces are orthogonal. Reflection commutes with \(V\), so the extension commutes with Fourier. It fixes the inner balls by distance to zero. On the Fourier subspace the outer balls correspond to residue averaging, which commutes with \(V\). It fixes the reference vector. Take the restricted product over primes and identity on the real variables.
+
+This extension fixes the entire invariant algebra, hence satisfies (1). Yet it cannot preserve all \(D_{1/m}P\) even up to source phases. In that case comparing \(P\FF D_{1/m}P\) kernels forces the permutations to preserve the dot product modulo \(m\), after cancelling the phase using the zero class [31, pp.~13, 15]. By nondegeneracy they are linear. Fixing zero data for every seed then precludes any random data output. The fair sign therefore separates the two requirements.
+
+\newpage
+\heading{17}{Even all invariant vectors are insufficient}{AN OBSTRUCTION AT THREE}
+Take two fields. At three, for nonzero \(y,z\) set
+\[
+ \lambda(y,z)=\ac(z)/\ac(y),\qquad
+      \Phi_3(y,z)=(\lambda y,\lambda z),
+ \quad \ac(y)=3^{-v_3(y)}y\bmod3\in\{1,-1\}.
+\]
+Fix the axes and use the identity elsewhere. The common scaling cancels in the ratio. Each sign piece is invariant under multiplication by its chosen unit. Hence this is a Haar-preserving involution commuting with simultaneous shifts, preserving the two functionals and all individual valuations [29, p.~15]. The measured height implementation of [31, p.~4] commutes with the stabilized base Fourier action.
+
+\subh{A separate Fourier extension on the records}
+Apply the two-subspace construction of page 16 at three. The involution commutes with reflection and fixes constants, so the result \(U\) is a Fourier-commuting unitary involution. No isometry is needed for these facts. On \(L_0\) it fixes every rotation-invariant vector since the common valuation is unchanged. On \(\FF_3 L_0\) it also fixes those vectors since Fourier transformation intertwines integral changes of frame with their inverse transposes. The orthogonal projections onto these subspaces preserve rotation invariance. Thus \(U\) fixes the entire subspace of \(K\)-invariant functions, including the vectors on page 7.
+
+\topic{Failure at the first ternary residue}Translate both inputs by one in their seed at three. Here are the output residues modulo three.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+ \toprule
+ \text{Inputs}&\text{Outputs}&\text{Agreement}\\
+ \midrule
+ (1,3),\ (1,6)&(1,0),\ (2,0)&\text{No}\\
+ (1,4),\ (1,7)&(1,1),\ (1,1)&\text{Yes}\\
+ \bottomrule
+\end{array}
+\]
+The calculation persists on cylinders modulo nine. With matching binary residues it also changes the transverse distance. Thus the extension cannot satisfy (1).
+
+\panel{A function constant on each content class records one direction in each corresponding \(L^2\) space. Fixing those directions still permits other directions to move between the classes. The comparison of densities on page 3 sees such movement.}
+
+\newpage
+\heading{18}{An exact cost for the failure}{A WAVE WHOSE CONCENTRATION INCREASES}
+Work locally at three with the involution of page 17. Write \(\omega=e^{2\pi i/3}\) and \(g(y,z)=\omega^{[y]_3}\) on \(\Z_3^2\), extended by zero. Its integral is zero. The vector \(f=\FF_3g\) is supported on one unit-volume coset in the first outer sphere \(S_1\), where
+\[
+   S_j=3^{-j}\Z_3^2\setminus 3^{1-j}\Z_3^2,\qquad
+                         \vol(S_j)=8\cdot9^{j-1}\quad(j\ge1).
+\]
+Consequently \(\cc(f)=1/8\) in the finite local calculation. The image \(Uf\) is the Fourier transform of the sign pullback \(Vg\). Almost everywhere on \(\Z_3^2\),
+\[
+      Vg(y,z)=\one_{3\Z_3}(y)+\one_{\Z_3^\times}(y)\omega^{\ac(z)} .
+\]
+
+\topic{Compute its spectral mass}Write \(m_j=\int_{S_j}|Uf|^2\). By Plancherel, \(\sum_{i=1}^j m_i\) is the squared norm of the average of \(Vg\) on residue classes modulo \(3^j\). The constant mode vanishes. For \(j\ge1\) the only uncertainty is at unit data and seed divisible by \(3^j\), an event of probability \((2/3)3^{-j}\). There the conditional mean of \(\omega^{\ac(z)}\) equals \(-1/2\), losing \(3/4\) of the squared norm. Thus
+\[
+    \sum_{i=1}^j m_i=1-\tfrac12\,3^{-j},\qquad
+                  m_1=\tfrac56,\quad m_j=3^{-j}\quad(j\ge2).
+\]
+Frame averaging makes the density constant on each sphere. The exact ratio is
+\[
+  \frac{\cc(Uf)}{\cc(f)}
+     =\frac{25}{36}+\sum_{j\ge2}\frac{3^{-2j}}{9^{j-1}}
+     =\frac{25}{36}+\frac1{720}=\frac{167}{240}.
+\]
+\panel{Use \(Uf\) as input. Since \(U^2=1\), the concentration increases by \(240/167\), or about \(0.5232\) bits on a logarithmic scale. The factor on \(N\) independent copies is \((240/167)^N\). No subexponential allowance can absorb it.}
+
+Tensor with the integral indicators at the other primes and a normalized real function of finite fourth moment. The other factors cancel from the ratio. This is an ambient input, outside the shell on which the original law was specified.
+
+\newpage
+\heading{19}{What the original resolution operator sees}{A SECOND ROUTE TO THE SHELL GEOMETRY}
+In the calibrated Dirac construction [6, pp.~7, 12], the first spin component of an unreflected geometric block at \(i=1\) is \(N+T_{\A}/4096\). The term involving the displacement vanishes, and the translation conjugation is the identity on that component. The resolution \(T_{\A}\) has nested spectral cuts
+\[
+ A_j=R_j\otimes Q_j,\qquad
+ L_j=2^{4^j},\qquad m_j=\lcm(1,\ldots,L_{2j})^3\quad(j\ge1).
+\]
+Here \(R_j\) selects real step functions of mesh \(1/L_j\) on \([-L_j,L_j)\). \(Q_j\) selects functions supported on \(m_j^{-1}F\) constant on cosets of \(m_jF\). It is Fourier invariant, since its two finite subgroups are mutual annihilators. For \(s\) records use the spectral cuts \(\mathcal A_j=A_j^{\otimes s}\) of the maximum of the \(s\) resolutions.
+
+\panel{\topic{Resolution criterion}If the same \(U\) normalizes the abelian algebra generated by the \(\mathcal A_j\), then its label action on the shell is a fixed homogeneous transverse isometry. We do not require (1) for this implication.}
+
+\topic{Proof}The rank of \(\mathcal A_j\) is \((2 L_j^2 m_j^2)^s\). These ranks more than double, so the successive nonzero differences have distinct finite ranks. They exhaust the identity. Conjugation must fix these atoms and each \(\mathcal A_j\). The normalization on page 6 retains this property.
+
+Commute \(U_0\) through \(P\FF^*\mathcal A_j\FF P\). Its kernel is a real-variable factor times \(m_j^s\one_{x-y\in m_jG}\). Indeed \(Q_j\) commutes with Fourier and compresses on \(F\) to averaging on residues. The real factor is the kernel of the compressed product of \(\FF_\infty^*R_j\FF_\infty\). It is real analytic, being a finite sum of products of interval transforms. It is nonzero near the origin before restriction, so its zero set has measure zero on the shell too.
+
+Comparison of kernels as on page 15 gives fixed permutations at every \(m_j\). These moduli are cofinal for divisibility. The limit and the argument for skipped digits on page 20 finish the proof.
+
+\newpage
+\heading{20}{Why sparse resolutions suffice}{WHAT IS SPECIFIC TO THE CHOSEN REPRESENTATION}
+The nested permutations at the preceding moduli respect reduction, since each input class has positive mass. They give a homeomorphism \(\Phi\) on the inverse limit \(G\). It agrees with the given label map almost everywhere.
+
+\topic{Homogeneity before recovering the skipped digits}The simultaneous shift of reduced ratio \(a/b\in(1/2,2)\) is carried to that shift times a diagonal phase. Its action on diagonal functions cancels the phase. The domain has a positive-volume real box times \(bG\). As in [29, p.~6], testing label functions gives
+\[
+                         b\Phi(aw)=a\Phi(bw)
+\]
+first almost everywhere and then everywhere by continuity. Apply this successively at \(a/b=(j+1)/j\) for \(j\ge2\). Cancellation gives \(2\Phi(jw)=j\Phi(2w)\) for all \(j\ge2\). Taking \(j=1+n!\to1\) in \(F\), then using integer density, gives \(\Phi(cw)=c\Phi(w)\) for \(c\in F\). This step only needs continuity of the recovered map.
+
+Prime idempotents show that each output prime uses only its own input. To recover agreement modulo \(p^h\), choose \(m_j\) with \(l=v_p(m_j)\ge h\). Set all other coordinates to zero and multiply both local inputs by \(p^{l-h}\). They now agree modulo \(m_j\). Cancel the same factor on the outputs by homogeneity. The inverse satisfies the same argument, giving the isometry in both directions. \markend
+
+\subh{What this does and does not require}
+Every homogeneous isometry obtained this way admits a Fourier extension preserving the resolution cuts. Indeed the construction on page 16 fixes the finite outer support and its Fourier conjugate, whose product gives \(Q_j^{\otimes s}\). The identity on real variables, or a real permutation, respects the replicated real mesh. That extension also satisfies (1).
+
+\panel{The resolution operator occurs in an actual block of the calibrated \(D\). Having the same implementation act on this block of all records, with its joint resolution algebra preserved, is a compatibility assumption. The independent coefficient action in [20] does not identify the record Hilbert space with those base blocks.}
+
+Even when this assumption holds, the specific extension handed to us need not preserve the windows outside the shell. The following example makes this freedom explicit.
+
+\newpage
+\heading{21}{Two implementations of the identity}{THE JOINT RESOLUTION CAN MISS AN AMBIENT ROTATION}
+Use \(s\ge2\). For \(p=3,5\), put \(a_p=e_1/p\) and \(b_p=e_2/p\) in the finite adeles, with only their \(p\)-components nonzero. Take the unit packet
+\[
+   v_p(x)=\one_{a_p+G}(x)\,\chi_{b_p}(x),
+\]
+where \(\chi_{b_p}\) denotes a finite additive character. Its Fourier orbit \(v_{p,j}=\FF_f^jv_p\), \(0\le j<4\), has position supports the four distinct cosets with centers \(a_p,\pm b_p,-a_p\), in an order set by convention. All eight packets over the two primes are orthonormal and supported outside \(G\).
+
+On each pair \(v_{3,j},v_{5,j}\) apply the same real rotation through \(\pi/4\). Act identically on the orthogonal complement and on real variables. This unitary commutes with Fourier, since the fourth Fourier power is the identity. It is the identity on \(P\HH\), so all first-shell hypotheses hold with \(\alpha=\id\).
+
+\begin{center}
+ \includegraphics[width=\linewidth]{sources.pdf}
+\end{center}
+{\small\color{teal}\textbf{Figure 1.} Both rows belong to the first finite resolution. The position window at \(1/3\) selects only the upper row. The rotation mixes each column.}
+
+All eight packets belong to every \(Q_j^{\otimes s}\). Indeed \(3,5\mid m_1\), which ensures both support in \(m_1^{-1}G\) and constancy on \(m_1G\)-cosets. Thus this unitary commutes with every \(\mathcal A_j\).
+
+But multiplication by \(\one_{3^{-1}G}\) is \(\diag(1,0)\) on each pair. Its conjugate has off-diagonal entries of magnitude \(1/2\) between disjoint position supports. Restrict the real variable to \(J^s/3\) to see this for \(P_{1/3}\) itself. A multiplier cannot have such an entry. Even commutation with the integral characters fails, since these distinguish the two cosets.
+
+\newpage
+\heading{22}{What the extra input means}{A CLASSICAL PROBABILITY LAW ON THE AMBIENT RECORDS}
+The finite part of the logarithmic height of an adelic coefficient vector is, almost everywhere,
+\[
+      H_f(x)=\sum_p\log\norm{x_p}_{p,\max}
+                            =-\log c(x).
+\]
+The finite norm convention is the one used in [20, p.~17]. Here the vector is adelic, and finiteness of the sum follows from page 4. The full vector height would add \(\log\norm{r}_2\). Observing the real vector together with either height generates precisely \(\Rad\). This uses the signed logarithms of the maximum norms. Replacing them by their positive parts would retain only the denominator.
+
+\topic{What follows without naming a window}Suppose the operation on ambient records has a classical input given by its position probability density. For each such input it is to predict the joint distribution of the real coordinates and the finite height. Consistency of that prediction across all amplitudes representing the same density is statement 6 on page 5. Equivalently, pulling back those observables by the unitary gives a normal unital map into the input position algebra. The theorem forces each rational window and allows nonlinear lifts. This reasoning does not require assigning an output to a single dilation arrow.
+
+\subh{A direct witness of the missing assumption}
+For the unitary on page 21, take the input
+\[
+             f_\theta=(v_{3,0}+e^{i\theta}v_{5,0})/\sqrt2
+\]
+with a common normalized real factor. Its position density is independent of \(\theta\) because the packets have disjoint supports. After rotation, the probability of the finite ball \(3^{-1}G\) is \((1-\cos\theta)/2\), ranging from zero to one. With a real factor of fourth moment one, at the two endpoints the concentrations are \(1/(5^s-1)\) and \(1/(3^s-1)\). Each packet averages uniformly on its local outer sphere and has integral unit density at the other primes.
+
+\panel{The extra condition is automatic if classical output probabilities for these observables are already required on all ambient inputs. Existing first-shell data do not impose that requirement. The open issue is whether ATG can justify testing all these ambient inputs starting only with its original local tensor comparisons.}
+
+\newpage
+\heading{23}{Reproducing the calculations}{EXPERIMENTS, CHECKS AND SOURCES}
+Open \texttt{windows.html} locally. Change the relative phase of two packets with identical input densities across trials. Compare a reciprocal pair of rational windows in a finite quotient, then inspect the concentration of the ternary sign across successive outer spheres.
+
+The calculator and finite tests use Python 3.10 or later and the standard library. From this note's directory run
+{\small\begin{verbatim}
+python3 windows.py phase 45 0
+python3 windows.py phase 45 180
+python3 windows.py ball 2 3 2
+python3 windows.py ball 6 35 3
+python3 windows.py sign 4
+python3 check_windows.py
+\end{verbatim}}
+
+\topic{Phase}The two angles in degrees specify the rotation of page 21 and the relative phase of page 22. The two equally weighted packets occupy distinct position cosets. The readout gives output probabilities and concentration for two fields.
+
+\topic{Ball}The three arguments give the numerator, denominator and number of fields. The calculation reduces the fraction, passes to the finite quotient on page 14 and gives the order, index and subgroup generators. The two orders correspond to the pair of reciprocal windows in their respective quotients.
+
+\topic{Sign}The argument is a positive number of outer spheres. Compare their contributions with the full geometric tail on page 18. The gain for the reverse input is exact.
+
+\subh{What is checked}
+The checks use finite subgroups, character sums, Haar weights, angular rotations and finite packet models. They test identities and examples. The arguments about normalizers, disintegration and all wavefunctions require the proofs in the manuscript. These proofs have not been independently peer reviewed.
+
+\subh{Sources}
+{\small
+\textbf{Earlier Adelic ATG notes.} [2, p.~2] derives local gain. [6, pp.~7, 12] gives the calibrated resolution blocks. [20, pp.~12--17, 22] distinguishes the coefficient and base actions and records the height convention. [29, pp.~5--6, 10--15] gives the simultaneous modular algebra, homogeneity and sampling. [30, pp.~7--9] gives the translation criterion. [31, pp.~3--15] gives the additive record representation, real rigidity, extensions and the obstruction for full arrows.
+
+\textbf{Standard inputs.} We use Haar measure, Pontryagin duality, Plancherel, the direct integral description of operators commuting with multiplication, and the Chinese remainder theorem. The concentration and phase arguments are proved here.}
+\end{document}

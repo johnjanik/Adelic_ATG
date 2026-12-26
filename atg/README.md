@@ -61,6 +61,8 @@ The thirtieth note, [Arithmetic precision for auxiliary systems](filtration/atg-
 
 The thirty-first note, [Fourier duality and common translations](duality/atg-duality.pdf), gives a counterexample to deriving the common translation test from the Dirac operator’s additive Fourier symmetry. It identifies a sharp denominator criterion for rational windows on the complete records and proves that preserving the full rational arrows forces orthogonal linearity. The [interactive experiments](duality/duality.html) and [calculator and checks](duality/) compare Fourier kernels, hidden digit changes and a measurable sign at three.
 
+The thirty-second note, [Rational windows without dilation arrows](windows/atg-windows.pdf), proves that a phase-independent classical law for the real coordinates and the finite size on ambient records forces a Fourier implementation to fix all rational windows. A one-sided scalar concentration test gives the same result. The [interactive experiments](windows/windows.html) and [calculator and checks](windows/) test a rotation of two Fourier packets, reciprocal balls and the concentration gain of a sign at three.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
