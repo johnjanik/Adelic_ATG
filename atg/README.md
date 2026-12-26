@@ -55,6 +55,8 @@ The twenty-seventh note, [Haar probabilities and ATG comparison](haar/atg-haar.p
 
 The twenty-eighth note, [Tensor comparison and arithmetic dilation](dilation/atg-dilation.pdf), proves that a fair sign forces linear Lipschitz growth in every exact lift with the original Haar seeds. A comparison on the graph of a fixed isometry recovers every dilated constant. The [interactive experiments](dilation/dilation.html) and [calculator and checks](dilation/) test the approximation threshold, competing dilation bounds and all 4,608 isometries modulo twelve.
 
+The twenty-ninth note, [Modular time and the full reversible graph](graph/atg-graph.pdf), shows that a fixed transverse isometry extending to the algebra of simultaneous rational shifts must commute with every profinite scalar. It classifies the unit averages with such a realization, proves the minimum seed count and identifies what is lost without finite precision. The [interactive experiments](graph/graph.html) and [calculator and checks](graph/) test the shift 8/7, prime projections and the obstruction modulo eight.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

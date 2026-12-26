@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Modular time and the full reversible graph},pdfsubject={When does a reversible label map extend to a modular automorphism?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}REPLICATED INCLUSIONS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Modular time and the full reversible graph}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\heading{01}{Modular time and the full reversible graph}{NOTE 29 \quad / \quad ADELIC ATG}
+Do the trace, the arithmetic state and the system of replicated inclusions force us to compare the graph of an operation before averaging out its auxiliary variables?
+
+\panel{\topic{Answer}The replicated tests on an observed expectation alone do not force this. A stronger positive statement holds for a single reversible map of the data and Haar seeds. If it extends to a state-preserving automorphism of the algebra of simultaneous rational shifts, then the full graph comparison follows from modular time. No prime exchange or tensor rank assumption on that automorphism is needed.}
+
+\subh{Where the extra information enters}
+A fair sign at three passes all the observed prime-exchange tests, including those on the algebra carrying simultaneous shifts. To generate the sign continuously from finite adelic Haar samples, some binary input must affect a ternary output. The single simultaneous shift \(8/7\) detects this dependence before the seeds are forgotten.
+
+For a fixed transverse isometry \(\Phi\) on \(s\) copies of \(F=\widehat{\Z}\), the modular extension exists precisely when
+\[
+                  \Phi(t x)=t\Phi(x)\qquad(t\in F,\ x\in F^s).
+\]
+The idempotents of \(F\) then force the map to act separately at each prime. This yields the graph comparison of [28] and exact preservation of every dilated distance. The finite-level unordered inclusions on two complete inputs recover the isometry assumption itself. Without those levels even a reversible modular map can extract a fair sign at three.
+
+\subh{An equivalence for arithmetic averages}
+For Haar averaging over a closed unit subgroup \(H\), we prove that its finite-coordinate law has such an implementation exactly when it fixes all first residue fields. Equivalently, the original Haar probability rings are preserved at all moduli. In this case \(H\) splits across primes. Two auxiliary Haar samples always suffice. Sometimes two are necessary.
+
+\topic{Scope}The extension acts on the algebra of simultaneous shifts of all records. It realizes the finite-coordinate law. An automorphism of a full tensor product with an independent factor, compressing to the prescribed expectation on the entire data factor, is a different demand and forces the identity.
+
+{\small\color{teal}Pages 2--4 distinguish the two observations. Pages 5--9 prove the modular criterion and compute an obstruction. Pages 10--13 construct optimal lifts. Pages 14--19 examine the role of precision and the choice of auxiliaries. Pages 20--21 give conclusions and checks.}
+
+\newpage
+\heading{02}{What is being replicated?}{THE MEASURED WINDOW AND THE ORIGINAL LABELS}
+Write \(F=\prod_p\Z_p\), \(U=F^\times\), and use the positive real window from [19--20],
+\[
+ W=\{(e^{-t},y): y\in F,\ 0\le t\le\inf_p(1+v_p(y_p))\log p\},
+ \qquad R=e(L^\infty(\A_\Q)\rtimes\Q^\times)e,\quad e=\one_W .
+\]
+This is the type \(\II_1\) corner of the Haar crossed product. The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient against the respective normalizations of \(e^{-t}dt\,dy\) and \(dt\,dy\). The log density of \(\psi\) relative to \(\tau\), measured from its spectral minimum, is \(t\). The modular group acts on the partial rational shift \(w_q=eU_qe\) by \(q^{-iu}\) at time \(u\), for \(q>0\).
+
+\topic{An observed operation}In [23--24], a normal conditional expectation preserving the two functionals and fixing each \(w_q\) is the Haar average \(E_H\) of multiplications by units in a closed subgroup \(H\le U\). At modulus \(m\) write \(H(m)\) for its image, \(d_m=|H(m)|\). Its classical law is
+\[
+          A_m e_x=\frac1{d_m}\sum_{a\in H(m)}e_{ax}
+                     \qquad(x\in\Z/m\Z).                         \tag{1}
+\]
+The orbit of \(1\) is the group image itself. Thus the labels detect the whole law.
+
+\topic{An implementation}Fix \(s=1+k\). On \(F^s\) write \(x=(y,z)\) with data \(y\) and \(k\) auxiliary coordinates \(z\) carrying product additive Haar probability. We require one bijective isometry \(\Phi\) with data output at every \(y\) distributed as \(a y\), \(a\) Haar on \(H\). This is the implementation problem of [28]. The isometry uses
+\[
+ d_f(x,x')=\sup_p\frac{1}{1+j_p(x,x')\log p},
+\]
+where \(j_p\) counts from one to the first digit at which any component differs, with infinity for agreement. For \(L_J=\lcm(1,\dots,J)\), strict balls of radius \(1/(1+\log J)\) are the classes modulo \(L_J\). Thus \(\Phi\) induces compatible permutations \(\Phi_J\) and preserves Haar measure.
+
+\panel{Here and below a column \(e_x\) represents a point mass. Inversion preserves subgroup Haar, so the same matrix acts on functions. We use \(r\) to count repetitions of an experiment. The \(s\) fields within one complete record travel together. Repeating an averaged operation \(r\) times does not record its \(k\) discarded fields.}
+
+\newpage
+\heading{03}{How much the observed inclusions force}{ALL NUMBERS OF REPLICAS OF THE AVERAGE}
+At depth \(t\), put \(L(t)=L_{\floor{e^t}}\). Its finite fiber is \(L(t)F\). Under both states \(y/L(t)\) is uniform on \(F\) and independent of depth. On \(r\) replicas, independently permute the \(r\) normalized labels at each prime, leaving all depths fixed. This gives the action of \(G_r=\prod_p\mathfrak S_r\) and the expectation onto its invariant algebra [23].
+
+\panel{\topic{Observed inclusion theorem}For (1), even one-sided preservation of the unordered algebra at two replicas and all moduli by \(A_m^{\otimes2}\) on functions forces
+\[
+                         H=\prod_p H_p ,
+\]
+where \(H_p\) is the projection at \(p\). Conversely every product group passes the unordered tests at every replica number. Its repeated channel also commutes with the replicated expectations on the relative modular algebras of [23].}
+
+\subh{Proof}
+At two replicas take the invariant event that both labels are \(1\bmod m\). Its image is
+\[
+                  d_m^{-2}\,\one_{H(m)}(x)\one_{H(m)}(x').
+\]
+Invariance says that two group elements can exchange any prime-power components and both remain in the group. Combining components successively proves \(H(m)\) is the product of its images. All moduli together determine the closed subgroup.
+
+Conversely the random unit multipliers on the replicas are then independent across primes, and identically distributed across replicas. Every primewise replica permutation leaves their law invariant. The normalized finite ratio of an arrow from depth \(t\) to \(t'\) is \(qL(t)/L(t')\). On the relative fixed algebra these ratios agree across replicas. The permutations and unit multipliers act there by transport of the coefficients with the arrow labels unchanged [23, pp.~12--14]. Conjugation permutes the random multipliers, so their average commutes with the exchanges and their expectation. It also commutes with the modular flows and the projection retaining equal ratios. \markend
+
+\subh{Independence does not finish the argument}
+Let \(H=\{1,u\}\), with \(u_3=-1\) and \(u_p=1\) elsewhere. This product group passes all the preceding tests. But \(A_3 e_1=(e_1+e_2)/2\) introduces \(1/2\notin\Z[1/3]\). Even the exact dyadic tensor restriction with zero errors from [28] is available.
+
+\newpage
+\heading{04}{Recovering the prime sites from one inclusion}{TWO COMPLETE INPUTS SUFFICE WITHOUT MARKED SWAP OPERATORS}
+Fix \(J\ge3\), \(X=\prod_{p\le J} X_p\), \(X_p=(\Z/p^{v_p(L_J)}\Z)^s\). The full record includes the seeds. Let \(\mathcal U\subset\C^{X\times X}\) be the algebra of functions of the two inputs unordered independently at each prime. We use the inclusion and the two copy embeddings. We need no named swaps and no graph tensors as input.
+
+\panel{\topic{Recognition lemma}A nonconstant indicator \(f\) on \(X\) depends on just one prime precisely when
+\[
+                f\otimes1+1\otimes f\ \in\ \mathcal U .            \tag{2}
+\]
+In particular, a permutation \(P\) of \(X\) whose repeated pullback sends \(\mathcal U\) into itself is a product of local permutations.}
+
+For (2), invariance implies
+\(f(a,u)+f(b,v)=f(a,v)+f(b,u)\)
+when \(a,b\) label one prime and \(u,v\) the rest. The change caused by varying one prime is independent of all the others. Telescoping from a base point gives a constant plus a sum of single-prime functions. If two summands vary, choosing their smaller and larger values gives at least three distinct sums. An indicator has only two. The converse is immediate.
+
+The nonconstant indicators belonging to the same prime can also be recognized. Their product is constant or passes (2). For two different primes the product depends on both. This recovers the coordinate algebras up to permutation. The dimensions \(|X_p|\) are powers of distinct primes, so even that permutation is fixed. A repeated pullback preserving the inclusion is onto it by finite dimension, and consequently preserves every recovered coordinate algebra. This gives the product statement. \markend
+
+\subh{The difference from the observed test}
+For a reversible map, preserving the unordered \emph{input} inclusion on two full records forces the product conclusion. The graph in [28] then factors automatically. On two observed records the same argument cannot access the forgotten variables. For instance the sign at three uses the one-seed involution
+\[
+                (y,z)\longmapsto (u^{\,z_2\bmod 2}y,z).
+\]
+It is isometric since parity is visible before the first ternary digit. Modulo six, whether the data output is \(1\bmod3\) depends both on parity and on the ternary input. Its indicator fails (2).
+
+\newpage
+\heading{05}{How the state identifies a rational shift}{RESTRICTING THE REPLICATED ALGEBRA TO THE FIRST SHELL}
+Let \(K\) be the normalized log density on page 2. Take \(I=(0,\log 2)\), \(P=\one_I(K)\) and \(B=PRP\). Here the normalized finite label is the original label. Write \(\tau_0,\psi_0\) for the normalized restrictions. The algebra for \(s\) fields is
+\[
+ \N_s=\left\{X\in B^{\bt s}:
+  \left(\sigma^{\psi_0}_{v_1}\bt\cdots\bt\sigma^{\psi_0}_{v_s}\right)(X)=X
+                          \ \text{whenever }\sum_i v_i=0\right\},
+\]
+where a superscript \(\bar\otimes s\) denotes a spatial tensor power. This is the compression of \(\Sx_s\) from [23] by \(P^{\otimes s}\), since every \(L(t_i)\) is one. Write \(\tau_s,\psi_s\) for the product functionals restricted to \(\N_s\). Use the two algebras
+\[
+       \mathcal L_s=L^\infty(F^s)\ \subset\
+       \Dir_s=L^\infty(I^s\times F^s)\ \subset\ \N_s .
+\]
+The first remembers the labels, the second also remembers the depths.
+
+\subh{The spectrum on operators}
+Relative invariance retains precisely the Fourier terms with the same rational shift on every field. For reduced \(q=a/b\) with \(1/2<q<2\), set \(V_q=(Pw_qP)^{\otimes s}\). Its initial projection \(P_q=V_q^*V_q\) corresponds to the source of
+\[
+ (\mathbf t,x)\longmapsto(\mathbf t-\log q\,\one,qx),\qquad
+ \mathbf t,\mathbf t-\log q\,\one\in I^s,\quad x\in b F^s.
+\]
+All other shifts have null domain. The product modular flow restricts to the modular flow on \(\N_s\). Its eigenspaces are
+\[
+       \sigma^{\psi_s}_u(V_q)=q^{-isu} V_q,\qquad
+       \{X:\sigma^{\psi_s}_u(X)=q^{-isu}X\ \forall u\}=\Dir_s V_q . \tag{3}
+\]
+Indeed the density is proportional to \(\exp(\sum t_i)\). Distinct \(q\)'s give different characters, and the Fourier graphs are orthogonal in trace \(L^2\). On one graph the coefficient of a bounded operator is bounded, obtained by multiplying by \(V_q^*\) and taking the diagonal expectation.
+
+\panel{The centralizer is \(\Dir_s\). The supremum of the initial supports of operators in the \(q\)-eigenspace is \(P_q\). Both are determined by the state on this algebra, even if each \(V_q\) is given only up to a diagonal phase.}
+
+\newpage
+\heading{06}{A modular extension forces homogeneity}{THE MAIN CRITERION FOR A FIXED MAP}
+\panel{\topic{Theorem}Let \(\Phi:F^s\to F^s\) be a bijective transverse isometry. Its pullback on \(\mathcal L_s\) extends to a normal \(\psi_s\)-preserving automorphism of \(\N_s\) if and only if
+\[
+                   \Phi(c x)=c\Phi(x)\qquad (c\in F,\ x\in F^s). \tag{4}
+\]
+Whenever it exists, an extension can be chosen to fix depths and every \(V_q\) and to preserve \(\tau_s\). The necessity uses no prescribed action on depths or on shifts.}
+
+\topic{Necessity}Such an automorphism \(\alpha\) commutes with the modular group. By (3) it preserves \(\Dir_s\), fixes \(P_q\) and takes \(V_q\) to \(V_q\) times a diagonal phase on the source. For a label function \(f\) write \(g_f(x)=\one_{bF^s}(x)f(qx)\), extended by zero. Apply \(\alpha\) to
+\(
+ V_q^* f V_q=P_q g_f .
+\)
+The phase cancels. On the source this yields
+\[
+                f(\Phi(qx))=g_f(\Phi(x))\qquad(x\in bF^s).
+\]
+Use \(f=1\) for domain preservation and cylinder indicators to separate outputs. The depth interval of the source has positive measure and the labels have full support. Continuity upgrades the equalities to all labels. In particular
+\[
+                       b\Phi(a x)=a\Phi(b x) .                    \tag{5}
+\]
+
+Take \(q=(j+1)/j\) for \(j\ge2\). Induction and cancellation in the torsion-free additive group \(F^s\) give \(2\Phi(jx)=j\Phi(2x)\) for every \(j\ge2\). Along \(j=1+n!\) the integers tend to one in \(F\), so \(2\Phi(x)=\Phi(2x)\). Cancel two and use density of the positive integers in \(F\) to get (4).
+
+\topic{Sufficiency}The inverse also satisfies (4). Thus \(\Phi\) maps \(bF^s\) onto itself and commutes with each partial rational multiplication. The map \(C(\mathbf t,x)=(\mathbf t,\Phi(x))\) preserves both diagonal measures and sends every maximal shift graph onto itself. Pulling back both endpoints of finite kernels preserves composition and adjoint. Its unitary on trace \(L^2\) conjugates left multiplication, giving a normal automorphism. It preserves the identity coefficient integral for each state. \markend
+
+The same construction on the normalized labels works on all of \(\Sx_s\). There the common multiplier can be any rational ratio allowed by the shells [23, pp.~12--14].
+
+\newpage
+\heading{07}{From the modular action to tensor comparison}{LOCALITY, DILATION AND A FINITE TEST}
+Let \(e_p\in F\) be one at prime \(p\) and zero at the others. By (4),
+\[
+                          e_p\Phi(x)=\Phi(e_p x).
+\]
+This identity computes an output at \(p\) using only the input at \(p\). Each resulting local map is an isometry by testing two points equal elsewhere. Alternatively for every integer \(a\ge1\) put \(d_a(x,x')=d_f(ax,ax')\). Then directly
+\[
+  d_a(\Phi(x),\Phi(x'))=d_f(\Phi(ax),\Phi(ax'))=d_a(x,x').
+\]
+In particular \(\Lip_{d_{\ell^n}}\Phi/(n\log\ell)\to0\) at each prime \(\ell\).
+
+\subh{The full graph}
+For \(X=\prod X_p\), \(J\ge3\), as on page 4, group all input and output fields at the same prime into a single tensor site. Writing \(\delta\) for a basis vector gives
+\[
+     \Gamma_J(\Phi)=\sum_{x\in X}
+             \bigotimes_{p\le J}\delta_{(x_p,(\Phi_Jx)_p)}
+                     \ \preM\ \Gamma_J(\id) .                     \tag{6}
+\]
+Indeed, relabel the output at each site by its own permutation. This is an exact height-zero ATG restriction for every tensor power. Conversely (6) at arbitrarily fine levels forces locality. Every singleton flattening has rank at most one by monotonicity, so the graph has product support [28, p.~8].
+
+\panel{For a specified map, the modular extension is strictly stronger than (6). Translation of a Haar seed by one leaves the data alone, factors across primes and satisfies (6). It moves zero, violating (4). The identity law also has a different lift that extends.}
+
+\subh{One shift for any prescribed residue}
+At \(M=L_J\) take \(d\ge1\) congruent to \(c-1\bmod M\). For \(N=1,2,\ldots\) put
+\[
+                  b=1+dMN,\qquad a=b+d .                         \tag{7}
+\]
+These are coprime, \(1<a/b<2\), and \(a/b\to1\). Reducing (5) gives
+\(\Phi_J(c x)=c\Phi_J(x)\).
+One such shift for each Chinese remainder idempotent already forces the level-\(J\) graph comparison. Formula (7) will also let us vary the depths on page 14.
+
+\newpage
+\heading{08}{How much of a shift survives?}{AN EXACT BOUND FOR COMPLETELY POSITIVE EXTENSIONS}
+Suppose we allow a normal unital completely positive map \(T:\N_s\to\N_s\) preserving \(\tau_s,\psi_s\) with \(T(f)=f\circ\Phi\) on \(\mathcal L_s\). Even a map that first discards every off-diagonal term and then pulls back by \(C\) qualifies. To measure the lost information use the trace \(L^2\) norm.
+
+\panel{\topic{Optimal retention}For each allowed \(q=a/b\), define
+\[
+  R_q(\Phi)=\Pr_{w\ {\rm Haar\ on}\ F^s}
+                 [\,b\Phi(aw)=a\Phi(bw)\,].
+\]
+Then \(\norm{T(V_q)}_2^2/\norm{V_q}_2^2\le R_q(\Phi)\). A single such map \(T\) attains equality for every \(q\). Retention one for all shifts therefore implies the existence of a reversible extension, even if the given \(T\) was only assumed completely positive.}
+
+\topic{Upper bound}On this shell the density \(h=d\psi_s/d\tau_s\) and its inverse are bounded. The trace \(L^2\) contraction \(T\) satisfies \(\langle h,T(h)\rangle=\norm h_2^2\), so \(T(h)=h\). Trace preservation and the Schwarz inequality give \(T(h^2)=h^2\). Thus \(h\) and its functional calculus lie in the multiplicative domain, meaning \(T\) respects left and right multiplication there. It commutes with modular time. The label algebra is also in that domain because its action is a homomorphism.
+
+By (3), \(T(V_q)=V_q c_q\) with a diagonal source coefficient \(|c_q|\le1\). Apply \(T\) to \(fV_q=V_q g_f\). Wherever \(c_q\ne0\), the same cylinder argument as on page 6 gives \(\Phi(x)\in bF^s\) and \(\Phi(qx)=q\Phi(x)\), almost everywhere. Given the source, \(x=bw\) for uniform \(w\). Conversely the displayed equality defining \(R_q\) implies this domain condition by coprimality. Integrating \(|c_q|^2\) gives the bound.
+
+\topic{Attainment}Write \(\mathcal R\) for the equivalence relation of simultaneous shifts. Intersect it with \((C\times C)\mathcal R\). Restrict kernels to this subrelation, pull back by \(C\) on both endpoints, and include the result in \(\N_s\). Restriction is the trace expectation onto the subrelation algebra, since it is the orthogonal projection of the kernel \(L^2\) spaces. This identifies the subrelation with \(\mathcal R\cap(C\times C)^{-1}\mathcal R\). Both steps preserve the diagonal laws in the integral. Depths force the same \(q\) on a transported edge, so exactly the agreeing edges survive. \markend
+
+\newpage
+\heading{09}{A single shift exposes the fair sign}{THE NUMERATOR ERASES PARITY AND IS INVERTIBLE AT THREE}
+Use \(q=8/7\). Modulo six, \(a=8\) acts as two and \(b=7\) as one. Full retention would give
+\(\Phi_3(2x)=2\Phi_3(x)\)
+where the subscript denotes level \(J=3\), \(L_3=6\). The left side sees no parity. The right side retains the full ternary output. Hence the ternary output must ignore all binary inputs.
+
+\subh{A uniform estimate for any fixed seed count}
+For any isometric lift of the fair sign with \(k\) Haar seeds, fix \(y\) nonzero modulo three. At input \(7(y,z)\) the ternary data digit is balanced on the two nonzero values. At \(8(y,z)\) the corresponding digit divided by two modulo three depends on the seeds only through \(z\bmod 3\), by the level-six isometry. Its probability of either specified value is a multiple of \(3^{-k}\). This is at least \(1/(2\cdot 3^k)\) away from a half.
+
+Thus the two digits disagree with probability at least that much. Averaging over the data, the nonzero case has probability \(2/3\), giving
+\[
+             R_{8/7}(\Phi)\ \le\ 1-3^{-(k+1)} .                    \tag{8}
+\]
+
+\noindent\includegraphics[width=\linewidth]{retention.pdf}
+
+\topic{The parity lift of page 4}The seeds agree exactly under the two compositions. At three, the signs differ precisely on odd seeds. There the data agree modulo \(3^h\) only if \(3^h\mid y\). Thus the finite agreement is \((1+3^{-h})/2\). In the limit the best squared norm retention for this particular lift is exactly \(1/2\). In contrast, the observed unit average fixes the shift at every resolution.
+
+\newpage
+\heading{10}{Which observed laws admit a modular lift?}{AN EXISTENCE THEOREM AND THE LEAST NUMBER OF SEEDS}
+Let \(H\le U\) be closed. A modular lift means a fixed isometry realizing (1) with finitely many additive Haar seeds, whose label pullback extends as on page 6. For an observed law we may choose the lift.
+
+\panel{\topic{Classification}The following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The observed label law has a modular lift.
+\item It has a reversible transverse lift satisfying the full graph comparison (6) at arbitrarily fine levels.
+\item Each first residue field is fixed, \(H(p)=\{1\}\) for every prime \(p\).
+\item Every \(A_m\) has entries in the original Haar probability ring \(\Z[1/m]\).
+\end{enumerate}
+When they hold, \(H=\prod H_p\) and the minimum number of seeds for a modular lift is
+\[
+ k_{\min}=
+ \begin{cases}
+  0 & H=\{1\},\\
+  1 & H\ne\{1\},\ H(4)=\{1\},\\
+  2 & H(4)\ne\{1\}.
+ \end{cases}
+\]}
+
+\topic{Necessity}Page 7 gives the first implication. By locality, the output at \(1\bmod p\) depends only on \(k\) seed digits at \(p\). The probability of returning one is \(1/d_p\), a multiple of \(p^{-k}\). But \(d_p\mid p-1\), so \(d_p=1\). The same argument applies to ring preservation with an arbitrary power of \(p\) as denominator.
+
+\topic{Splitting}When \(H(p)=1\), the order of \(H(p^j)\) divides \(p^{j-1}\). At any modulus \(m\), the joint order is divisible by every local order and bounded by their product. Coprimality forces equality and the joint subgroup is the product. Passing to all moduli proves the splitting. Also \(d_m\mid m\), so (1) gives the ring assertion.
+
+It remains to construct a homogeneous lift for every such product and to prove the sharp lower bound at two. Without homogeneity, one seed suffices for every nontrivial product in this list [28, p.~13]. The extra seed cost in the last case measures a constraint that the graph comparison by itself does not see.
+
+\newpage
+\heading{11}{Two Haar seeds always suffice}{A LOCAL CONSTRUCTION WITH A COMMON SCALAR ACTION}
+Work at \(p\), with \(v=v_p\), \(v(0)=\infty\), and \(H_p\subseteq1+p\Z_p\). Write \([u]_p\in\{0,\dots,p-1\}\) for the residue representative, \(D(u)=(u-[u]_p)/p\).
+
+\topic{A sampler}If \(H_p\subseteq1+p^\ell\Z_p\), \(\ell\ge1\), there is a map \(g_\ell:\Z_p\to H_p\) taking additive Haar to subgroup Haar with
+\[
+       v(g_\ell(u)-g_\ell(u'))\ \ge\ \ell+v(u-u').                 \tag{9}
+\]
+Starting with the unique residue modulo \(p^\ell\), successively lift the current residue by one digit. There are either one or \(p\) lifts in the group image, by the order of the reduction kernel. Use the next input digit to choose uniformly among them in increasing order, consuming the digit even if forced. This gives compatible uniform images and (9).
+
+\subh{The transformation}
+Keep the two seeds unchanged and send \(y\) to \(y\,g_1(\xi)\). At \(y=0\) return zero. With \(n=v(y)\), define
+\[
+  \xi=\begin{cases}
+      z_1/y & n\le\min_i v(z_i),\\
+      D(z_j/z_i) & i\text{ is the first index of least seed valuation},\
+                    j\ne i,\quad v(z_i)<n .
+  \end{cases}
+\]
+Ratios and branch choices are unchanged by any common nonzero scalar. The zero tuple is fixed. In the first branch, conditional on that branch and \(y\), the ratio is Haar. In the second, fix the winning index and its value of valuation \(t\). The other seed is uniform on \(p^t\Z_p\) or \(p^{t+1}\Z_p\) according to the tie rule. Removing the first digit of its ratio gives Haar in both cases. This proves the output law.
+
+\topic{Isometry}Let \(d\) be the minimum valuation of input differences. If \(n\ge d\), both data outputs agree with their own inputs modulo \(p^{d+1}\). Otherwise \(n<d\) is common and the same branch and pivot are used. In the first branch the ratio difference has valuation at least \(d-n\). In the second it is at least \(d-t\) before removing a digit. By (9), multiplying the difference of the two multipliers by \(y\) gives valuation at least \(d+1\) in either case. The leading data difference is thus multiplied by a unit, and the seeds are unchanged.
+
+Every finite reduction is injective and hence bijective. Inverse limits and then products over primes give the required homogeneous isometry on \(F^3\). \markend
+
+\newpage
+\heading{12}{When one seed is enough}{A DIFFERENT RULE ON THE PART WHERE THE SEED DOMINATES}
+Work locally with a single seed \(z\). Fix the seed, send zero data to zero, and for \(n=v(y)\le v(z)\) use \(y\,g_1(z/y)\) as before. This leaves the region \(t=v(z)<n<\infty\). Here
+\[
+                      u=p^{n-t}z/y
+\]
+is a unit, unchanged under simultaneous nonzero scaling and Haar on \(\Z_p^\times\) given \(y,t\). We need a multiplier with the right law that also preserves distances.
+
+\subh{If the group is trivial modulo the prime squared}
+For \(H_p\subseteq1+p^2\Z_p\) use \(g_2(D(u))\). The removed digit is the first nonzero digit of a uniform unit. The remaining digits are uniform on \(\Z_p\). If the first input difference has valuation \(d>n\), then the difference of the two values of \(u\) has valuation at least \(d-n\). Removing a digit loses at most one, and (9) gains two. The difference of multipliers times \(y\) has valuation at least \(d+1\).
+
+\subh{If the prime is odd and the group is larger}
+In this case \(H_p=1+p\Z_p\). Indeed a group element \(h=1+pc\) with \(c\) a unit has \(v(h^{p^j}-1)=j+1\) by binomial expansion and induction for odd \(p\). It generates all finite principal-unit images. Use the multiplier
+\[
+                    \frac{[u]_p}{u},\qquad
+           y_{\rm out}=\frac{[u]_p\, y^2}{p^{n-t}z}.               \tag{10}
+\]
+Conditionally on \([u]_p\), division of \(u\) by that representative gives a Haar principal unit. Inversion preserves its law.
+
+For \(d>n\) the representative is unchanged. Varying \(z\) alone changes (10) by a term of valuation at least \(n+d-t>d\). Varying \(y\) alone preserves the valuation of the data difference exactly, since \(v(y+y')=n\) when \(y'\equiv y\bmod p^{n+1}\) and \(p\) is odd. With the seed fixed as an output, the tuple distance is preserved.
+
+For both constructions \(d\le n\) is covered by the principal-unit argument on page 11. All branches are homogeneous and finite reductions are permutations. Thus one global seed suffices when \(H(4)=1\). A nontrivial law at \(y=1\) always needs some randomness. \markend
+
+\newpage
+\heading{13}{Why one seed can fail at two}{A FOUR-POINT OBSTRUCTION MODULO EIGHT}
+Assume \(H(4)=\{1,3\}\). Suppose a one-seed modular lift exists. By page 7 we may restrict it to \(\Z_2^2\). Write \(Y(y,z)\) for the first output. Since \(Y(2,z)\in2\Z_2^\times\) almost surely and the constraint is clopen, continuity gives it for all \(z\). Put
+\[
+                         h(z)=Y(2,z)/2\bmod 4 .
+\]
+This sign is balanced on all seeds. It is balanced on even seeds as well, since by homogeneity \(Y(2,2w)=2Y(1,w)\). Hence it is balanced on odd seeds.
+
+\subh{What odd scaling forces}
+For odd \(z\), scalar multiplication by five takes \((2,z)\) to \((2,z+4)\) modulo eight. It fixes every even data value modulo eight. By homogeneity and congruence preservation,
+\[
+                      h(z+4)=h(z).
+\]
+Thus on odd seeds the sign depends only on \(z\bmod4\). Balance forces opposite values on the two odd classes. It follows that
+\[
+         h(-z)=-h(z)\bmod4,\qquad
+         Y(-2,z)=-Y(2,-z)\equiv Y(2,z)\pmod8 .
+\]
+
+\panel{\topic{The collision}Take one odd \(z\). Consider the four different points modulo eight
+\[
+           (2,z),\qquad(-2,z),\qquad(2,z+4),\qquad(-2,z+4).
+\]
+All four agree modulo four. The data outputs agree even modulo eight. The seed outputs agree modulo four and so have at most two possibilities modulo eight. A permutation modulo eight cannot fit four inputs into these two slots.}
+
+This proof lets the seed output depend arbitrarily on the data. A contradiction already occurs on a finite quotient, so extending to infinitely many digits cannot help. Together with pages 11--12 this finishes the classification. \markend
+
+\subh{Two examples}
+The group \(\{1,-1\}\) supported at two preserves every original probability ring. It needs two seeds for a modular lift. The group \(1+3\Z_3\) supported at three needs only one. The fair sign supported at three has no finite-seed modular lift at all.
+
+\newpage
+\heading{14}{Can the inclusions recover the map itself?}{RETAINING THE FINITE LEVELS AND THE ORDERED DEPTHS}
+We can remove the assumption of a given label isometry by specifying which inclusions an automorphism preserves. Inside \(\N_s\bt\N_s\), let \(\mathcal U_{s,J}\) record the two ordered depth vectors and the two level-\(J\) records unordered at each prime as on page 4. It is an abelian algebra. The pairs at a prime contain all \(s\) fields of each record.
+
+\panel{\topic{Reconstruction}Suppose \(\alpha\in\Aut(\N_s)\) preserves \(\psi_s\) and
+\[
+             (\alpha\bt\alpha)(\mathcal U_{s,J})=\mathcal U_{s,J}
+                                  \qquad\text{for every } J\ge 3 .
+\]
+Then \(\alpha\) acts on \(\mathcal L_s\) by a fixed homogeneous transverse isometry. Conversely the extension constructed on page 6 preserves all these inclusions.}
+
+\topic{Recover the individual levels}The von Neumann algebra generated by first-leg slices of \(\mathcal U_{s,J}\) is exactly
+\(
+ \Dir_{s,J}=L^\infty(I^s)\bt\C^{X}
+\)
+with \(X\) as on page 4. It contains depth functions since \(g(\mathbf t)\otimes1\) is invariant. For a single-prime indicator \(f\), slice \(f\otimes1+1\otimes f\) by a normal state on the second leg and subtract the constant. These functions generate \(\Dir_{s,J}\), which also contains every slice. Thus \(\alpha\) preserves this algebra. The depth algebra is recognized by \(g\otimes1\in\mathcal U_{s,J}\), since all label components can be exchanged.
+
+\topic{Remove the depth ambiguity}Apply (2) within \(\Dir_{s,J}\). A single prime can be exchanged while the remaining labels and both depths vary freely. The same difference argument gives a sum of a function of depth and functions of single primes, almost everywhere. An indicator with two nonconstant summands would take at least three essential values. Hence the non-depth indicators passing (2) are exactly the nonconstant single-prime indicators, independent of depth.
+
+The dimension argument on page 4 now gives a product permutation at each level. Compatibility under reduction is automatic because these are restrictions of one automorphism. The levels include the parity partition through the recovered two-adic factor at \(J=3\). Inverse limits yield a fixed transverse isometry. Page 6 proves homogeneity, and the converse follows by commuting with the prime exchanges. \markend
+
+\newpage
+\heading{15}{A fair sign from a single prime}{WHY THE UNFILTERED MODULAR INCLUSIONS ARE WEAKER}
+Now keep the full measured labels and the unordered inclusions at every replica number, but omit the finite levels. There is a reversible realization of the fair sign that preserves these structures even on the complete records.
+
+\subh{A measurable homogeneous involution}
+At three, write \(u(w)=3^{-v_3(w)}w\) for \(w\ne0\). For \(yz\ne0\) let \(\lambda(y,z)\) be the sign whose residue modulo three is \(u(z)/u(y)\). On either axis take \(\lambda=1\). On the other primes use the identity. At three send
+\[
+                 (y,z)\longmapsto(\lambda(y,z)y,\lambda(y,z)z).
+\]
+The sign is unchanged under any simultaneous nonzero scaling. On each of its two invariant pieces the map is multiplication by a fixed unit. It is a Haar-preserving involution, commutes with all simultaneous partial rational shifts and hence extends by the kernel construction on page 6. Its repetitions commute with every exchange of whole local records, also on the relative modular algebra. For fixed nonzero \(y\), the leading unit digit of the Haar seed \(z\) is a fair choice. This realizes the sign law.
+
+\panel{Near \(y=1,\ z=0\), the seeds \(3^j\) and \(2\cdot3^j\) give different first data digits however large \(j\) is. Each choice persists on sets of positive measure. There is no continuous representative. Neither the trace nor the unfiltered modular inclusions bound the number of digits used.}
+
+\subh{The same construction works for every product group}
+At \(p\), take any Borel sampler from \(\Z_p^\times\) with unit Haar measure to \(H_p\) with subgroup Haar measure. Such a sampler exists because the source is atomless. Apply it to the ratio of the two unit parts and multiply both fields by the result. For fixed nonzero data the ratio is Haar. Conditional on the two valuations and the ratio, the data unit part is still Haar, so the transformation is measure preserving. Invert it by dividing by the same multiplier. The axes can be fixed.
+
+Taking products over primes gives a measurable modular realization with one seed for every product law. This shows why the negative answer survives even after demanding a reversible modular map if finite-level compatibility is omitted.
+
+\newpage
+\heading{16}{Can relative depths serve as a seed?}{THE ROLE OF A SINGLE IMPLEMENTATION}
+Suppose the diagonal action fixes the depth variables and uses a measurable family of transverse isometries \(\Phi_{\mathbf t}\). Assume a state-preserving automorphism of \(\N_s\) implements it. The calculation with \(V_q\) gives
+\[
+   b\Phi_{\mathbf t-\log q\,\one}(a w)
+                  =a\Phi_{\mathbf t}(b w)                         \tag{11}
+\]
+for almost every source depth vector and every \(w\). The target depth in the first term matters.
+
+\subh{Locality still holds in almost every fiber}
+Fix \(M=L_J\) and a residue \(c\). Use (7) in (11) and reduce modulo \(M\). The finite permutation field satisfies
+\[
+         \Phi_{\mathbf t-\log q\,\one,J}(c w)
+                    = c\Phi_{\mathbf t,J}(w).
+\]
+As \(N\to\infty\), the depth translation tends to zero. Each indicator of a finite permutation, extended by zero off the cube \(I^s\), is continuous under translations in \(L^1\). The missing boundary region has measure tending to zero. The left side therefore converges in measure on the cube to \(\Phi_{\mathbf t,J}(c w)\). This proves the identity with equal depths almost everywhere. There are only countably many finite tests. Hence almost every fiber satisfies (4), and so passes (6).
+
+\subh{Averaging the depths can still break the conclusion}
+Let \(s=3\) with two seed depths \(t_1,t_2\). Use the data multiplier \(u\) of page 3 when \(t_1<t_2\) and the identity otherwise. Leave every seed and depth unchanged. Simultaneous shifts subtract the same amount from both depths, so this transformation commutes with them. Each fiber is an isometry. Both product measures are preserved.
+
+Under either law the two auxiliary depths are independent, identically distributed and diffuse. Forgetting them thus gives a fair sign at three. Using the same bit at three and five even gives a shared sign. The latter fails the observed prime-exchange test. Already the former fails the complete, filtered inclusion test of page 14 since the output digit depends on the ordered depths.
+
+\panel{A statement conditional on all depths survives. A statement after averaging over additional real randomness is a different assertion. The fixed Haar implementation in [28] excludes this extra source of randomness.}
+
+\newpage
+\heading{17}{What if the auxiliary is a factor?}{COMPRESSION ON THE ENTIRE DATA ALGEBRA}
+The synchronized shift model realizes the law on the commutative labels. It does not contain the entire moving data algebra with every seed idle [23, p.~16]. Consider separately a von Neumann algebra \(M\) with a faithful normal state \(\eta\). Ask for an automorphism \(\beta\) of the full tensor product such that
+\[
+      (\id\bt\eta)\,\beta(x\otimes1)=E_H(x)\qquad(x\in R).          \tag{12}
+\]
+Here the equation concerns all data operators, including their off-diagonal coefficients.
+
+\panel{\topic{Factor obstruction}If \(M\) is a factor, (12) forces \(E_H=\id\). In particular an independent type \(\II_1\) factor with faithful state, coupled by a reversible automorphism, cannot implement a nontrivial arithmetic expectation in this sense.}
+
+\subh{Proof}
+Put \(A=W^*(K,w_q:q>0)\subset R\), using the spectral projections of \(K\) and positive rational shifts. Then \(A'\cap R=\C\) [24, p.~3]. Indeed commuting with the depth forces an operator to be diagonal by the Fourier expansion. Commuting with every shift forces the diagonal function to be invariant under the ergodic relation.
+
+Since \(E_H\) fixes \(A\), for \(a\in A\) and \(b=\beta(a\otimes1)-a\otimes1\) we have
+\[
+               (\id\bt\eta)(b^*b)=0.
+\]
+Faithfulness gives \(b=0\). Consequently \(\beta\) maps the relative commutant \(1\otimes M\) onto itself. Taking its commutant inside the tensor product gives
+\[
+       \beta(R\otimes1)\ \subseteq\ R\bt Z(M).
+\]
+For a factor the relative commutant of \(1\otimes M\) is exactly \(R\otimes1\), so \(\beta\) acts there by an automorphism. Its compression is idempotent and must be the identity. \markend
+
+\subh{A classical center changes the answer}
+For \(M=L^\infty(H)\) with Haar state, act fiberwise on \(R\) by the unit named by the central parameter. This reversible coupling preserves both product functionals, fixes the arithmetic arrows and realizes (12) for every \(H\). It supplies its own probability law, with no requirement that this law come from finite-precision adelic Haar samples.
+
+\newpage
+\heading{18}{How much regularity is needed?}{THE DIFFERENCE BETWEEN A LAW AND ITS CHOSEN IMPLEMENTATION}
+What if the reversible map on labels is only a Haar-preserving homeomorphism? This is the condition obtained by preserving the continuous label algebra \(C(F^s)\) in both directions, inside the measured label algebra.
+
+\panel{\topic{For an observed law, continuity suffices}Among the averages (1), existence of a modular implementation by a fixed Haar-preserving homeomorphism on finitely many fields is already equivalent to existence of an isometric modular lift.}
+
+The necessity argument on page 6 used only continuity. Homogeneity and the prime idempotents still force locality. At fixed data \(y=1\), the event of returning \(1\bmod p\) is clopen in the compact seed space \(\Z_p^k\). It is thus determined by some finite number of digits, possibly much larger than one. Its probability \(1/d_p\) has denominator a power of \(p\). Page 10 now gives a possibly different lift that is isometric and modular. \markend
+
+\subh{For a chosen map, continuity leaves the metric open}
+For any homogeneous map of finite Lipschitz constant \(K\) in the original metric,
+\[
+       d_a(\Phi x,\Phi x')=d_f(\Phi(ax),\Phi(ax'))
+                           \le K d_a(x,x').
+\]
+Thus a uniform bound for every dilation follows from one bound at the original scale. Mere continuity supplies no such bound.
+
+For example leave the data unchanged and use two seed coordinates \(u,v\) at three. When \(u\ne0\) and \(v/u\in\Z_3\) send
+\[
+                         (u,v)\longmapsto (u,u\,S(v/u)).
+\]
+Elsewhere use the identity. Here \(S\) swaps ternary digit positions \(2j+1\) and \(2^{2j}\) for every \(j\ge1\), with numbering from one. These pairs are disjoint. The digit permutation is a Haar-preserving homeomorphism. The tuple map is also one, by conditioning on \(u\) and using the uniform law on \(u\Z_3\). At the origin both output norms tend to zero. The rule is homogeneous and so has a modular extension.
+
+At \(u=1\), changing only digit \(2^{2j}\) changes digit \(2j+1\) of the output. The distance ratio \((1+2^{2j}\log3)/(1+(2j+1)\log3)\) is unbounded. The same observed identity law has a lift with every constant equal to one.
+
+\newpage
+\heading{19}{What if all the fields are interchangeable?}{POOLING THE DATA AND SEEDS OF TWO RUNS}
+On page 14 the primewise exchanges move the \(s\) fields of a record together. A different inclusion forgets which of the \(2s\) individual fields belonged to which record and which were data. It records just the unordered list of all \(2s\) labels at each prime.
+
+\panel{\topic{Pooling theorem}Let \(\Phi:F^s\to F^s\) preserve product Haar probability and realize (1) by its first output, even just measurably. If \(\Phi\times\Phi\) pulls this pooled unordered algebra into itself, then \(H=\{1\}\). This already follows from invariance of the pooled output counts under all permutations of the \(2s\) whole input fields.}
+
+\topic{Proof}Fix \(p\) and a precision \(m=p^j\). For a residue \(a\) let \(N_a(x)\) count how many of the \(s\) outputs of \(\Phi(x)\) equal \(a\bmod m\). This count has the binomial law with parameters \(s,1/m\). The sum \(N_a(x)+N_a(x')\) is invariant under swapping field \(i\) of one input with field \(l\) of the other. Write \(x_i=u,x'_l=v\) and fix the other fields. The swap identity equates the changes
+\[
+   N_a(x_{i=u})-N_a(x_{i=v})
+               =N_a(x'_{l=u})-N_a(x'_{l=v}).
+\]
+Averaging only the right side shows that the left side equals \(f(u)-f(v)\) almost everywhere, with the same \(f\) for every \(i\), by fixing \(l\). Replacing the coordinates one at a time and averaging the reference tuple gives
+\(
+ N_a(x)=c+\sum_i f(x_i).
+\)
+
+Normalize \(f\) to essential infimum zero. Independence gives \(c=0\) and essential supremum one since \(N_a\) attains both zero and \(s\). Its changes are integers, so \(f\) is an indicator. Summing over residues yields a partition up to null sets, since the sum of \(s\) independent copies of the one-field total is constant. The output multiset is therefore the multiset of \(\pi(x_i)\) for a single uniform residue map \(\pi:F\to\Z/m\Z\).
+
+If \(H(p^h)\ne1\), choose \(n\) with \((s-1)p^{-n}<1/2\) and use \(j=n+h\). At almost every data input of valuation \(n\), the required output is divisible by \(p^n\) and every atom modulo \(p^j\) has mass at most \(1/2\). With probability greater than half, none of the \(s-1\) seed images is divisible by \(p^n\). On this event the only possible data output is \(\pi(y)\), a contradiction. \markend
+
+\newpage
+\heading{20}{Which conclusion belongs to which test?}{THE LOGICAL BOUNDARY}
+Use the class of arithmetic averages (1). In the table, the tests on complete records concern the label law in the simultaneous-shift model. The factor result concerns the whole operator algebra.
+
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Test or implementation} & \textbf{What follows} & \textbf{Page}\\
+\midrule
+Two copies of the observed average preserve the unordered residue algebras
+ & The multiplier law splits across primes. A fair sign at three still passes. & 3\\
+Two copies of the reversible permutation preserve the finite unordered inputs
+ & The graph factors at every tested level. No graph comparison need be postulated. & 4\\
+One fixed transverse isometry extends to the modular shift algebra
+ & Homogeneity, prime locality, height-zero graph comparison and \(\Lip_{d_a}\Phi=1\) at all scales. & 6--7\\
+The label law admits such a lift
+ & Exactly the laws preserving every \(\Z[1/m]\). At most two Haar seeds suffice. & 10--13\\
+A modular automorphism preserves the two complete input inclusions level by level
+ & The fixed isometry and homogeneity are both recovered. & 14\\
+Merely measurable reversible map, all unfiltered whole-record exchanges
+ & Every product law has a realization, even with just one Haar seed. & 15\\
+Compression of a full tensor-product automorphism with a faithful factor auxiliary
+ & Only the identity expectation survives. & 17\\
+Pooling all \(2s\) fields of two runs without marking the data role
+ & Only the identity law survives, even for measurable Haar-preserving maps. & 19\\
+\bottomrule
+\end{tabularx}}
+
+\subh{What the observed expectation forgets}
+At finite modulus the observed matrix itself determines a reversible experiment. Give \((x,x')\) probability \(A_m(x',x)/m\) and swap the two entries. Symmetry makes the swap measure preserving, and observation of its first output conditional on \(x\) gives (1). For the sign at three this joint law already assigns mass \(1/6\) to \((1,2)\). The observed pairing supplies no independent Haar seed with the original denominators.
+
+Even for the identity law a hidden seed can undergo an isometric permutation that changes its second binary digit when its first ternary digit is one [28, p.~8]. The data and all their repetitions are unchanged, but the full graph then fails (6). No test of the averaged data alone can recover the behavior of this specified lift.
+
+\panel{\topic{Conclusion}Modular time supplies the graph comparison once the reversible operation on the original finite-precision variables is a morphism of that geometry. The trace, state and observed inclusions do not require every expectation to admit such a realization. The remaining selection problem concerns which auxiliary systems count as part of the arithmetic experiment.}
+
+\newpage
+\heading{21}{Reproducing the finite experiments}{SOURCES AND SCOPE OF THE CHECKS}
+Open \texttt{graph.html} locally. Compare the two orders of applying the shift and the parity involution, try the finite scalar test and inspect the seed costs. The calculator and checks use only the Python standard library.
+
+{\small\begin{verbatim}
+python3 graph.py sign 3 1
+python3 graph.py probe 6 2
+python3 graph.py probe 30 10
+python3 graph.py lift 2 3 2 1 3
+python3 graph.py lift 3 2 3 1
+python3 check_graph.py
+\end{verbatim}}
+
+The sign command takes ternary precision \(h\) and seed count \(k\). It distinguishes the exact finite agreement of the parity lift from the bound (8) on full retention for every lift with \(k\) seeds. The probe command accepts a modulus and scalar residue. The lift command evaluates the constructions for the full local principal-unit group. Give a prime, a precision in digits, the data and one or two seed values.
+
+\subh{What the checks examine}
+The tests enumerate permutations at modulus six, compare unordered preservation with graph factorization, and count agreement with the shift on finite data and seed spaces. Of the 720 maps, 12 are local and two homogeneous. For two fields at three, only 48 of the \(9!\) permutations pass the pooled test. They check congruence, homogeneity, exact conditional counts and bijectivity for the local constructions at small prime powers. At eight they separately test the balance and collision argument without imposing a formula on the output seed.
+
+The computations test finite instances. In particular they cannot establish normality of the operator extensions or continuity on the inverse limit. The general arguments in this research note have not been independently peer reviewed.
+
+\subh{Dependencies}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, December 2026 preprint, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{Definition 5.1 and Lemma 5.2}. We use the dyadic asymptotic restriction preorder and monotonicity of flattening rank.
+
+\textbf{Earlier Adelic ATG notes.} [19--20] describe the Haar factor and measured diagonal. [23] \emph{Adelic symmetry and tensor locality}, pp.~7--16 and 19--25, supplies the normalized relative algebra, the exchanges and the channel analysis. [24] gives the expectation classification and irreducibility. [27] studies the original probability rings. [28] \emph{Tensor comparison and arithmetic dilation}, pp.~2--8 and 13, supplies the metric, the graph test and the one-seed comparison without homogeneity.}
+\end{document}
