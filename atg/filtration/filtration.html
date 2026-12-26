@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic precision for auxiliary systems · Adelic ATG 30</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}
+.note{margin:.1rem 0 1rem;max-width:none}
+small,.tag,.formula,.number,.readout,button,label{overflow-wrap:anywhere}
+h2{margin-top:.42rem}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.steps div {min-width:0;padding:10px 12px;background:#edf4f4;border-radius:6px}
+.steps .ok{background:var(--mint);color:var(--teal)}
+.steps .fail{background:var(--peach);color:var(--rust)}
+.number{font:bold 1.32rem/1.45 system-ui,sans-serif}
+.trace{height:126px;display:flex;align-items:flex-end;gap:4px;padding:0;background:linear-gradient(#f3f6f6 49.6%,#cdd 50%,#f3f6f6 50.4%)}
+.trace div{flex:1;height:100%;background:var(--line);min-width:0;display:flex;align-items:flex-start;justify-content:center;color:var(--ink);font-size:.8rem}
+.trace .filled{background:var(--teal);color:white;min-height:28px;padding-top:5px;font-weight:bold}
+.trace .alt{background:var(--rust)}
+.ruler{display:flex;gap:4px;margin:3px 0 14px;font-size:.78rem}
+.ruler span{flex:1;text-align:center}
+.legend{display:flex;justify-content:space-between;gap:4px;color:var(--muted);font-size:.84rem;margin:9px 0 4px}
+label.pair{display:flex;justify-content:space-between;gap:8px}
+.pick{display:flex;gap:10px}
+.pick label{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:15px 0}
+th,td{border-bottom:1px solid var(--line);text-align:left;padding:7px}
+th{color:var(--muted);font-size:.79rem}
+tr.selected td{background:var(--mint);color:var(--teal);font-weight:700}
+footer{margin-bottom:10px}
+@media(max-width:600px){
+ .steps{gap:5px}.steps div{padding:8px 5px}.steps small{font-size:.73rem}
+ .number{font-size:1.03rem}.ruler,.trace div{font-size:.64rem}
+ .trace,.ruler{gap:1px}th,td{padding:5px 3px;font-size:.8rem}
+ h2{font-size:1.36rem}.legend{font-size:.72rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Research note 30</span><span>Modular time and arithmetic comparison</span></div>
+<h1>Where precision comes from</h1>
+<p class="intro">A rational shift finds the residue containing zero. Move the origin of two records together and test whether the output still recognizes the same classes.</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-pressed="true" aria-controls="translate">Common translation</button>
+<button aria-pressed="false" aria-controls="sources">Shift domains</button>
+<button aria-pressed="false" aria-controls="orbits">Orbit weights</button>
+</nav>
+<section id="translate">
+<div class="grid">
+<aside class="panel">
+ <div class="tag">One seed at three</div><h2>A sign from two leading digits</h2>
+ <p class="note">Read each integer’s first nonzero ternary digit, starting at the units. If the two digits differ, negate both fields. Leave the axes fixed.</p>
+ <div class="pick"><label>First datum<input type="number" id="y1" min="0" max="999" value="1"></label><label>First seed<input type="number" id="z1" min="0" max="999" value="3"></label></div>
+ <div class="pick"><label>Second datum<input type="number" id="y2" min="0" max="999" value="1"></label><label>Second seed<input type="number" id="z2" min="0" max="999" value="6"></label></div>
+ <label for="h">Add to both data fields <output id="oh"></output></label>
+ <input type="range" id="h" min="0" max="8" value="0">
+ <label for="k">Add to both seeds <output id="ok"></output></label>
+ <input type="range" id="k" min="0" max="8" value="1">
+ <div class="controls"><button id="one">First example</button><button id="far">Deeper digits</button><button id="same">No shift</button></div>
+</aside>
+<article class="panel" aria-live="polite">
+ <div class="tag">Complete output modulo three</div>
+ <h2 id="verdict"></h2>
+ <p class="note">Each box shows the output pair (data, seed). Equality compares both residues. Adding the same pair to the inputs keeps their difference fixed.</p>
+ <b>Before translation</b><div id="before" class="steps"></div>
+ <b>After translation</b><div id="after" class="steps"></div>
+ <p id="explain" class="formula"></p>
+ <div class="values">
+  <div><small>Best permutation error</small><b>2/9</b></div>
+  <div><small>Chance of a change</small><b>788/9477</b></div>
+  <div><small>As a percentage</small><b>8.31487%</b></div>
+ </div>
+ <p class="hint">These probabilities describe the whole three-adic experiment with independent Haar inputs and a fresh common Haar translation. They stay fixed as you change the example.</p>
+</article>
+</div>
+<div class="strip"><p><strong>Why one failure matters.</strong> The sign rule is reversible and preserves simultaneous rational shifts. Its output equality can still change under a common input translation. The first example works for all nearby pairs with the same input residues modulo nine.</p></div>
+</section>
+<section id="sources" hidden>
+<div class="grid">
+<aside class="panel">
+ <div class="tag">One coordinate</div><h2>Recover a class</h2>
+ <label>Modulus m<select id="mod"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+ <label for="class">Input class h <output id="oc"></output></label>
+ <input type="range" id="class" min="0" max="2" value="1">
+ <label for="times">Refinement b/m <output id="ot"></output></label>
+ <input type="range" id="times" min="1" max="4" value="2">
+ <div class="controls"><button id="reset">Original class</button><button id="refine">Refine again</button></div>
+ <div class="formula">The shift (b + 1)/b has source labels divisible by b and depth above log(1 + 1/b). The depth interval grows as b increases.</div>
+</aside>
+<article class="panel" aria-live="polite">
+ <div class="tag" id="sourcetag"></div><h2 id="sourceheading"></h2>
+ <p class="note">Each column is a residue modulo b. Colors show which part of the first shell is covered. Depth increases upward from zero to log 2.</p>
+ <div id="originalGrid"></div><div id="finerGrid"></div>
+ <p id="cover" class="formula"></p>
+</article>
+</div>
+<div class="strip"><p><strong>Why the value is fixed.</strong> The smaller and larger depth intervals overlap on each translated class. Two independent inputs on the overlap must have the same output residue. Taking all multiples of m extends that residue almost everywhere.</p></div>
+</section>
+<section id="orbits" hidden>
+<div class="grid">
+<aside class="panel">
+ <div class="tag">An inherited observation</div><h2>Forget the sign</h2>
+ <p class="note">Observe only the unordered orbit of the input under multiplication by ±1. Choose a parent orbit and a prime for the next refinement.</p>
+ <label>Parent modulus m<select id="base"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>9</option></select></label>
+ <label for="res">Representative <output id="or"></output></label>
+ <input type="range" id="res" min="0" max="2" value="1">
+ <label>Refine by p<select id="prime"><option>2</option><option selected>3</option><option>5</option><option>7</option></select></label>
+</aside>
+<article class="panel" aria-live="polite">
+ <div class="tag" id="orbitlabel"></div><h2 id="orbitheading"></h2>
+ <div class="values">
+  <div><small>Parent mass</small><b id="mass"></b></div>
+  <div><small>One label given parent</small><b id="given"></b></div>
+  <div><small>Finer modulus</small><b id="fine"></b></div>
+ </div>
+ <table><thead><tr><th>Finer orbit</th><th>Haar mass</th><th>Given parent</th></tr></thead><tbody id="children"></tbody></table>
+ <p class="formula" id="conclusion"></p>
+</article>
+</div>
+<div class="strip"><p><strong>Two probabilities.</strong> An orbit is an event on the original Haar sample. The distribution of a label conditioned on that orbit can have a denominator that was unavailable to the original sampler at that level.</p></div>
+</section>
+<footer><span>Adelic ATG · 30</span><span>Finite examples and exact probabilities · Runs offline</span></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const number=id=>Number(el(id).value);
+const put=(id,value)=>el(id).textContent=String(value);
+const mod=(x,m)=>(x%m+m)%m;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function fraction(a,b){
+ const g=gcd(a,b);
+ return b===g?String(a/g):a/g+"/"+(b/g);
+}
+const tabs=document.querySelectorAll("nav button");
+for (const tab of tabs) tab.onclick=()=>{
+ for (const other of tabs){
+  other.setAttribute("aria-pressed",String(other===tab));
+  el(other.getAttribute("aria-controls")).hidden=other!==tab;
+ }
+};
+function leading(x){
+ if(x===0)return 0;
+ while(x%3===0)x/=3;
+ return x%3;
+}
+function pair(y,z){
+ const u=leading(y),v=leading(z);
+ const sign=(!u||!v||u===v)?1:-1;
+ return "("+mod(sign*y,3)+", "+mod(sign*z,3)+")";
+}
+function box(title,content,style=""){
+ return '<div class="'+style+'"><small>'+title+'</small><div class="number">'+content+'</div></div>';
+}
+function sign(){
+ const ids=["y1","z1","y2","z2"], h=number("h"), k=number("k");
+ put("oh",h);put("ok",k);
+ if(ids.some(id=>!el(id).value||!el(id).validity.valid)){
+  put("verdict","Enter integers from 0 to 999");put("before","");put("after","");put("explain","Use whole input values.");return;
+ }
+ const [y,z,u,v]=ids.map(number);
+ function row(name,a,b){
+  const p=pair(y+a,z+b),q=pair(u+a,v+b);
+  el(name).innerHTML=box("First",p)+box("Second",q)+box("Residues",p===q?"Equal":"Different",p===q?"ok":"fail");
+  return p===q;
+ }
+ const first=row("before",0,0), last=row("after",h,k);
+ put("verdict",first!==last?"The common shift changes equality":"This pair keeps the same verdict");
+ put("explain","The input difference stays ("+(y-u)+", "+(z-v)+"). "+
+     (first!==last?"This pair witnesses a failure of translation invariance.":"One agreement cannot certify the rule for every input. Try the first example."));
+}
+function example(values){
+ ["y1","z1","y2","z2","h","k"].forEach((id,i)=>el(id).value=values[i]);sign();
+}
+el("one").onclick=()=>example([1,3,1,6,0,1]);
+el("far").onclick=()=>example([1,81,1,162,0,1]);
+el("same").onclick=()=>{el("h").value=0;el("k").value=0;sign();};
+function sources(){
+ const m=number("mod");
+ el("class").max=m-1;
+ const h=number("class"),r=number("times"),b=m*r;
+ put("oc",h);put("ot",r);put("sourcetag","Modulus "+m+"   /   finer modulus "+b);
+ put("sourceheading","Class "+h+" modulo "+m);
+ const residues=Array.from({length:b},(_,i)=>i).filter(i=>i%m===h);
+ function grid(id,t){
+  const cut=Math.log1p(1/t),height=100*(1-cut/Math.LN2);
+  let bars="",legend="";
+  for(let i=0;i<b;i++){
+   const active=i%m===h;
+   const alt=id==="finerGrid"&&i!==h;
+   bars+=active?'<div class="filled '+(alt?"alt":"")+'" style="height:'+height+'%"></div>':"<div></div>";
+   legend+="<span>"+i+"</span>";
+  }
+  el(id).innerHTML='<div class="legend"><strong>Shift '+(t+1)+"/"+t+"</strong><span>Depth &gt; "+
+     cut.toFixed(3)+" · "+height.toFixed(1)+'% covered</span></div><div class="trace">'+bars+
+     '</div><div class="ruler">'+legend+"</div>";
+ }
+ grid("originalGrid",m);grid("finerGrid",b);
+ put("cover","Translate the finer zero class by "+residues.join(", ")+". The resulting "+(r===1?"class covers":"classes cover")+" the original class over "+(r===1?"the same interval.":"a larger interval."));
+}
+el("refine").onclick=()=>{el("times").value=number("times")%4+1;sources();};
+el("reset").onclick=()=>{el("class").value=0;el("times").value=1;sources();};
+function orbit(x,m){return [...new Set([mod(x,m),mod(-x,m)])].sort((a,b)=>a-b);}
+function group(a){return "{"+a.join(", ")+"}";}
+function orbits(){
+ const m=number("base"),p=number("prime"),b=p*m;
+ el("res").max=m-1;
+ const r=number("res"),a=orbit(r,m);
+ put("or",r);put("orbitlabel","Sign action modulo "+m);put("orbitheading","Parent orbit "+group(a));
+ put("mass",fraction(a.length,m));put("given",fraction(1,a.length));put("fine",b);
+ let table="";
+ for(let i=0;i<b;i++){
+  const f=orbit(i,b);
+  if(i===f[0]&&a.includes(i%m))table+="<tr><td>"+group(f)+"</td><td>"+fraction(f.length,b)+"</td><td>"+fraction(f.length,p*a.length)+"</td></tr>";
+ }
+ el("children").innerHTML=table;
+ put("conclusion","The conditional child probabilities sum to one and have denominators dividing "+p+". "+
+   (a.length===2&&m%2!==0?"The probability 1/2 of a particular parent label is outside the original ring ℤ[1/"+m+"].":"Here the conditional probability of a single parent label is in the original probability ring."));
+}
+for (const section of ["translate","sources","orbits"]){
+ const update={translate:sign,sources,orbits}[section];
+ for(const input of el(section).querySelectorAll("input,select")) input.oninput=update;
+ update();
+}
+</script>
+</body>
+</html>

@@ -57,6 +57,8 @@ The twenty-eighth note, [Tensor comparison and arithmetic dilation](dilation/atg
 
 The twenty-ninth note, [Modular time and the full reversible graph](graph/atg-graph.pdf), shows that a fixed transverse isometry extending to the algebra of simultaneous rational shifts must commute with every profinite scalar. It classifies the unit averages with such a realization, proves the minimum seed count and identifies what is lost without finite precision. The [interactive experiments](graph/graph.html) and [calculator and checks](graph/) test the shift 8/7, prime projections and the obstruction modulo eight.
 
+The thirtieth note, [Arithmetic precision for auxiliary systems](filtration/atg-filtration.pdf), proves inheritance for additive factors and observations retaining independent rational shifts. A single common translation test recovers every residue level for a reversible operation in the simultaneous shift model. The [interactive experiments](filtration/filtration.html) and [calculator and checks](filtration/) exhibit the measurable sign obstruction, modular domains and finite orbit probabilities.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

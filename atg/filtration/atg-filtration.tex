@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Arithmetic precision for auxiliary systems},pdfsubject={Reconstructing finite quotients and testing common translations}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}ADDITIVE STRUCTURE \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Arithmetic precision for auxiliary systems}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tw}{\mathsf T}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PT}{\mathsf P}
+\heading{01}{Arithmetic precision for auxiliary systems}{NOTE 30 \quad / \quad ADELIC ATG}
+When an arithmetic operation uses a random seed, what makes that seed obey the same finite-precision rules as the data? There are two questions. Which finite quotients does the seed possess? Which of them must a reversible operation respect?
+
+\panel{\topic{Answer}For an additive Haar factor of finitely many adelic replicas, the original finite quotients are inherited automatically. On a complete record, modular time then turns one symmetry of the output distance into exact preservation of every level. The trace, state and unfiltered exchanges alone do not require this symmetry.}
+
+\subh{The test uses no prescribed output distance}
+Let \(x\) and \(y\) be two independent complete records, including their seeds. Measure the transverse distance \(D'\) between their output labels. Ask only that changing the common origin of the inputs have no effect,
+\[
+                         D'(x+h,y+h)=D'(x,y).
+\]
+The real depth variables, if present, are held fixed. No value of \(D'\) is specified. For a state-preserving automorphism of the simultaneous rational shift algebra of [29], we prove
+\[
+                 D'(x,y)=d_f(x,y)\qquad\text{almost everywhere}.
+\]
+Even if the output labels were merely measurable functions of the labels and depths, they now come from a single continuous isometry independent of depth. The proof uses the domains of the modular shifts \((b+1)/b\) to identify the residue containing zero. Translations determine all other residues.
+
+\subh{What remains free}
+The arithmetic state sees divisibility at the origin. It permits a change of the unit digits of a seed depending on its ratio to the data. We construct enough such changes to rule out any intrinsic finite partition resolving those digits in the unfiltered measured model, even with the entire data input fixed.
+
+For closed unit-group averages the translation test recovers the simultaneous conclusions of [29]. The multiplier law splits across primes, the original probability rings are preserved, and every dilated Lipschitz constant equals one.
+
+{\small\color{teal}Pages 2--6 treat auxiliary systems. Pages 7--12 treat reversible operations and the limits of modular symmetry. Pages 13--16 quantify the test. Pages 17--18 treat independent shifts. Pages 19--20 give conclusions and checks.}
+
+\newpage
+\heading{02}{Two meanings of inheritance}{THE ADDITIVE PART AND THE MEASURED PART}
+Write \(F=\widehat{\Z}=\prod_p\Z_p\), with additive Haar probability. A complete record in the original experiment has \(s=1+k\) fields in \(G=F^s\). One field holds the data and \(k\) hold independent Haar samples. Define
+\[
+ \FF_m(G)=\{f\in L^\infty(G):f(x+mh)=f(x)\ \text{for every }h\in G\}.
+\]
+Equalities in measured algebras are modulo null sets. This is the algebra of \(G/mG\). It is defined without naming a set of digit representatives.
+
+\subh{The precision used by the Dirac metric}
+Let \(L_J=\lcm(1,\ldots,J)\) and \(w(r)=(1+\log r)^{-1}\) with \(w(\infty)=0\). For \(x,y\in G\), write \(v_p(x-y)=\min_i v_p(x_{i,p}-y_{i,p})\). The transverse distance of [2, 20, 28] on the labels is
+\[
+ d_f(x,y)=\sup_p w\big(p^{1+v_p(x-y)}\big),\qquad
+ d_f(x,y)<w(J)\ \Longleftrightarrow\ x-y\in L_JG .                \tag{1}
+\]
+Thus preserving the chain \(\FF_{L_J}\) suffices to preserve the metric. Preserving all \(\FF_m\) additionally separates the primes.
+
+\subh{Which auxiliaries are being considered?}
+First take a compact metrizable abelian group \(K\) with Haar probability and the ordinary integer multiplications. No coordinate system or profinite topology is assumed. We ask what rational shifts and their trace imply about \(K/mK\), and when these quotients exhaust the measurable labels. An additive factor of \(F^r\) is the image of a continuous onto group homomorphism, allowed to have a kernel. Page 5 gives a formulation by conditional expectations.
+
+Then consider an automorphism of the measured algebra of simultaneous shifts on complete records. The output labels need initially have no regularity at all. They may also depend on the real depths. The aim is to recover finite precision for this operation without specifying its values on finite residues.
+
+\panel{The additive structure and the transverse metric are part of the adelic model [20, p.~2]. A general auxiliary von Neumann algebra with a state need not carry either one. We keep track of exactly where they enter.}
+
+\newpage
+\heading{03}{Trace balance determines the finite indices}{THE REAL JACOBIAN FIXES THE NUMBER OF FINITE LABELS}
+Suppose the auxiliary has \(k\ge1\) real coordinates on the first shell \((1/2,1)^k\). Take compact abelian \(K\) as on page 2 with each multiplication \([m]\) injective, so that division on its image is unique. Use the product of Lebesgue measure and Haar probability. Normalization constants cancel.
+
+Assume that for each \(j\ge2\) the following partial shift has positive-measure domain and preserves the trace measure,
+\[
+       (\lambda,jz)\longmapsto\big((j+1)\lambda/j,(j+1)z\big),
+       \qquad z\in K,
+\]
+where both real tuples must lie in the shell. These are just the consecutive rational shifts of the replicated model. If the original data field also travels along, its real and finite Jacobians cancel one another.
+
+\panel{\topic{Index theorem}For every \(m\ge1\),
+\[
+         [K:mK]=m^k,\qquad K/mK\simeq(\Z/m\Z)^k.                    \tag{2}
+\]
+In particular the probability of a specified residue is \(m^{-k}\). The group identification may require a choice of basis. The kernel \(mK\) is canonical.}
+
+\topic{Proof}The compact subgroup \(jK\) has positive Haar measure and hence finite index \(i_j\). Comparing the source and range of the shift gives
+\[
+       \frac1{i_j}=\left(\frac{j+1}{j}\right)^k\frac1{i_{j+1}} .
+\]
+Therefore \(i_j/j^k\) is constant for \(j\ge2\). Since \([a]\) identifies \(K\) with \(aK\), we have \(i_{ab}=i_ai_b\). Taking \(a=b=2\) forces the constant to be one.
+
+At a prime \(p\), \(K/pK\) is a vector space of dimension \(k\) over \(\F_p\). Lift a basis to \(K\). By successive subtraction of a linear combination and division by \(p\), these lifts generate \(K/p^hK\) over \(\Z/p^h\Z\). The orders in (2) force bijectivity. For coprime \(a,b\), B\'ezout gives \(aK+bK=K\) and \(aK\cap bK=abK\). The Chinese remainder theorem finishes the proof. \markend
+
+The exponent \(k\) comes from the number of real coordinates participating in the shift. The trace of a single data field cannot assign a dimension to an unspecified external source of randomness.
+
+\newpage
+\heading{04}{The part invisible to every modulus}{A SHARP OBSTRUCTION TO RECOVERING THE WHOLE AUXILIARY}
+Under (2) the residue maps give a canonical surjection
+\[
+      K\xrightarrow{\ \pi\ }\varprojlim_m K/mK \ \simeq\ F^k,
+        \qquad D=\ker\pi=\bigcap_{m\ge1}mK.                           \tag{3}
+\]
+Surjectivity follows by compactness, since any finite family of compatible residues has a common representative at the least common multiple. The basis lifts on page 3 can be used consistently for every power of a given prime. Thus the isomorphism on the right exists, with no preferred basis required.
+
+\panel{\topic{Exhaustion criterion}The invisible subgroup \(D\) is the connected component \(K^0\) of zero. The following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The finite residue algebras generate \(L^\infty(K)\).
+\item \(K\) is totally disconnected.
+\item The integer multiplications extend to a continuous unital \(F\)-module action.
+\item For a Haar sample \(z\), \(n!z\) tends to zero in probability.
+\end{enumerate}}
+
+Indeed \(K^0\subset D\) since the quotients are finite. Conversely \(K/K^0\) is profinite, so any element outside \(K^0\) is detected in a finite quotient, whose exponent annihilates the image of \(D\). If \(D\ne0\), translation by a nonzero member fixes every residue function but moves some continuous function. If \(D=0\), (3) gives both generation and the continuous scalar action. Since \(n!\to0\) in \(F\), this action gives uniform convergence of \(n!z\) to zero by compactness. Conversely \(n!z\) has Haar law on \(n!K\), invariant under every translation in \(D\). A point mass at zero can be its weak limit only if \(D=0\). \markend
+
+\subh{An adelic example of the obstruction}
+Take \(K=F^k\times(\mathbb A_\Q/\Q)\), using the additive quotient. Its extra factor is the compact connected dual of the discrete group \(\Q\) [6, 23]. Multiplication by every positive integer is an automorphism there, by division on \(\Q\). It therefore changes neither the domain fractions nor the trace balance on page 3. All the finite quotients are unchanged. Yet the entire added factor lies in \(D\).
+
+This example concerns the index and partial-shift assumptions. It does not assert that the enlarged system is isomorphic to the original measured factor.
+
+\newpage
+\heading{05}{Inheritance from genuine adelic replicas}{ONE TRANSLATION SYMMETRY OF AN AUXILIARY OBSERVATION}
+Let an auxiliary be extracted from \(F^r\), with no chosen output basis. Write \(E\) for the Haar-preserving conditional expectation onto the observed von Neumann subalgebra \(\mathcal B\subset L^\infty(F^r)\). Suppose its range is invariant under integer shifts in the \(r\) input fields, in both directions. Equivalently \(E\) commutes with these shifts, by uniqueness of the orthogonal projection in \(L^2\).
+
+\panel{\topic{Inheritance theorem}There is a closed subgroup \(N\le F^r\) such that \(\mathcal B=L^\infty(K)\) pulled back by \(\pi:F^r\to K=F^r/N\). Moreover
+\[
+       \pi^*\FF_m(K)=\mathcal B\cap\FF_m(F^r)
+                       =E\big(\FF_m(F^r)\big)                       \tag{4}
+\]
+for every \(m\). If the rational shifts of page 3 act on \(K\) as specified there, then \(K\simeq F^k\) and these levels exhaust it.}
+
+\topic{Proof}Integer translations are dense in all translations, which act strongly continuously in \(L^2\). Therefore \(E\) commutes with all of them. Each character of \(F^r\) spans a one-dimensional joint eigenspace. The orthogonal projection \(E\) either keeps the character or kills it. The retained characters form a subgroup \(\Lambda\le(\Q/\Z)^r\) by closure under multiplication and conjugation. Let \(N\) be their common kernel. Pontryagin duality and Fourier completeness identify the range with the functions of the quotient \(F^r/N\).
+
+At modulus \(m\) one keeps precisely the characters of order dividing \(m\) in \(\Lambda\). Equivalently \(\pi(mF^r)=mK\), proving (4). The quotient of a profinite group by a closed normal subgroup is profinite. Page 4 finishes the argument. \markend
+
+\subh{What is automatic here}
+For a literal replica, or a continuous additive factor, translation invariance of the observable algebra is built in. An arbitrary measurable partition of the Haar space need not have this property. Formula (4) concerns a quotient. A subgroup in an ambient space has a different issue, since \(pF\cap pF=pF\) whereas \(p(pF)=p^2F\).
+
+\newpage
+\heading{06}{Recovering all levels without a chosen basis}{AN UNMARKED ADDITIVE COMPARISON ON TWO COPIES}
+On \(G\simeq F^s\), consider two labels together. Let \(\mathcal C\) be the functions on \(G^2\) invariant under every simultaneous affine change of coordinates
+\[
+               (x,y)\longmapsto(Ax+h,Ay+h),
+        \qquad h\in G,\quad A\in\Aut_{\rm cont}(G,+).
+\]
+This defines one algebra from the compact additive group. No prime, basis, threshold or metric occurs in its definition.
+
+\panel{\topic{Recognition theorem}Inside \(\mathcal C\), the unique kernel of an equivalence relation with \(m^s\) equiprobable classes, up to null sets, is
+\[
+                      R_m(x,y)=\one_{mG}(x-y).
+\]
+The corresponding finite observation is the range of the integral operator with kernel \(m^s R_m\).}
+
+\topic{Proof}For any partition into \(n=m^s\) equal classes the analogous integral operator is the orthogonal projection onto the class functions. If its kernel is invariant, the range is invariant under translations and continuous additive automorphisms. By page 5 the range is spanned by a finite subgroup \(\Lambda\) of the dual, of order \(n\).
+
+The case \(n=1\) is immediate. Otherwise let \(d\) be the exponent of \(\Lambda\). It contains a character of order \(d\), by the elementary structure theorem for finite abelian groups. All order-\(d\) characters of \(G\) are in one orbit. Indeed they correspond to primitive rows modulo \(d\). At each prime power a unit entry can be moved to the first position and the other entries cleared. These operations lift to invertible matrices over \(\Z_p\), and the local matrices assemble over \(F\). Thus \(\Lambda\) contains all such rows. They generate the entire group of characters killed by \(d\). Its order is \(d^s\), forcing \(d=m\). This identifies both the range and the kernel. \markend
+
+\subh{The original data fixes the scale}
+The level called \(m\) has \(m\) classes on one data field. Trace balance gives the exponent \(s\) on a complete record. Hence this recognition can be made consistently across dimensions. In fact the single algebra \(\mathcal C\) is generated by the \(R_m\). After translation invariance reduces a kernel to a function of \(x-y\), its Fourier coefficients are constant on the orbits of exact order. Sums over those orbits are obtained from the \(R_m\) by divisor inversion.
+
+\newpage
+\heading{07}{What modular time supplies at the origin}{THE FIRST SHELL OF THE RELATIVE MODULAR ALGEBRA}
+Take \(G=F^s\), \(I=(0,\log 2)\), and \(\Omega=I^s\times G\). On the first shell the trace integrates against a density proportional to \(e^{-\sum_i t_i}\), and the arithmetic state \(\psi_s\) uses uniform depth. Both use Haar labels, independently of depth. Use the normalized restrictions throughout.
+
+In the notation of [29, pp.~5--6], let \(B\) be the first-shell corner of the measured factor, with arithmetic state \(\psi_0\). The algebra for simultaneous shifts is
+\[
+ \N_s=\left\{X\in B^{\bt s}:
+   \left(\sigma^{\psi_0}_{u_1}\bt\cdots\bt\sigma^{\psi_0}_{u_s}\right)(X)=X
+                                     \ \text{if }\sum_i u_i=0\right\}.
+\]
+Its centralizer for \(\psi_s\) is the diagonal \(\Dir=L^\infty(\Omega)\). For a positive reduced \(q=a/b\) with \(1/2<q<2\), the simultaneous shift sends
+\[
+       (\mathbf t,x)\longmapsto(\mathbf t-\log q\,\one,qx)
+\]
+when both depth vectors are in \(I^s\) and \(x\in bG\). The eigenspace with modular character \(u\mapsto q^{-isu}\) consists of diagonal multiples of this partial shift. Indeed the relative flows require equal rational labels in every slot, and different common labels have different characters.
+
+\panel{\topic{Fixed sets}Every normal \(\psi_s\)-preserving automorphism \(\alpha\) commutes with modular time, so it fixes the supremum of the initial supports of each eigenspace. For \(q=(b+1)/b\), \(b\ge2\), this is the indicator of
+\[
+          S_b=I_b^s\times bG,\qquad
+          I_b=(\log(1+1/b),\log 2).
+                                                                  \tag{5}
+\]
+The depth boxes \(I_b^s\) increase to \(I^s\).}
+
+On the centralizer write \(Z(\mathbf t,x)\in G\) for the output label of \(\alpha\), using the pullback convention. It has Haar law under the arithmetic state. No action on the depths, no continuity and no preservation of a label subalgebra are assumed. Equation (5) gives the essential implication
+\[
+         (\mathbf t,x)\in S_b \quad\Longrightarrow\quad
+                          Z(\mathbf t,x)\in bG\quad\text{a.e.}      \tag{6}
+\]
+
+\newpage
+\heading{08}{From one symmetry to every residue class}{THE MODULAR TRANSLATION ARGUMENT}
+Take two independent inputs \(u=(\mathbf t,x), v=(\mathbf r,y)\in\Omega\). Write \(u+h=(\mathbf t,x+h)\). For \(m\ge2\) put
+\[
+          R'_m(u,v)=\one_{\{Z(u)=Z(v)\bmod m\}}.
+\]
+Suppose this one event is invariant under all simultaneous translations of the inputs, as an equality in the measured two-copy algebra. It may initially depend on both depth vectors.
+
+\panel{\topic{One-modulus lemma}There is a permutation \(\pi_m\) of \(G/mG\) such that
+\[
+              Z(\mathbf t,x)\bmod m=\pi_m(x\bmod m)
+                                        \qquad\text{a.e.}           \tag{7}
+\]
+In particular \(R'_m=R_m\) and \(\pi_m(0)=0\). Only the zero-label implications (6) for multiples of \(m\) and the output Haar law are needed.}
+
+\topic{Proof}Set \(b=jm\) with \(j\ge1\). The two outputs agree modulo \(m\) almost everywhere on \(S_m\times S_b\), since both are zero there modulo \(m\). Translation invariance carries this assertion to
+\[
+     \big(I_m^s\times(h+mG)\big)
+       \ \times\ \big(I_b^s\times(h+bG)\big).                       \tag{8}
+\]
+Both factors have positive measure. A finite-valued function that agrees for almost every independent pair across two such sets is constant almost everywhere on both, with the same value. This follows by Fubini.
+
+First use \(b=m\). On the smaller depth box there is therefore one output value per input coset \(h+mG\). Now fix one of these cosets and let \(b\) grow through multiples of \(m\). As \(h\) ranges over representatives of the \(bG\)-cosets inside it, the first factor of (8) is unchanged. The second factors cover the whole chosen coset over the larger depth box. Thus its original output value persists on every larger box. Their union exhausts all depths.
+
+Only countably many translates have been used. The Haar output law forces the resulting finite map to be bijective, since every input and every output class has mass \(m^{-s}\). The zero class was fixed from the start. \markend
+
+\topic{Minimal shifts}It suffices to test simultaneous addition of the \(s\) standard basis vectors. Their integer combinations represent every residue needed in (8).
+
+\newpage
+\heading{09}{An exact criterion without marked levels}{WHAT THE OPERATION MUST RESPECT}
+Let \(\mathcal C\) be the unmarked affine invariant algebra of page 6, embedded in \(\Dir\bt\Dir\) by ignoring depths. Let \(\mathcal T\) be the larger algebra invariant under simultaneous translations alone, allowing all dependence on ordered depths. Write \(d(u,v)=d_f(x,y)\) and \(D'(u,v)=d_f(Z(u),Z(v))\).
+
+\panel{\topic{Main theorem}For the state-preserving modular automorphism of page 7 the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \((\alpha\bt\alpha)(\mathcal C)\subseteq\mathcal T\).
+\item \(D'\in\mathcal T\). The output distance is unchanged when both input origins are shifted together.
+\item \(D'=d\) almost everywhere.
+\item \(Z(\mathbf t,x)=\Phi(x)\) almost everywhere for one bijective transverse isometry of \(G\) satisfying \(\Phi(cx)=c\Phi(x)\) for every \(c\in F\).
+\end{enumerate}
+In this case \(\alpha\) preserves every \(\FF_m(G)\) and \(\alpha\bt\alpha\) fixes \(\mathcal C\) pointwise.}
+
+\topic{Proof}The input distance belongs to \(\mathcal C\) by (1), so the first condition implies the second. The strict cuts \(D'<w(J)\) are exactly \(R'_{L_J}\). Page 8 makes each cut the original cut and gives the permutations at every \(L_J\). Thus the distances agree. If equality of distances is given first, the same argument applies.
+
+The permutations commute with reduction because they agree with the output almost everywhere and every input class has positive measure. Their inverse limit is a bijective transverse isometry \(\Phi\) with \(Z=\Phi\) almost everywhere. Modular time implies homogeneity as recalled on page 10. A homogeneous bijective isometry acts by local isometries at every prime and preserves congruence at every modulus. Thus all \(R_m\) are fixed, which gives the first assertion by page 6. \markend
+
+\subh{Why this tests less information at the outset}
+The first test asks that the image of an intrinsic algebra lie in a larger algebra. The second tests the symmetry of one scalar function. Neither test specifies any matching of output levels with input levels. The matching is a consequence of (5).
+
+\newpage
+\heading{10}{Consequences for arithmetic comparison}{FROM THE FIRST SHELL TO THE FULL GRAPH}
+For clarity we give the homogeneity step of [29, p.~6] after the recovery of \(\Phi\). The modular character fixes the shift operator \(V_q\) up to a diagonal phase. Indeed \(\alpha(V_q)\) belongs to the same eigenspace and has the full initial projection. Apply \(\alpha\) to \(V_q^*fV_q\) for a cylinder function of the labels. The phase cancels. On the source the result is
+\[
+          f(\Phi(qx))=\one_{bG}(\Phi(x))\,f(q\Phi(x)),
+\]
+where the right side is zero outside its domain. Taking \(f=1\) and then separating cylinders gives \(b\Phi(aw)=a\Phi(bw)\) for \(q=a/b\) on the shell. Continuity and full support give equality everywhere.
+
+For \(q=(j+1)/j\), \(j\ge2\), induction gives \(2\Phi(jw)=j\Phi(2w)\). The sequence \(j=1+n!\) tends to one in \(F\), so \(2\Phi(w)=\Phi(2w)\). Cancel two in the torsion-free group and use density of positive integers to obtain
+\[
+                          \Phi(cw)=c\Phi(w)\qquad(c\in F).
+\]
+Taking \(c\) one at \(p\) and zero elsewhere proves prime locality. Testing inputs differing only at \(p\) proves that each local map is an isometry.
+
+\subh{The same three conclusions}
+For \(a\ge1\), \(d_a(x,y)=d_f(ax,ay)\) is exactly preserved. In particular \(\Lip_{d_{p^n}}(\Phi)/(n\log p)\to0\). At level \(L_J\) each prime's output is a permutation of its own complete input. Relabeling the output at each tensor site gives the full graph from the identity graph at ATG height zero [28, p.~8].
+
+Suppose the conditional data law is multiplication by a Haar unit in a closed subgroup \(H\le F^\times\). The output at \(1\bmod p\) returns to one with probability \(1/|H(p)|\), where \(H(m)\) denotes the image modulo \(m\). Locality and congruence make this probability a multiple of \(p^{-k}\). Since \(|H(p)|\mid p-1\), it must equal one.
+
+Then \(|H(p^j)|\mid p^{j-1}\). Local orders at distinct primes are coprime, forcing the joint image to be the product. Hence \(H=\prod H_p\) and \(|H(m)|\mid m\). All orbit probabilities belong to \(\Z[1/m]\). Conversely [29, pp.~10--13] constructs modular isometries for exactly these laws, so the new test admits nontrivial examples.
+
+\newpage
+\heading{11}{Why the unfiltered data cannot select a tower}{AN OBSTRUCTION EVEN WHEN THE INPUT DATA ARE FIXED}
+Keep the trace, the arithmetic state, simultaneous rational shifts, the depth variables, all diagonal input data observables and the unfiltered primewise exchanges of \emph{complete records} at every arity. Do not require preservation of the additive comparison on page 6. A finite observation intrinsically selected by these retained data would have to be invariant as a subalgebra under their symmetries.
+
+\panel{\topic{Obstruction}With at least one seed, every such finite-dimensional diagonal subalgebra is insensitive to all the unit parts of the seeds. In particular no invariant family of individually specified finite levels can generate the complete label algebra. This holds even if each seed valuation is also retained.}
+
+\topic{Proof}Fix one seed \(z\) and prime \(p\), and write \(y\) for the data. Off the null axes put
+\[
+        \ac_p(y)=p^{-v_p(y_p)}y_p,\qquad
+        u=\ac_p(z)/\ac_p(y)\in\Z_p^\times.
+\]
+Conditional on the data, all valuations, the depths and the other seed components, \(u\) has uniform unit law. For any Haar-preserving measurable bijection \(T\) of the local unit group, replace \(u\) by \(T(u)\), leaving everything else unchanged. This changes only the unit part of \(z_p\). The ratio is unchanged by every common rational scaling. The transformation therefore commutes with the partial shifts and preserves their domains. It induces a normal automorphism by pullback of both endpoints of the graph kernels [29, p.~6]. It preserves both laws. Its repetitions commute with every exchange of whole local records.
+
+A finite-dimensional diagonal algebra has only finitely many projections. In \(L^2(\psi_s)\), distinct ones have a positive minimum separation. An automorphism supported on a set of sufficiently small measure moves each indicator by less than that separation. If it preserves the algebra it must fix every projection in it.
+
+Use swaps of two unit cylinders of the same sufficiently fine precision, matching all higher digits. Their supports are arbitrarily small. Invariance under all these swaps makes the conditional means on every cylinder at any sufficiently fine level equal, with all other variables fixed. Martingale convergence eliminates \(u\). Repeating this for each seed and prime eliminates all seed unit parts, by independence and approximation by finite cylinders. \markend
+
+\newpage
+\heading{12}{A common translation exposes a hidden sign}{WHICH SYMMETRIES ARE EXCLUDED?}
+The previous obstruction is robust. Restrict a unit-cylinder swap to the region \(v_p(z_p)-v_p(y_p)=j\) for one fixed integer \(j\), and fix the axes. This still commutes with common rational scaling. It gives a homeomorphism. Away from the axes the defining cases are clopen locally. Near a point on just one axis the chosen valuation difference eventually fails, and at the origin the norms are unchanged. The small-support proof now applies for each integer \(j\). Even requiring the symmetries to be continuous leaves the obstruction to a distinguished finite tower.
+
+\subh{A fair sign tests the difference between the models}
+At three take one seed. Put \(\lambda=\pm1\) equal modulo three to \(\ac_3(z)/\ac_3(y)\) and send
+\[
+             (y_3,z_3)\longmapsto(\lambda y_3,\lambda z_3).
+\]
+Fix the axes and all other primes. The ratio is unchanged, so this is an involution preserving Haar measure, each simultaneous shift and the unfiltered whole-record exchanges [29, p.~15]. Its data law is the fair sign. It has no continuous representative.
+
+\panel{\topic{A finite witness}Use the two local inputs \((1,3)\) and \((1,6)\). Their first ternary digits agree. The output data digits are \(1\) and \(2\). Add \((0,1)\) to both inputs. The two seeds \(4,7\) now have the same leading digit and the two outputs agree modulo three. These statements hold throughout the corresponding input cylinders modulo nine.}
+
+Take the input residues at two equal across the two samples, and take the common translation zero away from three. Then this is also a failure of the single distance test at the cut \(w(3)\). The corresponding pairs have positive measure.
+
+\subh{A condition that would go too far}
+Requiring every output \emph{difference} to be determined by the input difference would constrain a continuous label map to be affine. Evaluating at the origin gives the additive law for \(\Phi-\Phi(0)\). If homogeneous, the map is linear over \(F\). For a unit average the data at zero must remain zero for all seeds, eliminating every seed term in the first row. Only a deterministic law remains. The distance test allows nonlinear implementations.
+
+\newpage
+\heading{13}{One relative entropy test}{THE INFORMATION LOST BY FORGETTING THE COMMON ORIGIN}
+Give \(\Omega^2\) its product arithmetic law \(\mu\). Define the conditional expectation
+\[
+                  \Tw f(u,v)=\int_G f(u+h,v+h)\dd h.
+\]
+It retains both depth vectors and the label difference. Write \(\Tw_0\) for the further average over the two depth vectors, keeping just the difference. These are expectations on the diagonal. Translations themselves need not extend to automorphisms of the shift algebra.
+
+\subh{One normal state from the original distance}
+Set \(c=\int d\dd\mu\) and \(r=d/c\). Here \(0<c<\infty\), and \(r\) is positive almost everywhere because Haar labels have no atoms. The density \(r\) defines a normal probability law. On the measured algebra one may compose this law with the diagonal expectation. After the two-copy operation its pulled-back density is \(r'=D'/c\). We work on the diagonal, where the relative entropy in nats is classical.
+
+\panel{\topic{Sufficiency criterion}The loss of relative entropy against the reference \(\mu\) on retaining the common-translation invariant observations is
+\[
+   \mathcal L=\int r'\log r'\dd\mu-\int(\Tw r')\log(\Tw r')\dd\mu
+             =\int r'\log\frac{r'}{\Tw r'}\dd\mu .
+\]
+It vanishes precisely when the modular operation preserves every original residue algebra, with one fixed label isometry. The same criterion holds with \(\Tw_0\).}
+
+The equality uses the conditional expectation identity, with truncation for the logarithm. Strict convexity of \(t\log t\) gives equality precisely when \(r'=\Tw r'\). Apply page 9. In that case \(D'=d\), so discarding the depths also loses nothing. Conversely, \(\Tw_0\) has smaller range than \(\Tw\). Recovery at equality simply restores the original conditional reference law given the retained variables.
+
+\subh{Why the reference state alone cannot work}
+The reference and the unconditioned distribution of \(D'\) are unchanged by every state-preserving automorphism. The test looks at the statistical dependence of the output distance on the common input origin. It uses the original metric to choose a pair of laws. Ordinary modular invariance does not imply sufficiency for this pair.
+
+\newpage
+\heading{14}{How far is a finite digit from being recovered?}{A BOUND FROM THE TRANSLATION TEST}
+Use any modulus \(m\ge2\). Set \(M=m^s\), \(A=R_m\), \(B=R'_m\) and
+\[
+ \delta_m=\norm{B-\Tw B}_2^2,\qquad
+ \delta_m^0=\norm{B-\Tw_0 B}_2^2,\qquad
+ \beta_m=\left(1-\frac{\log(1+1/m)}{\log 2}\right)^s .
+\]
+Here and below the reference law is \(\mu\). The probability that a fresh uniform common translation changes the truth of \(B\) is \(2\delta_m\), by expanding the square. Let \(e_m\) be the least mismatch probability between \(Z\bmod m\) and a fixed permutation of the input residues.
+
+\panel{\topic{Stability with depths averaged out}
+\[
+       e_m\ \le\ \frac{M^2}{\beta_m^2}\,\delta_m^0 .
+\]
+If \(Z\) depends only on labels, then \(\delta_m^0=\delta_m\) and the sharper bound \(e_m\le M^2\delta_m\) holds.}
+
+\topic{Proof}Write \(P_{ij}\) for the conditional probability of output \(j\) at input residue \(i\). Both marginals are uniform, so \(P\) is doubly stochastic. Put \(a=\Prb(A=1,B=0)\). Independent repetitions give
+\[
+            Ma=1-M^{-1}\sum_{i,j}P_{ij}^2,\qquad
+                     Ma/2\le e_m\le Ma .                          \tag{9}
+\]
+For the upper bound decompose \(P\) into permutation matrices by the Birkhoff--von Neumann theorem. The mean agreement of those permutations is \(M^{-1}\sum P_{ij}^2\). For the lower bound, a pair in the mismatch event has at least one disagreement with any chosen permutation, given equal input residues. Each member still has its original law under that conditioning.
+
+Given a difference in \(mG\), the two labels both belong to \(mG\) with probability \(1/M\). Independently both depth vectors lie in \(I_m^s\) with probability \(\beta_m^2\). Hence (6) gives \(\Tw_0 B\ge\beta_m^2/M\) on \(A=1\). Since \(B\) is an indicator,
+\[
+       \delta_m^0=\int(1-B)\Tw_0 B\dd\mu\ \ge\ a\beta_m^2/M .
+\]
+If \(Z\) uses only labels, (6) holds on \(mG\) without the depth restriction, replacing \(\beta_m\) by one. \markend
+
+\newpage
+\heading{15}{Stability with real depths left visible}{TESTING THE WEAKER SYMMETRY QUANTITATIVELY}
+Let \(b\) be any positive multiple of \(m\). One can use \(\delta_m\) itself even if \(Z\) depends on the real depths.
+
+\panel{\topic{Bound on each modulus}
+\[
+             e_m\ \le\ 1-\beta_b^2+
+                           \frac{2M b^s}{\beta_m}\delta_m .          \tag{10}
+\]
+In particular \(e_m\to0\) as \(\delta_m\to0\) for fixed \(m,s\), by first taking \(b\) large. The estimate gives \(O_{m,s}(\delta_m^{1/(s+1)})\) by rounding \(\delta_m^{-1/(s+1)}\) up to a multiple of \(m\).}
+
+\topic{Proof}On equal input residues with the first depth vector in \(I_m^s\) and the second in \(I_b^s\), a fraction \(b^{-s}\) of common translations puts the second label in \(bG\) and the first in \(mG\). The two outputs then agree modulo \(m\). Since \(\delta_m=\int(1-B)\Tw B\dd\mu\), we obtain
+\[
+  \Prb(B=0\mid A=1,\ \mathbf t\in I_m^s,\ \mathbf r\in I_b^s)
+                     \le \frac{M b^s}{\beta_m\beta_b}\delta_m .
+\]
+For two samples with equal input residues and both depths in \(I_b^s\), introduce a third sample in their common residue with depth in \(I_m^s\), otherwise independently uniform. If their output residues differ, at least one differs from the third output. Use the last bound twice and allow total failure outside the larger depth boxes. This bounds \(Ma\) in (9) by (10). Finally \(1-\beta_b^2\le 2s/(b\log2)\). \markend
+
+\subh{From the single distance test to the individual levels}
+For \(m=L_J\), the gap between the two sides of the strict cut in (1) is at least \(g_J=w(J)-w(J+1)>0\). Comparing before and after the same random translation gives
+\[
+   g_J^2\delta_{L_J}\le\norm{D'-\Tw D'}_2^2\le 2c\,w(2)\mathcal L .
+\]
+The last inequality follows from \((t\log t)''=1/t\ge c/w(2)\) on the range of \(r'\) and conditional Jensen. Thus one scalar loss controls each fixed level. The constants deteriorate with precision. No uniform estimate for the whole tower is asserted.
+
+\newpage
+\heading{16}{How often the fair sign fails}{AN EXACT THREE-ADIC CALCULATION}
+For any realization of the fair sign at three with \(k=s-1\) independent Haar seeds, \(e_3\ge3^{-s}\). Indeed, at data nonzero modulo three a permutation of the first residues assigns each data output a probability with denominator dividing \(3^k\). The target probability \(1/2\) differs by at least \(1/(2\cdot3^k)\). Multiply by \(2/3\) for nonzero data. By page 14,
+\[
+       \delta_3^0\ge\beta_3^2\,3^{-3s},\qquad
+       \delta_3\ge3^{-3s}\quad\text{for a depth-independent map}.
+\]
+
+\subh{The measurable implementation on page 12}
+For one seed the two output digits are the leading digits of the opposite fields where the corresponding inputs are units, and zero where the inputs vanish modulo three. Five of the nine residue pairs have deterministic outputs. Four have a balanced choice. The coordinate swap on the four unit pairs and identity elsewhere attains optimal agreement \(7/9\), so \(e_3=2/9\).
+
+For a given difference \((a,b)\), put \(i=v_3(a)\), \(j=v_3(b)\), and let \(\theta_{ij}\) be the chance of agreeing output residues under a uniform common translation. With \(3^{-\infty}=0\), we get
+\[
+ \theta_{ij}=\begin{cases}
+        0 & i=j=0,\\
+        (1-2\cdot3^{-j})/9 & i=0,\ j\ge1,\\
+        (1-2\cdot3^{-i})/9 & j=0,\ i\ge1,\\
+        1-\frac49(3^{-i}+3^{-j}) & i,j\ge1 .
+ \end{cases}
+\]
+To see this, a shift of valuation \(r\) preserves the first nonzero digit of a uniform three-adic integer with probability \(q_r=1-2/3^{r+1}\). Splitting by the first digit gives \(q_0=1/3\) and \(q_r=2/3+q_{r-1}/3\). If \(i=0\), the data must be units on both sides and the seed must be zero modulo three on both sides. This gives \(q_{j-1}/9\) when \(j\ge1\). If \(i,j\ge1\), only the two mixed unit patterns can disagree, each of probability \(2/9\).
+
+Conditional on \(i\ge1\), the first two moments of \(3^{-i}\) are \(1/4,1/13\). Independence gives \(\Ex\theta=1/9\), \(\Ex\theta^2=659/9477\). Hence
+\[
+                 2\delta_3=2\Ex[\theta(1-\theta)]
+                          =788/9477\ \simeq\ 8.31\%.
+\]
+
+\newpage
+\heading{17}{Inheritance from independent rational shifts}{A SECOND ROUTE FOR AUXILIARY OBSERVATIONS}
+There is a positive result for auxiliary systems selected by conditional expectations, even when their label algebra is not invariant under translations. Work in \(M=B^{\bt k}\) on \(k\) first-shell replicas, before restricting to synchronized arrows. Write \(\Dir_k=L^\infty(I^k\times F^k)\).
+
+Let \(\mathcal B\subset M\) be a von Neumann subalgebra. Suppose that for every available positive rational \(q\) in each individual field, \(\mathcal B\) contains a partial isometry on the full graph of that shift, with all other fields idle. Arbitrary diagonal phases are allowed. Take the trace-preserving expectation \(E_{\mathcal B}\).
+
+\panel{\topic{Independent shift theorem}The expectation preserves the product arithmetic state. Its action on the diagonal is averaging over a single closed subgroup \(H\le (F^\times)^k\) of coordinatewise unit multipliers. Thus it commutes with every finite residue projection. No auxiliary filtration, additive quotient or named arrow phase is assumed.}
+
+\subh{Recover the depths before applying the expectation}
+Let \(P_{i,q}\) be the initial support of the shift in field \(i\). For almost every \((\mathbf t,x)\),
+\[
+ t_i=\sup\{\log q:P_{i,q}(\mathbf t,x)=1\},\qquad
+ v_p(x_{i,p})=\sup\{-v_p(q):P_{i,q}(\mathbf t,x)=1\}.              \tag{11}
+\]
+Include \(q=1\). The upper bounds are the shell and integrality conditions. For the reverse bounds use ergodicity of the one-field relation restricted to the first shell. Its algebra is the nonzero corner of the factor of [19--20]. Almost every source can reach every one of a countable list of positive-measure target sets. Use arbitrarily shallow depths for the first equality and the \(p\)-unit set for the second.
+
+All these observables are consequently affiliated with \(\mathcal B\). The product state has density proportional to \(e^{\sum_i t_i}\) in the trace, so is preserved. Also \(E_{\mathcal B}\) carries \(\Dir_k\) into \(\Dir_k\). Indeed a diagonal input commutes with every depth projection. By bimodularity so does its output. The only Fourier terms commuting with each individual depth are diagonal.
+
+In the synchronized algebra only the common shift is available. That difference will matter in the proof.
+
+\newpage
+\heading{18}{Which finite levels do the observations see?}{THE CONDITIONAL LAW AND A COUNTEREXAMPLE}
+Disintegrate the diagonal expectation as a kernel. It fixes the depths and valuations in (11), hence samples labels of the form \(ux\), \(u\in(F^\times)^k\). Almost surely the unit tuple is unique since all components are nonzero. Denote its conditional law by \(\mu_{\mathbf t,x}\).
+
+Conjugating a diagonal function by each available partial isometry and using bimodularity shows that the kernel at a shifted input is the shifted kernel. Phases cancel and the domains are fixed. The ratios defining \(u\) are unchanged, so \(\mu_{\mathbf t,x}\) is invariant along every individual arrow. The independent product relation is ergodic, by applying one-field ergodicity in each field in turn. A countable family of cylinders therefore gives a single law \(\mu_*\).
+
+Idempotence yields \(\mu_* *\mu_*=\mu_*\), by uniqueness of the ratio law. In every finite image its support is a subgroup. At a point of largest mass the convolution identity averages masses over the entire support, forcing equality. Thus all projections are uniform and the original law is Haar on its closed support \(H\). This proves the theorem by the argument of [24, pp.~3--4] with independent shifts. \markend
+
+\subh{An inherited filtration, possibly coarser}
+Write \(\PT_m\) for averaging the labels over cosets of \(mF^k\), retaining the depths. Unit multiplication permutes the cosets, and hence on the diagonal
+\[
+           \PT_m E_{\mathcal B}=E_{\mathcal B}\PT_m .
+\]
+On depth-independent labels the inherited algebra is exactly the functions of \(H(m)\)-orbits in \((\Z/m\Z)^k\). These levels exhaust the observed label algebra. Each orbit has probability \(|O|/m^k\). Under refinement from \(m\) to \(pm\) an orbit \(O'\) over \(O\) has conditional probability \((|O'|/|O|)/p^k\), with integer numerator by transitivity. These are probabilities of the auxiliary observations. Conditioning a raw label on an orbit can still give \(1/|O|\).
+
+\panel{\topic{Only simultaneous shifts}Average the identity and the involution of page 12 on \(\N_2\). This expectation fixes all simultaneous shift operators. At the inputs \((1,3)\) and \((1,6)\), it sends the indicator of data \(1\bmod3\) to \(1\) and \(1/2\), respectively, on whole cylinders modulo nine. Thus it fails to preserve the level modulo three.}
+
+\newpage
+\heading{19}{What the arithmetic geometry requires}{THE ROLE OF THE COMMON ORIGIN}
+Three different assertions have emerged. The first concerns the source of randomness, the second a permitted observation of that source, and the third the way an operation uses it.
+
+\topic{The source}A compact additive auxiliary with the trace balance of page 3 has the correct finite quotient sizes. An additive factor of the original replicas automatically has an exhaustive filtration. A connected component of an external auxiliary can be invisible to all finite quotients.
+
+\topic{The observation}If an arithmetic subalgebra retains the independent rational shifts, it inherits the finite levels in the precise sense of commuting conditional expectations. It can have fewer atoms than the original system.
+
+\topic{The operation}The simultaneous algebra of [29] permits nonlinear reversible couplings with a seed. Its modular time determines the class containing zero on each depth box. Common translation invariance of the output distance carries that information to all the classes. This implication needs no separately marked filtration.
+
+\noindent\includegraphics[width=\linewidth]{sources.pdf}
+
+{\small In the one-field illustration, the shift \(4/3\) finds the zero class modulo three. Translation selects the class containing one. The shift \(7/6\) reaches smaller depths, and translations by one and four cover the two parts of that same class. Larger multiples exhaust the shell. The two-copy proof on page 8 uses these overlaps to keep the output value fixed.}
+
+\panel{\topic{Boundary}The unfiltered measured symmetries by themselves do not require common translation invariance. It is a property of how the operation treats the additive comparison of two inputs. If an arithmetic operation must respect this comparison, finite precision follows. Whether a given class of physical or computational couplings must respect it is a separate question.}
+
+\newpage
+\heading{20}{Finite checks and dependencies}{REPRODUCING THE EXPERIMENTS}
+Open \texttt{filtration.html} locally. Follow a residue class to smaller depths, test the effect of translating both inputs of the fair sign, and compare finite unit orbits with conditional probabilities. The calculator and checks use Python 3.10 or later and the standard library.
+
+{\small\begin{verbatim}
+python3 filtration.py source 3 6 1
+python3 filtration.py source 3 24 1
+python3 filtration.py sign 1 3 1 6 0 1
+python3 filtration.py defect
+python3 filtration.py bound 3 2 0.000001
+python3 check_filtration.py
+\end{verbatim}}
+
+The source command takes \(m,b,h\) with \(m\mid b\), and lists the translates of the finer source in one coordinate. The sign command takes two data-seed pairs followed by their common translation. Defect computes the infinite three-adic probability on page 16 by rational moments. Bound optimizes (10) over an indicated finite range of multiples.
+
+\subh{What the computations establish}
+The checks enumerate small finite partitions and compare source preservation with the common translation test. They examine additive quotients, orbit refinements, the finite permutation bound and the sign probabilities. With eight ternary digits the directly enumerated change rate is \(8.31486757\%\). Truncation can matter only if at least one of the eight scalar coordinates of the pair and its translate vanishes modulo \(3^8\). A union bound gives absolute probability error at most \(8/3^8\), independently of the analytic formula. The computations do not establish the operator-algebraic or infinite-limit arguments. These proofs have not been independently peer reviewed.
+
+\subh{Sources}
+{\small
+\textbf{Earlier Adelic ATG notes.} [2, 20] give the point metric. [6, 23] specify the additive dual and the rational diagonal. [19--20] give the Haar factor and first-shell state. [23, pp.~12--16] constructs the relative modular algebra. [24, pp.~2--4] treats one-field arithmetic expectations. [27--28] relate Haar sampling, prime locality, dilation and full graph comparison. [29, pp.~5--7, 10--16] supplies the modular shift model, the homogeneous constructions and the measurable sign example.
+
+\textbf{Standard results.} We use Pontryagin duality, Fourier completeness on compact abelian groups and the structure theorem for finite abelian groups. For the doubly stochastic decomposition in (9) see G.~Birkhoff, \emph{Tres observaciones sobre el \'algebra lineal}, Universidad Nacional de Tucum\'an, Revista, Serie A \textbf{5} (1946), 147--151. Relative entropy is computed directly on a commutative probability space.}
+\end{document}
