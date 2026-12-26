@@ -67,6 +67,8 @@ The thirty-third note, [Tensor comparison and phase independence](phase/atg-phas
 
 The thirty-fourth note, [Arithmetic measurements on replicas](replicas/atg-replicas.pdf), separates the availability of independent settings from the requirement to use them. It proves a two-pair criterion for consistent conditional expectations and shows how a paired exchange with a reference input recovers every mixed readout. The [interactive experiments](replicas/replicas.html) and [calculator and checks](replicas/) compare setting laws, block ranks, the paired window test and an expectation controlled by the real depths.
 
+The thirty-fifth note, [Modular sufficiency and paired measurements](recovery/atg-recovery.pdf), identifies the least sufficient algebra of the paired posterior states. It gives an entropy test for zero extra ATG cost, proves a positive information loss for every collective classical measurement in the dyadic example and computes the exact worst-case simulation error. The [interactive experiments](recovery/recovery.html) and [calculator and checks](recovery/) compare phase changes, modular time and simulation on repeated trials.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

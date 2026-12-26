@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 34 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
+[Guide to all 35 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
 
 ## A three-prime experiment
 
@@ -74,6 +74,7 @@ flowchart TD
 | 32 | Recover rational position windows from phase independence of output probabilities, while leaving arrows free to change. | [Rational windows](atg/windows/README.md) |
 | 33 | Separate the cost of comparing amplitudes from the cost of reading a phase in averaged arithmetic probabilities. | [Phase independence](atg/phase/README.md) |
 | 34 | Determine when replicated inclusions force independent arithmetic measurements and test the answer with two pairs. | [Measurements on replicas](atg/replicas/README.md) |
+| 35 | Identify the states that position would need to recover and compute the cost and optimal error of simulating a paired measurement. | [Modular sufficiency](atg/recovery/README.md) |
 
 ## How to apply the framework
 
@@ -115,7 +116,13 @@ With the original position readout available, the result depends on when we can 
 
 One fixed experiment recovers every mixed readout by linear processing. Place the signal and a reference in two arms, average their exchange, then measure position on one arm and the arithmetic output on the other. Repeating the paired expectation suffices even after erasing its swap decisions.
 
-**Can arithmetic modular sufficiency require the paired experiment to be simulable from input position probabilities at zero additional ATG cost?**
+[Note 35](atg/recovery/atg-recovery.pdf) shows that arithmetic modular sufficiency on the original shell leaves the cost of this paired experiment undetermined. Condition a faithful diagonal input prior on each paired outcome using the Petz transpose. Position is sufficient for these states exactly when it simulates the full readout. On rational grids this is equivalent to zero additional ATG cost.
+
+In the [paired simulation experiment](atg/recovery/recovery.html) two signals have identical position probabilities. On half the trials the reported position identifies the reference, and the arithmetic answer reveals the signal’s sign. The optimal worst-case simulation error is $1/4$ on one trial and tends to one on repeated trials, even with joint processing.
+
+There is a single-time test on each grid. Add the paired yes effect to the identity and normalize to a state. At $t=\pi/\ln 2$, its modular flow preserves position exactly when that arithmetic answer is simulable from positions.
+
+**Which arithmetic observations beyond the original shell could force this modular test while leaving the rational dilation arrows free?**
 
 ## Working with the notes
 

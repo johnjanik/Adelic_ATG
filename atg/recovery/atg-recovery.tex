@@ -1,0 +1,776 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Modular sufficiency and paired measurements},pdfsubject={Which arithmetic experiments can be recovered from input position probabilities?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MODULAR SUFFICIENCY \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Modular sufficiency and paired measurements}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tw}{\mathsf T}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PT}{\mathsf P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\Ak}{\mathbb A_{\mathbb Q}}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\OO}{\operatorname{O}}
+
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\zz}{\zeta}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\meas}{\lambda}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\idop}{\mathrm I}
+\newcommand{\Dden}{\mathscr D}
+\newcommand{\Uzero}{U_0}
+\newcommand{\ang}{\operatorname{av}}
+
+\newcommand{\eqM}{\sim_{\rm M}}
+\newcommand{\Zt}{\Z_2}
+\newcommand{\Qt}{\Q_2}
+\newcommand{\rr}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\operatorname{Pr}}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\supps}{\operatorname{supp}}
+\newcommand{\pos}{\mathcal P}
+
+\newcommand{\ooM}{\mathcal M}
+\newcommand{\scrR}{\mathcal R}
+\newcommand{\scrL}{\mathcal L}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Xavg}{\mathsf E}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cond}{\operatorname{E}}
+\newcommand{\prb}{\operatorname{Pr}}
+\newcommand{\alg}{\operatorname{alg}}
+\newcommand{\lten}{\mathbin{\otimes}}
+\newcommand{\ov}{\overline}
+\newcommand{\epss}{\varepsilon}
+
+\newcommand{\deph}{\Delta}
+\newcommand{\stateh}{\psi}
+\newcommand{\Egap}{\mathfrak L}
+\newcommand{\ddist}{\operatorname{TV}}
+\newcommand{\Off}{\operatorname{off}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cD}{\operatorname{D}}
+\newcommand{\sib}{\mathsf B}
+\newcommand{\obsK}{\mathsf K}
+\newcommand{\mdl}{\mathsf M}
+\newcommand{\post}{\mathsf P}
+\newcommand{\od}{\operatorname{od}}
+\newcommand{\defic}{\epsilon}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\binh}{H_2}
+\heading{01}{Modular sufficiency and paired measurements}{NOTE 35 \quad / \quad ADELIC ATG}
+Does arithmetic modular sufficiency force the paired measurement of [34] to be simulable from position probabilities at zero extra ATG cost?
+
+\panel{\topic{Answer}No for the arithmetic experiment on the measured window. Two implementations agree there, even on every replica, and have different simulation costs. Yes if position is sufficient for the states obtained by conditioning a faithful diagonal input prior on the paired outcomes. The latter test has an exact modular and relative-entropy formulation. Its inclusion in the experiment is the missing premise.}
+
+\subh{One obstruction, three measurements of its size}
+Use the 64-cell Fourier example at two. Place the reference arm on the integral cells, as prescribed by the finite marginal of the first shell. Two inputs have identical position probabilities. When the position arm reports an integral cell we know that the signal reached the arithmetic arm. Its binary answer then reveals the input sign exactly.
+
+\[
+\begin{array}{lc}
+\toprule
+\text{Quantity for the paired binary experiment}&\text{Value}\\
+\midrule
+\text{Extra ATG rate for the full readout matrix}&\log_2(65/64)\\
+\text{Information lost on the uniform posterior experiment}&0.135027\ \text{bits}\\
+\text{Optimal worst-case total variation error on one trial}&1/4\\
+\bottomrule
+\end{array}
+\]
+The second row uses a faithful uniform input on the whole grid. The fixed reference arm is a different system. On \(n\) trials the best position-only simulation error tends to one. We compute its exact value even allowing a collective classical simulator and entangled inputs.
+
+\subh{A modular test at a single time}
+Tilt the grid trace by the identity plus the paired yes effect. At \(t=\pi/\log 2\) preservation of position by this new modular flow is equivalent to exact simulation of the paired binary experiment. The original arithmetic clock sets the time scale. The tilt contains the additional observation.
+
+At fixed resolution even a collective classical measurement of the posterior states loses information at a positive rate when a paired effect is off diagonal. This holds without specifying position as the only allowed classical record.
+
+{\small\color{teal}Pages 2--6 separate the experiments and give the counterexample. Pages 7--13 prove the recovery, cost and modular criteria. Pages 14--16 pass to all records and quantify the effect of refinement. Pages 17--20 solve the simulation problem. Pages 21--22 test arbitrary collective classical observations. Pages 23--24 give conclusions, checks and sources.}
+
+\newpage
+\heading{02}{Which experiment is sufficient?}{THE MEASURED WINDOW AND THE AMBIENT AMPLITUDES}
+Use \(F=\widehat{\Z}\) and the measured arithmetic window of [19--24],
+\[
+ W=\{(e^{-t},y):y\in F,\quad 0\le t\le
+                      \inf_p\big[(1+v_p(y_p))\log p\big]\},\qquad
+ R=\one_W\big(L^\infty(\A_\Q)\rtimes\Q^\times\big)\one_W .
+\]
+The trace \(\tau\) and the arithmetic state \(\psi\) integrate the identity coefficient against normalized \(e^{-t}dt\,dy\) and \(dt\,dy\). The density \(d\psi/d\tau\) is proportional to \(e^t\). The modular flow has character \(q^{-iu}\) on each partial positive rational shift \(q\), and its centralizer is the position diagonal.
+
+A subalgebra is sufficient for a specified family of normal states when one recovery channel recovers each state from its restriction. In this finite tracial setting, for a family containing the trace and with finite relative entropies, the least sufficient algebra is generated by the trace densities, using their spectral projections [24, p.~6]. For \(\tau,\psi\) it is the algebra of depth. Adding the marked shift tests forces the arrows into the sufficient algebra. In particular the diagonal alone cannot recover those nontrivial arrow tests.
+
+\subh{The ambient question of [32--34]}
+Use \(s\ge2\) fields, \(G=F^s\) and
+\[
+ X=\R^s\times\AF^s,\qquad \HH=L^2(X),\qquad
+ \Omega=(1/2,1)^s\times G .
+\]
+On \(\Omega\) the trace and state both use uniform independent finite labels. The algebra of simultaneous partial shifts is the relative modular fixed algebra of [29, p.~5]. Its centralizer is again the position diagonal.
+
+\panel{A Fourier implementation \(U\) commutes with the additive Fourier transform, preserves the shell and implements the specified action on its diagonal. An ambient arithmetic event \(B\) is invariant under \(\GL_s(F)\) acting on the finite coordinates. Its pullback is \(A_B=U^*M_{\one_B}U\). The probability question ranges over \emph{all} ambient inputs.}
+
+The reference states on the corner are faithful there. Extension by zero leaves the complement untested. On the shell itself a state-preserving automorphism carries the centralizer to itself, so the corresponding position probabilities already have a classical interpretation.
+
+\newpage
+\heading{03}{The two inputs have different roles}{A FIXED REFERENCE ARM AND A VARIABLE SIGNAL}
+On \(N\) cells write \(D_i=|i\rangle\langle i|\), \(\Dir=\Span\{D_i\}\), and \(\deph\) for deletion of off-diagonal entries. The signal is a density matrix \(\rho\), with position law \(x_i=\Tr(\rho D_i)\). The arithmetic readout has effects \(A_a\ge0\), \(\sum_a A_a=I\). They can be compressions of the \(A_B\) of page 2.
+
+Fix a reference-arm state \(\varphi\) and set \(r_i=\varphi(D_i)\), \(q_a=\varphi(A_a)\). Exchange the two arms with probability \(1/2\), read position in the first arm and the arithmetic outcome in the second, and forget the switch [34, p.~8]. The resulting measurement has effects
+\[
+     K_{ia}=\tfrac12(q_aD_i+r_i A_a),\qquad
+     \obsK(\rho)_{ia}=\tfrac12(q_ax_i+r_i\Tr(\rho A_a)).            \tag{1}
+\]
+The simulator is supplied only \(x\). In the statistical question it must be one stochastic matrix \(L\), independent of \(\rho\), with \(\obsK(\rho)=Lx\). The ATG question compares two matrices of linear functionals with their entries and outcomes as separate sites (page 10).
+
+\panel{\topic{Exact simulation}A stochastic simulator exists for all signal states exactly when each \(A_a\) is diagonal. In that case its columns are uniquely
+\[
+              L_{ia,j}=\langle j|K_{ia}|j\rangle .                 \tag{2}
+\]
+The same conclusion holds if the probability law is merely required to depend on \(x\), without assuming a linear rule.}
+
+Indeed \(\rho\) and \(\deph\rho\) have the same positions. Equality of the readouts on this pair for every \(\rho\) forces \(K_{ia}=\deph K_{ia}\). Conversely (2) is positive, has column sums one and works for diagonal effects. To pass between families use
+\[
+          2\sum_a K_{ia}=D_i+r_iI,\qquad
+          2\sum_i K_{ia}=A_a+q_a I.                               \tag{3}
+\]
+These identities also prove \(\Span K=\Dir+\Span A\). Neither the span nor exact simulability requires a faithful state in the reference arm.
+
+\newpage
+\heading{04}{Two implementations with identical shell data}{A REVERSIBLE OPERATION ON ONE AUXILIARY FIELD}
+We recall and specialize the dyadic example of [33, pp.~4--8]. Work on \(\Q_2\), with \(\vol(\Z_2)=1\) and Fourier conductor \(\Z_2\). Write \(B_j=2^{-j}\Z_2\), \(S_j=B_j\setminus B_{j-1}\), \(P_j=M_{\one_{B_j}}\). Let \(E_l\) average over translations by \(2^l\Z_2\), and let \(Rf(t)=f(-t)\) on this page.
+
+The commuting position and frequency cuts give odd projections
+\[
+    Q_{jl}=\tfrac12(I-R)(P_j-P_{j-1})(E_l-E_{l-1}),\qquad j,l\ge1 .
+\]
+Integral translations preserve these balls. Fourier interchanges \(P_j\) and \(E_j\), so it sends \(Q_{jl}\) to \(Q_{lj}\) by conjugation. Set \(Q=Q_{13}\), \(Q'=Q_{31}\). The unitary \((Tf)(t)=f(4t)/2\) takes the first space onto the second, and Fourier conjugates \(T\) to \(T^*\).
+
+\panel{The orthogonal involution
+\[
+                   V=I-Q-Q'+TQ+T^*Q'                              \tag{V}
+\]
+commutes with Fourier. It exchanges two subspaces off \(\Z_2\) and fixes all functions supported on \(\Z_2\).}
+
+Use \(V\) on the two-adic scalar of one auxiliary field and the identity elsewhere. This gives the ambient \(U\) of page 2. It is the identity on all amplitudes in the integral finite strip. Thus both \(U\) and the ambient identity can be paired with the very same identity automorphism of the shell algebra, with the same action on all its replicas. All shell states, their restrictions, recovery maps and entropy equalities in that experiment are unchanged. This includes the simultaneous shift tests and the replicated exchange expectations.
+
+\subh{What this counterexample tests}
+These are two implementers of one measured action. Sufficiency of an algebra selected solely from the shell family has the same truth value for both. We next show that zero-cost simulation of their ambient paired readouts has different truth values. We make no claim that conjugation by \(U\) acts on a larger crossed product containing every ambient shift.
+
+\newpage
+\heading{05}{What the arithmetic reference reveals}{TWO SIGNS WITH THE SAME INPUT POSITIONS}
+Use the grid \(2^{-3}\Z_2/2^3\Z_2\), represented by the 64 cells \(i/8+8\Z_2\). In the order \(4,36,60,28\) take the two normalized lists
+\[
+            f_+=(1,-1,1,-1)/2,\qquad
+            f_-=(1,-1,-1,1)/2 ,
+\]
+zero elsewhere, in the normalized indicator basis. Both are supported on \(S_1\). The first is even and stays fixed. The second is odd and changes sign under translation by four, hence lies in \(Q\). It moves to \(S_3\).
+
+Let the arithmetic answer be membership of the half-integral ball \(B_1\). On complete records use \(\R^s\times\tfrac12 G\), fixing the other finite coordinates to be integral. This event is invariant under changes of finite frame. Let the reference arm have the finite Haar law of the first shell, uniform on the eight integral cells. The operation is the identity there, so \(q_{\rm yes}=1\). The binary yes probabilities for the signals alone are one and zero.
+
+\begin{center}
+   \includegraphics[width=.99\linewidth]{sources.pdf}
+\end{center}
+
+\topic{A visible record of the hidden switch}If the displayed position is integral, the reference went to position. On that branch, of probability \(1/2\), the arithmetic answer reveals the sign. Otherwise the signal went to position and both trials have the same answer. The yes probabilities after discarding position are one and \(1/2\).
+
+\panel{For the identity implementation the same paired readout is diagonal. For (V) two equal position laws give paired distributions at total variation distance \(1/2\). Thus exact simulation fails. The distinction survives the arithmetic averaging because the answer is a finite-frame invariant.}
+
+The normalized trace reference over all 64 cells in [34, p.~16] gives \(q_{\rm yes}=1/4\). We use the integral reference to keep the switch visible on these packets. A normalized reference wave supported on the integral cells gives the same answer as their uniform mixture when its position law is uniform.
+
+\newpage
+\heading{06}{What recovery of the original family implies}{SUFFICIENCY IS RELATIVE TO THE INPUT STATES}
+Suppose a restriction \(J\) of states admits a common recovery \(\mathcal T\) on a family \(\mathcal P\). Then for any readout \(\obsK\),
+\[
+                       \obsK(\rho)=(\obsK\mathcal T)(J\rho)
+                              \qquad(\rho\in\mathcal P).
+\]
+For classical \(J\) the right side is a stochastic simulation on that family. Extending to a larger set of states requires control of directions outside its linear span.
+
+\subh{Even all diagonal states leave a gap}
+Take \(\mathcal P\) to be every density matrix on a finite grid that is diagonal in position. It includes every strictly positive choice of depth or cell weights. The map that reassembles the diagonal from the position distribution recovers \(\mathcal P\), as well as all diagonal laws on arbitrarily many trials. Moreover \(\Dir\) is the least sufficient subalgebra for this family, since it contains the trace and the family spans the diagonal.
+
+Equation (2) then simulates \(\obsK\) on every tested input. The two sign inputs of page 5 have the same diagonal and lie outside this family. The recovery operation loses the information needed to distinguish them.
+
+\subh{A check with nontrivial modular time}
+For a separate finite example, use a depth factor \(M_2\) with faithful normalized density \(\diag(2,1)/3\) in the ordinary matrix trace convention. Tensor with \(M_{64}\) in the normalized trace state. Keep the algebra \(M_2\otimes\Dir\) by the expectation \(\id\otimes\deph\). It preserves both the product trace and the indicated state and commutes with their modular flow. The depth matrix units have the modular frequencies of doubling and its inverse.
+
+The entire depth factor is retained. The retained algebra is sufficient for all states whose densities belong to it. The operation \(I\otimes V\) commutes with that modular flow. Giving both sign inputs the same depth state leaves them indistinguishable in the restriction, with the same contradiction on the paired readout.
+
+\panel{This last illustration uses a matrix amplification. The direct comparison on the arithmetic shell is the one on pages 4--5. Neither argument treats input position measurement as sufficient for arbitrary noncommuting arithmetic arrow states.}
+
+\newpage
+\heading{07}{The states supplied by a measurement}{A RECOVERY THEOREM IN A FINITE VON NEUMANN ALGEBRA}
+Let \(M\) have a faithful normal tracial state \(\tau\). Let \(B\subseteq M\) be a unital von Neumann subalgebra with trace expectation \(E_B\), and let \(\psi\) have faithful density \(h\) affiliated with \(B\). Thus \(E_B\) also preserves \(\psi\). Assume \(\tau(h|\log h|)<\infty\), as in the arithmetic window of [24]. For a finite list of nonzero effects \(K_y\in M\) summing to \(I\), define
+\[
+     p_y=\psi(K_y),\qquad
+     d_y=\frac{h^{1/2}K_y h^{1/2}}{p_y},\qquad
+     \rho_y(X)=\tau(d_y X).                                        \tag{4}
+\]
+All \(p_y>0\), and \(\sum_y p_y\rho_y=\psi\). The map taking a classical point mass at \(y\) to \(\rho_y\) is the Petz transpose of the measurement at \(\psi\). We call these the posterior states. This definition needs no particular physical instrument for the measurement.
+
+\panel{\topic{Theorem}The following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item The probabilities of the \(K_y\) can be computed from restriction to \(B\) for every normal input state.
+\item All \(K_y\) belong to \(B\).
+\item \(B\) is sufficient for \(\{\psi,\rho_y:y\}\).
+\item Restriction to \(B\) preserves each relative entropy \(\cD(\rho_y\Vert\psi)\).
+\end{enumerate}
+In item 3 one may include the trace. The common recovery is extension by \(E_B\).}
+
+\topic{Proof}Compare any input \(\rho\) with \(\rho|_B\circ E_B\). They agree on \(B\). Equality of their readouts for all \(\rho\) gives \(K_y=E_B K_y\). Conversely effects in \(B\) themselves measure the restriction.
+
+The order bound \(d_y\le h/p_y\) gives finite relative entropy against \(\psi\) and finite \(\rho_y(|\log h|)\). By the entropy identity on page 8, item 4 means that every \(d_y\) is affiliated with \(B\). This is equivalent to \(K_y\in B\). For the inverse implication from densities to effects, cut down to \(1/j\le h\le j\), multiply on both sides by the bounded inverse square root there and take the strong limit. Extension by \(E_B\) then recovers the states. Any common recovery implies item 4 by data processing in both directions. \markend
+
+\newpage
+\heading{08}{One entropy loss for all outcomes}{THE ARITHMETIC STATE AS A REFERENCE}
+Use bits throughout, with \(\cD(\rho\Vert\sigma)=\tau(d_\rho(\log_2 d_\rho-\log_2 d_\sigma))\) and the usual support conventions. If \(\rho\) has the finiteness properties of page 7, the relative-entropy identity of [24, p.~6] reads
+\[
+ \cD(\rho\Vert\psi)-\cD(\rho|_B\Vert\psi|_B)
+             =\cD(\rho\Vert\rho|_B\circ E_B).                     \tag{5}
+\]
+Indeed \(E_B(d_\rho)\) is the density of the recovered state. The expectations of \(\log h\) agree before and after restriction. The same holds for the log of the recovered density by bimodularity, first on bounded truncations. This proves the identity. The right side vanishes exactly when the original density is affiliated with \(B\).
+
+\subh{Keep the outcome register}
+In the direct sum of one copy of \(M\) per outcome use the states
+\[
+             J=\bigoplus_y p_y\rho_y,\qquad
+             Z=\bigoplus_y p_y\psi .
+\]
+Here \(J\) records the posterior experiment and \(Z\) its independent marginals. Let the subscript \(B\) denote restriction in each block. The log probabilities cancel, so
+\[
+ \begin{split}
+ \Egap_\psi(K;B)
+   &:=\cD(J\Vert Z)-\cD(J_B\Vert Z_B)\\
+   &=\sum_y p_y\,\cD\big(\rho_y\Vert\rho_y|_B\circ E_B\big)\ge0.
+ \end{split}\tag{6}
+\]
+This measures the mutual information lost on retaining \(B\) and the classical outcome. It vanishes precisely in the four cases on page 7.
+
+\panel{\topic{Asymptotic consequence}For the same fixed experiment on independent trials, (6) is additive on tensor powers. Hence loss \(o(n)\) on \(B^{\bt n}\) already gives exact one-trial simulation. This uses additivity of relative entropy for product states and the product restriction.}
+
+For a pair of faithful joint states one may use \((J+Z)/2\) and \(Z\). The loss generally changes, but vanishing is equivalent, by (5) and linearity. Equality for the original \(\psi,\tau\) alone only certifies that \(h\) was retained. It says nothing about the extra densities in (4).
+
+\newpage
+\heading{09}{The least sufficient algebra of the pair}{WHAT IF WE CHANGE THE PRIOR OR OMIT THE TRACE?}
+In \(M_N\) take \emph{any} faithful input prior \(H\) of ordinary trace one, independent of the choice of reference arm in (1). Use \(H_y=H^{1/2}K_yH^{1/2}/p_y\), \(p_y=\Tr(H K_y)\), omitting zero effects.
+
+\panel{\topic{Minimality}The smallest subalgebra sufficient for the paired posterior states \(H_y\) alone is
+\[
+                  \mathcal A=W^*(\Dir,H,A_a:\text{all }a).
+\]
+In particular, position is sufficient exactly when both the prior and all arithmetic effects are diagonal. No faithful choice of prior can hide an off-diagonal arithmetic effect.}
+
+\topic{Proof}Let \(T\) be restriction to a sufficient subalgebra \(B\) followed by a common recovery channel. Then \(T^*\) has range in \(B\). The channel \(T\) fixes every \(H_y\), their average \(H\) and, by (3), each rank-one matrix \(v_i v_i^*\) with \(v_i=H^{1/2}e_i\).
+
+Write \(T(X)=\sum_l R_l X R_l^*\) with \(\sum_l R_l^*R_l=I\). Positivity and rank one imply \(R_l v_i=c_{li}v_i\). The coefficient vectors \(c_i\) have norm one. Taking inner products gives
+\[
+            H_{ij}=\langle v_i,v_j\rangle
+                  =\langle c_i,c_j\rangle H_{ij}.
+\]
+Thus \(c_i=c_j\) on each connected component of the nonzero entries of \(H\). Since \(H^{1/2}\) is invertible within each component, the corresponding \(v_i\) span its coordinate space. Each \(R_l\) is scalar on that space.
+
+Consequently \(T^*\) fixes every matrix within each such block. In particular \(H\in B\) and \(\Dir\subseteq B\). Apply page 7 with \(h=NH\). It gives \(K_y\in B\), hence \(A_a\in B\) by (3). Conversely \(\mathcal A\) contains every \(H_y\), so its trace expectation gives a common recovery. \markend
+
+\subh{Linear dimension and algebra dimension}
+Let \(m=\dim\Span A\) and \(t=\dim(\Dir\cap\Span A)\). The readout rows have dimension \(N+m-t\). For the algebra join distinct cells \(i,j\) whenever \(H_{ij}\) or some \((A_a)_{ij}\) is nonzero. For component sizes \(b_l\),
+\[
+               \mathcal A=\bigoplus_l M_{b_l},\qquad
+               \dim\mathcal A=\sum_l b_l^2 .
+\]
+Indeed cutting a generator by \(D_i,D_j\) gives a matrix unit on each edge up to scale. Products along paths give the entire component. All generators are block diagonal across components.
+
+\newpage
+\heading{10}{When the extra ATG cost is zero}{KEEP THE COMPARISON SITES FIXED}
+For a fixed real rational paired measurement, form the matrix \(K\) with row \(y=(i,a)\) acting by \(X\mapsto\Tr(K_y X)\). The second site indexes the entries of \(X\). Let \(D\) be the matrix extracting the \(N\) original diagonal entries. The rows of \(D\) and \(K\) use the same input columns.
+
+\panel{\topic{Equivalence}The additional ATG rate of \(K\) from \(D\) is
+\[
+                    \log_2\!\left(\frac{N+m-t}{N}\right).         \tag{7}
+\]
+It is zero if and only if \(\Egap_\psi(K;\Dir)=0\) for one faithful diagonal prior. This is also equivalent to a single exact stochastic simulation for all inputs.}
+
+\topic{Proof}The rank of \(D\) is \(N\). Equations (3) give the numerator of (7), including every position row. For two-site rational matrices the rate from a supply of rank \(s\) to a target of rank \(r\ge s\) is \(\log_2(r/s)\) by [33, pp.~2, 10]. In particular the rate is zero just when \(\Span A\subseteq\Dir\). Apply pages 3 and 7--8.
+
+For clarity, rational factorization of the powers through \(\ceil{(r/s)^n}\) copies gives the upper bound. Dimensions and magnitudes are at most exponential. Rounding to sufficiently many linear-in-\(n\) dyadic places achieves the low error with zero high error. A strictly smaller rate would, by grouping a fixed number \(l\) of powers and \(2^j\) supply copies with \(j/l\) strictly between the two rates, contradict flattening monotonicity. That theorem allows both the integral multiples of \(2^{cn}\) and the residuals of size \(2^{-cn}\) for every prescribed \(c\) [A]. \markend
+
+\subh{Why the position outcome must stay visible}
+The matrix of the yes/no marginal alone has rank at most two and can have zero ATG cost from \(D\) even when its effect is off diagonal. The rank argument needs (3). Alternatively, compare two equally distributed inputs on a separate preparation site. The two answer columns on page 5 have rank two against a repeated column of rank one, costing one bit. That is a different comparison.
+
+For arbitrary complex implementations, page 14 uses real dyadic probability tables. No ATG order on unrestricted complex amplitudes is assumed.
+
+\newpage
+\heading{11}{A test at one modular time}{THE DOUBLING SCALE AND A FAITHFUL TILT}
+For the binary effect \(A\) set \(q=\varphi(A)\). Its paired yes marginal, the tilted density and its normalization are
+\[
+    C=\tfrac12(A+qI),\qquad L=I+C,\qquad
+    \rho_L=L/\Tr L .                                               \tag{8}
+\]
+The tilt adds one unchanged trace contribution to the unnormalized yes contribution. It is faithful even when \(C\) has a kernel. Its modular group is \(\sigma_t^L(X)=L^{it}XL^{-it}\). On a finite grid, sufficiency of position for the normalized trace and \(\rho_L\) is exactly \(A\in\Dir\), by (5). For several outcomes apply the test to each.
+
+\panel{\topic{Single-time theorem}Let \(t_*=\pi/\log 2\), with natural logarithm, so the doubling character equals \(-1\). For any position multiplication algebra on the scalar amplitude space, finite or diffuse,
+\[
+             \sigma_{t_*}^L(\Dir)\subseteq\Dir
+                               \quad\Longleftrightarrow\quad A\in\Dir. \tag{9}
+\]
+Here \(0\le A\le I\). In infinite dimension (8) defines the bounded operator \(L\), with the weight interpretation on page 13.}
+
+\topic{Proof}The spectrum of \(L\) lies between \(a=1+q/2\) and \(b=a+1/2\). The phases of \(V=L^{it_*}\) lie in an arc of length
+\[
+              t_*\log(b/a)\le \pi\log_2(3/2)<\pi .
+\]
+Its midpoint phase \(\theta\) satisfies \(\Re(e^{-i\theta}V)\ge cI\) for some \(c>0\). In particular \(V\) carries no nonzero vector to an orthogonal one.
+
+For a position projection \(P\), \(Q=VPV^*\) commutes with \(P\) under the inclusion in (9). A vector in \(P(I-Q)\) would be sent by \(V\) into \(Q\), orthogonal to itself. Likewise apply \(V^*\) on \(Q(I-P)\). Thus \(P=Q\). Maximal abelianness puts \(V\) in \(\Dir\). The phase map is injective on \([a,b]\), so continuous functional calculus puts \(L\), then \(A\), there. The converse follows by commutation. \markend
+
+This uses the modular group of the new state. The common time unit does not identify that group with the original flow. The choice of time is convenient. Any nonzero time giving the same strict arc bound works.
+
+\newpage
+\heading{12}{How much entropy tests the off-diagonal part?}{A DIMENSION-DEPENDENT BOUND WITH EXPLICIT CONSTANTS}
+On \(N\) cells write \(Z_L=\Tr(L)/N\). Use the loss for the single trace tilt (8),
+\[
+ \ell(A)=\cD(\rho_L\Vert I/N)-\cD(\deph\rho_L\Vert I/N)
+         =\cD(\rho_L\Vert\deph\rho_L).
+\]
+This quantity tests one effect. In (6) all posterior states are averaged with their outcome weights. Both criteria have the same zero set for a binary experiment.
+
+\panel{\topic{Entropy bounds}Let \(\Off A=A-\deph A\) and use unnormalized Hilbert--Schmidt norm. Then
+\[
+ \frac{\norm{\Off A}_{\HS}^2}{8bNZ_L\log2}
+       \ \le\ \ell(A)\ \le\
+ \frac{\norm{\Off A}_{\HS}^2}{8aNZ_L\log2},
+ \qquad  a=1+q/2,\quad b=a+1/2 .                                 \tag{10}
+\]}
+
+\topic{Proof}Set \(g(x)=x\log_2 x\). In cell \(i\), use the spectral distribution of \(L\) in vector \(e_i\), with mean \(L_{ii}\). The Jensen difference \((g(L))_{ii}-g(L_{ii})\) is bounded below and above by half the variance times the minimum and maximum of \(g''(x)=1/(x\log 2)\) on \([a,b]\). This is Taylor's formula about the mean. The sum of variances is
+\[
+       \sum_i\big((L^2)_{ii}-L_{ii}^2\big)
+         =\norm{L-\deph L}_{\HS}^2
+         =\tfrac14\norm{\Off A}_{\HS}^2.
+\]
+Divide the sum of Jensen differences by \(NZ_L\). Normalization terms in the entropy difference cancel. \markend
+
+\subh{A uniform bound for one binary readout}
+Simulate by first replacing \(\rho\) by its position diagonal. In (1) the first term is unchanged. The second term gives total variation error
+\[
+       \tfrac12|\Tr(\rho\,\Off A)|
+            \le\tfrac12\norm{\Off A}_{\HS}
+            \le \sqrt{2bNZ_L(\log 2)\,\ell(A)} .
+\]
+At fixed \(N\) small loss controls all inputs. At increasing resolution an unscaled mean entropy loss can hide a localized obstruction.
+
+\newpage
+\heading{13}{The continuous position algebra}{WHY THE AMBIENT MODULAR TEST USES A WEIGHT}
+On \(\HH=L^2(X)\) use the full multiplication algebra \(\M=L^\infty(X)\) and its subalgebra \(\Rad\) invariant under \(\GL_s(F)\) at the finite places. For any invariant event \(B\) put \(A_B=U^*M_{\one_B}U\) and \(C_B=(A_B+q_BI)/2\), with \(q_B\) the reference probability. Write \(E_0\) for Haar averaging over this compact group.
+
+\panel{\topic{Ambient criterion}For all unit vectors the following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The averaged output density \(E_0|Uf|^2\) depends only on \(|f|^2\).
+\item Each paired yes probability \(\langle f,C_B f\rangle\) depends only on \(|f|^2\).
+\item \(U^*\Rad U\subseteq\M\).
+\item For every \(B\) the weight with density \(I+C_B\) has modular action carrying \(\M\) into itself at \(t_*\).
+\end{enumerate}}
+
+\topic{Proof}Test the averaged output against invariant events. The reference constants cancel. Equal position densities differ by a measurable phase. Invariance of the quadratic form for all input phases implies commutation of the pulled-back effect with every phase multiplier by polarization. These generate the maximal abelian position algebra. Conversely multiplication effects depend only on position probabilities. Apply (9) to get the weight test. \markend
+
+For bounded strictly positive \(L=I+C_B\) the weight on \(\B(\HH)\) is \(X\mapsto\Tr(L^{1/2}XL^{1/2})\) for \(X\ge0\). It is faithful, normal and semifinite, with modular action \(\Ad L^{it}\) by the density formula relative to the operator trace. There is no normalization of the identity to a trace state here. No nonzero multiplication operator on this nonatomic space is trace class. On a positive-measure set where the multiplier is bounded below in modulus, disjoint normalized indicators already contradict compactness.
+
+\topic{A countable choice}A countable generating family of invariant events suffices. One may also replace the indicators by a single positive contraction \(g=\sum_{j\ge1}2\,3^{-j}\one_{B_j}\) encoding their membership digits. Functional calculus recovers each digit. Use \(U^*M_gU\) in (8). The encoding is a convenience, with no uniqueness claim.
+
+\newpage
+\heading{14}{A finite route to the ambient criterion}{ONE STATE PER GRID AND A FIXED GENERATING OBSERVATION}
+Use nested grids as in [33, p.~12]. At step \(k\) take equal cubes of side \(2^{-k}\) in \([-k,k)^s\) and finite cosets of \(k!G\) in \((k!)^{-1}G\). Use the normalized indicators of their products, extended by zero. Write \(P_k\) for projection onto these cell functions, \(N_k\) for their number. The union of the subspaces is dense. Take \(A=U^*M_gU\) for the coding on page 13, and use \(A_k=P_k A P_k\) on the grid.
+
+\panel{\topic{Criterion}Phase independence of the averaged arithmetic probabilities is equivalent to
+\[
+                         \liminf_{k\to\infty} N_k\,\ell(A_k)=0 .   \tag{11}
+\]
+In the affirmative case the loss is exactly zero on every grid. One may also use every event of a countable generating family separately, with a different subsequence for each.}
+
+\topic{Proof}If \(A\) is multiplication, disjoint indicators give diagonal compressions. Conversely (10) and \(1\le a\le b\le2\) give a subsequence along which the off-diagonal parts tend to zero in Hilbert--Schmidt norm and hence in operator norm. The diagonal parts, extended by zero, converge strongly to \(A\), since \(P_k\to I\) strongly.
+
+Each later diagonal part commutes with every earlier cell projection on the full Hilbert space. The later subspaces reduce these earlier projections, which are unions of grid cells. Thus \(A\) commutes with all cell projections, which generate \(\M\). Maximal abelianness and page 13 give the result. \markend
+
+\subh{A second route using probability tables}
+For a binary effect \(C\) take two normalized vectors on the same grid having equal position probabilities. Round each yes probability down to multiples of \(2^{-l}\) and use its complement for no. Compare these two columns with two repetitions of the first column. A zero-cost ATG comparison at every \(l\) means equality of the probabilities by two-site rank. Testing every such pair forces the effect diagonal by the phase argument on page 13. The grid argument applies again.
+
+The limits here concern the input resolution. At any fixed grid, additivity of relative entropy and ATG comparison take powers of a fixed experiment. Interchanging these procedures can change what is detected.
+
+\newpage
+\heading{15}{The size of the sufficient algebra at two}{THE FOUR OCCUPIED CELLS AND THEIR GRID}
+Use (V) at grid level \(k\ge3\). The scalar grid \(2^{-k}\Z_2/2^k\Z_2\) has \(N=4^k\) cells. The pulled-back projection for \(B_1\) is
+\[
+                      A=V^*P_1V=P_1-Q+Q' .
+\]
+Indeed \(Q\) moves out of the ball and \(Q'\) moves in. Both have rank two. On \(S_1\) the positions modulo \(8\Z_2\) form two four-point orbits under reflection and translation by four. The signs reversing under both generators span one line on each orbit. On \(S_3\) use cosets modulo \(2\Z_2\) and translation by one. Dilation matches the two orbit partitions. Thus each projection consists of two rank-one signed blocks, with constant absolute values within the blocks.
+
+\[
+\begin{array}{lccc}
+\toprule
+\text{Sphere}&\text{Number of cells}&\text{Cells per block}& A_{ii}\\
+\midrule
+S_1& 2^k&2^{k-1}&1-2^{1-k}\\
+S_3& 2^{k+2}&2^{k+1}&2^{-k-1}\\
+\bottomrule
+\end{array}
+\]
+Every other cell is deterministic. For a diagonal prior at \(k=3\) the graph of page 9 consists of two four-cell components, two sixteen-cell components and 24 singletons. The algebra dimension is \(2\cdot4^2+2\cdot16^2+24=568\). The readout span has dimension \(N+1\), since one nondiagonal binary effect adds one direction. Equation (7) gives \(\log_2(65/64)\) bits at \(k=3\).
+
+\subh{Exact loss for the posterior family}
+Use the integral reference arm of page 5. Suppose the faithful input prior \(H\) is diagonal and constant on each displayed sphere, with respective total masses \(u,v\). Write \(\binh(x)=-x\log_2 x-(1-x)\log_2(1-x)\). Then (6) is
+\[
+           \Egap_H(K;\Dir)=\tfrac12
+          \left(u\binh(2^{1-k})+v\binh(2^{-k-1})\right).           \tag{12}
+\]
+To see this, in (1) the \(D_i\) term is diagonal. For \(i\) with \(r_i>0\) it is supported away from the two varying spheres. On each such sphere the posterior blocks before normalization are a common scalar times \(A\) and \(I-A\), both projections. Their spectral entropies cancel the scalar terms against those of the diagonals. Summing the remaining binary entropies with \(\sum_i r_i=1\) gives (12).
+
+\newpage
+\heading{16}{Dilution at high resolution}{A CONSTANT SIMULATION ERROR WITH VANISHING AVERAGE LOSSES}
+On the uniform input prior take \(u=2^{-k}\), \(v=2^{2-k}\). At \(k=3\), (12) gives
+\[
+       \frac{8\binh(1/4)+32\binh(1/16)}{128}
+                         \simeq0.1350274\quad\text{bits}.
+\]
+The input prior has full support. A prior supported only on the integral cells would see no off-diagonal part. Even among faithful priors, making \(u,v\) tiny suppresses (12) without changing the extra rank direction.
+
+\subh{The single trace tilt}
+Use \(q=1\), so \(a=3/2\), \(b=2\). The rank of \(A\) is \(2^{k+1}\), giving \(Z_L=a+2^{-k}\). For \(g(z)=z\log_2 z\) set
+\[
+   J(x)=(1-x)g(a)+xg(b)-g((1-x)a+xb).
+\]
+The eigenvalues of \(L\) are \(a,b\). The Jensen calculation on page 12 now yields
+\[
+       \ell(A)=\frac{2^k J(1-2^{1-k})+2^{k+2}J(2^{-k-1})}{NZ_L}.
+\]
+The square of the off-diagonal norm is \(\sum_i A_{ii}(1-A_{ii})=4-5\cdot2^{-k}\). Thus (10) gives \(\ell(A)=\Theta(1/N)\) for this fixed local example. The unscaled loss tends to zero even though the two packets can be chosen on every finer grid.
+
+\[
+\begin{array}{rcrrr}
+\toprule
+ k&N&\log_2(1+1/N)&\ell(A)& N\ell(A)\\
+\midrule
+3&64&0.022368&0.00340441&0.217882\\
+4&256&0.005625&0.00096192&0.246252\\
+6&4096&0.000352&0.00006564&0.268873\\
+\bottomrule
+\end{array}
+\]
+
+\panel{\topic{A check in modular time}For this projection, up to a scalar phase \(L^{it}=I+((b/a)^{it}-1)A\). Its squared off-diagonal norm is
+\[
+             4\sin^2\!\left(\tfrac t2\log(b/a)\right)
+                                      (4-5\cdot2^{-k}).
+\]
+It is strictly positive at \(t_*\) for every grid above.}
+
+\newpage
+\heading{17}{Optimal position-only simulation}{TOTAL VARIATION ON ONE TRIAL}
+Fix the binary paired measurement (1). For \(n\) trials let \(\defic_n\) be the infimum, over all stochastic maps \(L_n\) on the joint input position distribution, of
+\[
+    \sup_{\rho}\ \ddist\!\left(\obsK^{\otimes n}(\rho),
+                     L_n D^{\otimes n}(\rho)\right).
+\]
+Here \(\rho\) ranges over all density matrices on the \(n\)-fold grid, \(D\) is position readout, and total variation is half the \(\ell^1\) distance. We allow arbitrary classical computation and shared randomness. This is an operational approximation problem. It uses neither signed processing nor the high-error convention in ATG.
+
+\panel{\topic{One trial}For any binary paired experiment \(\defic_1\le1/4\). Equality holds whenever two signals with the same position distribution give opposite certain answers to the arithmetic readout. In particular the example on page 5 has \(\defic_1=1/4\) for every fixed reference.}
+
+\topic{Upper bound}In (1) keep the term \(q_a x_i/2\), known exactly. Replace the signal's unknown binary distribution in the other term by a fair guess. Its total variation error is at most \(1/2\) on that branch, with branch probability \(1/2\).
+
+\topic{Lower bound}The two signals give the same input to every simulator. Their true paired laws have distance \(1/2\), because the first term agrees and the second term has opposite answers with the same position law \(r\). By the triangle inequality at least one error is \(1/4\) or more. \markend
+
+\subh{An extra property for the exact repeated result}
+From now on suppose the two sign inputs have common position law \(x\) disjoint from \(r\). In the example the signal positions lie on \(S_1\) and the reference positions in \(\Z_2\). The retained position outcome tells which arm received the signal on these inputs. This argument uses the full paired record. Marginalizing out position would remove the visible flag.
+
+The upper bound on page 18 will work without this disjointness. It uses only the binary outcome on the second arm and fresh independent reference and swap trials.
+
+\newpage
+\heading{18}{A collective simulator can improve the error}{AN ACHIEVABLE OVERLAP FOR EVERY JOINT INPUT}
+Write \(\operatorname{ov}(P,Q)=\sum_y\min(P(y),Q(y))=1-\ddist(P,Q)\). On \(n\) trials let \(S\) be the subset in which the signal goes to the arithmetic arm. The true law is a mixture with weights \(2^{-n}\) over \(S\subseteq[n]\). Write \(P_S\) for a conditional output law.
+
+Choose any probability distribution \(\lambda_S\) for the simulator's subset. Given this subset, the simulator proceeds as follows.
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item On \(S^c\) use the corresponding marginal of the supplied joint position law. Generate the arithmetic answers there independently from the known reference probabilities \(q\).
+\item On \(S\) generate the reported positions from the reference law \(r\). For the unknown arithmetic answers make \(|S|\) independent fair guesses.
+\end{enumerate}
+Call the result \(Q_S\). The simulator can use a different distribution of subsets from the physical switches. Only the final outcomes are compared.
+
+\panel{\topic{Pointwise bound}For every input state and every output \(y\),
+\[
+                       Q_S(y)\ge 2^{-|S|}P_S(y).
+\]
+Consequently
+\[
+             1-\defic_n\ \ge\
+           \max_{\lambda}\sum_{S\subseteq[n]}
+                        \min\{2^{-n},2^{-|S|}\lambda_S\}.           \tag{13}
+\]}
+
+\topic{Proof}Sum out the real signal's arithmetic answers on \(S\). The resulting marginal is reproduced exactly, since summing the effects there inserts identities on those slots. This remains true for entangled inputs. Conditional on the retained marginal, each particular vector of answers has probability at most one. The simulator gives it probability \(2^{-|S|}\).
+
+At each output the minimum of the two mixture sums is at least the sum of the componentwise minima. Applying the pointwise bound and summing over \(y\) gives (13). \markend
+
+A simulator using the true uniform weights would give a guaranteed overlap \((3/4)^n\). Optimizing the weights increases the guarantee. The next page shows that this optimization gives the exact minimax value.
+
+\newpage
+\heading{19}{An exact minimax formula}{WHY NO STOCHASTIC SIMULATOR CAN DO BETTER}
+Take the \(2^n\) product packets indexed by \(w\in\{0,1\}^n\), with certain arithmetic answers \(w_i\) in the signal arm. All have the same input law \(x^{\otimes n}\). Any simulator therefore produces a common output law \(Q\).
+
+In a reported position list mark the set \(S\) of slots in the support of \(r\), and let \(\lambda_S\) be the corresponding mass of \(Q\). For each true packet this mark is the actual subset of swaps by disjointness. The probability of that mark is \(2^{-n}\). On that part of the output space the answer must agree with \(w\) throughout \(S\).
+
+\topic{Converse}Average the overlap with \(Q\) over uniform \(w\). For a fixed \(S\) its contribution is at most \(2^{-n}\) by the true mass. It is at most \(2^{-|S|}\lambda_S\) as well, since a fixed answer vector agrees with a uniform word on \(S\) with probability \(2^{-|S|}\). At least one word has overlap no larger than the average. This proves equality in (13).
+
+\panel{\topic{Closed form}Write \(C_{-1}=0\), \(C_j=\sum_{l=0}^j\binom nl 2^l\), and let \(k\) be the least index with \(C_k\ge 2^n\). Then
+\[
+    1-\defic_n=2^{-n}\left[
+      \sum_{l=0}^{k-1}\binom nl+
+                    2^{-k}(2^n-C_{k-1})\right].                  \tag{14}
+\]}
+
+\topic{Optimization}In (13), mass assigned to a subset of size \(l\) earns overlap at slope \(2^{-l}\) up to an allocation \(2^{l-n}\), then nothing. Move mass to the steepest unsaturated terms first. All sizes below \(k\) are filled, and the remaining mass \(1-2^{-n}C_{k-1}\) goes to subsets of size \(k\). Substituting these amounts proves (14). \markend
+
+For \(n=2\) use mass \(1/4\) on the empty set and \(3/4\) distributed over the two singletons subject to the caps \(1/2\). The optimum error is \(3/8\), compared with \(7/16\) for independent fair guesses with the physical switch law on the packet family.
+
+\newpage
+\heading{20}{The error approaches one}{AN EXPONENTIAL RATE FOR THE BEST POSSIBLE OVERLAP}
+Let \(\alpha\) be the unique root in \((0,1/2)\) of
+\[
+                         \binh(\alpha)+\alpha=1 .
+\]
+The left side increases strictly from zero to \(3/2\) on this interval including its endpoints.
+
+\panel{\topic{Asymptotic result}For the disjoint-reference binary experiment,
+\[
+             1-\defic_n=2^{-\alpha n+o(n)},\qquad
+                         \alpha\simeq 0.2270921952 .              \tag{15}
+\]
+Even unrestricted collective simulation from input positions becomes maximally inaccurate in the worst case.}
+
+\topic{Proof}For \(0<x<1/2\) the largest term in \(C_{\floor{nx}}\) is the last. Bounding the sum by \(n+1\) times that term and applying the binomial entropy estimate gives
+\[
+              \frac1n\log_2 C_{\floor{nx}}\ \longrightarrow\
+                                     \binh(x)+x .
+\]
+Bracketing the crossing in (14) at \(\alpha\pm\delta\) gives \(k/n\to\alpha\). The bracket in (14) lies between \(\sum_{l<k}\binom nl\) and \(\sum_{l\le k}\binom nl\). Both have logarithm \(n\binh(\alpha)+o(n)\) by the same estimate. Subtract \(n\) and use \(1-\binh(\alpha)=\alpha\). \markend
+
+\[
+\begin{array}{rrcc}
+\toprule
+ n& k &\text{Best overlap}&\text{Worst-case error}\\
+\midrule
+ 1&1&0.750000&0.250000\\
+ 2&1&0.625000&0.375000\\
+ 4&2&0.421875&0.578125\\
+ 8&3&0.206543&0.793457\\
+ 16&5&0.053390&0.946610\\
+ 32&9&0.004003&0.995997\\
+ 64&16&0.000022&0.999978\\
+\bottomrule
+\end{array}
+\]
+The displayed errors use the optimum simulator. The exponent is a rate for statistical overlap. The ATG comparison allows signed restrictions, extra direct copies and two arithmetic errors. Equation (7) gives its separate rate.
+
+\newpage
+\heading{21}{Can a different classical record suffice?}{A LOWER BOUND FOR EVERY FINITE MEASUREMENT}
+Return to the paired posteriors at a uniform prior. Their ensemble has probabilities \(p_y=\Tr K_y/N\), states \(H_y=K_y/\Tr K_y\) and mean \(I/N\). Let \(Y\) be the outcome label and \(Q\) the system carrying \(H_y\). Write \(\chi=I(Y:Q)=\cD(J\Vert Z)\) as on page 8.
+
+An observer sees \(Q\) alone. Allow any finite measurement \(M_z\) with classical result \(Z'\). Put \(\delta=\chi-I(Y:Z')\). For \(M_z=D_z\), this is (6). We now allow every choice of measurement, even with more outcomes than positions.
+
+\panel{\topic{Bound}For any arithmetic event with effect \(A\), including a union of outcomes,
+\[
+                \delta\ \ge\ \frac{\norm{\Off A}_{\HS}^2}
+                                      {24 N\log 2}.                \tag{16}
+\]
+In the 64-cell example every classical measurement loses at least \(0.00316998\) bits of posterior information. This bound need not be optimal.}
+
+\topic{Proof}Omit zero measurement effects. Write \(w_z=\Tr M_z/N\), \(S_z=M_z/\Tr M_z\), \(\langle X\rangle_z=\Tr(S_z X)\) and \(\Var_z X=\langle X^2\rangle_z-\langle X\rangle_z^2\). Thus \(\sum_z w_z S_z=I/N\). For \(g(t)=t\log_2 t\), direct expansion gives
+\[
+ \delta=\sum_z w_z\sum_y
+         \big(\langle g(K_y)\rangle_z-g(\langle K_y\rangle_z)\big)
+   \ \ge\ \frac{1}{2\log 2}\sum_z w_z\sum_y\Var_z K_y .
+\]
+Indeed the joint probabilities are \(w_z\langle K_y\rangle_z\). The bound uses \(g''\ge1/\log 2\) on \((0,1]\) and continuity at zero.
+
+For any coarsening of \(Y\), the corresponding loss is at most \(\delta\). By the chain rule the difference is an average of losses conditional on the coarse label, each nonnegative by data processing. Apply the bound first to reported position and then to the binary event. By (3) the position effects are \((D_i+r_iI)/2\), and the binary effects are \(C=(A+qI)/2\) and \(I-C\). Hence
+\[
+  \sum_z w_z\sum_i\Var_z D_i\le 8(\log 2)\delta,\qquad
+  \sum_z w_z\Var_z A\le 4(\log 2)\delta.
+\]
+The two inequalities control how nearly the same measurement can resolve both position and the arithmetic answer. Page 22 combines them.
+
+\newpage
+\heading{22}{Classical observations on all replicas}{A LINEAR LOSS EVEN WITH COLLECTIVE MEASUREMENT}
+Let \(W=\sum_i \xi_iD_i\) for independent fair signs. For fixed \(z\), subtract \(\langle W\rangle_z I\) and \(\langle A\rangle_z I\) inside the commutator. The centered operators have norms at most two and one respectively. Thus
+\[
+ \norm{[W,A]\sqrt{S_z}}_{\HS}^2
+ \le \big(2\sqrt{\Var_z A}+\sqrt{\Var_z W}\big)^2
+ \le 8\Var_z A+2\Var_z W .
+\]
+Average over \(w_z\) and over the signs. Since \(\Ex\Var_z W=\sum_i\Var_z D_i\) and \(\Ex|\xi_i-\xi_j|^2=2\) for \(i\ne j\), page 21 gives
+\[
+  \frac{2}{N}\norm{\Off A}_{\HS}^2
+   =\frac1N\Ex\norm{[W,A]}_{\HS}^2
+   \le 48(\log 2)\delta .
+\]
+This proves (16). \markend
+
+\panel{\topic{Collective criterion}Take \(n\) independent copies of the uniform posterior ensemble. Some classical measurement on all \(n\) systems loses only \(o(n)\) bits of mutual information exactly when every arithmetic effect is diagonal. For the full rational paired matrix, this is precisely zero additional ATG cost.}
+
+\topic{Proof}For any joint measurement with classical record \(Z_n\), write
+\[
+        I(Y^n:Z_n)=\sum_{j=1}^n I(Y_j:Z_n\mid Y_1,\ldots,Y_{j-1}).
+\]
+For a fixed prefix fill the earlier slots with their specified states and the later slots with \(I/N\). This induces a one-system measurement on slot \(j\), since each result has a positive linear probability functional and these sum to the trace. Independence keeps the prior on \(Y_j\) unchanged. Each conditional term is therefore at most \(\chi\) minus (16). Subtract from \(n\chi\). Conversely, when all effects are diagonal, position measured separately loses nothing. For general classical outputs take the supremum over finite partitions of the record, which recovers mutual information with the finite label by approximation of its conditional probabilities. Apply page 10. \markend
+
+\subh{Allowing a small quantum memory}
+If a channel also retains a quantum register of dimension \(d_n\), conditioning on its classical output shows that the register can add at most \(\log_2 d_n\) bits. Indeed in each classical branch this information is the entropy of the mean state minus a nonnegative average entropy. Thus even \(\log_2 d_n=o(n)\) cannot remove a positive linear loss. This argument uses the entire independent ensemble. It makes no assertion for a selected code of correlated labels.
+
+\newpage
+\heading{23}{What the arithmetic data determine}{THE SCOPE OF THE IMPLICATION}
+\renewcommand{\arraystretch}{1.16}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.435\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ \textbf{Hypothesis}&\textbf{Consequence}\\
+\midrule
+ Sufficiency for the trace and the original arithmetic state
+ & The density of the clock is retained. Its degeneracies can conceal a change of the finite amplitudes.\\[5pt]
+ Sufficiency for the clock, rational arrows and specified residue observations on the measured window
+ & The corresponding least algebra is determined as in [24]. The action on ambient signals outside the window remains undetermined.\\[5pt]
+ A state-preserving automorphism of the shell algebra
+ & The shell centralizer is preserved. Position simulation holds for the corresponding shell position observations.\\[5pt]
+ Position sufficiency for the paired posterior family at one faithful diagonal prior
+ & Exact stochastic simulation on all inputs. For the rational full paired matrix this is equivalent to zero extra ATG cost.\\[5pt]
+ Invariance of position at \(t_*\) under the tilted modular flows of the generating arithmetic events
+ & Phase independence of the ambient averaged output law. Under [32] this fixes every rational position window.\\[5pt]
+ Sublinear loss for a classical record of the uniform posteriors at fixed resolution
+ & The record may use any collective measurement. This still forces the arithmetic effects into position.\\[5pt]
+ Only vanishing average loss as the position grid grows
+ & The example passes this weaker limit. Its one-trial worst-case error is still \(1/4\).\\
+\bottomrule
+\end{tabularx}}
+
+\subh{Where a further principle would enter}
+The posterior family is determined once the experiment and its prior are given. No choice of measurement instrument, imposed independence of settings or preferred phase enters (4). What does require justification is the claim that the original position algebra remains sufficient after conditioning on each additional arithmetic outcome.
+
+\panel{Even if we omit the trace and vary the faithful prior, page 9 gives a lower bound of 568 dimensions in the example. A principle forcing the original 64-dimensional position algebra to remain sufficient would have to exclude this enlargement.}
+
+A more specific next question is whether the ambient representation forces the modular flow of the tilted state to preserve position at the doubling time. One could test this on a nested family of finite grids. Such a condition must involve the ambient action. Any condition evaluated only on the shared shell data takes the same value for both implementations of page 4.
+
+\newpage
+\heading{24}{Experiments and finite checks}{REPRODUCING THE CALCULATIONS}
+Open \texttt{recovery.html} in a browser. Compare the two input signs, inspect the entropy loss and the modular action at different resolutions, and vary the number of trials in the exact simulation formula. Run these commands from the note directory with Python 3.10 or later. The checks require NumPy and SciPy.
+
+{\small\begin{verbatim}
+python3 recovery.py packet
+python3 recovery.py grid 3
+python3 recovery.py grid 6
+python3 recovery.py simulate 8
+python3 recovery.py simulate 64
+python3 check_recovery.py
+\end{verbatim}}
+
+\topic{Finite scope}The calculator uses the standard library. The checks use the matrix construction of [33] for exact row and probability calculations. They check posterior losses and modular time by diagonalization, and (16) on three measurements. Independent linear programs maximize the minimum overlap on sign packets for one through six trials, using the full cell outcomes for the first two and the equivalent three reported cases thereafter. The operator and limiting results use the proofs in this manuscript. These arguments have not been independently peer reviewed.
+
+\subh{Sources}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}}, December 11, 2026 preprint, Definition 5.1 and Lemma 5.2. We use the dyadic order and monotonicity for bipartite flattenings.
+
+\textbf{[P]} D.\ Petz, \href{https://doi.org/10.1007/BF01212345}{\emph{Sufficient subalgebras and the relative entropy of states of a von Neumann algebra}}, Communications in Mathematical Physics 105 (1986), 123--131. Pages 7--8 give the finite tracial argument used here. For relative entropy we use data processing, positivity with equality only for equal states, and additivity for tensor products.
+
+\textbf{[19--24]} Adelic ATG, especially [23, pp.~2--4, 13--17] for the clock, doubling and relative modular inclusions and [24, pp.~2, 6--11, 27] for the measured corner and its sufficient experiments.
+
+\textbf{[29--32]} Adelic ATG, [29, pp.~5--7] for simultaneous shifts and [32, pp.~2--7, 12--16] for the Fourier hypotheses, the invariant position algebra and the rational-window implication.
+
+\textbf{[33--34]} \emph{Tensor comparison and phase independence}, pp.~2--10 and 12--16, and \emph{Arithmetic measurements on replicas}, pp.~7--9, 14--16 and 22--23. These give the dyadic example, the rank rate and the paired experiment. Equations (13)--(15) here optimize the separate statistical simulation problem with an integral reference.}
+\end{document}

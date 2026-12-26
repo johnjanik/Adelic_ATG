@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modular sufficiency and paired measurements · Adelic ATG 35</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+aside{align-self:start}
+.grid section{min-width:0}
+h3{font-size:.96rem;margin-top:1rem}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td{overflow-wrap:anywhere}
+.track{display:flex;overflow:hidden;height:27px;margin:5px 0 8px;border-radius:6px}
+.track b:first-child{background:var(--teal)}.track b+b{background:var(--rust)}
+.labels{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.94rem}
+.bars{margin:12px 0 16px}
+.bars .line{background:#edf2f2;margin:5px 0 11px;height:17px;border-radius:3px}
+.bars .line b{display:block;height:100%;background:currentColor;border-radius:3px}
+.values b{font-size:clamp(1.05rem,2.1vw,1.38rem)}
+@media(max-width:500px){.labels,td,th{font-size:.83rem}.values{gap:9px}th,td{padding:7px 3px}}
+
+svg text{fill:var(--muted);font:15px system-ui,sans-serif}
+.bars .line{height:22px}
+#positions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+#positions div{background:var(--mint);color:var(--teal);padding:5px;text-align:center;border-bottom:3px solid var(--teal);border-radius:5px}
+#positions small{color:inherit;font-size:.76rem}
+.ledger td:last-child,.ledger th:last-child{color:var(--teal)}
+#fraction{overflow-wrap:anywhere}
+#curve,#allocation{margin:8px 0 12px}
+.legend{display:flex;gap:1em;justify-content:center;flex-wrap:wrap;font-size:.85rem}
+.legend b:before{content:"";display:inline-block;width:.8em;height:.8em;background:currentColor;border-radius:2px;margin-right:.35em}
+@media(max-width:500px){svg text{font-size:19px}.values b{font-size:1.02rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Research note 35</span><span>Modular sufficiency</span></div>
+<h1>What does position miss?</h1>
+<p class="intro">A signal and a fixed reference exchange places with probability ½. Read position in the first arm and a yes or no answer in the second. Can input positions alone reproduce the result?</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-controls="signals" aria-pressed="true">01 &nbsp; Signals</button>
+<button aria-controls="time" aria-pressed="false">02 &nbsp; Modular time</button>
+<button aria-controls="trials" aria-pressed="false">03 &nbsp; Simulation</button>
+</nav>
+<noscript>Enable JavaScript to run these offline experiments.</noscript>
+<section id="signals">
+<div class="grid">
+<aside class="panel">
+<div class="tag">Input &nbsp; / &nbsp; 64 cells at two</div>
+<h2>Change the phase</h2>
+<p>The four occupied cells lie outside the 2-adic integers. The reference has uniform probability on the eight integral cells.</p>
+<label for="angle">Relative phase θ <output id="degrees" for="angle"></output></label>
+<input id="angle" type="range" min="0" max="180" value="180">
+<div class="controls"><button id="even" data-angle="0">Even</button><button id="half" data-angle="90">Quarter turn</button><button id="odd" data-angle="180">Odd</button></div>
+<h3>Input position probabilities</h3>
+<div id="positions"><div><small>Cell 4</small>¼</div><div><small>Cell 36</small>¼</div><div><small>Cell 60</small>¼</div><div><small>Cell 28</small>¼</div></div>
+<small>The last two amplitudes pick up a factor of e<sup>iθ</sup>. All four probabilities stay fixed.</small>
+<div class="formula">Signal amplitudes in this order<br>(1, −1, e<sup>iθ</sup>, −e<sup>iθ</sup>) / 2</div>
+</aside>
+<section class="panel">
+<div class="tag">Paired measurement &nbsp; / &nbsp; Integral reference</div>
+<h2>When the sign becomes visible</h2>
+<p>After the Fourier operation in Note 33, ask whether the field is in the half-integral ball. An integral position tells us the signal reached the arithmetic arm.</p>
+<div class="bars">
+<div class="labels"><span class="green">Signal alone · yes</span><b id="prob"></b></div><div class="line green"><b id="signalbar"></b></div>
+<div class="labels"><span class="red">Paired experiment · yes</span><b id="paired"></b></div><div class="line red"><b id="pairbar"></b></div>
+</div>
+<table class="ledger"><thead><tr><th scope="col">Reported position</th><th>Answer</th><th>Actual</th><th>Simulator</th></tr></thead>
+<tbody><tr><td>Nonintegral</td><td>Yes</td><td>0.5000</td><td>0.5000</td></tr>
+<tr><td>Integral</td><td>Yes</td><td id="iy"></td><td>0.2500</td></tr>
+<tr><td>Integral</td><td>No</td><td id="in"></td><td>0.2500</td></tr></tbody></table>
+<div class="labels"><strong>Total variation error</strong><strong class="red" id="tv" aria-live="polite"></strong></div>
+<p class="hint">The simulator guesses a fair answer on the integral branch. It sees the same input at every angle. The best worst-case error is ¼, attained at both endpoints by this rule.</p>
+</section></div>
+<div class="strip"><p><b>Why the shell misses this.</b> The operation fixes every amplitude on the integral shell. Its exchange of two subspaces outside the shell changes the answer on these four cells. The event being tested survives arithmetic averaging.</p></div>
+</section>
+<section id="time" hidden>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Resolution &nbsp; / &nbsp; Uniform prior</div>
+<h2>Refine the grid</h2>
+<label for="level">Grid level k <output id="k" for="level"></output></label>
+<input type="range" min="3" max="10" value="3" id="level">
+<small>Use 4<sup>k</sup> cells in 2<sup>−k</sup>ℤ₂ / 2<sup>k</sup>ℤ₂. Keep the reference arm integral.</small>
+<table><tbody>
+<tr><th>Positions</th><td id="cells"></td></tr>
+<tr><th>Paired row rank</th><td id="rank"></td></tr>
+<tr><th>Algebra dimension</th><td id="alg"></td></tr>
+<tr><th>ATG bits per copy</th><td id="rate"></td></tr>
+<tr><th>Posterior loss in bits</th><td id="loss"></td></tr>
+</tbody></table>
+<p class="hint">The algebra must recover the states obtained by conditioning the uniform prior on the paired outcomes. Its dimension can greatly exceed the number of independent readout rows.</p>
+</aside>
+<section class="panel">
+<div class="tag">Time &nbsp; / &nbsp; A new modular state</div>
+<h2>Test the paired yes effect</h2>
+<p>Add the identity to the paired yes effect to form L. The curve measures how much of L<sup>it</sup> lies off the position diagonal, using the squared Hilbert–Schmidt norm.</p>
+<label for="clock">Time in units of π / ln 2 <output for="clock" id="t"></output></label>
+<input id="clock" type="range" min="0" max="400" value="100">
+<div class="controls"><button id="zero">Time zero</button><button id="sample">Doubling test</button></div>
+<svg id="curve" viewBox="0 0 540 158" role="img" aria-label="Squared off-diagonal norm by time in units of pi over log two"></svg>
+<div class="values" aria-live="polite">
+<div><small>Off-diagonal norm²</small><b id="norm" class="red"></b></div>
+<div><small>Tilt loss ℓ in bits</small><b id="tilt"></b></div>
+<div><small>Scaled loss Nℓ</small><b id="scaled" class="green"></b></div>
+</div>
+<small>The tilt loss uses L divided by its trace. The posterior loss averages all paired outcomes. Either detects a phase-sensitive effect at fixed resolution.</small>
+</section></div>
+<div class="strip"><p><b>Try the doubling test.</b> At one time unit the tilted flow preserves the position algebra exactly when the arithmetic effect is diagonal. A nonzero value here detects the missing phase information. The original shell clock alone does not perform this test.</p></div>
+</section>
+<section id="trials" hidden>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Joint inputs &nbsp; / &nbsp; Fixed grid</div>
+<h2>Repeat the pair</h2>
+<label for="number">Trials n <output id="n" for="number"></output></label>
+<input id="number" type="range" min="1" max="64" value="8">
+<div class="controls"><button data-n="1">1</button><button data-n="2">2</button><button data-n="8">8</button><button data-n="32">32</button><button data-n="64">64</button></div>
+<p>Allow the simulator to process all input positions together. Every string of even and odd packets gives it exactly the same data.</p>
+<div class="formula">Exact minimax error<br><b id="fraction"></b></div>
+<h3>Why the error grows</h3>
+<p class="hint">Each integral position flags a signal answer. On a specified set of j such trials, a fixed answer agrees with only 2<sup>−j</sup> of all sign strings.</p>
+</aside>
+<section class="panel">
+<div class="tag">Simulation &nbsp; / &nbsp; Worst-case total variation</div>
+<h2>How well can any simulator do?</h2>
+<div class="values" aria-live="polite">
+<div><small>Minimum error</small><b id="error" class="green"></b></div>
+<div><small>Independent guesses</small><b id="ind" class="red"></b></div>
+<div><small>Best overlap</small><b id="ov"></b></div>
+</div>
+<h3>Probability by number of signal answers</h3>
+<div class="legend"><b class="green">Optimal simulator</b><b class="red">Physical switches</b></div>
+<svg id="allocation" viewBox="0 0 540 192" role="img" aria-label="Distribution of the number of signal answers for the simulator and the experiment"></svg>
+<p id="cutoff"></p>
+<small>To maximize overlap, the simulator puts weight on the easiest subsets first. It guesses a fair answer for each unknown sign. Independent guessing uses the actual switch distribution.</small>
+</section></div>
+<div class="strip"><p><b>As trials accumulate,</b> the guaranteed overlap decays as 2<sup>−αn + o(n)</sup>, where α ≈ 0.227092 solves H₂(α) + α = 1. The optimum covers arbitrary joint inputs, including entangled states. This statistical exponent and the ATG rate measure different costs.</p></div>
+</section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Note 35 &nbsp; / &nbsp; Offline experiments</span><span>Derivations on pages 4–5, 9–12 and 15–20</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value);
+function put(id,v){ el(id).textContent=v }
+function frac(u,v){
+ while(u%2n===0n && v>1n){u/=2n;v/=2n}
+ return v===1n?String(u):u+'/'+v;
+}
+const fmt=x=>Number(x.toPrecision(7)).toString();
+function signals(){
+ const a=num('angle'), p=(1+Math.cos(Math.PI*a/180))/2;
+ put('degrees',a+'°');
+ put('prob',p.toFixed(6));put('paired',((1+p)/2).toFixed(6));
+ el('signalbar').style.width=(100*p)+'%';el('pairbar').style.width=(50*(1+p))+'%';
+ put('iy',(p/2).toFixed(4));put('in',((1-p)/2).toFixed(4));
+ put('tv',(Math.abs(p-.5)/2).toFixed(6));
+}
+function entropy(x){return -x*Math.log2(x)-(1-x)*Math.log2(1-x)}
+function jensen(x){
+ const a=1.5,b=2,z=a+.5*x;
+ return (1-x)*a*Math.log2(a/z)+x*b*Math.log2(b/z);
+}
+function label(x,y,value,anchor='middle'){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+value+'</text>';
+}
+function line(x1,y1,x2,y2,color,width=1){
+ return '<path stroke="'+color+'" stroke-width="'+width+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>';
+}
+function modular(){
+ const k=num('level'), u=2**k,v=4*u,N=u*u,t=num('clock')/100;
+ const scaled=(u*jensen(1-2/u)+v*jensen(2/v))/(1.5+1/u);
+ put('k',k);put('cells',N);put('rank',N+1);put('alg',N-u-v+(u*u+v*v)/2);
+ put('rate',fmt(Math.log2(1+1/N)));
+ put('loss',fmt((u*entropy(2/u)+v*entropy(2/v))/(2*N)));
+ put('tilt',fmt(scaled/N));put('scaled',fmt(scaled));
+ const val=x=>4*(4-5/u)*Math.sin(x*Math.PI*Math.log2(4/3)/2)**2;
+ put('t',t.toFixed(2));put('norm',fmt(val(t)));
+ const X=x=>36+120*x, Y=y=>128-7*y;
+ let svg='';
+ for(const y of [0,8,16])svg+=line(36,Y(y),516,Y(y),'#c9d9d9')+label(26,Y(y)+5,y,'end');
+ for(let x=0;x<=4;x++)svg+=label(X(x),151,x);
+ const points=Array.from({length:161},(_,i)=>X(i/40)+','+Y(val(i/40))).join(' ');
+ svg+='<polyline points="'+points+'" stroke="#066860" stroke-width="3" fill="none"/>';
+ svg+=line(X(t),128,X(t),Y(val(t)),'#a74420',2)+'<circle r="6" cx="'+X(t)+'" cy="'+Y(val(t))+'" fill="#a74420"/>';
+ el('curve').innerHTML=svg;
+}
+function trials(){
+ const n=num('number'),total=1n<<BigInt(n);
+ let left=total,c=1n,cap=0n,earned=0n,k=0;
+ const simulate=[],actual=[];
+ for(let j=0;j<=n;j++){
+  cap=c<<BigInt(j);
+  const spend=cap<left?cap:left;
+  if(spend>0n)k=j;
+  left-=spend;earned+=spend<<BigInt(n-j);
+  simulate.push(Number(spend)/Number(total));
+  actual.push(Number(c)/Number(total));
+  c=c*BigInt(n-j)/BigInt(j+1);
+ }
+ const den=total*total,overlap=Number(earned)/Number(den);
+ put('n',n);put('fraction',frac(den-earned,den));
+ put('error',(1-overlap).toFixed(8));put('ov',overlap.toFixed(8));put('ind',(1-.75**n).toFixed(8));
+ put('cutoff','The optimal rule uses at most '+k+' of the '+n+' trials for simulated signal answers. The physical switches average '+(n/2)+'.');
+ const dx=470/(n+1),X=j=>49+(j+.5)*dx,Y=y=>157-143*y;
+ let svg='';
+ for(const y of [0,.5,1])svg+=line(49,Y(y),520,Y(y),'#c9d9d9')+label(41,Y(y)+5,100*y+'%','end');
+ for(let j=0;j<=n;j++){
+  const x=X(j),w=Math.min(36,.415*dx);
+  svg+=line(x-w*.53,157,x-w*.53,Y(simulate[j]),'#066860',w)+line(x+w*.53,157,x+w*.53,Y(actual[j]),'#a74420',w);
+ }
+ const labels=Math.min(n,8);
+ for(let i=0;i<=labels;i++){const j=Math.round(n*i/labels);svg+=label(X(j),181,j)}
+ el('allocation').innerHTML=svg;
+}
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{
+  for(const other of document.querySelectorAll('nav button')){
+    const selected=other===btn;
+    other.setAttribute('aria-pressed',selected);
+    el(other.getAttribute('aria-controls')).hidden=!selected;
+  }
+};
+for(const b of document.querySelectorAll('[data-angle]')) b.onclick=()=>{el('angle').value=b.dataset.angle;signals()};
+for(const b of document.querySelectorAll('[data-n]')) b.onclick=()=>{el('number').value=b.dataset.n;trials()};
+el('zero').onclick=()=>{el('clock').value=0;modular()};
+el('sample').onclick=()=>{el('clock').value=100;modular()};
+for(const [ids,fn] of [[['angle'],signals],[['level','clock'],modular],[['number'],trials]]){
+ for(const id of ids)el(id).addEventListener('input',fn);
+ fn();
+}
+</script>
+</body>
+</html>
