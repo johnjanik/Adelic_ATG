@@ -59,6 +59,8 @@ The twenty-ninth note, [Modular time and the full reversible graph](graph/atg-gr
 
 The thirtieth note, [Arithmetic precision for auxiliary systems](filtration/atg-filtration.pdf), proves inheritance for additive factors and observations retaining independent rational shifts. A single common translation test recovers every residue level for a reversible operation in the simultaneous shift model. The [interactive experiments](filtration/filtration.html) and [calculator and checks](filtration/) exhibit the measurable sign obstruction, modular domains and finite orbit probabilities.
 
+The thirty-first note, [Fourier duality and common translations](duality/atg-duality.pdf), gives a counterexample to deriving the common translation test from the Dirac operator’s additive Fourier symmetry. It identifies a sharp denominator criterion for rational windows on the complete records and proves that preserving the full rational arrows forces orthogonal linearity. The [interactive experiments](duality/duality.html) and [calculator and checks](duality/) compare Fourier kernels, hidden digit changes and a measurable sign at three.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

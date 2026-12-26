@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Fourier duality and common translations},pdfsubject={The precise role of rationally dilated windows in the adelic comparison}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}FOURIER DUALITY \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Fourier duality and common translations}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tw}{\mathsf T}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PT}{\mathsf P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\Ak}{\mathbb A_{\mathbb Q}}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\OO}{\operatorname{O}}
+\heading{01}{Fourier duality and common translations}{NOTE 31 \quad / \quad ADELIC ATG}
+Does the additive Fourier symmetry of the adelic Dirac operator force the distance between two outputs to be independent of a common translation of the inputs, including their Haar seeds?
+
+\panel{\topic{Answer}No. A reversible change of sign at three can commute with the represented Fourier symmetry and the two-field height operator while violating the translation test. Even on the records themselves the change of sign has a unitary extension commuting with the full additive Fourier transform.}
+
+\subh{What makes the implication work}
+There is a precise additional compatibility condition. On the additive representation of the complete records, let \(P\) observe the first shell and \(P_q\) its rational dilation by \(q\). Ask that the Fourier-commuting implementation still take the \(P_q\) to position measurements. It need not fix them. In fact it suffices that their images commute with the finite characters coming from integral translations.
+
+For \(q=a/b>0\) in lowest terms, look at
+\[
+                        P\FF^* P_q\FF P .
+\]
+Its kernel on two inputs is nonzero almost everywhere precisely where the finite labels agree modulo \(b\). The additive Fourier transform thus recovers the entire residue comparison from the rational windows. The modular shift domains identify the class containing zero. Together they force the output distance to equal the input distance.
+
+\subh{How many rational windows?}
+For two or more fields the exact criterion on a family of tests is
+\[
+                \sup_{q=a/b}v_p(b)=\infty
+                            \qquad\text{for every prime }p .
+\]
+Even \(q=1+1/n!\) for \(n\ge2\) suffices. If any one prime has a cutoff, a continuous reversible change of deeper digits escapes all the tests in that family. It can leave the data field fixed.
+
+{\small\color{teal}Pages 2--5 give the counterexamples. Pages 6--11 prove the criterion and its sharpness. Pages 12--15 distinguish several possible meanings of Fourier compatibility. Pages 16--18 quantify the obstruction. Pages 19--20 give the conclusions and checks.}
+
+\newpage
+\heading{02}{Which Fourier symmetry is given?}{BASE POINTS, MEASURED RECORDS AND ADDITIVE VARIABLES}
+The calibrated operator \(D\) of [6, pp.~9--12] has a stabilized unitary \(\J\) with
+\[
+          \J D\J^*=D,\qquad \J^2=U_{-1},\qquad
+          \J U_q\J^*=U_{1/q}\quad(q>0).
+\]
+Its spatial part is the actual additive Fourier transform on \(\Ak\), with real kernel \(e^{-2\pi i r\xi}\) and finite conductor \(F=\widehat{\Z}\). Auxiliary permutations invert a rational label and cycle the copies. The symmetry exchanges multiplication and convolution. It preserves the domain of \(D\) [18, p.~16].
+
+The tempting inference uses \(\FF T_h\FF^*=M_h\), where \(T_h\) translates and \(M_h\) multiplies by the corresponding character. If an implementation commutes with \(\FF\), its conjugates of \(T_h\) and \(M_h\) are still Fourier partners. This identity alone gives no commutation between the transformed position measurements and the \emph{original} characters. That mixed comparison is what would be needed in this argument.
+
+\subh{The measured record}
+Write \(s=1+k\) for a data field and \(k\) auxiliary fields, \(G=F^s\), \(J=(1/2,1)\) and \(\Omega=J^s\times G\). Set \(r_i=e^{-t_i}\). On this first shell the trace uses normalized Lebesgue measure in \(r\), the arithmetic state uses normalized Lebesgue measure in \(t\), and both use Haar probability in \(x\in G\).
+
+Let \(\N_s\) be the relative modular fixed algebra of [29, p.~5]. It retains the diagonal \(L^\infty(\Omega)\) and the partial rational shifts simultaneously scaling all fields. A normal trace- and arithmetic-state-preserving automorphism \(\alpha\) restricts to pullback by an invertible measured transformation
+\[
+             C(r,x)=(\rho(r,x),Z(r,x)) .
+\]
+Indeed the diagonal is the arithmetic centralizer. Write \(X=(r,x),\,Y=(u,y)\) for two independent samples and \(X+h=(r,x+h)\). The test from [30] asks whether
+\[
+   d_f\big(Z(X+h),Z(Y+h)\big)=d_f\big(Z(X),Z(Y)\big)                \tag{1}
+\]
+almost everywhere for every \(h\in G\). Here
+\(d_f(x,y)=\sup_p(1+(1+v_p(x-y))\log p)^{-1}\)
+with the minimum valuation across fields and value zero for an infinite valuation.
+
+\panel{The measured extension of [20, pp.~12--16] puts the Fourier operator on the base. A Fourier transform acting on the data and seed variables themselves is a further structure. We analyze both meanings, including the stronger one.}
+
+\newpage
+\heading{03}{A reversible sign that fails the test}{A COUNTEREXAMPLE ON TWO FIELDS}
+Use one seed. At three write \(x=(y,z)\) for data and seed and let
+\(\ac(w)=3^{-v_3(w)}w\bmod3\in\{1,-1\}\) for \(w\ne0\). On the nonzero coordinates set
+\[
+       \lambda(y,z)=\ac(z)/\ac(y),\qquad
+       \Phi_3(y,z)=(\lambda y,\lambda z).
+\]
+Fix both axes and act identically away from three. Write \(\Phi\) for the complete map and \(C(r,x)=(r,\Phi(x))\). This is the measurable sign of [29, p.~15] and [30, p.~12].
+
+The ratio is unchanged by common nonzero scaling, including multiplication by the chosen sign. Each piece is invariant and on each the map is multiplication by units. Thus it is a Haar-preserving involution. It preserves every coordinate valuation, commutes with simultaneous rational shifts and commutes with interchanging the two fields, since the sign equals its inverse. Pulling back both endpoints of the shift graphs implements an automorphism of \(\N_2\), preserving both states. Its repetitions commute with primewise exchanges of complete records.
+
+\subh{Failure on a positive-measure set}
+Use the following residue pairs at three. Within each pair the data are written first. Display the actual inputs, but read the outputs only modulo three.
+\[
+\begin{array}{c@{\quad}c c@{\quad}c}
+ \toprule
+ \text{Inputs}&\text{Signs}&\text{Output residues}&\text{Equal?}\\
+ \midrule
+ (1,3),\ (1,6)&+,\,-&(1,0),\ (2,0)&\text{No}\\
+ (1,4),\ (1,7)&+,\,+&(1,1),\ (1,1)&\text{Yes}\\
+ \bottomrule
+\end{array}
+\]
+Both seeds were translated by one at three. These calculations hold on entire cylinders modulo nine. Take equal input residues at two across the records and translate by zero at the other primes. Before translation the distance is \(1/(1+\log3)\). Afterwards it is strictly smaller. Thus (1) fails.
+
+\panel{\topic{The observed average is itself Fourier invariant}For a Haar unit in any closed subgroup \(H\le F^\times\), Fourier conjugation takes the unit action on \(L^2(\AF)\) to the inverse unit action. Inversion preserves subgroup Haar, so the averaged operator commutes with Fourier transformation. This includes the observed fair sign.}
+
+\newpage
+\heading{04}{The sign commutes with the height operator}{AN IMPLEMENTATION ON THE MEASURED HILBERT SPACE}
+The two-field extension in [20, p.~16] has the base block \(D\otimes1\) and paired blocks of the form
+\[
+           D\sigma_1+
+           (m_S+m_T+K_S^{(1)}+K_T^{(2)})\sigma_2 .
+\]
+Here \(S,T\) are finite sets of places, the \(m\)'s are scalar masses and the \(K\)'s are sums of real depths and finite valuations weighted by \(\log p\). Its spatial Fourier symmetry acts on the base. To reverse both clocks [20] couples it to the coefficient flip and block permutation, using the reciprocal state in the second field. The simultaneous shift model on page 2 uses two ordinary arithmetic states. Our example respects either choice of clock.
+
+\subh{A unitary on the coefficient space}
+Use the trace \(L^2\) model of the full measured corner \(R\bt R\). The one-field window is
+\[
+ W=\{(e^{-t},y):y\in F,\ 0\le t\le\inf_p(1+v_p(y_p))\log p\}.
+\]
+A kernel vector has components \(\xi_{\mathbf a}(X)\) indexed by pairs of positive rationals \(\mathbf a\), with target \(X\in W^2\) and source \(\mathbf a^{-1}X\in W^2\). Its squared norm sums the integrals of the squared coefficients in the target trace measure. Extend the sign on page 3 to all of \(W^2\) by the same formula. Set
+\[
+            (V\xi)_{\mathbf a}(X)=\xi_{\mathbf a}(CX).
+\]
+Every component domain is unchanged because all depths and valuations are fixed. Thus \(V\) is a unitary involution. It implements the diagonal pullback. It commutes with left simultaneous shifts since \(C(qX)=qC(X)\) there, and preserves the first-shell projection. Hence it implements the required action of \(\N_2\) in this representation.
+
+\panel{Amplify \(V\) by the identity on the base, spins and block indices. It commutes with every displayed height block, including the domain, by joint spectral calculus. It commutes with the stabilized Fourier operator, even with the optional coefficient flip, and with the modular clocks since the rational graph labels are unchanged. Yet (1) fails.}
+
+This implementation concerns the simultaneous algebra. It does not implement an automorphism of the entire independent-shift algebra. For instance the shift \(5/4\) on the data alone reverses the sign ratio on its nonnull domain. Such arrows are absent from \(\N_2\).
+
+\newpage
+\heading{05}{Even Fourier symmetry on the records is insufficient}{A UNITARY EXTENSION THROUGH FOUR ORTHOGONAL SPACES}
+Move the Fourier transform onto the records themselves. On \(\mathcal H=L^2(\Ak^s)\) use product self-dual Haar measure, \(\FF\) the product additive Fourier transform and \(P=M_{\one_\Omega}\). Stabilized copies can be included by tensoring with their identity. For the finite part,
+\[
+              \FF_f\one_G=\one_G,\qquad G^\perp=G .
+\]
+Thus the compression \(P\FF P\) has constant kernel in the finite coordinates. All nonconstant finite modes are invisible to this compression.
+
+\panel{\topic{Extension lemma}Every measurable family of invertible Haar-preserving label transformations \(Z_r:G\to G\) with fixed real coordinates has a unitary extension \(U\) on \(\mathcal H\) preserving \(P\) and commuting with \(\FF\). No continuity or congruence condition is needed.}
+
+\topic{Proof}Inside \(P\mathcal H\) take
+\[
+              H_0=L^2(J^s)\otimes\big(L^2(G)\ominus\C\one_G\big).
+\]
+The finite Fourier transform of a vector of integral zero on \(G\), extended by zero, vanishes on \(G\). Thus the odd powers of \(\FF\) applied to \(H_0\) are supported outside the integral finite set. The square \(\FF^2\) reflects all variables, carrying the positive real box to a disjoint negative one. Consequently
+\[
+            H_0,\quad \FF H_0,\quad \FF^2 H_0,\quad \FF^3 H_0
+\]
+are mutually orthogonal, the last two orthogonality checks also following by unitarity. Let \(V\) be the given pullback on \(H_0\). Act by \(\FF^j V\FF^{-j}\) on \(\FF^jH_0\) and by the identity on the orthogonal complement. Since \(\FF^4=1\), this commutes with \(\FF\). The finite-constant functions on \(\Omega\) are in the complement and are fixed, as required. \markend
+
+Apply the lemma to the sign of page 3. On \(P\mathcal H\) its pullback even commutes with every compressed simultaneous dilation \(P D_qP\), where \(D_q f(X)=f(q^{-1}X)\). Thus preserving the compressed arrows and commuting with the true Fourier transform still leaves a counterexample. This second construction makes no claim of commuting with the original base Dirac operator on these new record variables.
+
+\newpage
+\heading{06}{A rational window detects one modulus}{A FOURIER KERNEL ON TWO INDEPENDENT RECORDS}
+For a positive rational \(q=a/b\) in lowest terms, use the position window
+\[
+       P_q=D_qPD_q^*=M_{\one_{q\Omega}},\qquad
+       K_q=P\FF^*P_q\FF P .
+\]
+Here \(P_q\) is the entire dilated window in the additive space. It is distinct from the source projection of a partial shift \emph{inside} \(\Omega\). In particular \(qG\) can extend outside \(G\). For \(q=1/m,\ m\ge2\), the compressed arrow vanishes altogether even though the full window is nonzero.
+
+\panel{\topic{Kernel formula}In normalized trace probability on \(\Omega\) the operator \(K_q\) has kernel
+\[
+ \begin{split}
+    k_q(X,Y)&=4^{-s}\one_{bG}(x-y)\,g_q(r-u),\\
+    g_q(v)&=\prod_{i=1}^s
+                 e^{2\pi i(3q/4)v_i}\sinc(qv_i/2),\\
+    \sinc(t)&=\sin(\pi t)/(\pi t),\qquad \sinc(0)=1 .
+ \end{split}                                                       \tag{2}
+\]
+Its nonzero set agrees modulo null sets with the event \(x=y\bmod bG\).}
+
+\topic{Proof}In unnormalized Haar measure the kernel is the integral of the character at \(Y-X\) over \(q\Omega\), since our real Fourier kernel has a negative sign. The finite integral is
+\[
+          \vol(qG)\one_{q^{-1}G}(x-y)
+                       =q^{-s}\one_{bG}(x-y)
+                       \quad(x,y\in G).
+\]
+The finite volume follows from the product formula. At a prime dividing \(b\), integrality of \(q(x-y)\) imposes precisely the denominator valuation. At every other prime it is automatic.
+
+The real integral is over \(s\) intervals of length \(q/2\) centered at \(3q/4\). It gives \((q/2)^s g_q(r-u)\). Finally ordinary Haar measure on the input window equals \(2^{-s}\) times the normalized trace probability. This gives (2). The real factors vanish only on a null union of hyperplanes. \markend
+
+For \(0<q<2\), every real factor has modulus at least \(\sinc(q/4)>0\). Thus small modular speed is compatible with a high finite resolution. The frequency \(q=1+1/n!\) detects the entire modulus \(n!\).
+
+\newpage
+\heading{07}{A sufficient compatibility with position}{THE DILATED WINDOWS MAY MOVE}
+Consider a unitary \(U\) on \(L^2(\Ak^s)\), possibly with a fixed separable multiplicity space. Assume it preserves \(P\), implements the diagonal pullback \(C\) there and commutes with the additive transform \(\FF\) or its stabilization \(\FF\otimes B\), with \(B\) a fixed unitary on the multiplicities. The latter cancels in \(K_q\). On the shell,
+\[
+                    (Uf)(X)=V(X) f(CX)
+\]
+for a measurable unitary field \(V\). Indeed dividing out the trace-preserving pullback leaves an operator commuting with all position multipliers.
+
+For \(h\in G\), let \(M_h\) multiply by the finite character chosen so that \(\FF^* M_h\FF\) is translation of the finite variable by \(h\). We require at a tested \(q\) only
+\[
+                    [UP_qU^*,M_h]=0\qquad(h\in G).                  \tag{3}
+\]
+Every position projection satisfies this commutation. Condition (3) also allows operators which are not position projections. It does not require \(UP_qU^*=P_q\).
+
+\panel{\topic{One-window theorem}If (3) holds, then \(Z\bmod bG\) is a fixed permutation of \(x\bmod bG\), independent of the real coordinates. Here \(b\) is the reduced denominator of \(q\) and the modular hypothesis of page 2 is retained.}
+
+Conjugate (3) by the Fourier transform. The integral translations preserve the input shell. Compressing to the shell gives commutation of \(UK_qU^*\) with every such translation. Its kernel is
+\[
+                 V(X) k_q(CX,CY)V(Y)^* .
+\]
+Thus the nonzero set of this kernel is invariant under simultaneous translation of the two inputs. For infinite multiplicity apply kernel uniqueness to scalar matrix entries in a countable orthonormal basis. The unitary fields cannot change the nonzero set.
+
+Since \(C\) preserves the measure, the exceptional set of real zeros in (2) stays null. We have proved that the event
+\[
+                       Z(X)=Z(Y)\pmod{bG}                           \tag{4}
+\]
+is translation invariant. The modular argument on the next page completes the theorem. No formula for the transformed position measurements was used.
+
+\newpage
+\heading{08}{Modular time identifies the zero class}{FROM A TRANSLATION-INVARIANT EVENT TO A PERMUTATION}
+We recall the argument of [30, pp.~7--8] to identify what Fourier transformation alone leaves undetermined. For \(n\ge2\) write
+\[
+      B_n=(1/2,n/(n+1))^s,\qquad S_n=B_n\times nG .
+\]
+The simultaneous shift \(q_n=(n+1)/n\) on \(\Omega\) has initial set \(S_n\). Indeed the real coordinates must remain below one and the finite labels must be divisible by \(n\). In \(\N_s\), the modular character \(t\mapsto q_n^{-ist}\) has eigenspace the diagonal multiples of this shift. This follows by separating the simultaneous Fourier graph labels.
+
+The supremum of the initial supports in that eigenspace is \(\one_{S_n}\). A state-preserving automorphism fixes this projection since it commutes with modular time. In particular
+\[
+                X\in S_n\quad\Longrightarrow\quad Z(X)\in nG
+                                                    \quad\text{a.e.} \tag{5}
+\]
+
+\subh{Overlaps carry the same value across all depths}
+Suppose (4) is invariant and \(b\ge2\). Take any positive multiple \(n\) of \(b\). By (5) the outputs agree modulo \(bG\) on \(S_b\times S_n\). Translating both inputs by \(h\) transfers this agreement to
+\[
+  \big(B_b\times(h+bG)\big)\ \times\ \big(B_n\times(h+nG)\big).     \tag{6}
+\]
+Both factors have positive measure. Agreement for almost every independent pair across two such sets makes the finite value constant on both, with the same constant, by Fubini.
+
+First use \(n=b\). This assigns one output value to each coset on the smaller real box. For general \(n\), vary \(h\) over the finer cosets in a fixed \(bG\)-coset. The first factor of (6) stays unchanged. The second factors cover that entire coset over the larger real box. The boxes \(B_n\) exhaust \(J^s\). Only countably many translates are needed.
+
+\panel{The output Haar law makes the resulting finite map a permutation since all classes have mass \(b^{-s}\). It fixes zero by (5). This proves the one-window theorem. For \(b=1\) the conclusion is vacuous.\markend}
+
+\newpage
+\heading{09}{Which rational tests suffice?}{THE SHARP DENOMINATOR CRITERION}
+Let \(\mathcal Q\) be any family of positive rational window scales and denote the reduced denominator of \(q\) by \(b(q)\). Retain the modular and additive implementation hypotheses on pages 2 and 7.
+
+\panel{\topic{Theorem}If condition (3) holds for each \(q\in\mathcal Q\) and
+\[
+                  \sup_{q\in\mathcal Q}v_p(b(q))=\infty
+                           \quad\text{for every prime }p,           \tag{7}
+\]
+then \(Z(r,x)=\Phi(x)\) almost everywhere for a fixed homogeneous transverse isometry \(\Phi\). In particular the output distance is \(d_f(x,y)\). For \(s\ge2\) the family condition is necessary for this implication to hold for every implementation.}
+
+\topic{Recovery by finite joins}Each tested modulus gives a fixed permutation by page 7. The joint partition for finitely many moduli is the partition at their least common multiple. These permutations respect compatibility on overlaps, since every compatible input tuple occurs on a positive-measure set. They act bijectively on the joint partition. Enumerate the tests and take successive least common multiples \(M_j\). By (7), every modulus divides some \(M_j\), so the inverse limit gives a homeomorphism \(\Phi\) realizing \(Z\).
+
+\topic{Homogeneity}For \(q=a/b\) between \(1/2\) and \(2\), the shift in \(\N_s\) is preserved up to a diagonal phase. Conjugate a label function by that shift, apply \(\alpha\), and cancel the phase as in [29, p.~6]. This gives \(b\Phi(aw)=a\Phi(bw)\) for all \(w\) by continuity. For \(q=(j+1)/j\), compare the resulting identities at successive \(j\) and cancel common integers. This gives \(2\Phi(jw)=j\Phi(2w)\) for \(j\ge2\). Taking \(j=1+n!\to1\) in \(F\), cancelling two and using density gives
+\[
+                         \Phi(cw)=c\Phi(w)\qquad(c\in F).          \tag{8}
+\]
+The prime idempotents now imply locality. Indeed multiplying by the idempotent supported at \(p\) shows that the \(p\)-part of the output depends only on the \(p\)-part of the input.
+
+\topic{Recover skipped digits}If local inputs agree modulo \(p^h\), choose \(M_j\) with \(l=v_p(M_j)\ge h\). Multiply both local inputs by \(p^{l-h}\) and set the other primes to zero. Their outputs agree modulo \(p^l\). By (8) cancel \(p^{l-h}\) to recover agreement modulo \(p^h\). Apply the same argument to the inverse. This proves the metric conclusion. \markend
+
+\newpage
+\heading{10}{Extending a nonlinear isometry}{A CONSTRUCTION THAT PRESERVES EVERY RATIONAL WINDOW}
+To test sharpness we need a way to extend label permutations beyond the integral window. We give the construction first. Suppose \(\Phi\) is a homogeneous transverse isometry of \(G\), with the real variables fixed. By (8) and the prime idempotents it is a product of local homogeneous isometries.
+
+\subh{One local Fourier transform}
+Put \(G_p=\Z_p^s,\ L=L^2(G_p)\subset L^2(\Qp^s)\) by zero extension, \(L_0=L\ominus\C\one_{G_p}\). Write \(F_p\) for the local Fourier transform. Its action fixes the reference vector \(\one_{G_p}\), and
+\[
+                    L_0\perp F_pL_0,\qquad F_p^2 f(x)=f(-x).
+\]
+Let \(V_p\) be the pullback of the local map on \(L\). It fixes constants and commutes with reflection by homogeneity. Use the unitary \(U_p\) acting by
+\[
+ \begin{array}{c|ccc}
+       \text{space}&L_0&F_p L_0&(L_0\oplus F_p L_0)^\perp\\
+       \hline
+       U_p&V_p&F_p V_p F_p^*&1 .
+ \end{array}
+\]
+It commutes with \(F_p\), since the second Fourier step is reflection, and extends \(V_p\).
+
+\topic{Inner balls}For \(l\ge0\) the projection onto functions supported on \(p^lG_p\) is below the projection onto \(L\). Its range is invariant in both directions since the local isometry fixes zero.
+
+\topic{Outer balls}For \(l\ge1\), the projection onto functions supported on \(p^{-l}G_p\) acts as the identity on \(L\). It preserves \(F_p L_0\), where it corresponds on \(L_0\) to averaging over \(p^lG_p\). Indeed \(F_p L\) consists of functions constant on \(G_p\)-cosets, and the outer ball selects exactly the characters on \(G_p\) killed by \(p^l\). The local permutation commutes with this averaging because it permutes the residue classes. Thus \(U_p\) commutes with all these projections.
+
+\panel{Each \(U_p\) fixes its reference vector. Their restricted tensor product, with the identity on real variables, commutes with \(\FF\), implements \(\Phi\) on the first shell and fixes every rational window \(P_q\). This is an additive extension. It need not normalize all position operators outside the shell.}
+
+\topic{An existence criterion}For a fixed modular diagonal map \(C\) already admitting a Fourier extension as on page 7, (1) is equivalent to the existence of \emph{some} such extension fixing every \(P_q\). Indeed (1) gives the homogeneous isometry by [30, p.~9], and the real part permutes coordinates by page 12. Combine the construction above with that permutation. The converse is page 9. This concerns the diagonal map, without prescribing phases on modular arrows.
+
+\newpage
+\heading{11}{A deep digit evades a bounded family}{THE NECESSITY IN THE DENOMINATOR CRITERION}
+Suppose that at a prime \(p\) all tested denominators have valuation at most \(d<\infty\). Choose \(h>\max(d,1)\). Use two fields locally, \(y\) for data and \(z\) for a seed. Let \(T\) interchange digit positions \(h\) and \(h+1\), counted from one, on \(1+p\Z_p\). Fix all other \(p\)-adic integers.
+
+\panel{\topic{A continuous involution}Keep \(y\) and replace the seed by
+\[
+              z'=\begin{cases}
+                    y\,T(z/y)& y\ne0,\ z/y\in 1+p\Z_p,\\
+                    z & \text{otherwise}.
+                 \end{cases}
+\]
+Use the identity at other primes and on any remaining fields.}
+
+The ratio, hence the decision to change digits, is unchanged by common nonzero scaling, and it preserves each valuation. For fixed \(y\) it preserves seed Haar measure, since the affected set is a scaled unit cylinder and \(T\) permutes equal-measure cylinders there. The map is continuous. Where one coordinate vanishes and the other does not, unequal valuations prevent the change nearby. At the origin both output norms tend to zero.
+
+It commutes with all simultaneous rational shifts and so gives a state-preserving automorphism of \(\N_s\) by graph transport. It commutes with reflection. Since \(z'-z\) is divisible by \(p^{h-1}\), all residues through level \(d\) are fixed. The construction on page 10 uses only reflection, preservation of inner balls and commutation with the averaging projections at the tested outer radii. It therefore gives an additive Fourier extension fixing every tested \(P_q\).
+
+\subh{A distance change passing every one of these tests}
+Take the inputs \((1,1)\) and \((1,1+p^h)\). The first output difference is at digit \(h\). Add \((0,-1)\) to both inputs. The ratios now lie outside the affected cylinder and the first output difference is at digit \(h+1\). With the other fields and primes equal, the two distances are
+\[
+              \frac{1}{1+h\log p}
+                     \quad\text{and}\quad
+              \frac{1}{1+(h+1)\log p}.
+\]
+Continuity gives a positive-measure failure of (1). This proves sharpness, even with all observed data unchanged. \markend
+
+\newpage
+\heading{12}{What the shell alone determines}{RIGIDITY OF THE REAL COORDINATES}
+There is a converse to the extension lemma on page 5 up to permuting the real coordinates. Assume the hypotheses on \(C,U\) from pages 2 and 7, without (3).
+
+\panel{\topic{Classification on the shell}The real part of \(C\) is a fixed coordinate permutation. The finite part is an invertible Haar-preserving family depending measurably on \(r\). Conversely every transformation of this form admits a Fourier-commuting unitary extension preserving \(P\). This converse concerns the diagonal action alone.}
+
+\topic{Proof}The kernel of \(P(\FF\otimes B)P\) in normalized measure is
+\(2^{-s}e^{-2\pi i r\cdot u}B\). Invariance gives
+\[
+ e^{-2\pi i \rho(X)\cdot\rho(Y)} V(X) B V(Y)^*
+                         = e^{-2\pi i r\cdot u} B .
+\]
+Multiply by the adjoint of the equation with \(X'\) in place of \(X\). The field product remaining on the left is \(V(X)V(X')^*\), independent of \(Y\). Comparing at \(Y'\) gives, almost everywhere,
+\[
+  (\rho(X)-\rho(X'))\cdot(\rho(Y)-\rho(Y'))
+                 -(r-r')\cdot(u-u')\ \in\ \Z .                     \tag{9}
+\]
+
+\topic{Removing the integer}Choose a positive-measure set on which \(u\) and \(\rho(Y)\) each belong to a small box of side \(\eta<1/s\), using a finite partition. Choose \(s\) independent pairs \(Y_j,Y'_j\) there. The marginal of \(\rho(Y)\) on that set is absolutely continuous because the original marginal is Lebesgue. Almost surely the \(s\) output differences span \(\R^s\) and (9) holds at these pairs for almost every \(X,X'\). Its absolute value is at most \(s\eta<1\). Thus the integer vanishes. Solving the resulting linear system and fixing a typical \(X'\) gives \(\rho(X)=Ar+c\).
+
+An affine map carrying cube Lebesgue probability onto itself takes the closed cube onto itself by equality of supports. It is a signed coordinate permutation about the center, as seen from its action on edges. The arithmetic density relative to the trace is proportional to \(\prod_i r_i^{-1}\). Its invariance excludes every reflection \(r_i\mapsto3/2-r_i\) by varying that coordinate alone.
+
+Disintegrating the trace and its inverse transformation over \(r\) gives the asserted invertible Haar maps. For the converse compose the extension on page 5 with a real coordinate permutation, which commutes with the product Fourier transform. \markend
+
+\newpage
+\heading{13}{Full dilation commutation is too strong}{THE ORTHOGONAL GROUP OVER THE PROFINITE INTEGERS}
+Suppose, in addition, that \(U\) commutes on the entire additive representation with \(D_{1/m}\otimes 1\) for every \(m\ge1\). This forces it to fix all the windows \(P_{1/m}\). Pages 7--9 and 12 give
+\[
+                  C(r,x)=(\sigma r,\Phi(x))
+\]
+with \(\sigma\) a coordinate permutation and \(\Phi\) inducing permutations \(\pi_m\) at every modulus.
+
+\panel{\topic{Rigidity}The possible finite maps are exactly
+\[
+                    \Phi(x)=Ax,\qquad A\in\OO_s(F)
+                =\{A\in M_s(F): A^{\mathsf T}A=1\}.
+\]
+This statement uses the scalar rational dilations on the record variables, with trivial action on any multiplicity space.}
+
+\topic{Proof}Consider the full Fourier kernel with a dilation inserted \emph{before} compression. The operator \(P(\FF\otimes B)D_{1/m}P\) has kernel
+\[
+   2^{-s}e^{-2\pi i r\cdot u/m}
+               \exp(2\pi i [x\cdot y]_m/m)\,B .
+\]
+Here \([\,\cdot\,]_m\) denotes reduction in \(\Z/m\). Changing variables by \(m\) preserves adelic Haar measure. The finite character on \(x\cdot y/m\) is evaluated by reducing \(x\cdot y\) modulo \(m\) and using triviality of the global character on diagonal rationals.
+
+The case \(m=1\) gives \(V(X)BV(Y)^*=B\) since \(\sigma\) preserves the real dot product. The other kernels therefore imply
+\[
+             \pi_m(x)\cdot\pi_m(y)=x\cdot y\pmod m
+                          \quad\text{for every residue pair}.
+\]
+Every pair has positive probability. Pair the additivity defect with all \(\pi_m(y)\). Surjectivity and nondegeneracy make the defect zero. Additivity gives \(\Z/m\)-linearity and the displayed identity gives orthogonality. Passing to the inverse limit proves the assertion. Conversely a finite orthogonal matrix acts diagonally by its local matrices on \(\AF^s\). Its pullback preserves Haar and commutes with Fourier and scalar dilations, as does the real permutation. \markend
+
+For a unit-subgroup average the data output at zero must be zero for every seed, by continuity of the recovered law. Thus the seed terms in its first row vanish. The data output is deterministic, so Haar averaging is possible only for the trivial subgroup.
+
+\newpage
+\heading{14}{A nonlinear operation that survives}{FIXING THE WINDOWS STILL ALLOWS RANDOMIZATION}
+The alternative on page 7 admits nontrivial arithmetic averages. Indeed every homogeneous isometry lifts by page 10. To see the distinction with full dilation commutation concretely, use the fair sign at \emph{two}, where \(+1\) and \(-1\) agree on the first residue. This specializes [29, p.~11].
+
+\subh{Two independent additive Haar seeds}
+Use \(y,z_1,z_2\in\Z_2\) and \(v=v_2\), with \(v(0)=\infty\). Keep the seeds fixed. If \(y=0\), keep zero. Otherwise write \(n=v(y)\) and send \(y\) to \((-1)^e y\), with \(e\in\{0,1\}\) given by
+\[
+ e=\begin{cases}
+       [z_1/y]_2 & n\le\min_i v(z_i),\\
+       \floor{[z_j/z_i]_4/2} & t=v(z_i)=\min_i v(z_i)<n .
+    \end{cases}
+\]
+Take the first minimizing index \(i\) and use the other index \(j\). All odd primes are unchanged.
+
+\topic{Law}In the first case the ratio is Haar on \(\Z_2\) given the branch and the data. In the second, conditional on the pivot and its value, the other ratio is Haar on \(\Z_2\) or \(2\Z_2\), depending on ties. Either has a fair second digit. This realizes exactly the sign average at two.
+
+\topic{Geometry}Both branches are homogeneous. Take two tuples with minimum valuation of the input differences \(d<\infty\). If \(n\ge d\), both data outputs agree with their own inputs modulo \(2^{d+1}\). Otherwise the two tuples have the same \(n<d\) and the same branch. In the first branch the ratios agree modulo \(2^{d-n}\), so the sign is unchanged. In the second the pivot is unchanged and the ratios agree modulo \(2^{d-t}\), which includes the second digit. The seeds are always preserved. The minimum difference valuation is therefore unchanged in every case.
+
+Finite reductions are injective and consequently bijective. The inverse limit is a homogeneous isometry. It preserves the modular shift graphs and extends with every rational window fixed.
+
+\panel{The powers of two illustrate the difference. A window determines when two labels agree at a given precision. The operator on page 13 also compares the phases of all residue pairs. Retaining those phases removes this nonlinear example.}
+
+\newpage
+\heading{15}{What if modular time acts on all shifts?}{ALLOWING DIAGONAL PHASES DOES NOT REMOVE THE RIGIDITY}
+One might try to get the windows for free by extending the action on the simultaneous modular algebra to its full rational shifts. This does imply (3), but even with arbitrary diagonal phases it still forces linearity. Here is a precise version.
+
+\subh{The ambient algebra}
+Use the regular representation on \(L^2(\Ak^s)\otimes\ell^2(\Ql)\), generated by position multipliers and \(W_q=D_q\otimes\lambda_q\), with \(\lambda\) the left regular action. The first-shell corner is \(\N_s\). On the full algebra use the flow given by conjugation by
+\[
+                          \left(\prod_i |r_i|^{-1}\right)^{it}.
+\]
+It is modular time for the trace weighted by this positive density. It fixes position multipliers and takes \(W_q\) to \(q^{-ist}W_q\). By uniqueness of the crossed-product coefficients, each eigenspace is \(W_q L^\infty(\Ak^s)\).
+
+Suppose the same \(U\) as on page 7 normalizes this algebra and intertwines the flow. Then \(UW_qU^*=W_q M_{\omega_q}\) with \(|\omega_q|=1\). In fact we only need
+\[
+             U W_{1/m} P U^*=W_{1/m}P M_{\omega_{1/m}}
+                           \qquad(m\ge1).                         \tag{10}
+\]
+Taking range projections fixes \(P_{1/m}\), so pages 7--9 and 12 apply.
+
+\topic{Eliminating phases}The page 12 equation now gives \(V(X)BV(Y)^*=B\), hence \(V(X)=V_0\) almost everywhere by fixing a typical \(Y\). Write \(B_m=B\lambda_{1/m}\) and \(e_m(t)=\exp(2\pi i[t]_m/m)\). Conjugating \(P(\FF\otimes B)W_{1/m}P\) by \(U\) and cancelling its real kernel gives
+\[
+ e_m(\pi_m(x)\cdot\pi_m(y)) V_0 B_m V_0^*
+                  = e_m(x\cdot y) B_m\,\omega_{1/m}(Y) .
+\]
+For almost every \(Y\), use \(x=0\bmod m\), a positive-measure class fixed by \(\pi_m\). This identifies the two matrix factors, including the phase. Cancelling them gives exactly the pairing on page 13. \markend
+
+\panel{The extra information in (10) is the action on arrows leaving the shell. The shifts inside the first-shell algebra never see the ranges of \(W_{1/m}P\) for \(m\ge2\). Modular covariance there cannot supply (10).}
+
+\newpage
+\heading{16}{A measurable obstruction}{NORMALIZED COMMUTATORS OF THE COMPRESSED WINDOWS}
+Take the scalar record representation. Put \(T_h f(r,x)=f(r,x+h)\) on the shell, \(A_q=UK_qU^*\) and \(M=b^s\). Measure the failure of the consequence of (3) by
+\[
+ \gamma_q=\frac{\int_G\norm{[A_q,T_h]}_{\HS}^2\dd h}
+                       {\norm{K_q}_{\HS}^2}.
+\]
+Both kernels are square integrable. This quantity is defined on the shell alone. Let \(Q_b(X,Y)\) indicate output agreement modulo \(bG\), and let \(L_b\) be the event that this verdict changes after translating both inputs by an independent Haar \(h\).
+
+\panel{\topic{Exact formula}Use independent trace inputs and put \(w_q=|g_q(r-u)|^2\). Then
+\[
+     \gamma_q=M\frac{\Ex[w_q\one_{L_b}]}{\Ex w_q}.
+\]
+If \(Z\) depends only on finite labels, then
+\[
+              \gamma_q=M\Prb(L_b)=2M\delta_b,\qquad
+         \delta_b=\norm{Q_b-\Tw Q_b}_2^2 ,                        \tag{11}
+\]
+where \(\Tw\) averages simultaneous translations.}
+
+\topic{Proof}By page 12 the real permutation preserves \(g_q\) and the field \(V\) is constant. Thus \(A_q\) has kernel \(4^{-s}g_q Q_b\). Compare it to its translation conjugate. The squared difference contributes exactly \(16^{-s}w_q\one_{L_b}\). The original squared norm is \(16^{-s}\Ex w_q/M\) by independence and uniform residues. In the label-only case the weight cancels. Translation averaging is an orthogonal projection, giving (11). For \(0<q<2\), even with depth dependence,
+\(\gamma_q\ge M\sinc(q/4)^{2s}\Prb(L_b)\). \markend
+
+\subh{From the commutator to a permutation}
+For label-only maps let \(\varepsilon_b\) be the least disagreement probability with any permutation of the input residues. By [30, p.~14],
+\[
+                     \varepsilon_b\le M^2\delta_b=M\gamma_q/2 .
+\]
+Indeed let \(a\) be the probability of input agreement and output disagreement. On input agreement, translation puts both labels into the fixed zero class with probability \(1/M\) by (5). Thus \(\delta_b\ge a/M\). The matrix of conditional output probabilities is doubly stochastic. Decomposing it into permutations gives mean mismatch \(Ma\), so some permutation has mismatch at most \(Ma\).
+
+\newpage
+\heading{17}{How much does Fourier compatibility fail?}{THE EXACT COST FOR THE TERNARY SIGN}
+Consider the one-seed involution on page 3. Use any \(q\) of reduced denominator three. The input has \(M=9\) residue pairs. Although \(U\) can commute exactly with the global Fourier operator, its compressed window has the following defect.
+
+\panel{\topic{Two different normalizations}
+\[
+ \Prb(L_3)=\frac{788}{9477}\simeq 8.31\%,\qquad
+ \gamma_q=9\Prb(L_3)=\frac{788}{1053}\simeq 0.7483 .
+\]
+The first number is a probability. The second is a squared commutator norm averaged over translations and divided by the squared window norm.}
+
+\subh{Evaluation by conditioning on the difference}
+Here is the computation of [30, p.~16], stated to identify the exact statistic used in (11). Given the two scalar differences at three with valuations \(i,j\), let \(\theta_{ij}\) denote the probability of output agreement modulo three under a fresh common translation. Then
+\[
+ \theta_{ij}=\begin{cases}
+          0 & i=j=0,\\
+          (1-2\cdot3^{-j})/9 & i=0,\ j\ge1,\\
+          (1-2\cdot3^{-i})/9 & j=0,\ i\ge1,\\
+          1-\frac49(3^{-i}+3^{-j}) & i,j\ge1 .
+ \end{cases}
+\]
+A shift of valuation \(l\) preserves the first nonzero ternary digit of a uniform scalar with probability \(q_l=1-2/3^{l+1}\), by conditioning on its first digit. For \(i=0\), both data must be units and both seeds divisible by three for agreement to be possible. This contributes \(q_{j-1}/9\) if \(j\ge1\). If \(i,j\ge1\), only the mixed unit patterns can disagree. Each has mass \(2/9\), giving the last line.
+
+The two valuations are independent with \(\Prb(i=0)=2/3\). Conditional on \(i\ge1\), the first two moments of \(3^{-i}\) are \(1/4,1/13\). Thus \(\Ex\theta=1/9,\ \Ex\theta^2=659/9477\). The two common origins before and after translation are independent given the difference. This gives \(2\Ex[\theta(1-\theta)]\) for the change rate. It measures a residue comparison. To obtain the distance witness on page 3 we also match the binary digits across the two inputs.
+
+\topic{Any finite number of seeds}A permutation at modulus three produces probabilities in multiples of \(3^{1-s}\) given a data residue. On the two nonzero residues the fair sign requires \(1/2\). Thus \(\varepsilon_3\ge3^{-s}\), hence \(\gamma_q\ge 2/3^{2s}\) for every label-only modular implementation of that law.
+
+\newpage
+\heading{18}{A finite Fourier experiment}{A SELF-ANNIHILATING SUBGROUP IN A CYCLIC GROUP}
+Use the unitary discrete Fourier transform \(F_N\) on \(\Z/N\), with \(N=L^2\). The subgroup \(G_L=L\Z/N\) has order \(L\) and is its own annihilator. Identify \(Li\in G_L\) with the label \(i\) modulo \(L\). Write \(P_E\) for projection onto a subset \(E\).
+
+For \(b\mid L\) take the frequency subgroup \(H_b=(L/b)\Z/N\). It contains \(G_L\) and has size \(bL\). The matrix on the integral labels is
+\[
+  \big(P_{G_L}F_N^*P_{H_b} F_NP_{G_L}\big)_{Li,Lj}
+      =\frac1{L^2}\sum_{k\in H_b}e^{2\pi i k (i-j)/L}
+      =\frac bL\,\one_{i=j\bmod b}.
+\]
+It averages over each residue class and has rank \(b\). Taking \(s\) copies gives rank \(b^s\). This models the finite factor of (2) after rescaling, without the real kernel.
+
+\begin{center}
+\includegraphics[width=\linewidth]{sources.pdf}
+\end{center}
+{\small\color{teal}\textbf{Figure 1.} Each colored square is a nonzero matrix entry. Rows and columns start at zero. The highlighted row compares label one with every label. At the inner window all labels agree. The first enlargement shown distinguishes the three residue classes.}
+
+\subh{A Fourier-commuting unitary that loses a residue}
+For \(L=9\), interchange the labels \(1,8\) and fix the other seven. This permutation commutes with negation, so the two-space construction on page 10 extends it to a unitary commuting with \(F_{81}\) and preserving \(P_{G_9}\). The labels \(1,4\) agree modulo three but their images \(8,4\) do not. Translating both inputs by \(-1\) gives \(0,3\), which keep their agreement. Thus the transformed comparison fails translation invariance.
+
+The check program constructs the entire unitary and verifies the commutators. This finite illustration tests the additive extension alone. The modular counterexamples in the adelic model are on pages 3--5 and 11.
+
+\newpage
+\heading{19}{What can be inferred intrinsically?}{CONCLUSIONS FOR THE ADELIC PROGRAM}
+\renewcommand{\arraystretch}{1.18}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.46\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Hypotheses on the implementation} & \textbf{Consequence for the output}\\
+\midrule
+Measured height, stabilized base Fourier symmetry and simultaneous modular arrows &
+The measurable sign at three passes these conditions and fails (1).\\[6pt]
+Additive record Fourier symmetry with the first shell and its compressed arrows &
+Real coordinates can only permute. The same sign still fails (1).\\[6pt]
+In addition, the image of one entire rational window commutes with integral characters &
+A fixed permutation is recovered at its reduced denominator.\\[6pt]
+Such windows with unbounded denominator valuations at each prime &
+Every digit is recovered. Nonlinear homogeneous isometries survive.\\[6pt]
+Full reciprocal-integer arrows, even up to diagonal phases &
+The map is orthogonal and linear on finite labels. Random unit averages disappear.\\
+\bottomrule
+\end{tabularx}}
+
+\subh{Consequences when the window condition holds}
+For a unit-subgroup average obtained by ignoring finitely many Haar seeds, [29, pp.~10--13] now applies. Each first residue is fixed since an orbit size dividing \(p-1\) must divide a power of \(p\). The higher local orders are powers of distinct primes. Thus the law splits across primes, the original Haar probability rings are preserved and every dilation slope vanishes. Conversely every such law has a homogeneous realization, hence a window-preserving Fourier extension by page 10.
+
+\subh{Why a translation symmetry of the base would be risky}
+The comparison in (1) acts on two records. Requiring bounded commutators of \(D\) with all diagonal rational translations on the base would destroy the winding pairing [6, p.~3]. Indeed reflection gives \(\mu(-E)=-\mu(E)\) for the real winding over a finite compact open coset \(E\). A diagonal rational shift takes \(E\) to \(-E\) by finite approximation, and the real shift is homotopic to the identity. Bounded perturbation invariance would then give \(\mu(E)=\mu(-E)\). All such windings would have index zero.
+
+\panel{\topic{Open question}Can a natural class of admissible arithmetic operations be defined by its action on position measurements beyond the first shell, with no prescribed action on arrows leaving the shell? Conditions (3) and (10) show exactly why that distinction matters.}
+
+\newpage
+\heading{20}{Reproducing the comparisons}{CALCULATOR, CHECKS AND SOURCES}
+Open \texttt{duality.html} locally. Change the frequency window to see which input pairs agree. Test a hidden change of two digits, then translate the two inputs of the ternary sign by the same amount. The experiments run offline.
+
+The calculator and checks use Python 3.10 or later and the standard library. From this note's directory run
+{\small\begin{verbatim}
+python3 duality.py window 12 3
+python3 duality.py probe 4 3 2
+python3 duality.py probe 721 720 2
+python3 duality.py digits 3 3
+python3 duality.py sign
+python3 check_duality.py
+\end{verbatim}}
+
+\topic{Window}The arguments are \(L,b\) on page 18. The program compares the character sum with the residue projector and shows its support.
+
+\topic{Probe}The arguments are numerator, denominator and field count. The output gives the reduced modulus, probability of the nonzero kernel event and a lower bound on the modulus of its real factor.
+
+\topic{Digits and sign}The first command uses a prime and a one-based digit position for page 11. The second uses exact rational moments to evaluate the infinite Haar probabilities on page 17.
+
+\subh{What the numerical checks establish}
+The tests include finite Fourier matrices and extensions, residue permutations, digit changes and two-seed sampling. Finite calculations illustrate the identities. They cannot certify conclusions about all measurable implementations, von Neumann algebras or inverse limits. The proofs in this research note have not been independently peer reviewed.
+
+\subh{Sources}
+{\small
+\textbf{Earlier Adelic ATG notes.} [6, pp.~3, 9--12] gives the winding obstruction and calibrated operator. [18, p.~16] describes the stabilized Fourier action. [20, pp.~2--4, 12--16] gives the measured corner and two-field extension. [23, pp.~12--16] gives the relative modular algebra. [29, pp.~5--7, 10--15] proves the modular homogeneity and sampling results. [30, pp.~7--8, 12--16] supplies the translation criterion, permutation bound and ternary sign calculation.
+
+\textbf{Standard inputs.} We use character orthogonality, Pontryagin duality with self-dual Haar measure, disintegration over standard probability spaces and the Birkhoff--von Neumann decomposition of doubly stochastic matrices. The operator extensions and rational-window arguments are proved here.}
+\end{document}

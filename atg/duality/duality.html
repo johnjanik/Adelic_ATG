@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier duality and common translations · Adelic ATG 31</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+.chart{margin:8px 0}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.laws{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0 10px}
+.laws b{font-size:.86rem}
+.bar{display:flex;align-items:stretch;width:100%;height:20px;border-radius:4px;overflow:hidden;gap:2px;background:#e9eeee;margin:6px 0}
+.bar span{display:block;min-width:0;flex-basis:0;background:currentColor}
+.bar span:nth-child(even){opacity:.74}
+.laws small{overflow-wrap:anywhere}
+.error{font-weight:600;color:var(--rust);padding-top:12px}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}.laws{gap:10px}
+}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.laws small{font-size:.78rem}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}
+.matrix{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;width:min(100%,365px);margin:0 auto 12px}
+.matrix span{display:grid;place-items:center;aspect-ratio:1;line-height:1;font-size:.78rem;min-width:0}
+.matrix .hit{background:var(--teal);border-radius:2px}
+.matrix .pick{background:var(--rust);border-radius:2px}
+.matrix .miss{background:#e6edef;border-radius:2px}
+.matrix .mark{font-weight:750;color:var(--rust)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+p.note{max-width:none}.smallgap{margin-top:.5rem}
+.card{border-left:3px solid var(--teal);padding:14px;background:var(--paper);margin:16px 0}
+.card.redline{border-color:var(--rust)}
+.card b{display:block;font-size:1.08rem}
+.card p{margin:.35rem 0;font-size:.93rem}
+.card .seq{display:flex;gap:5px;margin:6px 0}
+.seq span{flex:1;padding:5px 0;text-align:center;background:#e3eded;border-radius:4px;font-weight:620}
+.seq .marked{background:var(--rust);color:white}
+.seq .zero{background:#e8eeef;color:var(--muted)}
+#message{min-height:2.7em}.readout{overflow-wrap:anywhere}
+@media(max-width:430px){.matrix{gap:2px}.card{padding:10px}.card .seq{gap:3px}.seq span{font-size:.88rem}nav button{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Research note 31</span><span>Interactive experiments</span></div>
+<h1>Fourier duality and common translations</h1>
+<p class="intro">Which digits does a Fourier measurement see? Compare two inputs, then change their common origin. The same shift can change the distance between their outputs.</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-controls="windows" aria-pressed="true">Fourier windows</button>
+<button aria-controls="hidden" aria-pressed="false">Hidden digits</button>
+<button aria-controls="sign" aria-pressed="false">Fair sign</button>
+</nav>
+<section class="grid" id="windows">
+<aside class="panel">
+<div class="tag">01 &nbsp; / &nbsp; Character sums</div>
+<h2>Choose a resolution</h2>
+<p class="note">Twelve labels sit at multiples of 12 inside a cyclic group of order 144. Increasing the frequency window reveals finer differences.</p>
+<label for="modulus">Window enlargement b</label>
+<select id="modulus"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option><option>12</option></select>
+<div class="controls"><button id="inner">First window</button><button id="all">Full window</button></div>
+<label for="row">Compare label <output id="rowLabel" for="row"></output></label>
+<input id="row" type="range" min="0" max="11" value="1">
+<div class="formula" id="rowText" aria-live="polite"></div>
+<p class="hint">The adelic analogue uses a rational scale in lowest terms. Its denominator plays the role of b. For example, 1/3 and 4/3 detect the same finite comparison.</p>
+</aside>
+<article class="panel">
+<div class="tag">Kernel support &nbsp; / &nbsp; 12 × 12</div>
+<h2 id="windowTitle"></h2>
+<div class="values">
+<div><small>Frequencies</small><b id="channels"></b></div>
+<div><small>Rank</small><b id="rank"></b></div>
+<div><small>Nonzero entries</small><b id="entry"></b></div>
+</div>
+<div class="matrix" id="matrix" role="img"></div>
+<small>Colored cells show agreement. The <strong class="red">orange row</strong> highlights the matches for your label. Each nonzero cell in this finite projector has weight <b id="weight"></b>.</small>
+</article>
+</section>
+<section class="grid" id="hidden" hidden>
+<aside class="panel">
+<div class="tag">02 &nbsp; / &nbsp; Incomplete precision</div>
+<h2>Hide a swap</h2>
+<p class="note">Fix the data at one. If a seed starts with digit 1, interchange its digits h and h + 1. All shallower digits stay unchanged.</p>
+<label for="prime">Prime p</label>
+<select id="prime"><option>2</option><option selected>3</option><option>5</option><option>7</option></select>
+<label for="digit">First swapped digit h <output id="digitLabel" for="digit"></output></label>
+<input id="digit" type="range" min="2" max="7" value="3">
+<div class="formula" id="cutoff"></div>
+<p class="hint">Digits are shown least significant first. All other places agree. The first differing digit j gives transverse distance 1 / (1 + j log p).</p>
+</aside>
+<article class="panel">
+<div class="tag">Outputs &nbsp; / &nbsp; Same input difference</div>
+<h2>Subtract one from both seeds</h2>
+<div id="digitsOut" aria-live="polite"></div>
+<p class="note">Orange marks the first difference. Subtracting one moves both inputs outside the region where the swap applies. A cutoff misses the resulting change of distance.</p>
+</article>
+</section>
+<section class="grid" id="sign" hidden>
+<aside class="panel">
+<div class="tag">03 &nbsp; / &nbsp; One seed at three</div>
+<h2>Shift both records</h2>
+<p class="note">Start with (1, 3) and (1, 6). The first entry is data. The second is a seed. Add the same pair to both records.</p>
+<label for="yd">Data shift <output id="ydLabel" for="yd"></output></label>
+<input id="yd" type="range" min="0" max="8" value="0">
+<label for="zd">Seed shift <output id="zdLabel" for="zd"></output></label>
+<input id="zd" type="range" min="0" max="8" value="1">
+<div class="controls"><button id="noShift">No shift</button><button id="change">Add one to seeds</button></div>
+<div class="formula">Read the first nonzero ternary digit of each entry. Keep both signs if the digits match. Otherwise negate both entries. Then reduce modulo three.</div>
+</aside>
+<article class="panel">
+<div class="tag">Agreement &nbsp; / &nbsp; Modulo three</div>
+<h2 id="message" aria-live="polite"></h2>
+<div id="comp"></div>
+<div class="values"><div><small>Haar change rate</small><b>8.3149%</b></div><div><small>Residue pairs</small><b>9</b></div><div><small>Normalized defect</small><b>0.7483</b></div></div>
+<small>These statistics average over all independent Haar records and translations. They stay fixed as you move the sliders. The change probability is 788/9477. Multiplying by nine gives the normalized squared commutator from Note 31.</small>
+</article>
+</section>
+<div class="strip"><p id="summary"></p></div>
+<footer><span>Arithmetic Tensor Geometry &nbsp; / &nbsp; Adèle classes</span><span>Note 31 &nbsp; · &nbsp; Pages 3, 11 and 16–18</span></footer>
+</main>
+<script>
+"use strict";
+const node = id => document.getElementById(id);
+const num = id => Number(node(id).value);
+const show = (id,t) => node(id).textContent=t;
+const range = n => Array.from({length:n},(_,i)=>i);
+const conclusions={
+ windows:"The integral window sees one constant finite mode. Access to dilated windows with arbitrarily high denominator powers at every prime recovers every finite comparison, provided their images commute with the integral characters.",
+ hidden:"The swap has a Fourier-commuting extension preserving every tested window below digit h. The complete record still fails the common translation test.",
+ sign:"This reversible sign commutes with the measured Dirac operator and its Fourier symmetry. At the displayed shift by one in the seed alone, the outputs change from different residues to equal residues."
+};
+function tab(id){
+ for(const button of document.querySelectorAll("nav button")){
+   const target=button.getAttribute("aria-controls");
+   node(target).hidden=target!==id;
+   button.setAttribute("aria-pressed",String(id===target));
+ }
+ show("summary",conclusions[id]);
+}
+for(const button of document.querySelectorAll("nav button")){
+ button.onclick=()=>tab(button.getAttribute("aria-controls"));
+}
+function windows(){
+ const b=num("modulus"),row=num("row"),cells=[],hits=[];
+ function cell(text,style){cells.push('<span class="'+style+'">'+text+'</span>');}
+ cell("","");for(const j of range(12))cell(j,"");
+ const dft=range(12).map(d=>{
+   let real=0,imaginary=0;
+   for(let k=0;k<144;k+=12/b){
+     const theta=2*Math.PI*((k*d)%12)/12;
+     real+=Math.cos(theta);imaginary+=Math.sin(theta);
+   }
+   return Math.hypot(real,imaginary)/144;
+ });
+ for(const i of range(12)){
+   cell(i,row===i?"mark":"");
+   for(const j of range(12)){
+     const hit=dft[(i-j+12)%12]>1e-10;
+     cell("",hit?(i===row?"pick":"hit"):"miss");
+     if(i===row&&hit)hits.push(j);
+   }
+ }
+ node("matrix").innerHTML=cells.join("");
+ node("matrix").setAttribute("aria-label","Agreement modulo "+b+". Row "+row+" matches "+hits.join(", ")+".");
+ show("windowTitle",b===1?"All labels agree":b===12?"Only identical labels agree":"Agreement modulo "+b);
+ show("rowLabel",row);show("channels",12*b+" / 144");show("rank",b);
+ show("weight",b===12?"1":"1/"+(12/b));
+ show("entry",hits.length*12+" / 144");
+ show("rowText","Label "+row+" matches "+hits.join(", ")+".");
+}
+function digits(){
+ const p=num("prime"),h=num("digit"),n=p**h,place=n/p;
+ const digit=(z,i)=>Math.floor(z/p**i)%p;
+ function swap(z){
+   if(z%p!==1)return z;
+   return z+(digit(z,h)-digit(z,h-1))*place*(1-p);
+ }
+ show("digitLabel",h);
+ show("cutoff","Every test through digit "+(h-1)+" sees unchanged residues, including the test modulo "+place+".");
+ node("digitsOut").innerHTML=[0,-1].map((shift,i)=>{
+   const input=[1+shift,1+n+shift],out=input.map(swap);
+   const j=range(h+1).find(k=>digit(out[0],k)!==digit(out[1],k))+1;
+   const seq=z=>'<div class="seq">'+range(h+1).map(k=>'<span class="'+(k===j-1?"marked":digit(z,k)?"":"zero")+'">'+digit(z,k)+'</span>').join("")+'</div>';
+   return '<div class="card'+(i?'':' redline')+'"><small>'+(i?"After":"Before")+' · Input seeds '+input.join(" and ")+'</small><b>Output seeds '+out.join(" and ")+'</b>'+seq(out[0])+seq(out[1])+'<small>First difference at digit '+j+' &nbsp; · &nbsp; Distance '+(1/(1+j*Math.log(p))).toFixed(6)+'</small></div>';
+ }).join("");
+}
+function sign(){
+ const a=num("yd"),b=num("zd");
+ show("ydLabel",a);show("zdLabel",b);
+ function lead(n){while(n&&n%3===0)n/=3;return n%3;}
+ function output(y,z){
+   const s=lead(y)===lead(z)?1:-1;
+   return "("+[y,z].map(x=>((s*x)%3+3)%3).join(", ")+")";
+ }
+ const pair=(y,z)=>"("+y+", "+z+")";
+ let changed;
+ node("comp").innerHTML=[[0,0],[a,b]].map(([u,v],i)=>{
+   const first=output(1+u,3+v),second=output(1+u,6+v),equal=first===second;
+   if(i)changed=equal;
+   return '<div class="card'+(equal?"":" redline")+'"><small>'+(i?"After":"Before")+' · Inputs '+pair(1+u,3+v)+" and "+pair(1+u,6+v)+'</small><b>'+first+(equal?" = ":" ≠ ")+second+'</b><small>'+(equal?"Equal":"Different")+" output residues</small></div>";
+ }).join("");
+ show("message",changed?"The shift changes agreement":"The outputs still disagree");
+}
+for(const [ids,fn] of [[["modulus","row"],windows],[["prime","digit"],digits],[["yd","zd"],sign]]){
+ for(const id of ids)node(id).oninput=fn;
+ fn();
+}
+node("inner").onclick=()=>{node("modulus").value=1;windows();};
+node("all").onclick=()=>{node("modulus").value=12;windows();};
+node("noShift").onclick=()=>{node("yd").value=0;node("zd").value=0;sign();};
+node("change").onclick=()=>{node("yd").value=0;node("zd").value=1;sign();};
+tab("windows");
+</script>
+</body>
+</html>
