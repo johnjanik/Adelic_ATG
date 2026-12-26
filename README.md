@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 32 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
+[Guide to all 33 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
 
 ## A three-prime experiment
 
@@ -72,6 +72,7 @@ flowchart TD
 | 30 | Recover the finite precision of auxiliary systems and test its preservation by changing the common origin of two inputs. | [Auxiliary precision](atg/filtration/README.md) |
 | 31 | Test whether Fourier symmetry forces common translation invariance and determine which rational windows recover every finite comparison. | [Fourier duality](atg/duality/README.md) |
 | 32 | Recover rational position windows from phase independence of output probabilities, while leaving arrows free to change. | [Rational windows](atg/windows/README.md) |
+| 33 | Separate the cost of comparing amplitudes from the cost of reading a phase in averaged arithmetic probabilities. | [Phase independence](atg/phase/README.md) |
 
 ## How to apply the framework
 
@@ -105,7 +106,11 @@ The [Fourier window experiment](atg/duality/duality.html) shows where the missin
 
 The condition concerns inputs anywhere in the ambient additive space. In the [phase experiment](atg/windows/windows.html) a Fourier-compatible operation acts as the identity on the original shell. Outside it, two packets have the same input position probabilities while the probability of the $1/3$ window moves from zero to one.
 
-**Can ATG’s original tensor comparisons require phase independence of the averaged output statistics on the ambient records?**
+[Note 33](atg/phase/atg-phase.pdf) answers the phase question for ATG’s original asymptotic comparison. A reversible dyadic map on a single auxiliary coordinate at two commutes with additive Fourier transformation and fixes the integral shell. On 64 cells its tensor powers use one copy and entry height $4n$ bits, with both errors zero. A relative sign changes the probability of the $1/2$ window from one to zero. The resulting phase and answer table costs one extra bit per copy.
+
+With the original position readout available, the result depends on when we can choose the measurement. In the [replica experiment](atg/phase/phase.html), a shared choice for the batch has zero asymptotic overhead. Independent choices have positive cost.
+
+**Can the arithmetic observations and replicated modular inclusions intrinsically require an independent choice of readout in each replica?**
 
 ## Working with the notes
 

@@ -63,6 +63,8 @@ The thirty-first note, [Fourier duality and common translations](duality/atg-dua
 
 The thirty-second note, [Rational windows without dilation arrows](windows/atg-windows.pdf), proves that a phase-independent classical law for the real coordinates and the finite size on ambient records forces a Fourier implementation to fix all rational windows. A one-sided scalar concentration test gives the same result. The [interactive experiments](windows/windows.html) and [calculator and checks](windows/) test a rotation of two Fourier packets, reciprocal balls and the concentration gain of a sign at three.
 
+The thirty-third note, [Tensor comparison and phase independence](phase/atg-phase.pdf), constructs an exact dyadic Fourier operation at two that passes reversible ATG comparison while a phase changes an averaged window probability from one to zero. It computes the one-bit cost of the measured table and proves a criterion using at most two phase changes per input. The [interactive experiments](phase/phase.html) and [calculator and checks](phase/) compare the window probabilities, the precision of the readout and the effect of choosing measurements independently in each replica.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

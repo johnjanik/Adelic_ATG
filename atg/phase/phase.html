@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tensor comparison and phase independence · Adelic ATG 33</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+aside{align-self:start}
+.grid section{min-width:0}
+h3{font-size:.96rem;margin-top:1rem}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td{overflow-wrap:anywhere}
+#cells{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px;margin:12px 0 16px}
+#cells div{background:var(--mint);padding:6px 0;border-radius:6px}
+#cells div:nth-child(n+3){background:var(--peach)}
+#cells svg{margin:3px auto;width:min(72%,65px)}
+#cells small{font-size:.78rem;color:var(--ink)}
+.track{display:flex;overflow:hidden;height:27px;margin:5px 0 8px;border-radius:6px}
+.track b:first-child{background:var(--teal)}.track b+b{background:var(--rust)}
+.labels{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.94rem}
+#rankdata{table-layout:fixed}
+#rankdata th{width:31%}
+#rankdata td{font: .89rem/1.4 ui-monospace,monospace}
+#curve{max-width:510px;margin:6px auto}
+#curve svg{color:var(--muted)}
+#curve text{fill:currentColor}
+.bars{margin:12px 0 16px}
+.bars .line{background:#edf2f2;margin:5px 0 11px;height:17px;border-radius:3px}
+.bars .line b{display:block;height:100%;background:currentColor;border-radius:3px}
+.values b{font-size:clamp(1.05rem,2.1vw,1.38rem)}
+@media(max-width:500px){.labels,td,th{font-size:.83rem}#rankdata td{font-size:.79rem}.values{gap:9px}th,td{padding:7px 3px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="over"><span>Arithmetic Tensor Geometry</span><span>Adèle classes &nbsp; / &nbsp; Note 33</span></div>
+ <h1>Can a probability reveal a phase?</h1>
+ <p class="intro">Two inputs have identical position probabilities. Change their relative phase and follow one arithmetic window through an exact, reversible operation at the prime two.</p>
+</header>
+<nav aria-label="Experiments">
+ <button type="button" aria-controls="packet" aria-pressed="true">1 · Phase</button>
+ <button type="button" aria-controls="readout" aria-pressed="false">2 · Precision</button>
+ <button type="button" aria-controls="rates" aria-pressed="false">3 · Replicas</button>
+</nav>
+<section id="packet">
+ <div class="grid">
+  <aside class="panel">
+   <span class="tag">01 &nbsp; / &nbsp; Four occupied cells</span>
+   <h2>Change a relative phase</h2>
+   <p>Each cell has probability ¼. Rotate the last two amplitudes together. The arrows show their complex phases.</p>
+   <label for="angle">Angle θ <output id="theta" for="angle"></output></label>
+   <input id="angle" type="range" min="0" max="360" value="180">
+   <div class="controls">
+    <button data-angle="0" id="even">Even · 0°</button>
+    <button data-angle="90" id="split">90°</button>
+    <button data-angle="180" id="odd">Odd · 180°</button>
+   </div>
+   <label for="outer">Outer sphere b</label>
+   <select id="outer"><option value="3">3 · 64 cells</option><option value="5">5 · 1,024 cells</option><option value="7">7 · 16,384 cells</option></select>
+   <div class="formula" id="amplitude"></div>
+   <p class="hint">The operation swaps odd components of the two spheres. It leaves the even component in place. All other coordinates stay fixed.</p>
+  </aside>
+  <section class="panel">
+   <span class="tag">After averaging over changes of frame</span>
+   <h2>The half-scale window</h2>
+   <div id="cells"></div>
+   <div class="labels"><b class="green">Inside &nbsp;<span id="inside"></span></b><b class="red"><span id="outside"></span>&nbsp; Outside</b></div>
+   <div class="track" aria-hidden="true"><b id="yes"></b><b id="no"></b></div>
+   <p class="note">The probability inside is cos²(θ/2). Both input packets start entirely inside.</p>
+   <table>
+    <thead><tr><th>Output law</th><th>Reference 0°</th><th id="chosen"></th></tr></thead>
+    <tbody><tr><th>Inside</th><td>1</td><td id="prob"></td></tr>
+    <tr><th>Outside</th><td>0</td><td id="rest"></td></tr></tbody>
+   </table>
+   <div class="values" aria-live="polite">
+    <div><small>Table rank</small><b id="rank"></b></div>
+    <div><small>ATG bits / copy</small><b id="cost"></b></div>
+    <div><small>Concentration at 2</small><b id="density"></b></div>
+   </div>
+   <p class="note" id="volumes"></p>
+  </section>
+ </div>
+ <div class="strip"><p><strong>What is compared?</strong> ATG allows the same local change on both amplitude columns at every tensor power. Requiring zero additional cost after measuring the two columns is a further condition. The sign endpoints are exact dyadic tests. For intermediate angles the cost uses a sufficiently fine dyadic readout to distinguish unequal probabilities.</p></div>
+</section>
+<section id="readout" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <span class="tag">02 &nbsp; / &nbsp; A uniform input</span>
+   <h2>Adjust the precision</h2>
+   <p>Spread the input over every grid cell. Allow all phase changes and measure the local ball ½ℤ₂.</p>
+   <label for="sphere">Outer sphere b</label>
+   <select id="sphere"><option>3</option><option>5</option><option>7</option></select>
+   <label for="level">Grid level k <output id="levelval" for="level"></output></label>
+   <input id="level" type="range" min="3" max="16" value="10">
+   <label for="bits">Binary places ℓ <output id="bitval" for="bits"></output></label>
+   <input id="bits" type="range" min="0" max="16" value="6">
+   <div class="controls"><button id="coarse">Coarse readout</button><button id="exact">Exact endpoints</button></div>
+   <div class="formula" id="coverage"></div>
+  </aside>
+  <section class="panel">
+   <span class="tag">Attainable probabilities</span>
+   <h2 id="visible"></h2>
+   <small>Bars share a scale from zero to the exact maximum for this grid.</small>
+   <div class="bars" id="bars"></div>
+   <div class="values" aria-live="polite">
+    <div><small>Cells</small><b id="count"></b></div>
+    <div><small>Readout step</small><b id="step"></b></div>
+    <div><small>Measured rank</small><b id="seen"></b></div>
+   </div>
+   <p class="note" id="threshold"></p>
+  </section>
+ </div>
+ <div class="strip"><p><strong>Order of limits.</strong> Each input phase is chosen before the probability is rounded down. ATG compares tensor powers of the resulting table. Replicating an already constant table cannot restore the lost distinction. The localized inputs in the first experiment still separate exactly.</p></div>
+</section>
+<section id="rates" hidden>
+ <div class="grid">
+  <aside class="panel">
+   <span class="tag">03 &nbsp; / &nbsp; Available observations</span>
+   <h2>When do we choose?</h2>
+   <p>Keep the original position readout and add the output valuation. Choose once for a whole batch or independently for each copy.</p>
+   <label for="size">Grid level k at b = 3</label>
+   <select id="size"><option value="3">3 · 64 cells</option><option value="4">4 · 256 cells</option><option value="5">5 · 1,024 cells</option><option value="6">6 · 4,096 cells</option></select>
+   <label for="copies">Copies n <output id="nval" for="copies"></output></label>
+   <input id="copies" type="range" min="1" max="20" value="8">
+   <div class="controls"><button id="single">One copy</button><button id="twenty">20 copies</button></div>
+   <div class="formula" id="pricing"></div>
+   <p class="hint">This comparison acts on matrix entries. The supply has one row per input position. The first experiment instead uses a repeated probability column.</p>
+  </aside>
+  <section class="panel">
+   <span class="tag">Additional bits per copy</span>
+   <h2>Logarithmic rank growth</h2>
+   <div class="labels"><b class="green">Independent &nbsp;<span id="rate"></span></b><b class="red">Batch &nbsp;<span id="batchrate"></span></b></div>
+   <div id="curve"></div>
+   <small>Horizontal axis in copies. The height is log₂(rank / reference rank) divided by n. The vertical line marks the selected n.</small>
+   <table id="rankdata">
+    <tbody><tr><th>Reference</th><td id="base"></td></tr>
+    <tr><th class="green">Independent</th><td id="independent"></td></tr>
+    <tr><th class="red">Batch</th><td id="batch"></td></tr></tbody>
+   </table>
+   <p id="ranksummary" class="note"></p>
+  </section>
+ </div>
+ <div class="strip"><p><strong>The choice matters.</strong> Either choice for a whole batch fits into two direct copies of the reference, at every batch size. Independent choices have a strictly positive asymptotic rate. The exact ranks here are computed with integer arithmetic.</p></div>
+</section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Tensor comparison and phase independence</span><span>Experiments from pages 8–10, 14 and 16</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value);
+function put(id,v){ el(id).textContent=v }
+function frac(u,v){
+  let a=u,b=v;
+  while(b){const m=a%b;a=b;b=m}
+  return v===a?String(u/a):(u/a)+'/'+(v/a);
+}
+function fmt(x){return Number(x.toPrecision(6)).toString()}
+function arrows(i,degrees){
+  return '<div><small>Cell '+i+'</small><svg viewBox="0 0 80 80" role="img" aria-label="Phase '+degrees+' degrees"><circle cx="40" cy="40" r="34" fill="white" stroke="#b2c9c8"/><path d="M6 40H74 M40 6V74" stroke="#dbe6e6"/><path d="M40 40H69 M60 33L69 40L60 47" stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate('+(-degrees)+' 40 40)"/></svg><small>'+degrees+'° &nbsp; · &nbsp; ¼</small></div>';
+}
+function packet(){
+  const b=num('outer'),n=4**b,a=num('angle'),i=2**(b-1),j=i+n/2;
+  const p=(a===90 || a===270) ? 0.5 : (1+Math.cos(Math.PI*a/180))/2;
+  const V=3*4**(b-1),cost=Number(a!==0 && a!==360);
+  put('theta',a+'°');put('chosen','Trial '+a+'°');
+  document.querySelectorAll('[data-angle]').forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.angle)===a));
+  el('cells').innerHTML=arrows(i,0)+arrows(j,180)+arrows(n-i,a%360)+arrows(n-j,(a+180)%360);
+  put('inside',(100*p).toFixed(3)+'%');put('outside',(100*(1-p)).toFixed(3)+'%');
+  el('yes').style.width=100*p+'%';el('no').style.width=100*(1-p)+'%';
+  put('prob',p.toFixed(6));put('rest',(1-p).toFixed(6));put('rank',1+cost);put('cost',cost);
+  put('density',fmt(p*p/3+(1-p)**2/V));
+  put('amplitude','One copy in either direction. The matrix on this grid has denominator '+2**(b+1)+' and entry height '+(b+1)+' bits. Both ATG errors vanish.');
+  put('volumes','For two fields, the averaged masses are spread over spheres of volumes 3 and '+V+'. The integral of the squared density changes by a factor of '+(V/3).toLocaleString('en-US')+' between the two signs.');
+}
+function readout(){
+  const b=num('sphere');el('level').min=b;
+  if(num('level')<b) el('level').value=b;
+  const k=num('level'),l=num('bits'),d=2**k,h=2**l,t=2+2**(b-1);
+  const lo=Math.floor(h/d),hi=Math.floor(h*t/d);
+  put('levelval',k);put('bitval',l);put('seen',1+Number(hi>lo));
+  put('count',(4**k).toLocaleString('en-US'));put('step',frac(1,h));
+  put('coverage','The exact range runs from 1/'+d+' to '+t+'/'+d+'. Each additional grid level halves both endpoints.');
+  put('visible',hi===lo?'One reading for every phase':'The readout separates two phases');
+  let html='';
+  for(const [name,u,v,color] of [['Exact minimum',1,d,'green'],['Exact maximum',t,d,'green'],['Rounded minimum',lo,h,'red'],['Rounded maximum',hi,h,'red']]){
+    html+='<div class="labels"><span>'+name+'</span><b class="'+color+'">'+frac(u,v)+'</b></div><div class="line '+color+'"><b style="width:'+(100*u*d/(t*v))+'%"></b></div>';
+  }
+  el('bars').innerHTML=html;
+  const limit=k-Math.floor(Math.log2(t));
+  put('threshold','At this grid level the first distinction appears at '+limit+' binary place'+(limit===1?'':'s')+'. Both endpoints are exact at '+k+' binary places. The extrema use sign choices across whole spheres.');
+}
+function rates(){
+  const k=num('size'),n=num('copies'),N=4**k,m=2*k+1;
+  const base=BigInt(N)**BigInt(n), independent=BigInt(N+1)**BigInt(n);
+  const batch=base+BigInt(m)**BigInt(n)-BigInt(m-1)**BigInt(n);
+  const r=Math.log1p(1/N)/Math.LN2;
+  function batchRate(q){return Math.log1p(((m/N)**q-((m-1)/N)**q))/(q*Math.LN2)}
+  put('nval',n);put('rate',fmt(r));put('batchrate',fmt(batchRate(n)));
+  put('base',base.toString());put('batch',batch.toString());put('independent',independent.toString());
+  put('pricing','The independent rate is log₂(1 + 1/'+N+'). The batch rate tends to zero.');
+  put('ranksummary','For '+m+' valuation classes, just two spheres mix. The ranks above are '+N+'ⁿ, '+(N+1)+'ⁿ and '+N+'ⁿ + '+m+'ⁿ − '+(m-1)+'ⁿ, respectively.');
+  const x=i=>28+410*(i-1)/19,y=p=>157-133*p/r;
+  let svg='<svg viewBox="0 0 464 190" aria-hidden="true"><path d="M28 12V157H438 M28 90H438" stroke="#c9d9d9" fill="none"/>';
+  for(const i of [1,5,10,15,20])svg+='<text x="'+x(i)+'" y="178" text-anchor="middle">'+i+'</text>';
+  svg+='<text x="7" y="161">0</text><line x1="'+x(n)+'" x2="'+x(n)+'" y1="9" y2="157" stroke="#476270" stroke-dasharray="4 4"/>';
+  for(const [c,fn] of [['#066860',()=>r],['#a74420',batchRate]]){
+    const coords=Array.from({length:20},(_,j)=>[x(j+1),y(fn(j+1))]);
+    svg+='<polyline points="'+coords.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.7"/>';
+    coords.forEach(([a,b],i)=>svg+='<circle cx="'+a+'" cy="'+b+'" r="'+(i+1===n?5:2.8)+'" fill="'+c+'"/>');
+  }
+  el('curve').innerHTML=svg+'</svg>';
+}
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{
+  for(const other of document.querySelectorAll('nav button')){
+    const selected=other===btn;
+    other.setAttribute('aria-pressed',selected);
+    el(other.getAttribute('aria-controls')).hidden=!selected;
+  }
+};
+for(const btn of document.querySelectorAll('[data-angle]'))btn.onclick=()=>{el('angle').value=btn.dataset.angle;packet()};
+el('coarse').onclick=()=>{el('sphere').value=3;el('level').value=10;el('bits').value=6;readout()};
+el('exact').onclick=()=>{el('bits').value=num('level');readout()};
+el('single').onclick=()=>{el('copies').value=1;rates()};
+el('twenty').onclick=()=>{el('copies').value=20;rates()};
+for(const [ids,fn] of [[['angle','outer'],packet],[['sphere','level','bits'],readout],[['size','copies'],rates]]){
+  for(const id of ids)el(id).addEventListener('input',fn);
+  fn();
+}
+</script>
+</body>
+</html>

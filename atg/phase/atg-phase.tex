@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Tensor comparison and phase independence},pdfsubject={A dyadic Fourier counterexample and an exact test on probability tables}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}PHASE INDEPENDENCE \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Tensor comparison and phase independence}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\widehat{\Z}^{\times}}
+\newcommand{\HT}{h_{\rm op}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Sh}{\operatorname{Ent}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\preM}{\preceq_{\rm M}}
+\newcommand{\Ht}{\operatorname{ht}}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tw}{\mathsf T}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PT}{\mathsf P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\Ak}{\mathbb A_{\mathbb Q}}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\OO}{\operatorname{O}}
+
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\zz}{\zeta}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\meas}{\lambda}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\idop}{\mathrm I}
+\newcommand{\Dden}{\mathscr D}
+\newcommand{\Uzero}{U_0}
+\newcommand{\ang}{\operatorname{av}}
+
+\newcommand{\eqM}{\sim_{\rm M}}
+\newcommand{\Zt}{\Z_2}
+\newcommand{\Qt}{\Q_2}
+\newcommand{\rr}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\operatorname{Pr}}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\supps}{\operatorname{supp}}
+\newcommand{\pos}{\mathcal P}
+\heading{01}{Tensor comparison and phase independence}{NOTE 33 \quad / \quad ADELIC ATG}
+Can the original asymptotic tensor comparison force the averaged position probabilities of a Fourier implementation to depend only on the input probabilities?
+
+\panel{\topic{Answer}No. There is a reversible operation on a single auxiliary coordinate at two that fixes the entire integral shell and commutes with additive Fourier transformation. Its matrix on a grid of 64 positions is dyadic. In both directions its \(n\)-fold implementation uses one copy, zero errors and entry height \(4n\) bits. Two inputs with identical position probabilities give opposite answers to one arithmetic measurement.}
+
+\subh{What the counterexample separates}
+The operation acts on amplitudes by a local linear map in the arithmetic tensor preorder. After taking squared absolute values and averaging over zero-cost changes of frame, the same two inputs give the probability tables
+\[
+ \text{before}\quad
+       \begin{pmatrix}1&1\\0&0\end{pmatrix}
+  \qquad\longrightarrow\qquad
+ \text{after}\quad
+       \begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+The columns correspond to the two phase choices. The output table costs exactly one additional bit per copy across the cut between the phase choice and the answer. Both approximation errors are allowed in this conclusion.
+
+Thus ATG detects the phase as soon as this probability table is the object being compared. Its ordinary comparison of the amplitude tensors does not require that the comparison survive the probability measurement.
+
+\subh{A smaller family of tests}
+There is an exact criterion using a single flat input on each finite position grid. Change the phases of at most two cells at a time. Asking for zero additional ATG cost on the resulting probability tables is equivalent to phase independence for every wavefunction in the ambient adelic representation. The grid and the readout precisions play different roles.
+
+A second calculation gives the exact number of independent probability directions created by phase choices at finite resolution. It also explains why a single measurement choice shared across a large batch can miss the obstruction.
+
+{\small\color{teal}Pages 2--3 give the definitions. Pages 4--9 construct the dyadic counterexample. Pages 10--16 give the phase tests and their rates. Pages 17--19 compare height requirements and bases. Pages 20--21 summarize the logical boundary, calculations and sources.}
+
+\newpage
+\heading{02}{What ATG actually requires}{THE DYADIC ORDER WITH BOTH ERRORS}
+Use the original order of [A, Definition 5.1], also described in the supplied exposition [B, \S31]. A tensor has a specified set of at least two sites. Group the factors belonging to each site. A restriction applies one linear map per site.
+
+Write \(X\preM Y\) if, for every \(\eps>0\) and every positive integer \(c\), all sufficiently large \(n\) admit
+\[
+        X^{\otimes n}=P_n+G_n+L_n,\qquad
+   (G_n)_i\in 2^{cn}\Z,\qquad |(L_n)_i|\le 2^{-cn}.                 \tag{1}
+\]
+Here \(P_n\) is a restriction of at most \(2^{\eps n}\) direct copies of \(Y^{\otimes n}\). Each dyadic entry of each restriction map has reduced denominator and absolute value bounded by \(2^{O(n)}\). The implicit constant may depend on the fixed tensors, the accuracy and the overhead. Height in bits uses the base-two logarithm of the larger of denominator and absolute value.
+
+\panel{\topic{Local changes of basis}If \(X=(V\otimes I)Y\) with \(V,V^{-1}\) dyadic on one site, then \(X\eqM Y\), meaning comparison in both directions. Use \(V^{\otimes n}\) and \((V^{-1})^{\otimes n}\) themselves. Entry heights grow at most linearly, even if a fixed nonzero price is paid per copy.}
+
+We will apply this to the auxiliary field at the prime two. The data can occupy a different site. Alternatively group all fields at each prime into a site, as in [29, p.~7]. The example remains local under either placement. There is no assertion about regrouping the individual digits of one scalar into independent tensor sites.
+
+\subh{When the compared tensors are matrices}
+For rational matrices at two sites, [A, Lemma 5.2] gives
+\[
+          X\preM Y\quad\Longleftrightarrow\quad
+                            \rank_\Q X\le\rank_\Q Y .              \tag{2}
+\]
+Necessity uses flattening monotonicity with both errors. Sufficiency follows from rational factorization through an identity block and inclusion of rational restrictions. The latter can also be seen by rounding the tensor-power maps to sufficiently many linear-in-\(n\) binary places. We give the bit-rate argument on page 10.
+
+\newpage
+\heading{03}{Which probabilities are being compared?}{THE AMBIENT RECORDS OF NOTE 32}
+Let \(s\ge2\) count data and auxiliary fields together. Write
+\[
+ F=\Zh,\quad G=F^s,\quad X=\R^s\times\AF^s,\quad
+ \HH=L^2(X,d\mu),\qquad \Omega=(1/2,1)^s\times G ,
+\]
+using self-dual additive Haar measure with \(\vol(G)=1\) on the finite part. Let \(K=\GL_s(F)\) act on finite coordinates. This is the group of finite changes of frame of zero local cost in both directions for the maximum norm [32, p.~3].
+
+Define \(E_0a(r,x)=\int_K a(r,kx)\dd k\) for normalized group Haar \(dk\). The invariant multiplication algebra is \(\Rad=L^\infty(X)^K\). It is generated by the real coordinates and the rational content
+\[
+         c(x)=\prod_p p^{\min_i v_p(x_i)} .
+\]
+Indeed the valuations classify the local orbits by integral row operations. For integral Haar inputs the chance of a common factor \(p\) is \(p^{-s}\), summable over primes. Clearing denominators extends the almost-sure assertion to the full space [32, p.~4]. The finite part of the logarithmic vector height is \(-\log c(x)\).
+
+\topic{Phase independence}For unitary \(U\) on \(\HH\) the question is whether
+\[
+     |f|^2=|g|^2\quad\Longrightarrow\quad
+                  E_0|Uf|^2=E_0|Ug|^2\qquad(f,g\in\HH).             \tag{3}
+\]
+For a nonzero \(f\), the probability of a \(K\)-invariant event \(B\) is \(\norm{\one_B Uf}_2^2/\norm f_2^2\). It is unchanged by applying \(E_0\) to the density. Thus one such event suffices to disprove (3).
+
+\panel{The unitary below commutes with the full additive Fourier transform and acts identically on \(L^2(\Omega)\). Its shell action agrees with the identity automorphism of the algebra of simultaneous first-shell shifts, preserving the trace and arithmetic state. This meets the standing hypotheses of [32, p.~2]. The failure concerns its action on ambient inputs.}
+
+We work with a fixed implementation. The identity on the full space is another implementation of the same shell action and satisfies (3).
+
+\newpage
+\heading{04}{Two subspaces exchanged by Fourier}{ONE SCALAR AT THE PRIME TWO}
+Use \(\Qt\) with \(\vol(\Zt)=1\) and Fourier transform \(\FF_2\) of conductor \(\Zt\). For integer \(j\) let \(B_j=2^{-j}\Zt\), \(S_j=B_j\setminus B_{j-1}\), \(P_j=M_{\one_{B_j}}\). Write \(E_j\) for averaging over the subgroup \(2^j\Zt\), that is, projection onto functions constant on its cosets. Duality gives
+\[
+           \FF_2 P_j\FF_2^*=E_j,\qquad
+           \FF_2 E_j\FF_2^*=P_j .
+\]
+These identities follow from \(\FF_2\one_{B_j}=2^j\one_{2^j\Zt}\) and \(\FF_2^2=R\), where \(Rf(t)=f(-t)\).
+
+For \(j,k\ge1\), define the projections
+\[
+      Q_{j,k}=(P_j-P_{j-1})(E_k-E_{k-1}),\qquad
+      Q_{j,k}^-=\tfrac12(I-R)Q_{j,k} .
+\]
+All the indicated position cuts and averages commute because translation by an integral element preserves the balls involved. Reflection commutes with these projections. The full subspace of \(Q_{j,k}\) uses position sphere \(S_j\) and frequency sphere \(S_k\). The minus sign selects its odd part.
+
+\panel{\topic{Exchange identity}
+\[
+                   \FF_2 Q_{j,k}^-\FF_2^*=Q_{k,j}^- .              \tag{4}
+\]
+Equivalently, the functions vanish off \(S_j\), are constant on \(2^k\Zt\)-cosets, change sign under translation by \(2^{k-1}\) there, and are odd under reflection.}
+
+\subh{A dilation between the two subspaces}
+Take an odd integer \(b=2d+1\ge3\). Define
+\[
+                      (Tf)(t)=2^{-d} f(2^{2d}t).
+\]
+The Haar Jacobian makes \(T\) unitary, and \(\FF_2 T\FF_2^*=T^*\). This dilation increases the position sphere index by \(2d\) and decreases the frequency sphere index by \(2d\). It preserves parity, hence \(T Q_{1,b}^-T^*=Q_{b,1}^-\). The two subspaces are orthogonal because their position supports are disjoint.
+
+\newpage
+\heading{05}{A reversible dyadic Fourier operation}{EXCHANGE ONLY THE ODD COMPONENTS}
+Write \(Q=Q_{1,b}^-\), \(Q'=Q_{b,1}^-\). Use the unitary
+\[
+              W_b=I-Q-Q'+TQ+T^*Q' .                               \tag{5}
+\]
+It applies \(T\) to the first odd subspace, its inverse to the second, and the identity on their joint orthogonal complement.
+
+\panel{\topic{Properties}The operator \(W_b\) is a real self-adjoint involution commuting with \(\FF_2\). It fixes every vector supported on \(\Zt\), and can be implemented by a dyadic matrix on a finite position grid.}
+
+The exchange and inverse exchange give \(W_b^2=I\) and \(W_b^*=W_b\). By (4) Fourier conjugation exchanges \(Q,Q'\) and \(T,T^*\) simultaneously, leaving (5) unchanged. Both subspaces are supported off the integral ball. The dyadic assertion is verified on the next page.
+
+\subh{Extend it to complete records}
+Let \(U\) act by \(W_b\) on the two-adic scalar of one seed and by the identity on all other coordinates, including the real variables. This is a unitary on the product space, as it acts on just one local tensor factor. It commutes with the product Fourier transform. It fixes every wavefunction on the entire integral finite strip. Tensoring this operation with an identity also gives commutation with Fourier stabilized by an independent multiplicity unitary.
+
+The operation leaves the data field untouched. In particular all tests restricted to the original first shell see the identity. If fields are required to be interchangeable, use the tensor product of \(W_b\) on every two-adic field. This commutes with field permutations and has the same effect on the examples below, where the remaining fields are integral.
+
+\topic{Scope of the symmetry}At the prime two, \(W_b\) also commutes with multiplication of the argument by any two-adic unit. Those changes preserve the balls, the normalized averages, parity and the scalar dilation in (5). This is a statement about one scalar. It does not assert that \(U\) commutes with all changes of frame mixing different fields.
+
+Commutation with Fourier transformation and preservation of the integral shell are exact operator identities. The finite matrix calculation supplies the separate ATG comparison in ordinary position coordinates.
+
+\newpage
+\heading{06}{The matrix in position coordinates}{A 64-DIMENSIONAL EXAMPLE AND ALL ITS REFINEMENTS}
+Let \(k\ge b\). Use the finite space of functions supported on \(2^{-k}\Zt\) and constant on cosets of \(2^k\Zt\). It has
+\[
+                N=2^{2k}
+\]
+cells, each of volume \(2^{-k}\). Index them by \(i\in\Z/N\Z\) with representative \(2^{-k}i\). The orthonormal basis uses a common factor \(2^{k/2}\) on the indicators, which cancels from all matrix entries. On this space \(\FF_2\) is the unitary discrete Fourier transform up to sign convention.
+
+\topic{The entries}For \(l=1,b\), \(E_l\) averages over \(2^{k-l}\) cells within a coset. In \(E_l-E_{l-1}\) a nonzero entry has magnitude \(2^{l-k-1}\), with opposite signs on the two halves. In each of \(Q,Q'\), the reflection term acts on a disjoint coset of the coarser subgroup. Indeed \(v_2(2t)=0\) on \(S_1\) and \(1-b\) on \(S_b\), both below the respective thresholds \(b-1,0\). Consequently the nonzero magnitudes are
+\[
+ \begin{array}{c|c|c}
+ \toprule
+ \text{Term}&\text{Output and input spheres}&\text{Magnitude}\\
+ \midrule
+ Q&S_1,\ S_1&2^{b-k-2}\\
+ Q'&S_b,\ S_b&2^{-k-1}\\
+ TQ&S_b,\ S_1&2^{d-k-1}\\
+ T^*Q'&S_1,\ S_b&2^{d-k-1}\\
+ \bottomrule
+ \end{array}
+\]
+For the third row use \(2^{-d}\) times the first row at the dilated output, and take the transpose for the fourth.
+
+\panel{Every entry of \(W_b\) has denominator dividing \(2^{k+1}\). Off-diagonal entries from \(Q'\) attain that denominator, and orthogonality bounds every entry in absolute value by one. At \(b=k=3\), \(N=64\) and the exact entry height is four bits.}
+
+Both exchanged spaces lie in this finite space. Their complement is fixed pointwise by (5), so the grids reduce \(W_b\), and the matrices at finer grids restrict to the same operator under the natural inclusions.
+
+\newpage
+\heading{07}{An exact witness at every tensor power}{THE LOCAL MAP IS THE SAME IN BOTH DIRECTIONS}
+Use any finite list of tensor sites including the chosen auxiliary coordinate at two and at least one further site. A separate phase register is one possible further site. Grouping all fields at two just tensors the matrix with identities. At fixed grid \(k\), write \(W\) for the matrix on page 6.
+
+For every dyadic tensor \(Y\) of these dimensions set \(X=(W\otimes I)Y\). Use
+\[
+       X^{\otimes n}=(W^{\otimes n}\otimes I)Y^{\otimes n},
+       \qquad
+       Y^{\otimes n}=(W^{\otimes n}\otimes I)X^{\otimes n}.
+\]
+The reordering of factors into sites is understood. In each direction the same map works for all input tensors. Its entry height is exactly \((k+1)n\) bits, by tensoring an entry with the full power of two in its denominator.
+
+\panel{\topic{ATG certificate}
+\[
+    \text{direct copies}=1,\qquad G_n=L_n=0,\qquad
+                           X\eqM Y .                                \tag{6}
+\]
+This applies at every fixed refinement, with no dependence on \(c\) or \(\eps\). All spectral points monotone for (1) give the same value on \(X,Y\).}
+
+The operation also preserves the order for pairs of amplitude tensors that are already comparable, by transitivity. If its full matrix is viewed as a two-site tensor with input and output separated, applying \(W\) on the output of the identity matrix gives the graph matrix of \(W\). The reverse comparison uses \(W\) again. The graph here is the matrix of a linear operator. It need not be a permutation of positions.
+
+\subh{What the height estimate covers}
+The height constant is uniform in the tensor power at fixed grid. It increases with \(k\). The definition in [A] fixes \(X,Y\) before taking powers. It does not prescribe a simultaneous limit \(k=k(n)\). The example at \(k=3\) alone gives the finite obstruction, and (5) supplies a compatible operation at every finer resolution.
+
+This exact comparison makes no claim of contraction for every local price. For example the two-adic operator norm in the cell basis is \(2^{k+1}\). Page 17 examines that distinction quantitatively.
+
+\newpage
+\heading{08}{Two equal input densities, opposite answers}{A RELATIVE SIGN BECOMES A MEASURABLE BIT}
+On \(\Qt\) set \(a=1/2\) and
+\[
+   h=\one_{a+2^b\Zt}-\one_{a+2^{b-1}+2^b\Zt},\qquad
+                       f_\pm=h\pm Rh .
+\]
+Both \(h\) and \(Rh\) are in the range of \(Q_{1,b}\). They have disjoint supports because \(2a=1\notin2^{b-1}\Zt\). Thus \(|f_+|^2=|f_-|^2\), and \(\norm{f_\pm}_2^2=4\cdot2^{-b}\). A change of input sign on the reflected support interchanges them.
+
+Parity decides the output. The even vector stays in place and the odd one dilates,
+\[
+                  W_b f_+=f_+,\qquad W_b f_-=Tf_- .
+\]
+Their position supports now lie in \(S_1\) and \(S_b\), respectively.
+
+\begin{center}
+  \includegraphics[width=\linewidth]{sources.pdf}
+\end{center}
+{\small\color{teal}\textbf{Figure 1.} At \(k=b=3\) the four active input cells have indices \(4,36,60,28\) in the order shown. Each input has the same squared amplitudes. The output probabilities separate completely.}
+
+\topic{An actual arithmetic event}Tensor the two inputs with the same normalized real factor supported on \((1/4,1/2)^s\) and with integral indicators on all other finite coordinates. Normalize the common input norm for probabilities. Both inputs belong to the window
+\[
+                       B=(1/4,1/2)^s\times \tfrac12 G .
+\]
+The output probability of \(B\) is one for the plus input and zero for the minus input. The window is \(K\)-invariant, so averaging leaves these probabilities unchanged. This disproves (3).
+
+The raw amplitude columns before normalization are dyadic on the finite grid. Probabilities use a common squared norm. No irrational map coefficient is required for the comparison.
+
+\newpage
+\heading{09}{How much concentration can change?}{THE LOCAL VOLUME AND THE NORMALIZED DENSITY}
+Give the reflected packet an arbitrary relative phase, \(f_\theta=h+e^{i\theta}Rh\). Decomposing into even and odd parts yields
+\[
+   W_b f_\theta=
+         \tfrac{1+e^{i\theta}}2 f_+
+                     +\tfrac{1-e^{i\theta}}2 T f_- .
+\]
+The terms have disjoint output supports and equal unscaled norms. Thus the probability of the window on page 8 is
+\[
+                   p_\theta=\cos^2(\theta/2).
+\]
+Only the two real sign choices are needed for the dyadic example.
+
+\topic{Average over the actual frames}At two use all \(s\) fields. Let \(V_j\) denote the volume of the sphere \(2^{-j}\Zt^s\setminus 2^{1-j}\Zt^s\). The group \(\GL_s(\Zt)\) is transitive on each sphere by integral row operations. As the remaining coordinates are integral, the full record at two has mass \(p_\theta\) on the first sphere and \(1-p_\theta\) on sphere \(b\). Consequently
+\[
+ V_j=2^{js}-2^{(j-1)s},\qquad
+ \cc_2(U f_\theta)=\frac{p_\theta^2}{V_1}
+                            +\frac{(1-p_\theta)^2}{V_b}.            \tag{7}
+\]
+Here \(\cc_2\) is the integral of the squared averaged density at two, after normalization. The other places contribute a common factor to the global \(\cc(f)=\int_X(E_0|f|^2)^2\,d\mu\) from [32]. Choose the real factor with finite fourth moment.
+
+\panel{The even and odd output concentrations have ratio
+\[
+                     V_b/V_1=2^{(b-1)s}.
+\]
+At \(s=2,\ b=3\), the volumes are \(3\) and \(48\). The ratio is \(16\). Applying the involution to the odd output increases concentration by four bits per copy.}
+
+Independent copies multiply the concentration ratio, excluding a bound with only subexponential slack for these ambient inputs. The four bits concern a density relative to Haar volume. The binary table has a different cost of one bit per copy. By increasing \(b\) the first number can grow arbitrarily while the binary cost stays fixed.
+
+\newpage
+\heading{10}{The obstruction costs one bit}{A COMPARISON ON THE TWO PROBABILITY TABLES}
+Let the two sites be a phase register and an answer register for the window test. For \(f_+,f_-\), the input and output probability tables are
+\[
+          A=\begin{pmatrix}1&1\\0&0\end{pmatrix},\qquad
+          B=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+Equation (2) gives \(B\not\preM A\). The columns before taking probabilities are already linearly independent. Their change by \(W_b\) on the amplitude site is the exact equivalence (6). Squaring and adding probabilities moves that comparison to a different pair of tensors.
+
+\subh{An explicit bound allowing both errors}
+Suppose we attempt \(B^{\otimes n}\) from \(D_n\) direct copies of \(A^{\otimes n}\). Write \(r=2^n\) and use just \(c=2\) in (1). The approximant has rank at most \(D_n\). If \(D_n<r\), linear map heights give \(\norm{P_n}\le2^{Cn}\) for some fixed \(C>0\), since the entries are sums of exponentially many products with exponentially bounded sizes.
+
+The matrix \(M=I_r-G_n=P_n+L_n\) is integral with odd determinant. Also \(\norm{L_n}\le r2^{-2n}=2^{-n}\) in Euclidean operator norm. Thus all but at most \(D_n\) singular values of \(M\) are at most \(2^{-n}\), and all are bounded by \(2^{C'n}\) for a fixed \(C'\). Hence
+\[
+    1\le|\det M|\le 2^{C'nD_n-n(r-D_n)}
+       \quad\Longrightarrow\quad D_n\ge\frac{2^n}{C'+1}.
+\]
+Using \(2^n\) copies gives an exact upper bound by assigning one product tensor per diagonal entry. This proves the one-bit rate.
+
+\panel{\topic{General two-site rate}For rational matrices of target rank \(r>0\) and supply rank \(t>0\), the optimal overhead in bits per copy is \([\log_2(r/t)]_+\). Rational factorization gives the upper bound. For the lower bound, any strictly smaller nonnegative rate admits a block length \(l\) and integer \(j\) with that rate below \(j/l<\log_2(r/t)\). On powers divisible by \(l\), grouping \(2^j\) supply blocks per target block contradicts (2).}
+
+\newpage
+\heading{11}{One flat input detects every interference term}{A FINITE TEST WITH SPARSE CHANGES OF PHASE}
+On a grid of \(N\) disjoint position cells of equal measure take normalized indicators \(e_1,\ldots,e_N\). The output can still be an infinite-dimensional space. Fix an invariant yes-or-no event \(B\) and compress its pullback to the grid by setting
+\[
+    A_{ij}=\langle Ue_i,\one_B Ue_j\rangle,\qquad
+    p(z)=\frac1N z^* A z,\qquad |z_i|=1 .
+\]
+Thus \(p(z)\) is the yes probability on the unit vector \(N^{-1/2}\sum_i z_i e_i\). Put \(p_0=p(\one)\). Write \(p_i(u)\) for a single changed phase and \(p_{ij}(u,v)\) for two. Use the mixed difference
+\[
+    D_{ij}(u,v)=p_{ij}(u,v)-p_i(u)-p_j(v)+p_0 .
+\]
+Only the cross term between \(i,j\) remains. For \(i<j\),
+\[
+  ND_{ij}(u,v)=2\operatorname{Re}\big((\overline u-1)(v-1)A_{ij}\big).
+\]
+In particular the real and imaginary parts are recovered exactly by
+\[
+ \operatorname{Re}A_{ij}=\frac N8D_{ij}(-1,-1),\qquad
+ \operatorname{Im}A_{ij}=\frac N4D_{ij}(-1,\mathrm i)-\frac N8D_{ij}(-1,-1).
+                                                                    \tag{8}
+\]
+
+\panel{\topic{Flat-input criterion}Use the unchanged vector, single changes to \(-1,\mathrm i\), and the two indicated double changes per pair. All probabilities agree precisely when \(A\) is diagonal. This uses at most \(1+2N+N(N-1)\) settings. For a real matrix, signs alone suffice.}
+
+If \(A\) is diagonal then \(v^*A v\) depends only on the squared coordinates of every input \(v\) in the grid. Conversely any nonzero off-diagonal entry forces a changed probability in the small family just given. The changes do not depend on the unknown matrix.
+
+The setting \(\mathrm i=\sqrt{-1}\) in a phase slot tests complex interference. We use only real dyadic probability tables in ATG. Page 12 explains how to arrange this even for outputs of an arbitrary complex unitary.
+
+\newpage
+\heading{12}{A countable ATG criterion on adeles}{FROM LOCALIZED CELLS TO ALL WAVEFUNCTIONS}
+Choose an increasing sequence of finite position grids on \(X\). For example, at level \(k\) take real cubes of side \(2^{-k}\) in \([-k,k)^s\), and cosets of \(k!G\) in \((k!)^{-1}G\) at the finite places. All cells of a given grid have equal volume. The subspaces of cell functions extended by zero are nested with dense union in \(\HH\). Let \(N_k\) be the number of cells. For output events use a countable generating family for \(\Rad\), such as rational real boxes and finite content classes, allowing the other variables to be unrestricted.
+
+\topic{Only dyadic readouts}For \(p\in[0,1]\) define \(d_l(p)=2^{-l}\lfloor 2^l p\rfloor\) and \(w_l(p)=(d_l(p),1-d_l(p))^{\mathsf T}\). At a given grid and event compare the matrix with columns \(w_l(p(z))\) for the settings on page 11 against the same number of copies of the column \(w_l(p_0)\) placed side by side. Denote these two matrices by \(Y_{k,B,l}\) and \(X_{k,B,l}\).
+
+\panel{\topic{Theorem}Phase independence (3) is equivalent to
+\[
+                      Y_{k,B,l}\preM X_{k,B,l}                    \tag{9}
+\]
+for every grid, generator and readout precision. One can also use a single schedule \(l=l_k\) with \(N_k^2 2^{-l_k}\to0\) and require (9) only at arbitrarily fine grids for each generator.}
+
+All columns sum to one. By (2), comparison with the rank-one supply is equivalent to equality of the rounded probabilities. Under (3) they already agree exactly. Conversely, taking all \(l\) gives equality of the actual probabilities. By (8) the compression of \(U^*M_{\one_B}U\) is then diagonal on each grid.
+
+Two grid functions of disjoint support therefore have zero cross term for this operator. Equivalently the compressed operator commutes with every grid-cell projection. Since finer grids refine all earlier ones, strong convergence of the compressions implies commutation with every earlier cell projection on the whole space. These generate the position algebra, which is maximal abelian. Thus \(U^*M_{\one_B}U\) is multiplication. Extend to \(\Rad\) by normality. This gives (3) by testing the expectations against invariant events. The scheduled version follows on page 13.
+
+\newpage
+\heading{13}{How fine must the probability readout be?}{THE COST OF CHANGING ONLY TWO CELLS}
+The precision of the measured number is chosen before the tensor comparison. It differs from the accuracy exponent \(c\) in (1) for a fixed pair of tables.
+
+\topic{A uniform estimate}On one grid put \(\Delta=\max_z|p(z)-p_0|\) over the settings of page 11. Each mixed difference has magnitude at most \(3\Delta\). By (8),
+\[
+   |\operatorname{Re} A_{ij}|\le\tfrac38 N\Delta,\qquad
+   |\operatorname{Im} A_{ij}|\le\tfrac98 N\Delta .
+\]
+The off-diagonal entries have magnitude at most \(\tfrac32N\Delta\). Bounding the operator norm by the maximum absolute row sum of this Hermitian matrix gives
+\[
+          \norm{A-\diag A}_{\rm op}\le\tfrac32 N^2\Delta .         \tag{10}
+\]
+When (9) holds, \(\Delta\le 2^{-l}\). Under the stated schedule the off-diagonal part converges to zero in operator norm along the successful grids. The diagonal compressions then have the same strong limit as the full compressions. Commutation with every earlier cell projection follows as on page 12. This proves the scheduled version. \markend
+
+For example \(l_k=\ceil{2\log_2 N_k}+\ceil{\log_2(k+1)}\) suffices. There is no uniformity assumption on the heights of comparisons between different measured tables.
+
+\subh{The quadratic scale occurs already for a projection}
+For even \(N\), take the real unit vector \(v\) whose entries are \(1/\sqrt N\) on half the cells and \(-1/\sqrt N\) on the others. Let \(A=vv^*\). This is a possible pullback of a rank-one event on a finite grid. On the flat input \(p_0=0\). Changing at most two phases gives
+\[
+             p(z)=\frac1N |v^* z|^2\le\frac{16}{N^2},
+       \qquad \norm{A-\diag A}_{\rm op}=1-\frac1N .
+\]
+The upper probability bound is attained for \(N\ge4\) by flipping two signs in the same half. Thus the exponent two in (10) cannot be decreased in this general finite test. This example concerns arbitrary finite unitaries. It makes no optimality claim within the more restrictive adelic Fourier class.
+
+\newpage
+\heading{14}{A fixed readout can miss the full effect}{EXACT VISIBILITY ON THE EXHAUSTING TWO-ADIC GRIDS}
+Return to (5) on a single scalar, at resolution \(k\ge b\). Use a flat wave \(z\) of modulus one on \(2^{-k}\Zt\), zero elsewhere, and constant on each cell. Its squared norm is \(2^k\). Measure the ball \(B_1=\tfrac12\Zt\) at the output. For the normalized wave the probability is
+\[
+                  p(z)=\frac{2-\norm{Qz}_2^2+\norm{Q'z}_2^2}{2^k}. \tag{11}
+\]
+Indeed the undisturbed mass in the ball is two. Orthogonal exchange removes the \(Q\)-mass in \(S_1\) and replaces it by the \(Q'\)-mass from \(S_b\). The two terms can be controlled independently on the two disjoint spheres.
+
+\panel{\topic{Exact extrema over all phases}
+\[
+       \min p=2^{-k},\qquad
+       \max p=(2+2^{b-1})\,2^{-k},\qquad
+       \max p-\min p=(1+2^{b-1})\,2^{-k}.
+\]
+At \(b=k=3\), the range is from \(1/8\) to \(3/4\).}
+
+\topic{Attainment}On either sphere \(S_j\), write \(l=b\) for \(j=1\) and \(l=1\) for \(j=b\). A constant sign there has zero projection. To put the entire sphere into the odd subspace, work modulo \(2^l\Zt\). On each orbit of reflection and addition by \(2^{l-1}\), assign a sign and reverse it under each generator. These are commuting involutions on the quotient. Each orbit has four points, because neither reflection nor reflection followed by the translation fixes a coset, by the valuation check on page 6. This gives an allowed sign pattern with squared projected norm equal to sphere volume. The two sphere volumes are one and \(2^{b-1}\). \markend
+
+\subh{Order of limits}
+At fixed \(b\) and fixed readout \(l\), eventually even the largest probability in (11) rounds down to zero. In contrast the two localized inputs of page 8 remain perfectly distinguishable on all finer grids. A limit of flat tests with fixed readout can therefore lose the obstruction. Tensor powers of an already rounded constant table cannot restore it.
+
+\newpage
+\heading{15}{The exact rank created by phases}{A FINITE PARTITION OF THE OUTPUT}
+Let \(V\) be a rational orthogonal \(N\times N\) matrix. Partition the output cells into \(m\) nonempty classes with diagonal projections \(P_1,\ldots,P_m\). There is one row per outcome. Form the table \(Y\) of probabilities on all flat sign inputs \(z/\sqrt N\), \(z\in\{1,-1\}^N\), without rounding. These probabilities are rational. Signs on at most two changed cells already give the same rank.
+
+\topic{A graph on the outputs}Join classes \(a,b\) if some column of \(V\) is nonzero in both. Let \(t\) be the number of connected components, counting isolated vertices. Put \(A_a=V^{\mathsf T}P_a V\).
+
+\panel{\topic{Rank formula}
+\[
+        \rank Y=1+m-t,\qquad
+        \text{additional ATG cost}=\log_2(1+m-t)
+                             \quad\text{bits per copy}.            \tag{12}
+\]
+The reference table repeats one probability column. Phase independence holds exactly when each input position is carried into a single output class.}
+
+\topic{Proof}For a linear combination with weights \(\lambda_a\), constancy of \(\sum_a\lambda_a p_a(z)\) on all tested signs says precisely that \(\sum_a\lambda_a A_a\) is diagonal, by (8) for real matrices. This is equivalent to each column of \(V\) being an eigenvector of \(\sum_a\lambda_a P_a\). The weights must agree at the two ends of every edge, so this space of combinations has dimension \(t\).
+
+The span of column differences therefore has dimension \(m-t\). Each difference has coordinate sum zero. One probability column adds one more dimension. This proves (12), using page 10 for the cost. \markend
+
+\subh{The example at two}
+Group the cells of the local scalar grid by valuation, treating the zero cell separately. There are \(2k+1\) classes. The only edge between distinct classes is \(S_1\)--\(S_b\). Indeed (5) acts identically elsewhere, and a column in \(S_1\) has both an unchanged component there and a nonzero odd component transported to \(S_b\). Thus \(m-t=1\). The binary event alone realizes the full rank increase in this model.
+
+\newpage
+\heading{16}{Keeping the original probabilities available}{INDEPENDENT MEASUREMENT CHOICES AND A SINGLE BATCH CHOICE}
+A second comparison places input matrix entries at one site and linear readouts at the other. Let \(\mathcal D\) be the matrix extracting the \(N\) diagonal entries of an \(N\times N\) input matrix. Let \(\Obs\) have rows the functionals \(X\mapsto\Tr(A_a X)\) from page 15. Keeping both families of measurements gives the stacked matrix
+\[
+                   J=\begin{pmatrix}\mathcal D\\\Obs\end{pmatrix}.
+\]
+Its two sets of rows use the \emph{same} columns. This is not a direct sum of two independent input matrices.
+
+The span of the \(A_a\) has dimension \(m\), since they are nonzero mutually orthogonal projections. Its intersection with the diagonal space has dimension \(t\) by the graph argument on page 15. Therefore
+\[
+       \rank J=N+m-t,\qquad
+       \text{overhead from }\mathcal D
+             =\log_2\!\left(1+\frac{m-t}{N}\right).                \tag{13}
+\]
+Zero overhead is equivalent to (finite) phase independence. For the 64-cell example the cost is \(\log_2(65/64)\), about \(0.02237\) bits per copy. The unit cost in (12) uses a different supply, the repeated probability column.
+
+\subh{Why independent choices matter}
+On \(n\) copies the natural tensor power \(J^{\otimes n}\) contains all words in the two choices of readout. Its rank is \((N+m-t)^n\). If one choice is made for the entire batch, the matrix instead has only the two row groups
+\[
+           J_n^{\rm batch}=
+             \begin{pmatrix}\mathcal D^{\otimes n}\\\Obs^{\otimes n}\end{pmatrix},
+ \qquad
+         \rank J_n^{\rm batch}=N^n+m^n-t^n\le 2N^n .
+\]
+To see the intersection term, extend a basis of the \(t\)-dimensional intersection separately to bases of the two row spaces. Their union is a basis of the sum. Only words in the shared basis vectors occur in both tensor powers, giving \(t^n\) common dimensions.
+
+Two direct copies of \(\mathcal D^{\otimes n}\) always suffice by rational restriction. Explicitly, select \(m\) of the \(N\) identity rows in the second supply after identifying \(\mathcal D\) with a rectangular identity, and use the desired \(\Obs\)-rows on the column side. Tensor powers and dyadic rounding give linear heights.
+
+\panel{A single batch choice can have zero asymptotic overhead even when every individual trial can reveal a hidden phase. The choice of which one-copy object to tensor is essential.}
+
+\newpage
+\heading{17}{Which arithmetic cost is positive?}{EXACT PRICE OF THE SPECIFIED MATRIX}
+We return to the matrix of \(W_b\) in the position cells of page 6. For a nonzero rational matrix \(D\) define its projective operator height in bits by
+\[
+                    \HT(D)=\sum_v\log_2\norm D_v ,
+\]
+using the Euclidean operator norm at infinity and the maximum entry norm at each finite place [26, p.~2]. It is invariant under a common rational scalar by the product formula. If \(D=\beta C\) with \(C\) a primitive integer matrix, then the finite norms of \(C\) are one and \(\HT(D)=\log_2\norm C_\infty\).
+
+In our position basis \(W=W_b|_{\rm grid}\) is orthogonal, so \(\norm W_\infty=1\). The denominator \(2^{k+1}\) is attained and each odd-prime norm is one, using an untouched identity entry. Thus
+\[
+                \HT(W)=k+1,\qquad \HT(W^{\otimes n})=(k+1)n .      \tag{14}
+\]
+The second identity uses multiplicativity of the Euclidean operator norm and of every maximum entry norm under tensor product.
+
+\subh{Local price monotonicity}
+The simultaneous adelic comparison [C] bounds a finite-place local price change by \(\lambda\log\norm W_v\) at the given place, by rescaling a map to a contraction [26, p.~3]. At two the bound is positive. For rational entries one may pass to \(\Q(i)\), where the weighted local bounds over each original place have the same sum. The scalar product formula cancels a common scalar. It does not make the operator a contraction at two.
+
+\topic{Zero projective height}If \(\HT(D)=0\), then \(\norm C_\infty=1\). Each integer row and column has Euclidean norm at most one. Consequently the nonzero entries form a signed partial permutation. For an orthogonal \(D\) this forces a signed permutation.
+
+\panel{Requiring zero asymptotic operator height of a fixed rational orthogonal operation in the position basis would force phase independence there. This is stronger than needed, since a unitary may mix amplitudes inside a single observed class without changing any measured probability. The ATG entry-height allowance in (1) is also different from a zero projective rate.}
+
+\newpage
+\heading{18}{Can the two errors erase the price?}{A LOWER BOUND FOR APPROXIMATING THE WHOLE OPERATION}
+Let \(D\ne0\) be any rational approximation to \(T=W^{\otimes n}\) with
+\[
+          T=D+M G+L,\quad G\text{ integral},\quad
+                |L_i|\le M^{-1},\qquad M=2^{cn} .
+\]
+This time all entries of the prescribed operation are tested simultaneously. Write \(D=\beta C\) with \(C\) primitive integral and \(K=\norm C_\infty\). Put \(a=2^{k+1}\). Flatten the entries as lists. The target has an anchor \(T_o=1\) from a cell on which \(W\) acts identically.
+
+\panel{\topic{Price bound}
+\[
+            \HT(D)\ge\min\{n\log_2 a,\; cn-\log_2(4a)\}.            \tag{15}
+\]
+At every fixed positive accuracy rate the cost per copy stays positive in the limit inferior. For \(c>k+1\) the exact minimum is \((k+1)n\) for all large \(n\).}
+
+\topic{Proof}Assume \(K<M/(4a)\). For any integer relation \(rT=0\) of length \(\norm r_1\le2a\), use the anchor to eliminate \(\beta\) as in [26, p.~10]. This gives
+\[
+              rC=M(G_o\,rC-C_o\,rG)+L_o\,rC-C_o\,rL .
+\]
+The last two terms sum to an integer of absolute value at most \(4aK/M<1\). Thus \(rC\) is divisible by \(M\). Also \(|rC|\le2aK<M/2\), forcing \(rC=0\).
+
+For a given entry of \(T\), replace one factor \(w\) by the anchor of \(W\), producing an entry \(T_j\) with \(T_i=wT_j\). Since \(aw\) is integral and \(|w|\le1\), the relation \(aT_i-awT_j=0\) has length at most \(2a\). Successively replacing all factors transfers the relations to \(C\) and gives \(C=C_oT\). Thus (14) applies. Otherwise \(K\ge M/(4a)\), proving (15). The target itself realizes the upper bound at high accuracy. \markend
+
+The estimate concerns a specified matrix up to the two errors. A restriction comparing one chosen pair of tensors can use a different operation. Equation (15) places no vanishing-price condition on the witnesses in (1).
+
+\newpage
+\heading{19}{A different dyadic basis has zero price}{WHY THE OBSERVED POSITION ALGEBRA MATTERS}
+There is an exact change of coordinates making the example a permutation. We give it at the smallest grid \(k=b\), so the construction is entirely dyadic and orthogonal for the cell inner product.
+
+\subh{An orthonormal basis of the exchanged spaces}
+On \(S_1\), reflection and addition by \(2^{b-1}\) partition the \(2^b\) cells into four-element orbits, as on page 14. On each orbit the odd projection \(Q\) has rank one, spanned by the simultaneous sign change under both generators. The normalized coordinate vector has entries \(\pm 1/2\). Choose one such vector per orbit, giving \(2^{b-2}\) basis vectors.
+
+On \(S_b\), first work modulo \(2\Zt\). Again each orbit has four cosets, each of which now contains \(2^{b-1}\) grid cells. The corresponding odd space \(Q'\) has one basis vector per orbit, with entries \(\pm 2^{-(b+1)/2}\) on its \(2^{b+1}\) cells. These are precisely the images of the first basis under \(T\), up to an arbitrary initial sign. Indeed \(t\mapsto2^{b-1}t\) identifies the two orbit partitions and changes addition by one into addition by \(2^{b-1}\).
+
+\topic{Complete the bases}On any of these blocks of size \(2^{2l}\), use the \(2l\)-fold tensor power of
+\(\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\)
+divided by \(2^l\). Multiply the rows by the desired signs to make its first column the chosen unit vector. These are dyadic orthogonal completions. Leave the other cells in their original basis. In the resulting basis \(W\) exchanges paired first columns and fixes the rest.
+
+\panel{At \(b=3\) there are two transpositions and sixty fixed vectors. In these coordinates the maximum entry norm is one at every place. In position coordinates the operator height is four bits. Both bases are related by exact reversible ATG restrictions of linear entry height.}
+
+A simultaneous coordinate change also carries the position observables along with it. The physical probability difference remains. Declaring the new basis vectors to be positions would change the measurement. This is why a price rule tied to a particular integral lattice needs that lattice to be part of the comparison.
+
+\newpage
+\heading{20}{What is intrinsic to the comparison?}{CONCLUSIONS FOR THE ADELIC PROGRAM}
+\renewcommand{\arraystretch}{1.17}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Object being compared} & \textbf{Result for the same operation}\\
+\midrule
+Amplitude tensors at the specified sites & Exact reversible comparison at every tensor power, with linear dyadic entry height.\\[5pt]
+Linear operator against the identity as an input-output matrix & Exact comparison both ways by a local change on the output index.\\[5pt]
+Phase choice versus arithmetic answer & A rank-one input becomes rank two. Exactly one additional bit per copy is required.\\[5pt]
+Original position readout together with a choice of a further readout & The cost depends on whether the choice is retained independently at every trial.\\[5pt]
+Specified matrix in the position lattice & Positive projective operator price, even with both errors at every fixed positive accuracy rate in the limit inferior.\\
+\bottomrule
+\end{tabularx}}
+
+\subh{What is missing}
+For an input amplitude \(f\), the full matrix \(ff^*\) contains cross terms between distinct positions. Keeping the position probabilities takes only the diagonal. Applying \(U\) before that step allows a cross term to influence an averaged output probability. All the amplitude comparisons on page 7 are valid in the presence of this information.
+
+If only the input diagonal is available to a classical operation, then equal probability laws must already give equal output laws. The counterexample exploits the freedom to act on amplitudes. It is not a stochastic map acting on those diagonals. It obeys the finite arithmetic restrictions and the Fourier and shell assumptions, which is why those assumptions alone cannot enforce classicality on the ambient space.
+
+\panel{\topic{Conditional consequence}If comparison is required to survive the measured tables of page 12, then (3) follows. With the modular and Fourier hypotheses of [32], this recovers every rational window for that implementation. Prime independence and preservation of the original Haar probability rings follow for the corresponding unit averages as in [29--32].}
+
+The new question is whether a comparison formulated entirely in terms of the actually available arithmetic observations must retain an independent choice of readout in every replica. The distinction on page 16 is measurable already on finite grids.
+
+\newpage
+\heading{21}{Reproducing the calculations}{EXPERIMENTS, CHECKS AND SOURCES}
+Open \texttt{phase.html} locally to change the input phase, inspect the effect of the readout precision, and compare independent measurement choices with a single batch choice. The calculator and checks use Python 3.10 or later and the standard library.
+
+{\small\begin{verbatim}
+python3 phase.py packet 3 0
+python3 phase.py packet 3 180
+python3 phase.py grid 3 3
+python3 phase.py readout 3 10 6
+python3 phase.py rates 3 3 8
+python3 check_phase.py
+\end{verbatim}}
+
+The packet command takes the odd outer index \(b\) and a relative angle in degrees. Grid constructs the exact matrix in position coordinates for \(b,k\). Readout takes \(b,k\) and the number of binary places. Rates takes \(b,k\) and the number of copies. The last two commands use formulas, so they also work beyond the sizes used for explicit matrices.
+
+\subh{What is verified}
+The checks construct the projections, verify the involution in integer arithmetic and test Fourier commutation exactly for \(k=3,4\) by reducing the matrix products modulo \(x^{N/2}+1\), which vanishes at a primitive \(N\)-th root. They check refinement, the phase probabilities, the recovered ranks and the price in the two bases. Additional tests cover the finite phase reconstruction and the independent versus batch ranks. The infinite-dimensional assertions and asymptotic conclusions use the proofs in this note. These arguments have not been independently peer reviewed.
+
+\subh{Sources}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}}, December 11, 2026 preprint, Definition 5.1 and Lemma 5.2. We use the dyadic preorder, rational restriction and bipartite flattening monotonicity.
+
+\textbf{[B]} Supplied \emph{Arithmetic Tensor Geometry} exposition, \S\S10, 26, 31, 43--46 and 48. Its readable-label comparison concerns a label already present in the tensor.
+
+\textbf{[C]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L174-L261}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, December 14, 2026 preprint. We use the finite-place local price rules.
+
+\textbf{Earlier Adelic ATG notes.} [26, pp.~2--3, 8--10] gives the height and short-relation argument. [29, pp.~5--7] treats simultaneous modular shifts and tensor sites. [31, pp.~5--15] gives the record Fourier model. [32, pp.~2--7, 12--16, 21--22] gives the phase criterion, content and rational windows.}
+\end{document}
