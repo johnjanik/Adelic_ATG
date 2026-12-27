@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 46 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 47 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -65,12 +65,13 @@ flowchart TD
     L2 --> A45["Field attenuation<br/>Measure the arithmetic height"]
     P --> A45
     A45 --> C46["Coherence at one prime<br/>Test signed responses and returns"]
-    C46 --> O["Can a finite record certify<br/>a coherent identity branch?"]
+    C46 --> R47["Finite records<br/>Verify an identity branch"]
+    R47 --> O["Which pointer records survive<br/>a reversible preparation?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47 focus
     class W,R,O,T2 question
 ```
 
@@ -102,6 +103,7 @@ flowchart TD
 | 44 | Compare locality within an interval with consistency across replicas. Determine how much of a calibrated field must survive to guarantee an extension of a phase average. | [Locality and compatible preparations](atg/compatibility/README.md) |
 | 45 | Compute the arithmetic cost of transmitting a fraction of the field. Test two operations with equal costs and different replica behavior. | [The arithmetic cost of field attenuation](atg/amplitude/README.md) |
 | 46 | Measure coherence loss at a prime from one fixed input preparation. Derive sharp finite bounds, combine them across primes and test compatibility even with positive responses. | [Measuring coherence loss at each prime](atg/coherence/README.md) |
+| 47 | Determine when a finite record certifies an identity branch. Compare adaptive output experiments with a verified pointer that bounds the mass of nearby phases. | [Can a finite record certify coherence?](atg/records/README.md) |
 
 ## From modular time to locality
 
@@ -143,7 +145,11 @@ When each prime is a separate tensor site, testing every product table forces th
 
 In the [coherence experiment](atg/coherence/coherence.html), four local readings and a total amplitude of $25/64$ certify that every prime transmits more than half. Remove the total calibration and the guarantee disappears. A separate test rules out 21 replicas for a law whose responses at every power are positive.
 
-**Can a finite record of the preparation certify an identity branch or bound the weight of phases arbitrarily close to the identity?** Either could turn a finite return measurement into an upper bound on coherence loss.
+[Note 47](atg/records/atg-records.pdf) identifies the largest identity branch that succeeds with the same probability on every input. A bit in the phase register can record this branch. If that register is discarded, even an adaptive sequence of finite output measurements cannot reliably certify positive identity weight over the full class. Nonzero phases can concentrate arbitrarily close to one.
+
+In the [finite record experiment](atg/records/records.html), the return on eight slots is about 0.994888 while the exact identity weight is only $1/1024$. A different preparation keeps one bit recording whether a controlled shift was idle. Its four initial amplitudes certify a weight of $1/2$ and bound the mass of nearby nonzero phases without assuming a gap.
+
+**Can a reversible preparation on the original arithmetic records single out an accessible invariant subspace of its pointer?** The test is whether the corresponding bit belongs to the retained records and succeeds at a constant rate across all arithmetic chains.
 
 The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 

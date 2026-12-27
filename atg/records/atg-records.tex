@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Can a finite record certify coherence?},pdfsubject={Identity flags, phase resolution and the measured arithmetic corner}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}FINITE RECORDS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Can a finite record certify coherence?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+
+\newcommand{\T}{\mathbb T}
+
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\btu}[1]{^{\bar\otimes #1}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\ph}{\varphi}
+\newcommand{\K}{\mathcal K}
+
+\newcommand{\spn}{\operatorname{span}}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathsf W}
+\newcommand{\alg}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\ChiG}{\widehat G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wh}{\widehat}
+\newcommand{\E}{\mathcal E}
+\newcommand{\op}{\operatorname}
+
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\rp}{\rho_\ell}
+\newcommand{\mup}{\ell_p}
+\newcommand{\Lp}{L_p}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\up}{U_{p,d}}
+\newcommand{\la}{\lambda}
+\newcommand{\av}{\mathsf A}
+\newcommand{\suppf}{\mathrm{supp}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\tn}{\tau_2}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\acc}{\mathrm{acc}}
+\newcommand{\ub}{u_n}
+\newcommand{\sinc}{\mathrm{sinc}}
+\heading{01}{Can a finite record certify coherence?}{NOTE 47 \quad / \quad ADELIC ATG}
+The arithmetic preparation of [46] determines the probability of an exactly trivial relative phase in a limit. Can an experiment certify a positive part of that probability in finite time? Can it at least bound the weight of the phases that almost agree?
+
+\panel{\topic{Answer}The channel determines a canonical binary instrument. Its success branch is the largest constant multiple of the identity below the channel. The observed pair outputs alone cannot supply this flag in general. Even a test that chooses its next probe after seeing earlier results cannot reliably certify positive weight across the full preparation class.}
+
+\subh{What a finite record can mean}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.4\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Available information & Conclusion\\
+\midrule
+Full phase law, or an accessible phase register with its spectral projections & A single bit can mark the identity branch. Its probability is the desired weight.\\[2pt]
+A specified circuit with a verified success branch & One generator and an input-independent success probability suffice for an exact check.\\[2pt]
+Signed moments through a finite order, known exactly & A singular moment table determines the law. Among unrestricted symmetric laws, positive definite tables permit zero identity mass.\\[2pt]
+Finitely many experimental outcomes, with the phase register discarded & No generally valid positive lower certificate, even allowing adaptive stopping and compatible replicas.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{Why the distinction matters}At the prime three a branch can act perfectly on every accepted arithmetic chain and report success on \(99.91\%\) of the trace distribution. The uniform identity weight can still be \(1/8\). Short chains on which every phase acts identically dominate this average.
+
+\topic{A positive case}With a known controlled shift, four occupied pointer states suffice to certify \(a=1/2\) and a quadratic bound on nearly trivial phases. This example has no gap around phase one.
+
+{\small\color{teal}Pages 2--4 construct the binary instrument. Pages 5--9 study flags on the original arithmetic records. Pages 10--16 treat finite and adaptive experiments. Pages 17--20 give a positive circuit test, an example and the scope of the result.}
+
+\newpage
+\heading{02}{The measured arithmetic experiment}{ONE PRIME AND THE INFORMATION KEPT AFTER PREPARATION}
+Use the measured corner of [19, 42]. With \(\A\) the rational adèles, \(D_j=\lcm(1,\ldots,j)\), \(\F=\prod_r\Z_r\), set
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in D_{\floor{e^u}}\F\},\quad
+ e=\one_W,\quad R=e\big(L^\infty(\A)\rtimes\Q^\times\big)e .
+\]
+The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient against normalized \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\) on \(W\), respectively. Write \(w_q=eU_qe\) for \(q\in\Q^\times_{>0}\), and \(W_q=w_q\otimes w_{1/q}\). These pair arrows are stationary for simultaneous arithmetic time. The mixed readout \(\omega=\psi\otimes\tau\) has modular action \(W_q\mapsto q^{-it}W_q\).
+
+\subh{A fixed phase average}
+Fix \(p\). Let \(\Bp\) be the von Neumann algebra generated by all pair positions \(\D=L^\infty(W^2)\) and the \(W_{p^k}\), \(k\in\Z\). The channel on \(\Bp\) in [44--46] averages rotations \(\alpha_z(W_{p^k})=z^k W_{p^k}\) fixing \(\D\), for a symmetric circle probability \(\mu\). Put
+\[
+ T(X)=\int\alpha_z(X)\dd\mu(z),\qquad
+ m_k=\int z^k\dd\mu(z),\qquad T(W_{p^k})=m_k W_{p^k}.             \tag{1}
+\]
+For \(z=e^{i\theta}\), \(-\pi<\theta\le\pi\), our two targets are
+\[
+      a=\mu(\{1\}),\qquad R_\mu(\delta)=\mu\{0<|\theta|<\delta\}.
+\]
+Take \(0<\delta<\pi\). The puncture excludes the very mass we want to certify. Here \(a\) is the \emph{local} amplitude \(a_p\) of [46]. Under the separate prime comparison of [45] the calibrated total amplitude is \(\prod_p a_p\).
+
+\panel{\topic{What is available}The fixed probe of [46, Eq.~(2)] reads \(m_k\) as a ratio of a signed mean to a known nonzero reference. The reference states and position laws alone are unchanged. We allow even arbitrary normal input states, quantum memory and later measurements of the outputs. A record of the sampled \(z\), or a description of the internal circuit, will be specified separately.}
+
+\newpage
+\heading{03}{A canonical bit in the phase register}{A MATHEMATICAL SPLITTING AND ITS REALIZATION}
+Write \(S\le_{\cp} T\) if \(S\) and \(T-S\) are completely positive. A binary instrument with total channel \(T\) consists of these two branch maps. In an input state \(\rho\), success has probability \(\rho(S(1))\). If \(S=b\,\id\) it succeeds with probability \(b\) for every input and passes every observable unchanged conditional on success.
+
+\panel{\topic{Proposition 1}The signed moments determine a cyclic unitary \(U\) with unit vector \(\xi\), unique up to a unitary intertwining the pair. Its fixed-space projection \(P=\one_{\{1\}}(U)\) realizes the branch
+\[
+       S=a\,\id,\qquad
+       a=\norm{P\xi}^2=\max\{b:b\,\id\le_{\cp}T\}.                 \tag{2}
+\]
+The complementary branch is uniquely \(T-a\,\id\).}
+
+\topic{Proof}Use \(\mathcal H_\mu=L^2(\T,\mu)\), \(\xi=1\), \(U f(z)=zf(z)\). Any cyclic realization has Gram matrix \(\ip{U^i\xi}{U^j\xi}=m_{j-i}\), so matching the powers extends to a unitary. The powers here include negative powers. In the spectral representation the branch for any Borel set \(E\) is
+\[
+                     S_E(X)=\int_E \alpha_z(X)\dd\mu(z).
+\]
+This is a normal instrument. On a representation space of \(\Bp\), represent \(X\) on square-integrable vector fields by \(z\mapsto\alpha_z(X)\), and embed a vector as a constant field. Compress after multiplication by \(\one_E\). For \(E=\{1\}\) this gives (2). Maximality follows from the return test on page 4, or [46, Theorem 2]. \markend
+
+\subh{Where the bit resides}
+The projection commutes with the represented algebra in this dilation. Its compression as an ordinary output effect is \(a1\). Tossing a coin with that probability after discarding the register would instead select \(aT\). The same outcome frequencies can describe different instruments.
+
+A true flag certifies the selected run. One successful run alone does not measure its probability. For any verified uniform branch \(b\,\id\), let \(\widehat b\) be its observed frequency in a preassigned number \(s\) of independent runs. Hoeffding's one-sided bound gives, with probability at least \(1-\epsilon\),
+\[
+              a\ge b\ge\widehat b-\sqrt{\log(1/\epsilon)/(2s)}.
+\]
+This assumes a verified branch. The same calculation on an unverified bit estimates only that bit's frequency.
+
+\newpage
+\heading{04}{Why a binary question can require a limit}{SPECTRAL RESOLUTION AT THE IDENTITY}
+Consider the finite averages
+\[
+ A_n=\frac1n\sum_{j=0}^{n-1}U^j,\qquad
+ B_n=\norm{A_n\xi}^2=\frac{n+2\sum_{k=1}^{n-1}(n-k)m_k}{n^2}.
+                                                                    \tag{3}
+\]
+On any chain of \(n\) positions in [46, Eq.~(6)], \(B_n\) is the probability of returning to the uniform superposition. The return was certain at input. Thus \(b\,\id\le_{\cp}T\) implies \(b\le B_n\) for every \(n\). The geometric average tends pointwise to the identity indicator and is bounded by one. Therefore \(A_n\to P\) strongly and \(B_n\to a\), proving (2).
+
+\panel{\topic{Proposition 2}The averages converge in operator norm exactly when the rest of the spectral support stays a positive distance from one. If \(a>0\), the flag \(P\) belongs to \(C^*(U)\) exactly under this same condition. An exact Laurent polynomial filter with value one at one and zero on the remaining support exists exactly when that remaining support is finite.}
+
+\topic{Proof}Away from one the geometric average has modulus at most \(2/(n|1-z|)\). If the punctured support approaches one, its essential supremum on that part is one for every \(n\), by continuity. A continuous representative of the projection must vanish on all nonidentity support and equal one at an atom at one. This is possible exactly when that atom is isolated. The polynomial statement follows from finiteness of the zero set of a nonzero polynomial and interpolation. \markend
+
+\subh{A finite angular question}
+For \(0<\delta<\pi\),
+\[
+     0\le B_n-a\le R_\mu(\delta)+\frac{1}{n^2\sin^2(\delta/2)} .   \tag{4}
+\]
+Split the squared geometric average at \(\delta\). Even a very accurate return measurement cannot distinguish the two terms \(a\) and \(R_\mu(\delta)\) by (4) alone. A support gap would help, but the preparation class allows continuous density all the way to one.
+
+The distinction between a Borel projection and a finite filter concerns the phase register. It is independent of the number of bits in the reported outcome.
+
+\newpage
+\heading{05}{The prime algebra splits into finite chains}{HOW THE REAL DEPTH COORDINATE LIMITS EACH ORBIT}
+Put \(V=W_p\). It moves the two depths by \((-\log p,\log p)\). Multiplication by \(p\) on the first arm relaxes finite divisibility, while division by \(p\) on the second tightens it. If both endpoints of a move by \(p^k\) are allowed, so are all intermediate points. Indeed on the dividing arm one can start at its final point and multiply back. Consequently
+\[
+       V^k=W_{p^k},\qquad (V^*)^k=W_{p^{-k}}\quad(k\ge1).
+\]
+Every orbit under the partial transformation is a finite chain, since the depths are nonnegative and their sum is fixed. There is no common length bound.
+
+\subh{A measurable matrix decomposition}
+Let \(J\) and \(K\) be the maximum available numbers of forward and backward steps at a position pair. The length is \(N=1+J+K\). Let \(Q_n\in\D\) select the first position of each length \(n\) chain, where \(K=0,\ J=n-1\). On this length sector use
+\[
+           E_{ij}=V^i Q_n(V^*)^j,\qquad 0\le i,j<n.
+\]
+Their range levels are disjoint, and they are matrix units. The corner at \(Q_n\) is \(Q_n\D\), since every nonzero shift moves to a different level. Translates of these first positions exhaust the sector. Thus \(\Bp\) is the direct product over lengths of matrix algebras over the corresponding first-position functions. In each fiber,
+\[
+              T(E_{ij})=m_{i-j}E_{ij}.                              \tag{5}
+\]
+
+\panel{\topic{Every length occurs}For the first depth take \([(n-1)\log p,n\log p)\), for the second \([0,\log p)\). The real constraints permit \(n-1\) forward moves and no backward one. In both finite sections choose points divisible by a common sufficiently large \(p^{n-1}D_j\), with \(j\) bounding the exponential of all depths. These choices have positive measure and allow every required move.}
+
+The centers of these matrix algebras retain the length and the initial position. An outcome probability may depend on that center even when the conditional evolution within each accepted fiber is perfect.
+
+\newpage
+\heading{06}{The best identity branch on each chain}{A CENTRAL PROBABILITY VERSUS A UNIFORM PROBABILITY}
+Put \(M_n=(m_{i-j})_{0\le i,j<n}\) and let \(\one_n\) denote the column of \(n\) ones. Define
+\[
+       u_n=\max\{t:M_n\ge t\one_n\one_n^*\}
+          =\min_{\one_n^*w=1} w^*M_n w .                           \tag{6}
+\]
+This is the finite moment bound of [46, Theorem 3]. It has a second meaning within the original arithmetic algebra.
+
+\panel{\topic{Theorem 3}Among central functions \(0\le h\le1\) for which the success map \(S(X)=hX\) satisfies \(S\le_{\cp} T\), the largest is \(h=u_N\). Among constant functions the largest is
+\[
+                           \inf_n u_n=a .
+\]
+The branch \(u_N X\) is defined by the channel. Its observed success probability need not be close to its infimum.}
+
+\topic{Proof}On a chain the difference is entrywise multiplication by \(M_n-h\one_n\one_n^*\). Positivity forces this matrix to be positive by testing the all-ones matrix. Conversely a positive matrix has a Gram factorization, giving a sum of completely positive diagonal conjugations. Apply this argument on the measurable fibers of page 5. The quadratic form gives the minimum in (6). In the singular case one may minimize on the range or use a null vector with nonzero sum.
+
+Every length occurs. The \(u_n\) decrease by restriction to principal submatrices. Subtracting the atom at one shows \(u_n\ge a\). Using \(w=\one_n/n\) gives \(u_n\le B_n\). Now use (3). \markend
+
+\subh{What a pointer sees on a finite chain}
+Let \(v_j=U^j\xi\), and compress \(P\) to their span. Its quadratic form on \(\sum_j w_jv_j\) is \(a|\sum_jw_j|^2\). For \(a>0\) it is a rank-one effect of norm \(a/u_n\), by (6). It is a projection there only if \(u_n=a\). Replacing that effect by its support projection gives the larger chain branch. This is why a maximal outcome on every finite chain can overstate the common weight.
+
+\newpage
+\heading{07}{A success rate above 99.9 percent}{THE TRACE DISTRIBUTION OF CHAIN LENGTHS}
+Let \(\tn=\tau\otimes\tau\), \(\nu_x=\tau(w_x^*w_x)\), and \(d_j=\nu_{p^j}^2\) for \(j\ge0\), so \(d_0=1\). Since \(\nu_x=\nu_{1/x}\), \(d_j=\tn(J\ge j)\). Shifting a position \(k\) steps back preserves trace and gives
+\[
+  \tn(J\ge j,K\ge k)=d_{j+k},\qquad
+  \tn(N=n)=n(d_{n-1}-2d_n+d_{n+1}).                               \tag{7}
+\]
+For the second equality take the two differences and count the \(n\) possible pairs \(j+k=n-1\). In particular \(\tn(1/N)=1-d_1\), by telescoping.
+
+\subh{The identity mixed with a uniform phase}
+For \(\mu=b\delta_1+(1-b)\,U_{\T}\), with \(U_{\T}\) uniform, \(M_n=(1-b)I+b\one_n\one_n^*\). The uniform vector minimizes (6), giving
+\[
+      u_n=b+(1-b)/n,\qquad \tn(u_N)=1-(1-b)\nu_p^2 .              \tag{8}
+\]
+For \(b=1/8\) these are the probabilities of two different branches of the same channel on the prime algebra.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Prime & \(\nu_p\) & Best central branch, trace mean & Best constant branch\\
+\midrule
+2 & 0.169999 & 0.974713 & 0.125\\
+3 & 0.031665 & 0.999123 & 0.125\\
+5 & 0.001693 & 0.999997 & 0.125\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an integer \(p\) the only source restriction within \(W\) is \(u\ge\log p\). Thus
+\[
+    \nu_p=\frac{\sum_{j\ge p}1/[j(j+1)D_j]}
+                    {\sum_{j\ge1}1/[j(j+1)D_j]} .
+\]
+After summing through \(j=L\), each tail is at most \(1/[(L+1)D_L]\). The table uses \(L=64\).
+
+\panel{There are many positions from which no nontrivial move is possible. A branch that accepts them automatically can look almost certain. The uniform branch must work on arbitrarily long chains as well.}
+
+\newpage
+\heading{08}{When a recorded success really suffices}{A FINITE CHECK FOR A SPECIFIED INSTRUMENT}
+Suppose the preparation actually gives access to one accepted branch \(S\le_{\cp}T\). Positivity alone does not specify what its indicator records. There is a finite exact criterion for an input-independent branch when the circuit is known.
+
+\panel{\topic{Theorem 4}Write \(h=S(1)\), \(b=\omega(h)>0\). Then \(S=b\,\id\) on \(\Bp\) if and only if
+\[
+       \omega((h-b1)^2)=0,\qquad
+       \re\omega(V^* S(V))=b\,\omega(V^*V),\qquad V=W_p.          \tag{9}
+\]
+In that case \(b\le a\). If the circuit guarantees \(S(1)=b1\) by design, only the second equality remains to be checked.}
+
+\topic{Proof}Faithfulness makes the first test equivalent to \(h=b1\). For every position projection \(Q\), \(0\le S(Q)\le T(Q)=Q\). The same applies to \(1-Q\), so \(S(Q)=bQ\). Thus \(\Phi=S/b\) is unital completely positive and fixes \(\D\). By the Schwarz inequality,
+\[
+ \omega\big((\Phi(V)-V)^*(\Phi(V)-V)\big)
+    \le 2\omega(V^*V)-2\re\omega(V^*\Phi(V))=0 .
+\]
+Hence \(\Phi(V)=V\). Since \(V^*V,VV^*\in\D\), equality holds in both Schwarz inequalities for \(V\). Therefore \(V\) and the fixed position projections are in the multiplicative domain. They generate \(\Bp\) by page 5. Normality gives the claim and (2) gives \(b\le a\). Necessity is immediate. \markend
+
+\subh{A flag attached directly to a phase}
+If success accepts a submeasure \(\nu\le\mu\), then \(h=\nu(\T)1\). The second check says \(\int(1-\cos\theta)\dd\nu=0\), forcing support at one. With error \(\epsilon\) in this normalized integral the test only bounds the accepted mass at \(|\theta|\ge\delta\) by \(\epsilon/(1-\cos\delta)\).
+
+The first equality in (9) is an identity about a branch map. Its verification can use a circuit proof. The variance of a Bernoulli bit instead measures \(b(1-b)\). A finite sample cannot establish exact equality in general.
+
+\newpage
+\heading{09}{Can the discarded flag be reconstructed?}{POSTPROCESSING THE SYSTEM ALONE}
+A recovery channel could in principle try to select the identity after the unobserved phase has already acted. Consider an arbitrary accepted outcome of a subsequent system instrument. In the Heisenberg convention it is a normal completely positive map \(\Phi\) with \(\Phi(1)\le1\). Allow auxiliary input in a fixed state but no bypass carrying the original unknown system or the hidden phase.
+
+\panel{\topic{Proposition 5}If \(T\circ\Phi=b\,\id\) on \(\Bp\) with \(b>0\), then \(|m_1|=1\). In that case the phase is deterministic. Conversely a known deterministic rotation can be undone.}
+
+\topic{Proof}For a position projection \(Q\),
+\[
+      T\big((1-Q)\Phi(Q)(1-Q)\big)=0 ,
+\]
+since \(T\) is a position bimodule map and \(T\Phi(Q)=bQ\). It preserves the faithful trace, hence is faithful on positive elements. Thus \(\Phi(Q)\) is supported on \(Q\). Apply the same argument to \(1-Q\). It follows that \(\Phi(1)\) commutes with all position projections. Positions are the full diagonal on each matrix fiber of page 5 and are maximal abelian there. Hence \(\Phi(1)\in\D\), and \(T\Phi(1)=b1\) gives \(\Phi(1)=b1\).
+
+Now \(\norm{\Phi}=b\). Let \(E_1\) be the projection to frequency one, the average of \(\overline z\alpha_z\) over Haar probability. It is contractive. Since \(V\) has norm one,
+\[
+           b=\norm{E_1 T\Phi(V)}
+             =|m_1|\norm{E_1\Phi(V)}\le |m_1|b .
+\]
+Equality of the modulus of a mean of unit phases to one forces a point mass. Its inverse rotation gives recovery. \markend
+
+\subh{Two different questions}
+A known rotation by \(-1\) can be corrected even though its identity weight is zero. Conversely the channel in (8) with \(0<b<1\) has a genuine identity branch, yet it cannot be recovered as a nonzero perfect transmission event by subsequent system operations. The next pages address the weaker task of certifying its probability from experimental data.
+
+\newpage
+\heading{10}{Almost invisible changes of preparation}{COMPATIBLE, DYADIC AND LOCAL AT ONE PRIME}
+Let \(M=2^h\), \(h\ge1\). On the circle with normalized Haar probability use the Fejér probability density and its autocorrelation
+\[
+ F_M(z)=\frac1M\left|\sum_{j=0}^{M-1}z^j\right|^2,\qquad
+             G_M=F_M*\widetilde F_M ,
+\]
+where tilde denotes inversion. Use the extra phase law
+\[
+ \kappa_M=M^{-1}\delta_1+(1-M^{-1})G_M\,U_{\T},\qquad
+ r_M(k)=M^{-1}+(1-M^{-1})(1-|k|/M)_+^2.                           \tag{10}
+\]
+Here \(r_M(k)\) is its \(k\)-th moment, by counting ordered pairs in the square. With probability \(1/M\) all replicas get phase one. Otherwise give each an independent phase of density \(F_M\). Every pair ratio has law \(\kappa_M\) and these choices are consistent at every replica count.
+
+\panel{\topic{Proposition 6}Change only the relative phase at \(p\) by an independent factor of law \(\kappa_M\). The marginal becomes \(\mu_M=\mu*\kappa_M\). Then
+\[
+        m_{k,M}=m_k r_M(k),\qquad
+        a_M=\mu_M(\{1\})=a/M,\qquad
+        \mu_M\longrightarrow\mu\quad\text{weakly}.                \tag{11}
+\]
+No new atom is introduced. For each fixed \(\delta>0\),
+\[
+   \liminf_M R_{\mu_M}(\delta)\ge a+R_\mu(\delta).                 \tag{12}
+\]}
+
+\topic{Proof}Convolution with a density gives a density. The remaining part is \(\mu/M\). Every fixed moment converges to its original value, which gives weak convergence by trigonometric approximation. The lower limit of the mass of the open arc \(|\theta|<\delta\) is at least its original mass. Subtract \(a/M\). \markend
+
+Independent prime laws stay independent. Any compatible phase list can be multiplied by the extra independent list. Even for a positive field and no discontinuous remainder, the modified examples at one prime retain both properties with transmission reduced by \(M\).
+
+\newpage
+\heading{11}{What a fixed experiment can distinguish}{THE COMPARISON AND THE TOPOLOGY SEEN BY NORMAL STATES}
+On any fixed exponent table, (10) has positive dyadic entries with denominators at most \(M^3\). For any fixed \(M\) the extra map at \(p\) uses one local diagonal, one direct copy and entry height at most \(3hn\) on tensor power \(n\). Both forward errors vanish. The inverse matrices are rational and give the reverse comparison by dyadic approximation [45, pp.~3--5]. The height coefficient need not be common to all preparations. The reverse linear maps need not be physical channels.
+
+\subh{Protocols covered by the result}
+A protocol starts in a fixed normal state and uses the observed channel a finite number of times, with fresh preparations. It may couple normal ancillary systems, retain quantum and classical memory, choose later interventions using earlier results and test any outcome event. Intermediate instruments are fixed independently of the unknown law. The number of stages can also be random, with a certificate issued only at a finite stage. We distinguish this access from receiving the sampled phases or a description of the device.
+
+\panel{\topic{Lemma 7}For every fixed finite stage, the probabilities of all recorded events under (11) converge to the corresponding probabilities for the original protocol. This holds for normal probes of arbitrarily large fixed bandwidth and for every fixed finite compatible list of arms with the extra phases of page 10.}
+
+\topic{Proof}The phase rotation at \(p\) acts continuously in norm on each predual functional, even after adjoining an idle memory. In the regular representation it is implemented by a strongly continuous unitary diagonal in the integer group exponents. This gives norm continuity for vector functionals and then for normal functionals by approximation. Tensoring the implementer with the identity gives the same assertion with memory.
+
+For each fixed input the output of the extra phase average therefore converges in predual norm to that input. Indeed the integrand is norm continuous on a compact space and the extra phase converges weakly to one. For several arms the joint extra law converges to the all-one list.
+
+Insert one changed operation at a time, using the original input at each changed step. The subsequent operations, including storage of outcome records, contract the norm of differences of states. The sum of finitely many errors tends to zero. Countable classical choices can also be truncated to high probability at each fixed stage. \markend
+
+\newpage
+\heading{12}{A limit on any finite certificate}{STATISTICAL VALIDITY EVEN WITH ADAPTIVE STOPPING}
+Let a protocol report a nonnegative lower bound \(D\) for \(a\) when it stops at a finite stage \(\sigma\). Allow it never to report. For some \(0\le\epsilon<1\) require
+\[
+       \Pr_\mu\{\sigma<\infty,\ D>a\}\le\epsilon
+                \quad\text{for every allowed preparation}.        \tag{13}
+\]
+This bounds the chance of ever reporting an incorrect lower bound. The experiment may use different numbers of copies for different outcomes.
+
+\panel{\topic{Theorem 8}In any class stable under the changes (11), every such bound from the observed system satisfies
+\[
+                 \Pr_\mu\{\sigma<\infty,\ D>0\}\le\epsilon          \tag{14}
+\]
+at \emph{every} preparation in the class. This holds even if a nonzero field and compatibility at every replica count are required.}
+
+\topic{Proof}Fix an integer \(j\ge1\). For \(M\) large, \(a_M<1/j\). Under \(\mu_M\), the event \(\{\sigma\le j,\ D\ge1/j\}\) is therefore a false certificate. Its probability is at most \(\epsilon\). Lemma 7 transfers the inequality to \(\mu\) with \(j\) held fixed. Increase \(j\) to infinity. These events increase to the event in (14). \markend
+
+\subh{The same obstruction for phases near one}
+Suppose instead the procedure reports an upper bound \(C\) for \(R_\mu(\delta)\) at a prescribed \(0<\delta<\pi\), with false-report probability at most \(\epsilon\). Then
+\[
+ \Pr_\mu\{\sigma<\infty,\ C<a+R_\mu(\delta)\}\le\epsilon .          \tag{15}
+\]
+Apply the same proof with \(C\le a+R_\mu(\delta)-1/j\) and (12). At the identity channel this rules out any bound strictly below one except with probability at most \(\epsilon\).
+
+Even a data-dependent report of an entire envelope \(C(\delta)\to0\) cannot be uniformly valid with useful probability when \(a>0\). For the first \(j\) radii \(1,1/2,\ldots,1/j\), test if any reported bound is below \(a-1/j\) by stage \(j\). By (12) every such crossing is an error under \(\mu_M\) for large \(M\). The increasing union contains every finite report of a vanishing envelope. This uses simultaneous validity.
+
+\newpage
+\heading{13}{Exactly what can be certified locally}{A CRITERION FOR A SPECIFIED CLASS OF LAWS}
+Let \(\M\) be a known family of symmetric phase laws at one prime. Here the protocol queries only the local channel on \(\Bp\), with the memory and stopping rules of page 11. Give it the weak topology and define
+\[
+ a_*(\mu)=\sup_{\mathcal U\ni\mu}\ \inf_{\nu\in\M\cap\mathcal U}
+                     \nu(\{1\}),                                  \tag{16}
+\]
+using open neighborhoods of \(\mu\). This is the weight guaranteed by sufficiently precise, finite moment information in the given class.
+
+\panel{\topic{Theorem 9}At a law \(\mu\), an honest lower bound (13) can exceed \(a_*(\mu)\) only with probability at most \(\epsilon\). Conversely, for each \(0<t<a_*(\mu)\) and \(0<\epsilon<1\) there is a finite test of size at most \(\epsilon\) certifying \(a\ge t\) with probability at least \(1-\epsilon\) at \(\mu\).}
+
+\topic{Proof}Take a sequence of laws tending weakly to \(\mu\) whose masses at one tend to (16), using nested neighborhoods in a metric for weak convergence. Integration of a continuous predual-valued function on the circle is norm continuous under weak convergence, by uniform approximation with finite sums of continuous scalar functions times fixed vectors. Thus Lemma 7 applies. Repeat the proof of (14) with thresholds \(a_*(\mu)+1/j\).
+
+Conversely, a neighborhood with infimum above \(t\) contains a box in finitely many cosine moments about \(\mu\), because trigonometric polynomials are dense and the laws are symmetric. Use the fixed signed probe and enough independent pairs that all these means, divided by their known reference scales, have simultaneous errors less than one third of the respective box radii with probability at least \(1-\epsilon\). This is possible by [46, Eq.~(5)]. Accept when the estimates fall within the central third of the box. Every accepted true law is in the box on the confidence event. At its center the test accepts on that event. \markend
+
+The converse is an existence statement for a specified class and neighborhood. It need not supply an algorithm to find the box. For the original full class, (11) makes (16) zero everywhere.
+
+\newpage
+\heading{14}{When a uniform estimate is possible}{THE PRECISE ROLE OF A BOUND NEAR ONE}
+On a weakly compact family \(\M\) of symmetric phase laws, there is a useful converse to the obstruction. All three conditions below are equivalent.
+
+\panel{\topic{Proposition 10}
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item The map \(\mu\mapsto\mu(\{1\})\) is continuous on \(\M\).
+\item The returns \(B_n\) approach that mass uniformly over \(\M\).
+\item \(\displaystyle\lim_{\delta\downarrow0}\sup_{\mu\in\M} R_\mu(\delta)=0\).
+\end{enumerate}}
+
+\topic{Proof}Condition 3 implies 2 by (4). Each \(B_n\) is continuous in finitely many moments, so 2 implies 1. For the reverse implication, if 3 fails there are \(\mu_j\in\M\), \(\delta_j\downarrow0\) and \(c>0\) with \(R_{\mu_j}(\delta_j)\ge c\). Pass to a subsequence with \(\mu_j\to\mu\in\M\). For any fixed closed arc of positive radius around one, eventually its mass under \(\mu_j\) is at least \(\mu_j(\{1\})+c\). Weak convergence on closed sets and condition 1 force its mass under \(\mu\) to be at least \(\mu(\{1\})+c\). Shrink the closed arc to obtain a contradiction. \markend
+
+\subh{The connection to a finite procedure}
+The mass of a closed singleton is upper semicontinuous. Thus continuity at a point is equivalent to \(a_*(\mu)=a\). On the compact family these conditions allow two-sided estimation to any prescribed accuracy using finitely many settings and sufficiently many samples, by (3)--(4). To specify the sample and bandwidth requirements in advance one needs a quantitative bound.
+
+\topic{An exact exception}When \((m_{i-j})_{0\le i,j\le d}\) is known exactly and singular, a null polynomial forces the phase law onto its finitely many zeros. The weights follow from the Vandermonde system [46, p.~7]. For instance \(m_2=1\) gives \(a=(1+m_1)/2\). This is an algebraic implication. A nearly singular measured table cannot be treated as exactly singular. The examples (10) approach even the identity law with positive definite tables of every order.
+
+\newpage
+\heading{15}{An eight-slot return close to one}{A DYADIC EXAMPLE WITH MOST WEIGHT IN A PUNCTURED ARC}
+Take the ideal phase \(\mu=\delta_1\) and apply (10). For \(n\le M+1\), summing the two powers of \(k\) in (3) gives
+\[
+  1-B_n=(1-1/M)\left[\frac{2(n^2-1)}{3nM}-\frac{n^2-1}{6M^2}\right].
+                                                                    \tag{17}
+\]
+Although the fixed return tends to one as \(M\to\infty\), the true identity weight is \(1/M\). At fixed \(M\) the long-chain limit always recovers that smaller number. The two orders of limits disagree.
+
+\begin{center}
+\includegraphics[width=\linewidth]{curves.pdf}
+\end{center}
+
+\subh{A direct lower bound on unresolved mass}
+For an angle \(X\) of density \(F_M\), the density relative to Haar probability is bounded by \(1/[M\sin^2(X/2)]\) off zero. Integration gives
+\[
+ \Pr\{|X|\ge t\}\le\frac{2\cot(t/2)}{\pi M}.
+\]
+The angular difference of independent \(X,Y\) is less than \(\delta\) in circular distance when both magnitudes are less than \(\delta/2\). The difference has no atom, so
+\[
+ R_{\kappa_M}(\delta)\ge
+       (1-1/M)\max\left(0,1-\frac{4\cot(\delta/4)}{\pi M}\right).   \tag{18}
+\]
+
+\panel{\topic{At \(M=1024\)}The eight-slot return is approximately \(0.994888\). The exact identity weight is \(1/1024\). More than \(94.93\%\) of the phase law lies strictly between zero and \(0.1\) radians in absolute angle, already by (18).}
+
+\newpage
+\heading{16}{Even exact averages can agree}{FINITELY MANY ONE-USE TESTS OF A CONTINUOUS PHASE}
+Statistical uncertainty is only part of the obstruction. Suppose one is given finitely many exact expectations \(\int f_i\dd\mu\), where \(f_i\) are continuous on the circle. These include arbitrary fixed normal one-use probes and output effects since the rotation is continuous on normal input states. Take the real even parts and, if needed, treat imaginary parts separately.
+
+\panel{\topic{Proposition 11}For \(0<c<b<1\), the law \(b\delta_1+(1-b)U_{\T}\) has the same prescribed expectations as a compatible law whose only atom has weight \(c\) at one. For any fixed \(\delta>0\), the latter can put at least \(b-c-o(1)\) mass in \(0<|\theta|<\delta\). This assertion about arbitrary continuous tests allows real phase laws.}
+
+\topic{Proof}Let \(t=\sqrt{(b-c)/(1-c)}\). Take the density \(h_M=1-t+tF_M\) and form
+\[
+             \nu_M=c\delta_1+(1-c)(h_M*\widetilde h_M)U_{\T}.
+\]
+These laws extend by a common-phase branch or independent phases. The nonzero moments are \(c+(b-c)(1-|k|/M)_+^2\), so the laws converge weakly to the target. We now make the finite vector of expectations agree exactly.
+
+Let \(v_k=(\int 2\cos(k\theta) f_i\dd U_{\T})_i\), \(k\ge1\). Choose finitely many of these vectors forming a basis for their span. The vector of target expectations minus those of \(\nu_M\) belongs to this span. Indeed a linear combination of the \(f_i\) orthogonal to all cosine modes of positive degree is constant, by Fourier uniqueness. The coefficients of the discrepancy in this fixed basis tend to zero.
+
+Add those coefficients to the corresponding moments of \(\nu_M\). This is achieved by replacing the selected positive cosine moments \(s_k\) of \(h_M\) by \(\sqrt{s_k^2+\Delta_k/(1-c)}\), where \(\Delta_k\) is the desired change. Each \(s_k\to t>0\), so the change of density tends uniformly to zero. Its original lower bound \(1-t>0\) preserves positivity. The new laws still converge weakly and have the required atom. Apply the open-arc argument of (12). \markend
+
+For exact readings of finitely many \emph{powers}, simply make the first \(d\) moments of \(h_M\) equal to \(t\). This gives dyadic output tables for dyadic \(b,c,M^{-1}\), as in [46, Proposition 5]. No dyadic rounding of arbitrary real tests is inferred.
+
+\newpage
+\heading{17}{A certificate inside a known preparation}{A FINITE WITNESS THAT DOES NOT REQUIRE A PHASE GAP}
+Suppose a coherent implementation specifies a pointer vector \(\xi\) and a unitary \(U\) whose \(k\)-step overlaps give \(m_k\). For instance one can apply \(U^j\) controlled by the exponent \(j\) of the prime in a regular group slot [45, p.~15]. The cyclic subspace of \(\xi\) is the phase representation of page 3.
+
+\panel{\topic{Theorem 12}An exact circuit identity
+\[
+          \xi=v+(I-U)y,\qquad Uv=v                                \tag{19}
+\]
+gives, with \(C=\norm y^2\),
+\[
+ \boxed{\quad a=\norm v^2,\qquad
+       R_\mu(\delta)\le4C\sin^2(\delta/2),\qquad
+       0\le B_n-a\le4C/n^2 .\quad}                                 \tag{20}
+\]
+It is enough to present \(y\) and verify \((I-U)^2y=(I-U)\xi\) exactly.}
+
+\topic{Proof}Applying \(P\) gives \(P\xi=v\). On the punctured arc, \(v\) vanishes and the operator \(I-U\) has norm at most \(2\sin(\delta/2)\). For the return, telescope \(A_n(I-U)y=(I-U^n)y/n\). This vector is orthogonal to \(v\) and has norm at most \(2\norm y/n\). \markend
+
+\subh{Exactly when the representation admits such a vector}
+Solving in the cyclic space gives the least possible squared norm
+\[
+   C_{\min}=\int_{z\ne1}\frac{\dd\mu(z)}{|1-z|^2}.
+\]
+A solution exists exactly when this is finite. Projecting any solution onto the cyclic subspace cannot increase the norm. Equivalently \(\sup_n n^2(B_n-a)<\infty\). To see why this rate implies integrability, use
+\[
+       n^2(B_n-a)=\int_{z\ne1}\frac{|1-z^n|^2}{|1-z|^2}\dd\mu(z).
+\]
+Average over \(n=1,\ldots,N\). The numerator has Cesàro mean tending to two off one. Fatou's lemma yields \(2C_{\min}\) as a lower bound on the lower limit. Existence of \(y\) in Hilbert space does not by itself give a finite description of \(y\).
+
+\newpage
+\heading{18}{A four-amplitude preparation}{AN EXACT IDENTITY BIT AND A BOUND NEAR ONE}
+Keep two idle pointer states \(f_0,f_1\) and an orthogonal bilateral shift register with basis \(e_j\), \(j\in\Z\). Let \(U f_i=f_i\), \(U e_j=e_{j+1}\). Prepare
+\[
+       \xi=\tfrac12(f_0+f_1+e_0-e_1),\qquad
+       v=\tfrac12(f_0+f_1),\qquad y=\tfrac12 e_0 .
+\]
+A signed four-dimensional Hadamard matrix divided by two prepares the vector on its four occupied slots. The shift is a permutation. The two equalities of (19) can be checked on the displayed basis vectors.
+
+\panel{\topic{The record}Measure the bit \emph{idle or shifted} after the controlled powers. The idle subspace is untouched for every exponent, so this success branch is exactly \(\tfrac12\id\). Formula (20) gives
+\[
+        a=1/2,\qquad R_\mu(\delta)\le\sin^2(\delta/2),\qquad
+             0\le B_n-1/2\le 1/n^2 .
+\]
+The certificate uses the implemented control and the initial vector. It is valid without a height bound or an assumed gap.}
+
+\subh{An independent calculation}
+The shift part has spectral density \(|1-e^{i\theta}|^2/4\) relative to Haar probability. Therefore
+\[
+  \mu=\tfrac12\delta_1+\tfrac12(1-\cos\theta)U_{\T},\quad
+  m_1=1/4,\quad m_k=1/2\quad(k\ge2).
+\]
+There are nontrivial phases in every neighborhood of one. Direct integration and summation give
+\[
+     R_\mu(\delta)=\frac{\delta-\sin\delta}{2\pi},\qquad
+                B_n=\frac12+\frac1{2n^2}.
+\]
+All multipliers are dyadic and nonzero. With other primes fixed at one, this is a local ATG comparison in both directions [45]. The phase law extends to every replica count by the half criterion and has no other atoms. The calibrated field amplitude is \(1/2\).
+
+\newpage
+\heading{19}{How much of the circuit must be known?}{FINITE REGISTERS, UNBOUNDED EXPONENTS AND FORGOTTEN FLAGS}
+The example of page 18 has finite initial support and a finite rule on a countable register. It is not a finite-dimensional realization of a diffuse spectral measure. For a table with \(|k|\le d\), replace the bilateral shift by a cycle of length \(L>d+1\). All listed moments agree because the overlaps of the two occupied slots do not wrap at these differences. The same idle bit and witness (19) work for every such cycle. On the cycle, the shifted difference is orthogonal to its constant vector. At exponent \(L\), the cyclic version has \(m_L=1\), while the bilateral version has \(m_L=1/2\).
+
+\subh{A weaker bound from finite initial support}
+For a bilateral shift and an idle space, suppose the shift component has \(r\) occupied slots with amplitudes \(c_j\). Its spectral density \(|\sum c_j e^{ij\theta}|^2\) is bounded by \(r\sum |c_j|^2\). Thus
+\[
+          R_\mu(\delta)\le r(1-a)\delta/\pi .                     \tag{21}
+\]
+This also holds for several orthogonal shift registers with at most \(r\) occupied slots each. It uses the known shift structure. A general unitary acting on one initially occupied slot can have any prescribed cyclic spectral law.
+
+For one such shift, (19) holds exactly when \(\sum c_j=0\). The moving coordinates must obey \(y_j-y_{j-1}=c_j\). Square summability forces both tails to vanish. Conversely \(y_j=\sum_{i\le j}c_i\) then has finite support and supplies the witness.
+
+\subh{The earlier register example}
+The two circuits of [45, pp.~14--15] use the choices \emph{skip}, \emph{point} and \emph{difference} with probabilities \((1,7,0)/8\) and \((1,3,4)/8\). In a common bilateral implementation, retaining the skip bit gives the identity branch of weight \(1/8\) in both. The remaining pointers have densities \(1\) and \(1-\cos\theta\). Neither has an atom. The corresponding punctured masses are
+\[
+     R_+(\delta)=\frac{7\delta}{8\pi},\qquad
+     R_-(\delta)=\frac{7\delta-4\sin\delta}{8\pi}.
+\]
+Only the first operation admits compatible replicas of all sizes. An identity flag by itself does not settle extension below half.
+
+\panel{The bilateral rule here specifies one implementation agreeing with the finite tables. Forgetting the flags returns the same arithmetic channel as an unlabelled implementation. The channel does not require that its laboratory retain those bits.}
+
+\newpage
+\heading{20}{What follows without another axiom}{CONCLUSIONS, SOURCES AND LIMITATIONS}
+\topic{Determined}The marked channel specifies a maximal uniform identity submap, a binary instrument and a canonical spectral projection in the cyclic phase representation. A known preparation can give a finite proof of its identity branch. A known pointer difference can even certify a bound on the mass of phases arbitrarily close to one in the absence of a gap.
+
+\topic{Not forced}The original observed algebra and arithmetic states do not require access to this instrument. Position-dependent successes and constant successes have different meanings. Neither dyadic comparison, a nonzero field, nor compatibility at every replica count closes the finite statistical obstruction of pages 10--12.
+
+\topic{What a physical claim would need}Identify which variables the actual preparation keeps. An exact circuit proof of the uniform success property (9) suffices. If only the output is available, a uniform estimate of near-identity mass on an independently justified class would suffice by (4). A numerical estimate of an exact zero or a finite list of nearly perfect returns is inadequate.
+
+\panel{\topic{Next question}Can a specified reversible realization on the original arithmetic records single out an accessible invariant subspace of its pointer? The test is whether that subspace is present in the retained record algebra and gives constant success across the chain lengths, including arbitrarily long chains.}
+
+\subh{Sources and checks}
+{\small
+In the Adelic ATG series, [19] constructs the corner, [29] distinguishes observed averages from full reversible records, and [42, pp.~2--5, 13--19] treats marked arrows and pointer measurements. See [44, pp.~4--6, 16] for compatible phase lists and the fixed probe. The comparison used here is [45, pp.~3--5], based on \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}, Definition 5.1}. The packet interpretation uses [45, Theorem 3]. The moment and return bounds are those of [46, pp.~3--8].
+
+We use the spectral theorem for a unitary, the multiplicative-domain criterion for unital completely positive maps, and weak convergence of probability measures. Proofs of the specialized claims are given here. The scope is the fixed relative phase model. The ATG prices concern marked multiplier tables, without a price claim for a complete instrument.
+
+The accompanying checks evaluate finite chains, trace bounds, return probabilities and pointer overlaps. They do not verify the general proofs. This research note has not been independently peer reviewed.}
+
+\end{document}

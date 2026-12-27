@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a finite record certify coherence? · Adelic ATG 47</title>
+<style>
+
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+.formula{font-size:.89rem}.controls{gap:6px}
+input[type="range"]{margin-bottom:0}
+@media(max-width:500px){#chart text{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 47</span><span>Finite records &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>Can a finite record certify coherence?</h1>
+<p class="intro">A system can return almost perfectly even when the phase rarely equals one. Test what you can learn from the output, then see what changes when you keep a bit from the preparation.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="near" aria-pressed="true">Near identity</button>
+<button id="chain" aria-pressed="false">Chain flags</button>
+<button id="bit" aria-pressed="false">Pointer bit</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="nearControls">
+<div class="tag">01 &nbsp; / &nbsp; Hidden phase</div>
+<h2>Change the resolution</h2>
+<p class="note">The phase equals one with probability 1/M. Otherwise take the difference of two independent angles drawn from the Fejér density of order M.</p>
+<label for="order">Order <i>M</i><output id="orderVal" for="order"></output></label>
+<input type="range" id="order" min="1" max="12" value="10">
+<label for="slots">Chain length <i>n</i><output id="slotsVal" for="slots"></output></label>
+<input type="range" id="slots" min="0" max="24" value="3">
+<div class="controls"><button data-slots="3">8</button><button data-slots="10">1,024</button><button data-slots="16">65,536</button><button data-slots="24">2²⁴</button></div>
+<label for="radius">Radius δ in radians<output id="radiusVal" for="radius"></output></label>
+<input type="range" id="radius" min=".01" max="1" step=".01" value=".1">
+<div id="arcInfo" class="formula"></div>
+</section>
+<section id="chainControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Arithmetic corner</div>
+<h2>Who gets counted?</h2>
+<p class="note">The preparation keeps the identity with probability <i>b</i> and otherwise draws a uniform phase. Each chain can offer a different success rate while transmitting its inputs perfectly on success.</p>
+<label for="prime">Prime <i>p</i></label>
+<select id="prime">
+<option>2</option><option selected>3</option><option>5</option>
+</select>
+<label for="weight">Identity weight <i>b</i><output id="weightVal" for="weight"></output></label>
+<input type="range" id="weight" min="0" max="8" value="1">
+<label for="length">Chain length <i>n</i><output id="lengthVal" for="length"></output></label>
+<input type="range" id="length" min="1" max="64" value="8">
+<div id="chainInfo" class="formula"></div>
+</section>
+<section id="bitControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; Known preparation</div>
+<h2>Keep the idle bit</h2>
+<p class="note">Two slots stay fixed. Two neighboring slots on a bilateral shift start with opposite signs. All four amplitudes have magnitude 1/2.</p>
+<label for="bitRadius">Radius δ in radians<output id="bitRadiusVal" for="bitRadius"></output></label>
+<input type="range" id="bitRadius" min=".01" max="3.14" step=".01" value=".75">
+<div class="controls"><button data-arc=".1">0.1</button><button data-arc=".75">0.75</button><button data-arc="1.5">1.5</button><button data-arc="3.14">3.14</button></div>
+<label for="read">Chain length <i>n</i><output id="readVal" for="read"></output></label>
+<input type="range" id="read" min="1" max="128" value="8">
+<div id="bitInfo" class="formula"></div>
+</section>
+</aside>
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 47</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+let mode="near";
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,x>0 && x<.00001?x.toExponential(3):fmt(x))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="color:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+function drawSeries(X,Y,values,selected,color){
+  const curve=values.map((y,i)=>[X(i/(values.length-1)),Y(y)]);
+  const points=values.length<20?curve.map(([x,y])=>dot(x,y,color,3.3)).join(""):"";
+  return path(curve,color)+points+dot(...curve[selected],color,6);
+}
+function reference(X,Y,value){
+  return line(X(0),Y(value),X(1),Y(value),ink,1.5,"5 4");
+}
+const levels=[0,.25,.5,.75,1];
+const count=n=>n.toLocaleString("en-US");
+function hiddenReturn(m,n){
+  let sum=0;
+  for(let k=1;k<Math.min(m,n);k++) sum+=(n-k)*(1-k/m)**2;
+  return 1/m+(1-1/m)*(n+2*sum)/(n*n);
+}
+function near(){
+  const h=num("order"),m=2**h,n=2**num("slots"),delta=num("radius");
+  const a=1/m, ret=hiddenReturn(m,n), lower=(1-a)*Math.max(0,1-4/(Math.PI*m*Math.tan(delta/4)));
+  let sum=delta;
+  for(let k=1;k<m;k++) sum+=2*(1-k/m)**2*Math.sin(k*delta)/k;
+  const arc=(1-a)*sum/Math.PI;
+  set("orderVal",count(m)); set("slotsVal",count(n)); set("radiusVal",fmt(delta,2));
+  byId("order").setAttribute("aria-valuetext",count(m));
+  byId("slots").setAttribute("aria-valuetext",count(n));
+  set("arcInfo","The probability of 0 < |θ| < "+fmt(delta)+" is "+fmt(arc,6)+". Equation (18) gives a lower bound of about "+fmt(lower,6)+". Both exclude θ = 0.");
+  const title=ret-a>.5 && a<=.125?"A high return conceals a small identity weight":
+     ret-a<.001?"The return is within 0.001 of the identity weight":"The return still includes nearby phases";
+  show("Pages 10–15   /   Dyadic phase law",title,
+       "The green curve measures return to an equal superposition of "+count(n)+" slots. Each point uses a different phase distribution. The marked points use M = "+count(m)+".",
+       [["Return probability",ret],["Identity weight",a],["Nearby phases",arc]],
+       [["Return on "+count(n)+" slots",teal],["Exact identity weight",rust]],
+       "The return exceeds 1/"+m+" by "+fmt(ret-a,7)+". Hold M fixed and lengthen the chain to reduce the excess. Hold the length fixed and increase M to make the phases harder to distinguish.");
+  plot(0,1,levels,[1,3,5,7,9,12].map(i=>[(i-1)/11,2**i]),
+       "At fixed chain length the return tends to one as the identity weight tends to zero.",
+       "Fejér order M  ·  logarithmic scale",(X,Y)=>
+       line(X((h-1)/11),Y(0),X((h-1)/11),Y(1),ink,1,"3 4")+
+       drawSeries(X,Y,seq(12,i=>hiddenReturn(2**(i+1),n)),h-1,teal)+
+       drawSeries(X,Y,seq(12,i=>1/2**(i+1)),h-1,rust));
+}
+function chain(){
+  const p=num("prime"),n=num("length"),b=num("weight")/8;
+  // Midpoints of the source intervals in records.py, with cutoff 64.
+  const nu={2:.1699989660654958,3:.03166546040974509,5:.0016932008509991047}[p];
+  const trace=1-(1-b)*nu**2, u=j=>b+(1-b)/j;
+  set("weightVal",fmt(b)); set("lengthVal",n);
+  byId("weight").setAttribute("aria-valuetext",fmt(b));
+  set("chainInfo","At "+p+", the trace probability of an available forward step is "+fmt(nu**2,9)+". The trace average counts every chain with its own weight.");
+  show("Pages 5–8   /   A flag that depends on position",
+       b===1?"The whole operation is the identity":"A trace average can overstate success",
+       "On a chain with n positions the best success probability is b + (1 − b)/n. A uniform branch must work on every chain, including arbitrarily long ones.",
+       [["Selected chain",u(n)],["Trace mean",trace],["Uniform identity",b]],
+       [["Best on each chain",teal],["Best uniform branch",rust],["Trace mean (dashed)",ink]],
+       b===1?"All three probabilities agree for every chain and every prime.":
+       "A one-position chain always accepts because no relative phase is visible there. The trace mean exceeds the uniform guarantee by "+fmt(trace-b,7)+". The prime changes the chain frequencies.");
+  plot(0,1,levels,[1,8,16,24,32,40,48,56,64].map(i=>[(i-1)/63,i]),
+       "Chain success decreases to b. The trace mean is marked by the dashed line.",
+       "Chain length n",(X,Y)=>reference(X,Y,trace)+
+       drawSeries(X,Y,seq(64,i=>u(i+1)),n-1,teal)+
+       drawSeries(X,Y,seq(64,()=>b),n-1,rust));
+}
+function bit(){
+  const d=num("bitRadius"),n=num("read"),ret=.5+.5/n**2;
+  const exact=x=>(x-Math.sin(x))/(2*Math.PI), bound=x=>Math.sin(x/2)**2;
+  set("bitRadiusVal",fmt(d));set("readVal",n);
+  set("bitInfo","For n = "+n+" the return is "+fmt(ret,8)+". Its excess over 1/2 is "+fmt(ret-.5,8)+". The pointer identity bounds this excess by 1/n² = "+fmt(1/n**2,8)+".");
+  show("Pages 17–19   /   A verified circuit","One bit identifies the idle branch",
+       "The shift difference cancels at phase one. The remaining phase density is proportional to 1 − cos θ. Every open arc around one still carries some nonzero angles.",
+       [["Identity weight",.5],["Nearby phases",exact(d)],["Certified ceiling",bound(d)]],
+       [["Mass in the punctured arc",teal],["Bound from the pointer",rust]],
+       "The exact mass is (δ − sin δ)/(2π). The bound sin²(δ/2) follows from the known shift and the initial vector. Reading the idle bit leaves the input unchanged on that branch.");
+  const stop=Math.min(Math.PI,Math.max(.2,1.45*d));
+  const top=bound(stop),xticks=seq(5,j=>[j/4,fmt(j*stop/4,2)]);
+  plot(0,top,levels.map(v=>v*top),xticks,
+       "The mass on nonzero angles inside the chosen radius is bounded by the squared sine of half the radius.",
+       "Angular radius δ  ·  radians",(X,Y)=>{
+    const x=X(d/stop);
+    const f=(fn,c)=>path(seq(121,i=>[X(i/120),Y(fn(i*stop/120))]),c)+dot(x,Y(fn(d)),c,5.5);
+    return line(x,Y(0),x,Y(top),ink,1,"3 4")+f(bound,rust)+f(exact,teal);
+  });
+}
+const views={near,chain,bit};
+function refresh(){views[mode]();}
+for(const key in views){
+  byId(key).onclick=()=>{
+    mode=key;
+    for(const name in views){
+      byId(name).setAttribute("aria-pressed",String(mode===name));
+      byId(name+"Controls").hidden=mode!==name;
+    }
+    refresh();
+  };
+}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",refresh));
+for (const [data,input] of [["slots","slots"],["arc","bitRadius"]]){
+  document.querySelectorAll("[data-"+data+"]").forEach(el=>el.onclick=()=>{
+    byId(input).value=el.dataset[data];
+    refresh();
+  });
+}
+refresh();
+</script>
+</body>
+</html>

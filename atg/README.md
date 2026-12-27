@@ -91,6 +91,8 @@ The forty-fifth note, [The arithmetic cost of field attenuation](amplitude/atg-a
 
 The forty-sixth note, [Measuring coherence loss at each prime](coherence/atg-coherence.pdf), recovers the loss as a limit of return measurements using one fixed probe. It gives sharp bounds from finitely many powers and shows when a calibrated total amplitude can certify every prime. Three positive readings can also exclude 21 replicas. The [offline experiment](coherence/coherence.html) and [calculator and checks](coherence/README.md) test both conclusions and the effect of measurement error.
 
+The forty-seventh note, [Can a finite record certify coherence?](records/atg-records.pdf), identifies the largest uniform identity branch and shows why even adaptive finite observations can miss its weight. A known pointer with four occupied states gives a one-bit certificate and bounds the probability of nearly trivial phases. The [offline experiment](records/records.html) and [calculator and checks](records/README.md) compare short returns, success on arithmetic chains and an exact pointer test.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
