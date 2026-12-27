@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 39 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 40 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -54,12 +54,13 @@ flowchart TD
     D --> P
     M --> C["Fluctuations of rational arrows<br/>A local net on a line"]
     C --> T2["Rational transport<br/>Which profiles move continuously?"]
-    T2 --> O["What selects the limit<br/>and spacetime dimension?"]
+    T2 --> M2["Marked products<br/>A distinguished modular orbit"]
+    M2 --> O["What fixes the packet phases<br/>and spacetime dimension?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C focus
+    class A,P,D,C,M2 focus
     class W,R,O,T2 question
 ```
 
@@ -84,6 +85,7 @@ flowchart TD
 | 37 | Classify exact symmetries of the replicated calibrated energy and determine which preserve the real clocks and the full height. | [Dirac symmetries](atg/symmetry/README.md) |
 | 38 | Construct a local net from arithmetic fluctuations. Test whether the modular time of the original state can survive in a representation with proper half-sided inclusions. | [Modular time and locality](atg/emergence/README.md) |
 | 39 | Determine when rational permutations give continuous translations in the limit. Recover the continuous subspace and measure the cost of averaging across prime labels. | [Rational transport](atg/transport/README.md) |
+| 40 | Recover the phase of each rational shift from multiplication. Construct a continuous representation and test when arithmetic fluctuations realize it. | [Marked multiplication](atg/marking/README.md) |
 
 ## From modular time to locality
 
@@ -97,7 +99,11 @@ In the [recurrence experiment](atg/emergence/emergence.html), fix the time at 24
 
 The [transport experiment](atg/transport/transport.html) compares these outcomes for the same rational shift. For any specified transport, two successive limits of arithmetic averages isolate its largest continuous subspace. That subspace can be zero.
 
-**Can the marked arithmetic arrows select a nonzero continuous sector compatibly with ATG locality?** The construction gives one chiral direction. A four-dimensional causal order and gravitational dynamics remain open.
+[Note 40](atg/marking/atg-marking.pdf) keeps each rational arrow as a specific operator. Its multiplication on normalized arrows has a positive weight. Removing this weight by polar decomposition fixes the shift and its phase. The modular orbit through the character that assigns every shift the value one gives a continuous representation. This orbit has zero spectral mass on the original arrow span.
+
+The [marked multiplication experiment](atg/marking/marking.html) shows how to realize this representation using a symmetric random walk on prime exponents. Positive square roots of the resulting probabilities give continuous transport in the limit. Giving some amplitudes a minus sign at three can destroy continuity while preserving all the probabilities and keeping the marked operators fixed.
+
+**Can the calibrated Dirac geometry force the amplitudes to vary less and less under the marked prime shifts, while retaining a nonzero limit?** Equation (14) of Note 40 makes this question precise. The resulting local net has one chiral direction. A four-dimensional causal order and gravitational dynamics remain open.
 
 ## How to apply the framework
 

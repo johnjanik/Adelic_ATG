@@ -77,6 +77,8 @@ The thirty-eighth note, [From arithmetic modular time to a local net](emergence/
 
 The thirty-ninth note, [Rational transport and real continuity](transport/atg-transport.pdf), tests exact rational relabelling of normalized arrows. The height windows lose overlap as distinct ratios approach one. Wide ranges of prime exponents give continuous translations, and a reversible sign at three breaks continuity at zero ATG height. The [interactive experiment](transport/transport.html) and [calculator and checks](transport/) compare these limits and test the rank of finite averages that recover the continuous part.
 
+The fortieth note, [Marked multiplication and the continuous sector](marking/atg-marking.pdf), recovers the exact label shifts as polar unitaries of compressed multiplication. The modular orbit of their identity character gives a canonical continuous representation. It has zero spectral mass in the original normalized arrow span. Positive amplitudes from a random walk on prime exponents realize it in a fluctuation limit. The [interactive experiment](marking/marking.html) and [calculator and checks](marking/) show how a local sign changes the limit with every arrow held fixed.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

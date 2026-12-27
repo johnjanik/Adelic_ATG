@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marked multiplication and the continuous sector · Adelic ATG 40</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.track{height:12px;background:#ecf1f2;border-radius:3px;overflow:hidden;margin:6px 0 0}
+.track span{display:block;height:100%;background:currentColor;transition:width .16s}
+.item{margin:12px 0;font-size:.94rem}.item b{float:right}
+.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.ratio{font:normal 2.05rem Georgia,serif;color:var(--teal);margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.light{color:#738898}
+table{width:100%;font-size:.91rem;border-collapse:collapse;text-align:right}
+td,th{padding:5px 7px;border-bottom:1px solid var(--line)}
+th{color:var(--teal);font-weight:600}td:first-child,th:first-child{text-align:left}
+.figure{text-align:center;margin-top:12px}
+.figure svg{max-width:540px;margin:auto}
+@media(prefers-reduced-motion:reduce){.track span{transition:none}}
+@media(max-width:480px){.item{font-size:.87rem}table{font-size:.8rem}td,th{padding:5px}nav button{font-size:.77rem}}
+
+label select{margin-top:6px} input[type=checkbox]{width:auto;accent-color:var(--teal);margin-right:6px;vertical-align:middle}
+#path{font:normal 2rem Georgia,serif;color:var(--ink);margin:.85rem 0 1.25rem}
+.values .number{font-size:1.24rem}
+.compare{margin:1.4rem 0} .compare b{float:right}
+.sliderline{display:flex;justify-content:space-between;align-items:center}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+#draw{margin:14px 0 8px}
+.switch{display:flex;gap:6px;align-items:center;cursor:pointer}
+@media(max-width:440px){nav button{font-size:.76rem}.compare{font-size:.87rem}.over{letter-spacing:.06em}}
+</style>
+</head>
+<body><main>
+<header><div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 40</span><span>Marked multiplication</span></div>
+<h1>What fixes the phase of an arrow?</h1>
+<p class="intro">A product of arithmetic arrows keeps only the sources that survive both steps. Extract its unitary part, then compare positive and signed packets with identical probabilities.</p></header>
+<nav aria-label="Experiments">
+<button aria-pressed="true" aria-controls="product">Arrow product</button>
+<button aria-pressed="false" aria-controls="heat">Heat packets</button>
+<button aria-pressed="false" aria-controls="phase">Phase test</button>
+</nav>
+<section id="product">
+<div class="grid">
+<aside class="panel"><div class="tag">Arithmetic input</div><h2>Choose a path</h2>
+<p class="note">Start at the normalized arrow q. Multiplication by the marked arrow r changes its label to rq.</p>
+<label for="q">Starting label q</label><select id="q"></select>
+<label for="y">Final label rq</label><select id="y"></select>
+<div class="controls"><button id="cross">Crossed denominators</button><button id="two">Doubling</button><button id="identity">Same label</button></div>
+<p class="formula" id="ratio"></p>
+</aside>
+<div class="panel">
+<div class="tag">Measured source sets</div><div id="path"></div>
+<div id="massbars" aria-live="polite"></div>
+<div class="values"><div><small>Compression</small><b class="red" id="coeff"></b></div><div><small>Polar shift</small><b class="green">+1</b></div><div><small>Modular ratio 1/r</small><b class="number" id="reverse"></b></div></div>
+<p class="note">Divide the common mass by the geometric mean of the two source masses to get the compressed coefficient. Its strict positivity fixes the phase of the polar shift.</p>
+</div></div>
+<div class="strip"><p>These are source probabilities in the original arithmetic state. The calculation integrates the finite divisibility conditions over 1 ≤ 1/λ &lt; 128. It retains the phase of each marked operator.</p></div>
+</section>
+<section id="heat" hidden>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Two active primes</div><h2>Spread the exponents</h2>
+<p class="note">At 2 and 3, use independent positive and negative Poisson counts with rates from the arithmetic state. Keep the band 1 ≤ q &lt; 2.</p>
+<label for="move">Rational shift r</label>
+<select id="move"><option value="-1,1">3 / 2</option><option value="-8,5">243 / 256</option><option value="-3,2">9 / 8</option><option value="2,-1">4 / 3</option></select>
+<label for="t">Averaging scale s <output id="scale"></output></label>
+<input type="range" id="t" min="0" max="10" step="1" value="6">
+<div class="controls" id="times"></div>
+<label class="switch"><input type="checkbox" id="signed">Use the sign at 3</label>
+<div class="formula">The averaging scale changes the preparation. Modular time keeps its original normalization.</div>
+</aside>
+<div class="panel">
+<div class="tag">Overlap with the shifted unit packet</div>
+<h2 id="heatTitle"></h2>
+<div class="legend"><span class="green">Positive</span><span class="red">Signed</span></div>
+<div id="draw"></div>
+<small>The vertical rule marks the selected scale. The horizontal axis gives the averaging scale in powers of two.</small>
+<div class="values" aria-live="polite"><div><small>Scaled mass</small><b id="mass"></b></div><div><small>Overlap</small><b id="overlap"></b></div><div><small>Limiting overlap</small><b id="limit"></b></div></div>
+<p class="note" id="flip"></p></div></div>
+<div class="strip"><p>The scaled mass tends to log 2. The positive overlap tends to max(0, 1 − |log₂ r|). An odd valuation at 3 reverses the signed overlap. The two-prime example tests ratios generated by those two primes.</p></div>
+</section>
+<section id="phase" hidden>
+<div class="grid">
+<aside class="panel"><div class="tag">A test on the full label group</div><h2>Approach the identity</h2>
+<p class="note">The ratio r = (9j + 3) / (9j + 2) gets close to one in the real topology. Its exponent at 3 remains odd.</p>
+<label for="j">Index j <output id="jVal"></output></label>
+<input id="j" type="range" min="1" max="1024" value="16">
+<div id="presets" class="controls"></div>
+<div class="ratio" id="rVal"></div><small id="log"></small>
+</aside>
+<div class="panel"><div class="tag">Reference held fixed</div><h2>One shift, two phase choices</h2>
+<div id="out" aria-live="polite"></div>
+<div class="axis"><span>0 · Same</span><span>2 · Opposite</span></div>
+<div class="values"><div><small>Marked shift</small><b>+1</b></div><div><small>Packet sign ratio</small><b class="red">−1</b></div><div><small>Band mass ratio</small><b>1</b></div></div>
+<p class="note">The arrows keep their literal marks in both preparations. Multiplying the packet amplitudes by (−1) raised to the exponent at 3 changes their phases while preserving every squared magnitude.</p></div></div>
+<div class="strip"><p>These distances use the all-prime limit on the band 1 ≤ q &lt; 2. The positive preparation gives continuous transport. The signed preparation has no nonzero continuous vector.</p></div></section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Marked multiplication</span><span>Offline experiment · No external data</span></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),show=(id,t)=>{$(id).textContent=t};
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function frac(a,b){const c=gcd(a,b);return b===c?String(a/c):a/c+" / "+b/c}
+const primes=[];
+for(let i=2;i<=128;i++)if(!primes.some(p=>i%p===0))primes.push(i);
+function vp(a,p){let i=0;while(a%p===0){a/=p;i++}return i}
+function integral(pairs){
+ const d=pairs.reduce((v,[a,b])=>v*b,1);
+ const step=pairs.map(([a,b])=>a*d/b), cap=128*d;
+ const inc=pairs.map(([a,b])=>primes.map(p=>vp(a,p)-vp(b,p)));
+ let lo=Math.max(...step),res=0;
+ while(lo<cap){
+   let mult=1, hi=cap;
+   const depth=step.map(z=>Math.floor(lo/z));
+   for(let i=0;i<pairs.length;i++)hi=Math.min(hi,(depth[i]+1)*step[i]);
+   for(let n=0;n<primes.length;n++){
+     let need=0;
+     for(let i=0;i<pairs.length;i++){
+       let level=depth[i],e=0;
+       while(level>=primes[n]){level=Math.floor(level/primes[n]);e++}
+       need=Math.max(need,e-inc[i][n]);
+     }
+     mult*=primes[n]**need;
+   }
+   res+=Math.log(hi/lo)/mult;lo=hi;
+ }
+ return res;
+}
+const Z=integral([[1,1]]),mu=(...pairs)=>integral([[1,1],...pairs])/Z;
+const opts=[[1,1],[3,2],[4,3],[2,1],[3,1],[5,4],[7,5],[9,4]];
+for(const id of ["q","y"]) for(const [a,b] of opts)$(id).add(new Option(frac(a,b),a+","+b));
+function bar(title,num,col,places=6,max=1,id=""){
+ return '<div class="compare"><b '+(id?'id="'+id+'"':'')+'>'+num.toFixed(places)+'</b>'+title+'<div class="track '+col+'"><span style="width:'+Math.min(100,100*num/max)+'%"></span></div></div>';
+}
+function pathTest(){
+ const x=$("q").value.split(",").map(Number),y=$("y").value.split(",").map(Number);
+ const a=y[0]*x[1],b=y[1]*x[0],q=mu(x),u=mu(y),j=mu(x,y);
+ show("path",frac(...x)+"    →    "+frac(...y));show("ratio","The marked multiplier is r = "+frac(a,b)+".");
+ $("massbars").innerHTML=bar("Source for q",q,"",6,1,"sq")+bar("Source for rq",u,"green",6,1,"sy")+bar("Common source",j,"red",6,1,"joint");
+ show("coeff",(j/Math.sqrt(q*u)).toFixed(6));show("reverse",frac(b,a));
+}
+function pathSet(x,y){$("q").value=x;$("y").value=y;pathTest()}
+$("cross").onclick=()=>pathSet("3,2","4,3");
+$("two").onclick=()=>pathSet("1,1","2,1");
+$("identity").onclick=()=>pathSet($("q").value,$("q").value);
+const rates=[mu([2,1]),mu([3,1])],lp=Math.log(2),lq=Math.log(3);
+function difference(lam){
+ const n=Math.ceil(lam+13*Math.sqrt(lam+1)+30);
+ let prob=[Math.exp(-lam)],law=[];
+ for(let k=1;k<=n;k++)prob.push(prob[k-1]*lam/k);
+ for(let j=0;j<=n;j++){
+   let p=0;for(let i=0;i<=n-j;i++)p+=prob[i]*prob[i+j];law.push(p);
+ }
+ return law;
+}
+function packet(s){
+ const px=difference(s*rates[0]),py=difference(s*rates[1]),coords=[],table=new Map();
+ let mass=0;
+ for(let k=1-py.length;k<py.length;k++){
+    const i=-Math.floor(k*lq/lp),p=py[Math.abs(k)]*(px[Math.abs(i)]||0),a=Math.sqrt(p);
+    coords.push([i,k,a]);table.set(i+","+k,a);mass+=p;
+ }
+ let scale=Math.sqrt(4*Math.PI*s*(rates[0]*lp**2+rates[1]*lq**2));
+ return {mass:scale*mass,overlap:(u,v)=>coords.reduce((a,[i,k,w])=>a+w*(table.get((i+u)+","+(k+v))||0),0)/mass};
+}
+const packets=Array.from({length:11},(_,i)=>packet(2**i));
+function heatTest(){
+ const [u,v]=$("move").value.split(",").map(Number),i=+$("t").value,signed=$("signed").checked;
+ const flip=Math.abs(v)%2?-1:1,sg=signed?flip:1,ov=packets.map(p=>p.overlap(u,v)),target=Math.max(0,1-Math.abs(u*lp+v*lq)/lp);
+ show("scale",2**i);show("mass",packets[i].mass.toFixed(6));show("overlap",(sg*ov[i]).toFixed(6));show("limit",(sg*target).toFixed(6));
+ show("heatTitle",signed?"Signed amplitudes":"Positive amplitudes");
+ show("flip",flip<0?"This shift changes parity at three. The two overlaps have opposite signs.":"This shift keeps parity at three. The two curves coincide.");
+ const mobile=innerWidth<600,dx=mobile?28:47,dy=mobile?70:84,x=k=>34+dx*k,y=v=>12+dy*(1-v);
+ let svg='<svg viewBox="0 0 '+(x(10)+26)+' '+(y(-1)+30)+'" role="img" aria-label="Overlaps of signed and positive packets by averaging scale">';
+ for(let z=-1;z<=1;z+=.5){
+   svg+='<path d="M34 '+y(z)+' H'+x(10)+'" stroke="'+(z===0?"#94abab":"#dce4e5")+'"/><text fill="#476270" x="29" y="'+(y(z)+4)+'" text-anchor="end">'+z+'</text>';
+ }
+ for(let j=0;j<=10;j+=mobile?2:1)svg+='<text fill="#476270" x="'+x(j)+'" y="'+(y(-1)+20)+'" text-anchor="middle">'+2**j+'</text>';
+ svg+='<path d="M'+x(i)+' 10V'+y(-1)+'" stroke="#476270" stroke-dasharray="3 4"/>';
+ for(const sign of (signed?[false,true]:[true,false])){
+    const mul=sign?flip:1, color=sign?"#a74420":"#066860";
+    svg+='<path d="'+ov.map((v,k)=>(k?"L":"M")+x(k)+" "+y(mul*v)).join(" ")+'" stroke="'+color+'" stroke-width="'+(sign===signed?2.8:1.4)+'" fill="none"/>';
+    svg+='<circle cx="'+x(i)+'" cy="'+y(ov[i]*mul)+'" r="'+(sign===signed?4.2:3.1)+'" fill="'+color+'"/>';
+ }
+ $("draw").innerHTML=svg+"</svg>";
+}
+function phaseTest(){
+ let j=+$("j").value,a=9*j+3,b=a-1,s=Math.log2(a/b);
+ show("jVal",j);show("rVal",frac(a,b));show("log","log₂ r = "+s.toFixed(9));
+ $("out").innerHTML=bar("Positive packet distance",Math.sqrt(2*s),"green",6,2,"pos")+bar("Signed packet distance",Math.sqrt(4-2*s),"red",6,2,"neg");
+}
+for(const btn of document.querySelectorAll("nav button"))btn.onclick=()=>{
+  for(const b of document.querySelectorAll("nav button")){
+    $(b.getAttribute("aria-controls")).hidden=b!==btn;
+    b.setAttribute("aria-pressed",String(b===btn));
+  }
+};
+for(const [id,fn] of [["q",pathTest],["y",pathTest],["move",heatTest],["signed",heatTest],["t",heatTest],["j",phaseTest]])$(id).oninput=fn;
+for(const [id,group,numbers] of [["j","presets",[1,4,16,64,256,1024]],["t","times",[0,2,4,6,8,10]]])
+ for(const v of numbers){
+   const btn=document.createElement("button");btn.textContent=id==="t"?2**v:v;btn.id=id+v;
+   btn.onclick=()=>{$(id).value=v;$(id).oninput()};$(group).append(btn);
+ }
+pathSet("3,2","4,3");heatTest();phaseTest();
+window.addEventListener("resize",heatTest);
+</script></body></html>

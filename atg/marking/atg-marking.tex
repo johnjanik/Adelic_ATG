@@ -1,0 +1,762 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Marked multiplication and the continuous sector},pdfsubject={From compressed arrows to a continuous representation of rational shifts}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MARKED MULTIPLICATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Marked multiplication and the continuous sector}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Qh}{\widehat{\Z}}
+\newcommand{\cut}{\mathcal W}
+\newcommand{\AQ}{\mathcal Q}
+\newcommand{\lab}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Lu}{\mathcal U}
+\newcommand{\GG}{\Gamma_{\!s}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ddt}{\Delta^{it}}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\W}{\mathsf W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\alg}{\mathcal R}
+\newcommand{\Nt}{\mathcal N}
+\newcommand{\Ht}{\mathsf H}
+\newcommand{\U}{\mathsf U}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\G}{G}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\dml}{\mathcal D}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Proj}{P_{\rm c}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\UA}{\mathsf A}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Kt}{\mathcal K_{\rm c}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\newcommand{\HHh}{\mathcal H_{\rm ar}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sh}{\mathcal S}
+\newcommand{\ax}{\mathrm{ax}}
+\newcommand{\Ax}{\mathcal H_{\rm ax}}
+\newcommand{\Jz}{J_0}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HHt}{\mathcal H_{\rm ht}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\al}{\alpha}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\vph}{\varphi}
+\newcommand{\trm}{\rm}
+\newcommand{\HtL}{\mathsf h}
+\newcommand{\rn}{\mathrm{ran}}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\muv}{\mu}
+\newcommand{\ord}{\operatorname{ord}}
+\heading{01}{Marked multiplication and the continuous sector}{NOTE 40 \quad / \quad ADELIC ATG}
+For every positive rational \(q\), keep the actual crossed-product arrow \(w_q\) in the ATG corner. Does this marking, together with multiplication, the arithmetic state and tensor locality, force a nonzero sector on which rational shifts act continuously in \(\log q\)?
+
+\panel{\topic{Answer}Literal marks fix the phase of the label shifts. They also give a distinguished nonzero continuous representation by a canonical construction. The normalized arrow span in the original state has zero continuous part for those shifts. Even keeping every fixed marked product in the height experiment does not force a nonzero part.}
+
+\subh{Three steps that use different data}
+\topic{Multiplication}Left multiplication by \(w_r\), compressed to the span of normalized arrows, is a weighted shift. Every weight is strictly positive. Its polar unitary is exactly \(S_r e_q=e_{rq}\). The phase ambiguity in the shifts disappears when the individual elements \(w_r\) are fixed.
+
+\topic{Modular time}The polar unitaries generate a commutative algebra with a distinguished character \(\epsilon(S_r)=1\). The modular orbit of this character gives a representation on \(L^2(\R,du)\). The shifts act there by \(r^{iu}\), with no choice of a prime or a phase origin. The orbit has Haar measure zero in the full character space.
+
+\topic{Fluctuations}Use the measured source probability of each prime to set its jump rate in an independent random walk on prime exponents. The positive square roots of the resulting probabilities give packets. After local normalization in \(\log q\), the exact marked shifts converge to translations, and the limiting state has the same modular graph as in Note 38.
+
+\subh{Scope of the result}
+The new representation is singular relative to the original spectral measure. With continuous modular time, every continuous covariant pair has this form up to multiplicity. The limit proves realizability from the given arrows. Different packet choices remain possible, even with the same multiplication operators. In particular, a phase convention for the operators does not by itself fix the amplitudes of all experiments.
+
+{\small\color{teal}Pages 2--6 analyze actual multiplication. Pages 7--10 distinguish a canonical representation from a forced subspace. Pages 11--16 construct the limit. Pages 17--22 test phase, locality and modular reconstruction. Pages 23--24 give checks and sources.}
+
+\newpage
+\heading{02}{What is marked?}{THE MEASURED AD\`ELE CLASS SPACE}
+Write \(G=\Ql\), \(\A=\R\times\A_f\), and \(\Qh=\prod_p\Z_p\) with finite Haar mass one. Use natural logarithms throughout the analytic formulas. The variable \(x=\log q\) equals \(2\pi k\) in Note 38 and \((\log2)x_{39}\) in Note 39. These changes of variable leave modular time unchanged.
+
+In the Haar algebra \(\M=L^\infty(\A)\rtimes\Q^\times\) take \(U_q f U_q^*(z)=f(q^{-1}z)\). The trace \(\Tr\) integrates the identity coefficient against additive Haar measure. The product formula gives its invariance. Following [19], use
+\[
+ \begin{aligned}
+ k_f(y)&=\inf_p(1+v_p(y_p))\log p,\\
+ W&=\{(e^{-s},y):y\in\Qh,\quad 0\le s\le k_f(y)\},\\
+ e&=\one_W,\quad R=e\M e,\quad w_q=eU_qe,\quad P_q=w_q^*w_q .
+ \end{aligned}
+\]
+The state \(\psi\) integrates the identity coefficient over \(W\) against \(ds\,dy/Z\), where \(Z=\int_{\Qh} k_f(y)\,dy\). It is faithful and normal. Write \(\Om\) for its GNS vector. The support \(P_q\) is the source set \(W\cap q^{-1}W\). Put \(\mu_q=\psi(P_q)\).
+
+\subh{The distinguished one-particle coordinates}
+Since nonidentity coefficients have zero expectation and the ratio of target and source densities is \(1/q\),
+\[
+  e_q=\mu_q^{-1/2}w_q\Om,\qquad
+  \ip{e_q}{e_r}=\delta_{qr},\qquad \mu_{1/q}=\mu_q/q .
+\]
+All source probabilities are positive by page 3. Let \(\HHh\) be the closed span of these vectors and \(E\) its orthogonal projection. On \(\HHh\) the modular group and conjugation act by
+\[
+              D_t e_q=q^{-it}e_q,\qquad J e_q=e_{1/q}
+                      \quad\text{antilinearly}.
+\]
+
+\panel{\topic{Two meanings}A multiplication rule specifies how labels compose and which pieces of a path survive. A literal marking specifies each element \(w_q\), including its phase. We test both interpretations. The marked data still permit many linear combinations as observables.}
+
+\newpage
+\heading{03}{Exact transport from the polar part}{NO GROUP LAW FOR THE COMPRESSED ARROWS IS ASSUMED}
+Write \(L(a)\) for left multiplication in the state representation. Given the marked arrow \(w_r\), define the contraction
+\[
+             B_r=E L(w_r)|_{\HHh}.
+\]
+\topic{Theorem 1}For every \(q,r\in G\),
+\[
+ B_r e_q=b(r,q)e_{rq},\qquad
+ b(r,q)=\frac{\psi(P_qP_{rq})}{\sqrt{\mu_q\mu_{rq}}}\in(0,1].
+                                                                  \tag{1}
+\]
+The polar decomposition is \(B_r=S_r |B_r|\) with unique unitary \(S_r e_q=e_{rq}\). In particular the \(S_r\) obey the exact group law.
+
+\subh{Proof}
+The path \(z\mapsto qz\mapsto rqz\) survives precisely when both intermediate and final points are in \(W\), for \(z\in W\). Thus \(w_r w_q=w_{rq}P_q\). The scalar product with \(e_{rq}\) gives (1) and all other components vanish by their labels. Cauchy--Schwarz gives the upper bound.
+
+Any finite collection \(F\) of positive rational labels has a common source of positive measure. Take \(s\) in a bounded open interval strictly above all \(\log q\) for \(q\in F\cup\{1\}\). Let \(T\) bound the depths \(s-\log q\) there. For \(\ell_j=\lcm(1,\ldots,j)\), the finite section at depth \(u\) is \(\ell_{\floor{e^u}}\Qh\) almost everywhere. Take \(y\) divisible by a common denominator of all labels times \(\ell_{\ceil{e^T}}\). All required points are then admitted. Apply this to \(q,rq\) to obtain strict positivity.
+
+The diagonal operator \(|B_r|\) multiplies \(e_q\) by \(b(r,q)\). Its kernel is zero and its range is dense. The same holds for \(B_r\) by the bijection of labels. The unique polar unitary is therefore the indicated permutation. \markend
+
+\panel{\[
+    S_r S_q=S_{rq},\qquad D_t S_r D_{-t}=r^{-it}S_r,\qquad
+    J S_r J=S_{1/r}.
+\]
+These identities reconstruct the transport used in Note 39 from marked multiplication. The argument uses no inverse boundedness of \(|B_r|\) on the whole space.}
+
+\newpage
+\heading{04}{Which phases are fixed?}{OPERATOR MARKS, PRODUCTS AND EXPERIMENTS}
+Keep first only the labels, the supports, the adjoints and all product identities. Replace \(w_q\) by \(w'_q=z(q)w_q\) for scalars of modulus one. By the identity \(w_r w_q=w_{rq}P_q\) and the positive common source, the rule is preserved exactly when
+\[
+                   z(rq)=z(r)z(q)\qquad(r,q\in G).
+\]
+Thus the scalar ambiguity is the whole character group \(\widehat G=\prod_p\T\). This classifies scalar changes only. Diagonal-valued changes of phase have a more general cocycle law.
+
+\subh{The state does not exclude these characters}
+Every scalar character gives the automorphism fixing the diagonal and sending \(w_q\) to \(z(q)w_q\). It is the restriction of the dual action on the crossed product, extending the character trivially on the sign of a rational. Equivalently each Fourier coefficient is multiplied by its label character. The identity coefficient is unchanged, so the trace, the arithmetic state and its modular flow are preserved. The automorphism fixes every diagonal source measurement.
+
+\subh{Literal marks give rigidity}
+Suppose a unitary on \(\HHh\) intertwines \(D_t\) for all \(t\) and each \(B_r\) with itself. The time characters \(q^{-it}\) separate the labels. Each eigenspace in this span is one-dimensional, so the unitary is diagonal with entries \(d(q)\). By (1),
+\[
+              d(rq)b(r,q)=d(q)b(r,q).
+\]
+All weights are positive, hence \(d\) is constant. Fixing \(e_1=\Om\) gives the identity. This is a statement on the normalized arrow span. No classification of the entire factor automorphism group is needed.
+
+\panel{\topic{The sign at three}The change \((-1)^{v_3(q)}\) of Note 39 preserves the multiplication law but changes the element \(w_3\) to \(-w_3\). It cannot refute literal marked rigidity. One can still put this sign into the coefficients of a test while keeping every \(w_q\) unchanged.}
+
+With literal marks, a packet and its rephasing are distinguishable by reference measurements. For \(Y=\sum_q a_q w_q\) of finite support, \(\psi(w_q^*Y)=\mu_q a_q\). Preserving every such mixed correlation with the same references fixes the tested coefficients.
+
+\newpage
+\heading{05}{How much of a product survives?}{A UNIFORM ESTIMATE ON COMPACT LOG BANDS}
+For \(q=a_q/d_q\) in lowest terms write \(a_q,d_q>0\). Let \(F\subset G\) be finite with \(|\log q|\le K\) for all its elements, and let \(D=\lcm_{q\in F}d_q\), including the label one by convention.
+
+\subh{Lemma 2. Size of a common source}
+There are \(0<c_K\le C_K<\infty\), independent of the number of labels, with
+\[
+        \frac{c_K}{D}\le\psi\left(\prod_{q\in F} P_q\right)
+                              \le\frac{C_K}{D}.                    \tag{2}
+\]
+For the lower bound use \(K<s<K+1\) and \(y\in D\ell_{\ceil{e^{2K+1}}}\Qh\). Every target depth is between zero and \(2K+1\), so one may take \(c_K=1/(Z\ell_{\ceil{e^{2K+1}}})\).
+
+For the upper bound integrality forces \(y=D z\) with \(z\in\Qh\). There is a label \(q\in F\cup\{1\}\) for which \(qD\) is a unit at two. If \(D\) is odd take \(q=1\). Otherwise take a denominator with largest power of two. The height condition at this endpoint gives
+\[
+       s\le K+(1+v_2(z_2))\log 2 .
+\]
+The mean of \(v_2(z_2)\) is \(\sum_{j\ge1}2^{-j}=1\). After integration the upper constant is \(C_K=(K+2\log2)/Z\). \markend
+
+\subh{A ratio of denominators}
+Use \(M_K=C_K/c_K\). If \(|\log q|,|\log(rq)|\le K\), let
+\[
+        m_d(r,q)=\frac{d_q d_{rq}}{\gcd(d_q,d_{rq})^2}.
+\]
+By (1) and (2),
+\[
+     M_K^{-1}m_d(r,q)^{-1/2}\le b(r,q)\le
+                 \min\{1,M_K m_d(r,q)^{-1/2}\}.                    \tag{3}
+\]
+
+\panel{The inverse weight is uniformly bounded on a fixed log band for each fixed \(r\). The bound depends on the rational height of \(r\), which can diverge as the real log shift tends to zero.}
+
+\newpage
+\heading{06}{The weights cannot simply be retained}{A TWO-SIDED OBSTRUCTION FOR RAW MULTIPLICATION}
+Replace the denominators in \(m_d\) by numerators to obtain \(m_a(r,q)\). If \(r=A/B\) is reduced, then
+\[
+                        m_d(r,q)m_a(r,q)=AB .                     \tag{4}
+\]
+Indeed at each prime put \(k=v_p(q)\), \(j=v_p(r)\). The absolute changes in the positive and negative parts of \(k\) under \(k\mapsto k+j\) sum to \(|j|\). This proves (4), and justifies the fixed-ratio lower bound \(b(r,q)\ge 1/(M_K\sqrt{AB})\) on page 5.
+
+\subh{Proposition 3. A product and its reflected product}
+For \(\xi\in\HHh\) supported on \(|\log q|\le K-1\) and \(|\log r|\le1\), with \(K>1\),
+\[
+        \norm{B_r\xi}^2+\norm{B_{1/r}J\xi}^2
+              \le \left(1+\frac{M_K^4}{AB}\right)\norm{\xi}^2.     \tag{5}
+\]
+To prove this, apply (3) to the first weight and to the inverse labels in the second. Their product is at most \(M_K^2/\sqrt{AB}\) by (4). For \(u,v\in[0,1]\), \(u^2+v^2\le1+u^2v^2\). Apply this to \(b(r,q), b(1/r,1/q)\), multiply by \(|\xi(q)|^2\) and sum. \markend
+
+Along nonidentity rationals tending to one, \(AB\to\infty\). The two squared norms of unit inputs cannot both tend to one. This remains true for packets in a common compact band, even if we first take the packet limit at each fixed rational. Consequently the raw compressed products cannot act as a continuous family of unitaries on such tests and their modular conjugates.
+
+\panel{\topic{Role of the polar part}The scalar \(b(r,q)\) records the overlap of the two admissible source sets. It is physically present in the measured algebra. The polar decomposition extracts a unitary for comparing labels. It does not turn multiplication in \(R\) into a group representation.}
+
+In fact \(B_r^*=B_{1/r}\), but \(B_{1/r}B_r\) is the diagonal of squared overlaps. Already \(b(r,1)^2=\mu_r\), which goes to zero for any nonidentity \(r\to1\) by (2) since its denominator diverges.
+
+\newpage
+\heading{07}{The marked character}{A DISTINGUISHED POINT BEFORE TAKING A LIMIT}
+Let \(\Sh=C^*(S_r:r\in G)\) on \(\HHh\). The unitaries act on \(\ell^2(G)\) by the left regular representation of a discrete abelian group. Fourier series identify
+\[
+         \Sh=C(\widehat G),\qquad
+         \widehat G=\prod_p\T,\qquad S_r(\chi)=\chi(r).
+\]
+Indeed the characters as functions of \(\chi\) give an orthonormal basis in Haar \(L^2\), and their span is uniformly dense in \(C(\widehat G)\). The vector \(e_1\) gives Haar probability on \(\widehat G\).
+
+\subh{The identity point}
+The marking singles out the group identity of the dual. Evaluation there gives a character \(\epsilon\) with
+\[
+               \epsilon(S_r)=1\qquad(r\in G).
+\]
+This is the unique character taking nonnegative real values on all the marked unitaries. Equivalently, the group law supplies a canonical diagonal homomorphism \(\Delta_G(S_r)=S_r\otimes S_r\). On continuous functions this is pullback by multiplication on \(\widehat G\). Its counit identity is
+\[
+                    (\epsilon\otimes\id)\Delta_G=\id .
+\]
+The identity determines the character on every \(S_r\). This algebraic diagonal does not presume that a physical channel copies an unknown quantum state.
+
+\subh{A variational description}
+For any positive summable weights \(\al_p\) define
+\[
+              L_\al=\sum_p\al_p(2I-S_p-S_p^*)\ \in\Sh .           \tag{6}
+\]
+The series converges in norm and is nonnegative. It is the function \(\sum_p\al_p|1-\chi(p)|^2\) on \(\widehat G\). Its zero set consists exactly of the identity. The only state on \(\Sh\) giving \(L_\al\) expectation zero is \(\epsilon\), since its representing probability must be supported on that set.
+
+\panel{The distinguished point does not depend on a choice of rates. Page 11 obtains specific rates from the state. The character is a functional on the polar algebra \(\Sh\). It does not assert multiplicativity of the arithmetic state on \(R\), or replace that state.}
+
+\newpage
+\heading{08}{The representation on the modular orbit}{A CANONICAL NONZERO CONTINUOUS REALIZATION}
+Let \(\alpha_t=\Ad D_t\) on \(\Sh\). Use the sign convention \(\chi_u=\epsilon\circ\alpha_{-u}\), giving \(\chi_u(r)=r^{iu}\). The orbit is parametrized injectively by \(u\in\R\), since the two values at two and three already separate parameters. No time rescaling is involved.
+
+\subh{Theorem 4. Orbit representation}
+Represent \(\Sh\) by restriction to the orbit with Lebesgue measure in the modular parameter. On \(L^2(\R,du)\) define
+\[
+ \begin{aligned}
+        (\pi_0(S_r)\xi)(u)&=e^{iu\log r}\xi(u),\\
+        (\mathsf D_t\xi)(u)&=\xi(u-t),&
+        (\mathsf J\xi)(u)&=\overline{\xi(u)} .
+ \end{aligned}
+\]
+This gives covariance \(\mathsf D_t\pi_0(S_r)\mathsf D_{-t}=r^{-it}\pi_0(S_r)\) and \(\mathsf J\pi_0(S_r)\mathsf J=\pi_0(S_{1/r})\). It is strongly continuous in the real label \(\log r\) by dominated convergence. Lebesgue measure is translation invariant and its overall normalization is immaterial to unitary equivalence.
+
+\subh{Rigidity of this realization}
+The joint commutant of the \(\pi_0(S_r)\) and \(\mathsf D_t\) consists of scalars. To see this, the exponentials \(e^{iu\log r}\) generate the entire multiplication von Neumann algebra, since \(\log G\) is dense in \(\R\) and all real exponentials are strong limits. Any operator commuting with them is multiplication by an essentially bounded function. Commuting also with every translation makes the function constant almost everywhere. \markend
+
+Under the unitary Fourier transform with kernel \(e^{ixu}/\sqrt{2\pi}\), the equivalent picture on \(L^2(\R,dx)\) has \(V_a f(x)=f(x-a)\) with \(a=\log r\), \(\mathsf D_t f(x)=e^{-itx}f(x)\), and \(\mathsf J f(x)=\overline{f(-x)}\).
+
+\subh{What if a different construction is continuous?}
+Take a separable covariant representation in which the time group is strongly continuous. Its continuous label subspace reduces the time group by covariance. On this subspace the unitaries extend uniquely from \(\log G\) to a strongly continuous group \(U_a\) on \(\R\). The covariance relation extends by continuity to
+\[
+                  D_t U_a D_{-t}=e^{-ita} U_a .
+\]
+These are the Weyl relations with fixed nonzero central parameter. By the Stone--von Neumann theorem with multiplicities, the pair on this subspace is unitarily equivalent to the displayed pair tensored with the identity on a multiplicity space. The theorem allows multiplicity zero. It classifies the pair up to unitary equivalence and leaves open how to identify given packet coefficients with that model.
+
+\panel{The construction uses the marked identity character and the existing modular clock. A character at an arbitrary other point would define a different pointed orbit. The distinction between an available construction and a required sector is essential.}
+
+\newpage
+\heading{09}{Where is the continuous sector?}{THE SAME SPECTRUM CAN CARRY DIFFERENT MEASURES}
+For any representation of \(\Sh\) with spectral resolution \(E_{\Sh}\), the largest subspace on which \(r\mapsto S_r\) is strongly continuous in \(\log r\) has projection
+\[
+       \Proj=E_{\Sh}(\mathcal C),\qquad
+       \mathcal C=\{\chi_u:u\in\R\}.                               \tag{7}
+\]
+This is [39, Theorem 9]. The set is Borel as a countable union of compact images. On it one has continuity by dominated convergence. Conversely, the continuous vectors form a closed reducing space on which the rational action extends to \(\R\). Stone's theorem places the spectral measure of this restriction on \(\mathcal C\).
+
+\subh{Dense and null}
+Haar measure on \(\widehat G\) gives \(\mathcal C\) mass zero. Fix the coordinate at two. At most countably many \(u\)'s have the specified value of \(2^{iu}\). The coordinate at three must then lie in a countable set of circle measure zero. Integrate over the first coordinate.
+
+Nevertheless the orbit is dense. On any finite prime set, every nonconstant Fourier mode of the orbit has frequency \(\sum_p n_p\log p\ne0\) by unique factorization. Its mean over a growing time interval tends to zero. Trigonometric approximation yields Haar equidistribution on every such torus.
+
+\panel{\[
+\begin{array}{c|c|c}
+ \text{Representation} & \text{Measure on the dual} & \Proj\\ \hline
+ \HHh\ \text{of the original state} & \text{Haar probability} &0\\
+ \pi_0\ \text{on the modular orbit} &\text{pushforward of }du&I
+\end{array}
+\]
+Both are faithful on \(C(\widehat G)\), by full support. They are mutually singular as spectral representations.}
+
+The orbit representation is disjoint from the Haar representation on the original normalized arrow span. In particular, applying (7) to that span and then asking for a nonzero vector would fail. The orbit representation instead uses the marked algebra before passing to its Haar von Neumann completion.
+
+In the universal representation of \(\Sh\), (7) does give a nonzero canonical projection, since the orbit representation occurs there up to multiplicity. Passing to the arithmetic state can kill that projection. Thus taking all representations from the outset would change the question.
+
+The pushforward of \(du\) is a sigma-finite Borel measure on the orbit, with its inherited Borel structure. It is not a finite invariant probability on the compact dual.
+
+\newpage
+\heading{10}{Keeping the marked products in the limit}{A COUNTEREXAMPLE WITH ALL PHASES FIXED}
+A possible concern is that the height experiment of Note 39 omitted multiplication. We can retain the action of every fixed marked word on the normalized coefficient span and still obtain zero continuous part.
+
+Let \(\htn(a/b)=\max(a,b)\) in lowest terms. Begin with unit packets on \(\htn(q)\le L\) having coefficients \(O(L^{-1})\). For instance use the height packets of [39, p.~4] with bounded compact log profile. Include all finite linear combinations of their images under fixed words in \(S_r,D_t,J\) and the compressions of fixed products of the \(L(w_u)\) and their adjoints.
+
+\subh{Proposition 5. Stability of the obstruction}
+Every sequence so obtained has support \(\htn(q)\le C L\) and coefficients \(O(1/L)\), with constants allowed to depend on the word. Each product before compression carries a single rational label, is contractive, and after compression maps \(e_q\) to a multiple of \(e_{u q}\) for some fixed \(u\). Hence it preserves both bounds up to fixed factors. The same argument allows bounded diagonal insertions.
+
+For such sequences \(\xi_L,\eta_L\), [39, Theorem 2] gives
+\[
+     |\ip{\eta_L}{S_{A/B}\xi_L}|
+            \le C'\frac{\tau_0(AB)}{\max(A,B)},                   \tag{8}
+\]
+where \(\tau_0\) counts divisors. Indeed with height bound \(C L\) on both endpoints and \(q=a/b\), group by the cancellation \(d=\gcd(Aa,Bb)\mid AB\). For each \(d\) there are at most
+\((CL)^2\min(1,d/A)\min(1,d/B)/d\) pairs, by the required divisibilities of \(a,b\). Multiply by the coefficient bound.
+
+In any joint limit of these inner products, (8) vanishes at unbounded rational height by \(\tau_0(N)=O_\epsilon(N^\epsilon)\). This passes to the completed span by unitarity. Distinct ratios tending to one escape every height bound. Only the zero vector has continuous transport. \markend
+
+\panel{One can take a common subsequence for countably many generating tests and words, or a subnet for all tests, by compactness of the bounded scalar coordinates. The original height norms have positive limits. Fixed marked operations cannot turn this experiment into a nonzero continuous sector. Operations whose complexity increases with \(L\) are a different question.}
+
+\newpage
+\heading{11}{A local averaging process from the state}{THE RATES ARE MEASURED AT THE PRIMES}
+For each prime \(p\) choose the forward source rate
+\[
+      \al_p=b(p,1)^2=\mu_p
+         =\frac1Z\sum_{j\ge p}\frac{\log(1+1/j)}{\ell_j},
+      \qquad \ell_j=\lcm(1,\ldots,j).                              \tag{9}
+\]
+An integer arrow has source \(s\ge\log p\) inside \(W\). Multiplication by \(p\) improves finite integrality and lowers the real depth. The section calculation of page 3 now gives (9).
+
+The rates are strictly positive and have finite moments of every power of \(\log p\). Indeed every binomial coefficient \(\binom{j}{k}\) divides \(\ell_j\), since each power of a prime contributes at most one to its valuation in the factorial difference. Thus \(\ell_j\ge2^j/(j+1)\), giving exponential tails.
+
+\subh{A heat kernel on the group of labels}
+Use the positive operator (6). Write \(p_s(q)=\ip{e_q}{e^{-sL_\al}e_1}\) for \(s>0\). The parameter \(s\) here and on pages 12--16 is an averaging scale, independent of the Tomita--Takesaki time \(t\). The coefficients form the probability law of
+\[
+              Q_s=\prod_p p^{N_p^+-N_p^-},
+        \qquad N_p^+,N_p^-\ \text{independent }\Pois(s\al_p).
+\]
+This follows by expanding \(e^{s\al_p(S_p+S_p^*-2I)}\) at each prime. Since the expected total number of jumps is \(2s\sum_p\al_p<\infty\), only finitely many occur almost surely. The local processes multiply without reference to an ordering of primes.
+
+\subh{Why this process?}
+It uses the observed forward rate and its symmetric reverse in label space. This symmetry ensures \(p_s(1/q)=p_s(q)\). The actual state still gives the ordered ratio \(1/q\) between a marked arrow and its adjoint. These two roles are separate.
+
+\panel{The averaging prescription is an explicit construction. We have not deduced that physical evolution follows a random walk. Page 16 proves that the same regular representation results for a broad class of positive local rates, including rates using both source and range.}
+
+\newpage
+\heading{12}{A local limit on the real log line}{NO DISTINGUISHED REFERENCE PRIME}
+Let \(X_s=\log Q_s\), \(\sigma^2=2\sum_p\al_p(\log p)^2\) and \(c_s=\sqrt{2\pi\sigma^2 s}\). The characteristic function is
+\[
+ \E e^{iuX_s}=e^{-s\Phi(u)},\qquad
+ \Phi(u)=2\sum_p\al_p(1-\cos(u\log p)).
+\]
+The symbol \(\Phi\) vanishes only at zero. Two distinct primes already suffice by irrationality of their log ratio. Also \(\Phi(u)/u^2\to\sigma^2/2\) by dominated convergence.
+
+\subh{Lemma 6. Local normalization}
+For every compactly supported continuous function \(g\),
+\[
+             c_s\sum_q p_s(q)g(\log q)
+                    \longrightarrow\int_\R g(x)\dd x .             \tag{10}
+\]
+\topic{Proof}First take a Schwartz test of compact Fourier support, with \(\widehat g(u)=\int e^{-iux}g(x)\dd x\). Fourier inversion gives
+\[
+          c_s\E g(X_s)=\frac{c_s}{2\pi}
+                         \int \widehat g(u)e^{-s\Phi(u)}\dd u .
+\]
+Away from a small neighborhood of zero in that compact support, the integral decays exponentially. Near zero put \(u=v/\sqrt{s}\) and use \(\Phi(u)\ge c u^2\) there. Dominated convergence and the Gaussian integral give \(\widehat g(0)\).
+
+For the extension choose a nonnegative Schwartz function \(h\ge1\) on \([-1,1]\) with compact Fourier support, by squaring the modulus of a dilated band-limited Schwartz function nonzero at zero and multiplying by a constant. Applying the same integral bound with \(|\widehat h|\) gives
+\[
+          \sup_{s\ge1,\ y\in\R} c_s\Pr(X_s\in[y,y+1])<\infty ,
+\]
+because translating \(h\) changes only Fourier phases. Hence these measures are uniformly bounded on tests in the norm \(\sum_{j\in\Z}\sup_{[j,j+1]}|g|\).
+
+Smooth compact tests can be approximated in that norm by smooth Fourier cutoffs, with convergence in Schwartz seminorms. Approximate continuous compactly supported tests uniformly on a common compact support by smooth ones. This proves (10). Indicators of bounded intervals also follow by continuous upper and lower approximation. \markend
+
+\newpage
+\heading{13}{From the heat law to coherent amplitudes}{EXACT RATIONAL TRANSPORT IN THE LIMIT}
+Take \(h_s(q)=\sqrt{p_s(q)}\), the unit vector with nonnegative coefficients in the marked basis. Define
+\[
+           I_s f(q)=\sqrt{c_s}\,h_s(q)f(\log q)
+                   \qquad(f\in C_c(\R)).
+\]
+The square root is a choice of amplitude in a specified basis. It is the unique nonnegative lift of this probability law in that basis. Lemma 6 gives \(\ip{I_s g}{I_s f}\to\ip{g}{f}\).
+
+\subh{Theorem 7. A translation estimate}
+For every fixed \(r\in G\) put \(a=\log r\) and \(C_r=\sum_p|v_p(r)|/\sqrt{\al_p}\). Then
+\[
+\begin{aligned}
+      \norm{S_r h_s-h_s}&\le C_r/\sqrt{s},\\
+      \norm{S_r I_s f-I_s V_a f}
+        &\le\sqrt{c_s/s}\ C_r\norm f_\infty=O_{r,f}(s^{-1/4}).
+\end{aligned}                                                       \tag{11}
+\]
+\topic{Proof}For a Poisson variable \(N\) of mean \(\lambda>0\), the law of \(N+1\) has density \(k/\lambda\) relative to that of \(N\) at \(k\ge0\). Their square-root distance squared is
+\[
+       \E(\sqrt{N/\lambda}-1)^2
+            \le \E(N/\lambda-1)^2=1/\lambda .
+\]
+Passing to the same measurable image can only decrease this distance. On a countable space this follows from Cauchy--Schwarz on each fiber. Increment \(N_p^+\) and take the image \(Q_s\). This proves the bound for \(p\). Increment \(N_p^-\) for \(1/p\). The group law and triangle inequality give the first estimate. The second follows by factoring out the common profile \(f(\log q-a)\) at output \(q\). \markend
+
+\panel{The time group and conjugation intertwine exactly,
+\[
+     D_t I_s f=I_s(e^{-itx}f),\qquad
+     J I_s f=I_s(\overline{f(-\,\cdot\,)}).
+\]
+By (10)--(11) the completed profile limit carries precisely the representation on page 8. The limit in \(s\) comes before the real continuity test. There is no uniform estimate in (11) over all nearby rationals.}
+
+\newpage
+\heading{14}{Can finite prime registers suffice?}{A CONTROLLED APPROXIMATION BEFORE THE LIMIT}
+The laws above have countable support. We give finite truncations for the measurement and for normalized label transport. They matter because the observable for a label \(q\) includes a factor \(1/\sqrt{\mu_q}\), which can be enormous.
+
+\subh{A height bound on the tails}
+The naive height satisfies
+\[
+ \log\htn(Q_s)\le\sum_p(N_p^++N_p^-)\log p,\qquad
+ \E\log\htn(Q_s)\le 2s\sum_p\al_p\log p=O(s).
+\]
+Restrict \(I_s f\) to \(\htn(q)\le e^{s^2}\). The squared norm discarded is bounded by
+\[
+            c_s\norm f_\infty^2\Pr(\log\htn(Q_s)>s^2)=O_f(s^{-1/2}).
+\]
+This vanishes, so (11) still gives convergence for each fixed shift by the triangle inequality. The cut is inversion symmetric. Omitting \(q=1\) costs vanishing squared norm by (10) and the fact that a singleton has zero Lebesgue measure.
+
+\subh{An alternative using separate prime windows}
+To avoid a coupled height cut, for \(s\ge2\) keep primes \(p\le \ceil s\) and \(|v_p(q)|\le\ceil{s^2}\) there. The probability of any jump at a larger prime is bounded by \(2s\sum_{p>s}\al_p\), exponentially small for (9). The probability of violating the exponent bound at any retained prime is \(O(1/s)\) by the expected total number of jumps. Both errors still vanish after multiplication by \(c_s\).
+
+On this rectangle \(\log\htn(q)=O(s^3\log s)\) and the logarithm of the register dimension is \(O(s\log s)\). The heat amplitude before insertion of the profile factors into one vector at each prime, with a common scalar for all unused zeros.
+
+\panel{\topic{Locality check}The rectangle and the heat amplitudes before the profile are local in the prime exponents. Multiplication by \(f(\sum_p v_p(q)\log p)\) reads a common real frequency. Dividing by the source norm is another operation. The existence of a finite register does not turn either of those operations into a product of local ATG maps.}
+
+\newpage
+\heading{15}{Fluctuations in the arithmetic state}{RECOVERING THE REAL SUBSPACE WITH THE ORIGINAL CLOCK}
+Let \(n\) be the number of independent replicas and \(s=(\log\log n)^{1/4}\) for all sufficiently large \(n\). Use the rectangular truncation on page 14, denoting the resulting map by \(I_s^0\). For \(f\) continuous of compact support on the positive half-line define
+\[
+       Y_s(f)=\sum_{q>1}
+         \frac{(I_s^0 f)(q)w_q+
+                       \overline{(I_s^0 f)(q)}w_q^*}{\sqrt{\mu_q}} .
+\]
+Only the positive side of \(f\) is sampled. The expectation is zero. Distinct labels are orthogonal and the reverse weight is \(q^{-1}\). By (10),
+\[
+       \psi(Y_s(f)Y_s(g))\longrightarrow
+       \int_0^\infty\left(\overline f g+e^{-x} f\overline g\right)\dd x .
+                                                                    \tag{12}
+\]
+This expression is the inner product of the two real-linear extensions \(F(x)=f(x)\), \(F(-x)=e^{-x/2}\overline{f(x)}\) for \(x>0\).
+
+\subh{A norm bound and a joint limit}
+For a fixed list of tests let \(K\) bound their log supports. By (2), \(\mu_q^{-1/2}\le c_K^{-1/2}\sqrt{\htn(q)}\) on those supports. The size and height estimates of page 14 give \(\norm{Y_s(f)}\le\exp(O_f(s^3\log s))=n^{o(1)}\). In the product state take
+\[
+                W_n(f)=\left(e^{iY_s(f)/\sqrt n}\right)^{\otimes n}.
+\]
+For a fixed ordered product of these unitaries the expectation is the \(n\)-th power of its one-copy counterpart. The linear term vanishes. With \(Y_j=Y_s(f_j)\) the quadratic term is
+\[
+          -\frac{1}{2n}\sum_j\psi(Y_j^2)-\frac{1}{n}\sum_{j<k}\psi(Y_jY_k).
+\] The Taylor remainder after multiplication by \(n\) is \(O(n^{-1/2+o(1)})\). This proves the Weyl limit of [38, Eq.~(4)] with covariance (12).
+
+\panel{At every stage \(\sigma_t^\psi Y_s(f)=Y_s(e^{-itx}f)\). Thus the limiting graph, the continuous shift representation and the original modular parameter are realized together. The averaging scale \(s\) never replaces the state time \(t\).}
+
+\newpage
+\heading{16}{What is independent of the chosen rates?}{UNIVERSALITY WITHIN A CLASS OF LOCAL PROCESSES}
+The estimates give two different ways to see the distinguished character of page 7.
+
+\subh{A limit without conditioning on frequency}
+Let \(\omega_s(a)=\ip{h_s}{a h_s}\) on \(\Sh\). By (11), \(\omega_s(S_r)\to1\) for every rational \(r\). Density of finite linear combinations and the state norm bound give
+\[
+                        \omega_s\longrightarrow\epsilon
+                          \quad\text{weak-star on }\Sh.
+\]
+Furthermore \(\omega_s(2I-S_p-S_p^*)=\norm{S_p h_s-h_s}^2\to0\) and dominated convergence gives \(\omega_s(L_\al)\to0\). Every weak-star limit must therefore minimize (6). There is no unit vector in the original \(\HHh\) supported at the identity character.
+
+\subh{A limit resolving the entire orbit}
+After weighting by \(f(\log q)\) and \(\sqrt{c_s}\), the limiting scalar products instead resolve all real parameters on that orbit. For example
+\[
+    \lim_s\ip{I_s g}{S_r I_s f}
+       =\int_\R \overline{g(x+\log r)} f(x)\dd x.
+\]
+The same proof covers any finite word in the unitary shifts, modular group and conjugation, using (1) and (11).
+
+\subh{Changing the local rates}
+Every positive rate family with \(\sum_p\al_p(1+(\log p)^2)<\infty\) satisfies the hypotheses on pages 12--13. The constant \(\sigma^2\) changes but (10) removes it and the normalized matrix coefficients agree. For the rectangular schedule we used exponential tails. For slower tails the height truncation on page 14 still works and gives the norm bound of page 15 on compact log support.
+
+In particular \(\mu_p\), \(\mu_{1/p}=\mu_p/p\) and the geometric mean \(\mu_p/\sqrt p\) all lead to the same marked limit. Choosing a symmetric process therefore avoids a preferred prime without claiming a unique microscopic law.
+
+\panel{The uniqueness is conditional on the type of averaging and the positive lift. The state selects its measured probabilities. It does not require all experiments to use a symmetric convolution process, or all packets to have nonnegative coefficients.}
+
+\newpage
+\heading{17}{The remaining freedom in the phase}{CHANGING PACKETS WITH THE MARKS HELD FIXED}
+Let \(z\in\widehat G\) and \(C_z e_q=z(q)e_q\). The operator \(C_z\) commutes with \(D_t\) and \(J\). With \(S_r\) fixed, however,
+\[
+                S_r C_z=\overline{z(r)}\, C_z S_r .
+\]
+Thus \(C_z I_s f\) has exactly the same intrinsic profile inner products, time action and modular graph as \(I_s f\). In its coordinates the limiting shift is
+\[
+                  U_r^{(z)}=\overline{z(r)}V_{\log r}.             \tag{13}
+\]
+
+\subh{Proposition 8. Multiplicative phase classification}
+The shifted family (13) has a nonzero continuous vector if and only if \(z(q)=q^{i\lambda}\) for some \(\lambda\in\R\). In this case every vector is continuous.
+
+Indeed a continuous unit vector \(f\) for (13) satisfies
+\[
+ |z(r)-1|\le\norm{U_r^{(z)} f-f}+\norm{V_{\log r}f-f}.
+\]
+Thus \(z\) is continuous at one. It extends uniquely from the dense logarithmic subgroup to \(\R\), whose unitary characters are \(e^{i\lambda x}\). The converse is immediate. \markend
+
+Under the orbit representation the surviving phase changes \(r^{iu}\) to \(r^{i(u-\lambda)}\). This changes the reference point along the same orbit. Fixing \(\epsilon\) as the origin sets \(\lambda=0\). Without that reference a dilation scale remains.
+
+\subh{Testing the phase against a fixed product}
+For nonnegative \(f,g\) with positive translated overlap and compact log supports, (3) and (11) give
+\[
+   \liminf_s\ip{I_s g}{B_r I_s f}
+         \ \ge\ \frac{\ip{g}{V_{\log r}f}}{M_K\sqrt{AB}}>0
+\]
+for a band containing both supports. Simultaneously applying \(C_z\) to the two tests multiplies this reference amplitude by \(\overline{z(r)}\). A fixed product can therefore detect the phase if it is tested on the moving packets.
+
+\panel{The test uses a coherent comparison with an external marked operator held fixed. Joint moments of the rephased tests alone can agree by the state-preserving automorphism on page 4. These are different experiments.}
+
+\newpage
+\heading{18}{A local sign invisible on every fixed label}{FIXED LABELS AND GROWING TESTS}
+For \(s\ge1\) let \(m_s=\floor{s^{1/4}}\), put \(\chi(q)=(-1)^{v_3(q)}\), and define a diagonal unitary \(C_s\) by
+\[
+    C_s e_q=
+       \begin{cases}
+         e_q,& |v_3(q)|\le m_s,\\
+         \chi(q)e_q,&|v_3(q)|>m_s .
+       \end{cases}
+\]
+It is a reversible operation on a single prime register. It commutes with \(D_t,J\) and tends strongly to the identity on \(\ell^2(G)\), because it is eventually the identity on every finite set of labels. Thus \([C_s,B_r]\to0\) strongly at every fixed \(r\). The same holds for every fixed bounded operator on this span.
+
+\subh{Proposition 9. The moving limit still changes}
+For each \(f\in C_c(\R)\),
+\[
+                  \norm{(C_s-C_\chi)I_s f}\longrightarrow0 .
+\]
+To prove this, the valuation \(v_p(Q_s)\) at any fixed prime has maximum atom \(O_p(s^{-1/2})\), by the integral bound
+\[
+ \sup_j\Pr(v_p(Q_s)=j)\le\frac1{2\pi}\int_{-\pi}^\pi
+             e^{-2s\al_p(1-\cos u)}\dd u=O_p(s^{-1/2}).
+\]
+Use the quadratic lower bound for \(1-\cos u\) on this interval. The probability of \(|v_3|\le m_s\) is then \(O(s^{-1/4})\). Conditional on all exponents except at two, the event \(X_s\in[-K,K]\) permits only \(O_K(1)\) values of \(v_2\). Independence and the same atom bound give
+\[
+       \Pr(|v_3|\le m_s,\ |X_s|\le K)=O_K(s^{-3/4}).
+\]
+Multiplying by \(4c_s\norm f_\infty^2\) bounds the squared norm in the claim by \(O_f(s^{-1/4})\) for a band containing the support. \markend
+
+\panel{The limiting transport is therefore \(\chi(r)V_{\log r}\). Along \((9j+3)/(9j+2)\to1\) this tends strongly to \(-I\). The operation changes packet coefficients only. It is not an automorphism preserving the exact product at each finite scale. No such automorphism is asserted.}
+
+\newpage
+\heading{19}{A criterion that does fix the phase}{THE MARKED QUADRATIC FORM AT PROFILE SCALE}
+For any \(\eta\in\ell^2(G)\) with \(|\eta(q)|=h_s(q)\), the form in (6) satisfies
+\[
+   \ip{\eta}{L_\al\eta}
+      =\sum_p\al_p\sum_q|\eta(pq)-\eta(q)|^2
+      \ge\ip{h_s}{L_\al h_s}.
+\]
+Each term is minimized by equal phases at the two endpoints. Every \(h_s(q)>0\), since the total jump rate is finite and every finite word of prime jumps has positive probability. Equality forces constant phase on the connected label graph. Fixing the coefficient at one to be positive makes \(h_s\) the unique minimizer. The forms use actual polar marks with positive coefficients.
+
+\subh{Theorem 10. A local criterion for the untwisted limit}
+Let \(|\eta_s|=h_s\), \(I_s^\eta f(q)=\sqrt{c_s}\eta_s(q)f(\log q)\). These packets satisfy (11) in the sense of convergence to zero for every fixed \(r\) and compact continuous profile precisely when, for every \(K>0\),
+\[
+      c_s\sum_p\al_p\!\sum_{|\log q|\le K}
+                          |\eta_s(pq)-\eta_s(q)|^2\longrightarrow0. \tag{14}
+\]
+\topic{Proof}The squared difference for \(r\) is exactly
+\(c_s\sum_q |f(\log q)|^2|\eta_s(rq)-\eta_s(q)|^2\). In (14) each prime has strictly positive fixed weight. Termwise convergence gives the result for primes, then for inverses and products by telescoping on enlarged compact bands.
+
+Conversely choose a test equal to one on \([-K,K]\), obtaining convergence for each prime. The sum at each prime including the factor \(c_s\) is bounded independently of \(p,s\ge1\), by the uniform translated-interval estimate on page 12 applied to the two squared magnitudes. Summability of \(\al_p\) gives (14). \markend
+
+\panel{This tests a specific phase convention. Strong continuity alone would allow the time-origin shift on page 17. Exact minimization provides a canonical prescription, and (14) gives its transport test. ATG entry height and copy overhead impose neither minimization nor (14).}
+
+The quadratic form measures variation under the marked shifts. It is distinct from the calibrated ad\`elic Dirac energy. No identification with a physical Hamiltonian is used.
+
+\newpage
+\heading{20}{What the ATG locality test sees}{FIXED DYADIC COMPARISONS AND GROWING EXPERIMENTS}
+For fixed dyadic tensors \(X,Y\) at specified sites, [A, Definition 5.1] requires, at every accuracy rate \(c\in\Z_{>0}\) and overhead \(\epsilon>0\), restrictions of at most \(2^{\epsilon n}\) direct copies of \(Y^{\otimes n}\) for all sufficiently large \(n\). Their outputs \(T_n\) must satisfy
+\[
+         X^{\otimes n}=T_n+G_n+L_n,\qquad
+         (G_n)_i\in2^{cn}\Z,\qquad |(L_n)_i|\le2^{-cn}.
+\]
+One dyadic map acts at each site. Denominators and magnitudes of its entries are bounded by \(2^{O(n)}\).
+
+\subh{A free change on the coefficient register}
+The sign on page 18 is a local diagonal matrix with entries \(\pm1\) at three. On every finite exponent rectangle and every array it is its own inverse. For every tensor power of that fixed comparison take the tensor power of the sign, with one direct copy, both errors zero and entry height zero. For the sign on page 17, only the parity at three matters at every cutoff.
+
+To see the argument with strictly dyadic test arrays, truncate as on page 14. Round real and imaginary entries of the normalized packet to \(2^{-\ceil{s^3}}\Z\). Its dimension has logarithm \(O(s\log s)\) and the maximal entry is \(O_f(s^{1/4})\). The vector norm error tends to zero. The signed arrays can be defined by the exact local sign on these rounded arrays. This rounding is for the Hilbert space limit. It is not claimed as an exponentially accurate ATG approximation of the original real amplitudes.
+
+\subh{A frequency band can cost copies}
+At separate sites for two and three, use exponents \(j,k\in\{0,1\}\). The all-ones product array has rank one. Retaining \(2\le2^j3^k<4\) keeps exactly \(2\) and \(3\). The resulting matrix has ones off the diagonal and zeros on it. Its rank is two. By the two-site rank rate [33, p.~10] the cost is one additional bit per independent repetition, even with both errors.
+
+\panel{The heat process factors over primes. A common log-frequency measurement may couple them. We prove existence of the fluctuation limit and exact local equivalence of finite signed tests, without assuming free preparation of the whole experiment.}
+
+\newpage
+\heading{21}{A second way to recover the shift}{COMPRESSION TO PROFILES AND A SECOND POLAR DECOMPOSITION}
+Can the original height profiles still yield the plain shift by a different operation? Yes. Take the matrix elements of a fixed marked product on the profiles first, and then take their polar part. This does not produce a subrepresentation of the original rational permutations.
+
+\subh{Proposition 11. Positive compression}
+Let \(F_L f(q)=a_L(q)f(\log q)\) be the nonnegative-weight height embedding [39, p.~4], in natural-log units, or use \(I_s\) from page 13. In the height case
+\[
+ a_L(q)=\one_{\htn(q)\le L}\sqrt{\frac{\max(q,1/q)}{m_L}},
+ \quad m_L=\#\{q>1:\htn(q)\le L\}.
+\]
+For each fixed \(r\), every subsequential weak form limit
+\[
+  \ip{g}{T_r f}=\lim_L\ip{F_L g}{B_r F_L f}
+\]
+on compact continuous tests defines a contraction whose polar unitary is \(V_{\log r}\). The same conclusion holds with the heat packets in place of \(F_L\).
+
+\topic{Proof}Such limits exist along subsequences by separability, diagonal extraction and asymptotic isometry. The shifted argument is exact, so the positive scalar measures in the form are
+\[
+          \sum_q a_L(q)a_L(rq)b(r,q)\,\delta_{\log q}.
+\]
+Without \(b\), these converge to \(c_r(e^x)\,dx\) by [39, Eq.~(5)]. The density is strictly positive on each compact band, since the overlap there is a positive average of finitely many strictly positive continuous functions. For the heat packets the corresponding density without \(b\) is one by (11). With \(b\) inserted the measures are dominated by the unweighted ones and bounded below on each compact band by a positive multiple of them, by (3)--(4). Thus every limiting density \(h_r\) is strictly positive almost everywhere.
+
+This gives \(T_r=V_{\log r}M_{h_r}\) with positive multiplication factor, and hence the asserted polar unitary. The same extraction may be made for countably many \(r\). \markend
+
+\panel{At finite height one first takes the polar part and obtains exact permutations. Page 10 shows those permutations have zero continuous part in the height limit. Taking the profile limit before extracting the polar part gives a different operation. Its unitary is independent of the limiting positive attenuation.}
+
+\newpage
+\heading{22}{Consequences for the local net}{WHAT HAS BEEN CONSTRUCTED AND WHAT IS FORCED}
+On the orbit representation put \(P\xi(u)=e^{2\pi u}\xi(u)\) on its natural domain. Then
+\[
+    P^{i\log r/(2\pi)}=\pi_0(S_r),\qquad
+    \mathsf D_tP\mathsf D_{-t}=e^{-2\pi t}P .
+\]
+The first identity and density of the rational logarithms determine \(P\) uniquely among positive injective operators with these marked imaginary powers. A shift of origin \(u\mapsto u-\lambda\) multiplies \(P\) by \(e^{-2\pi\lambda}\). This distinction explains the continuous phase freedom on page 17.
+
+\subh{The half-sided inclusion}
+In the \(x\) representation, \(\delta^{it}=\mathsf D_t\) and \(\mathsf J\) have real standard subspace \(H=\operatorname{Fix}(\mathsf J\delta^{1/2})\), exactly the graph (12). For \(T(a)=e^{iaP}\) the strip argument of [38, pp.~10--12] gives \(T(a)H\subset H\) for \(a\ge0\). On the resulting bosonic fluctuation space put \(M_a=\alg(T(a)H)\), the algebra generated by the corresponding Weyl operators. Then
+\[
+     \Delta_{M_0}^{it} M_a \Delta_{M_0}^{-it}=M_{e^{-2\pi t}a}
+                 \subsetneq M_a\qquad(a>0,\ t<0).
+\]
+The vacuum is cyclic also for \(M_0\cap M_a'\) by [38]. This gives the same chiral local net with a new arithmetic realization of the shifts.
+
+\subh{What the data determine}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Input or requirement} & \textbf{Conclusion}\\
+\midrule
+Multiplication identities alone & Scalar rephasings are characters.\\
+Literal arrows and the state & Polar shifts with fixed phases and a distinguished dual identity.\\
+Orbit of that identity & A canonical continuous representation, singular with respect to the original one.\\
+Positive local heat preparation & A nonzero fluctuation realization with the marked phase.\\
+ATG comparison alone & Neither a required nonzero continuous part nor a unique preparation.\\
+\bottomrule
+\end{tabularx}
+
+This constructs one chiral order. It gives no count of spatial directions and no physical length unit or gravitational dynamics.
+
+\newpage
+\heading{23}{Two finite experiments}{ACTUAL COMPRESSION AND A TWO-PRIME HEAT KERNEL}
+\topic{An arrow product}Take \(q=3/2\), \(r=8/9\), so \(rq=4/3\). Integration in the original corner gives
+\[
+  \mu_q\simeq0.406628,\quad\mu_{rq}\simeq0.267387,\quad
+  \psi(P_qP_{rq})\simeq0.152101 .
+\]
+Thus the matrix element of \(B_r\) is about \(0.461277\). Its polar part sends \(e_{3/2}\) exactly to \(e_{4/3}\). Rephasing the input and output packets while keeping \(B_r\) fixed can change the measured phase of the same transition.
+
+\subh{A finite set of active primes}
+Run the walk using just two and three with the rates from the full state, \(\al_2\simeq0.284364\), \(\al_3\simeq0.075053\). The ratio \(\log 2/\log 3\) is irrational, so pages 12--13 apply on this subgroup for shifts generated by these primes. Normalize the packet on \(0\le x<\log 2\). Its limiting overlap with its translate is \((1-|\log r|/\log2)_+\). The figure shows the overlap at the indicated scales.
+
+\begin{center}
+\includegraphics[width=.93\linewidth]{heat.pdf}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(s\)& Scaled band mass & Overlap at \(3/2\) & Overlap at \(243/256\)\\
+\midrule
+1 & 0.917342 & 0.139796 & 0.000000\\
+16 & 0.695648 & 0.369326 & 0.106113\\
+64 & 0.694307 & 0.410229 & 0.518582\\
+256 & 0.693378 & 0.413812 & 0.806278\\
+1024 & 0.692951 & 0.413318 & 0.900056\\
+Limit & 0.693147 & 0.415037 & 0.924813\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The scaled mass is \(c_s\Pr(0\le X_s<\log2)\) with two-prime variance. Both ratios have odd valuation at three. The sign of page 17 negates both overlaps at every scale and leaves all masses fixed. Values are rounded. The smallest displayed overlap is positive.}
+
+\newpage
+\heading{24}{The remaining selection problem}{SCOPE, SOURCES AND REPRODUCIBILITY}
+\panel{\topic{Conclusion}Marked multiplication fixes the polar transport. Its identity character and modular orbit give a canonical nonzero continuous representation. Its realization by positive local heat amplitudes is an existence theorem. Nonzero continuous spectral mass in the original state or in every arithmetic limit does not follow.}
+
+The next question is whether a principle already present in the calibrated geometry can enforce (14) on the actual growing measurements. A test should distinguish the sign on page 18 while retaining a nonzero family of packets. Merely prescribing minimization of (6) would posit the missing selection rule. Any physical claim also needs an account of the observable cost of resolving a common frequency.
+
+\subh{Sources and dependencies}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}, Definition 5.1 and Lemma 5.2}. Page 20 uses the dyadic comparison with both errors and flattening monotonicity.
+
+\textbf{Adelic ATG} [19] \emph{Modular time and the adelic factor}, pp.~4--6, for the corner and measured arrow probabilities. [33] \emph{Tensor comparison and phase independence}, p.~10, for the two-site copy rate. [38] \emph{From arithmetic modular time to a local net}, pp.~7--14, for the fluctuation argument and half-sided inclusion. [39] \emph{Rational transport and real continuity}, pp.~4--7 and 13--19, for height estimates, the continuous projection and phase obstructions.
+
+\textbf{Standard results} We use polar decomposition, the spectral theorem for commuting unitaries, Stone's theorem, the Stone--von Neumann theorem for regular Weyl pairs and Fourier inversion. For the standard pair and the modular inclusion theorem see \href{https://arxiv.org/abs/1004.0616}{Longo--Witten, \S2} and \href{https://arxiv.org/abs/math/0412061}{Araki--Zsid\'o, Theorem 2.1}. The local limit and transport estimates are proved on pages 12--13.}
+
+\subh{Run the finite tests}
+Open \texttt{marking.html} locally or use Python 3.10 or later.
+{\small\begin{verbatim}
+python3 marking.py product 8/9 3/2
+python3 marking.py table
+python3 marking.py table --u -8 --v 5
+python3 check_marking.py
+\end{verbatim}}
+The calculator truncates the real source integral and the Poisson sums. The checks cover finite calculations. They do not certify the analytic results, which have not been independently peer reviewed.
+\end{document}
