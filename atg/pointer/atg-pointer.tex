@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Which pointer records certify coherence?},pdfsubject={Reversible arithmetic controls and the largest readable identity branch}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}POINTERS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Which pointer records certify coherence?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\bto}{\bar\otimes}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\renewcommand{\AA}{\mathcal A}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\op}{\operatorname}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\pp}{P_{\rm ptr}}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\heading{01}{Which pointer records certify coherence?}{NOTE 48 \quad / \quad ADELIC ATG}
+A phase average at a prime can transmit a positive fraction of the calibrated field. If we keep the entire reversible preparation, can we identify the runs on which it transmitted the input exactly?
+
+\panel{\topic{Answer}A specified reversible operation preserving the faithful product state determines a largest pointer projection that certifies the identity. One marked arrow suffices to define it. For an arithmetic pointer the projection is a position event. Its probability can be zero even when the identity weight of the channel is close to one.}
+
+\subh{Three realizations of the same quarter}
+At the prime two, the following reversible sign operations have exactly the same action after the pointer is forgotten. They fix all positions and preserve both the trace and modular time. All three have identity weight \(1/4\) as channels.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+ & \multicolumn{2}{c@{}}{Best certified probability}\\
+\cmidrule(l){2-3}
+Pointer rule & Full pointer & Finite digits\\
+\midrule
+Reserve one two-bit word for the identity & \(1/4\) & \(1/4\)\\
+Use fresh biased signs at successive valuations & \(0\) & \(0\)\\
+Reveal the first negative sign progressively & \(1/4\) & \(0\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The second row allows every effect in the arithmetic type \(\mathrm{II}_1\) factor. The last row has the same law of the entire sign sequence as the first. Every individual sign in either of these two rows needs only finitely many digits.
+
+\topic{A positive route}If each occurrence of the prime arrow acts by one and the same unitary in the pointer algebra, spectral calculus recovers the entire weight. A comparison on two records with a shared pointer detects exactly this condition.
+
+{\small\color{teal}Pages 2--5 construct the projection. Pages 6--8 relate it to a single unitary and a shared record. Pages 9--15 give the three examples and the replica test. Pages 16--20 treat finite verification, joint primes and the scope of the conclusions.}
+
+\newpage
+\heading{02}{The experiment and the accessible algebra}{WHAT IS KEPT WHEN THE COUPLING IS REVERSED}
+Write \(L_j=\op{lcm}(1,\ldots,j)\), \(\F=\prod_\ell\Z_\ell\). In the rational adèles take the window, projection and measured algebra of [19, 20],
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\lfloor e^u\rfloor}\F\},\quad
+ e=\one_W,\quad R=e(L^\infty(\A)\rtimes\Q^\times)e.
+\]
+The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient against normalized \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\) respectively. For a positive rational \(q\) let \(w_q=eU_qe\) be the compressed dilation and \(W_q=w_q\otimes w_{1/q}\). On two records put
+\[
+ \D=L^\infty(W^2),\qquad V=W_p,\quad
+ \Bp=W^*(\D,V),\qquad \om=(\psi\otimes\tau)|_{\Bp}.
+\]
+On this algebra \(\sigma_t^\om(V)=p^{-it}V\). The two depths move by \((-\log p,\log p)\). Each orbit is a finite chain, and every length occurs on positive measure [47, p.~5]. Positions are the full diagonal on each chain. In particular \(\D\) is maximal abelian and \(V^k=W_{p^k}\) for \(k\ge1\).
+
+\subh{The channel}
+Use a fixed symmetric phase law \(\mu\) at \(p\). The operation \(T\) fixes positions, multiplying each graph coefficient of exponent \(k\) by \(m_k=\int z^k\dd\mu(z)\). By [46, 47],
+\[
+ a=\mu(\{1\})=\max\{b:T-b\,\id\text{ is completely positive}\}.       \tag{1}
+\]
+Indeed, the identity atom supplies this branch. The equal superposition return on length \(n\) bounds every \(b\) from above and tends to \(a\).
+
+\panel{\topic{A realization}Let \((\AA,\st)\) be a pointer von Neumann algebra with faithful normal state. The normal automorphism \(\alpha\) of \(\Bp\bto\AA\) pulls output observables back to input. Assume it preserves \(\rho=\om\otimes\st\) and
+\[
+     T(X)=\E\alpha(X\otimes1),\qquad \E=\id\bto\st .                \tag{2}
+\]
+We keep the pointer output. A readout may use any effect \(0\le F\le1\) in \(\AA\). Applying the inverse to the whole system would undo the experiment. Here we seek a record of what happened during it.}
+
+\newpage
+\heading{03}{Recovering the pointer action on one arrow}{A CONSEQUENCE OF FAITHFULNESS AND MODULAR TIME}
+Use the inverse \(\beta=\alpha^{-1}\) to express the input mark on the output records. Suppress tensor identities where clear. The branch read by a pointer effect \(F\) is
+\[
+ S_F(X)=\E\alpha(X\otimes F).
+\]
+It is normal and completely positive, as is \(T-S_F\). We call a branch uniform and exact when \(S_F(X)=bX\) for every \(X\in\Bp\).
+
+\panel{\topic{Lemma 1}Both directions fix the data positions pointwise. For every pointer effect \(F\),
+\[
+        S_F(1)=\st(F)1,\qquad S_F(f)=\st(F)f\quad(f\in\D).
+\]
+Write \(r=VV^*\) and \(s=V^*V\). The relative coefficient
+\[
+       C=\beta(V)V^*\in(\D r)\bto\AA_\st,\qquad
+       CC^*=C^*C=r,\qquad \beta(V)=CV                              \tag{3}
+\]
+is a unitary on the range. Here \(\AA_\st\) is the fixed algebra of the pointer modular group.}
+
+\topic{Proof}For \(f\in\D\), apply \(\E\) to the squared modulus of \(\alpha(f)-f\). The result is zero by (2) on \(f,f^*,f^*f\). Faithfulness forces \(\alpha(f)=f\).
+
+Now \(\alpha(1\otimes F)\) commutes with \(\D\), so \(S_F(1)\in\D\). For every \(f\in\D\),
+\[
+ \om(f S_F(1))=\rho(\alpha(f\otimes F))=\om(f)\st(F).
+\]
+This proves the first two formulas. Both \(V\) and \(\beta(V)\) implement the same partial transformation of positions, since \(\beta\) fixes all positions. Thus \(C\) commutes with \(\D\) and has both supports \(r\).
+
+State preservation intertwines the modular actions. The eigenvalues of \(\beta(V)\) and \(V^*\) cancel, and the data modular group fixes \(\D\) pointwise. Hence \(C\) takes values in \(\AA_\st\). \markend
+
+\topic{Where reversibility enters}The inverse places \(C\) on the same side as the measured bit. Reading a projection of the input pointer after a nontrivial pointer relabelling can give a different answer.
+
+\newpage
+\heading{04}{The largest exact pointer event}{A PROJECTION DETERMINED BY THE REVERSIBLE OPERATION}
+Average the coefficient on the range of the marked arrow. Define
+\[
+ K=\frac{(\om\bto\id)(C)}{\om(r)},\qquad
+ G=1-\re K,\qquad \pp=\one_{\{0\}}(G).                              \tag{4}
+\]
+The contraction \(K\) lies in \(\AA_\st\), so \(0\le G\le2\). The projection selects precisely the common fixed vectors of the range coefficients in (3).
+
+\panel{\topic{Theorem 2}For every pointer effect \(F\),
+\[
+    S_F=\st(F)\,\id\quad\Longleftrightarrow\quad 0\le F\le\pp .
+\]
+Consequently the largest success probability in this implementation is
+\[
+          b_{\rm ptr}=\st(\pp)\le a .
+\]
+This includes randomized decisions based on the full pointer output.}
+
+\topic{Proof}Put \(d=\beta(V)-V=(C-r)V\). Then \(dd^*=2r-C-C^*\). By (3), \(d\) is a modular eigenoperator of frequency \(p^{-it}\). The modular state identity gives
+\[
+ \rho(d^* Fd)=p\,\rho(Fdd^*)=2\om(s)\st(FG),                      \tag{5}
+\]
+since \(\om(s)=p\om(r)\). Equivalently, expand inside \(\E\alpha\) to get
+\[
+ \E\alpha(d^*Fd)=2\st(F)s-V^*S_F(V)-S_F(V)^*V .
+\]
+Thus an exact branch forces (5) to vanish. Because \(G\) is in the centralizer, \(\st(FG)=\st(G^{1/2}FG^{1/2})\). Faithfulness gives \(F\le\pp\).
+
+Conversely \(F\le\pp\) gives \(F^{1/2}d=0\) by (5). Applying \(\E\alpha\) to \(Fd=0\) yields \(S_F(V)=\st(F)V\). For \(\st(F)>0\), the normalized unital map fixes \(\D,V\) and hence \(s,r\). Equality in both Schwarz inequalities puts these generators in its multiplicative domain. Normality gives the identity. The zero case is immediate. Use (1) for the upper bound. \markend
+
+\newpage
+\heading{05}{An event on the original arithmetic record}{THE POINTER CENTRALIZER AND THE MEANING OF INVARIANCE}
+Take \((\AA,\st)=(R,\psi)\). The arithmetic centralizer is \(L^\infty(W)\). Indeed a coefficient on a moving rational graph has modular factor \(q^{-it}\), equal to one for every \(t\) only when \(q=1\). The Fourier expansion in the trace space separates these graphs [19, 20].
+
+Consequently \(C\) in (3) is a scalar phase \(c(x,t)\) with \(x\) a range position of the data and \(t\) a pointer position. Use the law \(\lambda\) of the data conditioned on \(r\) under \(\om\). Up to null sets,
+\[
+ K(t)=\int c(x,t)\dd\lambda(x),\qquad
+ G(t)=\tfrac12\int|1-c(x,t)|^2\dd\lambda(x).
+\]
+\panel{\topic{Corollary 3}The largest exact pointer event is
+\[
+   \pp(t)=\one\{c(x,t)=1\text{ for }\lambda\text{-almost every }x\}.   \tag{6}
+\]
+In particular the full factor gives no improvement over all measurable pointer positions for an exact uniform identity outcome.}
+
+\topic{Intrinsic to the specified records}The projection is the intersection of the fixed spaces in the sense of (6). For general \(\AA\), the equivalent test on a pointer projection \(Q\) is
+\[
+             C(r\otimes Q)=r\otimes Q .
+\]
+Indeed the slice of \((C-r)^*(C-r)\) normalized by \(\om(r)\) is \(2G\). The slice is faithful on positive elements. Compression by \(Q\) gives the equivalence, and unitarity makes the subspace reducing. This proof also shows that the kernel is unchanged on replacing the averaging measure by any equivalent measure.
+
+A state-preserving change of pointer coordinates carries the projection along with it. The subspace is fixed by the relative arrow actions. Its projection is fixed by pointer modular time.
+
+\topic{Without joint state preservation}Retain (2), faithfulness and reversibility alone. Positions still lift, and \(C\) still lies in \((\D r)\bto\AA\). For \(S_F=b\,\id\) one must now check \emph{both} \(S_F(1)=b1\) and \(F\le\pp\) defined by (4). They suffice. Indeed, given the first equality, the expansion on page 4 holds with \(b\) replacing \(\st(F)\). Faithfulness makes its vanishing equivalent to \(F^{1/2}d=0\), exactly the second check by the slice argument. Then \(Fd=0\) gives \(S_F(V)=bV\) as before. The centralizer conclusion used joint modular invariance.
+
+\newpage
+\heading{06}{When the pointer starts in a vector state}{A SINGLE UNITARY AND A RESTRICTED MEASUREMENT ALGEBRA}
+The register model of [47] need not start with a faithful state. Here is the corresponding test directly in that model. A unitary \(U\) and a unit vector \(\xi\) give the pointer states \(\xi_j=U^j\xi\) for the controlled labels \(j\in\Z\). Assume every pair of these labels can be tested, as in a regular group register. Let \(\AA\subseteq B(\HH)\) be the available algebra of effects. Put
+\[
+ \KK=\overline{\op{span}}\{\xi_j:j\in\Z\},\quad
+ L=\overline{\op{span}}\{\xi_j-\xi_k:j,k\in\Z\},\quad
+ Q=\op{proj}\big((\AA' L)^\perp\big).
+\]
+
+\panel{\topic{Proposition 4}The largest accessible exact event is \(Q\in\AA\). Its weight is
+\[
+ \norm{Q\xi}^2\le \norm{P\xi}^2=a,\qquad P=\one_{\{1\}}(U).
+\]
+Equality holds exactly when \(QP\xi=P\xi\). If \(U\in\AA\), equality is automatic. If \(U\) normalizes \(\AA\), then \(UQU^*=Q\).}
+
+\topic{Proof}An effect \(F\) succeeds uniformly and exactly when all entries of the Gram matrix of \(F^{1/2}\xi_j\) are the same constant. By taking squared differences this says \(F^{1/2}L=0\). Since it commutes with \(\AA'\), it kills \(\AA' L\). The latter span closes to a reducing subspace for \(\AA'\), so \(Q\in\AA\) by the bicommutant theorem. The condition is precisely \(F\le Q\).
+
+Orthogonality to all differences inside \(\KK\) means that the scalar overlaps with \(\xi_j\) are constant in \(j\). Cyclicity on \(\KK\) makes this equivalent to being fixed by \(U\). Hence \(Q\xi=QP\xi\). If \(U\in\AA\), the effect \(P\) itself is available. Finally a normalizer preserves \(\AA' L\) as a subspace because \(UL=L\). \markend
+
+\topic{What can go wrong}The orbit of a preparation determines a unitary on its cyclic Hilbert space. It does not put that unitary in the laboratory algebra. On page 11 even a shift preserving the classical measurement algebra exhibits this difference.
+
+\newpage
+\heading{07}{One common step recovers the whole weight}{WHEN THE ARITHMETIC REALIZATION SUPPLIES THE UNITARY}
+Return to the faithful experiment (2). A simple test of the reversible action is whether there is a single \(U\) with
+\[
+                     \beta(V)=V\otimes U .                         \tag{7}
+\]
+This compares all occurrences of one marked arrow. It is stronger than equality of their averaged coefficients.
+
+\panel{\topic{Theorem 5}Under (7) the unitary is unique, lies in \(\AA_\st\) and is exactly \(K\). Its spectral distribution under \(\st\) is the phase law \(\mu\). Thus
+\[
+              \pp=\one_{\{1\}}(U),\qquad b_{\rm ptr}=a .
+\]
+No hypothesis about a gap around one or a price bound is needed.}
+
+\topic{Proof}Equation (3) gives \(C=r\otimes U\), hence unitarity on the nonzero range gives unitarity of \(U\). Slicing gives \(U=K\). To identify its moments, write \(X=V^k\) with \(k\ge1\). Product state preservation yields
+\[
+ \rho(\beta(X)^* X)=\rho(X^*\alpha(X))
+        =m_k\,\om(X^*X).
+\]
+The left side is \(\st(U^{-k})\om(X^*X)\). There are chains of every length, so the second factor is positive. The moments are real by symmetry. Uniqueness of the Fourier coefficients of a probability measure gives the claim, and (4) gives its projection. \markend
+
+\subh{A controlled power on actual positions}
+The valuation \(j=v_p(y_{1,p})\) of the first arm increases by one on \(V\). For any \(U\in\AA_\st\) the strong sum
+\[
+         D=\sum_{j\ge0}\one_{\{v_p(y_{1,p})=j\}}\otimes U^j
+\]
+is a unitary in the product centralizer. The null set \(y_{1,p}=0\) is immaterial. The choice \(\beta=\Ad D\) has (7). If its law is symmetric then \(\alpha=\Ad D^*\) realizes (2) for that law.
+
+This is the positive case of the question. When powers of one internal unitary are already part of the reversible construction, the full identity projection follows from that structure alone.
+
+\newpage
+\heading{08}{A comparison on two uses of one pointer}{AN EXACT TEST FOR THE COMMON STEP}
+The scalar
+\[
+                         J=\st(K^*K)
+\]
+always lies between zero and one. Put \(\lambda(f)=\om(rf)/\om(r)\) on range positions. Expanding a square gives
+\[
+ 1-J=(\lambda\bto\st)\big((C-r\otimes K)^*(C-r\otimes K)\big).
+                                                                    \tag{8}
+\]
+\panel{\topic{Proposition 6}Equality \(J=1\) is equivalent to (7). For an arithmetic pointer it can be tested by comparing two independent data positions with the \emph{same} pointer position,
+\[
+ J=\iiint\overline{c(x,t)}\,c(x',t)\dd\lambda(x)\dd\lambda(x')\dd\st(t).
+\]
+Using independent pointers instead gives \(|m_1|^2\).}
+
+\topic{Proof}The square in (8) vanishes exactly when \(C=r\otimes K\), by faithfulness. Equation (3) then gives (7). The integral follows from (6). The independent average uses \(\st(K)=\overline{m_1}\), by the \(k=1\) correlation on page 7 applied to \(CV\) and the modular state identity. \markend
+
+\subh{Realizing the comparison}
+For the arithmetic pointer the coefficients \(c(x,t)\) are scalar. On each finite chain at fixed \(t\), start a diagonal function at one and multiply successively by the edge phases. The resulting measurable unitary \(D_t\) satisfies \(\beta(X)(t)=D_t X D_t^*\) on the embedded data, because the two maps agree on positions and \(V\).
+
+Use the same \(t\) in both conjugations on two data records. The relative coefficient of the two edges with one phase conjugated is \(\overline{c(x,t)}c(x',t)\). This prescription is independent of the initial scalar on each chain. It uses the data action of the inverse, with the output pointer coordinate held fixed.
+
+\topic{Scope}A fresh use can reset the pointer. Permutation symmetry or consistency of such uses does not specify this comparison. The equality in (8) can be proved from a circuit. An estimate close to one gives a mean square estimate, with no automatic conclusion about an exact kernel.
+
+\newpage
+\heading{09}{Reversible signs at the prime two}{THE ORIGINAL CORNER AS BOTH DATA AND POINTER}
+We now construct the examples on page 1. Use a third copy of \((R,\psi)\) as the pointer. In its position record \((e^{-u_a},y_a)\) let
+\[
+              t=2^{-\lfloor u_a/\log 2\rfloor} y_{a,2}\in\Z_2 .
+\]
+Conditionally on the depth, \(t\) has Haar probability. Indeed the exponent of two in \(L_{\lfloor e^{u_a}\rfloor}\) is \(\lfloor u_a/\log 2\rfloor\). Thus \(t\) has independent fair binary digits under either reference state. Equivalently one may work in the first shell \(0\le u_a<\log2\), where \(t=y_{a,2}\).
+
+\subh{The same circuit form in all examples}
+Put \(j=v_2(y_{1,2})\) on the first data arm. For signs \(s_j(t)\in\{1,-1\}\) use
+\[
+ D=\sum_{j\ge0}\one_{\{v_2(y_{1,2})=j\}}\otimes s_j(t),\qquad
+                     \alpha=\beta=\Ad D .                         \tag{9}
+\]
+This self-adjoint unitary lies in the position algebra of the three original records. Its conjugation fixes every position, preserves every product of trace and arithmetic states and commutes with each separate modular group. It restricts to the algebra in (2). It leaves rational graph supports unchanged.
+
+For \(k=v_2(q)\), on the source of \(W_q\) the two signs are \(s_j,s_{j+k}\). Suppose
+\[
+       \EE(s_i s_j)=a\quad(i\ne j),\qquad a=1/4 .                  \tag{10}
+\]
+After forgetting the pointer, every stationary graph is multiplied by one for \(k=0\) and by \(a\) otherwise. This is the law \(a\delta_1+(1-a)U_{\T}\) at two, with \(U_{\T}\) uniform and the other primes fixed at one.
+
+\panel{\topic{Arithmetic comparison}At fixed finite valuations the controls below are local sign tables at two. They and their inverses have entry height zero when the local indices share that site. The averaged map on the marked tables of [45] and its inverse have heights at most \(2n\) on power \(n\). We do not assign this price to preparing the reference state or to testing an infinite list of levels.}
+
+\newpage
+\heading{10}{The identity event can disappear}{SAME CHANNEL, SAME POINTS, SAME MODULAR CLOCKS}
+The range coefficient on a \(W_2\) edge starting at valuation \(j\) is \(s_{j+1}s_j\). Precisely \(j\ge1\) can occur with positive measure. The forward move requires first depth at least \(\log2\). For any such \(j\) take this depth in \((\log2,\log3)\) and the second in \((0,\log(3/2))\), with the second finite coordinate divisible by four. Thus (6) becomes
+\[
+               \pp=\one\{s_1=s_2=s_3=\cdots\}.                    \tag{11}
+\]
+Using all these edges is essential. The valuation zero has no outgoing \(W_2\) edge.
+
+\subh{Visible choice}
+Set \(s_0=1\). If the first two pointer digits are \(00\), put \(s_j=1\) for every \(j\). Otherwise use digit \(j+2\) as an independent fair sign for \(j\ge1\). Distinct signs have product mean \(1/4\), also when one index is zero. In the fair branch the probability of an infinite constant sequence is zero. Hence (11) is the original two-bit event up to null sets.
+
+\subh{Hidden choice}
+Partition the digits into independent pairs indexed by \(j\ge0\). Let \(\eta_j=-1\) on \(00\) and \(+1\) otherwise. Put \(s_j=\eta_0\eta_j\), so \(s_0=1\). For \(i\ne j\),
+\[
+        \EE(s_i s_j)=\EE(\eta_i\eta_j)=(3/4-1/4)^2=1/4 .
+\]
+Equation (11) requires infinitely many independent biased signs to agree. Its probability is zero.
+
+\panel{\topic{Theorem 7}The two involutions (9) give identical channels on all stationary graphs, with \(a=1/4\) and no other phase atom. Their largest readable identity probabilities are \(1/4\) and zero. In the latter case even general quantum effects in the full arithmetic pointer factor cannot select a positive exact identity branch.}
+
+The construction also gives a continuum of intermediate values. An independent selector can choose the visible rule with probability \(w\), giving \(b_{\rm ptr}=w/4\). A dyadic \(w\) needs only finitely many extra digits.
+
+\newpage
+\heading{11}{Looking inside the hidden choice}{THE CYCLIC FIXED VECTOR AND THE FINITE CHAINS}
+In a probability representation of the hidden signs, extend \((\eta_j)\) to an independent two-sided sequence. Let \(B\) be the unitary shift \(B\eta_j=\eta_{j+1}\) and \(M\) multiplication by \(\eta_0\). The single unitary \(U=MBM\) satisfies
+\[
+              U^j 1=\eta_0\eta_j,\qquad
+              P1=\tfrac12\eta_0,\qquad \norm{P1}^2=1/4 .
+\]
+Indeed the shift fixes just the constants. Cylinder functions with separated coordinates are independent, which gives mixing by density. Conjugate the projection onto constants by \(M\).
+
+Here \(U\) normalizes the classical algebra of multiplication operators. Its rank-one fixed projection is outside that diffuse algebra. An effect supported where every \(U^j1\) agrees vanishes by (11). The invariant direction has positive overlap with the input and no corresponding position outcome. The stronger conclusion for the full factor follows directly from Theorem 7.
+
+\subh{Allowing the detector to know the chain}
+Even a joint output effect commuting with all data observables cannot give a positive uniform identity probability in the hidden example. Such an effect belongs to \(Z(\Bp)\bto\AA\) and may depend on the whole chain, including its length and starting point.
+
+\panel{\topic{Proposition 8}On a fixed chain of length \(n\), the best exact probability in the hidden realization, allowing the chain to be known, is
+\[
+                     h_n=(3/4)^n+(1/4)^n.                         \tag{12}
+\]
+The corresponding probability in the visible realization on a chain of length \(n\ge2\) is \(1/4+(3/4)2^{1-n}\).}
+
+\topic{Proof}On a chain the unitary in (9) has diagonal entries \(s_i\) for consecutive valuations. For a pointer effect \(F\) the accepted coefficient on the \(i,j\) matrix unit is \(\st(s_i F s_j)\). Equality to a common probability for all entries implies \(\st((s_i-s_j)F(s_i-s_j))=0\). Faithfulness forces support on agreement of all signs. That event itself works. Counting constant strings gives (12) and the visible formula. The argument applies fiberwise since matrix units can be localized by arbitrary central indicators. Every length occurs and \(h_n\to0\). \markend
+
+\topic{A finite distinction}Use the same pointer at steps \(1\to2\) and \(3\to4\) on two records. The product of their coefficients has mean \(\EE(s_1s_2s_3s_4)\). The visible rule gives \(1/4\) from the skip word. The hidden one gives \((1/2)^4=1/16\) by independence. Fresh pointers give \(1/16\) in both. This distinguishes the two specified devices.
+
+\newpage
+\heading{12}{The same operation at every replica count}{INDEPENDENT POINTERS AND SIMULTANEOUS MODULAR AVERAGING}
+The two realizations already define the same one-arm channel \(A\) on \(R\). On the single graph \(w_q\), (9) gives
+\[
+ A(fw_q)=c(q)fw_q,\qquad
+ c(q)=\begin{cases}1&v_2(q)=0,\\ a&v_2(q)\ne0.\end{cases}
+\]
+Use one fresh pointer on each arm. Optionally include the common stationary expectation \(E_m\) on \(m\) arms, as in [44, 45]. It retains precisely the tuples with \(\prod_i q_i=1\).
+
+\panel{\topic{Proposition 9}The operations
+\[
+       T_m=E_m\circ A^{\bto m}
+\]
+are identical for the two choices at every \(m\). They commute with permutations and satisfy \(T_{m+1}(X\otimes1)=T_m(X)\otimes1\). On the stationary pair the identity weight is \(a^2\). The best two-pointer probability on its prime algebra is \(a^2\) for the visible construction and zero for the hidden one.}
+
+\topic{Proof}The graph coefficient is \(\one_{\{\prod q_i=1\}}\prod_i c(q_i)\). This proves equality and consistency. For \(W_q\) the multiplier is \(c(q)^2\), giving the asserted atom. On a chain of length \(n\), each arm visits \(n\) distinct valuations. In the hidden case the products of the signs, after cancelling one common sign, are independent with plus probability \(r'=(3/4)^2+(1/4)^2\). The bound \((r')^n+(1-r')^n\) tends to zero. The visible case accepts when both pointers choose \(00\), attaining (1). The common average acts trivially on these stationary tests. \markend
+
+\subh{Above half transmission}
+Use \(\Pr(\eta_j=+1)=r_0=1-2^{-h}\) and visible skip probability \(a=(2r_0-1)^2\), for integer \(h\ge2\). The signs and selector still use finite binary words per level. At \(h=4\), \(a=49/64\) and \(a^2=2401/4096>1/2\). The hidden event remains null. As \(h\) increases even the pair weight tends to one.
+
+\topic{Two experiments}Pages 9--11 act on one arm of an already stationary pair, giving weight \(a\). Replicating the same one-arm device independently gives weight \(a^2\) on a pair. The equality across realizations holds in both experiments.
+
+\newpage
+\heading{13}{One bit can require unbounded precision}{EXACT ACCEPTANCE AND CONDITIONAL EXPECTATION}
+For a pointer position event \(P=\pp\), let \(\D_m\) report the first \(m\) digits of the Haar coordinate \(t\) of page 9. Use the convention that the first digit is the coefficient of \(2^0\). A cylinder specifies a finite initial word. Suppose \(P\) depends on \(t\) alone.
+
+\panel{\topic{Proposition 10}The largest exact outcome available at depth \(m\) is
+\[
+       P_m=\one_{\{1\}}\big(\EE[P\mid\D_m]\big).                   \tag{13}
+\]
+The \(P_m\) increase to the union of all cylinders contained in \(P\) up to null sets. Its probability is the supremum of exact success probabilities for finite digit decisions, including procedures with no fixed upper bound on the number of digits read before success.}
+
+\topic{Proof}A positive acceptance weight on a cylinder is exact only if the whole cylinder belongs to \(P\) almost surely, by Theorem 2. This is exactly the test in (13). Every finite report occurs on a finite word. The set of words is countable, and an independent randomization of acceptance cannot enlarge their union. Conversely accept at the first level at which the test succeeds. The supremum can also be approached by truncating this rule. \markend
+
+For the last assertion the procedure may never accept on some runs. These are existence statements about measurable sets. Computing the conditional probabilities exactly can require information about the rule at all later levels.
+
+\subh{An approximation that always works}
+Conditional probabilities approach \(P\) almost surely and in \(L^1\). For example, reporting success when \(\EE[P\mid\D_m]>1/2\) makes the total misclassification probability tend to zero. These thresholds need not certify any run with certainty.
+
+Including the pointer depth and independent coordinates does not help in the examples here. Conditional on them the unused digits of \(t\) remain fair. Even an adaptive request for digit indices reads a finite subset before any finite report. Each such cylinder is a union of initial words.
+
+\topic{Three levels of access}An event in the completed position algebra, a finite output bit and a decision after finitely many digits describe different capabilities.
+
+\newpage
+\heading{14}{Identical sign laws with different records}{AN EXACT DYADIC CONSTRUCTION}
+The visible rule of page 10 has \(s_0=1\) and the following law on positive indices. With probability \(1/4\) every sign is positive. Otherwise all are independent fair signs. We realize this same law using another finite rule for each individual sign.
+
+Start with \(F_0=\Z_2\). At stage \(n\ge1\) take all length \(n+2\) words still in \(F_{n-1}\). Remove exactly three of their cylinders to make \(F_n\). Ensure that every finite word is eventually touched by some removal.
+
+\subh{A rule for choosing the three}
+List words in order of length and then lexicographically, starting with the empty word. Word \(w_n\) is the binary expansion of \(n\) with its leading one deleted. If the cylinder of \(w_n\) is still entirely present, take its first descendant of length \(n+2\) as one removal. Fill any remaining places with distinct available words.
+
+This always works. Counting words and setting \(F_\infty=\bigcap_n F_n\) gives
+\[
+ \Pr(F_n)=1-\sum_{k=1}^n 3\,2^{-(k+2)}
+            =\tfrac14+\tfrac34\,2^{-n},\qquad
+          \Pr(F_\infty)=1/4 .                                     \tag{14}
+\]
+There are \(2^n+3\) words left at level \(n+2\). Every cylinder loses positive measure by the time its word is considered, or has already lost it.
+
+\panel{\topic{Theorem 11}There is a reversible realization (9) with the entire sign law of the visible rule and the same bound of \(j+2\) digits to compute \(s_j\), yet
+\[
+                  \st(\pp)=1/4,\qquad P_m=0\quad\text{for every }m .
+\]}
+
+\topic{Proof}On \(F_\infty\) all signs are positive. If the first removal occurs at \(n\), use positive signs up to \(n-1\), a negative sign at \(n\), then digit \(j+2\) as a fair sign for \(j>n\). Removal at \(n\) has probability \((3/4)2^{-n}\) and leaves the subsequent digits independent and fair. This is exactly the first negative sign law of the visible rule, including the tail. Thus (10) holds and (11) equals \(F_\infty\) almost surely. Use (13). \markend
+
+\newpage
+\heading{15}{What six digits can establish}{THE SAME CANDIDATE COUNT WITH DIFFERENT CERTIFICATES}
+Read \(s_1,\ldots,s_4\) by the first six pointer digits. There are 64 equally likely words. In each realization 19 words give four positive signs. The three words removed per stage in the progressive construction are chosen as on page 14, with the remaining choices specified in the accompanying calculator.
+
+\begin{center}
+\includegraphics[width=\linewidth]{curves.pdf}
+\end{center}
+
+Each row begins with the indicated two digits. The columns run from \(0000\) to \(1111\) in the order read. In the first grid all 16 words beginning with \(00\) certify the identity. In the second every candidate still contains inputs that will be rejected at a later stage.
+
+\subh{An explicit error rate}
+In the progressive rule, accepting \(F_n\) on the first \(n+2\) digits gives
+\[
+ \Pr(F_n\setminus F_\infty)=\frac3{2^{n+2}},\qquad
+       \Pr(F_\infty^{\,c}\mid F_n)=\frac3{2^n+3}.                  \tag{15}
+\]
+Thus for four signs the conditional error is \(3/19\). For twelve signs it is \(3/4099\). A finite decision can achieve any positive tolerance in this realization.
+
+\panel{\topic{What is identified}Even the full joint law of the scalar control signs, and hence of their relative edge phases, can miss the location of the flag in the residue filtration. An exact bit in the von Neumann algebra survives the recoding. Its accessibility at finite precision changes.}
+
+\newpage
+\heading{16}{A change beyond any finite valuation cutoff}{EXACT AGREEMENT ON THE CONTROLLED SLOTS}
+Can one verify the visible rule by inspecting a long initial segment of the reversible operation itself? Fix \(N\ge2\) and keep its signs through \(s_N\) pointwise on the very same pointer. Set \(q=2^{-N}\) and \(a=1/4\).
+
+\panel{\topic{Theorem 12}There is a reversible dyadic continuation with the same averaged channel at every exponent, and with \(\pp=0\). Its controls agree with the visible device for every \(j\le N\).}
+
+\topic{Construction}Use the selector digits of page 10. Define \(g\) by the following disjoint cases. The randomization in the third row uses new pointer digits independent of the prefix.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcl@{}}
+\toprule
+Event & Mass & Conditional tail mean \(g\)\\
+\midrule
+Selector \(00\) & \(a\) & \(1-q/2\)\\
+Selector \(01\), first \(N\) signs positive & \(aq\) & \(1/2\)\\
+Selector \(10\) & \(a\) & \(+1/2,-1/2\) each with\\
+ & & probability \((3q-q^2)/2\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Set \(g=0\) in all remaining cases. For \(j>N\) take fresh signs, conditionally independent given the prefix and \(g\), with plus probability \((1+g)/2\). Each sign is a function of finitely many binary digits.
+
+\topic{Proof}For each \(0\le i\le N\), the first two rows have \(s_i=1\) and the third has conditional mean zero for \(g\). Hence
+\[
+ \EE(s_i g)=a(1-q/2)+aq/2=a,\qquad
+ \EE g^2=a\big((1-q/2)^2+q/4+(3q-q^2)/4\big)=a.
+\]
+These give all prefix-to-tail and distinct tail-to-tail correlations. Equation (10) follows. Since \(|g|<1\) everywhere, the conditional probability of an infinite constant tail is zero. \markend
+
+For example at \(N=6\), conditional on the apparent skip word, the first later sign is negative with probability \(1/256\). A small one-step chance still destroys exact agreement across all later steps.
+
+\newpage
+\heading{17}{The limit of testing the complete apparatus}{THE POINTER IS AVAILABLE EVEN DURING THE TEST}
+Write \(D_N,D_*\) for the delayed and visible unitaries in (9). They differ only on the first-arm position projection \(Q_N=\one_{\{v_2(y_{1,2})>N\}}\). Thus
+\[
+   (D_N-D_*)^*(D_N-D_*)\le4Q_N,\qquad Q_N\downarrow0 .
+\]
+The point \(y_{1,2}=0\) has measure zero. Both the unitaries and their inverses converge strongly. For every fixed normal input, even with an idle memory, the output states converge in predual norm. This follows first on vectors and then by norm approximation of normal functionals.
+
+\panel{\topic{Corollary 13}Consider an unknown device from a class containing the visible rule and every delayed rule. A protocol may probe the full joint automorphism or its inverse, observe the pointer and choose later normal operations adaptively. Suppose it reports a lower bound on \(b_{\rm ptr}\) at some finite stage and the probability of ever overstating it is at most \(\epsilon\), uniformly over the class. At the visible device,
+\[
+      \Pr\{\text{a positive bound is ever reported}\}\le\epsilon .
+\]}
+
+\topic{Proof}At each fixed finite stage, change the uses of the apparatus one at a time, last use first. Each difference acts on a fixed input state, with its prior outcome records and memory. Subsequent operations contract the predual norm. The probability of any event through this stage therefore converges to its visible value.
+
+A positive report by that stage is false at every delayed device. Pass to the limit \(N\to\infty\) at that fixed stage and then take the increasing union over stages. \markend
+
+\subh{What the test is estimating}
+The unknown here is the weight of an accessible event for a specified device. The channel weight \(a\) can be announced in advance as \(1/4\) for the entire family. In [47, Theorem 8] the unknown was the channel weight and the experimenter saw only the data output.
+
+The corollary allows the choice of a very deep position as a probe. It does not assume access to an exact description of the tail rule. A symbolic proof of the implemented control can settle the question for a specific apparatus.
+
+\newpage
+\heading{18}{A nearly common step can still hide the bit}{STABILITY OF THE SHARED RECORD TEST}
+The equality \(J=1\) on page 8 is exact. The next construction keeps even the reduced law fixed as \(J\to1\). We allow general measurable phases in the coupling on this page. Its averaged marked coefficients remain dyadic.
+
+\panel{\topic{Proposition 14}There are reversible product-state-preserving realizations of \(\mu=a\delta_1+(1-a)U_{\T}\), \(a=1/4\), with \(J\to1\) and \(b_{\rm ptr}=0\) throughout.}
+
+\topic{Proof}Take a pointer variable \(z\) with the indicated law, made by selecting the atom or an independent uniform phase. Additional independent variables are available by dividing the binary digits into disjoint infinite lists. Replace the signs in (9) by unit phases \(d_j\) and set \(\beta=\Ad D,\ \alpha=\Ad D^*\). For \(0\le j\le N\) use \(d_j=z^j\).
+
+For small \(\varepsilon>0\) put \(\gamma=a\varepsilon/(1-a)\). On the atom branch let \(f=1-\varepsilon\). On the uniform branch put
+\[
+ f=\gamma\sum_{k=-N}^N z^k+\eta t,\qquad
+ t^2=\frac{a(2\varepsilon-\varepsilon^2)}{1-a}-(2N+1)\gamma^2 ,
+\]
+where \(\eta\) is a fresh fair sign. At fixed \(N\), sufficiently small \(\varepsilon>0\) gives \(t^2>0\) and \((2N+1)\gamma+t<1\) with \(t>0\). The sum is real. By orthogonality,
+\[
+   \EE(\overline z^{\,i}f)=a\quad(0\le i\le N),\qquad \EE f^2=a .
+\]
+Use conditionally independent signs of mean \(f\) for all later \(d_j\). All distinct overlaps are \(a\). Since \(|f|<1\), (6) gives zero. For any \(N\) the prefix uses the same \(z\). The range coefficient equals \(z\) on every edge with both valuations at most \(N\). The complement has range probability tending to zero. Thus \(K\to z\) in pointer \(L^2\), which gives \(J\to1\). \markend
+
+This conclusion concerns the full class of measurable couplings. The exact sign construction on pages 16--17 already proves a finite testing obstruction using only finite digit rules at each valuation.
+
+\newpage
+\heading{19}{Putting several primes together}{WHAT IS CERTIFIED ON THE ALGEBRA OF MARKED STEPS}
+Let \(\B\) be the stationary pair algebra generated by positions and all \(W_q\). Assume one reversible product-state-preserving realization on \(\B\bto\AA\) as in (2), with \(T(fW_q)=m(q)fW_q\). Suppose the common step test holds for each prime in a finite set \(S\),
+\[
+       \beta(W_p)=W_p\otimes U_p\qquad(p\in S).
+\]
+In this setting the one-arrow argument uses the maximal abelian position algebra in \(\B\). Commuting with positions kills every moving graph coefficient.
+
+\panel{\topic{Proposition 15}The \(U_p\) commute. The joint law under \(\st\) has Fourier coefficients \(\overline{m(\prod p^{k_p})}\). On \(W^*(\D,W_p:p\in S)\) the largest uniform pointer event is
+\[
+          P_S=\prod_{p\in S}\one_{\{1\}}(U_p).
+\]
+Under the independent prime law of [45], its weight is \(\prod_{p\in S}a_p\).}
+
+\topic{Proof}For any two orders of a word in the prime steps and their adjoints, choose a common positive source permitting every intermediate move. Both real depths can be chosen greater than the absolute logarithms of all partial products and bounded above. In the finite sections a sufficiently divisible common multiple suffices [44, p.~4]. On this source the two words implement the same rational arrow. Apply \(\beta\), which fixes the source. Interchanging two primes proves commutation.
+
+On such a restricted word \(X\) of label \(q=\prod p^{k_p}\) the same calculation as on page 7 gives \(\st(\prod U_p^{-k_p})=m(q)\). The individual projections are necessary by Theorem 2. Their product suffices by the multiplicative domain argument. Independence now gives the result. \markend
+
+\subh{A boundary imposed by the window}
+Increasing finite sets give a decreasing limit of projections with the limiting product weight. The conclusion holds on the algebra generated by the tested steps. A direct rational move can have a domain larger than a chosen sequence of intermediate moves. If (7) is also verified for every \(W_q\), the common-source argument identifies its unitary with \(\prod U_p^{v_p(q)}\). The result then holds on all of \(\B\).
+
+\newpage
+\heading{20}{What the arithmetic realization determines}{CONCLUSIONS, REFERENCES AND LIMITATIONS}
+\topic{Intrinsic to the device}For a marked output pointer and a reversible realization preserving the faithful product state, equations (3)--(6) recover the largest pointer projection that certifies the identity on every input. With the arithmetic state it belongs to the original pointer position algebra. No choice of a phase distribution for the hidden records is needed to compute this kernel from the operation.
+
+\topic{Where a positive answer holds}One common unitary per occurrence of the prime step gives the entire coherent component. There are also less rigid implementations, including the visible signs of page 10, where the projection attains the same weight. Thus the shared test of page 8 is sufficient for full recovery and characterizes the common step property only.
+
+\topic{What remains free}Reversibility, both reference states, locality of the sign controls and consistent observed replicas allow a zero kernel. Exact finite precision is a further issue even for a positive kernel. The example of page 14 has no exact accepting word, yet has arbitrarily accurate finite approximations.
+
+\panel{\topic{Next question}Can a shared arithmetic preparation force cancellation of opposite marked steps on two independent position records that keep a common pointer? A possible test is whether the paired operation fixes the balanced arrow on its full domain. Equation (8) identifies the equality that such a derivation would have to explain.}
+
+\subh{Sources and scope}
+The numbered citations are to the Adelic ATG series. Notes 19 and 20 give the window and the arithmetic modular action. Notes 29 and 30 distinguish the full graph from its measured average and develop the precision tests. The factor obstruction in [29, p.~17] assumes a fixed irreducible subalgebra of shifts. Our channels damp the marked shift and do not meet that premise. Notes 42 and 44--47 supply the stationary preparations, replica law, comparison on fixed tensors, return bound and cyclic pointer model.
+
+We use the standard spectral and bicommutant theorems, the modular state identity and the multiplicative domain of a unital completely positive map. Full access in this note means effects in the specified output algebra. An external purification or a coherent decoding that acts on the data can change the question. We impose no symmetry of a separate Dirac operator. The finite calculations check examples and identities. The general arguments have not been independently peer reviewed.
+
+\end{document}

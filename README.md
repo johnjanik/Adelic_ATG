@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 47 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 48 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -66,12 +66,13 @@ flowchart TD
     P --> A45
     A45 --> C46["Coherence at one prime<br/>Test signed responses and returns"]
     C46 --> R47["Finite records<br/>Verify an identity branch"]
-    R47 --> O["Which pointer records survive<br/>a reversible preparation?"]
+    R47 --> P48["Reversible pointers<br/>Find the common fixed space"]
+    P48 --> O["Can a shared pointer force<br/>opposite steps to cancel?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48 focus
     class W,R,O,T2 question
 ```
 
@@ -104,6 +105,7 @@ flowchart TD
 | 45 | Compute the arithmetic cost of transmitting a fraction of the field. Test two operations with equal costs and different replica behavior. | [The arithmetic cost of field attenuation](atg/amplitude/README.md) |
 | 46 | Measure coherence loss at a prime from one fixed input preparation. Derive sharp finite bounds, combine them across primes and test compatibility even with positive responses. | [Measuring coherence loss at each prime](atg/coherence/README.md) |
 | 47 | Determine when a finite record certifies an identity branch. Compare adaptive output experiments with a verified pointer that bounds the mass of nearby phases. | [Can a finite record certify coherence?](atg/records/README.md) |
+| 48 | Find the largest identity projection in a reversible arithmetic pointer. Compare three implementations of one channel and test what survives at finite precision. | [Which pointer records certify coherence?](atg/pointer/README.md) |
 
 ## From modular time to locality
 
@@ -149,7 +151,11 @@ In the [coherence experiment](atg/coherence/coherence.html), four local readings
 
 In the [finite record experiment](atg/records/records.html), the return on eight slots is about 0.994888 while the exact identity weight is only $1/1024$. A different preparation keeps one bit recording whether a controlled shift was idle. Its four initial amplitudes certify a weight of $1/2$ and bound the mass of nearby nonzero phases without assuming a gap.
 
-**Can a reversible preparation on the original arithmetic records single out an accessible invariant subspace of its pointer?** The test is whether the corresponding bit belongs to the retained records and succeeds at a constant rate across all arithmetic chains.
+[Note 48](atg/pointer/atg-pointer.pdf) recovers the largest exact identity projection from one marked arrow and the reversible operation preserving the joint arithmetic state. For the original arithmetic pointer it is a position event. Its probability can vanish even when the reduced identity weight is close to one.
+
+In the [pointer experiment](atg/pointer/pointer.html), three reversible operations at two have the same reduced identity weight of $1/4$. One records the identity on a two-digit word. Another hides it even from the full pointer factor. The third has a measurable identity event of weight $1/4$ with no finite word certifying it.
+
+**Can a shared arithmetic preparation force opposite marked steps to cancel on two independent position records with a common pointer?** Exact cancellation would give a single pointer unitary at every occurrence of the prime arrow and recover the full identity weight. Replicas prepared with fresh pointers test a different correlation.
 
 The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 

@@ -93,6 +93,8 @@ The forty-sixth note, [Measuring coherence loss at each prime](coherence/atg-coh
 
 The forty-seventh note, [Can a finite record certify coherence?](records/atg-records.pdf), identifies the largest uniform identity branch and shows why even adaptive finite observations can miss its weight. A known pointer with four occupied states gives a one-bit certificate and bounds the probability of nearly trivial phases. The [offline experiment](records/records.html) and [calculator and checks](records/README.md) compare short returns, success on arithmetic chains and an exact pointer test.
 
+The forty-eighth note, [Which pointer records certify coherence?](pointer/atg-pointer.pdf), recovers the largest uniform identity projection from a reversible preparation preserving the joint state. Three realizations of one channel distinguish its identity weight, the probability accessible in the arithmetic pointer and the probability certifiable with finitely many digits. The [offline experiment](pointer/pointer.html) and [calculator and checks](pointer/README.md) compare shared and fresh pointers, arithmetic chains and six-digit decisions.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

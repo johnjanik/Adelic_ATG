@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which pointer records certify coherence? · Adelic ATG 48</title>
+<style>
+
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+.formula{font-size:.89rem}.controls{gap:6px}
+input[type="range"]{margin-bottom:0}
+@media(max-width:500px){#chart text{font-size:16px}}
+.formula{font-size:.91rem}.legend span:before{background:var(--swatch,currentColor)}
+#key span{color:var(--ink)}#key{gap:4px 13px}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}nav button{text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 48</span><span>Reversible records &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>Which pointer records certify coherence?</h1>
+<p class="intro">Three reversible sign rules can give the same arithmetic channel. See how much of its identity component you can recognize by reading the pointer.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="chains" aria-pressed="true">Chain test</button>
+<button id="shared" aria-pressed="false">Shared pointer</button>
+<button id="words" aria-pressed="false">Residue words</button>
+<button id="later" aria-pressed="false">Delayed change</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="chainsControls">
+<div class="tag">01 &nbsp; / &nbsp; One prime</div>
+<h2>Lengthen the chain</h2>
+<p class="note">Each level has a sign. A perfect outcome requires equal signs along the whole chain. The visible rule reserves a skip event. The hidden rule draws independent biased signs up to a common factor.</p>
+<label for="bias">Chance of a positive biased sign</label>
+<select id="bias">
+<option value="2">3/4 &nbsp; · &nbsp; main example</option>
+<option value="3">7/8</option><option value="4">15/16</option>
+<option value="5">31/32</option><option value="6">63/64</option>
+</select>
+<label for="n">Chain length <i>n</i><output id="nVal" for="n"></output></label>
+<input type="range" id="n" min="1" max="128" value="8">
+<div class="controls"><button data-n="2">2</button><button data-n="8">8</button><button data-n="32">32</button><button data-n="128">128</button></div>
+<div id="chainInfo" class="formula"></div>
+</section>
+<section id="sharedControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Two uses</div>
+<h2>Reuse a pointer</h2>
+<p class="note">Each prime step compares two adjacent signs. Read the product of the two comparisons. Sharing a pointer preserves information about the realization.</p>
+<label for="gap">Gap between starts<output id="gapVal" for="gap"></output></label>
+<input type="range" id="gap" min="0" max="8" value="2">
+<div class="controls"><button data-gap="0">Same</button><button data-gap="1">Adjacent</button><button data-gap="2">Disjoint</button></div>
+<label for="rate">Chance of a positive biased sign</label>
+<select id="rate">
+<option value="2">3/4</option><option value="3">7/8</option>
+<option value="4">15/16</option><option value="5">31/32</option>
+<option value="6">63/64</option>
+</select>
+<div id="sharedInfo" class="formula"></div>
+</section>
+<section id="wordsControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; Finite precision</div>
+<h2>Find a certifying word</h2>
+<p class="note">The visible and progressive rules have the same distribution of every sign sequence. Both use at most two more digits than the number of signs read.</p>
+<label for="depth">Signs read <i>n</i><output id="depthVal" for="depth"></output></label>
+<input type="range" id="depth" min="1" max="6" value="4">
+<div class="controls"><button data-depth="2">4 digits</button><button data-depth="4">6 digits</button><button data-depth="6">8 digits</button></div>
+<div id="wordInfo" class="formula"></div>
+</section>
+<section id="laterControls" hidden>
+<div class="tag">04 &nbsp; / &nbsp; The untested tail</div>
+<h2>Keep the same prefix</h2>
+<p class="note">On the apparent skip word 00, the first N signs are positive under both rules. The delayed device can still produce a negative sign later. Its averaged channel stays exactly the same.</p>
+<label for="cutoff">Matching prefix <i>N</i><output id="cutoffVal" for="cutoff"></output></label>
+<input type="range" id="cutoff" min="2" max="12" value="6">
+<label for="extra">Later signs tested<output id="extraVal" for="extra"></output></label>
+<input type="range" id="extra" min="0" max="18" value="8">
+<div class="controls"><button data-extra="0">1</button><button data-extra="8">256</button><button data-extra="14">16,384</button></div>
+<div id="tailInfo" class="formula"></div>
+</section>
+</aside>
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 48</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+let mode="chains";
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,x>0 && x<.00001?x.toExponential(3):fmt(x))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="--swatch:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+function drawSeries(X,Y,values,selected,color){
+  const curve=values.map((y,i)=>[X(i/(values.length-1)),Y(y)]);
+  const points=values.length<20?curve.map(([x,y])=>dot(x,y,color,3.3)).join(""):"";
+  return path(curve,color)+points+dot(...curve[selected],color,6);
+}
+function reference(X,Y,value){
+  return line(X(0),Y(value),X(1),Y(value),ink,1.5,"5 4");
+}
+const prob=h=>1-2**(-h);
+const identity=r=>(2*r-1)**2;
+const ticks=[0,.25,.5,.75,1];
+const count=n=>n.toLocaleString("en-US");
+function chains(){
+  const r=prob(num("bias")),a=identity(r),n=num("n");
+  const visible=k=>a+(1-a)*2**(1-k), hidden=k=>r**k+(1-r)**k;
+  set("nVal",n);
+  set("chainInfo","The two devices have the same return probability of "+fmt(a+(1-a)/n)+" on this chain. When independently applied to both arms, the identity weight on the pair is "+fmt(a*a)+".");
+  show("Pages 9–12   /   Agreement on one chain","One channel, two different flags",
+       "Each curve gives the best exact success probability if the detector knows the chain length. A single outcome valid at every length must meet the limiting constraint.",
+       [["Visible rule",visible(n)],["Hidden rule",hidden(n)],["Channel weight",a]],
+       [["Visible",teal],["Hidden",rust],["Channel weight (dashed)",ink]],
+       "Across all lengths, the visible pointer certifies "+fmt(a)+" and the hidden pointer certifies zero. "+(n<=3?"These two chain probabilities agree through three positions. Try four or more.":"The biased signs can agree for many steps, but the chance they agree forever is zero."));
+  const stop=n<=16?16:n<=32?32:n<=64?64:128;
+  const xs=[1,stop/4,stop/2,3*stop/4,stop].map(i=>[(i-1)/(stop-1),i]);
+  plot(0,1,ticks,xs,
+       "Two equal channel weights. Visible success approaches the channel weight, while hidden success approaches zero.",
+       "Chain length n",(X,Y)=>line(X((n-1)/(stop-1)),Y(0),X((n-1)/(stop-1)),Y(1),ink,1,"3 4")+
+       drawSeries(X,Y,seq(stop,i=>visible(i+1)),n-1,teal)+
+       drawSeries(X,Y,seq(stop,i=>hidden(i+1)),n-1,rust)+reference(X,Y,a));
+}
+function block(x,y,w,h,c,r=3){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+}
+function shared(){
+  const r=prob(num("rate")),a=identity(r),g=num("gap"),v=g?a:1,h=g===0?1:g===1?a:a*a;
+  set("gapVal",g);
+  set("sharedInfo","Read the steps 1 → 2 and "+(g+1)+" → "+(g+2)+". "+
+      (g===0?"Each phase cancels itself on the same pointer.":g===1?"One common sign appears twice and cancels.":"Four different valuations enter this comparison."));
+  show("Pages 8 and 11   /   Product of two step signs",
+       g>1?"The shared pointer distinguishes the devices":"These two steps give the same result",
+       "The bars show the expected product, averaged over pointer inputs. The first two rows keep a common pointer value for the two steps.",
+       [["Shared, visible",v],["Shared, hidden",h],["Fresh pointers",a*a]],
+       [["Visible",teal],["Hidden",rust],["Independent",ink]],
+       g>1?"The visible skip event contributes its full weight. With four distinct biased signs the hidden result equals the square of that weight. This comparison distinguishes this pair of rules only.":
+       "For disjoint edges the visible and hidden predictions separate. Choose a gap of two or more.");
+  const vals=[v,h,a*a], names=["Shared, visible","Shared, hidden","Fresh pointers"];
+  let s=ticks.map(t=>line(155+344*t,10,155+344*t,177)+label(155+344*t,198,fmt(t))).join("");
+  vals.forEach((val,i)=>{const y=40+55*i;
+    s+=label(145,y+4,names[i],"end")+block(155,y-12,val*344,24,[teal,rust,ink][i]);
+  });
+  byId("chart").innerHTML=s+label(326,219,"Mean of the product");
+  byId("chart").setAttribute("aria-label","Expected products for shared and fresh pointers at separation "+g);
+}
+function progressive(n){
+  let keep=[0,1,2,3];
+  for(let k=1;k<=n;k++){
+    const live=keep.flatMap(v=>[2*v,2*v+1]),w=k.toString(2).slice(1);
+    const size=2**(k+2-w.length),first=parseInt("0"+w,2)*size;
+    const remove=new Set();
+    if(live.filter(i=>i>=first && i<first+size).length===size) remove.add(first);
+    for (const f of [1,3,5]) if(remove.size<3) remove.add(live[Math.floor(live.length*f/6)]);
+    keep=live.filter(x=>!remove.has(x));
+  }
+  return new Set(keep);
+}
+function words(){
+  const n=num("depth"),w=2**n,total=4*w,alive=progressive(n);
+  set("depthVal",n);
+  set("wordInfo","A word consists of "+(n+2)+" digits. Each row starts with the two digits shown, then runs through every possible "+(n===1?"last digit.":"suffix.")+" Digits appear in the order read.");
+  show("Pages 13–15   /   "+total+" equally likely words", "Identical sign laws, different certificates",
+       "Both rules give "+(w+3)+" words with all positive signs. A green cell guarantees the identity at every later level. An amber cell can still fail.",
+       [["Candidates each",w+3],["Visible certified",w],["Progressive certified",0]],
+       [["Certified",teal],["Undecided","#eaa34e"],["Negative seen","#b6c9d2"]],
+       "On the progressive grid, accepting all candidates would give a conditional error of "+fmt(300/(w+3),4)+"%. Reading more digits reduces it. The full identity event has probability 1/4 in both cases.");
+  const colors=["#d7e2e7","#eaa34e",teal],dx=480/w;
+  let s="";
+  for(let g=0;g<2;g++){
+    const y=14+111*g;
+    s+=label(42,y,g?"Progressive rule":"Visible rule","start");
+    for(let r=0;r<4;r++){
+      const y0=y+8+20*r;
+      s+=label(31,y0+13,r.toString(2).padStart(2,"0"),"end");
+      for(let i=0;i<w;i++){
+        const index=r*w+i;
+        const state=g?Number(alive.has(index)):(r===0?2:Number(i===0));
+        s+=block(42+dx*i,y0,dx-2,17,colors[state],1.6);
+      }
+    }
+  }
+  byId("chart").innerHTML=s;
+  byId("chart").setAttribute("aria-label",w+" green words in the visible grid and no green words in the progressive grid.");
+}
+function later(){
+  const n=num("cutoff"),j=num("extra"),l=2**j,negative=2**(-n-2);
+  const survival=x=>(1-negative)**(2**x);
+  set("cutoffVal",n);set("extraVal",count(l));byId("extra").setAttribute("aria-valuetext",count(l));
+  set("tailInfo","After the first "+n+" signs, each later sign on this word has probability 1/"+(2**(n+2))+" of a reversal. On average the first reversal takes "+count(2**(n+2))+" further signs.");
+  show("Pages 16–17   /   The apparent skip word 00", "A delayed change can erase the flag",
+       "Given the two digits 00, how often do the next "+count(l)+" checks after the shared prefix all give positive signs? The visible device always passes.",
+       [["Visible survival",1],["Delayed survival",survival(j)],["Channel weight",.25]],
+       [["Visible rule",teal],["Delayed rule",rust]],
+       "All the averaged prime responses stay fixed, including at the untested exponents. Only the visible device guarantees an identity branch. Increase N to postpone the first warning.");
+  const xs=[0,3,6,9,12,15,18].map(i=>[i/18,"2"+String(i).replace(/[0-9]/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d])]);
+  plot(0,1,ticks,xs,"The conditional survival probability falls to zero after enough additional signs.",
+       "Later signs tested  ·  logarithmic scale",(X,Y)=>line(X(j/18),Y(0),X(j/18),Y(1),ink,1,"3 4")+
+       drawSeries(X,Y,seq(19,()=>1),j,teal)+drawSeries(X,Y,seq(19,survival),j,rust));
+}
+const views={chains,shared,words,later};
+function refresh(){views[mode]();}
+for(const key in views){
+  byId(key).onclick=()=>{
+    mode=key;
+    for(const name in views){
+      byId(name).setAttribute("aria-pressed",String(mode===name));
+      byId(name+"Controls").hidden=mode!==name;
+    }
+    refresh();
+  };
+}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",refresh));
+for (const [data,input] of [["n","n"],["gap","gap"],["depth","depth"],["extra","extra"]]){
+  document.querySelectorAll("[data-"+data+"]").forEach(el=>el.onclick=()=>{
+    byId(input).value=el.dataset[data];
+    refresh();
+  });
+}
+refresh();
+</script>
+</body>
+</html>
