@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do opposite arithmetic steps cancel? · Adelic ATG 49</title>
+<style>
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+aside{align-self:start}p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+.formula{font-size:.89rem}.controls{gap:6px}
+input[type="range"]{margin-bottom:0}
+@media(max-width:500px){#chart text{font-size:16px}}
+.formula{font-size:.91rem}.legend span:before{background:var(--swatch,currentColor)}
+#key span{color:var(--ink)}#key{gap:4px 13px}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}nav button{text-align:left}}
+
+
+.readtitle{margin-top:1rem}
+.matrix-readout{max-width:360px}
+.leg{font-size:.8rem}
+.fine{font-variant-numeric:tabular-nums}
+#chart{max-height:370px}
+#chart text.light{fill:#fff}
+#chart text.cell{font-weight:640;font-size:14px}
+#chart text.bold{fill:#142d42;font-weight:620}
+#chart text.cell.big{font-size:18px}
+#chart text.tick{font-size:12px}
+#key{margin-top:.2rem}
+#finding {margin-top:16px;min-height:0}
+#intro{line-height:1.48}
+@media(max-width:500px){#chart text.cell{font-size:16px}#chart text.tick{font-size:15px}.values small{font-size:.79rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 49</span><span>Shared pointers &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>Do opposite arithmetic steps cancel?</h1>
+<p class="intro">Take one step back on one record and one step forward on another. Modular time balances exactly. Explore what happens to the phases when both records use the same pointer.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="words" aria-pressed="true">Eight words</button>
+<button id="range" aria-pressed="false">Sharp bounds</button>
+<button id="neutral" aria-pressed="false">Balanced tests</button>
+<button id="scale" aria-pressed="false">Precision</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="wordsControls">
+<div class="tag">01 &nbsp; / &nbsp; Prime two</div>
+<h2>Keep one pointer</h2>
+<p class="note">Each record has two arms. The product of their 2-adic units labels a class that survives every reciprocal shift. A class has one negative pointer word. All seven other words give a positive sign.</p>
+<label for="bits">Bits used to label each record <output id="bitsVal" for="bits"></output></label>
+<input id="bits" type="range" min="0" max="3" value="3">
+<div class="controls"><button data-bits="0">One class</button><button data-bits="1">Two</button><button data-bits="3">Eight</button></div>
+<label for="order">Show the experiment</label>
+<select id="order"><option value="both">Opposite steps</option><option value="single">Single step by pointer word</option><option value="fresh">Reset the pointer between steps</option></select>
+<div id="wordInfo" class="formula"></div>
+</section>
+<section id="rangeControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Fixed one-record law</div>
+<h2>Vary the realization</h2>
+<p class="note">The channel puts mass <i>a</i> on phase one. Keep that law fixed and vary the arithmetic implementation. A flag certifies identity for every input.</p>
+<label for="law">Remaining phase mass</label>
+<select id="law"><option value="sign">Phase −1</option><option value="circle">Uniform around the circle</option></select>
+<label for="atom">Identity weight <i>a</i></label>
+<select id="atom"><option value="0.875">7/8</option><option value="0.75">3/4</option><option value="0.625">5/8</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select>
+<label for="reserved">Reserve for identity <output id="reservedVal" for="reserved"></output></label>
+<input type="range" id="reserved" min="0" max="8" value="0">
+<label for="mix">Share one phase on fraction <i>u</i> <output id="mixVal" for="mix"></output></label>
+<input type="range" id="mix" min="0" max="100" value="65">
+<div class="controls"><button data-mix="0">Minimum</button><button data-mix="99">Nearly common</button><button data-mix="100">Common</button></div>
+<div class="formula" id="rangeInfo"></div>
+</section>
+<section id="neutralControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; Three classes</div>
+<h2>Test the missing phase</h2>
+<p class="note">Devices A and B agree on all neutral measurements. Their exact pointer flags have weights 1/16 and zero. Each slider gives the total signed exponent contributed by records in one class.</p>
+<label for="phase">Phase on a negative entry</label>
+<select id="phase"><option value="circle">A common uniform phase</option><option value="sign">Phase −1</option></select>
+<label for="k0">First class <output id="k0Val" for="k0"></output></label>
+<input type="range" id="k0" min="-4" max="4" value="1">
+<label for="k1">Second class <output id="k1Val" for="k1"></output></label>
+<input type="range" id="k1" min="-4" max="4" value="-1">
+<label for="k2">Third class <output id="k2Val" for="k2"></output></label>
+<input type="range" id="k2" min="-4" max="4" value="0">
+<div class="controls"><button data-powers="1,-1,0">Opposite</button><button data-powers="2,-1,-1">Balanced triple</button><button data-powers="1,1,1">Three forward</button></div>
+<div class="formula" id="neutralInfo"></div>
+</section>
+<section id="scaleControls" hidden>
+<div class="tag">04 &nbsp; / &nbsp; Measurement precision</div>
+<h2>Increase resolution</h2>
+<p class="note">One pointer carries an independent sign for each class. Two records consult the same sign only if their classes match. Compare the variation around the mean with the distance from perfect cancellation.</p>
+<label for="moment">One-step mean <i>m</i></label>
+<select id="moment"><option value=".75">3/4</option><option value=".5">1/2</option><option value=".25">1/4</option><option value="0">0</option></select>
+<label for="depth">Number of class bits <output id="depthVal" for="depth"></output></label>
+<input type="range" id="depth" min="0" max="16" value="8">
+<div class="controls"><button data-depth="0">One class</button><button data-depth="8">256</button><button data-depth="16">65,536</button></div>
+<div class="formula" id="scaleInfo"></div>
+</section>
+</aside>
+
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 49</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,x>0 && x<.00001?x.toExponential(3):fmt(x))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="--swatch:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+
+let mode="words";
+const point=(x,y,s,cls="bold",anchor="middle")=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+s+'</text>';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="3"/>';
+const chart=byId("chart");
+const svg=(height,description,content)=>{
+  chart.setAttribute("viewBox","0 0 530 "+height);
+  chart.setAttribute("aria-label",description);
+  chart.innerHTML=content;
+};
+function words(){
+  const b=num("bits"), n=2**b, a=7/8, j=.5+.5/n, f=9/16, w=1-n/8;
+  const kind=byId("order").value, one=kind==="single", fresh=kind==="fresh";
+  set("bitsVal",b+" · "+n+(n===1?" class":" classes"));
+  set("wordInfo","The channel identity weight stays at 7/8. "+(n===8?"Every word gives a negative sign in some class. No word certifies identity for every input.":(8-n)+" of the eight words give a positive sign for every class. Only those words certify identity for every input."));
+  const message=n===8?"The shared and fresh means coincide. The shared matrix still has perfect matches on its diagonal. Fresh pointers have the same response in every cell.":n===1?"With a common class all records use the same sign. Reversing a step always cancels its phase when the pointer is shared.":"Two different classes disagree on two of the eight words. The product on that pair averages to 1/2. Equal classes give one.";
+  show("Class comparison  /  Eight equiprobable words",one?"Each row averages to 3/4":fresh?"Independent words give a flat response":n===1?"Every shared pair cancels":"Only matching classes cancel",
+    one?"Rows are record classes. Columns are the eight possible words of the pointer.":"Rows and columns are the classes of the two records. Each cell averages the product of the step phases over "+(fresh?"two fresh words.":"one shared word."),
+    [["Shared mean J",j],["Fresh mean",f],["Exact flag",w]],
+    one?[["Positive",teal],["Negative",rust]]:fresh?[["Fresh product 9/16","#375e83"]]:n===1?[["Perfect match",teal]]:[["Perfect match",teal],["Mean 1/2","#bddbd7"]],message);
+  const count=one?8:n, width=Math.min(420/count,115), height=n===8?33:n===4?48:60,
+        x0=282-count*width/2, y0=47;
+  let out=point(278,16,one?"Pointer word":"Second record","bold");
+  out+=point(x0-14,37,one?"Class":"First","tick","end");
+  for(let col=0;col<count;col++)out+=point(x0+(col+.5)*width,37,one?col.toString(2).padStart(3,"0"):col,"tick");
+  for(let row=0;row<n;row++){
+    const y=y0+height*row;
+    out+=point(x0-19,y+height/2+3,row,"bold");
+    for(let col=0;col<count;col++){
+      const i=row===col, x=x0+col*width;
+      const color=one?(i?rust:teal):fresh?"#375e83":i?teal:"#c6e3de";
+      const value=one?(i?"−":"+"):fresh?"9/16":i?"1":"½";
+      out+=rect(x,y,width-4,height-4,color)+point(x+width/2-2,y+height/2+3,value,"cell "+(one||fresh||i?"light":"bold")+(count<=4?" big":""));
+    }
+  }
+  svg(y0+height*n+8,"Conditional phase table with "+n+" rows and "+count+" columns",out);
+}
+function range(){
+  const a=num("atom"), m=byId("law").value==="sign"?2*a-1:a, b=num("reserved")*a/8, u=num("mix")/100;
+  const L=x=>x+(m-x)**2/(1-x);
+  const low=L(b), j=low+(1-low)*u*u, cert=u===1?a:b;
+  set("reservedVal",fmt(b));set("mixVal",fmt(u));
+  set("rangeInfo","For this law m = "+fmt(m)+". The smallest J at reserved weight b is L(b) = b + (m − b)²/(1 − b). The construction gives J = L(b) + u²(1 − L(b)).");
+  show("Exact region  /  Measurable implementations",j===1?"Perfect cancellation gives the full flag":"How much can the pointer certify?",
+    "The curve is the minimum shared response at each flag weight. The shaded region below J = 1 is attainable. On the top edge only the corner at the full identity weight is possible.",
+    [["Minimum at reserve",low],["Shared mean J",j],["Exact flag",cert]],
+    [["Lower bound",teal],["Current device",rust],["Full recovery",ink]],
+    j===1?"The step uses one phase across all data positions. The entire channel atom is now readable.":b===0?"The pointer certifies no input uniformly. Move the sharing fraction close to one. Even a small remaining dependence on the data can eliminate the flag.":"The pointer certifies a weight of "+fmt(b)+". On the remaining branch some positions share a phase and the other positions sample a rotation. Every position still has the same one-record law.");
+  chart.setAttribute("viewBox","0 0 530 224");
+  plot(0,1,[0,.25,.5,.75,1],seq(5,i=>[i/4,fmt(i*a/4,4)]),"Minimum shared mean by flag probability","Probability of an exact flag", (X,Y)=>{
+    const pts=seq(241,i=>[X(i/240),Y(L(a*i/240))]);
+    return '<polygon points="'+[[X(0),Y(1)],[X(1),Y(1)],...pts.slice().reverse()].map(p=>p.join(",")).join(" ")+'" fill="#d7eee9"/>'+
+      line(X(0),Y(1),X(1),Y(1),gray,1.5,"5 4")+path(pts,teal)+dot(X(1),Y(1),ink,9)+
+      line(X(cert/a),Y(0),X(cert/a),Y(j),rust,1.4,"3 4")+dot(X(cert/a),Y(j),rust,6);
+  });
+}
+
+function neutral(){
+  const k=seq(3,i=>num("k"+i)), total=k.reduce((s,x)=>s+x,0), uniform=byId("phase").value==="circle";
+  const rows=seq(8,i=>{
+    const neg=seq(3,j=>1&(i>>(2-j))), n=neg.reduce((a,b)=>a+b,0), r=neg.reduce((s,x,j)=>s+x*k[j],0);
+    return {a:[1,4,1,0][n],b:[0,5,0,1][n],label:neg.map(b=>b?"−":"+").join(""),f:uniform?Number(!r):(r%2?-1:1)};
+  });
+  const A=rows.reduce((s,o)=>s+o.f*o.a/16,0), B=rows.reduce((s,o)=>s+o.f*o.b/16,0);
+  k.forEach((x,i)=>set("k"+i+"Val",fmt(x)));
+  set("neutralInfo",uniform?"In each pattern a minus sign selects the same random phase. Its mean contribution is one if the exponents in those classes add to zero. Otherwise it is zero.":"A pattern contributes −1 if the sum in the negative classes is odd. Otherwise it contributes +1.");
+  show("Sixteen words  /  Identical balanced data",A===B?(total?"The readings still agree":"Balance hides the distinction"):"This test distinguishes the devices",
+    "Each pair of bars counts the words assigned to one sign pattern. Opposite patterns have the same combined count in A and B. The last column gives the factor applied to both counts.",
+    [["Net exponent",total],["Device A",A],["Device B",B]],[["Device A",teal],["Device B",rust]],
+    A===B?(total===0?"The net exponent is zero. Swapping every sign leaves the averaged factor unchanged. Try three forward steps, one per class.":"The total is nonzero but this statistic still misses the difference. Try three forward steps, one per class."):
+    uniform&&k.every(x=>x===1)?"For three forward steps the uniform phase leaves only the all-positive pattern. The two readings give the exact identity weights of the pointers.":"The patterns and their opposites can now contribute differently. Every measurement with zero net exponent still gives identical responses.");
+  let out=point(46,19,"Pattern")+point(270,19,"Word count out of 16")+point(478,19,"Factor");
+  for(let c=0;c<=5;c++)out+=point(111+c*59,41,c,"tick")+line(111+c*59,48,111+c*59,309);
+  rows.forEach((r,i)=>{
+    const y=50+i*33;
+    out+=point(46,y+17,r.label,"cell bold big")+point(476,y+17,fmt(r.f),"cell bold");
+    for(let j=0;j<2;j++){
+      const v=j?r.b:r.a, gy=y+12*j;
+      out+=rect(111,gy,59*v,9,j?rust:teal)+point(121+59*v,gy+9,v,"tick");
+    }
+  });
+  svg(317,"Counts under A and B for all eight patterns, with current weights",out);
+}
+function scale(){
+  const m=num("moment"), d=1-m*m, k=num("depth"), n=2**k, deficit=i=>d*(1-2**(-i)), leak=i=>d*Math.sqrt(2**i-1)/2**i;
+  set("depthVal",k);
+  set("scaleInfo","There are "+n.toLocaleString("en-US")+" equally likely classes. The chance of consulting the same sign is "+(n===1?"one.":"1/"+n.toLocaleString("en-US")+".")+" A fresh pointer pair gives "+fmt(m*m)+".");
+  show("Class resolution  /  One sign per orbit class",k>4?"A flat average can still lose phase":"Watch the two errors separate",
+    "The root mean square measures how far the output is from its closest scalar multiple of the arrow. The deficit measures how much is missing from perfect cancellation.",
+    [["Shared mean J",1-deficit(k)],["RMS variation",leak(k)],["Deficit 1 − J",deficit(k)]],
+    [["RMS variation",teal],["Deficit",rust]],
+    "As the number of classes grows, most pairs consult different signs. The response approaches "+fmt(m*m)+" in mean square, yet conditioning on any one common class always gives one.");
+  chart.setAttribute("viewBox","0 0 530 224");
+  plot(0,1,[0,.25,.5,.75,1],seq(5,i=>[i/4,4*i]),"Variation and cancellation deficit versus class bits","Number of class bits",(X,Y)=>{
+    let s=line(X(k/16),Y(0),X(k/16),Y(1),gray,1.3,"5 4");
+    for(const [fn,c] of [[deficit,rust],[leak,teal]]){
+      let pts=seq(17,i=>[X(i/16),Y(fn(i))]);
+      s+=path(pts,c)+pts.map((p,i)=>dot(p[0],p[1],c,i===k?6:3.6)).join("");
+    }
+    return s;
+  });
+}
+const sections={words,range,neutral,scale};
+function draw(){sections[mode]();}
+for(const [name,fn] of Object.entries(sections)){
+  byId(name).addEventListener("click",()=>{
+    mode=name;
+    for(const key in sections){
+      byId(key).setAttribute("aria-pressed", String(key===mode));
+      byId(key+"Controls").hidden=key!==mode;
+    }
+    fn();
+  });
+}
+document.querySelectorAll("select,input").forEach(el=>el.addEventListener("input",draw));
+document.querySelectorAll(".controls button").forEach(el=>el.addEventListener("click",()=>{
+  for(const [key,val] of Object.entries(el.dataset)){
+    if(key==="powers")val.split(",").forEach((x,i)=>byId("k"+i).value=x);
+    else byId(key).value=val;
+  }
+  draw();
+}));
+draw();
+</script>
+</body>
+</html>

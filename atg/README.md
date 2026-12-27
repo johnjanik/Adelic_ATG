@@ -95,6 +95,8 @@ The forty-seventh note, [Can a finite record certify coherence?](records/atg-rec
 
 The forty-eighth note, [Which pointer records certify coherence?](pointer/atg-pointer.pdf), recovers the largest uniform identity projection from a reversible preparation preserving the joint state. Three realizations of one channel distinguish its identity weight, the probability accessible in the arithmetic pointer and the probability certifiable with finitely many digits. The [offline experiment](pointer/pointer.html) and [calculator and checks](pointer/README.md) compare shared and fresh pointers, arithmetic chains and six-digit decisions.
 
+The forty-ninth note, [Do opposite arithmetic steps cancel?](cancellation/atg-cancellation.pdf), uses a conserved product of local units to construct a shared pointer whose phases fail to cancel. It gives an exact criterion for cancellation, the sharp range of the shared response and two devices indistinguishable on all neutral data graphs. The [offline experiment](cancellation/cancellation.html) and [calculator and checks](cancellation/README.md) compare eight pointer words, identity weights, a three-record test and the effect of finer resolution.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

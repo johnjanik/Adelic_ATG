@@ -1,0 +1,492 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Do opposite arithmetic steps cancel?},pdfsubject={Modular balance, shared pointers and arithmetic tensor comparison}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}CANCELLATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Do opposite arithmetic steps cancel?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\bto}{\bar\otimes}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\renewcommand{\AA}{\mathcal A}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\op}{\operatorname}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\pp}{P_{\rm ptr}}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bal}{\mathsf{B}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\ellg}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\suppop}{\operatorname{supp}}
+\heading{01}{Do opposite arithmetic steps cancel?}{NOTE 49 \quad / \quad ADELIC ATG}
+Two independent arithmetic records use the same pointer. On the first record take a marked step backwards. On the second take it forwards. The total change of modular frequency is zero. Must the pointer phases cancel as well?
+
+\panel{\topic{Answer}No. An arithmetic quantity conserved along every reciprocal rational orbit can differ between the records. One reversible rule can use this quantity to select which pointer phase acts. The rule works on all replicas and preserves both reference states.}
+
+\subh{An experiment with just eight pointer words}
+At two, put each record in one of eight equally likely classes using the product of the two local units \emph{within} that record. The selected phase is negative precisely when the three-bit pointer word equals the class. A single step has mean \(3/4\) in every class.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Opposite steps with the same pointer & Mean phase product\\
+\midrule
+Two records in the same class & \(1\)\\
+Two records in different classes & \(1/2\)\\
+Two independent records without class selection & \(9/16\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The one-record channel has identity weight \(7/8\). No pointer word certifies the identity for every input. Assigning one common class to all records gives the same one-record channel, perfect cancellation and a readable identity weight of \(7/8\).
+
+\subh{The exact positive result}
+It suffices that the shared average map the bare opposite arrow to \emph{any scalar multiple of itself}. That scalar must be one. Preservation of its graph support or its modular frequency allows a position-dependent multiplier instead.
+
+{\small\color{teal}Pages 2--4 give the criterion. Pages 5--8 construct and price the finite example. Pages 9--11 give sharp bounds and a continuous-field example. Pages 12--17 treat neutral measurements, stability and the meaning of sharing. Page 18 records the conclusions.}
+
+\newpage
+\heading{02}{One record already has two arms}{THE MEASURED CORNER AND THE MODULAR FREQUENCY}
+Let \(L_n=\op{lcm}(1,\ldots,n)\), \(\F=\prod_\ell\Z_\ell\). Use the adèles \(\A\) of \(\Q\) and the corner of [19, 20],
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\lfloor e^u\rfloor}\F\},\quad
+ e=\one_W,\quad R=e(L^\infty(\A)\rtimes\Q^\times)e.
+\]
+On the identity coefficient the trace \(\tau\) and the arithmetic state \(\psi\) have normalized measures \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\), respectively. Write \(w_q=eU_qe\) for dilation by a positive rational \(q\).
+
+\subh{The three systems}
+One data record is a stationary pair with positions \(\D=L^\infty(W^2)\), arrows \(W_q=w_q\otimes w_{1/q}\) and state \(\om=(\psi\otimes\tau)|_{\B}\) on \(\B=W^*(\D,W_q:q>0,\ q\in\Q)\). Fix a prime \(p\). Write
+\[
+ V=W_p,\qquad r=VV^*,\qquad s=V^*V,\qquad
+ \Bp=W^*(\D,V),\qquad \sigma_t^\om(V)=p^{-it}V .
+\]
+A second record is an independent copy under \(\om\otimes\om\). The pointer is one more arithmetic factor \((R,\st)\), \(\st=\psi\), shared between the records.
+
+\panel{\topic{The balanced arrow}On the two records put \(\bal=V^*\otimes V\). Simultaneous modular time fixes it since \(p^{it}p^{-it}=1\). But \(\bal^*\bal=r\otimes s\), and the arrow moves two independent positions. In contrast, reversing a move on the very same path gives \(V^*V=s\).}
+
+The simultaneous modular expectation fixes \(\bal\). A channel commuting with that expectation need only send \(\bal\) into the stationary algebra. All position multiples of \(\bal\) lie there. This degeneracy is an issue even on one specified graph.
+
+\subh{Which positions are sampled?}
+Use the conditional law \(\lambda(f)=\om(rf)/\om(r)\) on the range of \(V\). The forward move carries the normalized source law to \(\lambda\) because \(\om(V^* f V)=p\,\om(rf)\). Thus both edges can be labeled by their forward endpoints with law \(\lambda\otimes\lambda\).
+
+\newpage
+\heading{03}{What it means to share a pointer}{THE OUTPUT COORDINATE IS HELD FIXED}
+Assume the one-record model of [48]. The Heisenberg automorphism \(\alpha\) of \(\Bp\bto R\) preserves the faithful product state \(\om\otimes\st\). Slicing \(\alpha(X\otimes1)\) by \(\st\) gives a phase average \(T\), fixing positions and multiplying \(fV^k\) by \(m_k=\int z^k\dd\mu(z)\), with \(\mu\) a symmetric probability on \(\T\). Let \(m=m_1,\ a=\mu(\{1\})\).
+
+Put \(\beta=\alpha^{-1}\). Express the input arrow on the output records,
+\[
+       C=\beta(V\otimes1)(V^*\otimes1),\qquad \beta(V\otimes1)=C(V\otimes1).
+\]
+Both directions fix the data positions. Indeed the pointer slice of the squared difference \(|\alpha(f\otimes1)-f\otimes1|^2\) vanishes for every position \(f\). Faithfulness gives equality. Consequently \(C\) commutes with positions and is unitary on \(r\). Its two modular frequencies cancel. The data diagonal is maximal abelian, and \(R_\psi\) consists of positions since the moving terms have frequencies \(q^{-it}\) with \(q\ne1\). Thus \(C\) is a measurable phase \(c(x,t)\) at forward endpoint \(x\) and pointer position \(t\).
+
+\panel{\topic{Shared experiment}Use the inverse data action at the same \(t\) on both records, then integrate once over \(t\). Write this map as \(\Ph_2\). In the coordinates of page 2 the multiplier on \(\bal\) is
+\[
+          G(x,y)=\int\overline{c(x,t)}c(y,t)\dd\st(t).              \tag{1}
+\]
+The same convention defines \(\Ph_n\) on any number of records.}
+
+For a direct construction, each prime orbit is a finite chain [47]. Start a phase at one on its first point and multiply successively by \(c\) on the edges. Conjugation by this measurable diagonal \(D_t\) realizes \(\beta\) on data at \(t\). Use \(D_t^{\otimes n}\) in the shared experiment. The resulting averages are normal, permutation equivariant and consistent under adding idle records. The starting phase on each chain drops out.
+
+The inverse identifies the output coordinate in [48]. The one-record average of this inverse action equals \(T\). Indeed its state adjoint is \(T\), by product state preservation, and symmetry of \(\mu\) makes \(T\) self-adjoint in the state inner product. In particular \(\int c(x,t)\dd\st(t)=m\) almost everywhere.
+
+\newpage
+\heading{04}{When a scalar multiplier forces cancellation}{RIGIDITY OF THE BARE MARKED ARROW}
+Define
+\[
+ K(t)=\int c(x,t)\dd\lambda(x),\qquad
+ J=\int |K|^2\dd\st=\iint G(x,y)\dd\lambda(x)\dd\lambda(y).
+\]
+The normalized coefficient of \(\Ph_2(\bal)\) along \(\bal\) in the product state is \(J\). With fresh independent pointers the kernel is instead constant \(|m|^2\). In the shared experiment,
+\[
+ 1-J=\tfrac12\iiint|c(x,t)-c(y,t)|^2\dd\lambda(x)\dd\lambda(y)\dd\st(t).
+                                                                    \tag{2}
+\]
+
+\panel{\topic{Theorem 1}The following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \(\Ph_2(\bal)\) belongs to the line \(\C\bal\).
+\item \(\Ph_2(\bal)=\bal\), equivalently \(J=1\).
+\item \(\beta(V\otimes1)=V\otimes U\) for one pointer unitary \(U\).
+\end{enumerate}
+Under these conditions the spectral projection of \(U\) at one certifies the full identity weight \(a\).}
+
+\topic{Proof}If \(G\) is constant almost everywhere its value is \(J\). Regard \(x\mapsto c_x=c(x,\cdot)\) as unit vectors in the separable Hilbert space \(L^2(\st)\). For every \(\epsilon>0\) a ball of radius \(\epsilon\) contains \(c_x\) on a set of positive measure. Its square has positive product measure and there \(|1-G(x,y)|\le2\epsilon\). Thus \(J=1\). This argument avoids evaluating an almost everywhere identity on the null diagonal \(x=y\).
+
+Equation (2) now gives \(c(x,t)=K(t)\) almost everywhere, with \(|K|=1\). Take \(U=K\). The converse follows from (1). On every positive power, averaging the inverse yields \(\st(U^k)=m_k\) since \(V^k\ne0\). Fourier uniqueness gives \(\law(U)=\mu\). The identity event is \(U=1\) by [48, Theorem 2]. \markend
+
+\topic{A weaker-looking formulation}Preserving the closed span of the normalized marked tensors on this input suffices. Distinct rational graphs are orthogonal, and within that span only \(\bal\) has these two labels. The full modular eigenspace is much larger.
+
+\newpage
+\heading{05}{A conserved arithmetic coordinate}{LOCAL UNITS DISTINGUISH DIFFERENT ORBITS}
+For \(y\in\Z_p\setminus\{0\}\) let \(\operatorname{un}_p(y)=p^{-v_p(y)}y\). On a data record \(x=((e^{-u_1},y_1),(e^{-u_2},y_2))\) put
+\[
+       j(x)=v_p(y_{1,p}),\qquad
+       H_p(x)=\operatorname{un}_p(y_{1,p})\operatorname{un}_p(y_{2,p}).
+\]
+The excluded zero coordinates have probability zero. For the reciprocal move \(\theta_q\) of \(W_q\), wherever defined,
+\[
+      H_p(\theta_q x)=H_p(x),\qquad
+      j(\theta_q x)=j(x)+v_p(q).                                  \tag{3}
+\]
+
+\panel{\topic{Lemma 2}The variable \(H_p\) is central in the stationary record algebra. It has Haar law on \(\Z_p^\times\) under either product reference or the mixed state, even conditional on the source or range of any stationary arrow.}
+
+\topic{Proof}The unit of \(q\) cancels the unit of \(1/q\). Thus \(H_p\) commutes with all positions and all stationary arrows. At fixed depths the finite coordinates have normalized Haar law on their sections \(L_{\lfloor e^{u_i}\rfloor}\F\). Conditional on each valuation, its unit is Haar on \(\Z_p^\times\), independently on the two arms. Domain restrictions at fixed depths require divisibility only. They leave the units free. Multiplication of two independent Haar units preserves Haar law. \markend
+
+\subh{An explicit source of bits at two}
+The digits of \((H_2-1)/2\in\Z_2\) are independent fair bits. Its first \(k\) digits give \(2^k\) equally weighted classes. On the pointer use the first \(h\) digits of \((\operatorname{un}_2(y_{\rm ptr,2})-1)/2\), independently of both data records. A word specifies a residue in order of increasing powers of two.
+
+The construction uses the existing arithmetic positions. The orbit label of one record remains fixed under \emph{all} reciprocal rational moves, even when the move changes the units of its two arms. Independent records may have different labels.
+
+\topic{Precision}At prescribed valuations these digits are finite residue tests. There is no single cutoff on the original unnormalized digits that determines a unit at every valuation. No bounded-depth claim about that task is used below.
+
+\newpage
+\heading{06}{A reversible operation on the original records}{ONE PHASE ALONG EACH ORBIT}
+Let \(z(h,t)\) be any measurable unit phase depending on a unit \(h\) and a pointer position \(t\), with the same symmetric law \(\mu\) in \(t\) for almost every \(h\). On \(n\) records and one pointer use diagonal multiplication by
+\[
+ D^{(n)}(x_1,\ldots,x_n,t)=\prod_{i=1}^n z(H_p(x_i),t)^{j(x_i)},
+ \qquad \beta_n=\Ad D^{(n)},\qquad\alpha_n=\beta_n^{-1}.              \tag{4}
+\]
+The pointer coordinate stays fixed during all uses. The diagonal factors commute, so sequential uses in any order give this same action.
+
+\panel{\topic{Proposition 3}These automorphisms preserve all positions, products of the two reference states and each separate modular action. They respect compressed rational products on every allowed domain. For one record, the reduced multiplier on \(fW_q\) is \(m_{v_p(q)}\). The shared averages on the data are compatible at all replica counts.}
+
+\topic{Proof}The unitaries belong to the position algebra, in the centralizer for each product state. Conjugation preserves products and adjoints. By (3) the target phase divided by the source phase on \(W_q\) is \(z(H_p,t)^{v_p(q)}\). This leaves graph support unchanged and integrates to the stated multiplier, also for the inverse by symmetry. On several records, multiply the coefficients before integrating. Permutations relabel the factors, and each idle register contributes one. \markend
+
+\subh{A finite rule}
+At two take \(M=2^h\) pointer words, \(N=2^k\) classes with \(0\le k\le h\). Interpret the class \(i\) as an integer in \(\{0,\ldots,N-1\}\) and the pointer \(t\) as an integer in \(\{0,\ldots,M-1\}\). Define
+\[
+              z(i,t)=1-2\one_{\{t=i\}}.                             \tag{5}
+\]
+These operations are involutions. The reduced one-record channel has the same law at fixed \(M\), whatever \(N\),
+\[
+     \mu=(1-1/M)\delta_1+M^{-1}\delta_{-1},\quad m=1-2/M.
+\]
+An odd exponent gives \(m\), an even exponent gives one. Changing the class assignment alters the shared experiment while keeping every one-record position coefficient fixed.
+
+\newpage
+\heading{07}{Three pointer digits suffice}{AN EXACT COUNTEREXAMPLE AT TWO}
+\panel{\topic{Theorem 4}For (5), two classes \(i,j\) give multiplier one when equal and \(1-4/M\) otherwise. Consequently
+\[
+       J=1-\frac4M\left(1-\frac1N\right),\qquad
+       b_{\rm ptr}=1-\frac NM,\qquad a=1-\frac1M.                  \tag{6}
+\]
+In particular \(M=N=8\) gives \(J=9/16,\ b_{\rm ptr}=0,\ a=7/8\).}
+
+\topic{Proof}Different rows disagree at exactly two words. The class match has probability \(1/N\) by Lemma 2. The uniform identity event of [48] requires phase one in every positive-measure class, which excludes the \(N\) used words. \markend
+
+\begin{center}
+\includegraphics[width=.965\linewidth]{curves.pdf}
+\end{center}
+
+The right matrix is the left matrix times its transpose divided by eight. Any two distinct classes witness failure with just one opposite step. The normalized amplitude \(9/16\) equals the fresh value \(|m|^2\). Observing only that scalar misses the shared correlations.
+
+\subh{A comparison with a common phase}
+Keep \(M=8\) and use the same row on every data class, equivalently \(N=1\). Averaging one record still gives \(3/4\) on each odd exponent. All opposite steps now cancel. The two rules have identical domains, clocks, single-record channels and distributions of every position.
+
+\newpage
+\heading{08}{Which tensor comparisons see the difference?}{THE CHOICE OF SITES MATTERS}
+Use the fixed finite tables of [45, 48]. At a given prime group the local valuation, unit digits, pointer digits and record indices at that prime into one site. Other primes have separate sites. On these tables the joint control (5) is diagonal with signs. It and its inverse have zero entry height on all tensor powers.
+
+\subh{Averaging still passes the comparison}
+For \(M=8\), on any list of marked records let \(d\) count classes with odd total exponent. The product phase is negative on exactly \(d\) words. Its average is \(1-d/4\). All such coefficients are dyadic with height at most two bits. At fixed arity and resolution one local diagonal map sends the input table to this output. Tensor power \(n\) uses one direct copy, at most \(2n\) bits and zero error. On the opposite graph itself the entries \(1,1/2\) and their linear inverses have height at most one bit per copy.
+
+The one-record multiplier \(3/4\) has rational inverse, permitted by the rounding argument of [45]. At higher arity \(d=4\) can occur, and the averaged channel need not be invertible. Reversibility in (4) concerns the full device. These prices exclude the cost of supplying the reference and do not compare tensors whose resolution grows with \(n\).
+
+\panel{\topic{A different test}If instead the two record positions must occupy separate tensor sites, a rank-one input of all ones on the balanced graph produces the matrix \(G\). For (5) with \(M=N=8\) this is \(\tfrac12 I+\tfrac12\mathbf1\mathbf1^\top\), of rank eight. Asymptotic flattening monotonicity then forbids this conversion at those sites [45, p.~3].}
+
+\topic{How far that test goes}For a finite set of position classes, rank one of the Gram matrix \(G\) means all unit rows are proportional. Their equal nonzero mean \(m\) makes them identical. More generally it suffices to require rank at most one for all matrices of cell averages of (1) on a generating sequence of finite partitions. The corresponding step kernels converge in \(L^2\), so the limiting integral operator has rank at most one. Its Gram vectors span one direction almost everywhere, by testing orthogonal complements. The same nonzero-mean argument applies.
+
+A zero mean allows opposite rows \(c_1=-c_2\) of mean zero and rank one. Separate record sites are a substantive restriction on a shared local resource. Prime locality alone does not impose that test.
+
+\newpage
+\heading{09}{The exact range at fixed phase law}{SHARED CANCELLATION AND THE IDENTITY FLAG}
+Keep the entire one-record probability \(\mu\) fixed. Let \(b=b_{\rm ptr}\) be the largest probability of an exact identity output certified by a pointer effect alone, uniformly over the inputs. In the faithful product model [48, Theorem 2],
+\[
+ P=\{t:c(x,t)=1\text{ for }\lambda\text{-almost every }x\}
+   =\{t:K(t)=1\},\qquad b=\st(P)\le a .
+\]
+Indeed \(\re K=1\) forces each phase to equal one almost surely. Uniform success requires the pointer effect to be supported there. The upper bound follows by testing longer and longer prime chains, since the equal superposition return converges to \(a\) [46, 47].
+
+\panel{\topic{Theorem 5}For the measurable arithmetic realizations on pages 2--3, the attainable pairs \((b,J)\) are exactly
+\[
+ \{(a,1)\}
+ \ \cup\
+ \{(b,J):0\le b\le a,\ b<1,\ L_m(b)\le J<1\},
+ \qquad
+ L_m(b)= b+\frac{|m-b|^2}{1-b}.                                    \tag{7}
+\]
+In particular \(J\) alone ranges over the closed interval \([|m|^2,1]\). If \(\mu=\delta_1\) only \((1,1)\) occurs.}
+
+\topic{Necessity}We have \(\int K\dd\st=m\) and \(K=1\) on \(P\). Apply Cauchy--Schwarz to \(\int_{P^c} K\dd\st=m-b\) to get \(J\ge L_m(b)\). Equality requires constant \(K\) off \(P\). At \(J=1\), Theorem 1 gives \(b=a\). If \(b=1\) then \(K=1\) almost everywhere. Attainability is proved on page 10.
+
+\subh{What can the measurement exclude?}
+For \(m\ne1\), rearranging (7) gives
+\[
+         b\le\min\left\{a,\ \frac{J-|m|^2}{J+1-2\re m}\right\}.   \tag{8}
+\]
+An observed \(J=|m|^2<1\) rules out every positive uniform flag. Any \(J<1\) in the attainable interval still permits zero. For instance, the value \(9/16\) on page 7 forces \(b=0\) even knowing only \(m=3/4\) and \(J\).
+
+\newpage
+\heading{10}{Realizing the whole range}{A CONSTRUCTION ON THE EXISTING ARITHMETIC COORDINATES}
+For any prime \(p\), Haar probability on \(\Z_p^\times\) is nonatomic. One can read a uniform variable in \([0,1)\) by dropping the leading nonzero digit and taking the successive base-\(p\) digits after the radix point. The ambiguous expansions form a null set. Apply this to \(H_p\) for a uniform \(X\) and to the pointer unit for an independent uniform \(T_0\). These laws remain uniform on the arrow range by Lemma 2.
+
+\topic{Construction for Theorem 5}The corner \((a,1)\) follows by sampling \(z\) of law \(\mu\) on the pointer independently of \(X\). Now fix \(0\le b\le a\) with \(L_m(b)<1\). Reserve \(T_0<b\) for \(z=1\). On the complement set
+\[
+ T=\frac{T_0-b}{1-b},\qquad
+ \nu=\frac{\mu-b\delta_1}{1-b},\qquad d=\int z\dd\nu=\frac{m-b}{1-b}.
+\]
+Use a measurable \(F:[0,1)\to\T\) of law \(\nu\), for example the quantile in angle. For \(0\le u<1\), on the complement take
+\[
+ z(X,T)=
+ \begin{cases}
+ F(T),&X<u,\\
+ F\big(\{T+(X-u)/(1-u)\}\big),&X\ge u ,
+ \end{cases}                                                       \tag{9}
+\]
+where braces denote fractional part. For each \(X\), translation preserves the uniform law in \(T\). Thus the one-record phase has law \(\mu\) after restoring the reserved branch.
+
+\panel{For fixed \(T\), averaging over \(X\) on the complement gives
+\[
+             K=uF(T)+(1-u)d,\qquad
+             J=L_m(b)+u^2(1-L_m(b)).
+\]
+Since \(|d|<1\), this \(K\) has modulus less than one. The reserved branch is the entire flag. Varying \(u\) fills the required interval.}
+
+For \(L_m(b)=1\) the interval below one is empty. At \(u=1\) use the common phase on the entire complement, so the flag weight becomes \(a\). Setting \(b=0\) when \(|m|<1\) proves the claimed projection onto the \(J\)-axis. Point masses give only \(J=1\). \markend
+
+Theorem 5 concerns measurable couplings. Its exact finite arithmetic counterpart at one lower endpoint is (5). General quantiles have no asserted dyadic implementation.
+
+\newpage
+\heading{11}{Keeping a continuous field without extra atoms}{WHY THE SIGN AT MINUS ONE IS DISPENSABLE}
+The three-bit example puts some phase mass at \(-1\). By [45, Theorem 3] that atom contributes a discontinuous remainder in the normalized field experiment. The obstruction persists without it.
+
+\panel{\topic{Corollary 6}Take \(\mu=a\delta_1+(1-a)U_\T\) with \(U_\T\) uniform on the circle, \(0<a<1\), and all other primes trivial. Every nonzero exponent has multiplier \(m_k=a\). In the field limit of [45] the calibrated amplitude is \(a\) with zero remainder. One can have \(b=0\) and any \(a^2\le J<1\).}
+
+\topic{Proof}Apply (9) with \(b=0\). The sole atom of the product law is the identity, so the squared remainder in [45, Eq.~(7)] vanishes. This is a statement about the one-record channel at the specified limit. \markend
+
+\subh{A version with finite sign controls at each valuation}
+At two, split the original pointer digits into \(N\) independent lists, one per equal class from Lemma 2. Use \(N=2^k\). On the list for class \(i\) draw independent signs \(\eta_{i,j}\) for \(j\ge0\) with plus probability \(r_0=1-2^{-h}\), \(h\ge2\). At position \(x\) of class \(i\), use the diagonal sign \(\eta_{i,j(x)}\) in place of \(z^{j(x)}\) in (4). This is the hidden control of [48] up to a class factor.
+
+For distinct valuations in one class the product mean is \(a=(2r_0-1)^2\), so (3) gives the stated phase law at every rational mark. Each class admits every source valuation \(j\ge1\) for \(W_2\) [48, p.~10] and Lemma 2. Uniform acceptance requires an infinite sequence of independent biased signs to be constant. Thus \(b=0\). Between different classes the two edge coefficients are independent, giving \(G=a^2\) there. On the same class \(\re G\le1\). Hence
+\[
+                   a^2\le J\le a^2+(1-a^2)/N .
+\]
+At \(h=4\) this keeps amplitude \(49/64>1/2\). Every sign at a specified valuation uses finitely many digits. This example has a single shared pointer and the same operation on each replica. It uses a different sign from one valuation to the next, unlike (4).
+
+\newpage
+\heading{12}{Even all balanced measurements can miss a flag}{TWO DEVICES WITH IDENTICAL NEUTRAL OUTPUTS}
+Call a tuple of stationary arrows \emph{neutral} if \(\prod_i q_i=1\). These tuples and their position multiples generate the fixed algebra for simultaneous modular time of the records. Restrict attention to data after the common pointer has been averaged out.
+
+At two, use two bits of \((H_2-1)/2\) to form three classes with probabilities \(1/2,1/4,1/4\) by grouping the first two words. Four pointer digits draw a vector \(S=(S_1,S_2,S_3)\) of signs. Give each pattern the indicated number of words out of sixteen. Use (4) with \(z(i,t)=S_i(t)\).
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Number of minus signs & Patterns & Law A per pattern & Law B per pattern\\
+\midrule
+0 & 1 & 1 & 0\\
+1 & 3 & 4 & 5\\
+2 & 3 & 1 & 0\\
+3 & 1 & 0 & 1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\panel{\topic{Theorem 7}The two reversible operations have identical one-record and two-record reduced maps. They agree on the entire neutral algebra at every number of records. Yet \(b_A=1/16,\ b_B=0\). The one-record identity weight in both is \(5/8\).}
+
+\topic{Proof}Both laws give \(\Pr(S_i=+1)=10/16\), so \(m=1/4\). Each vector \(S\) and its negative have the same \emph{combined} weight under the two laws. For class totals \(k_i\) of the exponents at two, the coefficient is \(\EE\prod_{i=1}^3 S_i^{k_i}\). An even total is unchanged under global negation. This proves agreement on neutral graphs. At most two classes give identical coefficients even for odd totals, by the marginal means. Position multiples follow pointwise, then normality gives the claim on the algebras. All three signs must be positive for a uniform flag. \markend
+
+For distinct classes the product mean is \(-1/4\). Two independent classes match with probability \(3/8\), so \(J=7/32\) in both devices. Three forward steps in three different classes give product means \(-1/2\) and \(-1\). This measurement carries net exponent three.
+
+\newpage
+\heading{13}{The same ambiguity with a continuous phase}{THE LOST INFORMATION IS A COMMON PHASE}
+Use the same class variable and the same two sign tables. In addition draw a single Haar phase \(Z\), independent of the signs, from the unused pointer digits. For a sign vector put \(e_i=(1-S_i)/2\) and set \(z(i,t)=Z^{e_i}\).
+
+\panel{\topic{Corollary 8}Both devices have the one-record law
+\[
+      \mu=\tfrac58\delta_1+\tfrac38 U_\T
+\]
+and the same two-record action. Their reduced actions agree on every neutral algebra at every arity. Their flag weights are still \(1/16\) and zero.}
+
+\topic{Proof}For arbitrary integer class totals \(k_i\), integration over \(Z\) gives the coefficient
+\[
+                 \Pr\{k_1 e_1+k_2 e_2+k_3 e_3=0\}.                 \tag{10}
+\]
+When \(\sum k_i=0\), the event is invariant under \(e_i\mapsto 1-e_i\) simultaneously. Complementary patterns have the same combined weights as before. For at most two nonzero \(k_i\), the joint sign probabilities are determined by the means and the pair product. Those agree by Theorem 7. Almost surely \(Z\ne1\), so acceptance is again the all-positive event. \markend
+
+\subh{A direct three-record reading}
+With \(k=(1,1,1)\), equation (10) is precisely the flag weight for these devices. Both the one-record and two-record readings miss it. Opposite steps on distinct classes now have coefficient \(3/8\), the chance that the two signs agree, giving \(J=39/64\) overall.
+
+\topic{Arithmetic cost}All reduced coefficients in (10) are counts divided by sixteen. On each fixed table at the grouped prime site their \(n\)th tensor powers have height at most \(4n\). The Haar phase coupling is measurable. The finite sign example on page 12 already gives the same obstruction with a finite pointer register.
+
+\topic{Scope}The neutral data here include arbitrary position conditioning on the \emph{data} graphs. They exclude measurements of the pointer and coherent comparisons to other total frequencies. Both devices are explicit automorphisms on the retained system, which can be distinguished by additional observations.
+
+\newpage
+\heading{14}{What repeated use of a pointer recovers}{BALANCED POWERS AND AN ABSOLUTE PHASE TEST}
+There is a general reconstruction using the shared data action without direct pointer readout. It requires access to marked graph coefficients. For nonnegative integers \(j,k\), take \(j\) forward steps and \(k\) backward steps on separate records. Let \(A_{jk}=V^{\otimes j}\otimes(V^*)^{\otimes k}\). Measure
+\[
+ M_{jk}=
+ \frac{\om^{\otimes(j+k)}(A_{jk}^*\Ph_{j+k}(A_{jk}))}
+      {\om^{\otimes(j+k)}(A_{jk}^* A_{jk})}
+ =\int K^j\overline K^{\,k}\dd\st,\qquad M_{00}=1 .                \tag{11}
+\]
+Indeed (1) extends by multiplying the phases at fixed \(t\), and page 2 gives independent endpoint coordinates with the same law for both orientations. The coefficient in (11) is a state inner product. The real and imaginary parts can be read separately.
+
+\panel{\topic{Proposition 9}The balanced measurements \(M_{nn}\) decrease to the probability that the step phase is independent of the data position, with any phase allowed. The exact identity probability is
+\[
+ b=\lim_{n\to\infty}\
+   \sum_{j+k\le n}
+    \frac{n!}{j!k!(n-j-k)!}\,
+    \frac{M_{jk}}{4^{j+k}2^{n-j-k}} .                              \tag{12}
+\]}
+
+\topic{Proof}The first limit integrates \(|K|^{2n}\) and \(|K|=1\) means equality in the triangle inequality at that pointer value. The second expression integrates the \(n\)th power of
+\[
+                \tfrac12+\tfrac14 K+\tfrac14\overline K
+                       =\tfrac12(1+\re K)\in[0,1].
+\]
+This equals one exactly on \(P\). Bounded convergence proves both limits. \markend
+
+\subh{Which part of the measurement is additional?}
+The cross terms with \(j\ne k\) use the original phase convention for the marked arrow. If the only accessible output is the simultaneous modular expectation, these terms are removed. Pages 12--13 prove the resulting ambiguity even if arbitrary neutral tests replace \(M_{nn}\). Equation (12) gives decreasing upper bounds. No general finite stopping rule or nonzero lower certificate is implied.
+
+\newpage
+\heading{15}{How much does an approximate test prove?}{UNIFORM ERROR AND MEAN SQUARE ERROR}
+Write \(\ellg=\norm{G-J}_{L^2(\lambda\otimes\lambda)}\). This is the norm of the component orthogonal to the marked line, divided by \(\norm{\bal}_{2,\om\otimes\om}\). It differs from the cancellation deficit \(1-J\).
+
+\panel{\topic{Proposition 10}For every complex scalar \(\gamma\),
+\[
+ |1-\gamma|\le\norm{G-\gamma}_\infty,\qquad
+ 1-J\le\norm{G-J}_\infty .
+\]
+If the centered vectors \(c_x-K\) span \(d<\infty\) dimensions up to null sets, then
+\[
+                     1-J\le\sqrt d\,\ellg.                         \tag{13}
+\]
+A pointer with \(M\) possible values gives \(d\le M-1\) for a position-independent one-record moment.}
+
+\topic{Proof}By the ball argument on page 4, one lies in the essential range of \(G\). This gives the uniform bounds. Center the kernel in both variables by subtracting row and column means and adding back the grand mean. The resulting kernel is
+\[
+             G_0(x,y)=\langle c_x-K,c_y-K\rangle_{L^2(\st)} .
+\]
+This centering is an orthogonal projection annihilating constants, so \(\norm{G_0}_2\le\ellg\). In \(d\) dimensions the integral operator of \(G_0\) is positive of rank at most \(d\), with trace \(\int\norm{c_x-K}^2\dd\lambda(x)=1-J\). This follows by expanding in an orthonormal basis of the centered span. Apply Cauchy--Schwarz to its eigenvalues. Finally every \(c_x-K\) has mean zero on the pointer. \markend
+
+\subh{Sharpness in the three-bit experiment}
+For (5) with \(N=M\), \(G\) has constant row mean. Its centered kernel has \(M-1\) equal nonzero eigenvalues \(4/M^2\) for uniform class weights. Thus \(\ellg=4\sqrt{M-1}/M^2\) and (13) is exact. For eight words \(\ellg^2=7/256\) and \(1-J=7/16\).
+
+A near equality \(J\simeq1\) controls the mean square variation in (2). Equation (7) shows why it cannot generally certify positive identity weight.
+
+\newpage
+\heading{16}{A shared pointer can look fresh}{INCREASING THE NUMBER OF ORBIT CLASSES}
+Split the unit at two into \(N=2^k\) equal classes. On the same pointer draw \(N\) independent signs \(Z_i\) of common mean \(m\) with \(|m|<1\). Use \(z(i,t)=Z_i(t)\) in (4). Every copy can use the entire pointer, including the signs used by the other copies. At \(m=3/4\) each class needs three fair digits.
+
+\panel{\topic{Proposition 11}For these reversible operations,
+\[
+ \begin{aligned}
+  G(i,j)&=m^2+(1-m^2)\one_{\{i=j\}},&
+  J&=m^2+\frac{1-m^2}{N},\\
+  \ellg&=(1-m^2)\frac{\sqrt{N-1}}{N},&
+  b&=\left(\frac{1+m}{2}\right)^N .
+ \end{aligned}
+\]
+At any fixed number of records the averaged operations converge in the state \(L^2\) norm on each input to the fresh-pointer operation. The uniform error from a fresh pointer on \(\bal\) stays \(1-m^2\).}
+
+\topic{Proof}Independence gives the off-diagonal coefficient. The diagonal indicator has probability \(1/N\) and variance \((N-1)/N^2\). A perfect pointer has all signs positive. These observations prove the formulas.
+
+On \(n\) records let \(Q\) be the central event that some two class labels coincide. Its product-state probability is at most \(\binom n2/N\). Off this event, each record uses a different independent sign. Testing graph tensors and using normality gives equality of the two operations off \(Q\). Consequently
+\[
+  \norm{\Ph_n(X)-T^{\bto n}(X)}_{2,\om^{\otimes n}}
+       \le 2\norm X\sqrt{\binom n2/N}.
+\]
+A coincident class still has positive measure at every finite \(N\). On it the multiplier of \(\bal\) is one, proving the operator norm assertion. \markend
+
+\subh{A limitation of asymptotic measurements}
+Here \(\ellg\to0\) at a fixed one-record channel, while \(J\to m^2<1\). The number of available pointer directions grows. A proof from small mean square error would need a bound of the kind in (13) or another quantitative hypothesis. Exact invariance of a single marked line in Theorem 1 remains decisive.
+
+\newpage
+\heading{17}{What if every pointer observable must persist?}{THREE DIFFERENT CONSISTENCY REQUIREMENTS}
+In (4) adding an idle record leaves the reversible action on previously used data and pointer \emph{positions} unchanged. It also leaves every previous averaged data action unchanged. A moving operator of the pointer factor may acquire an extra coefficient from the added record.
+
+\panel{\topic{Proposition 12}Suppose one joint automorphism on \(\Bp\bto\Bp\bto R\) restricts on each data record together with the \emph{whole} pointer factor to the same specified one-record automorphism \(\beta\) of page 3. Then the reduced operation at \(p\) is a deterministic phase with \(|m|=1\), and opposite steps cancel.}
+
+\topic{Proof}A pointer observable belongs to both old algebras, whose intersection is the pointer factor. Thus \(\beta(1\otimes R)\subseteq 1\otimes R\). In the one-record algebra, \(\beta\) fixes the data positions, so it maps their relative commutant \(\D\bto R\) onto itself. Its image is also generated by \(\D\otimes1\) and \(\beta(1\otimes R)\). Slicing in the first variable proves \(\beta(1\otimes R)=1\otimes R\).
+
+As \(R\) is a factor, the relative commutant of that pointer is the data algebra. Hence \(\beta\) restricts to an automorphism of the data. On \(V\) this restriction is \(mV\), by the one-record inverse average. The initial projection \(s\) is fixed, forcing \(|m|=1\). A phase of such a mean is deterministic. \markend
+
+\subh{Why this does not explain a noisy common phase}
+Even a common random \(U\) with a perfectly cancelling opposite product will generally change a moving pointer observable under a second use. Demanding full pointer consistency excludes that model too. The natural shared experiment in [48] holds the readable position fixed during the interaction.
+
+\topic{A weaker candidate}The middle condition worth investigating is preservation of the bare marked line after sharing. It allows genuine phase noise with \(|m|<1\). Preserving only the stationary algebra is weaker, as (5) demonstrates. Simultaneous modular averaging is one operation that fixes the whole stationary algebra. The uniqueness of that conditional expectation does not require an arbitrary preparation to act as that expectation.
+
+\newpage
+\heading{18}{What the geometry settles}{CONCLUSIONS, ASSUMPTIONS AND REFERENCES}
+\topic{Intrinsic cancellation}Reversing an edge on its own path cancels the pointer phase. On independent records, two opposite steps have zero total modular frequency and independent endpoint labels. Their phases need not cancel. The unit product on page 5 supplies a conserved label without a new auxiliary algebra.
+
+\topic{Exact recovery}If the shared output of the bare opposite step has no component outside its marked line, it equals the original step. This forces one internal pointer unitary and recovers the full phase atom by [48]. The conclusion uses the actual shared operation. Treating its multiplier as a scalar by definition would already assume the decisive property.
+
+\topic{What the observations determine}Equations (7)--(8) give sharp limits on the uniform flag from \(J\) and the one-record law. Even all neutral outputs can fail to determine the flag. The unbalanced coefficients of (11) recover its weight in the limit. A measurable flag need not be decidable from a finite residue word [48].
+
+\panel{\topic{Next question}Can the geometry of two independent inputs justify comparing their position coefficients at separate tensor sites when they use one pointer at the same prime? For nonzero one-step mean, the rank test on page 8 would force the marked line to be preserved, before any projection back onto that line.}
+
+\subh{Sources and limits}
+Numbered references are to the Adelic ATG series. [19, 20] construct the corner and modular state. [40, 42] specify the marked vectors and stationary pair. [43, 44] distinguish synchronized shifts, stationary measurements and compatible replicas. [45, pp.~3--7] gives the fixed-table comparison by prime and the field limit. [46, 47] give the return bound and the chain decomposition. [48, pp.~2--8] constructs the largest pointer projection and the same-pointer comparison.
+
+The results use ordinary replicas of stationary records, each with two arms. They do not assert admissibility under every possible assignment of tensor sites, joint consistency on moving pointer observables, or symmetry of a separate Dirac operator. The one-record field statement uses the limit of [45]. No new spacetime dynamics is inferred. The exact computations check finite examples and algebraic identities. The general arguments have not been independently peer reviewed.
+
+\end{document}

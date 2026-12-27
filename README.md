@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 48 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 49 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -67,12 +67,13 @@ flowchart TD
     A45 --> C46["Coherence at one prime<br/>Test signed responses and returns"]
     C46 --> R47["Finite records<br/>Verify an identity branch"]
     R47 --> P48["Reversible pointers<br/>Find the common fixed space"]
-    P48 --> O["Can a shared pointer force<br/>opposite steps to cancel?"]
+    P48 --> J49["Shared pointer<br/>Test opposite steps"]
+    J49 --> O["When do independent records<br/>require separate tensor sites?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49 focus
     class W,R,O,T2 question
 ```
 
@@ -106,6 +107,7 @@ flowchart TD
 | 46 | Measure coherence loss at a prime from one fixed input preparation. Derive sharp finite bounds, combine them across primes and test compatibility even with positive responses. | [Measuring coherence loss at each prime](atg/coherence/README.md) |
 | 47 | Determine when a finite record certifies an identity branch. Compare adaptive output experiments with a verified pointer that bounds the mass of nearby phases. | [Can a finite record certify coherence?](atg/records/README.md) |
 | 48 | Find the largest identity projection in a reversible arithmetic pointer. Compare three implementations of one channel and test what survives at finite precision. | [Which pointer records certify coherence?](atg/pointer/README.md) |
+| 49 | Test cancellation on independent position records sharing a pointer. Use a conserved product of local units to separate modular balance from equality of phases. | [Do opposite arithmetic steps cancel?](atg/cancellation/README.md) |
 
 ## From modular time to locality
 
@@ -155,7 +157,11 @@ In the [finite record experiment](atg/records/records.html), the return on eight
 
 In the [pointer experiment](atg/pointer/pointer.html), three reversible operations at two have the same reduced identity weight of $1/4$. One records the identity on a two-digit word. Another hides it even from the full pointer factor. The third has a measurable identity event of weight $1/4$ with no finite word certifying it.
 
-**Can a shared arithmetic preparation force opposite marked steps to cancel on two independent position records with a common pointer?** Exact cancellation would give a single pointer unitary at every occurrence of the prime arrow and recover the full identity weight. Replicas prepared with fresh pointers test a different correlation.
+[Note 49](atg/cancellation/atg-cancellation.pdf) shows how two opposite steps can balance in modular time while their phases disagree. The product of the two local units within each record survives every reciprocal rational shift. A device can use this product to choose different phases on different orbits. If the shared average sends the bare opposite arrow to a scalar multiple of itself, that scalar must be one.
+
+In the [shared pointer experiment](atg/cancellation/cancellation.html), a three-bit pointer gives the same mean of $9/16$ whether shared or reset. Selecting records in the same arithmetic class raises the shared response to one while the reset response stays at $9/16$. The balanced tests also compare two devices that agree on every neutral data measurement and have different readable identity weights.
+
+**Can the geometry of independent records require comparing their position coefficients at separate tensor sites when both use one pointer at the same prime?** At nonzero one-step mean, the rank test in Note 49 would then force exact cancellation.
 
 The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 
