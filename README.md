@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 50 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 51 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -69,12 +69,13 @@ flowchart TD
     R47 --> P48["Reversible pointers<br/>Find the common fixed space"]
     P48 --> J49["Shared pointer<br/>Test opposite steps"]
     J49 --> S50["Independent data sites<br/>Count the shared pointer"]
-    S50 --> O["When can we forget the pointer<br/>without losing marked information?"]
+    S50 --> T51["Modular sufficiency<br/>Transport the four-arm clock test"]
+    T51 --> O["When do the joint and reduced clocks<br/>agree on a position reading?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49,S50 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49,S50,T51 focus
     class W,R,O,T2 question
 ```
 
@@ -110,6 +111,7 @@ flowchart TD
 | 48 | Find the largest identity projection in a reversible arithmetic pointer. Compare three implementations of one channel and test what survives at finite precision. | [Which pointer records certify coherence?](atg/pointer/README.md) |
 | 49 | Test cancellation on independent position records sharing a pointer. Use a conserved product of local units to separate modular balance from equality of phases. | [Do opposite arithmetic steps cancel?](atg/cancellation/README.md) |
 | 50 | Separate independent data from their shared pointer. Count the cost of returning its label and detect failed exchange with one stationary probe. | [Do independent records fix the tensor sites?](atg/sites/README.md) |
+| 51 | Determine which arithmetic experiment must survive pointer erasure. Test a single modular time and find a sharp identity threshold for commuting expectations. | [When can the shared pointer be forgotten?](atg/forgetting/README.md) |
 
 ## From modular time to locality
 
@@ -167,7 +169,11 @@ In the [shared pointer experiment](atg/cancellation/cancellation.html), a three-
 
 In the [independent records experiment](atg/sites/sites.html), exchange the backward records of two trials. Independent pointer draws change the product from one to $1/4$. One draw for all four records leaves it at one. The entropy experiment shows how little information the pointer can acquire while the extra ATG cost stays fixed.
 
-**Can arithmetic modular sufficiency require lossless forgetting of the pointer on the stationary state prepared from two identical independent marked probes?** At a constant nonzero one-step mean, zero relative entropy loss for this state would force opposite phases to cancel.
+[Note 51](atg/forgetting/atg-forgetting.pdf) recovers the stationary test from four independent copies of the original arithmetic clock perturbation. Leaving any arm unperturbed removes the moving term. The original observations can remain sufficient while the transported test loses information. A single bounded reading of depth at one time of the transported modular flow detects that loss.
+
+In the [modular sufficiency experiment](atg/forgetting/forgetting.html), choose **Count pairs** and set the identity probability to 60%. If the phase law has no other atom and the ordinary and transported expectations commute on the tested balanced graphs, four opposite pairs force cancellation. Three still allow a counterexample. The precision experiment shows what changes when commutation is only approximate.
+
+**Does the arithmetic geometry require the joint modular clock, followed by pointer erasure, to agree with the reduced clock on one position reading?** Agreement for the depth reading in Note 51 would suffice for lossless forgetting on the marked probe.
 
 The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 

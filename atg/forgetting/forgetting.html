@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can the shared pointer be forgotten? · Adelic ATG 51</title>
+<style>
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+aside{align-self:start}p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+.formula{font-size:.89rem}.controls{gap:6px}
+input[type="range"]{margin-bottom:0}
+@media(max-width:500px){#chart text{font-size:16px}}
+.formula{font-size:.91rem}.legend span:before{background:var(--swatch,currentColor)}
+#key span{color:var(--ink)}#key{gap:4px 13px}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}nav button{text-align:left}}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.pair label{margin-top:4px}.pair select{margin-bottom:0}
+#chart text.coeff{font-size:18px;font-weight:650;fill:#142d42}
+#chart text.card{font-size:17px;font-weight:650;fill:white}
+#chart text.cap{font-size:16px;font-weight:640;fill:#142d42}
+#chart text.num{font-size:15px;font-weight:640}
+#chart text.light{fill:#fff}
+#chart text.cell{font-weight:640;font-size:15px}
+#chart text.bold{fill:#142d42;font-weight:620}
+#chart{max-height:365px}
+#finding{line-height:1.5;min-height:0}
+@media(max-width:470px){.values b{font-size:1.04rem} #chart text.num{font-size:17px} #chart text.cell{font-size:17px}}
+.formula{line-height:1.5}.values b{font-size:clamp(1rem,1.7vw,1.29rem)}
+#chart .smallcap{font-size:14px;font-weight:580}
+#chart .figure{font-size:21px;font-weight:600;fill:#142d42}
+#chart .figure.light{fill:white}
+.fraction{font-variant-numeric:tabular-nums}
+@media(max-width:600px){#chart .smallcap{font-size:16px}.values b{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 51</span><span>Modular sufficiency &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>When can the shared pointer be forgotten?</h1>
+<p class="intro">Two arithmetic records move in opposite directions. Both read the same pointer. Compare the original clock with the clock after the interaction, then see how much repeated tests can certify.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="probe" aria-pressed="true">Follow the probe</button>
+<button id="overlap" aria-pressed="false">Two projections</button>
+<button id="threshold" aria-pressed="false">Count pairs</button>
+<button id="precision" aria-pressed="false">Test precision</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="probeControls">
+<div class="tag">01 &nbsp; / &nbsp; Prime two</div>
+<h2>Which state survives?</h2>
+<p class="note">Each record has two arms. A stationary signal connects the two middle levels of a pair of two-level chains. The pointer can change its sign.</p>
+<label for="experiment">Preparation</label>
+<select id="experiment">
+<option value="transported">Four arms through the interaction</option>
+<option value="static">Four arms before the interaction</option>
+<option value="proper">Leave one arm unperturbed</option>
+</select>
+<label for="device">Shared pointer</label>
+<select id="device">
+<option value="parity">One parity bit</option>
+<option value="eight">Eight pointer words</option>
+<option value="common">One common sign</option>
+</select>
+<label for="delta">Probe strength δ</label>
+<select id="delta"><option value=".125">1/8</option><option value=".25" selected>1/4</option><option value=".375">3/8</option><option value=".4375">7/16</option></select>
+<div class="formula" id="probeInfo"></div>
+</section>
+<section id="overlapControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Stationary graphs</div>
+<h2>Commuting or equal?</h2>
+<p class="note">One line represents data read directly. The other represents data carried through the interaction. Move the two lines from perpendicular to coincident.</p>
+<label for="level">Overlap v <output id="levelVal" for="level"></output></label>
+<input id="level" type="range" min="0" max="100" value="0">
+<div class="controls"><button data-level="0">Perpendicular</button><button data-level="50">Half</button><button data-level="100">Equal</button></div>
+<div class="formula" id="overlapInfo"></div>
+</section>
+<section id="thresholdControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; Exact commutation</div>
+<h2>How many pairs?</h2>
+<p class="note">Assume each endpoint has the same phase law with no atoms away from one. Require the two projections to commute exactly on every balanced step test up to the chosen count.</p>
+<label for="mass">Identity probability <output id="massVal" for="mass"></output></label>
+<input id="mass" type="range" min="50" max="80" value="60">
+<label for="count">Largest pair count N <output id="countVal" for="count"></output></label>
+<input id="count" type="range" min="1" max="16" value="4">
+<div class="controls"><button data-mass="60" data-count="3">Three pairs</button><button data-mass="60" data-count="4">Four pairs</button><button data-mass="50" data-count="16">At half</button></div>
+<div class="formula" id="thresholdInfo"></div>
+</section>
+<section id="precisionControls" hidden>
+<div class="tag">04 &nbsp; / &nbsp; Approximate tests</div>
+<h2>Hide a second sign</h2>
+<p class="note">Keep 60% of each phase law at the identity. Concentrate a continuous part near the opposite sign. Increase L to narrow this concentration.</p>
+<label for="power">Concentration L <output id="powerVal" for="power"></output></label>
+<input id="power" type="range" min="5" max="22" value="10">
+<label for="size">Largest pair count N <output id="sizeVal" for="size"></output></label>
+<input id="size" type="range" min="1" max="24" value="4">
+<div class="controls"><button data-power="5">Broad</button><button data-power="10">Narrow</button><button data-power="22">Very narrow</button></div>
+<div class="formula" id="precisionInfo"></div>
+</section>
+</aside>
+
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 51</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,x>0 && x<.00001?x.toExponential(4):fmt(x,x>0 && x<.01?9:6))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="--swatch:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+
+let mode="probe";
+const chart=byId("chart");
+const box=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const caption=(x,y,s,cls="cap",anchor="middle")=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+s+'</text>';
+function startChart(height,desc){
+  chart.setAttribute("viewBox","0 0 530 "+height);
+  chart.setAttribute("aria-label",desc);
+}
+function probe(){
+  const which=byId("device").value, event=byId("experiment").value;
+  const [v,weight,words]={
+    parity:[0,.5,"A single bit makes opposite signs equally likely across the two classes."],
+    eight:[.5,7/8,"Across classes, two of the eight words reverse the sign."],
+    common:[1,.5,"Both records use the same sign, so their product is always one."]
+  }[which];
+  const u=event==="proper"?0:num("delta")**2, g=event==="transported"?v:1;
+  const F=x=>((1+x)*Math.log1p(x)+(1-x)*Math.log1p(-x))/2;
+  const alpha=Math.log1p(u)-Math.log1p(-u);
+  const lost=4/9*weight*(F(u)-F(u*g));
+  const defect=4/9*weight*(1-g*g)*Math.sin(alpha)**2;
+  set("probeInfo",event==="proper"?"A moving term needs all four arms. With one left at its reference, the stationary test has no such term.":
+    event==="static"?"Before the interaction there is no pointer dependence. Appending a fresh pointer recovers the input.":words);
+  show("Two-level chains at prime two", lost?"The pointer carries information":"The pointer can be erased here",
+    "The matrices show the stationary density on the two middle levels for different record classes. Losses average over all classes.",
+    [["Input amplitude",u],["Entropy loss (nats)",lost],["Modular defect",defect]],
+    [["Diagonal",ink],["Positive amplitude",teal],["Erased or absent",gray]],
+    "The modular defect measures how far the averaged sign reading at time one falls short of unit norm squared. "+
+    (defect?"It detects the loss even though the pointer’s own clock and the data position probabilities are unchanged.":"The transported and reduced clocks agree for this test."));
+  startChart(221,"Middle block. The cross-class amplitude changes from "+u+" to "+(u*g)+".");
+  let s=line(265,14,265,206);
+  for(let side=0;side<2;side++){
+    const x=side?399:131, value=side?u*g:u;
+    s+=caption(x,26,side?"After forgetting":"At preparation");
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+      const cx=x+114*(j-.5), cy=81+i*71, y=i===j?1:value;
+      s+=box(cx-55,cy-33,110,66,i===j?ink:y?teal:"#e5eded",5);
+      s+=caption(cx,cy+6,fmt(y,4),"figure"+(y?" light":""));
+    }
+    s+=caption(x,211,"Eigenvalues 1 ± "+fmt(value,5),"smallcap");
+  }
+  chart.innerHTML=s;
+}
+function overlap(){
+  const x=num("level")/100, y=Math.sqrt(1-x*x), comm=x*y, loss=y*y;
+  set("levelVal",fmt(x));
+  set("overlapInfo","Commutator norm = v × √(1 − v²). Variance = 1 − v². The two expressions vanish together at v = 1.");
+  show("A single pair of positions", x===0?"Commuting with total loss":x===1?"Commuting with no loss":"The two projections disagree",
+    "The horizontal direction keeps ordinary data. The second direction is the transported one. Its projection has length v.",
+    [["Overlap",x],["Commutator norm",comm],["Phase variance",loss]],
+    [["Ordinary data",teal],["Transported data",rust],["Their overlap","#6163a0"]],
+    x===0?"The parity example lands here on different classes. Either order of averaging gives zero. Commutation alone cannot detect a deleted signal.":
+    x===1?"The two directions coincide. The transported signal is fully available after forgetting the pointer.":
+    "At intermediate overlaps the order of averaging matters. The eight-word example has overlap one half on different classes.");
+  startChart(239,"A horizontal unit vector and a transported unit vector with overlap "+x+".");
+  const a=122,b=196,R=161,X=a+R*x,Y=b-R*y;
+  let s=line(56,b,344,b,teal,2.8)+line(a,21,a,b+18,gray,1);
+  s+=path(seq(61,k=>[a+R*Math.cos(Math.PI*k/120),b-R*Math.sin(Math.PI*k/120)]),gray,1.3);
+  s+=line(X,Y,X,b,"#6163a0",1.8,"4 3")+line(a,b,X,Y,rust,3)+line(a,b+6,X,b+6,"#6163a0",4);
+  s+=dot(a,b,ink)+dot(a+R,b,teal,6)+dot(X,Y,rust,6)+dot(X,b+6,"#6163a0",4);
+  s+=caption(203,228,"Projection onto data","smallcap");
+  s+=box(359,47,159,115,"#eff6f5",7)+caption(438,83,"Angle","cap")+caption(438,126,fmt(Math.acos(x)*180/Math.PI,1)+"°","figure");
+  chart.innerHTML=s;
+}
+function threshold(){
+  const n=num("count"), pct=num("mass"), a=pct/100, cut=k=>.5+.5/(k+1);
+  const beta=2*pct-100, slack=100-(n+1)*beta, passes=slack<=0;
+  const first=beta?Math.ceil(100/beta)-1:Infinity;
+  set("massVal",pct+"%");set("countVal",n);
+  set("thresholdInfo",first===Infinity?"At half, no finite number of exact tests suffices.": "The first sufficient count for this mass is "+first+(first===1?" opposite pair.":" opposite pairs."));
+  const length=passes?0:Math.max(n+1,Math.ceil(beta*n*(n+1)/slack));
+  show("Identity mass and replicated observations",passes?"Cancellation is forced under these assumptions":"A counterexample fits these tests",
+    "Every point is the minimum identity probability that guarantees cancellation at the indicated number of opposite pairs. Equality suffices.",
+    [["Identity mass",a],["Required mass",cut(n)],["Pairs tested",n]],
+    [["Threshold",teal],["Current identity mass",rust]],
+    passes?"This guarantee requires exact commutation and excludes any other phase atoms. Switch to Test precision to see what small errors can hide.":
+      "Equation (8) gives a law with ratio atom "+fmt(beta/100)+" using Fejér length "+length+". All these tests commute exactly, yet opposite steps fail to cancel on different classes.");
+  startChart(226,"Exact threshold for cancellation");
+  plot(.49,.81,[.5,.6,.7,.8],[1,4,8,12,16].map(k=>[(k-1)/15,k]),"Required probability versus pairs tested. Selected threshold "+fmt(cut(n))+".","Number of opposite pairs",(X,Y)=>{
+    const pts=seq(16,k=>[X(k/15),Y(cut(k+1))]);
+    let s=line(X(0),Y(a),X(1),Y(a),rust,2,"7 3")+line(X((n-1)/15),Y(.49),X((n-1)/15),Y(.81),ink,1.35,"4 4");
+    s+=path(pts,teal)+pts.map((p,i)=>dot(...p,teal,i===n-1?7:4)).join("");
+    return s+dot(X((n-1)/15),Y(a),rust,4);
+  });
+}
+function precision(){
+  const j=num("power"), L=2**j, n=num("size");
+  const values=p=>{
+    const g=k=>.5*(1+(-1)**k*(1-k/2**p));
+    return [Math.max(...seq(n,k=>g(k+1)*Math.sqrt(1-g(k+1)**2))), .5*(1-g(1)**2)];
+  };
+  const [m,v]=values(j);
+  set("powerVal",L.toLocaleString("en-US"));set("sizeVal",n);
+  byId("power").setAttribute("aria-valuetext",String(L));
+  set("precisionInfo","The largest commutator norm over the first "+n+" pair counts is at most √(N/L) = "+fmt(Math.sqrt(n/L))+".");
+  show("Finite tests with a continuous remainder","Near commutation can hide the loss",
+    "For each L, the curve uses the worst overlap test through N pairs. The variance averages over the two arithmetic classes.",
+    [["One-step mean",.5+.1/L],["Worst commutator",m],["Phase variance",v]],
+    [["Commutator norm",teal],["Phase variance",rust]],
+    "The phases become concentrated near a second sign while remaining continuous away from the identity. At every fixed pair count the commutator approaches zero and the variance approaches one half.");
+  startChart(226,"The variance stays near one half as the maximum commutator gets small.");
+  plot(0,.54,[0,.1,.2,.3,.4,.5],[5,9,13,17,22].map(k=>[(k-5)/17,k]),"Finite approximation with exponent "+j+".","Concentration exponent   (L = 2 to this power)",(X,Y)=>{
+    let s=line(X((j-5)/17),Y(0),X((j-5)/17),Y(.54),ink,1.3,"4 4");
+    for(const [t,c] of [[1,rust],[0,teal]]){
+      const pts=seq(18,k=>[X(k/17),Y(values(k+5)[t])]);
+      s+=path(pts,c)+pts.map((p,i)=>dot(...p,c,i===j-5?6.5:3.3)).join("");
+    }
+    return s;
+  });
+}
+const sections={probe,overlap,threshold,precision};
+function draw(){sections[mode]();}
+for(const [name,fn] of Object.entries(sections)){
+  byId(name).addEventListener("click",()=>{
+    mode=name;
+    for(const key in sections){
+      byId(key).setAttribute("aria-pressed", String(key===mode));
+      byId(key+"Controls").hidden=key!==mode;
+    }
+    fn();
+  });
+}
+document.querySelectorAll("select,input").forEach(el=>el.addEventListener("input",draw));
+document.querySelectorAll(".controls button").forEach(el=>el.addEventListener("click",()=>{
+  for(const [key,val] of Object.entries(el.dataset))byId(key).value=val;
+  draw();
+}));
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={When can the shared pointer be forgotten?},pdfsubject={Modular sufficiency, transported clock tests and a sharp replica threshold}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MODULAR SUFFICIENCY \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{When can the shared pointer be forgotten?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\bto}{\bar\otimes}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\renewcommand{\AA}{\mathcal A}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\op}{\operatorname}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\pp}{P_{\rm ptr}}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bal}{\mathsf{B}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\ellg}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\suppop}{\operatorname{supp}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Zp}{\mathcal Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\jmat}{\mathbf 1\mathbf 1^*}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\var}{\mathcal V}
+\newcommand{\loss}{\mathcal L}
+
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sig}{\varsigma}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\HHt}{\widehat H}
+\newcommand{\gt}{\mathfrak g}
+\newcommand{\ut}{\mathcal U}
+\newcommand{\HHs}{\widehat S}
+\newcommand{\ar}{\mathcal R}
+\newcommand{\ddp}{\dd\pi(t)}
+\newcommand{\La}{\Lambda}
+\newcommand{\MD}{\operatorname{MD}}
+\newcommand{\nat}{\operatorname{nat}}
+
+\heading{01}{When can the shared pointer be forgotten?}{NOTE 51 \quad / \quad ADELIC ATG}
+Two independent arithmetic records follow opposite marked steps using a common pointer. Does modular sufficiency force the resulting stationary information to survive when the pointer is discarded?
+
+\panel{\topic{Answer}Sufficiency for the original arithmetic observations leaves room for a positive loss. The same clock perturbation already used in [24] supplies a decisive experiment. Take four independent copies, keep their stationary part and carry it through the interaction. Sufficiency of the ordinary data for this transported experiment is equivalent to lossless forgetting on the probe of [50].}
+
+\subh{Why the distinction matters}
+Each record has two arms. Perturbing any three arms while leaving the fourth at its arithmetic reference gives only position information after the stationary restriction. Perturbing all four exposes a moving term. After the interaction that term can depend on a pointer word. The original rational arrows remain available on the data, yet they can fail to represent the transported arrows.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Test on the shared experiment & Forces zero loss?\\
+\midrule
+Keep static arithmetic tests with a fixed pointer law & No\\
+Preserve all proper subsets of the four stationary arm tests & No\\
+Commute the two data expectations at every replica count & No\\
+Retain the transported four-arm clock experiment & Yes\\
+Keep one depth reading local at one time of the tilted clock & Yes\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subh{A sharp positive result with a weaker test}
+Suppose the one-step phase law has no atom except at the identity, of mass \(a\). If the two expectations commute on the balanced step tests through \(N\) opposite pairs, then
+\[
+           a\ \ge\ \frac12+\frac{1}{2(N+1)}
+          \quad\Longrightarrow\quad \text{exact cancellation}.
+\]
+The bound is sharp for these tests. At \(a=1/2\) even commutation at every size can fail to give cancellation. These are conditional results. Neither the commutation nor the mass threshold is built into modular sufficiency.
+
+{\small\color{teal}Pages 2--8 identify the experiment. Pages 9--10 give two one-time modular tests. Pages 11--17 treat commuting expectations and sharpness. Pages 18--20 address stability and scope.}
+
+\newpage
+\heading{02}{The two ways to observe the same data}{THE MEASURED WINDOW AND ITS STATIONARY ALGEBRA}
+Write \(\F=\prod_\ell\Z_\ell\), \(L_n=\op{lcm}(1,\ldots,n)\). Use the arithmetic window and finite corner of [19, 20] in the adèles \(\A\),
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\lfloor e^u\rfloor}\F\},\qquad
+ R=e(L^\infty(\A)\rtimes\Q^\times)e,\quad e=\one_W .
+\]
+The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient against normalized \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\). Write \(w_q=eU_qe\) for dilation by \(q\in\Q_{>0}\). The clock is \(\sigma_s^\psi(w_q)=q^{-is}w_q\). The depth \(u\) is the logarithm of the trace density of \(\psi\), up to a constant.
+
+\subh{One record uses two arms}
+Put \(\D=L^\infty(W^2)\), \(W_q=w_q\otimes w_{1/q}\) and \(\M=W^*(\D,W_q:q>0)\). This is the fixed algebra of simultaneous arithmetic time on two arms [42]. The mixed readout \(\om=(\psi\otimes\tau)|_\M\) gives \(W_q\) frequency \(q^{-is}\). For two complete records use
+\[
+ \N=\M\bto\M,\quad \rho=\om\otimes\om,\quad
+ \Ac=\N^\rho,\quad \sig=\rho|_\Ac,\quad \bal_q=W_q^*\otimes W_q .
+\]
+Here \(\N^\rho\) is the centralizer. Its state \(\sig\) is a faithful normal trace. The algebra \(\Ac\) consists of the four-position diagonal \(\D_4=L^\infty(W^4)\) and the graphs with labels \((q^{-1},q,q,q^{-1})\). More precisely the span of position multiples of these arrows is weakly dense by averaging the three clocks. Their graph spaces are mutually orthogonal in \(L^2(\sig)\).
+
+\panel{\topic{Two copies of the stationary algebra}Let \(\Zp=L^\infty(T,\pi)\) be the readable pointer, originally the position algebra \(R^\psi\) with law \(\pi=\psi|_{\Zp}\). At \(t\in T\) take the same position-fixing, \(\om\)-preserving phase automorphism \(\theta_t\) on both records [49]. In \(\Y=\Ac\bto\Zp\) define
+\[
+ \iota(X)(t)=X,\qquad j(X)(t)=\Theta_t^{-1}(X),\qquad
+ \Theta_t=(\theta_t\bto\theta_t)|_\Ac .
+\]
+The first copy is read directly. The second represents the input observable in the output coordinates. Both embeddings preserve the trace for \(\Omega=\sig\otimes\pi\).}
+
+\newpage
+\heading{03}{Which family must one recovery preserve?}{RESTRICTION, TRANSPORT AND POINTER ERASURE}
+A subalgebra is sufficient for a family of states if one normal recovery channel recovers every member from its restriction. Let \(F=\iota^*\) integrate out the pointer in the trace inner product. The expectation \(P=\iota F\) projects onto the ordinary data. Write \(Q=jj^*\) for the expectation onto the transported data. Explicitly, for a bounded section \(Y\),
+\[
+     FY=\int Y(t)\ddp,\qquad j^*Y=\int\Theta_t(Y(t))\ddp .
+\]
+Both are unital normal completely positive maps. Each expectation is the unique trace-preserving one onto its specified range.
+
+\subh{A stationary tilt}
+Take an invertible positive \(H\in\Ac\) with \(\sig(H)=1\). Put \(\xi(X)=\sig(HX)\) and
+\[
+ \HHt=j(H),\qquad \bar H=F\HHt,\qquad
+ \Xi(Y)=\Omega(\HHt Y),\qquad \bar\xi(X)=\sig(\bar H X).
+\]
+The input perturbation and its transport have equal relative entropy against their respective references. The pointer marginal of \(\Xi\) is still \(\pi\). Use natural logarithms.
+
+\panel{\topic{Proposition 1}Ordinary data are sufficient for \(\{\Omega,\Xi\}\) precisely when \(\HHt=\iota(\bar H)\). Indeed
+\[
+ \loss=\Ent(\xi\Vert\sig)-\Ent(\bar\xi\Vert\sig)
+      =\Ent(\Xi\Vert\bar\xi\otimes\pi)
+      =\int\Ent(\xi\circ\Theta_t\Vert\bar\xi)\ddp.                 \tag{1}
+\]
+This loss is the mutual information in the retained output.}
+
+\topic{Proof}The trace formula gives \(\Omega(\HHt\log\HHt)-\sig(\bar H\log\bar H)\). Pairing \(\log\bar H\) with \(\HHt\) after constant inclusion gives the second term. Data processing in both directions makes equality necessary for any common recovery. At equality strict positivity of relative entropy off equal states gives the density identity. Appending \(\pi\) then recovers both states. \markend
+
+\topic{The quantifier}Appending \(\pi\) recovers \emph{every} static family \(\{\eta\otimes\pi\}\), for arbitrary data states \(\eta\), on any number of independent trials. This fact by itself gives no identity for \(j(H)\). If only \(\Xi\) were tested, a constant preparation could recover it, so retaining the reference in the experiment matters.
+
+\newpage
+\heading{04}{The exact obstruction on opposite steps}{A MULTIPLICATIVE DOMAIN TEST}
+On the forward endpoint of the \(q\)-arrow write \(\theta_t(W_q)=c_q(x,t)W_q\) with \(|c_q|=1\). Label both edges of \(\bal_q\) by forward endpoints \(x,y\), as in [49]. Their normalized law is \(\lambda_q^{\otimes2}\), where
+\(\lambda_q(f)=\om(W_q W_q^* f)/\om(W_q W_q^*)\). This follows from \(\om(W_q^* f W_q)=q\om(W_q W_q^* f)\). Put
+\[
+ f_q(x,y,t)=\overline{c_q(x,t)}c_q(y,t),\quad
+ G_q=\EE_\pi f_q,\quad \var_q=\int(1-|G_q|^2)\dd\lambda_q^{\otimes2}.
+\]
+The coefficient of \(j(\bal_q)\) is \(\bar f_q\). Let \(S\) be a set of rational marks \(q>1\). Use
+\[
+ H=1+\sum_{q\in S} b_q(\bal_q+\bal_q^*),\qquad
+          b_q>0,\qquad b=2\sum b_q<1 .                            \tag{2}
+\]
+For [50] at one prime \(S=\{p\}\), \(b_p=\delta^2\), \(0<\delta<1/2\).
+
+\panel{\topic{Theorem 2}Zero loss in (1) is equivalent to each of the following conditions for every \(q\in S\).
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item The ratio \(f_q\) is independent of the pointer almost everywhere.
+\item \(\var_q=0\), or equivalently the Gram kernel \(G_q\) has rank one.
+\item The arrow \(\bal_q\) belongs to the multiplicative domain of \(Fj\).
+\end{itemize}
+If the phase has a constant nonzero mean \(m_q=\int c_q(x,t)\ddp\), these conditions force \(c_q(x,t)=U_q(t)\) and \(G_q=1\).}
+
+\topic{Proof}Project (2) onto each graph. Independence of the ratio is equality in the variance bound for a unit scalar. Unit Gram vectors with inner products of modulus one are proportional almost everywhere, by Fubini. Conversely rank one gives proportional vectors by the Gram factorization. Their equal nonzero means remove the scalar freedom. For the last test, both Schwarz defects of \(Fj\) on the arrow equal multiplication by \(1-|G_q|^2\) on the corresponding supports. Their vanishing characterizes the multiplicative domain by the unital Schwarz inequality. \markend
+
+For later use, with \(\nu_q=\sig(\bal_q^*\bal_q)\), orthogonality gives
+\[
+        \norm{(1-P)\HHt}_{2,\Omega}^2
+                  =2\sum_{q\in S} b_q^2\nu_q\var_q .              \tag{3}
+\]
+
+\newpage
+\heading{05}{A counterexample with genuine arithmetic averaging}{WHY PRESERVING THE ORIGINAL ARROWS IS AMBIGUOUS}
+At two, let \(j_2(x)=v_2(y_{1,2})\) on the first arm of a record. Remove powers of two from a coordinate by \(\op{un}(y)=2^{-v_2(y)}y\), ignoring null sets. The three-bit class
+\[
+ I(x)=\frac{\op{un}(y_{1,2})\op{un}(y_{2,2})-1}{2}\bmod 8
+\]
+is unchanged by every reciprocal rational move. It is uniform also on any arrow range, since divisibility leaves the unit directions Haar. On the pointer read \(k(t)=(\op{un}(y_{t,2})-1)/2\bmod 8\). Use conjugation on each record by the diagonal sign
+\[
+               D_t(x)=\big(1-2\one_{\{I(x)=k(t)\}}\big)^{j_2(x)}.
+\]
+The product of the two signs defines an involution on the original data and pointer factors. It fixes positions and both reference laws and commutes with the individual clocks. On the data it respects the marked graph supports and their products.
+
+\panel{\topic{Example 3 [49, 50]}At \(p=2\) the mean is \(3/4\). The balanced multiplier is one for matching classes and \(1/2\) otherwise. Thus \(\var_2=(7/8)(1-1/4)=21/32\). The transported probe has positive entropy loss even though every static data state can be recovered by appending the pointer.}
+
+\subh{Retain the original pointer arrows as well}
+On \(\Ac\bto R\) retain \(\Ac\bto R^{\ut}\), where \(\ut=\prod_\ell\Z_\ell^\times\) multiplies the pointer's finite coordinates. Its expectation \(\id\bto E_{\ut}\) averages only these units [24]. It preserves the full trace and arithmetic reference, fixes \emph{every} bare data observable, the pointer depth and every bare rational pointer arrow. Its range recovers all static states whose trace densities are affiliated with that range, including the clock perturbations of [24] and its unit-averaged outputs.
+
+On the transported density this expectation averages \(k(t)\) uniformly. It therefore gives precisely \(\iota(\bar H)\) and loses the full amount in (1). The example uses actual arithmetic averaging, even though deleting the entire pointer would also remove its own depth and moving arrows.
+
+\topic{Reference convention}Full deletion in (1) fixes the same pointer prior for the two states. Deletion could never distinguish two different pointer priors with identical data. The unit average avoids that trivial obstruction.
+
+\newpage
+\heading{06}{The four arms of the original clock test}{NO NEW CHOICE OF MARKED COEFFICIENTS}
+Take the empty residue list in [24, pp.~10--11]. Write \(h=d\psi/d\tau\) and let \(t_n>0\) be the trace probability of \(\log n\le u<\log(n+1)\). For reduced \(q=A/B>1\), set \(\gamma_q=t_A t_B\). The original single-arm perturbation is
+\[
+  g=1+\sum_{q>1}\gamma_q(w_q+w_q^*),\qquad
+  \eta(X)=\tau(h^{1/2}g h^{1/2}X).
+\]
+The series is norm convergent, \(2\sum\gamma_q\le1-\sum_n t_n^2<1\), and \(\psi(g)=1\). Denote the restriction of \(\psi^{\otimes4}\) to \(\Ac\) by \(\sig_0\). This is another faithful normal trace, since each surviving graph is neutral for simultaneous arithmetic time.
+
+\panel{\topic{Theorem 4}On \(\Ac\) the four independent copies of the existing test have the density
+\[
+ \eta^{\otimes4}|_{\Ac}=\sig_0(H_0\,\cdot),\qquad
+             H_0=1+\sum_{q>1}\gamma_q^4(\bal_q+\bal_q^*).        \tag{4}
+\]
+Every tensor product of \(\eta\) and \(\psi\) with at least one unperturbed arm restricts to \(\sig_0\).}
+
+\topic{Proof}Average \(g^{\otimes4}\) over the three character groups defining \(\Ac\). On a graph of labels \(r_1,r_2,r_3,r_4\) the conditions are
+\[
+         r_1r_2=1,\qquad r_3r_4=1,\qquad r_1r_3=1 .
+\]
+If any \(r_i=1\), all four labels are one. Every surviving moving graph therefore uses either \((q^{-1},q,q,q^{-1})\) or its inverse, with coefficient \(\gamma_q^4\). The factors of the reference density remain in place under averaging. Their product commutes with the surviving graphs because the total label is one. Trace cyclicity gives (4), using spectral truncations if necessary. \markend
+
+The same argument puts arbitrary perturbations confined to a proper subset of arms, with the other arms at \(\psi\), on the position diagonal after restriction. For general normal states, approximate their trace densities in \(L^1\) by finite graph sums. Every moving term is killed. Position-fixing actions then leave these restricted states unchanged.
+
+\newpage
+\heading{07}{One transported experiment tests every mark}{WHAT FOLLOWS FROM THE EARLIER SUFFICIENCY THEOREM}
+The conditional actions fix the positions and preserve both traces \(\sig,\sig_0\) on \(\Ac\). Their graph measures are equivalent. Write \(H_*\) for any density (2) with all rational marks, including the choice in [50, p.~15]. Use the same pointer law in every comparison.
+
+\panel{\topic{Corollary 5}The following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item The ordinary data suffice for the transported pair from \(\psi^{\otimes4}\) and \(\eta^{\otimes4}\) restricted to \(\Ac\).
+\item The stationary probe \(H_*\) loses zero entropy under forgetting.
+\item \(j(\Ac)=\iota(\Ac)\), or equivalently \(P=Q\).
+\item The conditional actions agree on every stationary graph product at every finite replica count.
+\end{enumerate}}
+
+\topic{Proof}By (1), items 1 and 2 both say that the ratio on every opposite graph is independent of the pointer. The change of faithful trace does not affect membership in the data algebra. The ratios determine the action on \(\D_4\bal_q\), hence on \(\Ac\). Choosing one generic section gives a single automorphism of \(\Ac\) and proves equality of ranges. Equality of ranges conversely puts every \(j(H_*)\) in the ordinary data.
+
+For item 4, fix a typical section \(t_0\). By Fubini and countability, for almost every \(t\) the quotient \(c_q(x,t)/c_q(x,t_0)\) is a scalar \(\chi_t(q)\) for all \(q\). Products \(W_qW_r=W_{qr}W_r^*W_r\) have positive common domains by taking admissible depths and sufficiently divisible finite coordinates. Hence \(\chi_t(qr)=\chi_t(q)\chi_t(r)\). A character cancels on every list of total label one. The reverse implication includes the two-record case. \markend
+
+\subh{Exactly where a premise would enter}
+For a single prime the condition on the full rational experiment implies the test at that prime. Alternatively, keep just the \(p\)-term of \(g\) on every arm. The same computation gives \(\gamma_p^4\) instead of \(\delta^2\). The two tests for this mark are equivalent by Theorem 2.
+
+On the original data the clock family detects the marked arrows [24]. Transporting the sufficient algebra with the experiment gives \(j(\Ac)\) as an available sufficient copy, with the inverse change of coordinates. Requiring recovery from the \emph{fixed} copy \(\iota(\Ac)\) after transport is an additional compatibility condition. Example 3 separates them. Imposing sufficiency for the transported individual moving arrows even before neutral restriction would go further, forbidding even a common random multiplier on those arrows.
+
+\newpage
+\heading{08}{The smallest arithmetic pointer algebra to retain}{A UNIVERSAL PROPERTY WITH THE TRANSPORTED TEST INCLUDED}
+Keep all data and retain a pointer subalgebra \(B\subseteq R\) containing the depth and the canonical pointer arrows. By [24, pp.~3--4] such algebras are \(B=R^J\) for closed subgroups \(J\le\ut\). We compare these product ranges only. For the transported test (2) form
+\[
+ J_*=\{u\in\ut:(\id\bto\beta_u)(\HHt)=\HHt\},
+\]
+where \(\beta_u\) is the pointer unit action. The group is closed by continuity in trace \(L^2\). It is the common stabilizer of the ratio fields \(f_q\), \(q\in S\), by orthogonal projection onto the graphs.
+
+\panel{\topic{Proposition 6}The smallest range of this form sufficient for the reference and transported probe is \(\Ac\bto R^{J_*}\). It can retain strictly more than the original arithmetic clock and arrows require.}
+
+\topic{Proof}Use \(\Omega=\sig\otimes\psi\) on \(\Ac\bto R\), extending its previous meaning on the readable algebra. The density \(\HHt\) commutes with the reference trace density \(1\otimes h\). The Haar average \(E=\id\bto E_J\) preserves this reference and the trace. Bimodularity and the trace formula give
+\[
+   \Ent(\Xi\Vert\Omega)-\Ent(\Xi|_{\op{ran} E}\Vert\Omega|_{\op{ran} E})
+                  =\Ent(\Xi\Vert\Xi\circ E).
+\]
+Indeed the reference logarithms cancel, and the remaining logarithms are of bounded invertible densities in the centralizer. The loss is zero exactly for \(E\HHt=\HHt\), equivalent to \(J\subseteq J_*\). The order of fixed algebras reverses inclusion of groups. Extension by \(E\) recovers all retained states. \markend
+
+\topic{Eight distinct words}In Example 3 each word gives a different sign column even up to global sign. Its ratios identify that word. The stabilizer is \(u_2\equiv1\bmod16\), with all other components free. Thus \([\ut:J_*]=8\). This index counts pointer classes. The entropy loss on the actual weak probe is much smaller than \(\log 8\).
+
+\topic{A limit of this minimum}Instead choose the eight equiprobable words by quantiles of the diffuse pointer depth under \(\psi\). The same phase formulas give the same loss on deletion. Every unit multiplier preserves these words, so \(J_*=\ut\). Having no extra \emph{unit} information to keep need not permit erasing depth. This example uses measurable controls.
+
+\newpage
+\heading{09}{One reading of the pointer clock}{TOMITA--TAKESAKI TIME FOR THE TRANSPORTED STATE}
+Keep the full pointer factor. For (2) assume \(b\le1/2\), as for both [50] and (4), since \(2\sum\gamma_q^4\le2(\sum\gamma_q)^4<1/8\). On \(\Ac\bto R\) the trace density of \(\Xi\) is \((1\otimes h)\HHt\). Its two factors strongly commute. Therefore
+\[
+        \sigma_s^\Xi(Y)=\HHt^{is}(\id\bto\sigma_s^\psi)(Y)\HHt^{-is}.
+                                                                    \tag{5}
+\]
+The pointer marginal is exactly \(\psi\) even in the lossy example. Its own modular clock therefore remains the same. What can change is the \emph{joint} evolution of a pointer observable.
+
+\panel{\topic{Theorem 7}Let \(g\) be the single arithmetic clock observable of page 6. At modular time \(s=1\) the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item \(\sigma_1^\Xi(1\otimes g)\in 1\otimes R\).
+\item \(\sigma_1^\Xi(1\otimes g)=1\otimes\sigma_1^\psi(g)\).
+\item The pointer can be discarded without loss on the probe.
+\end{enumerate}}
+
+\topic{Proof}Put \(U=\HHt^i\) and \(g_1=\sigma_1^\psi(g)\). Item 1 says \(U(1\otimes g_1)=(1\otimes Y)U\). Take the data position expectation \(E_{\D_4}\otimes\id\). The conditional actions preserve graph labels and fix positions, so the expectation of \(U=j(H^i)\) is \(D\otimes1\) with \(D=E_{\D_4}(H^i)\). Its real part is at least \(\cos(\log2)>0\), by the spectral bounds on \(H\). Thus \(Y=g_1\).
+
+Now \(U\) commutes with \(1\otimes g_1\). The function \(x\mapsto x^i\) is injective on \([1/2,3/2]\), so \(\HHt\) commutes with it as well. Slice by any normal data functional. The resulting pointer function is diagonal and commutes with \(g_1\). Distinct rational graphs in \(g_1\) have nonzero coefficients, so each slice commutes with every \(w_q\). The pointer factor is generated by positions and those arrows. Its center is scalar [19]. Slices separate points, so \(\HHt\in\Ac\otimes1\). Now (1) gives item 3, which immediately gives item 2. \markend
+
+The time is a convenient choice inside an injectivity interval. No assertion about a preferred physical unit of time is required.
+
+\newpage
+\heading{10}{One reading on the data side}{A BOUNDED FUNCTION OF ARITHMETIC DEPTH}
+The moving pointer arrows of page 9 need not be readable. Use instead the bounded position unitary \(L=\exp(i\arctan u_1)\) of the first arm. It separates real depths. On \(\Y\) the reference is tracial, and the transported clock at time one is conjugation by \(U=\HHt^i\). Write \(Z=\sigma_1^\Xi(\iota(L))\).
+
+\panel{\topic{Theorem 8}For \(b\le1/2\) the following four conditions are equivalent.
+\[
+\begin{aligned}
+   &\loss=0, \qquad Z\in \iota(\Ac),\\
+   &FZ\ \text{is unitary},\qquad FZ=\sigma_1^{\bar\xi}(L).
+\end{aligned}
+\]
+In particular, comparing the joint and reduced modular evolutions of this one position reading suffices. The test uses the clock of the transported probe.}
+
+\topic{Proof}Zero loss gives \(U=\iota(\bar H^i)\), hence the asserted equality. A unitary mean of unitaries gives \(\norm{Z-PZ}_2^2=1-\norm{FZ}_2^2=0\), so it remains to show that \(Z\in \iota(\Ac)\) implies zero loss.
+
+For almost every pair \(t,t'\), the unitary \(U(t')^*U(t)\) then commutes with \(L\). In \(\Ac\) only the identity graph can commute with this depth reading. Indeed every other graph shifts \(u_1\) by a nonzero \(\log q\), and projection onto each graph separates the commutator. Write \(U(t)=U(t')D_{t',t}\) with \(D_{t',t}\) diagonal. Taking position expectations yields \(D=D D_{t',t}\), with the invertible \(D\) of page 9. Hence \(U\) and therefore \(\HHt\) are constant in the pointer. \markend
+
+\subh{At one prime a sign works}
+For \(S=\{p\}\) take \(L=(-1)^{v_p(y_{1,p})}\) on the first arm. The opposite arrow changes this valuation by one, so \(LHL=2-H\). On the joint algebra,
+\[
+                 Z\,\iota(L)=\big(\HHt(2-\HHt)^{-1}\big)^i .           \tag{6}
+\]
+Its logarithmic phase is between \(-\log 3\) and \(\log 3\). Applying the inverse scalar function recovers \(\HHt\) directly. This also proves the equivalence with the sign in place of the depth reading.
+
+\newpage
+\heading{11}{What commuting expectations actually test}{A PROJECTION CAN REMOVE A WHOLE GRAPH}
+Both \(P,Q\) come from sufficient copies of the original stationary algebra. One might hope that requiring them to commute already identifies their ranges. The following computation isolates the missing case.
+
+\subh{Two lines on each graph}
+On the \(\bal_q\) graph use the two endpoint variables and the pointer. The two expectations act fiberwise in \(L^2(\pi)\) as the orthogonal projections onto \(1\) and \(\bar f_q(x,y,\cdot)\). This follows by applying the definitions on page 3 to position multiples of the graph. The two unit vectors have overlap of modulus \(v=|G_q(x,y)|\).
+
+\panel{\topic{Proposition 9}On each fiber the norm of the commutator of the projections is
+\[
+                    v\sqrt{1-v^2}.
+\]
+Thus commutation on that graph allows \(v=0\) and \(v=1\). Lossless forgetting for a positive coefficient in (2) requires \(v=1\) almost everywhere.}
+
+\topic{Proof}Choose the phase of the second unit vector so the overlap is \(v\). In their span use the first unit vector and a perpendicular unit vector. The second has coordinates \((v,\sqrt{1-v^2})\), so the commutator has opposite off-diagonal entries of size \(v\sqrt{1-v^2}\). Collinear vectors give zero. Integrate by direct integral, using the essential supremum for operator norm. \markend
+
+\topic{What is recoverable}The largest subalgebra of \(\Ac\) carried by \(j\) into the ordinary data is
+\[
+       \{X:j(X)\in \iota(\Ac)\}=\MD(Fj).
+\]
+Indeed the trace of the first Schwarz defect is \(\norm{j(X)-Pj(X)}_2^2\). Membership in the ordinary copy annihilates both defects. In graph coordinates one keeps exactly the parts with \(v=1\). The two-copy intersection is its image under \(j\).
+
+\topic{An extra hypothesis that suffices}If \(P,Q\) commute and \(Fj\) is injective on the tested graph, no subset with \(v=0\) of positive measure is possible. Thus (1) is lossless there. In Example 3 all coefficients are nonzero, yet the expectations fail to commute. The next example reverses these two properties.
+
+\newpage
+\heading{12}{A commuting example at every replica count}{ONE CHARACTER OF THE ORIGINAL POINTER UNITS}
+At two let \(d(x)\in\{0,1\}\) be the low bit of the class \(I(x)\) on page 5. Let \(\chi(t)=1\) or \(-1\) according as the pointer unit is \(1\) or \(3\bmod4\). This is a fair multiplicative character. Take a further independent symmetric unit phase \(Z_0\) from the remaining pointer digits. For the two data classes choose the edge signs or phases
+\[
+ (z_0,z_1)=
+ \begin{cases}
+   (1,1),&\chi=1,\\
+   (Z_0,-Z_0),&\chi=-1 .
+ \end{cases}
+\]
+We use \(Z_0\) either a fair sign or Haar on the circle. The controlled diagonal is \(z_{d(x)}(t)^{j_2(x)}\). On label \(q\) the forward multiplier is \(z_{d(x)}^{v_2(q)}\). This action fixes positions and preserves both reference laws, as on page 5.
+
+\panel{\topic{Theorem 10}For both choices the step mean is \(1/2\) in each class. Every stationary replica algebra has commuting ordinary and transported expectations. The transported expectation also commutes with every arithmetic unit average on the pointer. Yet \(G_2=1\) within a class and \(0\) across classes. Thus \(\var_2=1/2\) and the stationary probe loses information.}
+
+\topic{Proof}Take any number of complete records and any neutral list \(\prod_i q_i=1\). On fixed data classes \(d_i\) the conditional phase product is
+\[
+  \prod_i z_{d_i}^{v_2(q_i)}
+    =z_0^{\sum_i v_2(q_i)}\chi^{\sum_i d_i v_2(q_i)}
+    =\chi^{\sum_i d_i v_2(q_i)} .
+\]
+Each graph line is constant or spanned by \(\chi\), hence identical or perpendicular to the constant line. The graph spaces exhaust the stationary algebra. The reduced operation is exactly the idempotent average over the parity sign and the identity.
+
+For every closed unit subgroup \(J\), \(E_J\chi\) is \(\chi\) or zero, since \(\chi\) transforms by a character. Thus \(\id\bto E_J\) preserves the transported range. Self-adjointness of the projections in \(L^2\) gives commutation. This argument also works on the full pointer with reference \(\sig\otimes\psi\), using the state-preserving expectation onto the transported range. The balanced graph across classes has zero mean, proving the last assertion. \markend
+
+\newpage
+\heading{13}{One pointer bit can carry a weak signal}{EXACT ENTROPY AND MODULAR DEFECTS ON SHORT CHAINS}
+For a fair sign \(Z_0\) on page 12 each class has law \(\tfrac34\delta_1+\tfrac14\delta_{-1}\). The implementation uses two fair pointer bits. With \(Z_0\) Haar on the circle the common one-step law is
+\[
+          \mu=\tfrac12\delta_1+\tfrac12 m_{\T},
+\]
+where \(m_{\T}\) is normalized Haar measure. The only atom is at one. The identity weight of [46] is \(a=1/2\). The two devices agree on every stationary graph at every replica count.
+
+\topic{Arithmetic comparison}The neutral output has only coefficients zero and one. The reversible neutral signs and their inverses have entries \(0,\pm1\) on each fixed table at the grouped prime site. Tensor powers therefore use one copy, height zero and zero errors. For Haar \(Z_0\) the full unaveraged realization is measurable. Its reduced one-record coefficients are dyadic. These claims use the site convention of [49]. The separated, unassisted balanced table is \(I_2\) and costs one extra bit per trial by [50]. The single shared character bit supplies exactly that rank.
+
+\subh{Measure both losses}
+Restrict to the prime algebra and condition each record on the positive sector of length-two chains at two [47, 50]. The two arithmetic weights are \(2/3,1/3\), and the class bit remains fair. The opposite arrow connects the two middle levels, each of weight \(\nu=2/9\). Write \(u=\delta^2\),
+\[
+ f(u)=\tfrac12[(1+u)\log(1+u)+(1-u)\log(1-u)],\quad
+ \alpha=\log((1+u)/(1-u)).
+\]
+On matching classes the middle block is unchanged. On different classes it has eigenvalues \(1\pm u\) before forgetting and \(1,1\) afterwards. The difference event has probability \(1/2\).
+
+\panel{\topic{At \(\delta=1/4\)}For the sign reading \(Z\) of page 10 the exact values are
+\[
+ \begin{aligned}
+     \loss&=\nu f(u)\simeq0.00043431\ \text{nats},\\
+     1-\norm{FZ}_{2,\sig}^{\,2}&=\nu\sin^2\alpha\simeq0.00346315.
+ \end{aligned}
+\]
+In (6) opposite phases give middle-block eigenvalues \(e^{\pm i\alpha}\). Averaging the two signs leaves \(\cos\alpha\) times the identity on this block.}
+
+The bit \(\chi\) is sufficient and necessary among pointer records on this example. The entropy lost on one probe is only the information the weak signal carries about that bit.
+
+\newpage
+\heading{14}{A threshold above half the identity mass}{WHEN COMMUTATION DOES GIVE LOSSLESS FORGETTING}
+Fix one prime. Assume \(c(x,\cdot)\) has the same law \(\mu\) at almost every endpoint. Let \(a=\mu(\{1\})\) and assume \(\mu\) has no atoms away from one. This restriction on atoms is substantial. The fair-sign example on page 13 has \(a=3/4\) and an atom at \(-1\).
+
+Use \(2k\) complete records with the same pointer and the stationary graph of \(k\) backward and \(k\) forward steps. Use \(P_{2k},Q_{2k}\) as on page 3 for this many records. Say that the tests through \(N\) pass if these two projections commute on every such graph space with its position coefficients, \(1\le k\le N\). This is weaker than commutation on the entire stationary algebras.
+
+\panel{\topic{Theorem 11}If the tests through \(N\) pass, then
+\[
+             a\ge a_N=\frac12+\frac{1}{2(N+1)}
+       \quad\Longrightarrow\quad c(x,t)=U(t)\ \text{a.e.}         \tag{7}
+\]
+Thus this probe loses no entropy. For commutation at every size, \(a>1/2\) suffices. The endpoint \(a=1/2\) fails by Theorem 10.}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{threshold.pdf}
+\end{center}
+
+The curve gives a worst-case guarantee for exact tests in the stated phase class. The identity weight is a property of the one-record channel. A known lower bound can replace the exact value. No such lower bound follows merely from a nonzero continuous component.
+
+\newpage
+\heading{15}{Proof of the finite threshold}{REPEATING AN ENDPOINT WITHOUT CONDITIONING ON A NULL EVENT}
+Write \(c_x=c(x,\cdot)\) and consider its distribution over endpoints as a measure on the unit-modulus elements of \(L^2(\pi)\). The space is separable in our arithmetic realization. Write \(K\) for the support. The unit-modulus condition is closed, and every member of \(K\) still has law \(\mu\) by convergence in probability.
+
+On a graph of \(2k\) records the transported line has direction, up to conjugation,
+\[
+           \prod_{\ell=1}^k\overline{c_{x_\ell}}c_{y_\ell}.
+\]
+Commutation means its mean has modulus zero or one by Proposition 9. The mean is continuous on \(K^{2k}\) by telescoping and Cauchy--Schwarz. The full product of the support is the support of the independent endpoint tuple. Therefore the test holds on all tuples in \(K^{2k}\), including repetitions.
+
+\panel{\topic{Two rows}Fix \(v,w\in K\) and put \(Z=\bar v w\) under the pointer law. We have
+\[
+   |\EE Z^k|\in\{0,1\}\quad(1\le k\le N),\qquad
+   p_0=\Pr(Z=1)\ge 2a-1 .
+\]
+The second inequality follows from both phases being one.}
+
+\topic{If one moment has unit modulus}Then \(Z^k\) is constant. Since \(p_0>0\), that constant is one. The ratio takes only finitely many values. When \(v=1\), the variable \(w\) must then be one almost surely, because its only possible atom is one. Hence \(p_0\ge a>1/2\). This rules out \(\EE Z=0\). Its modulus must be one, giving \(Z=1\) almost surely.
+
+\topic{If all moments vanish}Expanding a square gives
+\[
+ \frac{1}{N+1}=\EE\left|\frac{1+Z+\cdots+Z^N}{N+1}\right|^2
+                    \ge p_0\ge2a-1 .
+\]
+Under (7) equality must hold. Outside \(Z=1\) the geometric sum then vanishes, so \(Z^{N+1}=1\) almost surely. The preceding finite-support argument gives \(p_0\ge a>1/2\), a contradiction. Thus all rows coincide. \markend
+
+\topic{Example}At \(a=3/5\), four opposite pairs suffice. The equality case in this proof is why a fifth pair is unnecessary.
+
+\newpage
+\heading{16}{Why fewer pairs cannot suffice in general}{SHARPNESS FOR THE STATED BALANCED STEP TESTS}
+Given \(N\ge1\) and \(1/2\le a<a_N\), put \(\beta=2a-1<1/(N+1)\). We construct a symmetric probability \(\eta\) on the circle with atom \(\beta\) at one, no other atoms and zero moments of orders \(1,\ldots,N\). Simply using uniformly spaced roots would add forbidden atoms.
+
+Write \(m=m_{\T}\), \(\zeta=\exp(2\pi i/(N+1))\). Take an integer \(L>N\) with \(\beta N(N+1)/L\le1-(N+1)\beta\), and the Fejér kernel
+\[
+  F_L(z)=\frac1L|1+z+\cdots+z^{L-1}|^2 .
+\]
+Set \(\eta=\beta\delta_1+h\,m\), where
+\[
+ h(z)=1-(N+1)\beta+\beta\sum_{j=1}^{N} F_L(z\zeta^{-j})
+                      -\frac{2\beta}{L}\sum_{k=1}^N k\,\re(z^k).   \tag{8}
+\]
+The last term has absolute value at most the constant slack. Thus \(h\ge0\) and its integral is \(1-\beta\). For \(1\le k\le N\) the atom, translated kernels and correction respectively contribute \(\beta,-\beta(1-k/L),-\beta k/L\) to the moment, with sum zero.
+
+\panel{\topic{Proposition 12}Use the two equal arithmetic classes of page 12. Draw \(Z\) with law \(\eta\) and a fair coin. Set
+\[
+ (z_0,z_1)=(1,Z)\quad\text{or}\quad(\bar Z,1).
+\]
+Both marginal laws are \((\delta_1+\eta)/2\). Their only atom is at one of mass \(a\), and their first moment is \(1/2\). Every test through \(N\) passes, yet the cross-class multiplier vanishes.}
+
+\topic{Proof}The ratio \(\bar z_0 z_1\) is always \(Z\). Every tested word has product \(Z^j\) for \(|j|\le N\). Its mean is one or zero as required. Different classes already fail cancellation at one pair. The diffuse arithmetic pointer supplies both draws by separate unit digits and inverse distribution sampling. Conjugation by the phase powers on page 12 realizes these laws. \markend
+
+This proves sharpness for the specified step graphs, with measurable controls. It does not assert commutation for arbitrary higher powers on two records, or an exact finite-digit realization of a continuous distribution.
+
+\newpage
+\heading{17}{Small finite defects can hide a fixed loss}{EXACT COMMUTATION AND EXPERIMENTAL PRECISION}
+The identity weight in (7) can meet the threshold by a wide margin and still fail to give a stable implication from finitely many approximate tests. The obstruction is concentration close to a second atom. It can occur even though that atom is absent in each device.
+
+\subh{A continuous approximation to the sign example}
+Fix \(1/2\le a\le3/4\), and use the two classes of page 12. With probability \(1/2\) take \(z_0=z_1=1\). Otherwise draw \(R_0\) with density \(F_L(-z)\) against Haar, with integer \(L>1\). In this second half of the trials use the following conditional choices.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item With probability \(4a-2\), choose \((1,R_0)\) or \((\bar R_0,1)\) equally.
+\item Otherwise use \((U,UR_0)\) with \(U\) an independent Haar phase.
+\end{itemize}
+Each marginal law has just the atom of mass \(a\) at one. The one-step mean is \(1/2+(a-1/2)/L\). The ratio \(Z=\bar z_0 z_1\) has moments
+\[
+        g_j=\tfrac12\left(1+(-1)^j[1-|j|/L]_+\right).             \tag{9}
+\]
+Indeed the Fourier coefficients of the translated Fejér density are \((-1)^j[1-|j|/L]_+\). Only the ratio appears on the neutral graphs.
+
+\panel{\topic{Proposition 13}For any fixed \(N<L\), all tested commutators through \(N\) pairs have norm at most \(\sqrt{N/L}\), while
+\[
+           \var_p=\frac12\left(1-\frac1{4L^2}\right).
+\]
+Thus the loss stays bounded away from zero as \(L\to\infty\) at fixed nonzero probe strength.}
+
+\topic{Proof}For odd \(1\le j\le N\), \(g_j=j/(2L)\). For even \(j\) the deficit \(1-g_j=j/(2L)\). Apply Proposition 9 and use \(1-g_j^2\le2(1-g_j)\) in the second case. Half the endpoint pairs differ in class and then have multiplier \(g_1\). Finally the trace entropy gap is at least \(\norm{(1-P)\HHt}_2^2/(2(1+b))\) by the scalar curvature bound for \(x\log x\) on \([1-b,1+b]\) and the trace tangent inequality [50, p.~14]. \markend
+
+\newpage
+\heading{18}{Uniform approximate commutation is different}{A COMMON EVENT FOR ALL ENDPOINTS}
+Assume again that the only atom of the one-step law is at one, of weight \(a\). Let \(0\le e<1/2\). Require the norm of the two-projection commutator on \emph{every} balanced step graph of page 14 to be at most \(e\sqrt{1-e^2}\), uniformly over all pair counts. The next bound is sufficient. We do not claim optimal constants.
+
+\panel{\topic{Theorem 14}If \(2a-1>e+e^2\), there is a pointer event of probability at least \(1-e^2\) on which the step phase is common to almost every endpoint. In particular
+\[
+ \var_p\le e^2,\qquad b_{\rm ptr}\ge a-e^2,
+ \qquad \loss_\delta\le \frac{\delta^4\nu_p}{1-2\delta^2}e^2 .      \tag{10}
+\]
+Here \(b_{\rm ptr}\) is the exact uniform identity flag of [48] for this prime.}
+
+\subh{Step 1. Large means form a subgroup}
+Let \(\Gamma\) be the multiplicative group of finite products of ratios \(\bar v w\) of rows \(v,w\) in the support \(K\) of page 15. By continuity, Proposition 9 gives a dichotomy for each \(Z\in\Gamma\),
+\[
+       |\EE Z|\le e\quad\text{or}\quad|\EE Z|\ge\sqrt{1-e^2}.
+\]
+Call these means small and large. For two large means, centering and Cauchy--Schwarz give \(|\EE Z_1Z_2|\ge 1-e^2-e^2>e\). The large elements therefore form a subgroup.
+
+\subh{Step 2. A single ratio cannot have small mean}
+Fix \(Z=\bar v w\) and \(p_0=\Pr(Z=1)\ge2a-1>e+e^2\). The integers \(k\) with \(Z^k\) large form a subgroup of \(\Z\). If it were only zero, averaging \(\EE Z^k\) for \(k=1,\ldots,n\) and passing to the limit would give \(p_0\le e\). Thus the subgroup is \(d\Z\), \(d\ge1\).
+
+For an independent copy \(Z'\), average \(|\EE Z^{dk}|^2\) in the same way. Bounded convergence gives
+\[
+               \Pr(Z^d=(Z')^d)\ge 1-e^2 .
+\]
+Collision probability is bounded by the largest atom. The atom of \(Z^d\) at one already exceeds \(e^2\), so it must be this largest atom. Write \(r=\Pr(Z^d=1)\ge1-e^2\).
+
+\newpage
+\heading{19}{From separate ratios to one pointer event}{COMPLETION OF THE STABILITY ARGUMENT}
+On the event \(Z^d=1\), a row value \(v=1\) forces \(w=1\) almost surely, since \(w\) has no other atoms. Thus \(p_0\ge a+r-1\). If \(d>1\), every moment at \(dk+1\) is small. Its Cesàro average gives
+\[
+ e\ \ge\ |\EE[Z\one_{\{Z^d=1\}}]|
+      \ \ge\ 2p_0-r\ \ge\ 2a-1-e^2>e ,
+\]
+a contradiction. Hence \(d=1\). We have proved \(\Pr(Z=1)\ge1-e^2\) and largeness of every individual ratio. By Step 1 every word in \(\Gamma\) is large.
+
+\subh{Step 3. Simultaneous agreement}
+Take a countable dense list \(v_0,v_1,\ldots\) of \(K\), repeating elements if necessary. Let \(Z_i=\bar v_0 v_i\). For each \(m\) and every integer vector \((k_1,\ldots,k_m)\) we have
+\[
+           \left|\EE\prod_{i=1}^m Z_i^{k_i}\right|^2\ge1-e^2 .
+\]
+Average independently over \(1\le k_i\le n\) and let \(n\to\infty\). As on page 18 the vector \((Z_1,\ldots,Z_m)\) has collision probability at least \(1-e^2\), so one of its atoms has at least that mass. Every coordinate's dominant atom is one. Hence the joint atom is the all-ones vector.
+
+\panel{The events of agreement of the first \(m\) rows decrease with \(m\). Their intersection has probability at least \(1-e^2\). On this event each row in \(K\) agrees with \(v_0\) in \(L^2\) by density. Fubini gives a common phase for almost every endpoint there.}
+
+Intersect this event with \(v_0=1\) to get the flag bound. Each pair ratio has squared mean modulus at least \(1-e^2\), giving the variance bound. Apply (3) and the upper curvature bound \(1/(1-b)\) for the trace entropy gap [50, p.~14] to obtain (10). \markend
+
+\topic{Example}For \(e=1/8\), the sufficient condition is \(a>73/128\). At \(a=3/5\), a uniform commutator bound of \(\sqrt{63}/64\) guarantees a common phase on at least \(63/64\) of the pointer law. No finite list of accuracy checks alone proves that uniform hypothesis.
+
+\newpage
+\heading{20}{What is intrinsic, and what remains open?}{SUMMARY, SCOPE AND SOURCES}
+\topic{The original experiment}A fixed sufficient algebra recovers the states for which it was tested. Static marked arrows, unit averages, the trace, modular time and proper stationary marginals can all survive while the transported probe loses information. Reversibility before erasure provides recovery when the pointer is still available.
+
+\topic{The new equivalence}Four copies of the existing arithmetic clock test suffice to expose every transported neutral graph. The joint modular flow supplies two exact one-time criteria. One uses the old clock observable on the full pointer. The other uses an ordinary depth reading on the data. Exact losslessness for the marked family is equivalent to agreement of the ordinary and transported stationary data algebras.
+
+\topic{The weaker route}Commuting expectations can erase an entire graph. The half-mass threshold overcomes this possibility under a restriction on phase atoms. Exact tests need only finitely many pairs above that threshold. Uniform approximate tests give a common pointer event. The counterexamples separate all these assumptions.
+
+\panel{\topic{Next question}Does the arithmetic geometry give an independent reason why a position reading evolved under the transported modular clock should agree, after erasure, with the same reading evolved under the reduced clock? Theorem 8 reduces the issue to a single bounded observable. The original marginal clock alone does not settle it.}
+
+\subh{Sources and limits}
+{\small Numbered references refer to the Adelic ATG series. [19--20] give the measured window, [23--24] classify arithmetic expectations and specify the clock test, and [35] treats recovery of posterior states and one-time modular tests. [42] gives the stationary records. [45--48] give the phase law, return weights, chain sectors and pointer flags. [49--50] supply the balanced graphs, sign controls, fixed-site rates, stationary probe and entropy bounds. For the general background see D.~Petz, \emph{Sufficient subalgebras and the relative entropy of states of a von Neumann algebra}, Comm.\ Math.\ Phys.\ 105 (1986), 123--131. The trace arguments here prove the recovery criteria used in this note.
+
+These results concern common position-controlled phase actions. The full pointer tests extend the indicated probe by its centralizer density. No classification of general quantum interactions, intrinsic lower bound on \(a\), or spacetime dynamics is asserted. The finite checks verify examples and formulas. The general arguments have not been independently peer reviewed.
+
+Run \texttt{python3 check\_forgetting.py} for the finite checks.}
+
+\end{document}

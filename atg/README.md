@@ -99,6 +99,8 @@ The forty-ninth note, [Do opposite arithmetic steps cancel?](cancellation/atg-ca
 
 The fiftieth note, [Do independent records fix the tensor sites?](sites/atg-sites.pdf), separates the product of the data algebras from their common pointer. It computes the ATG cost of returning a shared label independently and constructs one stationary probe detecting failure of the exchange test. The [offline experiment](sites/sites.html) and [calculator and checks](sites/README.md) compare two ways to repeat the experiment, count direct copies and measure relative entropy loss.
 
+The fifty-first note, [When can the shared pointer be forgotten?](forgetting/atg-forgetting.pdf), derives the stationary test from four copies of the original clock perturbation. A single modular time detects the loss. Two commuting expectations can still erase a graph, but a sharp bound on the identity probability can exclude that failure. The [offline experiment](forgetting/forgetting.html) and [calculator and checks](forgetting/README.md) compare the clocks, exact thresholds and finite precision.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
