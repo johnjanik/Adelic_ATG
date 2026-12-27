@@ -73,6 +73,8 @@ The thirty-sixth note, [Ambient clocks and arithmetic conditioning](conditioning
 
 The thirty-seventh note, [Symmetries of the calibrated Dirac geometry](symmetry/atg-symmetry.pdf), classifies common record actions preserving the sum of calibrated squared energies. Preserving the shell leaves field permutations and finite sign changes. This fixes the height and relabels the clocks. The [interactive experiments](symmetry/symmetry.html) and [calculator and checks](symmetry/) show how a denominator identifies a coupled block and how an action depending on the auxiliary slot can move both tests.
 
+The thirty-eighth note, [From arithmetic modular time to a local net](emergence/atg-emergence.pdf), constructs a local net on a line by taking fluctuations of normalized rational arrows in growing height windows. The original modular parameter survives in a new representation with proper half-sided modular inclusions. Following individual arrows instead keeps a recurrent clock. The [interactive experiment](emergence/emergence.html) and [calculator and checks](emergence/) compare returns, cuts and residue channels. Selection of the limit and spacetime dimension remain open.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

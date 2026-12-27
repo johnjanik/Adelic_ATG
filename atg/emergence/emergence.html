@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From arithmetic modular time to a local net · Adelic ATG 38</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+.key{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.87rem}
+.key span:before{content:'';display:inline-block;width:22px;height:3px;vertical-align:middle;background:currentColor;margin-right:6px}
+.slot{margin:18px 0}
+.track{position:relative;background:#ecf1f2;border-radius:4px;height:18px;margin-top:4px}
+.track span{display:block;height:100%;border-radius:4px;background:var(--teal)}
+.track:after{content:'';position:absolute;top:-3px;bottom:-3px;left:33.333%;border-left:2px solid #a74420}
+.slot b{float:right;color:var(--teal)}
+.chart{margin:6px 0 3px}
+.bar{margin:12px 0 28px}.bar>div{position:relative;height:9px;background:#e4eded;margin:12px 0;border-radius:4px}
+.bar span{height:9px;display:block;position:absolute;top:0;right:0;background:currentColor;border-radius:0 4px 4px 0}
+.bar span:before{content:'';position:absolute;height:23px;width:2px;top:-7px;background:currentColor}
+summary{cursor:pointer;color:var(--teal);font-weight:620}
+details{font-size:.88rem;margin-top:15px}
+details p{margin-top:8px}
+@media(max-width:480px){.key{font-size:.73rem;gap:8px}.slot{font-size:.9rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 38</span><span>Modular time &nbsp; · &nbsp; Locality</span></div>
+<h1>When does the clock return?</h1>
+<p class="intro">Every finite set of arithmetic arrows has approximate returns. Follow one return as the set grows, then see what the limiting modular flow does to a local algebra.</p></header>
+<nav aria-label="Experiments">
+<button aria-pressed="true" aria-controls="band">Recurrence</button>
+<button aria-pressed="false" aria-controls="cut">Moving cuts</button>
+<button aria-pressed="false" aria-controls="marks">Residue channels</button>
+</nav>
+<section id="band">
+<div class="grid">
+<aside class="panel">
+<div class="tag">Arithmetic input</div><h2>Choose the arrows</h2>
+<p class="note">Keep every reduced ratio q = a/b in (1, 4] with a ≤ L. Its modular phase is exp(−it log q).</p>
+<label for="L">Numerator limit L <output id="limit"></output></label>
+<input id="L" type="range" min="2" max="192" value="3">
+<div class="controls" id="presets"></div>
+<label for="z">Time z = Kt <output id="zVal"></output></label>
+<input id="z" type="range" min="0" max="24" value="24" step=".05">
+<div class="controls"><button id="start">Start</button><button id="zero">First zero</button><button id="return">Near return</button></div>
+<p class="hint">Try z = 24 at L = 3, then raise L to 192. The time stays fixed. K = log(4) / (2π).</p>
+</aside>
+<div class="panel">
+<div class="tag">Forward correlation</div><h2 id="headline"></h2>
+<div class="key"><span class="red">Arithmetic sum</span><span class="green">Continuum</span></div>
+<div id="plot" class="chart"></div>
+<small>Horizontal axis gives z = Kt. Each curve starts at 1.</small>
+<div class="values" aria-live="polite"><div><small>Band arrows</small><b id="count"></b></div><div><small>Finite magnitude</small><b id="magnitude" class="red"></b></div><div><small>Limit magnitude</small><b id="continuous" class="green"></b></div></div>
+<small id="clock"></small>
+<details><summary>What is being plotted?</summary><p>Divide the magnitude of the sum of q exp(−it log q) by the sum of q in the band. The limiting curve is |sin(πz) / (πz)|, with value 1 at zero. This is the forward part of the ordered covariance after normalizing each arrow by its source probability.</p></details>
+</div></div>
+<div class="strip"><p>For each fixed L the signal comes back arbitrarily close to 1 at some late times. The continuous curve results from taking the limit in L first. The chart samples finite sums and the analytic limit.</p></div>
+</section>
+<section id="cut" hidden>
+<div class="grid">
+<aside class="panel"><div class="tag">Limiting representation</div><h2>Move a right cut</h2>
+<p class="note">The second algebra M<sub>a</sub> sits inside M<sub>0</sub>. A cut farther right gives a smaller algebra.</p>
+<label for="a">Initial cut a <output id="av"></output></label>
+<input type="range" id="a" min=".25" max="2" step=".05" value="1">
+<label for="t">Modular time t <output id="tv"></output></label>
+<input type="range" id="t" min="-.2" max=".2" step=".005" value="-.1">
+<div class="controls"><button id="minus">−0.1</button><button id="origin">0</button><button id="plus">+0.1</button></div>
+<p class="formula">The cut moves to b = a exp(−2πt). The product of the two modular groups translates by a − b.</p>
+</aside>
+<div class="panel"><div class="tag">Right half-lines</div><h2 id="moveTitle"></h2>
+<div class="bar">M<sub>0</sub> &nbsp;·&nbsp; First algebra<div><span style="left:0"></span></div></div>
+<div class="bar red">M<sub>a</sub> &nbsp;·&nbsp; Original cut<div><span id="first"></span></div></div>
+<div class="bar green">M<sub>b</sub> &nbsp;·&nbsp; Moved cut<div><span id="second"></span></div></div>
+<small id="scale">All three rays start on an axis from 0 to 4 and continue to the right.</small>
+<div class="values" aria-live="polite"><div><small>Initial cut a</small><b id="cutA"></b></div><div><small>Moved cut b</small><b id="cutB"></b></div><div><small>Translation a − b</small><b id="delta"></b></div></div>
+<p id="relation"></p></div>
+</div><div class="strip"><p>The interval (0, a) has algebra M<sub>0</sub> ∩ M<sub>a</sub>′. The existence of local observables and a cyclic vacuum in this intersection is proved in the note. The slider illustrates the resulting dilation law.</p></div>
+</section>
+<section id="marks" hidden>
+<div class="grid">
+<aside class="panel"><div class="tag">Finite prime 2</div><h2>Keep the parity</h2>
+<p class="note">A primitive pair (a, b) cannot have two even entries. The three remaining patterns label independent channels in the fluctuation limit.</p>
+<label for="m">Numerator limit L <output id="mv"></output></label><input type="range" id="m" min="2" max="192" value="48">
+<div id="markPreset" class="controls"></div>
+<p class="hint">The sample uses the same band 1 &lt; q ≤ 4. Each arrow contributes its forward weight, proportional to q.</p>
+</aside>
+<div class="panel"><div class="tag">Share of forward mass</div><h2>Three ways to be primitive</h2>
+<div id="shares" aria-live="polite"></div>
+<small>The red line marks the limiting share of one third.</small>
+<div class="formula" id="totals"></div>
+</div></div><div class="strip"><p>These channels can all live on the same line. Counting residue classes gives a multiplicity of observables and cannot determine the number of spatial directions.</p></div>
+</section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Arithmetic modular time</span><span>Offline experiment · No external data</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), K=Math.log(4)/(2*Math.PI);
+const show=(id,v)=>{$(id).textContent=v};
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function series(L){
+  let data=[],all=0,mass=0,parts=[0,0,0];
+  for(let a=2;a<=L;a++)for(let b=1;b<a;b++)if(gcd(a,b)===1){
+    all++;if(a>4*b)continue;
+    const q=a/b;
+    data.push([q,-Math.log(q)/K]);mass+=q;parts[a%2===0?1:b%2===0?0:2]+=q;
+  }
+  return {data,all,mass,parts};
+}
+function ratio(rows,z){
+ let re=0,im=0;
+ for(const [q,k] of rows.data){re+=q*Math.cos(k*z);im+=q*Math.sin(k*z)}
+ return Math.hypot(re,im)/rows.mass;
+}
+const exact=z=>z?Math.abs(Math.sin(Math.PI*z)/(Math.PI*z)):1;
+const pct=x=>(x*100).toFixed(3)+"%";
+let rows;
+function draw(){
+ const L=+$("L").value;show("limit",L);
+ rows=series(L);
+ const narrow=innerWidth<600, dx=narrow?12:21, dy=narrow?128:162;
+ const x=z=>34+dx*z,y=v=>9+(1-v)*dy;
+ let svg='<svg role="img" aria-label="Normalized arithmetic and limiting magnitudes against modular time" viewBox="0 0 '+(x(24)+12)+' '+(dy+34)+'">';
+ for(let j=0;j<=4;j++){
+   let u=y(j/4);svg+='<path d="M34 '+u+' H'+x(24)+'" stroke="#dce4e5"/><text x="28" y="'+(u+4)+'" fill="#476270" text-anchor="end">'+j/4+'</text>';
+ }
+ for(let z=0;z<=24;z+=narrow?4:2)
+   svg+='<text fill="#476270" text-anchor="middle" x="'+x(z)+'" y="'+(y(0)+18)+'">'+z+'</text>';
+ for(const [value,color] of [[z=>ratio(rows,z),"#a74420"],[exact,"#066860"]]){
+    let path="";
+    for(let j=0;j<=480;j++){const z=j/20;
+      path+=(j?"L":"M")+x(z).toFixed(2)+" "+y(value(z)).toFixed(2);
+    }
+    svg+='<path d="'+path+'" fill="none" stroke-width="1.85" stroke="'+color+'"/>';
+ }
+ $("plot").innerHTML=svg+'<path id="cursor" stroke="#142d42" stroke-dasharray="3 3"/><circle r="4" id="dot" fill="#a74420"/><circle r="3.5" id="lim" fill="#066860"/></svg>';
+ updateTime();
+}
+function updateTime(){
+ const z=+$("z").value, value=ratio(rows,z), x=34+(innerWidth<600?12:21)*z, h=innerWidth<600?128:162;
+ show("zVal",z.toFixed(2));show("magnitude",pct(value));show("continuous",pct(exact(z)));show("count",rows.data.length);
+ $("cursor").setAttribute("d","M"+x+" 9v"+h);
+ for(const [id,v] of [["dot",value],["lim",exact(z)]]){
+   $(id).setAttribute("cx",x);$(id).setAttribute("cy",9+(1-v)*h);
+ }
+ show("headline",z===0?"Both signals start together":value>.97&&z>=1?"The finite signal returns":Math.abs(value-exact(z))<.02?"The two magnitudes nearly agree":"A finite set keeps its phases");
+ show("clock","Modular time t = "+(z/K).toFixed(4)+". Forward mass "+(rows.mass/(2*Math.PI*rows.all)).toFixed(6)+". Reverse mass "+(rows.data.length/(2*Math.PI*rows.all)).toFixed(6)+".");
+}
+function updateCuts(){
+ const a=+$("a").value,t=+$("t").value,b=a*Math.exp(-2*Math.PI*t),end=Math.max(4,Math.ceil(b*1.12));
+ show("av",a.toFixed(2));show("tv",t.toFixed(3));
+ show("cutA",a.toFixed(3));show("cutB",b.toFixed(3));show("delta",(a-b).toFixed(3));
+ $("first").style.left=(100*a/end)+"%";$("second").style.left=(100*b/end)+"%";
+ show("scale","The axis runs from 0 to "+end+". All three rays continue to the right.");
+ show("moveTitle",t<0?"The algebra shrinks":t>0?"The algebra grows":"The cut stays fixed");
+ show("relation",t<0?"The moved algebra lies strictly inside the original one. This holds for every negative modular time.":t>0?"The moved algebra strictly contains the original one. This is the other side of the modular flow.":"At time zero both cuts coincide and the product gives the identity.");
+}
+function updateMarks(){
+ const L=+$("m").value,{mass,parts,data}=series(L);show("mv",L);
+ $("shares").innerHTML=["Odd a, even b","Even a, odd b","Odd a, odd b"].map((label,j)=>
+  '<div class="slot"><b id="share'+j+'">'+pct(parts[j]/mass)+'</b>'+label+'<div class="track"><span style="width:'+(100*parts[j]/mass)+'%"></span></div></div>').join("");
+ show("totals","Among "+data.length+" arrows, the share with an even numerator is "+pct(parts[1]/mass)+". The remaining "+pct(1-parts[1]/mass)+" have an odd numerator.");
+}
+for(const btn of document.querySelectorAll("nav button"))btn.onclick=()=>{
+ for(const b of document.querySelectorAll("nav button")){
+  $(b.getAttribute("aria-controls")).hidden=b!==btn;
+  b.setAttribute("aria-pressed",String(b===btn));
+ }
+};
+for(const [id,fn] of [["L",draw],["z",updateTime],["m",updateMarks],["a",updateCuts],["t",updateCuts]])$(id).oninput=fn;
+function set(id,num){$(id).value=num;$(id).oninput()}
+for(const [name,id] of [["presets","L"],["markPreset","m"]])for(const v of [3,12,48,192]){
+  const btn=document.createElement("button");btn.textContent=v;btn.id=id+v;btn.onclick=()=>set(id,v);$(name).append(btn);
+}
+for(const [id,n] of [["start",0],["zero",1],["return",24]])$(id).onclick=()=>set("z",n);
+for(const [id,n] of [["minus",-.1],["origin",0],["plus",.1]])$(id).onclick=()=>set("t",n);
+window.addEventListener("resize",draw);
+draw();updateMarks();updateCuts();
+</script>
+</body>
+</html>

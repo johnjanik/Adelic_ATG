@@ -1,0 +1,625 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={From arithmetic modular time to a local net},pdfsubject={A limit of arithmetic fluctuations and its half-sided modular inclusions}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MODULAR INCLUSIONS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{From arithmetic modular time to a local net}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Qh}{\widehat{\Z}}
+\newcommand{\cut}{\mathcal W}
+\newcommand{\AQ}{\mathcal Q}
+\newcommand{\lab}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Lu}{\mathcal U}
+\newcommand{\GG}{\Gamma_{\!s}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ddt}{\Delta^{it}}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\W}{\mathsf W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\alg}{\mathcal R}
+\newcommand{\Nt}{\mathcal N}
+\newcommand{\Ht}{\mathsf H}
+\newcommand{\U}{\mathsf U}
+
+\newcommand{\dd}{\,\mathrm d}
+\heading{01}{From arithmetic modular time to a local net}{NOTE 38 \quad / \quad ADELIC ATG}
+The arithmetic state has eigenfrequencies \(-\log q\) for all positive rationals \(q\). They are dense. Nevertheless every orbit of the modular unitaries returns arbitrarily close to its starting point. How could the same clock ever compress a region strictly into itself?
+
+\panel{\topic{Result}On the original finite corner the requested inclusion is impossible. In a specified limit of observables on independent copies, the very same modular parameter acts by dilations on a line. We construct a local net on that line and a proper standard half-sided modular inclusion. The choice to take this limit is consequential.}
+
+\subh{What survives the limit}
+Use each reduced \(q=a/b>1\) of height \(\log a\le\log L\) once. Normalize its partial isometry by the square root of its source probability. Weight its amplitude by \(\sqrt{q/(2\pi m_L)}\), where \(m_L\) counts the labels. Measure fluctuations over \(n\) independent copies. The two orders of an arrow and its adjoint have relative weight \(q^{-1}\). In the continuous variable \(k=\log q/(2\pi)\) this gives the graph
+\[
+       f\longmapsto \big(f(k),\, e^{-\pi k}\overline{f(k)}\big),\qquad k>0 .
+\]
+This graph determines a real subspace, its modular group and its conjugation. Comparing logarithmic labels by translation gives a positive generator. Intersecting the translated algebras gives bounded intervals. No manifold, vacuum field or factor type is prescribed.
+
+\subh{Four obligations for a spacetime proposal}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{A1} & Local algebras are constructed for the chosen limit.\\
+\textbf{A2} & Inclusion and commutation recover interval containment and disjointness. One oriented chain gives only one chiral order.\\
+\textbf{A3} & There is no derivation of three space directions and one time direction.\\
+\textbf{A4} & A pair of local modular groups recovers nonzero positive translations. The result holds in the limiting representation.\\
+\bottomrule
+\end{tabularx}
+
+{\small\color{teal}Pages 2--3 give obstructions. Pages 4--9 construct the limit. Pages 10--14 prove locality and modular reconstruction. Pages 15--20 test selection and scope.}
+
+\newpage
+\heading{02}{Why recurrence defeats compression}{THE OBSTRUCTION FOR A FIXED CLOCK}
+Use \(\sigma_t^\omega=\Ad\Delta_\omega^{it}\) in the standard representation of a faithful normal state on a von Neumann algebra \(M\). A negative half-sided modular inclusion has a unital \(N\subset M\) and
+\[
+              \sigma_t^\omega(N)\subset N\qquad(t\le 0).
+\]
+For geometric reconstruction the same vector \(\Om\) must be cyclic and separating for both. We call the inclusion \emph{standard} if \(\Om\) is cyclic also for \(M\cap N'\). A proper inclusion means \(N\ne M\). The opposite sign gives the time-reversed convention.
+
+\subh{Proposition 1. Pure point modular time}
+On a separable Hilbert space, if the modular unitaries have a complete set of eigenvectors, either half-sided condition implies invariance for every real time. If \(\Om\) is cyclic for \(N\), then \(N=M\).
+
+\topic{Proof}List the frequencies. For the first \(j\), simultaneous recurrence on a finite torus supplies a time \(t_j<-j\) at which all phases are within \(1/j\) of one. For example two arbitrarily far apart integer powers visit the same small box. Density of finite sums and unitarity give \(\Delta^{it_j}\to1\) strongly, also for the adjoints. For fixed \(s\in\R\) and \(x\in N\),
+\[
+       \sigma_{s+t_j}^\omega(x)\in N\quad\text{eventually},\qquad
+       \sigma_{s+t_j}^\omega(x)\longrightarrow \sigma_s^\omega(x)
+       \quad\text{strongly}.
+\]
+Strong closure, followed by using \(-s\), proves invariance. Takesaki's expectation theorem now gives the state-preserving expectation \(E_N\) with \(E_N(x)\Om\) the projection of \(x\Om\) onto \(\overline{N\Om}\). Cyclicity makes the projection the identity and separation gives \(x=E_N(x)\). \markend
+
+\panel{\topic{Where this applies}Every finite tensor power of the arithmetic state has pure point modular unitaries. So does the ordinary infinite product in the product-state representation. Elementary tensors of eigenvectors that equal the reference vector off a finite set span densely.}
+
+A subalgebra can have its own modular group. Recurrence of the ambient action alone gives no such conclusion for a subalgebra that the action does not preserve. The next obstruction covers exactly this issue in the finite corner.
+
+\newpage
+\heading{03}{Changing the state inside the corner}{A CONSEQUENCE OF THE HALF-SIDED MODULAR INCLUSION THEOREM}
+\topic{Proposition 2}A half-sided modular inclusion with a common cyclic and separating vector is trivial whenever its larger algebra is semifinite. This holds with any faithful normal vector state, including ones with continuous modular spectrum.
+
+\subh{The structural input}
+For the sign on page 2, Araki and Zsid\'o [AZ, Theorem 2.1] give \(U(a)=e^{iaP}\), \(P\ge0\), fixing \(\Om\), such that
+\[
+\begin{aligned}
+ \Delta_M^{it}U(a)\Delta_M^{-it}&=U(e^{-2\pi t}a),\\
+ U(a)MU(-a)&\subset M\quad (a\ge0),\qquad U(1)MU(-1)=N.
+\end{aligned}
+\]
+Their Theorem 2.2(4) gives a stronger conclusion. For a state, its finiteness condition is automatic. On the central part where the inclusion is nontrivial, both algebras are of type \(\mathrm{III}_1\). We give the short semifinite argument to exhibit the mechanism.
+
+\subh{Why an inner modular group fails}
+If \(\xi\) is a modular eigenvector then
+\[
+ \norm{(U(a)-1)\xi}=\norm{(U(e^{-2\pi t}a)-1)\xi}\longrightarrow0
+ \quad(t\to+\infty).
+\]
+Thus every such vector is fixed by \(U\). For \(x\) in the centralizer \(M_\omega\), the vector \(x\Om\) is fixed. It follows that \(U(1)xU(-1)\) and \(x\) agree on \(\Om\). Both belong to \(M\), so separation implies equality. Hence \(M_\omega\subset N\).
+
+If \(M\) is semifinite with faithful semifinite normal trace, write the state by its positive density \(h\). Then \(h^{it}\in M_\omega\subset N\) and \(\sigma_t^\omega=\Ad h^{it}\). This makes \(N\) invariant for both signs and page 2 finishes the proof. For the other half-sided sign one can apply the structure theorem to the reflected convention. \markend
+
+\panel{A unital subalgebra of a finite tracial algebra inherits a faithful finite trace. This covers every proposed pair inside any finite ATG replica. A type \(\mathrm{II}_\infty\) ambient algebra can contain nonsemifinite subalgebras. The proposition applies to the \emph{larger member of the pair}.}
+
+\newpage
+\heading{04}{What we measure on one copy}{THE ARITHMETIC WINDOW OF NOTE 19}
+Let \(\A=\R\times\A_f\) be the rational ad\`eles and \(\Qh=\prod_\ell\Z_\ell\) the integral finite ad\`eles, of finite Haar measure one. Work in
+\[
+ \M=L^\infty(\A)\rtimes\Q^\times,\qquad
+ U_q f U_q^*(x)=f(q^{-1}x).
+\]
+The product formula makes the integral of the identity coefficient a trace \(\Tr\). For \(y\in\Qh\), put \(k_f(y)=\inf_\ell (1+v_\ell(y_\ell))\log\ell\). Use
+\[
+ \cut=\{(\lambda,y)\in(0,1]\times\Qh:-\log\lambda\le k_f(y)\},
+ \quad p=\one_\cut,\quad \F=p\M p.
+\]
+The state is \(\psi(x)=Z^{-1}\Tr(h^{1/2}xh^{1/2})\), \(h=p/\lambda\) on this window. At depth \(s=-\log\lambda\) the finite section is \(\ell_m\Qh\) almost everywhere for \(m=\floor{e^s}\), \(\ell_m=\lcm(1,\dots,m)\). The finite valuation inequalities give exactly those divisibilities. Thus \(Z=\Tr(h)=\sum_{m\ge1}\log(1+1/m)/\ell_m\) is finite and positive.
+
+\subh{Two orders of one arrow}
+Let \(w_q=pU_qp\) and \(\mu_q=\psi(w_q^*w_q)\). The density changes by \(q^{-1}\) from source to range. The identity coefficient vanishes on any product whose labels do not multiply to one. For \(q,r>1\) this gives
+\[
+ \begin{aligned}
+ \sigma_t^\psi(w_q)&=q^{-it}w_q,&\psi(w_q w_r)&=0,\\
+ \psi(w_q^* w_r)&=\delta_{qr}\mu_q,&
+ \psi(w_q w_r^*)&=\delta_{qr}q^{-1}\mu_q.
+ \end{aligned}                                                    \tag{1}
+\]
+In particular \(w_q\) is centered. The full diagonal multiples of positive rational arrows span a dense space in the state representation. This proves the pure point assertion used on page 2.
+
+\panel{\topic{Lower bound}For reduced \(q=a/b>1\) use sources with \(1/(2q)<\lambda<1/q\) and \(y\in b\ell_{2a}\Qh\). Both endpoints lie in the window. The integral \(d\lambda/\lambda\) on the interval is \(\log2\), hence
+\(\mu_q\ge(\log2)/(Zb\ell_{2a})\). This controls the price of normalizing rare arrows.}
+
+For example \(q=3/2\) has source probability about \(0.406628\) and range probability about \(0.271085\). To compute them, divide the \(u=1/\lambda\ge q\) axis at integers and at multiples of \(q\). On each piece \(m=\floor u,\ r=\floor{u/q}\) are constant. The source requires \(\ell_m\mid y\) and \(b\ell_r\mid ay\). Its finite measure is the reciprocal of \(\lcm(\ell_m,b\ell_r/\gcd(a,b\ell_r))\). Integrate against \(du/(Zu)\).
+
+\newpage
+\heading{05}{A continuous frequency from rational height}{PRIMITIVE LATTICE POINTS}
+Put \(\AQ_L=\{q=a/b:1\le b<a\le L,\ (a,b)=1\}\), \(m_L=|\AQ_L|\). These are precisely the increasing rational labels with logarithmic height at most \(\log L\). Set \(k_q=(\log q)/(2\pi)>0\). We keep the \(2\pi\) convention of the modular inclusion theorem.
+
+\subh{Lemma 3. The label measure}
+For \(g\) continuous of compact support on \([0,\infty)\),
+\[
+ \boxed{\quad
+ \sum_{q\in\AQ_L}\eta_{q,L}\,g(k_q)\longrightarrow
+ \int_0^\infty g(k)\dd k,\qquad \eta_{q,L}=\frac{q}{2\pi m_L}.
+ \quad}                                                         \tag{2}
+\]
+The limit also holds for bounded compactly supported piecewise continuous tests with finitely many jumps. This is local convergence. The total mass is unbounded.
+
+\topic{Proof}The primitive pairs \((a/L,b/L)\) become uniformly distributed in the triangle \(0<y<x<1\). For a bounded Riemann integrable test on this triangle, extended by zero in the unit square, insert
+\(\one_{(a,b)=1}=\sum_{d\mid a,\,d\mid b}\mu_{\rm Mob}(d)\).
+After division by \(L^2\) each fixed \(d\) gives a Riemann sum with limit \(d^{-2}\) times the integral. The tail is bounded by the supremum times \(\sum_{d>D} d^{-2}\). Summing gives the density \(1/\zeta(2)\), in particular \(m_L\sim L^2/(2\zeta(2))\).
+
+For (2) the integrand \((x/y)g(\log(x/y)/(2\pi))\) is bounded by compact support in \(k\). Dividing by the triangle area and including \(1/(2\pi)\) gives
+\[
+ \frac1\pi\int_0^1\!\!\int_0^x
+     \frac{x}{y}g\!\left(\frac{\log(x/y)}{2\pi}\right)\dd y\dd x
+   =\frac1{2\pi}\int_1^\infty g\!\left(\frac{\log q}{2\pi}\right)
+       \frac{\dd q}{q}.
+\]
+This is (2). \markend
+
+\panel{\topic{Why weight by \(q\)?}Raw counting has limiting probability law \(dq/q^2\) on \(q>1\). The weight converts it to logarithmic measure. Requiring the full signed logarithmic label measure to be locally finite and translation invariant fixes it up to a constant. Height counting by itself imposes no such requirement.}
+
+\newpage
+\heading{06}{The fluctuation observables}{A SINGLE SEQUENCE OF REPLICATED EXPERIMENTS}
+For \(f\in C_c([0,\infty),\C)\) define a self-adjoint observable in the original finite factor,
+\[
+ B_L(f)=\sum_{q\in\AQ_L}\sqrt{\frac{\eta_{q,L}}{\mu_q}}\,
+      \big(f(k_q)w_q+\overline{f(k_q)}w_q^*\big).
+\]
+It depends real-linearly on a complex test, so one measures both quadratures. For \(f_t(k)=e^{-2\pi i kt} f(k)\), (1) gives exact covariance
+\[
+       \sigma_t^\psi B_L(f)= B_L(f_t).
+\]
+There is no change of time scale as the number of copies increases.
+
+\subh{Ordered covariance}
+By (1) and (2) we have \(\psi(B_L(f))=0\) and
+\[
+\begin{aligned}
+ C_L(f,g)&=\psi(B_L(f)B_L(g))\\
+  &=\sum_{q\in\AQ_L}\eta_{q,L}
+    \left(\overline{f(k_q)}g(k_q)+q^{-1}f(k_q)\overline{g(k_q)}\right)\\
+  &\longrightarrow
+  C(f,g)=\int_0^\infty
+    \left(\overline f g+e^{-2\pi k}f\overline g\right)\dd k .
+\end{aligned}                                                     \tag{3}
+\]
+The imaginary part of this limit is generally nonzero. For \(g=if\) it is \(\int_0^\infty(1-e^{-2\pi k})|f|^2\dd k>0\) for a nonzero test. The limiting fluctuations will retain an order of measurement.
+
+\subh{Growth estimate}
+Take \(L=L(n)=\max(2,\floor{\sqrt{\log n}})\), using natural logarithms. The lower bound on page 4, \(\ell_{2L}\le(2L)!\), and \(m_L\le L^2\) bound the sum of absolute coefficients in \(B_L(f)\) by
+\[
+           O_f\big(L^2\sqrt{(2L)!}\big)=\exp(O_f(L\log L))=n^{o(1)} .
+\]
+This bounds the operator norm as well. Any \(L\to\infty\) with \(L\log L=o(\log n)\) suffices.
+
+\panel{On \(\F^{\bar\otimes n}\) use the product state \(\omega_n=\psi^{\otimes n}\) and unitaries
+\[
+      W_n(f)=\exp\!\left(\frac{i}{\sqrt n}\sum_{j=1}^n B_L(f)^{(j)}\right)
+         =\left(e^{i B_L(f)/\sqrt n}\right)^{\otimes n}.
+\]}
+
+\newpage
+\heading{07}{The joint limit}{THE STATE DETERMINES THE QUANTIZATION}
+Use Hilbert inner products linear in the second variable. In \(\K=L^2(\R,dk)\) put
+\[
+       (Ef)(k)=f(k),\quad (Ef)(-k)=e^{-\pi k}\overline{f(k)}
+       \qquad(k>0).
+\]
+Then \(C(f,g)=\ip{Ef}{Eg}\). Write \(H\) for the closed real subspace obtained by extending \(f\) to all \(L^2(\R_+,dk)\). Closedness follows from
+\(\norm{f}\le\norm{Ef}\le\sqrt2\norm f\). In particular the graph is fixed by the ordered covariances.
+
+\subh{Theorem 4. Convergence of ordered products}
+For any fixed finite list \(f_1,\ldots,f_m\) of the tests on page 6,
+\[
+ \lim_{n\to\infty}\omega_n\left(\prod_{j=1}^m W_n(f_j)\right)=
+ \exp\left(-\tfrac12\norm{\sum_j Ef_j}^2
+             -i\sum_{j<l}\im\ip{Ef_j}{Ef_l}\right).               \tag{4}
+\]
+This includes adjoints by changing signs. It includes observations at any fixed modular times via \(f\mapsto f_t\).
+
+\topic{Proof}Write \(B_j=B_{L(n)}(f_j)\) and \(A_n=\sum_j\norm{B_j}\). Independence makes the left side before passage to the limit the \(n\)-th power of
+\[
+ \psi\!\left(\prod_j e^{iB_j/\sqrt n}\right)
+ =1-\frac1{2n}\sum_j C_L(f_j,f_j)
+       -\frac1n\sum_{j<l} C_L(f_j,f_l)+R_n.
+\]
+Absolute majorization of the exponential series gives
+\(\lvert R_n\rvert\le e^{A_n/\sqrt n}(A_n/\sqrt n)^3/6\).
+By page 6, \(nR_n\to0\). Use (3), take the power and collect the real and imaginary parts. \markend
+
+\panel{\topic{Interpretation}Equation (4) is the vacuum expectation of a product of bosonic Weyl operators with
+\[
+   \W(\xi)\W(\eta)=e^{-i\im\ip{\xi}{\eta}}\W(\xi+\eta),
+   \qquad \ip{\Om}{\W(\xi)\Om}=e^{-\norm{\xi}^2/2}.
+\]
+These relations describe a representation of the limiting correlations. The original crossed product already assumes complex quantum observables and a state. This argument does not derive the principles of quantum mechanics.}
+
+\newpage
+\heading{08}{The modular operator of the limit}{IDENTIFYING THE GNS REPRESENTATION}
+Define an antiunitary \(J\) and a positive, injective operator \(\delta\) on \(\K\) by
+\[
+          JF(k)=\overline{F(-k)},\qquad
+          \delta F(k)=e^{-2\pi k} F(k)
+\]
+on their natural domains. Then \(J\delta J=\delta^{-1}\) and \(S=J\delta^{1/2}\) is a closed antilinear involution on its domain. Direct substitution gives
+\[
+         H=\operatorname{Fix}S,\qquad H+iH=\Dom S,\qquad H\cap iH=0.
+\]
+Indeed \((F+SF)/2\) and \((F-SF)/(2i)\) lie in \(H\) for \(F\in\Dom S\). A closed real space satisfying density of the complex span and trivial intersection with its imaginary multiple is called standard.
+
+\subh{From the graph to an algebra}
+On symmetric Fock space over \(\K\) write \(\alg(K)=\{\W(\xi):\xi\in K\}''\) for a closed real space \(K\). The commutation condition uses
+\(K'=\{\eta:\im\ip{\eta}{\xi}=0\ \forall\xi\in K\}\).
+For a standard \(K\), the vacuum is cyclic and separating for \(\alg(K)\). Its modular operators are the second quantizations of the real-space modular data. In particular for \(M=\alg(H)\),
+\[
+          \Delta_M^{it}=\GG(\delta^{it}),\qquad J_M=\GG(J),
+          \qquad M'=\alg(JH)=\alg(H').
+\]
+
+\topic{Justification}For the real Tomita map \(S_K(\xi+i\eta)=\xi-i\eta\), the adjoint is the corresponding map for \(K'\), as follows by testing imaginary parts. Polar decomposition gives \(K'=J_K K\). In the Weyl normalization of (4), \(\W(\xi)\Om\) is a scalar times the exponential vector of \(i\xi\). Their span is dense for \(\xi\in K\) by polarization and density of \(K+iK\). Applying the same argument to \(K'\) gives separation by commutation.
+
+The Tomita map on these vectors sends \(i\xi\) to \(-i\xi\) in each exponential, agreeing with \(\GG(S_K)\). Their span is a core for the latter by finite differences in real parameters, polarization, and tensor products of the one-particle graph core (truncate particle number and the spectrum of \(\delta_K\) in each variable). It is a core for the algebraic Tomita closure by Kaplansky density applied to the norm closure of the Weyl span, followed by norm approximation. This yields the polar operators above. Tomita's commutant theorem gives the last equality. Thus (4) and cyclicity identify the GNS space itself.
+
+\newpage
+\heading{09}{In which sense is the clock the same?}{COVARIANCE WITHOUT A CHANGE OF PARAMETER}
+For \(k\in\R\) we have
+\[
+     \delta^{it}F(k)=e^{-2\pi i kt}F(k),\qquad
+     E(f_t)=\delta^{it}Ef .
+\]
+Consequently the automorphisms induced by the finite product clocks on the limiting correlations agree with the Tomita--Takesaki group of \((M,\Om)\),
+\[
+\begin{array}{ccc}
+ W_n(f)&\stackrel{\sigma_t^{\omega_n}}{\longmapsto}&W_n(f_t)\\
+ \downarrow&&\downarrow\\[-2pt]
+ \W(Ef)&\stackrel{\sigma_t^{\Om}}{\longmapsto}&\W(Ef_t).
+\end{array}
+\]
+The vertical arrows denote joint state convergence on words. There is no asserted strong operator limit in the original product representation.
+
+\subh{Test the change of spectral measure}
+For \(f=\one_{[0,K]}\), with \(K>0\), the extension of (2) to step tests gives the forward coefficient
+\[
+ A_L(t)=\sum_{0<k_q\le K}\eta_{q,L}e^{-2\pi i k_qt}
+       \longrightarrow
+ A(t)=K e^{-\pi iKt}\frac{\sin(\pi Kt)}{\pi Kt}.
+\]
+Here \(A(0)=K\). This is the forward part of (3) with \(g=f_t\). The other part has weight \(e^{-2\pi k}\) and the conjugate phase. The two can be separated using the tests \(g\) and \(ig\).
+
+For every fixed \(L\), \(\limsup_{t\to\infty}|A_L(t)|=A_L(0)\) by recurrence. Yet \(A(t)\to0\). More generally all matrix coefficients of \(\delta^{it}\) vanish at large time by the Riemann--Lebesgue lemma. The same holds off the vacuum for \(\GG(\delta^{it})\), first on finite tensors and then by density.
+
+\panel{\topic{Order of limits}Recurrence times need not be uniform in the height cutoff. Taking the correlation limit first permits a continuous spectrum. The arithmetic parameter survives. Recurrence of each finite list of frequencies does not pass to the new representation.}
+
+The continuum amplitude vanishes at every positive integer multiple of \(1/K\). Page 19 tests a particularly strong return of three arithmetic labels at \(24/K\).
+
+\newpage
+\heading{10}{Where the positive generator comes from}{TRANSPORT OF THE MARKED LOGARITHMIC LABEL}
+The full one-particle space is \(L^2(\R,dk)\). Positive \(k\) came from \(w_q\) and negative \(k\) from its adjoint, with their phases fixed by those elements. On this marked space compare two copies of the same profile by
+\[
+       (V_s F)(k)=F(k-s),\qquad V_s=e^{isX},\qquad P=e^X .
+\]
+On the original ratio this shift means multiplication by \(e^{2\pi s}\). The logarithms of positive rationals give a dense subgroup. Continuous extension of the plain shifts on this subgroup is unique. Indeed translations of compactly supported continuous profiles are norm continuous and those profiles are dense. These are comparisons of profiles. Multiplication by a partial isometry \(w_r\) generally cuts down the source and does not act by this rule.
+
+\subh{The affine relation}
+The modular group from page 8 gives
+\[
+     \delta^{it}V_s\delta^{-it}=e^{-2\pi ist}V_s,\qquad
+     \delta^{it}P\delta^{-it}=e^{-2\pi t}P .
+\]
+Use the transform \(F\mapsto (2\pi)^{-1/2}\int e^{iku}F(k)\dd k\) in the \(L^2\) sense, then \(p=e^u\). On \(L^2(\R_+,dp/p)\), reusing the operator letters,
+\[
+ \begin{aligned}
+     P\xi(p)&=p\xi(p), & T(a)\xi(p)&=e^{iap}\xi(p),\\
+     \delta^{it}\xi(p)&=\xi(e^{-2\pi t}p),& J\xi(p)&=\overline{\xi(p)} .
+ \end{aligned}                                                      \tag{5}
+\]
+Here \(T(a)=e^{iaP}\) is nontrivial and has positive generator. The variable \(a\) will label cuts. Neither \(a\) nor \(p\) was a coordinate of an assumed spacetime. This Fourier transform is on the modular frequency label. It is distinct from the additive ad\`elic Fourier transform of the Dirac construction.
+
+\panel{\topic{What fixes the choice?}The group \(V_s\) is available from the marked logarithmic measure. Selecting it as the imaginary powers of a translation generator is a construction. Page 15 characterizes exactly what fixes this choice and what the clock alone leaves open.}
+
+Equation (5) gives the affine group representation. To obtain a proper inclusion one must still prove a sign, standardness and the existence of local observables.
+
+\newpage
+\heading{11}{Constructing a half-line}{AN ANALYTIC PROOF OF THE SIGN}
+Return to \(u=\log p\). A vector in \(H\) is precisely a lower boundary value \(\xi(u)\) with an analytic extension to \(0<\im z<\pi\), uniformly bounded in horizontal \(L^2\) norm, obeying
+\[
+                   \xi(u+i\pi)=\overline{\xi(u)}
+                   \quad\text{in } L^2.                          \tag{6}
+\]
+Indeed \(\delta^{1/2}\) in frequency space multiplies by \(e^{-\pi k}\). On the line at height \(y\) the multiplier is \(e^{-yk}\), controlled by the two boundary norms. Conversely the Cauchy--Riemann equation gives \(\partial_y F_y(k)=-kF_y(k)\) in distributions. Boundedness and the boundary values recover this multiplier and its domain. The real condition is \(J\delta^{1/2}\xi=\xi\). For \(H'=JH\) the corresponding strip is \(-\pi<\im z<0\).
+
+\subh{Positive translations preserve the real space}
+For \(a\ge0\) the analytic multiplier for \(T(a)\) has modulus
+\[
+         |e^{ia e^{u+iy}}|=\exp(-a e^u\sin y)\le1,\qquad 0\le y\le\pi.
+\]
+Its upper and lower boundary values are conjugates. Thus \(T(a)H\subset H\). Define
+\[
+ H_a=T(a)H,\quad U(a)=\GG(T(a)),\quad M_a=\alg(H_a)=U(a)M U(-a).
+\]
+Every \(H_a\) is standard. Every \(M_a\) has the same cyclic and separating vacuum. For \(a>0\), using (5) and \(H_b\subset H_a\) whenever \(b\ge a\),
+\[
+    \boxed{\qquad \Delta_M^{it} M_a\Delta_M^{-it}
+         = M_{e^{-2\pi t}a}\subset M_a\qquad(t\le0).\qquad}         \tag{7}
+\]
+
+\topic{Strictness}If \(M_a=M\) then the vacuum-preserving \(U(a)\) commutes with \(\Delta_M^{it}\). Relation (5) would imply \(U(a)=U(e^{-2\pi t}a)\) for all \(t\). Sending \(t\to+\infty\) gives \(U(a)=1\), impossible on the one-particle sector for \(a\ne0\).
+
+\panel{The algebra chain and the sign of the inclusion have now been obtained. To prove a \emph{standard} inclusion we need cyclicity in the gap \(M\cap M_a'\). A proper endomorphism alone would not suffice.}
+
+\newpage
+\heading{12}{A local algebra between two cuts}{CYCLICITY IN THE RELATIVE COMMUTANT}
+For \(a<b\) use the algebraic intersection
+\[
+       \lab((a,b))=M_a\cap M_b'.
+\]
+For any real \(f\in C_c^\infty((a,b))\) consider the vector
+\[
+       \xi_f(p)=ip\widehat f(p),\qquad
+       \widehat f(p)=\int_{\R}e^{ipx} f(x)\dd x,\qquad p>0 .
+\]
+It belongs to \(L^2(dp/p)\) by rapid decay and the zero at \(p=0\). We claim \(\xi_f\in H_a\cap H_b'\). For the first membership replace \(f(x)\) by \(f(x+a)\), supported strictly to the right of zero. Its transform is analytic and rapidly decreasing uniformly for \(\im p\ge0\) by integration by parts. Near zero the vector is \(O(|p|)\). With \(p=e^z\) these estimates give uniform strip norms, and reality gives (6). This proves \(T(-a)\xi_f\in H\). Translating by \(-b\) instead gives negative support and the lower strip, so \(T(-b)\xi_f\in H'\). Consequently \(\W(\xi_f)\in\lab((a,b))\).
+
+\subh{Density for every nonempty interval}
+Suppose \(g\in L^2(dp/p)\) is complex orthogonal to these vectors. In distributions the boundary function \(\int_0^\infty\overline{g(p)}e^{ipx}\dd p\) vanishes on \((a,b)\). For clarity, a second primitive is
+\[
+ B(z)=\int_0^\infty\overline{g(p)}
+   \frac{e^{ipz}-\one_{p<1}(1+ipz)}{(ip)^2}\dd p,\qquad\im z\ge0 .
+\]
+Cauchy--Schwarz with \(dp/p\) gives locally uniform convergence up to the boundary, using a bounded quotient near zero and \(O(p^{-2})\) at infinity. The function is analytic above the axis. Its continuous boundary is affine on \((a,b)\) because its distributional second derivative vanishes there. Subtract that affine function and reflect across this interval. Analytic uniqueness gives zero everywhere for the difference. Taking the second derivative and Fourier uniqueness gives \(g=0\).
+
+\panel{The complex span of the \(\xi_f\) is dense. The exponential-vector argument of page 8 makes \(\Om\) cyclic for the intersection, which inherits separation from \(M_a\). Thus (7) is a proper standard half-sided modular inclusion for every \(a>0\).}
+
+\newpage
+\heading{13}{What the algebras know about order}{INCLUSION AND COMMUTATION}
+\topic{Theorem 5}Let \(I,J\) be bounded nonempty open intervals in the constructed line. Then
+\[
+\begin{aligned}
+ \lab(I)\subseteq \lab(J)&\quad\Longleftrightarrow\quad I\subseteq J,\\
+ [\lab(I),\lab(J)]=0&\quad\Longleftrightarrow\quad I\cap J=\varnothing .
+\end{aligned}
+\]
+In particular the net is isotonic and local in the sense of a chiral theory. Touching open intervals count as disjoint.
+
+\subh{Proof}
+Containment of intervals implies inclusion by nesting of the right algebras \(M_a\) and reverse nesting of their commutants. If \(I=(a,b)\), \(J=(c,d)\) with \(b\le c\), then \(\lab(I)\subset M_b'\) and \(\lab(J)\subset M_c\subset M_b\). This proves commutation for disjoint intervals in either order.
+
+For real test functions the vectors of page 12 give the exact skew form
+\[
+\begin{aligned}
+ 2i\im\ip{\xi_f}{\xi_g}
+   &=\int_{\R} p\,\overline{\widehat f(p)}\widehat g(p)\dd p
+     =2\pi i\int_{\R}f(x)g'(x)\dd x .
+\end{aligned}
+\]
+The first equality uses negative-frequency conjugation and the second uses Parseval with the indicated Fourier convention. For overlapping intervals take a nonconstant real bump \(g\) inside their overlap and \(f=g'\). The imaginary part is positive. After a small rescaling it is outside \(\pi\Z\). The two Weyl elements then fail to commute by the product rule on page 7.
+
+If \(I\) is not contained in \(J\), choose a nonempty smaller interval \(K\subset I\) disjoint from \(J\). Then \(\lab(K)\) commutes with \(\lab(J)\) and fails to commute with \(\lab(I)\). This excludes \(\lab(I)\subseteq\lab(J)\). \markend
+
+\subh{Returning to the arithmetic tests}
+When \(0<a<b\), \(\xi_f\in H\). Invert (5) and restrict to \(k>0\) to obtain its profile. Approximate that profile in \(L^2(dk)\) by compact continuous tests. Real-linearity of \(E\), strong continuity of Weyl operators and (4) give the local correlations as iterated limits of the arithmetic moments. For a general bounded collection of intervals first translate them all to the right. Vacuum correlations are translation invariant. This argument asserts no exact finite-level commutation.
+
+\panel{\topic{What has been recovered}On the marked family of right algebras, \(a<b\) is equivalent to \(M_b\subsetneq M_a\). The interval relations recover overlap and containment. The choice of a right family supplies orientation. Disjointness on a chiral line is a locality relation. It cannot by itself distinguish timelike from spacelike separation in a higher-dimensional spacetime.}
+
+\newpage
+\heading{14}{Recovering translations from two clocks}{A RECONSTRUCTION CHECK IN THE LIMIT}
+The limiting clock of the full algebra \(M=M_0\) was identified from the microscopic product states on page 9. Since \(U(a)\) fixes \(\Om\), the Tomita operator of \(M_a\) is its conjugate by \(U(a)\). Thus for \(a>0\),
+\[
+\begin{aligned}
+   \Delta_{M_a}^{it}\Delta_M^{-it}
+       &=U(a)\Delta_M^{it}U(-a)\Delta_M^{-it}\\
+       &=U\big((1-e^{-2\pi t})a\big).
+\end{aligned}                                                     \tag{8}
+\]
+The argument of \(U\) ranges over \((-\infty,a)\). Inverses give the entire group. Its generator is \(d\Gamma(P)\), the sum of the one-particle generators on each symmetric tensor power, with vacuum value zero. This operator is positive and nonzero.
+
+\subh{Domain and normalization}
+In the notation of [AZ, Theorem 2.1], the pair \(M_a\subset M\) uses a unit translation equal to \(U(a)\). The theorem gives the operator identity
+\[
+ \overline{\frac{\log\Delta_{M_a}-\log\Delta_M}{2\pi}}
+       =a\,d\Gamma(P)
+\]
+on taking closure from the intersection of the two logarithmic domains. Equation (8) fixes the group without formal subtraction of unbounded operators. The pair fixes translations relative to its own separation. A common change of length unit is still possible.
+
+\subh{What follows for the algebras}
+An element of the center of \(M\) is fixed by the modular group. Its vector on \(\Om\) is therefore fixed by \(\Delta_M^{it}\). Page 9 shows that the only such vectors are multiples of \(\Om\). Separation gives a scalar center. The algebra \(M\) is a factor. By strictness and [AZ, Theorem 2.2(4)] the half-line factors are of type \(\mathrm{III}_1\).
+
+\panel{\topic{Direction of inference}We obtained the pair by transport of frequency profiles and proved its properties. Equation (8) is a recovery test once this pair is available. It does not show that an isolated modular group specifies its second algebra. The factor type follows from the inclusion. No type was required in the fluctuation calculation.}
+
+\newpage
+\heading{15}{How much of the construction is intrinsic?}{A RIGIDITY STATEMENT WITH A VISIBLE HYPOTHESIS}
+On the scalar profile space \(L^2(\R,dk)\) use the cone of pointwise nonnegative real coefficients. This refers to the marked arrows with fixed phases in the crossed product. It is different from the natural cone of the von Neumann algebra.
+
+\subh{Proposition 6. Positive transport fixes the generator}
+Let \(P_1\) be a positive injective self-adjoint one-particle generator with
+\(\delta^{it}P_1\delta^{-it}=e^{-2\pi t}P_1\).
+If every \(P_1^{is}\) for \(2\pi s\in\log\Ql\) preserves the coefficient cone, then \(P_1=P\) of page 10.
+
+\topic{Proof}Functional calculus gives the same phase \(e^{-2\pi ist}\) for \(P_1^{is}\) and \(V_s\) under the action of \(\delta^{it}\). Hence \(P_1^{is}V_{-s}\) commutes with every \(\delta^{it}\). The scalar multiplication representation has multiplicity one. Its commutant consists of multipliers, so the product is a unimodular function. It preserves nonnegativity for the specified \(s\), forcing that function to be one by testing indicators of bounded sets. Density and strong continuity yield \(P_1^{is}=V_s\) for all \(s\). Uniqueness of the generator and exponentiation finish the proof. \markend
+
+\subh{Why the extra phrase matters}
+Let \(R_\theta F(k)=e^{i\theta(k)}F(k)\) for a real odd function \(\theta\). It commutes with \(\delta^{it}\) and \(J\), preserving \(H\). Hence \(P_\theta=R_\theta P R_\theta^*\) gives a conjugate family of half-sided inclusions with exactly the same first algebra and clock. Yet
+\[
+      (P_\theta^{is}F)(k)=
+         e^{i(\theta(k)-\theta(k-s))}F(k-s).
+\]
+For \(\theta(k)=k^3\) the phase is nonconstant for \(s\ne0\). This changes the generator even modulo constant scaling. Equation (8) implies that the second algebras for a fixed \(a>0\) must differ. The nets are unitarily equivalent if the marking is forgotten.
+
+\panel{The concrete arrows supply a natural convention for comparing positive profiles. Requiring every admissible emergent translation to respect it is an additional condition. The construction proves existence with these marks. The modular state alone has no such uniqueness property.}
+
+\newpage
+\heading{16}{Two limits of the same replicas}{A TEST OF THE SELECTION PROBLEM}
+\subh{Retain individual arrows}
+For a finitely supported function \(c\) of the rationals \(q>1\), take
+\[
+     B_{\rm atom}(c)=\sum_q\mu_q^{-1/2}
+                      (c_q w_q+\overline{c_q}w_q^*) .
+\]
+Use the same \(n^{-1/2}\) fluctuations and the same product state as before. Page 7 applies with a fixed operator norm and ordered covariance
+\[
+       \sum_q\left(\overline{c_q}d_q+q^{-1}c_q\overline{d_q}\right).
+\]
+Now the graph of page 7 is over counting measure. The modular group is diagonal with entries \(q^{\mp it}\) at each pair of labels. On Fock space it still has a complete eigenbasis. Page 2 forbids a proper half-sided inclusion with common cyclic and separating vector for this full limiting algebra and state.
+
+\subh{Retain profiles across labels}
+The continuum sector is orthogonal to every fixed atomic fluctuation in the joint limit. Indeed each summand of the mixed covariance contains the factor \(\sqrt{q/(2\pi m_L)}\) at a fixed \(q\), which tends to zero. There are only finitely many terms for each \(c\). Taking both families together in (4) thus gives the product of their two limiting states.
+
+\panel{\topic{A concrete consequence}The continuum observables cannot be obtained by a fixed square-summable superposition in the atomic fluctuation Hilbert space. Their mixed inner products with the entire dense atomic span vanish while a nonzero profile has positive limiting norm.}
+
+\subh{What selects the continuum?}
+Suppose the label shifts of page 10 must act strongly continuously. Even if we adjoin the missing label at zero, counting measure gives orthogonal translates of a unit basis vector for every nonzero shift in the logarithmic rational group. This violates continuity already at zero. The continuum construction passes the test.
+
+The logarithmic label has an arithmetic topology from its real value and a distinct discrete role in the crossed product. The choice to keep continuous profiles uses the former. Replication and modular covariance allow both experiments. A principle selecting which families of observables persist would have to say more than those two requirements.
+
+\newpage
+\heading{17}{What if the finite primes stay visible?}{MULTIPLICITY AND THE DIMENSION QUESTION}
+Retain also \((a,b)\bmod d\) for a fixed \(d\ge2\). Its possible values form
+\[
+      R_d=\{(u,v)\bmod d:\gcd(u,v,d)=1\},\qquad
+      |R_d|=d^2\prod_{\ell\mid d}(1-\ell^{-2}).
+\]
+For each allowed residue the limit in (2), restricted to that residue, is \(1/|R_d|\) times the same integral. In the M\"obius calculation only divisors coprime to \(d\) contribute, with one admissible pair of congruences on the divided variables. Their density is \(d^{-2}\prod_{\ell\nmid d}(1-\ell^{-2})\). Division by \(1/\zeta(2)\) proves the claim.
+
+\subh{Independent fields from a marked experiment}
+Partition \(R_d\) into nonempty cells. In each cell use the observable of page 6 restricted to that cell and divide by the square root of its limiting fraction. Distinct cells have exactly zero mixed covariance, so (4) gives a tensor product of independent copies of the chiral net. For \(d=2\) the three labels \((1,0),(0,1),(1,1)\) have equal weight. Keeping only whether \(a\) is even gives two channels of weights \(1/3\) and \(2/3\) before normalization.
+
+\subh{An optional two-coordinate model}
+Choose two channels and assign a separate coordinate to each. The algebras
+\[
+     \lab_1(I_+)\bt\lab_2(I_-)
+\]
+are local for rectangles in null coordinates \(x^\pm=t\pm x\) of \(1+1\) dimensions. Spacelike separated rectangles have disjoint projections in each coordinate. The two commuting translation generators are positive, hence energy \(P_++P_-\) dominates \(|P_+-P_-|\). Opposite dilations arise from the first right half-line and the second left half-line. This construction uses an assignment of independent coordinates.
+
+\panel{The same two channels can instead live over a \emph{single} interval \(I\), with algebra \(\lab_1(I)\bt\lab_2(I)\). Even rectangles separated in both timelike directions can commute in the product model. Neither a count of channels nor a commutator alone identifies spacetime dimension.}
+
+There are arbitrarily many residue channels. Three classes at two do not establish three spatial axes. A3 remains open.
+
+\newpage
+\heading{18}{A finite arithmetic cost check}{WHAT THE HEIGHT ESTIMATE DOES AND DOES NOT BUY}
+ATG comparison uses local dyadic matrices of height \(O(n)\) at tensor power \(n\). Here is a limited compatibility result for a \emph{fixed finite list} of ordered moments. It does not assume the ad\`elic observables themselves are finite matrices.
+
+\subh{Proposition 7. Finite models for measured moments}
+At each \(n\) the listed fluctuation moments admit approximations with errors tending to zero on a single finite register of dimension \(\exp(o(n))\), using realified dyadic matrices of height \(o(n)\). This holds for both limits on page 16. Height \(h\) means entries in \(2^{-h}\Z\) of absolute value at most \(2^h\).
+
+\topic{Proof}In the product GNS representation let \(G_j=n^{-1/2}\sum_i B_L(f_j)^{(i)}\) for the finite collection of distinct tests, including any fixed time translates. Each has norm at most \(n^{1/2+o(1)}\). Take the complex span of all words in the \(G_j\) of length at most \(D=\lceil n^{2/3}\rceil\) applied to the product vector, including the vector itself. For \(r\) generators the dimension is at most \((1+r)^{D+1}\). Compress each \(G_j\) to this space. These compressions are self-adjoint with norms bounded by the original norms, and every word up to length \(D\) still acts exactly on the vector.
+
+For a fixed product of exponentials, the Taylor expansion in total degree through \(D\) therefore agrees on the vector before and after compression. The norm of the remaining series on either side is bounded by
+\[
+      \sum_{j>D}\frac{B_n^j}{j!}
+       \le e^{B_n}\left(\frac{e B_n}{D+1}\right)^{D+1}\to0,
+       \qquad B_n=\sum_{\text{factors}}\norm{G_j}=O(n^{1/2+o(1)}).
+\]
+Choose the product vector as first basis vector. Exponentiate the compressed generators and round each unitary entry to the nearest multiple of \(2^{-\lceil n^{3/4}\rceil}\) in real and imaginary parts. The dimension times this mesh tends to zero, so the error vanishes in operator norm and for each fixed product. Real block matrices represent both parts of the moments. \markend
+
+\panel{This bounds matrix size and entry height in a test-dependent basis. It gives no free preparation of that basis, no factorization over specified ATG sites and no control of the original tensor comparison errors on arbitrary inputs. A claim of zero additional ATG cost would require all the relevant conditions.}
+
+\newpage
+\heading{19}{A return that disappears in the limit}{NUMERICAL CHECKS ON THE BAND FROM ONE TO FOUR}
+Use the test of page 9 with \(K=\log(4)/(2\pi)\), so \(1<q\le4\). Set \(z=Kt\). The figure shows \(|A_L(t)|/A_L(0)\) and its limit \(|\sin(\pi z)/(\pi z)|\). The first cutoff has just three labels \(3/2,2,3\).
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{spectrum.pdf}
+\end{center}
+
+At \(z=24\) the phase for \(q=2\) is one. The other two phases are close to one since \(12\log_2 3\simeq19.01955\). Increasing the height admits many ratios with unrelated phases at precisely this time.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(L\)& Band labels & \(A_L(0)\)& Reverse mass & Relative magnitude at \(24/K\)\\
+\midrule
+3 & 3 & 0.344836 & 0.159155 & 0.998394\\
+12 & 35 & 0.237909 & 0.123787 & 0.203277\\
+48 & 535 & 0.222174 & 0.119758 & 0.084175\\
+192 & 8424 & 0.220744 & 0.119398 & 0.011674\\
+Limit & & 0.220636 & 0.119366 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reverse mass sums \(\eta_{q,L}/q\) in the band. Its limit is \(\int_0^K e^{-2\pi k}dk=3/(8\pi)\). The difference of the two masses is the imaginary part of the covariance for \(f,if\). This checks the direction of the thermal ratio in the graph.
+
+\panel{The table concerns the height sum after exact covariance normalization. It does not simulate the enormous tensor powers in the sufficient schedule on page 6. No monotonicity in \(L\) is expected. The fixed-time convergence and finite-cutoff recurrence are separate theorems.}
+
+\newpage
+\heading{20}{The next mathematical question}{SCOPE, SOURCES AND REPRODUCTION}
+\panel{\topic{Selection problem}Can one characterize continuous transport of the normalized arrow profiles by a condition on the original ATG comparisons? The condition must distinguish the two experiments on page 16 and explain which residue information to keep. It cannot simply require the desired modular inclusion.}
+
+Even an affirmative result would leave a further problem. One needs an arithmetic reason for several compatible families of cuts, their relative positions and a causal cone of dimension four. No gravitational field equation, low-energy limit or Standard Model content follows here. The emergence of local quantum observables in this representation already uses a noncommutative algebra, complex amplitudes and a product state.
+
+\subh{Proof dependencies}
+{\small
+\textbf{[19, 22]} Adelic ATG, \emph{Modular time and the adelic factor}, pp.~4--6, and \emph{Modular inclusions and local tensor maps}, pp.~2--3. These give the corner, state, recurrence argument and dyadic height convention. See also \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}, Definition 5.1} for the comparison requirements.
+
+\textbf{[T]} M. Takesaki, \emph{Conditional expectations in von Neumann algebras}, J. Funct. Anal. 9 (1972), 306--321. Page 2 uses the state-preserving expectation theorem.
+
+\textbf{[AZ]} H. Araki and L. Zsid\'o, \href{https://arxiv.org/abs/math/0412061}{\emph{Extension of the structure theorem of Borchers and its application to half-sided modular inclusions}}, Theorems 2.1 and 2.2(4). Pages 3 and 14 use the version with a common cyclic and separating vector.
+
+\textbf{[LW]} R. Longo and E. Witten, \href{https://arxiv.org/abs/1004.0616}{\emph{An algebraic construction of boundary quantum field theory}}, \S2, especially Eq.~(4), and \S3. The affine standard pair, strip description and free current construction are established theory. The calculation here connects them to the marked arithmetic fluctuation experiment.
+}
+\subh{Reproduce the checks}
+Open \texttt{emergence.html} locally. With Python 3.10 or later, run
+{\small\begin{verbatim}
+python3 emergence.py arrow 3/2
+python3 emergence.py band 3 24
+python3 emergence.py band 192 24
+python3 emergence.py cuts 1 -0.1
+python3 check_emergence.py
+\end{verbatim}}
+The calculator reports floating-point values. The checks test finite examples and formula conventions. The analytic proofs carry the infinite-dimensional claims. This research note has not been independently peer reviewed.
+\end{document}
