@@ -83,6 +83,8 @@ The forty-first note, [Dirac energy and variation under prime shifts](variation/
 
 The forty-second note, [Preparing arithmetic observables](preparation/atg-preparation.pdf), pairs the same observable on two copies. Simultaneous modular averaging cancels the phases. The original clock and an independent reference force the trace law on that reference when the first position law is arithmetic. A second reading of the same apparatus shows why this preparation remains optional. The [experiment](preparation/prepare.html) and [calculator and checks](preparation/README.md) separate sign, source loss and success probability.
 
+The forty-third note, [Do replicas select autocorrelation?](autocorrelation/atg-autocorrelation.pdf), separates synchronized motion from stationary pairs. An extendible fixed pair law has nonnegative marked coefficients. Two decisions on the same growing batch give opposite signals at the fluctuation scale. The [offline experiment](autocorrelation/correlate.html) and [calculator and checks](autocorrelation/README.md) compare pair laws, decisions and sharp scores under the trace and the arithmetic state.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

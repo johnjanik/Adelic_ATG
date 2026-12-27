@@ -1,0 +1,735 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Do replicas select autocorrelation?},pdfsubject={Exchange, extendibility and phase in Adelic ATG}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}REPLICAS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Do replicas select autocorrelation?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+
+\newcommand{\T}{\mathbb T}
+
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\btu}[1]{^{\bar\otimes #1}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\ph}{\varphi}
+\newcommand{\K}{\mathcal K}
+
+\newcommand{\spn}{\operatorname{span}}
+\heading{01}{Do replicas select autocorrelation?}{NOTE 43 \quad / \quad ADELIC ATG}
+The stationary part of the same measurement on two copies has nonnegative marked coefficients [42]. Does the geometry of the replicas require that measurement?
+
+\panel{\topic{Answer}No. Each specified inclusion determines a state-preserving average when the modular invariance criterion holds. That average leaves the choice of statistic free. Even with the same local detector on every copy, two complementary decisions can give opposite pair coefficients. There is a positive result when one fixed pair law must extend to arbitrarily many copies.}
+
+\subh{The first issue is the direction of motion}
+The replicated inclusions used for prime exchanges synchronize finite-coordinate motion across the records. The stationary average in [42] pairs inverse motions. Applied to the very same two arms, these constraints leave only positions. We construct a separate realization inside the synchronized algebra and show that both signs survive there.
+
+\subh{One frequency gives an exact test}
+Set \(W_q=w_q\otimes w_{1/q}\) for a marked rational arrow \(q>1\). Use the normalized trace to read a density \(F_b=1+b(W_q+W_q^*)\).
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Requirement on \(F_b\) & Exact range of \(b\)\\
+\midrule
+Positive density on two copies & \([-1/2,1/2]\)\\
+Same pair marginal in symmetric states of unbounded size & \([0,1/4]\)\\
+Same pair reduction of uniformly bounded symmetric densities & \(\{0\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a finite list of frequencies the middle condition has a convex description. Every such pair density in the scalar marked span is exactly a stationary autocorrelation. This determines a form of the pair observable. It does not identify a unique microscopic apparatus.
+
+\subh{Why the fluctuation scale matters}
+In the program the observable can change with the number \(n\) of copies. A bounded symmetric decision has a centered two-copy component of order at most \(1/n\). Both signs occur at precisely that order. We compute the sharp asymptotic bounds under both the trace and the arithmetic state.
+
+{\small\color{teal}Pages 2--9 compare the inclusions and measurements. Pages 10--16 treat fixed marginals. Pages 17--24 treat changing experiments. Pages 25--26 give the implications and sources.}
+
+\newpage
+\heading{02}{The measured corner and the marks}{WHICH TWO-COPY ALGEBRA IS BEING TESTED?}
+Use the corner of [19, 40, 42]. Put \(G=\Q_{>0}^{\times}\), \(\A=\R\times\AF\), \(L_j=\lcm(1,\ldots,j)\) and \(L(s)=L_{\floor{e^s}}\). Up to null endpoints the window and algebra are
+\[
+ W=\{(e^{-s},y):s\ge0,\ y\in L(s)\F\},\qquad
+ R=e\big(L^\infty(\A)\rtimes\Q^\times\big)e,\qquad e=\one_W .
+\]
+Write \(1=e\) in \(R\) and use \(1\) for the tensor product unit as well. The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient with normalized laws \(e^{-s}\dd s\dd y\) and \(\dd s\dd y\) on \(W\). Haar probability on \(\F=\prod_p\Z_p\) is used for \(y\). Define
+\[
+ w_q=eU_q e,\quad P_q=w_q^*w_q,\quad
+ \nu_q=\tau(P_q),\quad \mu_q=\psi(P_q).
+\]
+The unitary \(U_q\) implements multiplication of positions by \(q\). Every nonzero graph requires positive \(q\). The source \(P_q\) tests both endpoints. We have
+\[
+ w_q^*=w_{1/q},\qquad
+ \sigma_t^\psi(w_q)=q^{-it}w_q,\qquad
+ \nu_{1/q}=\nu_q,\quad \mu_{1/q}=\mu_q/q.                      \tag{1}
+\]
+These identities follow by trace rotation and the density \(d\psi/d\tau\) proportional to \(e^s\). Both functionals annihilate every nonidentity label.
+
+\subh{Two facts about sources}
+Any finite set of marks has a common source of positive measure. Choose a bounded interval of depths above zero and all the logarithms in the set. At the finite places take multiples of a common denominator times \(L_j\) with \(j\) above the exponential of every depth involved. This also works independently in each copy.
+
+Write \(H(q)=\max(a,d)\) when \(q=a/d\) is reduced. On \(|\log q|\le K\), both \(\mu_q,\nu_q\asymp_K H(q)^{-1}\) [40, Lemma 2]. For the lower bound the preceding construction on \(K<s<K+1\) uses denominator \(d\). For the trace upper bound, integrality forces divisibility by \(d\). For \(\psi\), after writing \(y=dz\), either \(d\) or \(a\) is odd, giving \(s\le K+(1+v_2(z_2))\log 2\) with integrable right side.
+
+\panel{The marks stay fixed throughout. We change which observable or decision is measured. The scalar marked span consists of sums with scalar coefficients. General graph operators can have coefficients depending on the starting position.}
+
+\newpage
+\heading{03}{Two modular projections}{ADDITION AND SUBTRACTION OF LOG FREQUENCIES}
+Write \(M_n=R\btu n\), \(D_n=L^\infty(W^n)\), and \(W_q=w_q\otimes w_{1/q}\). On \(M_2\) define
+\[
+ \B_2=M_2^{\sigma_t^\psi\otimes\sigma_t^\psi},
+      \qquad \N_2=M_2^{\sigma_t^\psi\otimes\sigma_{-t}^\psi}.
+\]
+The first is the stationary algebra of [42]. The second synchronizes the original rational labels. On the first shell it is the relative fixed algebra of [34]. In the full window the prime exchanges of [23] use a further condition on normalized finite fibers.
+
+\panel{\topic{Proposition 1}Write \(E_0,E_{=}\) for the two conditional expectations and \(E_D\) for the position expectation. For homogeneous graph terms of labels \(q,r\),
+\[
+ \begin{aligned}
+ E_0(X_q\otimes Y_r)&=\one_{qr=1}X_q\otimes Y_r,\\
+ E_{=}(X_q\otimes Y_r)&=\one_{q=r}X_q\otimes Y_r,\\
+ E_0 E_{=}\,=\, E_{=} E_0&=E_D,\qquad \B_2\cap\N_2=D_2 .
+ \end{aligned}                                                       \tag{2}
+\]}
+\topic{Proof}Let \(\beta_z(w_q)=z(q)w_q\), fixing positions, for \(z\in\widehat G=\prod_p\T\). Average \(\beta_z\otimes\beta_z\) or \(\beta_z\otimes\beta_{\bar z}\) over Haar probability. These actions preserve every product of the two reference functionals. The characters \(q\mapsto q^{-it}\) are dense by unique factorization. Fourier orthogonality gives (2), since \(q=r\) and \(qr=1\) imply \(q=r=1\). Normality extends the formulas from graph terms. \markend
+
+\subh{The whole swap and the clock}
+Whole-copy exchange \(S\) commutes with \(E_0\). It preserves both equal product states. On \(\B_2\) the readout \(\omega=(\psi\otimes\tau)|_{\B_2}\) has \(\sigma_t^\omega(W_q)=q^{-it}W_q\) by modular restriction. The swap sends \(W_q\) to \(W_q^*\), reversing this clock.
+
+There is no \(\omega\)-preserving conditional expectation onto the flip-fixed algebra in \(\B_2\). Indeed \(W_q+W_q^*\) is flip fixed, while its generic modular translate is not, violating Takesaki's criterion. One may form a symmetric observable before the mixed readout. Requiring a symmetry of the state as well would change the question.
+
+\newpage
+\heading{04}{Where can the prime exchanges act?}{NORMALIZED FINITE COORDINATES IN THE FULL WINDOW}
+In coordinates \(z=y/L(s)\), a dilation in one arm acts as
+\[
+    (s,z)\longmapsto(s-\log q,\,a(q,s)z),\qquad
+    a(q,s)=q\,\frac{L(s)}{L(s-\log q)} .                           \tag{3}
+\]
+We always restrict to surviving sources. The sign of \(\log a(q,s)\) equals the sign of \(\log q\) by monotonicity of \(L\). The normalized ratio is the modular ratio in [23, p.~12], with the sign convention of (1).
+
+\subh{The largest permitted algebra}
+The prime exchange interchanges just one \(p\)-component of the two normalized finite labels, fixing their depths. The largest algebra containing \(D_2\) on which all these exchanges lift to normal automorphisms is the algebra \(\Sx_2\) supported on
+\[
+                         a(q,s_1)=a(r,s_2).                         \tag{4}
+\]
+Here and below a rational graph may be split by source and target shells. On a piece satisfying (4) the exchange preserves the integrality test and commutes with the graph, so one can transport coefficients. Conversely the real depths force the original labels even after conjugating by the exchange. If the two finite multipliers differ the conjugated graph misses the relation almost everywhere, since the two distinct rationals act differently on every nonzero \(p\)-adic coordinate. The diagonal bimodule argument of [23, pp.~13--15] then excludes that piece from any such algebra.
+
+\panel{\topic{Theorem 2}For the original two arms,
+\[
+                  \Sx_2\cap\B_2=D_2,\qquad E_{\Sx_2}E_0=E_D .       \tag{5}
+\]
+Indeed \(r=1/q\) makes the two nonzero log ratios in (4) have opposite signs. The two expectations are commuting cuts of graph support. This proves both claims.}
+
+\subh{What happens with more copies?}
+On \(\Sx_n\) all \(n\) normalized ratios agree. If the original labels have product one, their log sum is zero. Equal normalized ratios imply a common sign, so every label is one. Also, slicing off even one leg by \(\tau\) or \(\psi\) forces its label to be one. Condition (4) then leaves only positions on all remaining legs.
+
+Thus a deletion-consistent family inside these particular synchronized algebras cannot retain moving arrows. The synchronized algebra is useful at fixed arity. It cannot be substituted for the stationary algebra of [42] in the same experiment.
+
+\newpage
+\heading{05}{A realization that admits the exchanges}{SYNCHRONIZING BOTH RATIOS IN PLACE OF INVERTING AN ARM}
+Retain \(\Ac_2=\N_2\cap\Sx_2\). Its conditional expectation \(E_C\) keeps \(q=r\) and equal normalized ratios. Both cuts are modular averages. On the source of \(w_q\), split \(P_q=\sum_a P_{q,a}\) by the value of (3). Set
+\[
+ V_q=E_C(w_q\otimes w_q)
+       =\sum_a w_qP_{q,a}\otimes w_qP_{q,a},\qquad
+ \lambda_q=\sum_a\psi(P_{q,a})\tau(P_{q,a}).                       \tag{6}
+\]
+Each \(V_q\) is a partial isometry, fixed by the prime exchanges and the whole flip. Indeed on each retained pair of shell pieces the normalized multiplier is common and the two finite domain tests are the same. Inversion gives \(V_q^*=V_{1/q}\).
+
+\subh{Proposition 3. Clock and size}
+For \(\omega_C=(\psi\otimes\tau)|_{\Ac_2}\) we have
+\[
+ \sigma_t^{\omega_C}(V_q)=q^{-it}V_q,\quad
+ \omega_C(V_q^*V_q)=\lambda_q,\quad
+ \lambda_{1/q}=\lambda_q/q,\quad
+ \lambda_q\asymp_K H(q)^{-2}\quad(|\log q|\le K).
+\]
+The mixed modular group commutes with both cuts and restricts to the indicated clock. Orthogonal sources give (6) and the reverse probability follows from the modular identity. The upper bound follows from page 2. For the lower bound use \(K<s<K+1\). Splitting at the source and target shell boundaries produces a number of intervals bounded solely in terms of \(K\). One has length bounded below. Use this same interval on both arms and the finite divisibility condition from page 2. Both probabilities on the corresponding piece are at least \(c_K/H(q)\). \markend
+
+\subh{Normalized transport}
+With \(\Omega_{\omega_C}\) the state vector, put \(v_q=V_q\Omega_{\omega_C}/\sqrt{\lambda_q}\). The compression of left multiplication by \(V_r\) to their closed span sends \(v_q\) to a positive multiple of \(v_{rq}\). Only that label can occur. The coefficient measures the surviving paths divided by \(\sqrt{\lambda_q\lambda_{rq}}\), since the graphs have coefficient one and normalized ratios multiply along each path. There are common paths of positive measure. Take both depths in one small interval on which the shells at \(1,q,rq\) are constant and use a common finite source. Thus the polar unitary again sends \(v_q\mapsto v_{rq}\).
+
+The readout on this algebra admits the prime exchanges, since they fix depths and preserve the conditional product Haar law. Whole exchange also fixes the specific \(V_q\), though the mixed state on all positions distinguishes the arms.
+
+\newpage
+\heading{06}{Even identical inputs can produce a sign}{THE SYNCHRONIZED PRODUCT IS A DIFFERENT MEASUREMENT}
+Take a finite sum \(Y=\sum c_q w_q=Y^*\). Let \(\bar Y=\sum\bar c_q w_q\), using ordinary complex conjugation in the untwisted graph model. This conjugation is defined once the scalar marks are held fixed. Then
+\[
+       E_C(Y\otimes Y)=\sum_q c_q^2 V_q,\qquad
+       E_C(Y\otimes\bar Y)=\sum_q |c_q|^2 V_q .                      \tag{7}
+\]
+The first projection pairs the same frequency with itself. The second experiment conjugates the prepared coefficients. Both outputs are fixed by the full prime exchanges.
+
+\panel{\topic{An explicit witness}Use the self-adjoint operators
+\[
+       Y_\mathrm{R}=w_3+w_3^*,\qquad
+       Y_\mathrm{I}=i(w_3-w_3^*).
+\]
+Applying the first rule in (7) to two identical copies gives \(V_3+V_3^*\) and \(-(V_3+V_3^*)\), respectively. Add the same term \(w_2+w_2^*\) to both inputs and the sign at two stays positive. Thus this is a relative sign.}
+
+For a finite nonnegative symmetric list \(b_q=b_{1/q}\) away from one, choose \(c_q=\sqrt{b_q}\) or \(i\sqrt{b_q}\) at \(q>1\) according as \(\chi(q)=(-1)^{v_3(q)}\) equals \(+1\) or \(-1\). Complete by adjoints. The first rule realizes \(\sum\chi(q)b_q V_q\). The second realizes \(\sum b_q V_q\) for the same input. Both are centered, hence small real multiples added to \(1/2\) give effects with identical acceptance probability. The marks have never been rephased.
+
+\subh{What this gives the continuous sector}
+Equation (6) permits the source calibration of [42, pp.~9--10] with \(V_q,\lambda_q\) in place of the stationary arrows and their probabilities. The same bounds on the operator norms, the ratio of reverse probabilities and the polar shifts give the same ordered fluctuation covariance and graph for the positive choice. The signed choice changes the action on a packet by \(\chi(r)\) for shift \(r\). Page 19 explains the resulting loss of continuity.
+
+\panel{The second input in (7) can be prepared from a known list of coefficients. This is no prescription for applying an antiunitary to an unknown quantum state. The exchange average itself does not carry out conjugation.}
+
+\newpage
+\heading{07}{What counts as one record?}{A PAIR INSIDE A RECORD AND A PAIR OF RECORDS}
+One can put both arms of [42] in a single record, then replicate records. Now a prime exchange swaps the two-component finite label of record \(j\) with that of record \(k\). It does not interchange the arms inside a record.
+
+\subh{A graph calculation for grouped records}
+Use \(n\) records with \(d\) fields in each. Require the full diagonal and let the exchanges fix the real depths and permute entire finite \(p\)-records. Write \(a_{ji}\) for (3) in field \(i\) of record \(j\). The analogue of (4) is
+\[
+              a_{1i}=\cdots=a_{ni}\qquad(1\le i\le d).             \tag{8}
+\]
+For sufficiency, each finite graph then acts by the same vector of multipliers on every record and its maximal domain is permutation invariant. For necessity, an unequal component gives a conjugated graph with the wrong \(p\)-multiplier in that field and real depths force the old rational labels. The argument of page 4 applies to this coordinate. This variant synchronizes corresponding fields across records. The smaller algebra of [34] synchronizes all its fields. As before, this is a statement about lifting the specified exchanges on the whole diagonal.
+
+For \(d=2\) we may have moving labels \((q,1/q)\) within every record. For example keep the same source and target shells across all first arms and do the same separately across all second arms. This gives positive-measure pieces in (8) for every \(q\), by page 2. The corresponding untwisted maximal graph operators and their adjoints are fixed by the exchanges. Both a sum of these operators and its negative are fixed. Appending a wholly idle record again forces identity labels. Replicating a paired test at fixed arity and embedding it with spectators have different domains.
+
+\subh{What the tensor test already assumes}
+In the finite-coordinate version of [22, 23] one tests \(t\otimes t\), where \(t\) is a joint input-output kernel. Its invariance under exchanging each local record is equivalent to the vanishing of all two-by-two minors of every site flattening. This recovers a product over sites. The repeated use of \(t\) is part of that test.
+
+Indeed, for a candidate pure tensor \(x\otimes y\ne0\), whole exchange invariance implies \(x\otimes y=y\otimes x\), hence \(y=cx\) by slicing with a functional nonzero on \(x\). Equal nonzero normalizations then give \(c=1\). General fixed elements need not be pure tensors. Even for the pure inputs the inference fails if one only imposes symmetry \emph{after} modular projection. The next page gives such a case.
+
+\newpage
+\heading{08}{Inside the stationary algebra}{THE SAME MARKS, THE SAME POSITIONS AND OPPOSITE SIGNS}
+Return to the stationary algebra \(\B_2\). For \(A=\sum c_q w_q\) and \(B=\sum d_q w_q\),
+\[
+             E_0(A\otimes B^*)=\sum c_q\bar d_q W_q,\qquad
+                    W_q=w_q\otimes w_{1/q}.                        \tag{9}
+\]
+For \(A=B=A^*\) every coefficient is nonnegative. Conversely any finite symmetric nonnegative scalar list \(b_q=b_{1/q}\) is realized by \(Y=\sum\sqrt{b_q}\,w_q\) in \(E_0(Y\otimes Y)\). The freedom includes arbitrary conjugate phases on the inverse pairs.
+
+\subh{Proposition 4. A symmetric mixed measurement}
+Set \(X_p=w_p+w_p^*\), \(A=X_2+X_3\), \(B=X_2-X_3\). Put \(C_p=W_p+W_p^*\). Then
+\[
+ E_0(A\otimes A)=C_2+C_3,\qquad
+ E_0(A\otimes B)=E_0(B\otimes A)=C_2-C_3 .                          \tag{10}
+\]
+Both outputs are self-adjoint, stationary and fixed by the whole swap. The second is outside the autocorrelation cone of (9). Even symmetrizing the input before projecting gives exactly the second output. The sign can be put in the test itself with all original arrows unchanged.
+
+\panel{For \(0<\delta\le1/8\), the two operators
+\[
+                 F_\pm=\tfrac12\,1+\delta(C_2\pm C_3)
+\]
+are effects since \(\norm{C_p}\le2\). Their position expectations are \(1/2\), as are both one-arm slices with either reference state. The stationary projection and the flip average fix both.}
+
+Write \(\omega=(\psi\otimes\tau)|_{\B_2}\). A calibrated marked measurement separates them,
+\[
+                \frac{\omega(W_3^*F_\pm)}{\mu_3\nu_3}=\pm\delta .
+\]
+The same calculation works against each nonzero mark. In fact \(\id\otimes\beta_\chi\) carries \(F_+\) to \(F_-\), preserves both product states and fixes every position pointwise. On \(\B_2\) this operation commutes with whole exchange since \(\chi(q)=\chi(1/q)\). We use this as a way to construct a second test. It would change a literal mark if applied as a relabelling of the whole geometry.
+
+\newpage
+\heading{09}{Does a fixed detector settle the question?}{THE JOINT OUTCOMES AND THE FUNCTION REPORTED}
+Assume both copies are measured by the same sharp observable with finite spectral projections \(P_a\). For any joint positive operator-valued measure \(G_{ab}\) with these two sharp margins on distinct arms,
+\[
+           \sum_b G_{ab}=P_a\otimes1,\qquad
+           \sum_a G_{ab}=1\otimes P_b .
+\]
+Each effect is dominated by both projections and hence supported on their intersection. Multiplying the first identity by \(1\otimes P_b\) gives \(G_{ab}=P_a\otimes P_b\). Thus the joint measurement is unique. The reported statistic is still a choice.
+
+\subh{A criterion for the statistic}
+For a symmetric real score table \(K(a,b)\), the reported observable before averaging is \(\sum K(a,b)P_a\otimes P_b\). A positive semidefinite table is a sum of outer products \(f_j(a)f_j(b)\). After averaging it gives
+\[
+          \sum_j E_0(Y_j\otimes Y_j),\qquad Y_j=\sum_a f_j(a)P_a .
+\]
+A nonzero rank-one positive semidefinite table gives a single such term already before averaging. Conversely the product of one real score with itself has that table, on the occupied outcomes. The decomposition follows from the real spectral theorem. Projection can identify different tables.
+
+\panel{The distinction is visible with two outcomes. The table accepting equal outcomes is the identity matrix. The table accepting different outcomes is the flip matrix with eigenvalues \(1,-1\). Both have entries in \([0,1]\). Both give valid symmetric decisions. Entrywise positivity is the condition for ordinary randomized acceptance.}
+
+\subh{An exact binary experiment}
+Let \(H=H^*\) be a centered contraction in the scalar marked span. Measure \((1\pm H)/2\) on each arm, using their product measurement. The two preceding tables give
+\[
+         G_{\rm equal}=\tfrac12(1+H\otimes H),\qquad
+         G_{\rm different}=\tfrac12(1-H\otimes H).
+\]
+Averaging by \(E_0\) leaves opposite centered signals with exactly equal probabilities under each reference product. This uses the same measurement on both arms even though the reported decisions differ. If a sharp device is desired, the spectral measure of \(H\) followed by a binary draw of mean equal to the measured eigenvalue realizes these effects by functional calculus.
+
+The binary construction tests a single overall sign. Page 18 varies the decision on one set of labels only, so a change of overall phase cannot identify the two results.
+
+\newpage
+\heading{10}{The price of fixing one marginal}{ORTHOGONAL COMPONENTS OF A BOUNDED SYMMETRIC DECISION}
+Let \(\ph=\tau\) or \(\psi\) and \(\ph_n=\ph^{\otimes n}\). Work in the ordinary tensor powers \(M_n\), so that independent spectators and deletion by the product state are available. Let \(0\le F_n\le1\) be invariant under permutations of the \(n\) whole copies. Write \(F_{n:k}\) for its slice to the first \(k\) copies using \(\ph\) on the rest. Set
+\[
+  p=\ph_n(F_n),\quad A=F_{n:1}-p1,\qquad
+  B=F_{n:2}-p1-A\otimes1-1\otimes A .
+\]
+Both one-arm slices of \(B\) vanish. The norm \(\norm{\cdot}_2\) uses the indicated product state.
+
+\panel{\topic{Theorem 5}For every \(n\ge2\),
+\[
+         n\norm A_2^2+\binom n2\norm B_2^2\le p(1-p).               \tag{11}
+\]
+Consequently, a deletion-consistent family of symmetric effects on all powers consists of the same scalar at every power. Uniformly bounded symmetric densities with a common pair reduction have scalar pair reduction.}
+
+\topic{Proof}In product state Hilbert space split each one-copy space into constants and their orthogonal complement. Tensor products give orthogonal summands indexed by subsets of the \(n\) legs. Slicing away a leg is the projection onto its constant part. The singleton and two-element components of \(F_n\) are exactly the translates of \(A\) and \(B\). Sum their squares and use \(\ph_n(F_n^2)\le p\) to obtain (11).
+
+For fixed \(k\ge1\) the component on a particular \(k\)-set has squared norm at most \(p(1-p)/\binom nk\). If the slices to that set are always the same, its component is independent of \(n\), hence zero. This applies at each order in a consistent family. For positive densities with a common bound divide by it. The components at \(k=1,2\) must vanish even if only the pair reduction is common. Faithfulness gives the operator identities. \markend
+
+\subh{What the estimate allows}
+A nonzero fixed conditional pair law may require acceptance probabilities going to zero. A second possibility is to let the centered pair signal itself shrink at the \(1/n\) scale. Then (11) still permits a nonzero rescaled limit of either sign. We treat these two regimes separately.
+
+\newpage
+\heading{11}{When extending a pair forces positivity}{A FIXED PAIR LAW IN ORDINARY REPLICA POWERS}
+A symmetric state \(\rho_2\) on \(M_2\) is extendible to \(n\) copies if some permutation-invariant state \(\rho_n\) on \(M_n\) has that two-leg marginal. We ask for unbounded sizes with \emph{the same} pair state. No compatibility between the chosen extensions is needed. We use normal states for measurements. The upper bounds also hold for arbitrary state extensions.
+
+\subh{Theorem 6. The covariance test}
+For every \(X\in R\) and each such \(n\), writing \(m=\rho_1(X)\),
+\[
+ \rho_2(X^*\otimes X)-|m|^2
+    \ge -\frac{\rho_1(X^*X)-|m|^2}{n-1}.                           \tag{12}
+\]
+Indeed the left side is real by exchange. Insert \(Y=X-m1\) in \(\rho_n((\sum_iY_i)^*(\sum_jY_j))\ge0\), separating equal indices from distinct indices. Here \(Y_i\) denotes a single insertion in slot \(i\). Divide by \(n(n-1)\). For unbounded \(n\) this proves positive semidefiniteness of the centered form by applying it to every linear combination. \markend
+
+\subh{The marked scalar part}
+Use the normalized product trace \(\tau_2\) to express a pair density. Suppose it has finite support
+\[
+       F_b=1+\sum_{q\in Q} b_q (W_q+W_q^*),\qquad
+                 Q\subset G\cap(1,\infty),\quad b_q\in\R.          \tag{13}
+\]
+Assume \(F_b\ge0\) and let \(\rho_2(T)=\tau_2(F_b T)\). Then \(\rho_1=\tau\), and \(\rho_2(w_q^*\otimes w_q)=b_q\nu_q^2\). Thus \(b_q\ge-1/((n-1)\nu_q)\) and unbounded extendibility forces every \(b_q\ge0\). Equation (9) now realizes the entire \(F_b\) as one autocorrelation, including the constant term. For general densities (12) tests the projected coefficients. It does not reduce all position dependence to a single scalar.
+
+\panel{This theorem also tests a pair density in the centralizer of \(\psi^{\otimes2}\) read against that state. Replace \(\nu_q^2\) by \(\mu_q\mu_{1/q}\) in the coefficient calculation. The mixed readout \(\omega\) of [42] has different one-arm laws. Symmetric extension of that readout would already fail at its marginals. The tests here apply to prepared pair laws before the mixed readout.}
+
+\newpage
+\heading{12}{Which fixed laws actually extend?}{AN EXACT CRITERION ON THE FINITE MARKED SPAN}
+For \(Q\) as in (13) define the family of one-arm densities
+\[
+ \begin{split}
+ h(c)&=1+\sum_{q\in Q}(c_q w_q+\bar c_q w_q^*),\\
+ \K_Q&=\{c\in\C^Q:h(c)\ge0\},\qquad P(c)=(|c_q|^2)_{q\in Q}.
+ \end{split}
+\]
+Here \(P(c)\) is a list of powers, distinct from the source projections \(P_q\).
+
+\panel{\topic{Theorem 7}Expression (13) is the trace density of a pair state extendible to arbitrarily large sizes exactly when
+\[
+                         b\in\conv\{P(c):c\in\K_Q\}.                \tag{14}
+\]
+In that case it admits consistent normal extensions in the simultaneous modular fixed algebras. The same extensions are consistent on deleting any leg with either reference functional.}
+
+\subh{One-arm positivity is a trigonometric test}
+The criterion in [42, Theorem 7] reads
+\[
+ c\in\K_Q
+ \quad\Longleftrightarrow\quad
+  1+2\re\sum_{q\in Q}c_q z(q)\ge0\qquad(z\in\widehat G).            \tag{15}
+\]
+The norm of \(h(c)\) is the uniform norm of this polynomial. Indeed arrows compress the regular representation, giving sufficiency and the upper bound. For the converse take any finitely supported regular vector. On a common source for the support and its finitely many required shifts, the corresponding translated waves in distinct rational slots are orthonormal. The compression acts exactly like the shifts there [42, p.~13]. Testing these finite vectors gives necessity and the lower bound. Integration of the nonnegative polynomial of mean one gives \(|c_q|\le1\), so \(\K_Q\) is compact.
+
+\subh{Sufficiency of (14)}
+Choose a probability \(\pi\) on \(\K_Q\) with \(\int P(c)\dd\pi=b\). At most \(|Q|+1\) points suffice by finite-dimensional convexity. Use
+\[
+ F_n=\int_{\K_Q}\int_{\widehat G}\beta_z(h(c))^{\otimes n}\dd z\dd\pi(c).
+                                                                      \tag{16}
+\]
+Each density is positive and symmetric. The Haar integration makes it stationary. Every factor has both means one, giving consistency. At two copies exactly (13) survives. Reading with the product trace gives the required states. This proves sufficiency.
+
+\newpage
+\heading{13}{Why there are no other scalar laws}{PROOF OF THEOREM 7 BY EMPIRICAL AVERAGES}
+Let \(n\to\infty\) along extension sizes. Put \(\overline X_n=n^{-1}\sum_i X_i\) for \(X\in R\). We give the reduction to a classical probability space to avoid assuming that an arbitrary limiting one-copy state has a trace density.
+
+\subh{Empirical operators commute in the limit}
+Form the unital \(C^*\)-algebra of bounded sequences in \(M_n\) modulo those tending to zero in norm. The classes \([X]=[(\overline X_n)_n]\) generate an abelian unital subalgebra, since \(\norm{[\overline X_n,\overline Y_n]}\le 2\norm X\norm Y/n\). The map \(X\mapsto[X]\) is linear, positive and unital. Choose a state limit of the \(\rho_n\) on this quotient, for example by a free ultrafilter along the chosen sizes. The bound on a state ensures it vanishes on norm-null sequences.
+
+On the abelian subalgebra the state is integration against a probability \(m\) on its compact spectrum. For a character \(x\) write \(f_x(X)=x([X])\). This is a one-copy state. Counting the equal and distinct indices gives
+\[
+       \int f_x(X)f_x(Y)\dd m(x)=\rho_2(X\otimes Y).                \tag{17}
+\]
+The contribution of equal indices is at most \(\norm X\norm Y/n\) in absolute value.
+
+\subh{Finite support forces normality here}
+Let \(L=\spn\{1,w_q,w_q^*:q\in Q\}\) in trace \(L^2\). For \(B\in R\) orthogonal to \(L\), (13) gives \(\rho_2(B^*\otimes B)=0\). By (17), \(f_x(B)=0\) for every \(x\in\supp m\), since the function of \(x\) is continuous. This argument holds pointwise on the same support for every such \(B\).
+
+Subtracting the finite orthogonal projection of any \(X\in R\) onto \(L\) therefore yields
+\[
+       f_x(X)=\tau(h(c(x))X),\qquad c_q(x)=f_x(w_q^*)/\nu_q .
+\]
+Positivity of \(f_x\) implies \(h(c(x))\ge0\) by its negative spectral projection. Finally (17) on \(w_q^*,w_q\) gives \(b_q=\int |c_q(x)|^2\dd m(x)\). Compactness places this vector in the convex hull (14). \markend
+
+This uses the empirical-average argument underlying exchangeability. No assumption of independent preparation is invoked in necessity.
+
+\newpage
+\heading{14}{How expensive is a consistent density?}{THE EXACT EXPONENTIAL RATE OF THE OPERATOR NORM}
+For \(b\) satisfying (14), set
+\[
+ L_*(b)=\min\{L\ge1:
+      b\in\conv\{P(c):c\in\K_Q,\ \norm{h(c)}\le L\}\}.              \tag{18}
+\]
+The minimum is attained by compactness using the bound on the number of points on page 12. If \(b\ne0\) it exceeds one, since a positive trace-one contraction equals the identity by faithfulness.
+
+\panel{\topic{Theorem 8}Among all consistent symmetric towers of bounded positive trace densities with pair (13) under deletion by the trace, the least value of
+\(\lim_{n\to\infty}\norm{F_n}^{1/n}\) is \(L_*(b)\). The limit exists for each tower.}
+
+\topic{Proof}For a fixed tower the empirical argument of page 13 applies to every product of \(k\) averages. At fixed \(k\) the fraction of repetitions among indices is \(O_k(1/n)\). All tuples of distinct indices give the specified \(k\)-leg state by consistency. Thus with the same probability \(m\),
+\[
+       F_k=\int h(c(x))^{\otimes k}\dd m(x)\quad (k\ge1).            \tag{19}
+\]
+Indeed the finite-dimensional integral represents a normal functional agreeing on all elementary tensors, which are weakly dense in linear span. This gives the upper bound \(\norm{F_k}\le L^k\) for \(L=\max_{x\in\supp m}\norm{h(c(x))}\).
+
+Choose a maximizing point \(x_0\). For any \(0<a<L\), a nonzero spectral projection \(P\) of \(h(c(x_0))\) above \(a\) satisfies \(\tau(h(c(x_0))P)/\tau(P)>a\). This strict inequality holds on an open neighborhood of positive \(m\)-mass \(d\). Testing (19) against the product of \(k\) copies of \(P\) gives \(\norm{F_k}\ge d\,a^k\). Take roots and then \(a\uparrow L\). Necessity in (14) implies \(L\ge L_*(b)\), while (16) at the minimizing list attains the bound. \markend
+
+\subh{Operational meaning}
+If an accepted event has effect \(p_n F_n\) on the product trace, its probability is \(p_n\) and one needs \(p_n\le1/\norm{F_n}\). Equality is attainable by rescaling. At fixed nontrivial \(b\) a consistent conditional law therefore has an exponential success penalty. This is a probability bound. Identifying it with a resource in ATG would require a separate comparison of the implementation.
+
+\newpage
+\heading{15}{One frequency, three different answers}{SHARPNESS OF THE THREE INTERVALS ON PAGE 1}
+Fix \(q>1\). The unit character value \(z(q)\) traverses the whole circle, including when \(q\) is a perfect power. For \(F_b=1+b(W_q+W_q^*)\), the polynomial on two character variables has range \([1-2|b|,1+2|b|]\). The reasoning of page 12 applies to both copies. Transfer any finite vector in the regular representation of \(G^2\) to two independent common sources for its required labels and shifts.
+
+Thus \(F_b\) is positive precisely when \(|b|\le1/2\). All these operators have trace one and both marginals one. They are stationary and flip invariant. The coefficient at \(W_q\) is negative for half of the allowed open interval.
+
+\subh{The exact extension range}
+By (15), a one-arm density with this single frequency requires \(|c|\le1/2\), and its norm is \(1+2|c|\). Equations (14) and (18) give
+\[
+           0\le b\le1/4,\qquad L_*(b)=1+2\sqrt b .                 \tag{20}
+\]
+Indeed the largest modulus in any mixture must be at least \(\sqrt b\). The constant modulus \(\sqrt b\) and a uniform character realize equality. At \(b=1/4\) the optimal exponential base is two. Uniformly bounded consistent densities force \(b=0\), also by (11).
+
+\panel{\topic{Two counterexamples}The value \(b=-1/8\) gives a valid pair density outside the autocorrelation cone. At \(b=3/8\) the density is a stationary autocorrelation of a self-adjoint observable, yet has no extensions to unbounded sizes. Its one-arm square root in coefficient space is too large to be a positive trace density with only this frequency.}
+
+\subh{Several frequencies}
+For multiplicatively independent \(q_1,\ldots,q_d\), all their character values can be chosen independently by duality, or by solving a full-row-rank linear system for real prime angles. Hence (15) is \(2\sum|c_j|\le1\). The convex hull in (14) is exactly
+\[
+                    b_j\ge0,\qquad \sum_j b_j\le1/4 .
+\]
+The upper bound follows by squaring the sum. The origin and each vertex are realized by zero or one active frequency. On this simplex \(L_*(b)=1+2\sqrt{\sum b_j}\), by the same inequality and a mixture supported on coordinate axes of this common radius. Relations between labels require using the actual character test (15).
+
+\newpage
+\heading{16}{One observable or a mixture?}{WHY THE SCALAR MARKED SPAN MATTERS}
+A genuine position-dependent observable \(Y=Y^*\) has Fourier components \(Y_q\) with \(Y_{1/q}=Y_q^*\). Projection of \(E_0(Y\otimes Y)\) to a fixed block \((q,1/q)\) gives \(Y_q\otimes Y_q^*\). This is rank at most one in the two spaces of coefficients, whatever the sizes of the position fibers.
+
+\subh{An extendible example of rank two}
+Fix \(q>1\). Divide \(P_q\) into two disjoint measurable parts \(D_1,D_2\) of positive trace. Let \(u_j=w_q\one_{D_j}\). For \(0<t\le1/2\) put \(h_j=1+t(u_j+u_j^*)\). Both are positive trace densities. Choose \(j\) uniformly and average the tensor powers of \(\beta_z(h_j)\) using a common Haar character as in (16). The resulting symmetric tower is consistent. Its pair density has \((q,1/q)\) block
+\[
+                     \tfrac{t^2}{2}
+                 (u_1\otimes u_1^*+u_2\otimes u_2^*).             \tag{21}
+\]
+Applying the functionals \(X\mapsto\tau(u_j^*X)/\tau(D_j)\) in the first factor gives independent second factors. The block therefore has rank two and cannot arise from any single \(Y\), even allowing arbitrary position-dependent coefficients. All statements hold inside the stationary algebra at two copies.
+
+\panel{Positive semidefiniteness comes from testing a sum over arbitrarily many replicas. Rank one requires an additional condition. The distinguished scalar mark at a given frequency spans only one line, so the rank issue disappears after projection to that line.}
+
+\subh{What uniqueness could mean}
+Even in (13), equality of the coefficients \(b_q\) does not distinguish individual preparations. For \(0<b<1/4\) at one frequency, (16) may take constant radius \(\sqrt b\) or use radius \(1/2\) with probability \(4b\) and zero otherwise. These towers give the same pair law but differ already on four legs. Indeed the coefficient of \(w_q\otimes w_q^*\otimes w_q\otimes w_q^*\) is respectively \(b^2\) and \(b/4\).
+
+One may therefore recover a single autocorrelation \emph{representation} of a scalar pair without inferring a single underlying preparation. Distinguishing the two towers above requires access to a higher moment.
+
+\newpage
+\heading{17}{A decision at the fluctuation scale}{A FIXED LOCAL MEASUREMENT AND A CHANGING EVENT}
+Let \(H\) be a centered self-adjoint contraction with no identity coefficient. Use the same binary detector \((1+\epsilon H)/2,\ \epsilon=\pm1\), on each of \(n\ge2\) arms. Under either product law the outcomes are independent fair signs. Put
+\[
+ S_n=\sum_i\epsilon_i,\qquad A_n=\{|S_n|>\sqrt n\},\qquad
+             p_n=\Prob(A_n).
+\]
+For an outcome word, accept with probability
+\[
+        g_\pm=\tfrac12\pm\tfrac12(\one_{A_n}-p_n).
+\]
+These two rules are complementary. Form the effect
+\[
+ F_n^\pm=\int_{\widehat G}\sum_{\epsilon\in\{\pm1\}^n}
+       g_\pm(\epsilon)\bigotimes_i\frac{1+\epsilon_i\beta_z(H)}{2}
+                         \dd z.                                    \tag{22}
+\]
+Use a single common rotation in each trial. This is a randomized measurement of an event probability. All summands are positive and the two effects add to one. They are permutation invariant and stationary under simultaneous arithmetic time. For finite mark lists a finite character average of order exceeding \(n\) times the largest prime exponent magnitude suffices, by character orthogonality.
+
+\subh{Theorem 9. The sign survives rescaling}
+Both effects have mean \(1/2\), one-leg reduction \(1/2\) and position expectation \(1/2\). Their two-leg reductions with either reference satisfy
+\[
+ (F_n^\pm)_{:2}=\tfrac12\,1\pm\tfrac{\kappa_n}{2}E_0(H\otimes H),
+ \qquad \kappa_n=
+       \frac{\Ex[(S_n^2-n)_+]}{n(n-1)} .                            \tag{23}
+\]
+Indeed slice away all other legs in (22). In the remaining product the linear terms vanish by inversion of all signs. Symmetry and \(S_n^2-n=\sum_{i\ne j}\epsilon_i\epsilon_j\) give \(\Ex[\epsilon_1\epsilon_2\one_{A_n}]=\kappa_n\).
+
+For \(Z\) standard normal with density \(\phi\), the central limit theorem and \(\Ex[S_n^4]/n^2\le3\) give uniform integrability of \(S_n^2/n\) and
+\[
+        n\kappa_n\to\Ex[(Z^2-1)_+]=2\phi(1)=0.48394145\ldots
+\]
+by integration by parts. This attains the order of (11). \markend
+
+The local measurement is unchanged between the two outcomes. The event of interest depends on the number of trials, as does the measured fluctuation in [38].
+
+\newpage
+\heading{18}{Changing a relative sign in the same device}{TWO GROUPS OF MARKS AND ONE SET OF RECORDED OUTCOMES}
+Let \(H\) be a self-adjoint contraction of finite scalar support away from one. Split \(H=H_e+H_o\) using even and odd \(v_3(q)\). Both parts are self-adjoint contractions if \(H\) is, by taking half the sum and difference of \(H\) and \(\beta_\chi H\). The averaging projection \(E_0\) kills the cross terms, since the two exponents of an inverse pair have the same parity.
+
+Use a fair classical setting \(j=e,o\), shared by the arms. Record the setting and outcomes of (22) for \(H_j\). In one analysis use \(g_+\) for either setting. In the other use \(g_+\) for even and \(g_-\) for odd. No detector setting depends on the analysis. By (23) the two pair reductions are
+\[
+   \tfrac12\,1+\frac{\kappa_n}{4}\left(
+      E_0(H_e\otimes H_e)\ \pm\ E_0(H_o\otimes H_o)\right).          \tag{24}
+\]
+The minus choice has sign \(\chi(q)\) on each marked coefficient. The two readings agree on scalar probability, position averages and one-arm reductions. Both are invariant under whole-copy permutations and simultaneous modular time. The difference is visible under a marked joint test. No sign is built into any arrow.
+
+\subh{An entirely finite instance}
+Use \(H=(X_2+X_3)/4\) with \(X_p\) as on page 8. The pair contrast in (24) is \(\kappa_n(C_2\pm C_3)/64\). At \(n=4\) only all equal signs lie in \(A_n\). Thus \(p_4=1/8\), \(\kappa_4=1/8\), and the coefficient at three is \(+1/512\) or \(-1/512\). The coefficient at two stays \(+1/512\). At this arity the acceptance rules are dyadic.
+
+\panel{For each \(n\) these are legitimate effects in the simultaneous fixed algebra of the ordinary replica product. They need not belong to the maximal algebra for separate prime swaps of the same arms. By (5) that stronger domain excludes the positive stationary signal too.}
+
+\subh{Where the extension hypothesis fails}
+After division by the probability \(1/2\), the conditional pair densities vary with \(n\). They approach the identity and so do not violate Theorem 6. The two centered components become distinct after multiplying by \(n\). Requiring a fixed nonzero marginal as in Theorem 7 would exclude this entire family, including its positive branch.
+
+\newpage
+\heading{19}{What the sign does to continuous transport}{THE SAME CALIBRATED MAGNITUDES AS IN NOTE 42}
+Here is how to use (24) on the packet family. For each finite truncation in [42, p.~9], fix a compact nonnegative profile \(f\) supported in \(x>0\), and set
+\[
+  b_{s,q}=\frac{\sqrt{d_s}\,k_s(q) f(\log q)}{\sqrt{\mu_q\nu_q}}
+          \quad(q>1),\qquad
+  H_s^0=\sum_{q>1}\sqrt{b_{s,q}}\,(w_q+w_q^*).
+\]
+In this formula \(p_s\) is the time-\(s\) law of the independent prime walk from one with jumps \(\pm1\) at each exponent, each at rate \(\mu_p\). Use \(k_s(q)=p_s(q)/\sqrt{p_{2s}(1)}\) and \(d_s=(2\pi s\sum_p\mu_p\log^2 p)^{1/2}\). The truncation keeps \(p\le\ceil s,\ |v_p(q)|\le\ceil{s^2}\), with zero exponents elsewhere. Put \(L_s=\max(1,\norm{H_s^0})\), \(H=H_s^0/L_s\).
+
+After subtracting \(1/2\) in (24), multiply by \(4L_s^2/\kappa_n\). This recovers exactly the two observables
+\[
+                  \sum_{q>1}\eta(q)b_{s,q}(W_q+W_q^*),
+           \qquad \eta=1\ \text{or}\ \chi .                         \tag{25}
+\]
+In \(\omega=\psi\otimes\tau\) restricted to \(\B_2\), the positive-frequency coordinates are \(\eta(q)\sqrt{d_s}k_s(q)f(\log q)\) on normalized arrows. The reverse amplitudes have the required extra \(q^{-1/2}\). To separate the halves we use the modular clock. Initially the profiles are real.
+
+Indeed on any compact interval inside \(x>0\) choose \(t>0\) with \(\sin(tx)>0\) there. Every continuous complex test supported there has the form \(u+e^{-itx}v\) with real continuous tests \(u,v\), by solving first for the imaginary part. Split each into positive and negative parts. The second summand is obtained by the modular translate of (25). Thus the closed real span gives the graph \(F(-x)=e^{-x/2}\overline{F(x)}\). Complex linear combinations of the graph vectors for \(f\) and \(if\) now separate the two halves.
+
+\subh{The two limits}
+On the positive packet family the polar shifts give \(V_{\log r} f(x)=f(x-\log r)\) on the full log line by [42, pp.~7--10]. This uses the packet limit first. The packet map has components \(\sqrt{d_s}k_s(q)f(\log q)\). Its norm tends to \(\norm f_{L^2}\), and shifting the coefficients or translating the profile gives an error tending to zero at each fixed \(r\). Multiplication by \(\chi(q)\) conjugates the marked shifts to \(\chi(r)V_{\log r}\) on the associated signed family. Irrational rotation gives integers \(m_j,k_j\) with \(r_j=3^{2m_j+1}2^{-k_j}\to1\). Along that sequence the latter translations tend strongly to \(-I\). This signed representation has no nonzero vector continuous in the real logarithmic topology.
+
+\panel{The factor \(4L_s^2/\kappa_n\) calibrates the centered observable. It cannot be applied directly to an acceptance probability. At \(s=(\log\log n)^{1/4}\), [42, p.~10] and the same finite sum bound give \(L_s=n^{o(1)}\), so the multiplier is \(n^{1+o(1)}\). This does not establish free implementation or a sample complexity bound.}
+
+\newpage
+\heading{20}{The sharp signal in one marked direction}{A VARIATIONAL PROBLEM FOR SYMMETRIC EFFECTS}
+Use one reference \(\ph=\tau\) or \(\psi\) throughout this calculation. Fix \(q>1\), let \(w=w_q\), and put
+\[
+ \alpha=\ph(w^*w),\quad\beta=\ph(ww^*),\quad d=\sqrt{\alpha\beta},
+ \qquad
+ X_n=\frac1{nd}\sum_{i\ne j}w_i^*w_j .
+\]
+A subscript on \(w\) now specifies a leg. This self-adjoint operator is invariant under permutations and simultaneous arithmetic time, and belongs to the centralizer of \(\ph_n\). The displayed sum counts ordered pairs. For \(F\in M_n\) a symmetric stationary effect with \(\ph_n(F)=p\), define
+\[
+      s_n(F)=\frac{n-1}{d}\re\,\ph_2(W_q^* F_{n:2})
+                    =\ph_n(X_nF).                                 \tag{26}
+\]
+The equality follows by permutation symmetry and slicing. Only a pair of reversed ordered indices survives in \(\ph_n(X_n^2)\), since \(\ph(w)=\ph(w^2)=0\). Thus \(\ph_n(X_n)=0\) and \(\ph_n(X_n^2)=(n-1)/n\).
+
+\subh{Proposition 10. Optimal threshold}
+For \(0<p<1\) the greatest score is
+\[
+          U_n(p)=\min_{t\in\R}\{pt+\ph_n((X_n-t)_+)\}.               \tag{27}
+\]
+The least score is \(-U_n(1-p)\). Indeed split \(X_n-t\) into its positive and negative parts. Each part belongs to the centralizer, so its expectation against an effect lies between zero and the mean of that part. This gives the upper bound. Pick a threshold with upper tail mass at most \(p\) and closed upper tail mass at least \(p\). Accept above, reject below, and randomize on the threshold to reach \(p\). This stationary symmetric spectral effect attains equality. Taking complements gives the minimum. \markend
+
+\panel{At \(p=1/2\) a decision and its complement have the same probability and opposite score. The following calculation evaluates the largest possible magnitude in the limit, allowing all joint effects in this domain.}
+
+The optimization fixes probability in one reference at a time. The mixed readout of [42] is used on a selected stationary pair. It is not an exchangeable single-copy reference. The sharp optimizer may use a collective measurement, whereas (22) uses local measurements followed by a decision on their recorded signs.
+
+\newpage
+\heading{21}{Two fluctuation laws}{A COMPLEX GAUSSIAN AND A THERMAL OSCILLATOR}
+\panel{\topic{Theorem 11}Under \(\ph_n\) the spectral measure of \(X_n\) converges in moments and weakly to the following laws, each centered with variance one.
+\[
+\begin{array}{lll}
+ \tau & Z=E-1,& E\text{ exponential of mean one},\\[2pt]
+ \psi & Z=(G-m)/\sqrt{m(1+m)},&
+   \Prob(G=j)=(1-r)r^j,\quad j\ge0,
+\end{array}
+\]
+where \(r=1/q\) and \(m=r/(1-r)\) in the second line.}
+
+\topic{Proof}Write \(A_n=n^{-1/2}\sum_i w_i\) and \(D_n'=n^{-1}\sum_i w_i^*w_i\). Then \(d X_n=A_n^*A_n-D_n'\). In any fixed joint moment we may replace \(D_n'\) by \(\alpha1\) at vanishing error. Indeed after expanding a word with \(k\) centered \(A_n,A_n^*\) factors and \(l>0\) centered \(D_n'-\alpha1\) factors, no index occurring once contributes. The surviving terms are bounded in total by \(O_{k,l}(n^{(k+l)/2-k/2-l})\).
+
+For \(l=0\) only partitions into pairs survive in the limit. Each distinct pairing has asymptotic counting factor one. Within each pair use the original order. The weights are \(\alpha\) for \(w^*,w\), \(\beta\) for \(w,w^*\), and zero for equal orientations. This proves the ordered pairing formula directly in the product states.
+
+\subh{Identifying the moments}
+For \(\tau\) the weights agree. Thus the \(k\)-th moment of \(A_n^*A_n\) tends to \(k!\alpha^k\) by matching the \(k\) stars to the \(k\) unstarred entries. This gives the first line.
+
+For \(\psi\) put \(c=\alpha-\beta>0\). On the number basis let \(a|j\rangle=\sqrt j\,|j-1\rangle\), \(a|0\rangle=0\), and take the geometric diagonal state above. The weights for \(A=\sqrt c\,a^*\) are \(c(m+1)=\alpha\) and \(cm=\beta\). To verify all pairings, write \(\langle\cdot\rangle\) for this state. For polynomial words \(B\), moving the first letter through the geometric trace gives
+\[
+ (1-r)\langle a B\rangle=\langle[a,B]\rangle,\qquad
+ (1-r)\langle a^*B\rangle=r\langle[B,a^*]\rangle .
+\]
+All sums are absolutely convergent. Expanding the commutators pairs the first letter with each opposite letter, giving the recursion above. Thus \(A^*A=c(G+1)\) in distribution. Centering and dividing by \(d\) gives the second line. Both laws have an exponential moment around zero, so moment convergence implies weak convergence. \markend
+
+\newpage
+\heading{22}{How much can a symmetric decision see?}{CLOSED FORM LIMITS AT EVERY ACCEPTANCE PROBABILITY}
+Let \(0<p<1\). Equations (26)--(27) and Theorem 11 give
+\[
+                 U_n(p)\to U(p)=\min_t\{pt+\Ex[(Z-t)_+]\}.
+\]
+Indeed the uniform second moment gives uniform integrability for the linear tails. The objectives converge pointwise, hence uniformly on bounded intervals by their common Lipschitz bound. Minimizers lie in a compact interval depending on \(p\), since the objective is at least \(\max(pt,-(1-p)t)\) and at zero is at most one.
+
+\panel{\topic{Corollary 12}For the trace and arithmetic state, respectively,
+\[
+ \begin{aligned}
+   U_\tau(p)&=-p\log p,\\
+   U_\psi(p)&=\frac{p(k-m)+r^{k+1}/(1-r)}{\sqrt{m(1+m)}},
+       \qquad r^{k+1}\le p\le r^k,\quad k=0,1,\ldots .
+ \end{aligned}                                                       \tag{28}
+\]
+The minimum score tends to \(-U(1-p)\) and every intermediate value is attainable by mixing decisions.}
+
+\topic{Proof}For the exponential variable the upper fraction \(p\) starts at \(-\log p\). Its conditional mean after subtracting one is the threshold \(-\log p\) of the original variable. For the geometric variable use threshold \(k\), accepting the required portion of the atom there. The excess mean above \(k\) is \(\sum_{j\ge k+1}r^j=r^{k+1}/(1-r)\). Center and standardize. The two formulas at a common endpoint agree. \markend
+
+\subh{A specific arithmetic prediction}
+For \(q=3\), \(m=1/2\), so the standardized variable is \((2G-1)/\sqrt3\). At half acceptance, the two sharp intervals are
+\[
+  \tau:\ [-0.346574,0.346574],\qquad
+  \psi:\ [-0.288675,0.288675]
+\]
+to six decimal places. The exact positive endpoints are \((\log2)/2\) and \(1/(2\sqrt3)\). If acceptance is free, the greatest arithmetic score is \(2/(3\sqrt3)\), attained in the limit by accepting the upper third.
+
+\panel{The arithmetic state changes the attainable response, even though both states allow either sign. These are bounds on the dimensionless score (26). They neither assign an energy unit nor count spacetime dimensions.}
+
+\newpage
+\heading{23}{The exact spectrum with two copies}{CHAINS OF SURVIVING ARROWS FOR INTEGER MARKS}
+Take an integer \(q\ge2\) and put \(W=W_q\) in this calculation. We have \(w_q^j=w_{q^j}\) since all intermediate steps survive whenever the final one does [19, p.~6]. Taking adjoints gives the inverse identity. Set \(M_j=\ph_2((W^j)^*W^j)\), so \(M_0=1,\ M_1=d^2\) and
+\[
+       M_j=\begin{cases}\nu_{q^j}^2&(\tau),\\
+                         \mu_{q^j}^2/q^j&(\psi).
+              \end{cases}
+\]
+\panel{\topic{Proposition 13}The spectral law of \(X_2=(W+W^*)/(2d)\) assigns mass \(a_l=M_{l-1}-2M_l+M_{l+1}\) to each of the following \(l\) eigenvalues for each \(l\ge1\), adding masses at coincidences,
+\[
+               x_{l,j}=d^{-1}\cos\!\frac{j\pi}{l+1},
+                     \qquad 1\le j\le l .                            \tag{29}
+\]}
+
+\topic{Proof}The paired rational graph is a partial injection. Every connected chain has finitely many sites because each step shifts real depth by \(\log q\) from one arm to the other while both depths remain nonnegative. The restriction of either reference product law is preserved along the graph. For the arithmetic law the two density ratios cancel.
+
+Let \(a_l\) be the measure of initial sites of chains of length \(l\) in sites. Each of the \(l\) levels then has the same measure, so \(M_j=\sum_l(l-j)_+a_l\). Second differences give the stated formula. On a chain the graph and its adjoint are the two directed steps. Their sum is the path adjacency matrix. The sine vectors of frequencies \(j\pi/(l+1)\) give (29) after normalization. Integrating its diagonal spectral projections over levels gives one copy of \(a_l\) per eigenvector, since each vector is normalized. This computes the state law by the identity-coefficient formula. \markend
+
+\subh{Numerical evaluation}
+For \(t\) a positive integer use \(\nu_t=V_t/V_1,\ \mu_t=Z_t/Z_1\), where
+\[
+       V_t=\sum_{j\ge t}\frac1{j(j+1)L_j},\qquad
+       Z_t=\sum_{j\ge t}\frac{\log(1+1/j)}{L_j}.
+\]
+The calculator cuts both sums at \(j=127\). Since \(L_j\ge2^j/(j+1)\), each omitted tail is below \(2^{-125}\). It evaluates (27) by summing the largest eigenvalues with the indicated masses and splitting the last atom if needed.
+
+\newpage
+\heading{24}{Three measurements to compare}{THE LIMITING SCORE, TWO COPIES AND THE BINARY TEST}
+\begin{center}\includegraphics[width=.94\linewidth]{curves.pdf}\end{center}
+{\small\color{teal}Sharp limiting upper score in (26) at the mark three. Atoms in the arithmetic law give linear segments. Dots mark one third and one half acceptance. At half acceptance the lower bounds are the negatives of the plotted values.}
+
+\subh{Two copies and many copies at half acceptance}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Trace}&\multicolumn{2}{c}{Arithmetic state}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\(q\)& \(U_2\)& limit & \(U_2\)& limit \\
+\midrule
+2 & 0.084872 & 0.346574 & 0.100300 & 0.353553\\
+3 & 0.015833 & 0.346574 & 0.021666 & 0.288675\\
+5 & 0.000847 & 0.346574 & 0.001420 & 0.223607\\
+\bottomrule
+\end{tabular}
+\end{center}
+For two copies many sources cannot move either way, giving a large atom at zero. The many-copy limit keeps \(q\) fixed while \(n\) tends to infinity.
+
+\subh{A different statistic from a local binary measurement}
+For the experiment on pages 17--18 put \(h=\floor{(n+\sqrt n)/2}+1\). Counting the words in the two tails and then conditioning on the first two signs gives
+\[
+    p_n=2^{1-n}\sum_{j=h}^n\binom nj,\qquad
+    \kappa_n=2^{1-n}
+       \left(\binom{n-2}{h-2}-\binom{n-2}{h-1}\right).
+\]
+Difference the three tails for two, one or zero initial positive signs. At \(n=4,64,512\), the values of \(n\kappa_n\) are \(0.5,0.485189,0.484911\), respectively. These are response factors in (23). To compare with (26) one must include the detector coefficients and the source weight \(d\).
+
+\newpage
+\heading{25}{When inclusion compatibility does help}{A REPLICATED MAP AND A SELECTED OUTCOME HAVE DIFFERENT LAWS}
+Let \(T_n:M_n\to M_n\) be normal unital positive maps commuting with permutations of whole replicas. Suppose they are compatible with idle spectators in the sense
+\[
+               T_{n+1}(X\otimes1)=T_n(X)\otimes1 .                 \tag{30}
+\]
+State-preserving conditional expectations for compatible fixed-point inclusions can have this property. The simultaneous average
+\(E_{0,n}=\int\beta_z^{\otimes n}\dd z\) is an example. The full normalized prime exchanges of page 4 do not admit this idle embedding for moving arrows.
+
+\panel{\topic{Proposition 14}For any one-copy normal state \(\eta\), the output states
+\[
+                   \rho_n=\eta^{\otimes n}\circ T_n
+\]
+form a consistent symmetric family. They obey (12) for arbitrarily large \(n\). When the pair trace density has form (13) it is a scalar autocorrelation satisfying (14).}
+
+\topic{Proof}The tensor powers of the same input state are symmetric. Equation (30) gives \(\rho_{n+1}(X\otimes1)=\rho_n(X)\), and permutations give all deletions. Apply Theorems 6 and 7. \markend
+
+\subh{Which part of this is automatic?}
+For \(T_n=E_{0,n}\) and an input with finite marked trace density \(h\), the output trace densities are exactly \(E_{0,n}(h^{\otimes n})\), by trace preservation and bimodularity. The pair is the autocorrelation of \(h\). In this example the input is repeated before applying the expectation. With a reference product already preserved by \(T_n\), the output stays that reference product and has no moving signal.
+
+The same \(E_{0,n}\) is also used in (22). In that experiment the event \(g_\pm\) is chosen on the whole batch. Compatibility of the maps does not make the normalized states conditioned on those events satisfy (30)'s state analogue. Equations (23)--(24) give explicit varying pair coefficients.
+
+\panel{A compatible channel probed by identical inputs supplies an extendible pair law. An arbitrary statistic chosen in its range need not supply such a law. Treating every admissible measurement as a marginal of one repeated preparation would impose a further operational requirement.}
+
+\newpage
+\heading{26}{What the geometry determines}{CONCLUSIONS, DEPENDENCIES AND REPRODUCTION}
+\topic{For measurements}The simultaneous modular expectation picks the stationary component of the chosen input. Whole exchange symmetry and ordinary effect positivity permit the signed witness (10). The maximal prime exchanges on those same arms remove both signs of every nonidentity stationary arrow. A new synchronized experiment retains both possibilities in (7).
+
+\topic{For fixed pair states}Unbounded symmetric extendibility forces positive covariance. On finite scalar marks this gives precisely the representation described by (14), with a sharp exponential success rate for consistent trace densities. Position-dependent blocks can still have rank larger than one.
+
+\topic{For fluctuations}The order \(1/n\) is sufficient to retain either sign after centering and calibration. A real logarithmic continuous sector follows for the matched heat family and can disappear after the change at three. Neither the choice of that family nor a free implementation of the full statistic at prescribed ATG sites follows here.
+
+\panel{A remaining question is whether the local net requires a particular \emph{observable} of the arithmetic replicas to arise from a compatible family of preparation maps. Such a derivation would have to keep a nonzero signal through (11) and account for the distinction in (5).}
+
+\subh{Sources and scope}
+{\small
+[19] \emph{Modular time and the adelic factor}, pp.~4--7. [22] \emph{Modular inclusions and local tensor maps}, pp.~12--16. [23] \emph{Adelic symmetry and tensor locality}, pp.~12--19. [34] \emph{Arithmetic measurements on replicas}, pp.~2, 8--10, 17--21. These specify the corner, coordinate exchanges, domains and different replication conventions.
+
+[38] \emph{From arithmetic modular time to a local net}, pp.~6--14. [40] \emph{Marked multiplication and the continuous sector}, pp.~2--6, 11--22. [41] \emph{Dirac energy and variation under prime shifts}, pp.~13--16. [42] \emph{Preparing arithmetic observables}, pp.~2--13, 28--29. We use their marked shifts and packet limits.
+
+M.~Takesaki, \href{https://doi.org/10.1016/0022-1236(72)90004-3}{\emph{Conditional expectations in von Neumann algebras}}, J. Funct. Anal. \textbf{9} (1972), 306--321. For the general exchangeability theorem see E.~St{\o}rmer, \href{https://doi.org/10.1016/0022-1236(69)90050-0}{\emph{Symmetric states of infinite tensor products of \(C^*\)-algebras}}, J. Funct. Anal. \textbf{3} (1969), 48--68. Pages 12--14 give the argument needed here.}
+
+\subh{Reproduce the examples}
+Open \texttt{correlate.html} locally or run Python 3.10 or later.
+{\small\begin{verbatim}
+python3 correlate.py pair --b 3/8
+python3 correlate.py decision --n 4
+python3 correlate.py scores --q 3 --p 0.5
+python3 check_correlate.py
+\end{verbatim}}
+The checks cover finite cases. The proofs have not been independently peer reviewed.
+\end{document}

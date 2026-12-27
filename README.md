@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 42 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 43 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -59,12 +59,13 @@ flowchart TD
     D --> E2
     E2 --> B2["Paired measurements<br/>Cancel common phases"]
     M --> B2
-    B2 --> O["Why measure the same<br/>observable twice?"]
+    B2 --> F2["Replica consistency<br/>A fixed law or a batch decision"]
+    F2 --> O["Which preparations does<br/>the local net require?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2 focus
+    class A,P,D,C,M2,E2,B2,F2 focus
     class W,R,O,T2 question
 ```
 
@@ -92,6 +93,7 @@ flowchart TD
 | 40 | Recover the phase of each rational shift from multiplication. Construct a continuous representation and test when arithmetic fluctuations realize it. | [Marked multiplication](atg/marking/README.md) |
 | 41 | Compute how much of a packet survives at a given Dirac commutator cost. Test whether the spectrum selects its phases and measure the missing correlations. | [Dirac energy and prime shifts](atg/variation/README.md) |
 | 42 | Cancel common phases by measuring the same observable twice. Determine when the original clock fixes the readout and test the effect of incomplete source calibration. | [Preparing arithmetic observables](atg/preparation/README.md) |
+| 43 | Determine when replica symmetry forces positive pair coefficients. Compare two decisions on the same records and compute sharp bounds under both reference states. | [Do replicas select autocorrelation?](atg/autocorrelation/README.md) |
 
 ## From modular time to locality
 
@@ -117,7 +119,11 @@ In the [two-prime experiment](atg/variation/variation.html), set the threshold a
 
 In the [preparation experiment](atg/preparation/prepare.html), switch the pointer phase between 0° and 180° at a mixing angle of 45°. The success probability stays fixed and the marked reading changes sign. The paired experiment cancels the sign. The source loss experiment shows why correcting the measured source probabilities matters even after all phases agree.
 
-**Does replication itself single out the autocorrelation of one observable among all the possible two-copy measurements?** The local net constructed so far has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
+[Note 43](atg/autocorrelation/atg-autocorrelation.pdf) distinguishes an observable chosen on two replicas from the marginal of a state on many replicas. Permutation symmetry alone permits negative marked coefficients. If the same pair state extends to arbitrarily many symmetric copies, its marked covariance is positive. On the finite scalar marked span this yields an autocorrelation. Requiring the prime exchanges and the stationary average on the very same two arms leaves only position terms.
+
+In the [batch experiment](atg/autocorrelation/correlate.html), choose four replicas and reverse the decision at three. The coefficient at two stays at $1/512$. The coefficient at three changes sign while the acceptance probability stays at one half. The centered pair signal is small, but either sign survives rescaling by the replica count.
+
+**Does the local net require its observables to come from a compatible family of preparation maps?** Such a requirement would have to explain how a nonzero signal survives as the number of copies grows. The local net constructed so far has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 
 ## How to apply the framework
 

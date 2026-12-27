@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do replicas select autocorrelation? · Adelic ATG 43</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h2{font-size:clamp(1.32rem,3vw,1.82rem)}
+@media(max-width:480px){.values{grid-template-columns:1fr 1fr}.legend{font-size:.75rem}nav button{font-size:.83rem}}
+
+.controls button.selected{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+@media(max-width:390px){nav button{font-size:.75rem}.controls button{padding:6px 8px}.values b{font-size:1rem}}
+
+.valueband{margin:12px 0 18px}.bandrow{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;align-items:center}
+.track{position:relative;height:12px;background:#edf2f1;border-radius:6px;margin:6px 5px}
+.track i,.track b{position:absolute;display:block;background:var(--teal);height:12px;border-radius:6px}
+.track b{width:4px;height:24px;top:-6px;margin-left:-2px;background:var(--ink);border-radius:1px}
+.axis{margin:4px 4px 12px}.bandrow strong{font-size:.91rem}.hint{margin-top:15px}
+@media(max-width:460px){.bandrow strong,.bandrow{font-size:.8rem}.values b{font-size:1rem}.controls button{padding:6px 9px}}
+</style></head>
+<body>
+<main>
+<header><div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 43</span><span>Replicas &nbsp; · &nbsp; Modular time</span></div>
+<h1>Do replicas select autocorrelation?</h1>
+<p class="intro">An admissible measurement on a pair can fail when the same pair law has to survive on larger batches. Try the three tests, then explore what changes when the decision depends on the batch.</p></header>
+<nav aria-label="Experiment">
+<button id="pair" aria-pressed="true">Fixed pair</button>
+<button id="decision" aria-pressed="false">Batch decisions</button>
+<button id="scores" aria-pressed="false">Clock bounds</button>
+</nav>
+<div class="grid">
+<aside class="panel"><div class="tag">Experiment</div><h2 id="inputtitle"></h2>
+<p class="note" id="explanation"></p>
+<div data-mode="pair">
+<label for="b">Marked coefficient b <output id="bNum" for="b"></output></label>
+<input type="range" id="b" min="-.5" max=".5" step=".005" value="-.125">
+<div class="controls"><button data-set="b" data-val="-.125">−1/8</button><button data-set="b" data-val="0">0</button><button data-set="b" data-val=".125">1/8</button><button data-set="b" data-val=".25">1/4</button><button data-set="b" data-val=".375">3/8</button></div>
+</div>
+<div data-mode="decision" hidden>
+<label for="level">Number of replicas n <output id="nNum" for="level"></output></label>
+<input type="range" id="level" min="1" max="9" step="1" value="2">
+<div class="axis"><span>2</span><span>512</span></div>
+<label for="rule">Decision for the mark at three</label>
+<select id="rule"><option value="-1">Opposite to two</option><option value="1">Same as two</option></select>
+</div>
+<div data-mode="scores" hidden>
+<label for="q">Integer mark q</label>
+<select id="q"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+<label for="p">Acceptance probability <output id="pNum" for="p"></output></label>
+<input type="range" id="p" min="0" max="1" step=".005" value=".5">
+<div class="controls"><button data-set="p" data-val=".1">10%</button><button data-set="p" data-val=".25">25%</button><button data-set="p" data-val=".5">50%</button><button data-set="p" data-val=".75">75%</button></div>
+<label for="view">Score upper bounds</label>
+<select id="view"><option value="many">Many-copy limit</option><option value="two">Two copies</option></select>
+</div>
+<div class="formula" id="formula"></div>
+</aside>
+<section class="panel">
+<div class="tag" id="tag"></div>
+<h2 id="title"></h2>
+<div class="legend" id="legend"></div>
+<div id="chart"></div>
+<p id="hint" class="hint">The vertical line marks the selected scale. Dashed lines show limiting values. Each step along the scale axis multiplies s by four.</p>
+<div class="values" aria-live="polite"><div><small id="lab0"></small><b id="v0"></b></div><div><small id="lab1"></small><b class="red" id="v1"></b></div><div><small id="lab2"></small><b class="green" id="v2"></b></div></div>
+<p class="note" id="foot"></p>
+</section>
+</div>
+<section class="strip"><p id="summary"></p></section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Trace and arithmetic modular state</span><span>Offline experiment · Note 43, pp. 15–24</span></footer>
+</main>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id),txt=(id,x)=>$(id).textContent=x,num=id=>+$(id).value;
+const {log,exp,sqrt,abs,cos,floor,max,min,PI}=Math;
+const ink="#142d42",teal="#066860",rust="#a74420",grid="#c9d9d9";
+const fmt=x=>abs(x)>0&&abs(x)<.000001?x.toExponential(3):x.toFixed(6);
+const scales=Array.from({length:9},(_,i)=>2**(i+1)),limit=sqrt(2/PI)*exp(-.5);
+function event(n){
+  let w=2**(-n),tail=0,excess=0;
+  for(let j=0;j<=n;j++){
+    const a=(2*j-n)**2-n;
+    if(a>0){tail+=w;excess+=a*w}
+    w*= (n-j)/(j+1);
+  }
+  return {tail,k:excess/(n*(n-1))};
+}
+const events=scales.map(event);
+function cap(p,q,state){
+  if(p<=0||p>=1)return 0;
+  if(!state)return -p*log(p);
+  const r=1/q,m=r/(1-r),k=floor(-log(p)/log(q));
+  return (p*(k-m)+r**(k+1)/(1-r))/sqrt(m*(m+1));
+}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function pathLaw(q,state){
+  let lcm=1n;
+  const mass=[0];
+  for(let i=1;i<=127;i++){
+    lcm*=BigInt(i)/gcd(lcm,BigInt(i));
+    mass.push((state?Math.log1p(1/i):1/(i*(i+1)))/Number(lcm));
+  }
+  const m=[];
+  for(let i=126;i>=1;i--)mass[i]+=mass[i+1];
+  for(let j=1;j<=127;j*=q)m.push((mass[j]/mass[1])**2/(state?j:1));
+  m.push(0,0);
+  const atoms=[],d=sqrt(m[1]);
+  for(let l=1;l<=m.length-2;l++){
+    const weight=m[l-1]-2*m[l]+m[l+1];
+    for(let j=1;2*j<l+1;j++)atoms.push([cos(PI*j/(l+1))/d,weight]);
+  }
+  atoms.sort((a,b)=>b[0]-a[0]);
+  return p=>{
+    let left=min(p,1-p),sum=0;
+    for(const [value,mass] of atoms){const used=min(left,mass);sum+=used*value;left-=used}
+    return sum;
+  }
+}
+function bands(b){
+  let html="";
+  for(const [name,a,d,interval] of [["Positive pair",-.5,.5,"[−½, ½]"],["Scalar autocorrelation",0,.5,"[0, ½]"],["Arbitrarily large extensions",0,.25,"[0, ¼]"],["Uniformly bounded extensions",0,0,"{0}"]]){
+    const ok=a<=b&&b<=d, marker=ok?ink:rust;
+    html+='<div class="valueband"><div class="bandrow"><strong>'+name+'</strong><span style="color:'+marker+'">'+(ok?"Pass":"Fail")+' &nbsp; '+interval+'</span></div>';
+    html+='<div class="track"><i style="left:'+((a+.5)*100)+'%;width:'+((d-a)*100)+'%;'+(a===d?"min-width:10px;transform:translateX(-50%);":"")+'"></i><b style="left:'+((b+.5)*100)+'%;background:'+marker+'"></b></div></div>';
+  }
+  $("chart").innerHTML=html+'<div class="axis"><span>−0.50</span><span>−0.25</span><span>0</span><span>0.25</span><span>0.50</span></div>';
+  $("legend").innerHTML='<span style="color:'+teal+'">Allowed range</span><span>Pass</span><span style="color:'+rust+'">Fail</span>';
+}
+function graph(series,lo,hi,xs,selected){
+  const width=$("chart").clientWidth<450?355:552;
+  const end=xs.length-1;
+  const x=i=>49+(width-68)*i/end,y=z=>196-178*(z-lo)/(hi-lo);
+  let svg='<svg viewBox="0 0 '+width+' 232" role="img" aria-label="'+$("title").textContent+'. Values at the selected point are listed below.">';
+  function line(x1,y1,x2,y2,c,w=1,d=""){
+    svg+='<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+  }
+  function label(x,y,val){
+    svg+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="11" fill="#476270">'+val+'</text>';
+  }
+  const count=4,step=end===8?1:end/4;
+  for(let i=0;i<=count;i++){
+    const z=lo+i*(hi-lo)/count;
+    line(x(0),y(z),x(end),y(z),abs(z)<1e-9?ink:grid);
+    label(23,y(z)+4,hi<.01?z.toFixed(4):String(+z.toFixed(3)));
+  }
+  for(let i=0;i<=end;i+=step){
+    line(x(i),y(lo),x(i),y(hi),grid,.6);
+    label(x(i),218,xs[i]);
+  }
+  line(x(selected),y(lo),x(selected),y(hi),ink,1.2);
+  for(const [name,color,values,limit] of series){
+    if(limit!==undefined)line(x(0),y(limit),x(end),y(limit),color,1.3,"4 4");
+    svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.2" points="'+values.map((a,i)=>x(i)+','+y(a)).join(' ')+'"/>';
+    values.forEach((a,i)=>{
+      if(i===selected||i%(step)===0)svg+='<circle cx="'+x(i)+'" cy="'+y(a)+'" r="'+(i===selected?4.7:2.8)+'" stroke="white" fill="'+color+'"><title>'+name+' at '+xs[i]+' = '+fmt(a)+'</title></circle>';
+    });
+  }
+  $("chart").innerHTML=svg+'</svg>';
+  $("legend").innerHTML=series.map(([name,color])=>'<span style="color:'+color+'">'+name+'</span>').join("");
+}
+let mode="pair";
+function render(){
+  const b=num("b"), i=num("level")-1,n=scales[i],q=num("q"),p=num("p"),two=$("view").value==="two",rule=num("rule");
+  txt("bNum",b.toFixed(3));txt("nNum",n);txt("pNum",+(p*100).toFixed(1)+"%");
+  for(const el of document.querySelectorAll("[data-mode]"))el.hidden=el.dataset.mode!==mode;
+  for(const el of document.querySelectorAll("nav button"))el.setAttribute("aria-pressed",String(el.id===mode));
+  for(const el of document.querySelectorAll("[data-set]"))el.classList.toggle("selected",num(el.dataset.set)===+el.dataset.val);
+  function readouts(labels,values,colors){
+    labels.forEach((label,j)=>{txt("lab"+j,label);txt("v"+j,values[j]);$("v"+j).style.color=colors[j]});
+  }
+  if(mode==="pair"){
+    txt("inputtitle","Choose a pair law");
+    txt("explanation","Set the coefficient of one inverse pair and its adjoint. The constant part is one. The two individual records both have the trace law.");
+    const ok=b>=0&&b<=.25;
+    txt("formula",ok?(b===0?"Only the constant density passes all four tests.":"The smallest exponential base of a consistent density tower is 1 + 2√b = "+fmt(1+2*sqrt(b))+"."):"No symmetric states of arbitrarily large size have this same pair density.");
+    txt("tag","One marked frequency · Trace density");
+    txt("title","Which requirements are met?");
+    bands(b);
+    txt("hint","The marker is the selected b. The autocorrelation interval is shown within the range of positive pair densities.");
+    readouts(["Least spectral value","Greatest value","Extension base"],[fmt(1-2*abs(b)),fmt(1+2*abs(b)),ok?fmt(1+2*sqrt(b)):"None"],[ink,ink,ok?teal:rust]);
+    txt("foot","The base is the best possible asymptotic growth factor for the operator norm, per replica. Success probabilities for the same conditional law are bounded by the reciprocal norm.");
+    txt("summary",b<0?"A negative coefficient passes two-copy positivity and exchange symmetry. A fixed negative signal cannot persist as a marginal at arbitrarily large sizes.":b===0?"The constant pair density extends to a product of independent copies with no acceptance penalty.":b<=.25?"A nonnegative coefficient up to ¼ can be realized by averaging tensor powers of a positive one-copy density. A fixed nonzero signal has an exponential acceptance penalty.":"The pair is a stationary autocorrelation of a self-adjoint observable. It cannot be the common pair law of symmetric states of arbitrarily large size.");
+  }else if(mode==="decision"){
+    const r=events[i];
+    txt("inputtitle","Change the decision");
+    txt("explanation","The same local detector is used across a batch of n replicas. A fair shared setting selects the mark at two or three. Sort the binary outcomes by the size of their sum.");
+    txt("formula","The tail event is |sum of signs| > √n. Its probability here is "+fmt(r.tail)+". Both randomized acceptance rules have probability ½.");
+    txt("tag","Two marked directions · Centered effect");
+    txt("title","The same data can give either sign");
+    const values=events.map((z,j)=>z.k*scales[j]);
+    graph([["Two",teal,values,limit],["Three",rust,values.map(x=>rule*x),rule*limit]],-1,1,scales,i);
+    txt("hint","Scaled coefficients 64 n b against replica count n. Dashed lines mark the limits. Identical decisions give coincident curves.");
+    readouts(["Coefficient at 2","Coefficient at 3","Response nκ"],[(r.k/64).toFixed(8),(rule*r.k/64).toFixed(8),fmt(n*r.k)],[teal,rust,ink]);
+    txt("foot","The coefficients are those of the raw effect. Multiplying by 64 n reveals a limiting magnitude of "+fmt(limit)+".");
+    txt("summary","Changing the acceptance rule at three leaves the local measurements and the signal at two untouched. The decision changes with n, so this experiment does not specify a fixed pair law.");
+  }else{
+    const fun=s=>two?pathLaw(q,s):t=>cap(t,q,s);
+    const T=fun(false),A=fun(true),axis=Array.from({length:201},(_,i)=>i/200);
+    const top=two?({2:.12,3:.024,4:.012,5:.002})[q]:.4;
+    txt("inputtitle","Set the probability");
+    txt("explanation","At a fixed acceptance probability, optimize the centered pair score over symmetric stationary effects. Each curve uses its own reference for that probability.");
+    txt("formula","The least arithmetic score is "+fmt(-A(1-p))+". Taking the complement of a decision at probability 1 − p reverses its score.");
+    txt("tag","Optimal upper score · q = "+q);
+    txt("title",two?"Scores from finite paths":"Two fluctuation laws");
+    graph([["Trace",teal,axis.map(T)],["Arithmetic state",rust,axis.map(A)]],0,top,axis,Math.round(p*200));
+    txt("hint","The vertical line marks probability p. Values use the score in Eq. (26). The vertical scale changes between experiments.");
+    readouts(["Trace maximum","Arithmetic maximum","Arithmetic minimum"],[fmt(T(p)),fmt(A(p)),fmt(-A(1-p))],[teal,rust,ink]);
+    txt("foot",two?"At two copies, many sources cannot move. The large atom at zero makes the top of each curve flat. The calculation uses the first 127 depth intervals.":"The limiting trace variable is a centered exponential. The arithmetic variable is a standardized geometric count. Its atoms give straight segments.");
+    txt("summary","At half acceptance, taking the complement preserves the probability and reverses the score. The arithmetic state changes the largest response while allowing both signs.");
+  }
+}
+for(const el of document.querySelectorAll("nav button"))el.addEventListener("click",()=>{mode=el.id;render()});
+for(const el of document.querySelectorAll("[data-set]"))el.addEventListener("click",()=>{$(el.dataset.set).value=el.dataset.val;render()});
+for(const el of document.querySelectorAll("input,select"))el.addEventListener("input",render);
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>
