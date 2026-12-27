@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Dirac symmetries preserve the clocks? · Adelic ATG 37</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+aside{align-self:start}
+p:last-child{margin-bottom:0}
+h3{font-size:.98rem;margin-top:12px}
+.check{display:flex;gap:.5rem;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--teal);width:19px;height:19px}
+.route{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;margin:1rem 0}
+.flow{display:grid;gap:12px}
+.cell{font:600 .98rem/1.4 system-ui,sans-serif;padding:12px;background:#edf3f7;border:1px solid #d6e2e7;border-radius:6px;min-height:77px}
+.cell span,.cell b{display:block}
+.cell b{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.good{background:var(--mint);color:var(--teal);border-color:#c1dfda}
+.bad{background:var(--peach);color:var(--rust);border-color:#f4dcc6}
+#map{height:100%;width:100%;overflow:visible}
+.route .cell span{overflow-wrap:anywhere}
+.status{font-weight:700}
+.monitor{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:.75rem}
+.monitor span{border:1px solid var(--line);border-radius:5px;padding:.28rem .53rem;font-size:.84rem;font-weight:620}
+.mono{font-family:ui-monospace,monospace;font-size:clamp(1.07rem,2.5vw,1.45rem);color:var(--teal);overflow-wrap:anywhere}
+#bars{display:flex;gap:2px;align-items:end;border-bottom:1px solid var(--line);height:156px;padding:0 1px;margin:.7rem 0}
+#bars button{border:0;display:flex;flex-direction:column;gap:2px;justify-content:end;align-items:center;border-radius:3px;padding:0 1px;flex:1 1 0;height:100%;font-size:.72rem;color:var(--muted)}
+#bars button[aria-pressed=true]{background:var(--mint);color:var(--teal);font-weight:bold;outline:1px solid var(--teal)}
+#bars button span{width:70%;background:var(--teal);border-radius:3px 3px 0 0;min-height:3px}
+#bars button i{font:inherit;display:block;padding:2px}
+.axis svg{font-size:13px} .axis{max-width:530px;margin:0 auto}
+@media(max-width:510px){.route{grid-template-columns:1fr 38px 1fr}.cell{font-size:.8rem;padding:8px;min-height:72px}.cell b{font-size:.65rem}#bars button{font-size:.62rem}#bars{gap:1px}.monitor span{font-size:.76rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="over"><span>Adelic ATG &nbsp; / &nbsp; 37</span><span>Dirac symmetries</span></div>
+<h1>Which symmetries preserve the clocks?</h1>
+<p class="intro">Explore two fields with a common action on the records. The calibrated sum of squares allows 128 actions up to phase. Preserving the original shell leaves eight.</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-pressed="true" aria-controls="group">01 &nbsp; Fields</button>
+<button aria-pressed="false" aria-controls="level">02 &nbsp; Energy</button>
+<button aria-pressed="false" aria-controls="packet">03 &nbsp; Slots</button>
+</nav>
+<section id="group">
+<div class="grid">
+<aside class="panel">
+<div class="tag">Choose an energy symmetry</div>
+<label>First input field<select id="one"></select></label>
+<label>Second input field<select id="two"></select></label>
+<label class="check"><input id="swap" type="checkbox" checked> Exchange the outputs</label>
+<div class="controls"><button id="identity">Identity</button><button id="example">Swap and sign</button><button id="fourier">Fourier</button></div>
+<small>F acts by additive Fourier transform on a whole field. R reverses its real coordinate. A finite reversal changes the sign at every finite prime in that field.</small>
+</aside>
+<article class="panel">
+<div class="tag">Input &nbsp; → &nbsp; Output</div>
+<h2 id="groupTitle" aria-live="polite"></h2>
+<div class="route">
+<div class="flow">
+<div class="cell"><b>Field 1</b><span>Real r₁</span><span>Finite x₁</span></div>
+<div class="cell"><b>Field 2</b><span>Real r₂</span><span>Finite x₂</span></div>
+</div>
+<svg id="map" viewBox="0 0 64 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="flow"><div class="cell" id="out0"></div><div class="cell" id="out1"></div></div>
+</div>
+<div class="monitor" id="flags"></div>
+<p id="groupText"></p>
+<div class="values">
+<div><small>Energy</small><b>128</b></div>
+<div><small>Also shell</small><b>8</b></div>
+<div><small>Also fixed labels</small><b>4</b></div>
+</div>
+<small>Each field permits eight choices. Two preserve the positive shell. Include both orders of the fields unless each labelled clock must stay fixed.</small>
+</article>
+</div>
+<div class="strip"><p>The shell requires ½ &lt; rᵢ &lt; 1 and integral finite entries. A coarse clock asks whether |rᵢ| &lt; 2ᵏ. The height band asks whether c ≤ ‖r‖ &lt; 2c, where c is the finite content. A field swap changes the clock labels while preserving the band.</p></div>
+</section>
+<section id="level" hidden>
+<div class="grid">
+<aside class="panel"><div class="tag">Resolution level one</div>
+<label>Scale i <output id="iv" for="i"></output><input type="range" min="1" max="15" id="i" value="3"></label>
+<label>Offset above i <output id="nv" for="n"></output><input type="range" min="0" max="12" id="n" value="2"></label>
+<label>Number of fields s <output id="sv" for="s"></output><input type="range" min="1" max="12" id="s" value="2"></label>
+<div class="controls"><button id="third">Scale 3</button><button id="fourth">Scale 4</button><button id="fifth">Scale 5</button></div>
+<small>N is the scale plus the offset. Other fields are at their first scalar level. The chart keeps the offset and number of fields fixed.</small>
+</aside>
+<article class="panel">
+<div class="tag">Exact rational arithmetic</div><h2 id="levelTitle" aria-live="polite"></h2>
+<small>Scaled squared energy &nbsp; 2⁴⁰ λ</small>
+<div class="mono" id="ratio"></div>
+<div id="bars" aria-label="Choose a scale to see its denominator"></div>
+<small>Scale i along the bottom. Bar height gives the reduced denominator, printed above each bar.</small>
+<p id="levelText" class="formula"></p>
+</article>
+</div>
+<div class="strip"><p>λ = (N + 1/(4096i))² + (s − 1)(1 + 1/4096)². With only the index sector and uncoupled slots, the scaled energy must be an algebraic integer. If it is rational, its reduced denominator must be one.</p></div>
+</section>
+<section id="packet" hidden>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Drop the common action</div>
+<label>Weight in the selected slot <output for="w" id="wv"></output><input type="range" id="w" min="0" max="100" value="100"></label>
+<div class="controls"><button id="none">0%</button><button id="half">50%</button><button id="all">100%</button></div>
+<p>Two orthogonal auxiliary slots receive the same physical wave. One leaves it in place. The other exchanges two real intervals on a finite wave supported in ½ + ℤ₂.</p>
+<small>The unitary commutes with the signed energy operators and their stabilized Fourier transforms. Every wave in the original shell is untouched.</small>
+</aside>
+<article class="panel">
+<div class="tag">Finite content c = ½</div>
+<h2>One wave, two slot actions</h2>
+<div class="axis">
+<svg viewBox="0 0 430 164" role="img" aria-label="The initial squared radius lies inside the band from 0.25 to 1. After the move it lies just outside the upper boundary.">
+<rect x="158" y="21" width="180" height="101" rx="3" fill="#e7f4f1"/>
+<path d="M158 20V122 M338 20V122" stroke="#066860" stroke-dasharray="3 3"/>
+<text x="248" y="14" fill="#066860" text-anchor="middle">Height band</text>
+<text x="0" y="55" fill="#142d42">Unchanged</text><text x="0" y="100" fill="#142d42">Moved</text>
+<rect id="beforeBar" x="158" y="41" width="30.9375" height="20" rx="2" fill="#066860"/>
+<rect id="afterBar" x="338" y="86" width="45.9375" height="20" rx="2" fill="#a74420"/>
+<text id="beforePct" x="197" y="55" fill="#066860"></text><text id="afterPct" x="330" y="100" text-anchor="end" fill="#a74420"></text>
+<path d="M98 122H398" stroke="#849da9"/>
+<g text-anchor="middle" fill="#476270"><text x="98" y="137">0</text><text x="158" y="137">¼</text><text x="338" y="137">1</text><text x="398" y="137">1¼</text><text x="248" y="160">Squared radius</text></g>
+</svg>
+</div>
+<div class="values" aria-live="polite"><div><small>Both before</small><b>100%</b></div><div><small>Clock after</small><b id="clock"></b></div><div><small>Band after</small><b id="band"></b></div></div>
+<p id="slotText"></p>
+</article>
+</div>
+<div class="strip"><p>The first real interval moves from [½, 9/16) to [1, 17/16). The other real variable lies between 0 and ¼. Squared radius starts between ¼ and 97/256, then lies between 1 and 305/256. The first clock here reads |r₁| &lt; 1.</p></div>
+</section>
+<footer><span>Adelic Arithmetic Tensor Geometry &nbsp; · &nbsp; Note 37</span><span>Finite examples &nbsp; / &nbsp; See pages 3, 7 and 21 for proofs</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const tabs = document.querySelectorAll("nav button");
+for(const tab of tabs) tab.onclick = () => {
+  for(const item of tabs){
+    item.setAttribute("aria-pressed",String(tab===item));
+    $(item.getAttribute("aria-controls")).hidden = tab!==item;
+  }
+};
+const choices = [
+  "Identity", "R · Real reversal", "F · Fourier", "FR · Fourier and R",
+  "F² · Both signs", "F²R · Finite reversal", "F³ · Inverse Fourier", "F³R · Inverse and R"
+];
+for (const id of ["one","two"]) choices.forEach((name,i)=>$(id).add(new Option(name,i)));
+function updateGroup(){
+  const fields = ["one","two"].map((id,j)=>{
+    const v = +$(id).value, a = v>>1, b = v%2;
+    return {index:["₁","₂"][j], odd:a%2, real:(Math.floor(a/2)+b)%2, finite:a>=2};
+  });
+  const swap = $("swap").checked;
+  const freq = fields.some(f=>f.odd);
+  const shell = !freq && fields.every(f=>!f.real);
+  let paths = "";
+  fields.forEach((f,j)=>{
+    const k = swap ? 1-j : j;
+    const target = $("out"+k);
+    target.className = "cell "+(f.odd||f.real?"bad":"good");
+    const real = (f.real?"−":"")+(f.odd?"ξ":"r")+f.index;
+    const finite = (f.finite?"−":"")+(f.odd?"η":"x")+f.index;
+    target.innerHTML = "<b>Output "+(k+1)+"</b><span>Real "+real+"</span><span>Finite "+finite+"</span>";
+    const a = 40+90*j, b = 40+90*k;
+    paths += '<path d="M0 '+a+' C28 '+a+' 36 '+b+' 60 '+b+'" fill="none" stroke="#fff" stroke-width="6"/>'+
+      '<path d="M0 '+a+' C28 '+a+' 36 '+b+' 60 '+b+'" fill="none" stroke="#476270" stroke-width="2"/>'+
+      '<path d="M55 '+(b-4)+' l8 4 -8 4z" fill="#476270"/>';
+  });
+  $("map").innerHTML=paths;
+  $("groupTitle").textContent = shell ? (swap?"Clocks relabelled, height fixed":"Clocks and height fixed")
+    : freq ? "Position becomes frequency" : "The chamber changes";
+  const flag = (ok,t) => '<span class="'+(ok?"good":"bad")+'">'+t+'</span>';
+  $("flags").innerHTML=flag(shell,shell?"Shell fixed":"Shell moved")+
+    flag(!freq,freq?"Clocks moved":swap?"Clocks exchanged":"Clocks fixed")+
+    flag(!freq,freq?"Band moved":"Band fixed");
+  $("groupText").textContent = shell ? "The real and finite parts travel together. Finite signs preserve every local valuation and the height band."
+    :freq?"ξ and η denote transformed coordinates. A Fourier transform on even one field takes its position cut out of the position algebra. This also moves the height band."
+    :"Real sign reversal preserves absolute clocks and the Euclidean norm. It sends a positive interval to the negative half-line, so it loses the original shell.";
+}
+function preset(a,b,exchange){
+  $("one").value = a; $("two").value = b; $("swap").checked=exchange; updateGroup();
+}
+for (const id of ["one","two","swap"]) $(id).onchange = updateGroup;
+$("identity").onclick=()=>preset(0,0,false);
+$("example").onclick=()=>preset(5,0,true);
+$("fourier").onclick=()=>preset(2,2,false);
+preset(5,0,true);
+
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function energy(i,n,s){
+  const k=BigInt(i), N=BigInt(n), extra=BigInt(s-1);
+  const raw=65536n*((4096n*k*N+1n)**2n+extra*4097n**2n*k**2n);
+  const factor=gcd(raw,k*k);
+  return [raw/factor,k*k/factor];
+}
+for(let j=1;j<=15;j++){
+  const b=document.createElement("button");
+  b.id="bar"+j; b.onclick=()=>{ $("i").value=j; updateLevel() };
+  $("bars").appendChild(b);
+}
+function updateLevel(){
+  const i=+$("i").value, n=+$("n").value, s=+$("s").value;
+  $("iv").textContent=i; $("nv").textContent=n+"  (N = "+(i+n)+")"; $("sv").textContent=s;
+  const [num,den]=energy(i,i+n,s);
+  $("ratio").textContent=String(num)+(den>1n?" / "+den:"");
+  $("levelTitle").textContent = "Reduced denominator "+den;
+  $("levelText").textContent = den>1n?"Every target with this energy must contain a coupled pair. The extra scalar fields cannot cancel this denominator."
+    :"The scaled energy is integral. This particular test cannot decide whether the target contains a coupled pair.";
+  for(let j=1;j<=15;j++){
+    const b=$("bar"+j),d=Number(energy(j,j+n,s)[1]);
+    b.setAttribute("aria-pressed", String(i===j));
+    b.setAttribute("aria-label","Scale "+j+", denominator "+d);
+    b.innerHTML=d+'<span style="height:'+(d/2.1)+'px"></span><i>'+j+'</i>';
+  }
+}
+for(const id of ["i","n","s"]) $(id).oninput=updateLevel;
+for(const [id,j] of [["third",3],["fourth",4],["fifth",5]]) $(id).onclick=()=>$("bar"+j).click();
+updateLevel();
+
+function updatePacket(){
+  const w=+$("w").value, rest=(100-w)+"%";
+  $("wv").textContent=$("afterPct").textContent=w+"%";
+  $("clock").textContent=$("band").textContent=$("beforePct").textContent=rest;
+  $("beforeBar").setAttribute("opacity",1-.85*w/100);
+  $("afterBar").setAttribute("opacity",.15+.85*w/100);
+  $("slotText").textContent = w===100?"The selected slot moves all the mass past both boundaries. The same input in an untouched slot keeps both readings."
+    :w===0?"Every occupied slot leaves the wave in place. Both readings remain certain."
+    :"Orthogonal slots contribute their probabilities separately. Only the unchanged part of the wave satisfies either test.";
+}
+$("w").oninput=updatePacket;
+for(const [id,j] of [["none",0],["half",50],["all",100]]) $(id).onclick=()=>{ $("w").value=j;updatePacket() };
+updatePacket();
+</script>
+</body>
+</html>

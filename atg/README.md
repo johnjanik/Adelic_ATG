@@ -71,6 +71,8 @@ The thirty-fifth note, [Modular sufficiency and paired measurements](recovery/at
 
 The thirty-sixth note, [Ambient clocks and arithmetic conditioning](conditioning/atg-conditioning.pdf), recovers the finite content algebra as a center and proves two tests for modular stability using one height band. A 256-cell counterexample separates the shell data from this compatibility. A nonlinear sign preserves the positions in question while changing the arrow at one quarter. The [interactive experiments](conditioning/conditioning.html) and [calculator and checks](conditioning/) explore band overlap, phase changes, real signs and the Fourier pairing.
 
+The thirty-seventh note, [Symmetries of the calibrated Dirac geometry](symmetry/atg-symmetry.pdf), classifies common record actions preserving the sum of calibrated squared energies. Preserving the shell leaves field permutations and finite sign changes. This fixes the height and relabels the clocks. The [interactive experiments](symmetry/symmetry.html) and [calculator and checks](symmetry/) show how a denominator identifies a coupled block and how an action depending on the auxiliary slot can move both tests.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

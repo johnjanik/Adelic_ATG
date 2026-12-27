@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 36 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
+[Guide to all 37 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
 
 ## A three-prime experiment
 
@@ -50,11 +50,13 @@ flowchart TD
     M --> R["Relative entropy<br/>What survives averaging?"]
     W --> P["Locality across primes<br/>Test the full reversible map"]
     R --> P
+    S --> D["Calibrated Dirac symmetries<br/>Which clocks and heights survive?"]
+    D --> P
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P focus
+    class A,P,D focus
     class W,R question
 ```
 
@@ -76,6 +78,7 @@ flowchart TD
 | 34 | Determine when replicated inclusions force independent arithmetic measurements and test the answer with two pairs. | [Measurements on replicas](atg/replicas/README.md) |
 | 35 | Identify the states that position would need to recover and compute the cost and optimal error of simulating a paired measurement. | [Modular sufficiency](atg/recovery/README.md) |
 | 36 | Recover modular stability from coarse real clocks and a single class-space height band while allowing the dilation arrows to change. | [Arithmetic conditioning](atg/conditioning/README.md) |
+| 37 | Classify exact symmetries of the replicated calibrated energy and determine which preserve the real clocks and the full height. | [Dirac symmetries](atg/symmetry/README.md) |
 
 ## How to apply the framework
 
@@ -129,7 +132,11 @@ Keep the labelled doubling intervals and the positive real chamber measurable fr
 
 A 256-cell example respects Fourier symmetry, every integral change of frame and all joint self-dual resolution cuts. Two waves still have identical input positions and opposite answers to the height question.
 
-**Does a symmetry of the calibrated Dirac geometry acting on these same records have to respect the coarse real clocks and the class-space height band?**
+[Note 37](atg/symmetry/atg-symmetry.pdf) puts a copy of the calibrated Dirac operator on each of these same fields. A common record action preserving their sum of squared energies and the original shell can only permute whole fields and reverse the finite sign of each field. It relabels the real clocks, preserves the entire height and commutes with simultaneous rational dilations.
+
+The [symmetry experiments](atg/symmetry/symmetry.html) compare all 128 two-field energy actions up to phase. Eight preserve the shell. If different auxiliary slots act differently on a wave, even commutation with the signed operators and Fourier symmetry can leave both the clock and the height band unprotected.
+
+**Can a weaker spectral condition on the same records still force conditional modular stability while allowing the nonlinear, arrow-changing operation of Note 36?**
 
 ## Working with the notes
 

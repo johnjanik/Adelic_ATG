@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Symmetries of the calibrated Dirac geometry},pdfsubject={Which symmetries of the replicated energy preserve the real clocks and the height band?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}DIRAC SYMMETRIES \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Symmetries of the calibrated Dirac geometry}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HR}{\mathcal H_\infty}
+\newcommand{\HF}{\mathcal H_f}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\fr}{\mathcal F_\infty}
+\newcommand{\ff}{\mathcal F_f}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\Zc}{\mathcal Z_c}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Oc}{P_+}
+\newcommand{\Ht}{P_H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\Zt}{\Z_2}
+\newcommand{\Qt}{\Q_2}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Alg}{\mathcal L}
+\newcommand{\eqATG}{\sim_{\mathrm{ATG}}}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Eng}{\mathcal E}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\SY}{\mathbb U}
+\newcommand{\jhat}{\mathcal J}
+\newcommand{\Dcal}{D_\Delta}
+\newcommand{\Qh}{\widehat{\Z}}
+\newcommand{\La}{\Lambda}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\on}{\operatorname}
+\heading{01}{Symmetries of the calibrated Dirac geometry}{NOTE 37 \quad / \quad ADELIC ATG}
+Does a symmetry acting on the same ambient records preserve the coarse real clocks and the class-space height band of [36]?
+
+\panel{\topic{Answer}Yes for a common reversible action on the records preserving the original shell and the sum of the calibrated squared energies. It can permute whole records and reverse the finite sign of each one. These are all possibilities at the level of squared energy. The height band is fixed, the clocks are relabelled, and the positive chamber is fixed.}
+
+\subh{Where the extra information comes from}
+The metric part of the calibrated operator contains two-component blocks. Their coupling carries a translation of the physical wave. Even when the auxiliary labels are allowed to mix, an arithmetic property of one energy separates a coupled block from all the uncoupled alternatives. A matrix entry of the heat operator then recovers the translation by polar decomposition. The ground states of the index part determine the remaining choice of origin.
+
+\subh{The price of this conclusion}
+Every resulting shell-preserving record action commutes with simultaneous rational dilation. We did not require this commutation. It follows from the classification. Thus exact symmetry of this energy is too restrictive to retain the nonlinear randomizations allowed in [36].
+
+\subh{Which qualifications matter?}
+Without the shell, stabilized Fourier transformation itself is a symmetry and exchanges position with frequency. Without a common action on the records, even a unitary commuting with each signed operator and Fourier transformation can move a clock and the height band. For a symmetry of the represented regular crossed product that respects Fourier and the shell data of [36], the common action follows. In that setting the algebra already protects both observables. The energy forces the finite action to be the same permutation as the real action, up to signs.
+
+{\small\color{teal}Pages 2--4 define the symmetry and the calibrated input. Pages 5--13 extract translations and resolve the scales. Pages 14--16 fix the origin and complete the classification. Pages 17--20 connect it to the represented algebra. Pages 21--24 give the boundary examples, implications and checks.}
+
+\newpage
+\heading{02}{What acts on the records?}{ONE OPERATOR ON THE PHYSICAL VARIABLES}
+Write \(\A=\R\times\AF\) for the rational adeles, \(F=\widehat{\Z}\) and \(\HH=L^2(\A)\) with self-dual Haar measure, \(\vol(F)=1\). The calibrated operator \(\Dcal\) of [6] acts on \(\HH\otimes\K\), placing all copy, label and spin indices in \(\K\). In \(s\) independent copies put
+\[
+ \mathcal H_s=\HH^{\otimes s}\otimes\K_s,\qquad
+ \K_s=\K^{\otimes s}\otimes K_0,\qquad
+ \Eng_s=\sum_{j=1}^s(\Dcal)_j^2 .
+\]
+The optional nonzero separable Hilbert space \(K_0\) carries identity. Use the joint spectral sum on its maximal domain. This is the square of the usual Clifford sum \(\sum_j(\Dcal)_j\otimes c_j\) for auxiliary anticommuting self-adjoint unitaries \(c_j\). The equality follows fiberwise from joint spectral calculus. Any symmetry preserving the \(s\) signed operators separately also preserves this sum of squares.
+
+\panel{\topic{Same records}A unitary \(\SY\) acts reversibly on the records if it normalizes
+\[
+                    \pp_s=\B(\HH^{\otimes s})\otimes I_{\K_s}.
+\]
+This means there is a common action on all bounded record operators, with the inverse having the same property. We do not prescribe its effect on position, the individual fields, signs, scales, clock cuts or arithmetic measurements.}
+
+Equivalently \(\SY=U\otimes V\) for some record unitary \(U\) and auxiliary unitary \(V\). Indeed the induced automorphism of a type I factor is spatial. One can implement it by matching a system of matrix units, after which the remaining unitary belongs to the commutant. The factorization is unique up to opposite scalar phases. The unitary \(V\) may mix every auxiliary label, even across fields.
+
+\subh{Symmetry of the energy}
+We require \(\SY\Eng_s\SY^*=\Eng_s\), including the domain, or equivalently commutation with all heat operators \(e^{-t\Eng_s}\), \(t>0\). We need no separate marking of the geometric and index parts. Pages 17--19 show how the represented algebra can supply the record condition above.
+
+We choose the independent sum of squares to put [6] on these same records. In the measured model [20] the coefficient system is on a separate factor. Its symmetries alone do not impose this choice.
+
+\newpage
+\heading{03}{The classification}{THE COMPLETE GROUP ON RECORDS UP TO SCALAR PHASE}
+Let \(\FF\) be additive Fourier transformation on one field, with real kernel \(e^{-2\pi i r u}\) and finite conductor \(F\). Let \(R\) be real reflection. Thus \(\FF^2\) is simultaneous reversal, and \(R\FF^2\) reverses just the finite coordinates. Let \(\Pi_\pi\) permute fields.
+
+\panel{\topic{Theorem}For the operator of [6], \(s\ge1\), the record parts of the symmetries on page 2 are exactly
+\[
+       U=e^{i\theta}\Pi_\pi\bigotimes_{j=1}^s \FF^{a_j} R^{b_j},
+       \quad a_j\in\Z/4,\quad b_j\in\Z/2 .                         \tag{1}
+\]
+In particular the physical action automatically commutes with the product Fourier transform. If \(U\) also preserves the shell projection of
+\[
+                  \Omega=(1/2,1)^s\times F^s ,
+\]
+the only possibilities are field permutations and independent global finite signs, up to scalar phase. Each sign is common to all primes of its field.}
+
+All actions in (1) lift. The stabilized Fourier and real reflection of [6, p.~9] preserve the square, since the former preserves \(\Dcal\) and the latter reverses it. Their record parts are \(\FF,R\). Simultaneous permutation of the record and auxiliary copies preserves the sum. This proves sufficiency. Necessity occupies pages 4--16.
+
+\subh{The two observables of [36]}
+For \(s\ge2\) write a record as \((r,x)\in\R^s\times\AF^s\). The labelled clock cuts and positive real chamber are
+\[
+      C_{i,k}=M_{\one_{\{|r_i|<2^k\}}},\quad k\in\Z,\qquad
+                      P_+=M_{\one_{\{r_i>0\;\forall i\}}}.
+\]
+Define \(c(x)=\prod_p p^{\min_i v_p(x_i)}\) and \(P_H=M_{\one_{\{c(x)\le\norm{r}_2<2c(x)\}}}\). This content is positive rational almost everywhere by summability of \(p^{-s}\) on integral vectors followed by clearing denominators [36, p.~3]. The product formula makes the band invariant under rational scaling.
+
+The shell conclusion fixes \(P_+,P_H\) and sends \(C_{i,k}\) to \(C_{\pi(i),k}\). There are \(8^s s!\) record actions in (1) and \(2^s s!\) preserving the shell, modulo phase. This count is for the square. If each labelled clock must stay fixed, the permutation must be trivial. A transposition of whole fields is an explicit obstruction to pointwise fixation under the stated assumptions.
+
+\newpage
+\heading{04}{The ingredients from the calibrated operator}{THE RESOLUTION LADDER AND THE TRANSLATED PAIR}
+Use the exact choices in [5, pp.~14--16] and [6, pp.~7--13]. For \(j\ge1\) set
+\[
+ L_j=2^{4^j},\quad M_j=\lcm(1,\ldots,L_j),\quad m_j=M_{2j}^3,
+ \qquad A_j=R_j\otimes Q_j .
+\]
+Here \(R_j\) selects real step functions of mesh \(1/L_j\) on \([-L_j,L_j)\), aligned at zero. The finite projection \(Q_j\) selects functions supported on \(m_j^{-1}F\) and constant on \(m_jF\)-cosets. Write \(A_0=0\), \(T=\sum_{j\ge1}\sqrt j\,(A_j-A_{j-1})\). The cuts are nested finite-rank projections increasing strongly to one. Thus \(T^{-1}\) is compact.
+
+\subh{The geometric summand}
+Use \(i\ge1\), \(r\in\Ql\), \(w=(\alpha;\beta)\ne0\) with both entries rational and \(\beta\) embedded at every finite prime. Put \(z=rw\), \(S_z f(x)=f(x-z)\), and \(N=i+\ell(r)+\ell(\alpha)+\ell(\beta)\), where \(\ell(a/b)=\ceil{\log_2\max(|a|,b)}\) in lowest terms and \(\ell(0)=0\). The displacement group is
+\[
+                    \La=\Q\times\Delta_f\Q\subset\A.
+\]
+It is dense by ordinary real density and finite approximation by the Chinese remainder theorem. The two rationals vary independently. The diagonal copy of \(\Q\) alone would be discrete. Here the rational pairs come from the actual metric blocks, including pairs with a zero entry.
+
+\panel{Put \(H=N+T/(4096i)\), \(c=(1-1/i)b(z)\), where \(b(z)=1/d_{\rm ATG}(0,z)>0\) is finite. Here \(c\) is a coupling, distinct from the content function on page 3. Up to a common copy conjugation by \(g=\FF^aR^b\) and a sign, the geometric block is
+\[
+             K=Y\begin{pmatrix} H+c&c\\c&H+c\end{pmatrix}Y^*,
+             \qquad Y=\diag(I,S_z^*).                             \tag{2}
+\]
+The spin eigenvalues inside \(Y\) are \(H,H+2c\). Call the pair active when \(i>1\). For \(i=1\) split it into its two separate scalar slots.}
+
+The remaining index summand has only absolute energies \(e_m=(2^{19}-1+\sqrt m)/2^{20}\) for integers \(m\ge1\). We need its actual representation only on pages 14--15.
+
+\newpage
+\heading{05}{A translation inside the heat operator}{LOCAL RECOVERY \quad / \quad I}
+For an active pair in (2), write \(S=S_z\), and work in its original coordinates. Put
+\[
+ \begin{aligned}
+       a_t&=\tfrac12\big(e^{-tH^2}+e^{-t(H+2c)^2}\big),\\
+       b_t&=\tfrac12\big(e^{-t(H+2c)^2}-e^{-tH^2}\big),\qquad t>0.
+ \end{aligned}
+\]
+Diagonalizing the constant spin matrix gives the following exact identity.
+\panel{\[
+       e^{-tK^2}=
+          \begin{pmatrix}
+                 a_t& b_t S\\
+                 S^* b_t & S^*a_t S
+          \end{pmatrix}.                                           \tag{3}
+\]}
+Both functions of \(T\) are compact. The operator \(-b_t\) is positive and injective with dense range. The polar unitary of \(-b_t S\) is therefore \(S\). The lower entry gives \(S^*\) with the same minus sign. In a rotated copy conjugate every entry by \(g\).
+
+\subh{Two exact matrix units from physical vectors}
+For each \(t>0\), matrix elements in the physical variable of (3) give scalar multiples of both spin matrix units \(E_{12},E_{21}\), with nonzero scalars.
+
+To see this, choose a unit vector \(f\) supported in a small product box. Arrange that its support and the supports of \(Sf,S^*f\) meet pairwise disjoint sets of cells of \(A_j\) for all sufficiently large \(j\). This is possible because \(0,z,-z\) are distinct. Separate them either by the real mesh or by a finite coset partition. Fix such a threshold and translate the box far enough along the real line that all three supports miss the windows at earlier levels. Separation at the later levels persists by the mesh size or finite separation.
+
+Thus any two different vectors among these three have zero matrix element against each \(A_j\), hence against either function of \(T\). Slice (3) with bra \(f\) and ket \(S^* f\). Its only surviving entry is
+\[
+                (1,2)\longmapsto \langle f,b_t f\rangle<0.
+\]
+The reverse slice gives \(E_{21}\). Use \(gf,gS^*f\) for the rotated copy. No eigenvalue separation between different active pairs was used.\markend
+
+\newpage
+\heading{06}{What can a change of labels hide?}{LOCAL RECOVERY \quad / \quad II}
+Consider one product block of \(\Eng_s\) with a chosen active pair on one field. Factor its heat as
+\[
+                         e^{-tK^2}\otimes B_t
+\]
+in suitable coordinates. The second factor is the heat on the remaining records and their auxiliary space \(L\), including any extra multiplicity. It is positive, injective and has dense range. If there are no remaining records it can be the identity.
+
+\panel{\topic{Lemma}Any operator \(X\) on \(\C^2\otimes L\) alone that commutes with this heat, acting by identity on the physical variables, has the form \(I_2\otimes X_0\). The operator \(X_0\) on the other labels commutes with the remaining heat. This holds even for one \(t>0\).}
+
+\subh{Proof}
+Slice only the physical coordinate of the chosen pair. By page 5, \(X\), with the other physical identities understood, commutes with
+\[
+                  E_{12}\otimes B_t,\qquad E_{21}\otimes B_t .
+\]
+The sum of both products is \(I_2\otimes B_t^2\). Positive square root gives commutation with \(I_2\otimes B_t\). In the first two relations we may now cancel this factor by its dense range. The matrix units generate the full spin matrix algebra, so its commutant gives exactly the asserted form. Substitution gives the last assertion.\markend
+
+\subh{Two consequences for a small source block}
+If the other labels form a line, the commutant on the source labels is scalar. This still allows a nontrivial heat on the other physical records.
+
+If a projection on the target labels has rank two and commutes with the block heat, it must be \(I_2\otimes P_v\) for a unit vector \(v\) in the remaining label space. The physical records there need not be one-dimensional. Their heat reduces to the copy with label \(v\). In fact a second active pair in the target would force rank divisible by four, by applying the lemma again.
+
+This is the reason that arbitrary mixing of the auxiliary labels will still allow the use of a two-by-two matrix. We must first ensure we hit a target with at least one active pair.
+
+\newpage
+\heading{07}{A denominator that survives replication}{ISOLATING A COUPLED TARGET}
+Split each copy into active pairs, the two separate slots of each \(i=1\) pair, and the whole index part. These are orthogonal reducing blocks fixed by projections on the labels alone. Take their products, leaving the additional multiplicity unrestricted.
+
+\subh{Choosing a source}
+On any specified field take \(i=3,\ r=1,\ w=z\) in the unrotated copy, for \emph{any} \(z\in\La\setminus\{0\}\). On every other field take the first scalar slot with \(i=r=1,\ w=(1;0)\), so \(N=1\) there. Fix a unit vector in the extra multiplicity. Denote the \(N\) of the active pair by \(N_z\). The lower branch at resolution one, with the other fields at their first levels, has squared energy
+\[
+          \lambda=\left(N_z+\frac1{12288}\right)^2
+                    +(s-1)\left(1+\frac1{4096}\right)^2 .
+\]
+\panel{\[
+  2^{40}\lambda
+      =\frac{2^{16}(12288N_z+1)^2}{9}
+         +(s-1)2^{16}\,4097^2 .
+\]
+The reduced denominator is exactly nine. The first numerator is prime to three and the second summand is integral.}
+
+\subh{Excluding targets made entirely of uncoupled parts}
+In such a target the scaled squared energies are sums of terms
+\[
+        (2^{19}-1+\sqrt m)^2,\qquad 2^{16}(4096N+\sqrt j)^2 .
+\]
+Each is an algebraic integer, hence so is every sum. A rational algebraic integer lies in \(\Z\), excluding this \(\lambda\). The spectra are pure point by [6, p.~13], and this argument needs only the eigenvalues.
+
+Apply the symmetry to a nonzero source eigenvector at \(\lambda\). Some target component of its image is nonzero. That component still has energy \(\lambda\), so the target contains an active pair. We have proved existence of a usable target without distinguishing its labels, its coupling or the other summands in its energy.\markend
+
+\newpage
+\heading{08}{Matching two coupled pairs}{COMPRESSING A GLOBAL SYMMETRY}
+Compress \(\SY=U\otimes V\) from the chosen source to the nonzero target of page 7. Because both projections act only on labels the resulting intertwiner is \(U\otimes B\) with \(B\ne0\) and source label space \(\C^2\). For every \(t>0\),
+\[
+        (U\otimes B)e^{-t\Eng_{\rm src}}
+            = e^{-t\Eng_{\rm tgt}}(U\otimes B).
+\]
+The two operators in the exponents are the respective restrictions of \(\Eng_s\).
+
+The adjoint intertwines in reverse. Thus \(B^*B\) commutes with the source heat and is a positive scalar by page 6. Rescale \(B\) to an isometry. The range projection \(BB^*\) commutes with the target heat and has rank two. Select an active target pair on field \(k\). By the same lemma this projection is \(I_2\otimes P_v\). Hence
+\[
+               B\xi=W\xi\otimes v,\qquad W\in U(2).
+\]
+
+\panel{With the target restricted to that line of remaining labels, we obtain a unitary equivalence of spin matrices of operators on all the records,
+\[
+     (U\otimes W)\big[e^{-tK^2}\otimes B_t\big](U\otimes W)^*
+         =\big[g e^{-t(K')^2}g^*\otimes B'_t\big].                 \tag{4}
+\]
+Here tensor factors are reordered to put spin last. The two selected pairs may occupy different fields. Both remaining heats are positive injective contractions whose norms tend to one as \(t\downarrow0\), by strong continuity.}
+
+\subh{Why the spin basis still matters}
+If \(W\) carries the two coordinate lines to coordinate lines, (3) and (4) recover the unitary translation up to a phase, reversal and copy conjugation. A general \(W\) could combine translations with diagonal entries. We next distinguish the diagonal spin direction by its short-time norm estimate. The argument uses the specific resolution sequence in [6].
+
+No factorization of \(U\) across fields is available yet. In particular a partial trace over the other \emph{records} would be unjustified. Only the two spin indices will be traced out.
+
+\newpage
+\heading{09}{Translating a resolution cell}{THE SHORT-TIME UPPER BOUND}
+For every fixed \(z\in\La\) and \(S=S_z\) we have
+\[
+                 [T,S],\ [T^2,S]\quad\text{bounded}.
+\]
+Here the domain of each operator is invariant under \(S\) and \(S^*\). We give the estimate for the square as well since the square occurs in the heat.
+
+\subh{Leakage by more than one level}
+For all large \(j\) the finite shift belongs to \(m_j^{-1}F\), so it preserves the support group and the coset partition defining \(Q_j\). The translated real window lies inside the next one. A real step function of mesh \(1/L_j\) translated by a fixed amount can be approximated on the next mesh with squared error at most \(C L_j/L_{j+1}\) times its squared norm. Indeed keep its values on every fine cell lying inside one translated cell and set the boundary cells to zero. Each old interval loses length at most \(2/L_{j+1}\). This estimate also holds for vector-valued steps. Consequently, enlarging the constant for early cuts,
+\[
+                \|(1-A_{j+1}) S^{\pm1} A_j\|\le C_z 2^{-j}.
+\]
+
+\subh{From the estimate to a commutator}
+Write \(P_k=A_k-A_{k-1}\). For weights \(w_k=k\) or \(\sqrt k\), the three central block diagonals of the commutator are bounded since adjacent differences are at most one. In row \(k\ge3\), the part in columns at most \(k-2\) has norm bounded by
+\[
+              2k\,\|P_k S A_{k-2}\|\le 2k C_z 2^{-(k-2)} .
+\]
+Sum over rows and use \(S^*\) for the opposite triangle. The bounded commutator form on the finite-level core extends to the operator domain by graph approximation. Testing against the core gives domain invariance by self-adjointness, also for the inverse.
+
+\panel{For \(L=H^2,(H+2c)^2\) the commutator \([L,S]\) is therefore bounded. Integrating the derivative of \(e^{-(t-u)L}S e^{-uL}\) first on the domain gives \(\|[e^{-tL},S]\|\le t\|[L,S]\|\). In particular
+\[
+                            \|a_t-S^*a_tS\|=O(t).                  \tag{5}
+\]}
+
+\newpage
+\heading{10}{The spin axis is determined by the heat}{THE SHORT-TIME CONVERSE}
+For traceless Hermitian \(2\times2\) matrices \(C\), consider
+\[
+               \big\|\Tr_{\rm spin}(C e^{-tK^2})\otimes B_t\big\| .
+\]
+The real line generated by \(Z=\diag(1,-1)\) is exactly the set of \(C\) giving \(O(t)\) as \(t\downarrow0\). The same holds in any copy. Equation (5) proves one inclusion.
+
+\subh{Why a nonzero off-diagonal test fails}
+Subtract the diagonal part and cancel the spectator norm, which tends to one. If the estimate holds we obtain
+\[
+                 \|u b_t S+\bar u S^* b_t\|=O(t)
+\]
+for the off-diagonal coefficient \(u\in\C\). On \(\Dom T\), \(b_t/t\) converges strongly on each vector to \(-2c(H+c)\). The scalar bound \( |b_t|/t\le 2c(H+c)\) follows from the Lipschitz bound for \(e^{-x}\) on \(x\ge0\). The preceding norm estimate after division by \(t\), and \(c>0\), imply that
+\[
+                u(H+c)S+\bar u S^*(H+c)
+\]
+is bounded on that domain in the ambient norm. Subtract bounded terms, using page 9, to see that \((uS+\bar u S^*)T\) is bounded. Multiplication by compact \(T^{-1}\) would make \(uS+\bar u S^*\) compact. For \(u\ne0\) this is impossible. Take infinitely many disjoint translates of one unit packet, with all their forward and backward shifts disjoint. Their images are orthogonal with norm \(\sqrt2|u|\). This proves the claim.\markend
+
+\panel{Equation (4) transports this line, so \(WZW^*=\pm Z\). Thus \(W\) permutes spin lines up to phases. Take the polar unitary of the negative off-diagonal entry of (4). The remaining heat is positive with dense range, hence contributes identity. For each active source chosen on field \(j\),
+\[
+     U S_{j,z} U^*=\omega\,g_k S_{k,z'}^{\pm1}g_k^*,
+           \quad |\omega|=1,\qquad 0\ne z'\in\La .                \tag{6}
+\]
+The right side is a single translation or a single modulation on one field.}
+\smallskip
+\noindent\includegraphics[width=\linewidth]{heat.pdf}
+
+{\small The curves show \(|b_t(h)|/t\) for continuous scalar arguments. The proof above also rules out cancellations between the two entries on the actual discrete spectrum.}
+
+\newpage
+\heading{11}{Translations identify whole fields}{FROM INDIVIDUAL DISPLACEMENTS TO A PERMUTATION}
+Denote additive modulation by \(M_w f(x)=\chi_w(x) f(x)\), with the character convention of the Fourier transform. Translation and modulation together give Weyl operators. Two such operators agree projectively only when both displacements agree. Their position shifts are read on supports and their characters then agree up to a constant, which must be one by continuity at zero.
+
+\subh{One type and one output field}
+For fixed input field \(j\), every nonzero \(z\in\La\) in (6) must use the same output field and the same type, translation or modulation. For two such \(z\)'s with nonzero sum, multiply (6) and compare with the formula for the sum. Different types or different fields would give two nonzero displacements. Opposites are handled by adjoints.
+
+The displacement map is therefore an additive injection \(\La\to\La\). The conjugations by \(\FF,R\) in (6) respect these rational displacements, up to changing type and sign. Since \(\La\) is a two-dimensional vector space over \(\Q\) and uniquely divisible, the map is rational linear and onto.
+
+\subh{Recovering the other type}
+Apply the entire argument through (6) to \(\SY\jhat_j\), where \(\jhat_j\) is the stabilized Fourier lift in the input field \(j\). This is another symmetry of page 2. It yields the analogous assertion for \(U M_{j,w}U^*\). Some input translation and modulation in field \(j\) fail to commute, for example by using real displacements \(1,1/2\) with zero finite entries. Thus the images must have opposite types on the same field.
+
+Distinct input fields have distinct outputs. Otherwise surjectivity on both displacement groups gives noncommuting images of commuting operators from different fields. There are \(s\) outputs, giving a permutation.
+
+\panel{Compose on the left with the inverse field permutation and, where required, a stabilized Fourier power. We may now take all translations to translations on the same fields and all modulations to modulations there. These normalizations preserve the energy and the record condition. We have yet to impose any shell condition.}
+
+\newpage
+\heading{12}{No mixing of real and finite displacements}{CONTINUITY AND THE WEYL RELATIONS}
+In a normalized field write
+\[
+       U S_z U^*=\omega(z)S_{Lz},\qquad U M_w U^*=\rho(w)M_{Bw},
+                    \quad z,w\in\La.
+\]
+The other record identities are implicit. Here \(L,B\in\GL_2(\Q)\) on the two rational entries. Strong convergence of translations up to phase to the identity forces convergence of the displacements to zero. Indeed, for every neighborhood of zero take a small box whose difference set lies inside the neighborhood. Its normalized indicator is orthogonal to any shift outside. Thus \(L\) is continuous on \(\La\) in the induced topology.
+
+The inputs \((1/n;0)\) converge to zero, but for nonzero rational \(a\), the sequence \(\Delta_f(a/n)\) does not tend to zero, already at a fixed prime along units. This excludes the lower off-diagonal coefficient. Inputs \((0;n!)\) converge to zero and exclude the upper one. Hence
+\[
+               L(r,x)=(l r,d x),\qquad l,d\in\Q^\times ,
+\]
+which extends to an automorphism of \(\A\). Preservation of the scalar commutator implies \(\chi_{Bw}(Lz)=\chi_w(z)\). Density and nondegeneracy give \(B=(L^*)^{-1}\), where the star denotes the dual map.
+
+\subh{Removing the scalar characters}
+Let \(D_L f(y)=\delta(L)^{-1/2} f(L^{-1}y)\), where \(\delta(L)=|l|/|d|\) is the Haar modulus. These unitaries implement exactly the displacement maps on each field. After undoing them the phases are continuous characters on \(\La\) by the group laws and strong continuity. They extend uniquely to \(\A\) since characters are uniformly continuous and the circle is complete. By additive self-duality the two phases can be implemented by a modulation and a translation, respectively.
+
+\panel{What remains commutes with all translations and modulations by density. The modulations generate all multiplication operators, and a translation-invariant multiplier is scalar. Reordering the factors, we have thus proved for the normalized action
+\[
+                 U=e^{i\theta}\bigotimes_j M_{\eta_j} S_{a_j} D_{L_j}.
+\]
+Here the subscripts on \(L\) indicate fields, independently of the resolution sequence.}
+
+\newpage
+\heading{13}{The first resolution fixes the scales}{A PURELY FINITE DISPLACEMENT}
+Use the normalized symmetry on page 12. Repeat (4) for the displacement \(z=(0;1)\) on the chosen field. By (6) its target is that same field, with an even Fourier power and a purely finite displacement. In fact the resulting translation is by \((0;d)\) up to the phase. Thus \(g\) acts only by signs.
+
+Take the left absolute value \((XX^*)^{1/2}\) of the source upper-right entry \(X\) in (4). This gives \((-b_t)\otimes B_t\). On the target side take the corresponding entry after the spin permutation. Its left absolute value has first factor \(g(-b'_t)g^*\) or \(g(S_{z'}^*(-b'_t)S_{z'})g^*\).
+
+\subh{The top eigenspace}
+For \(t>1\) the function \(h\mapsto e^{-th^2}-e^{-t(h+2c)^2}\) is strictly decreasing on \(h\ge1\), since \(h e^{-th^2}\) decreases there. The top eigenspace of \(-b_t\) is therefore exactly \(\ran A_1\). Both spectator heats have nonzero top eigenspaces. Indeed the spectra of the sums are pure point with finitely many distinct levels in bounded intervals [6, p.~13], also on nonzero reducing subspaces.
+
+The top projection of each tensor product is the tensor product of the two top projections, by positivity. Since \(U\) now factors across fields, equality of these projections identifies the first factors. One can take the closed span of partial inner products against all spectator vectors. Thus \(M_\eta S_a D_L\) on this field sends \(\ran A_1\) onto \(\ran A_1\) or a purely finite translate of it.
+
+\panel{Compare the essential support unions. The real interval becomes \(a_\infty+l[-16,16)\) and must be centered at zero with length 32. Thus \(a_\infty=0\) and \(l=\pm1\). The finite cosets must have the same difference group, so \(dF=F\), forcing \(d=\pm1\) for rational \(d\). A nonconstant real character cannot multiply a constant nonzero step on an interval into a step on the same mesh. Hence \(\eta_\infty=0\).}
+
+Remove both signs by the available lifts of \(R,\FF^2\). Only finite translations and finite modulations remain besides the scalar.
+
+\newpage
+\heading{14}{The ground space detects finite centers}{THE ARITHMETIC INPUT TO THE ORIGIN}
+Let \(P_0=\one_{\{1/4\}}(\Dcal^2)\) for one field. To detect a finite displacement without any prior choice of a shell, we use the following subset of \(\AF\) from [6, pp.~4--7]. For a prime \(p\), put \(s_p=p^{1+v_p(2)}\). For finite subsets \(E\) of the primes write \(e_\ell=\one_{\ell\in E}\). Define
+\[
+ y^{(p)}_\ell(1/b,E)=
+ \begin{cases}
+  (-1)^{e_p}/b & \ell=p,\\
+  \ell^{-e_\ell}/b & \ell\ne p ,
+ \end{cases}
+ \quad
+ \yy=\big\{\pm y^{(p)}(1/b,E):\ b\ge1,\ s_p\mid b\big\}.
+\]
+The integer denominator of each center is exactly \(b\prod_{\ell\in E\setminus\{p\}}\ell\). Thus only finitely many labels contribute in \(h^{-1}F\) for any positive integer \(h\). These groups exhaust compact sets along factorials, so \(\yy\) is locally finite. It is nonempty, for instance at \(p=b=3,\ E=\varnothing\).
+
+\subh{Where the centers occur}
+The geometric sector has energy above one. The seed in the index sector has squared energy before calibration \(j_\infty(\xi)+\kappa(A)\), where \(A\) is the numerator of \(s_p n\) for the positive rational label \(n\). Absolute ground means \(|\xi|\le16\) and \(A=1\), precisely \(n=1/b,\ s_p\mid b\). Every bit string is then allowed.
+
+For this label the embedding in [6, p.~7] assigns each real resolution detail \(j\) to slots \(j\le k<2j\) with coefficient \(1/\sqrt j\). It uses a normalized finite indicator of
+\[
+                     y^{(p)}(1/b,E)+(M_k^2/b)F .
+\]
+It has \(b\mid M_k\) on every used slot. Thus the balls are contained in center translates of \(F\) and shrink uniformly into translates of \(M_k F\). Even Fourier copies permit either global sign. Odd copies Fourier transform the finite indicator. Auxiliary permutations simply relabel the orthogonal slots.
+
+The complementary ground piece is finite rank since it lies in the first Haar resolution with all label cutoffs [6, pp.~7--9]. The ground projection also includes this piece in the rotated copies.
+
+\newpage
+\heading{15}{Reading the origin without fixing a label}{A LIMIT IN OPERATOR NORM}
+For \(y\in\AF\) let \(B_m=y+m!F\) and let \(P(B_m)\) act by multiplication on the finite variable alone. We claim
+\panel{\[
+                \lim_{m\to\infty}\|P(B_m)P_0\|=\one_{\yy}(y).        \tag{7}
+\]}
+
+\topic{At a center}Fix \(m\) and use an even copy with the required center. Every sufficiently large \(k\) gives a ball inside \(B_m\). Translate a real unit wave with Fourier support in \([-16,16]\) to infinity. These translates stay in the absolute seed ground space and tend weakly to zero. Their mass in the finitely many early details tends to zero since those projections have finite rank. The isometric embedding then puts arbitrarily nearly all the mass in \(B_m\). The norm is one for each \(m\).
+
+\topic{Off the centers}Only finitely many labels have centers in \(y+F\), and other even-copy balls miss \(B_m\). For these finitely many centers, one neighborhood \(B_{m_0}\) avoids them all. Hence all sufficiently large slots miss \(B_{m_0}\) as well. For each of the finitely many remaining slots the fraction of its finite indicator in \(B_m\) tends to zero in norm. Orthogonality of slots makes the maximum a uniform bound.
+
+In odd copies the Fourier transform of each normalized finite indicator has sup norm \(\sqrt b/M_k\le1\). Its restricted norm is at most \(\sqrt{\vol(B_m)}\), uniformly over slots. In either case all contributions sharing a slot have the same finite profile. Finally the complementary finite-rank contribution vanishes in norm by strong convergence of \(P(B_m)\) to zero. Adding the bounds proves (7).\markend
+
+\subh{Removing the last Weyl terms}
+The bottom projection of \(\Eng_s\) is \(P_0^{\otimes s}\otimes I_{K_0}\) in field order. Testing any single field gives (7) unchanged. A remaining finite translation \(a\) there must preserve \(\yy\), since modulation commutes with these tests. If \(a\ne0\), then \(y+\Z a\) is infinite by torsion freeness, yet is contained in \(y+h^{-1}F\) for some \(h\), a contradiction. Conjugating the symmetry by \(\jhat_j\) converts a remaining modulation into a translation. This excludes it too, completing necessity in (1).\markend
+
+\newpage
+\heading{16}{Selecting the original shell}{THE CLOCKS, THE CHAMBER AND THE BAND}
+Now impose preservation of \(P=M_{\one_\Omega}\). A permutation preserves \(P\). In any field an odd Fourier power takes the shell wave \(\one_{(1/2,1)}\otimes\one_F\) to a wave with the same finite factor and a real transform nonzero almost everywhere. Indeed it is a nonzero entire function on the real axis, up to reflection. A tensor with such a factor cannot lie in the shell. Among even powers exactly the actions \(I,R\FF^2\) leave the real interval on the positive side.
+
+\panel{On points the resulting action is
+\[
+       (r_i,x_i)_{i=1}^s\ \longmapsto\
+          (r_{\pi^{-1}(i)},\epsilon_{\pi^{-1}(i)} x_{\pi^{-1}(i)})_{i=1}^s,
+                          \qquad \epsilon_j\in\{1,-1\}.            \tag{8}
+\]
+We use the unitary pullback by the inverse point transformation. Thus the real clock of field \(j\) goes to the one of field \(\pi(j)\) at the very same scale. The positive chamber and the function \(\norm r_2/c(x)\) are fixed. In particular the entire class height is preserved almost everywhere for \(s\ge2\).}
+
+These are genuinely different record actions up to scalar phase. For (1) one can distinguish fields and the Fourier and sign choices by their actions on translations and modulations. This also proves the counts on page 3.
+
+\subh{The signed operator can distinguish more}
+For a single field on the original space, a symmetry preserving \(\Dcal\) itself and the shell can only act by scalar phase on the record. Indeed \(R\FF^2\) exchanges the two finite cylinders at \(1,-1\bmod 3\) inside \(F\). Their real windings have indices \(+4,-4\) by [6, pp.~9--12]. A unitary commuting with the signed operator must preserve its positive spectral projection and hence these Fredholm indices under conjugation. This excludes the finite reversal. Real reflection and its stabilized lift do reverse orientation.
+
+The classification for the square is an upper bound for any signed product with that square. We do not transfer the single-field Fredholm calculation through an infinite spectator multiplicity.
+
+\subh{An explicit signed product}
+On \(\bigwedge^*\C^s\) take \(c_j\) to be exterior multiplication by the \(j\)-th basis vector plus its adjoint. Every action (1) then lifts to a symmetry of \(\sum_j(\Dcal)_j\otimes c_j\). Permute the exterior basis together with the fields and negate its \(j\)-th generator whenever the lift reverses the sign of \((\Dcal)_j\). The two signs cancel in the sum. This example includes the extra Clifford factor even for \(s=1\).
+
+\newpage
+\heading{17}{Starting from the represented algebra}{A SECOND SUFFICIENT HYPOTHESIS}
+We can obtain the common action on the record factor from an algebra symmetry in the setting of [36]. This deals with a unitary \(\mathsf W\) on the entire replicated space, before knowing whether it has any tensor factorization.
+
+Write \(\M=L^\infty(\A^s)\otimes I\) for position. Let \(\Gamma\) be the simultaneous rational dilation group or the product of the individual rational groups, using positive rationals or including signs. Use the regular von Neumann crossed product
+\[
+        \NN=\M\rtimes\Gamma,\qquad
+        \mathsf D_q=D_q\otimes\lambda_q,\qquad D_q f(X)=f(q^{-1}X)
+\]
+with the product formula and spare multiplicity understood. This is the representation in [6] after grouping labels. Positive dilation acts freely on the label \(r\) or \(n\), and the negative sign adds a free shift by two on the four Fourier copies. Orbit representatives give regular coordinates, also for the simultaneous subgroup. Reading a diagonal graph entry gives the faithful identity-coefficient expectation \(E:\NN\to\M\).
+
+\panel{\topic{Proposition}Suppose \(\mathsf W\) normalizes \(\NN\), commutes with the stabilized product transform \(\jhat=\FF^{\otimes s}\otimes B\), and preserves the shell \(P\). On the shell assume the diagonal action of [36, p.~2]. Then \(\mathsf W\) normalizes \(\pp_s\). If it also preserves \(\Eng_s\), its record action is (8) up to phase.}
+
+\subh{The shell condition in detail}
+Use \(G=F^s,\ J=(1/2,1)\). The diagonal action means that on \(P\mathcal H_s\) the unitary acts on position multipliers as a normal automorphism of the shell algebra preserving its trace and arithmetic state acts on its diagonal. This shell algebra uses simultaneous partial shifts. Its two functionals integrate the identity coefficient against normalized \(\dd r\,\dd x\) and \(\prod_i (\dd r_i/r_i)\,\dd x\), respectively, on \(J^s\times G\).
+
+We assume no prescribed images for individual dilation unitaries. In particular preservation of the represented algebra as a whole is the condition here. Normalization of the represented crossed-product \(C^*\)-algebra also suffices for the von Neumann normalization by taking bicommutants. The proof through the factorization step will use no energy estimates.
+
+\newpage
+\heading{18}{A family of tests from modular time}{THE SHELL WITH AUXILIARY MULTIPLICITY}
+On the shell write \((\mathsf W f)(X)=V(X) f(CX)\), with \(C\) a measure-preserving transformation and \(V\) a measurable unitary field. This follows by removing the trace-preserving pullback and taking the commutant of position. Let \(\rho(X)\) denote the real part of \(CX\). For \(X=(r,x),Y=(u,y)\) the kernel of \(P\jhat P\) gives
+\[
+      e^{-2\pi i\rho(X)\cdot\rho(Y)} V(X) B V(Y)^*
+                       =e^{-2\pi i r\cdot u} B
+\]
+almost everywhere, by testing on a countable dense set of auxiliary vectors.
+
+\subh{Normalizing the real action}
+We recall [31, p.~12]. Compare two rows and then two columns. The scalar relation left after cancellation is
+\[
+       (\rho(X)-\rho(X'))\cdot(\rho(Y)-\rho(Y'))
+                    -(r-r')\cdot(u-u')\in\Z .
+\]
+Restrict the columns to a common set of positive measure with both \(u,\rho(Y)\) each in a box of side less than \(1/s\). The integer is zero. Select \(s\) typical pairs there with independent output differences, possible by absolute continuity. Fubini and linear solution give \(\rho(X)=Ar+d\). Preservation of cube measure makes this a cube isometry by the vertices and edges. The arithmetic density excludes each reflection about the midpoint. Remove the resulting real permutation on the left to get \(\mathsf W_0\). The kernel equation now gives a constant \(V\) commuting with \(B\).
+
+\subh{The modular frequencies}
+For \(n\ge2\) the initial projection of the simultaneous partial shift \((n+1)/n\) has set \((1/2,n/(n+1))^s\times nG\). Its modular eigencharacter is \(((n+1)/n)^{-ist}\). Distinct simultaneous positive shifts have different characters. By taking their graph coefficients, the supremum of initial supports in that eigenspace is the stated projection [32, p.~7]. It is fixed by state preservation, also after removing the real permutation.
+
+Thus for \(f\) supported in \(D=(1/2,2/3)^s\), \(\mathsf W_0\) sends \(f\otimes\one_{nG}\otimes h\) to the same vector with \(Vh\), including \(n=1\). Commuting with \(\jhat\) gives exactly the same rule on \(\widehat f\otimes\one_{n^{-1}G}\otimes h\), for every auxiliary vector \(h\).
+
+\newpage
+\heading{19}{An expectation removes the hidden shifts}{FROM THE SHELL TO THE RECORD FACTOR}
+For any bounded real Borel set \(S\subset\R^s\), put \(X=\mathsf W_0^*M_{\one_S}\mathsf W_0\). This belongs to \(\NN\) since the removed permutation carries real multipliers to real multipliers. Let \(e=E(X)\), with \(0\le e\le1\).
+
+Choose a nonzero smooth \(f\) compactly supported in \(D\) and a unit \(h\) in one graph slot. Test \(X\) between the last vectors of page 18 for \(f\) and its small real translates. The graph entry reads \(e\) on the input side. On the output side \(Vh\) has norm one. Thus the two positive measures
+\[
+    |\widehat f(r)|^2\int_{n^{-1}G} e(r,x)\dd x\,\dd r,\qquad
+    |\widehat f(r)|^2 n^s \one_S(r)\dd r
+\]
+have identical Fourier transforms near zero. Both have all moments by rapid decay, so differentiation gives the same polynomial integrals. If \(S\) lies in a ball of radius \(R\), the even radial moments are at most the mass times \(R^{2k}\). The first measure therefore has no mass beyond that closed ball. Polynomial approximation on the ball yields equality [36, p.~6].
+
+\panel{Since \(\widehat f\ne0\) almost everywhere by real analyticity, the bound \(0\le e\le1\) forces \(e=\one_S\) on \(\R^s\times n^{-1}G\). Exhaust by factorials. Bimodularity gives \(E((X-M_{\one_S})^2)=0\), hence \(X=M_{\one_S}\) by faithfulness. This proves preservation of all real multiplication up to the removed permutation.}
+
+\subh{Two commutants}
+Inside \(\NN\) the commutant of the real multipliers is exactly \(\M\). For any nonidentity graph, commutation confines its coefficient to the fixed set on real variables, a null set, as one sees using a countable separating family of real cuts. Thus \(\mathsf W\) normalizes \(\M\), and by Fourier symmetry it normalizes \(\jhat\M\jhat^*\). Together these generate \(\pp_s\), by the translation and multiplication argument on page 12. This proves the proposition.\markend
+
+Already without energy, the conclusion on \(\M\) gives position measurability of both tests in [36]. For example, the expectation argument applies to real boxes without assuming a rule for their images under the dilation arrows. The next page gives the exact algebraic conclusion for simultaneous shifts.
+
+\newpage
+\heading{20}{What the algebra gives before the energy}{ORTHOGONAL ACTIONS ON THE FINITE RECORDS}
+In the setting of page 17, omit energy preservation. We can still conclude that the clocks and band are preserved. In the simultaneous crossed product the possible actions on records, up to phase, are exactly
+\[
+                     (r,x)\longmapsto(\pi r, A x),\qquad
+                    A\in O_s(F)=\{A\in M_s(F):A^t A=I\}.
+\]
+This recovers the group of [31, p.~13] without assuming commutation with the dilation arrows. Here \(\pi\) and \(A\) can be unrelated.
+
+\subh{Proof}
+By page 19, \(\mathsf W=U\otimes V\) with \(U\) normalizing position. It commutes with the product Fourier transform up to scalar, by equality of the two elementary tensors in the commutation relation. Thus \(U\) also normalizes the Fourier conjugate of position. Each \(U S_z U^*\), for \(z\in\A^s\), belongs to that abelian algebra and normalizes position.
+
+Any such unitary commutes with all translations. As a position normalizer it is a weighted pullback. Commuting with translations makes its point map \(C\) satisfy \(C(X+y)=C(X)+y\) almost everywhere for each \(y\). Fubini makes \(C(X)-X\) constant almost everywhere. The weight is then constant by the same argument. Hence \(U S_z U^*\) is a translation up to phase. Applying this also to \(U^*\) gives a continuous additive automorphism \(L\) on displacements, by the box test of page 12.
+
+As on page 12, \(U\) is a Weyl displacement times \(D_L\), up to phase. Indeed the corresponding statement for modulations follows by Fourier conjugation. Projective Fourier commutation requires \(L=(L^*)^{-1}\) and fixes the residual Weyl displacement under quarter rotation. Its square negates the displacement, so torsion freeness makes it zero.
+
+The real part is the identity component and the finite part is the union of compact subgroups. Both are characteristic. The real map is the shell permutation. The finite map preserves \(G\), is \(F\)-linear there by integer density and extends by clearing denominators. Self-duality gives \(A^t A=I\) by nondegeneracy. Conversely the displayed actions with identity on labels satisfy page 17 for simultaneous shifts by direct substitution.\markend
+
+They preserve \(c(x)\) and commute with scalar dilation. A finite swap with the real fields fixed shows how exact energy strengthens this conclusion for \(s\ge2\).
+
+\newpage
+\heading{20}{An energy symmetry can move both tests}{WHAT FAILS WITHOUT A COMMON RECORD ACTION}
+Here a unitary on the entire space preserves even the signed operators, commutes with their stabilized Fourier transforms and reflections, and acts identically on the shell. It moves a clock and the band. The example does not normalize the record factor or the represented crossed product.
+
+\subh{One local projection}
+At two in the first field put \(P_j^{(2)}=M_{\one_{2^{-j}\Zt}}\), let \(D_j^{(2)}\) average translations by \(2^j\Zt\), and use
+\[
+           Q=(P_1^{(2)}-P_0^{(2)})(D_1^{(2)}-D_0^{(2)}).
+\]
+This is the one-coordinate version of [36, p.~12]. The factors commute. Its range is the line spanned by the difference of the indicators of the two \(2\Zt\)-cosets in \(1/2+\Zt\). Fourier interchanges the factors, fixing \(Q\). It vanishes on integral waves and its range lies in every local cut used in \(Q_j\) on page 4, since \(2\mid m_j\). Use identity at the other primes.
+
+\subh{Only some labels perform the exchange}
+Let \(A\) exchange the normalized real indicators of \(I=[1/2,9/16)\) and \(I'=[1,17/16)\), fixing their orthogonal complement. Both lie in the first real cut. Thus \(A\otimes Q+I_{\rm op}\otimes(1-Q)\) commutes with \(T\). Apply it only in the first spin slot of \(i=1\) geometric blocks in the first field, transporting by \(g\) on each rotated copy. Elsewhere use identity. This commutes with each signed operator since that slot is scalar in spin and has operator \(N+T/4096\) up to conjugation and sign. Transport gives the stated symmetries. Each copy fixes the integral strip since Fourier and reflection preserve the local \(Q\).
+
+\panel{For \(s=2\) take an unrotated affected slot, the unit waves on \(I\) and on \((0,1/4)\) in the two real fields, the line of \(Q\) and an integral second coordinate at two. At all odd primes use the joint primitive integral set, of positive product measure. Then \(c=1/2\). Initially \(1/2\le\norm r_2<1\), afterwards \(\norm r_2\ge1\). Both \(C_{1,0}\) and \(P_H\) change from certain to impossible. In an untouched slot they do not change.}
+
+Thus even equality on the full integral strip does not make an arbitrary Hilbert-space commutant act on the same records.
+
+\newpage
+\heading{21}{Which implication is strict?}{TWO BOUNDARIES AND AN ARROW}
+\subh{The Fourier symmetry itself}
+Drop preservation of the original shell. The stabilized product Fourier transform preserves the record factor and the signed operators. It sends every position multiplier to an operator commuting with translations. A multiplier that also commutes with all translations is constant. Thus no nonconstant clock cut or height band remains a position multiplier under this symmetry. The orientation of the position measurement matters.
+
+\subh{Resolution cuts alone}
+Keep the shell but use just the joint resolution tests. The two-field exchange at two from [36, pp.~12--13] lies in the common commutant of those cuts and Fourier. It fixes the integral strip and every real operator, yet it exchanges content \(1/2\) with \(1/4\) on specific waves. Theorem (1) proves that no lift giving that same record action can preserve the calibrated sum of squares, however the auxiliary labels are mixed.
+
+\subh{Stability does not imply energy symmetry}
+Even the full modular conclusion of [36] permits the following operation at two on integral coordinates. Send \((y,z)\) to \((-y,z)\) when \(v_2(y)=v_2(z)<\infty\), and fix it otherwise. Its Fourier-compatible extension in [36, pp.~19--20] preserves every rational position window and every conditional modular test there. Modulo four it fixes the two basis vectors but sends their sum to \((-1,1)\). This violates linearity on a positive-measure set, excluding (8).
+
+\panel{For (8), simultaneous scalar multiplication commutes with the point action. Hence on the records
+\[
+               U D_q=D_q U,\qquad U D_q P U^*=D_qP
+                              \quad(q\in\Q^\times).
+\]
+These are the actual transport arrows of [36, p.~20]. In the nonlinear example the pairing of \((1,0),(1,1)\) changes from \(1\) to \(-1\bmod4\), obstructing the arrow at \(1/4\) even up to a source phase.}
+
+This conclusion concerns the physical arrows. The auxiliary implementation of a represented shift \(\mathsf D_q=D_q\otimes\lambda_q\) contains another factor. Under page 17 one can bound the freedom in that factor. For simultaneous \(q\), the operator \(\mathsf W\mathsf D_q\mathsf W^*\mathsf D_q^*\) lies in \(\NN\) and acts on labels alone, so is scalar by page 19. These scalars form a character, real-valued since \(\jhat\) inverts simultaneous dilation and commutes with \(\mathsf W\). We make no claim that every character occurs.
+
+\newpage
+\heading{22}{The arithmetic conditioning consequence}{MODULAR TIME AND COMPARISON}
+For \(s\ge2\), averaging over the finite frame group \(\GL_s(F)\) retains precisely the functions of the real vector and the finite content [32, p.~4]. Hence (8) preserves the invariant position algebra
+\[
+                    \Rad=L^\infty(\R^s)\bt L^\infty(c(x)).
+\]
+The finite sign and permutation matrix belongs to the frame group. Removing the output permutation of real variables leaves the action on \(\Rad\) pointwise trivial. This is stronger than asking only that the tilted arithmetic weights generate flows preserving the position algebra.
+
+\subh{The paired experiment}
+For an invariant event \(B\) and a reference probability \(q_B\), let
+\[
+       A_B=U^*M_{\one_B}U,\qquad
+       L_B=I+\tfrac12(A_B+q_B I).
+\]
+Here \(A_B\) is multiplication by an event with permuted real variables. The faithful weight with density \(L_B\) relative to ordinary operator trace has modular flow \(T\mapsto L_B^{it}T L_B^{-it}\). Its restriction to position is the identity for \emph{all} \(t\). In particular \(t=\pi/\log2\) in [36, p.~4] works for every reference. Input position probabilities suffice for the averaged experiment. Pointwise this follows already from the modulus squared of the ordinary pullback in (8).
+
+\subh{Arithmetic precision}
+Each finite congruence lattice \(mF^s\) and each rational dilate is preserved. On integral residues the transformation is a product over primes, with one common signed permutation matrix. Every local map and inverse permutes cells, so it preserves the Haar cell probabilities and the original probability rings. Rational dilation adds zero Lipschitz slope since the action already preserves differences up to the same permutation and signs. No asymptotic loss is present. On the rational grids of [35, p.~10] the paired readout has zero additional comparison rate under that note's choice of sites.
+
+\panel{The input doing the extra work is exact invariance of the specified calibrated energy on the records. We have not derived that requirement from price monotonicity, the trace or the modular state. The hypotheses of page 17 without energy already imply position measurability and the orthogonal description on page 20.}
+
+\newpage
+\heading{24}{Checks and sources}{REPRODUCING THE EXAMPLES}
+Open \texttt{symmetry.html} locally to compare field actions, inspect the denominator at different scales, and move the packet on page 21. From this directory run
+\begin{verbatim}
+python3 symmetry.py group 2
+python3 symmetry.py level 3 5 2
+python3 symmetry.py centers 12
+python3 symmetry.py packet
+python3 check_symmetry.py
+\end{verbatim}
+The calculator uses standard Python 3.10 or later. The check script also uses NumPy. It verifies finite group actions, exact denominators, the count of ground labels in selected windows, a finite matrix instance of the heat identity and polar unitary, and the conditional exchange. In the finite toy calculation every infinitesimal generator is bounded. It cannot prove the short-time converse on page 10.
+
+\panel{This is a research argument for the explicit operator of [6]. The computations check finite consequences. They do not establish the infinite-dimensional classification, and the proof has not been independently peer reviewed.}
+
+\subh{Sources in this series}
+{\small
+\textbf{[5--6]} \emph{An explicit self-dual spectrum}, pp.~14--16, and \emph{Orientation from the rational diagonal}, pp.~4--13. The metric blocks, eight symmetry copies, seed embedding, calibrated levels and signed index.
+
+\textbf{[10]} \emph{Can the representation count the states?}, pp.~4--6. Ground projections measured through position windows. Equation (7) uses shrinking finite balls and no real cutoff.
+
+\textbf{[20]} \emph{The trace, the state and ATG distance}, pp.~12--17. The separate coefficient factor and the class height.
+
+\textbf{[31--32]} \emph{Fourier duality and common translations}, pp.~10--13, and \emph{Rational windows without dilation arrows}, pp.~2--7 and 19--21. Shell normalizers with multiplicity, modular support projections and finite orthogonal maps.
+
+\textbf{[35--36]} \emph{Modular sufficiency and paired measurements}, pp.~10--14, and \emph{Ambient clocks and arithmetic conditioning}, pp.~2--8, 12--15 and 19--21. Tilted weights, the real cuts, the class band and the nonlinear extension.}
+\end{document}
