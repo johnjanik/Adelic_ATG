@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Do independent records fix the tensor sites?},pdfsubject={Relative independence, shared labels and the arithmetic cost of forgetting a pointer}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}TENSOR SITES \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Do independent records fix the tensor sites?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\bto}{\bar\otimes}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\renewcommand{\AA}{\mathcal A}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\op}{\operatorname}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\pp}{P_{\rm ptr}}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bal}{\mathsf{B}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\ellg}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\suppop}{\operatorname{supp}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Zp}{\mathcal Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\jmat}{\mathbf 1\mathbf 1^*}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\var}{\mathcal V}
+\newcommand{\loss}{\mathcal L}
+\heading{01}{Do independent records fix the tensor sites?}{NOTE 50 \quad / \quad ADELIC ATG}
+Two independently prepared records use one arithmetic pointer at the same prime. Do their independent inputs force the reduced operation to be a product of two local tensor maps?
+
+\panel{\topic{Answer}The named records give a canonical cut and an exchange test. When both can read one pointer, their enlarged observable algebras overlap. The geometry gives independence conditional on the pointer. It leaves open which shared resources enter the ATG comparison.}
+
+\subh{Three bits change the comparison}
+In the eight-word example of [49] the same pair operation has the following costs on the two separated data sites. A bit here is a base-two logarithm of extra direct copies per trial in arithmetic tensor comparison.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Supply and demand on the opposite graph & Extra bits\\
+\midrule
+Two data tables alone, produce the averaged answer & \(3\)\\
+Also supply the same eight-valued label at both sites & \(0\)\\
+Keep that label on the output, allowing correlation & \(0\)\\
+Require it back independent of the averaged answer & \(3\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+This calculation grants separate tensor sites throughout. The resource shared across the cut accounts exactly for the rank increase.
+
+\subh{A test using the arithmetic state}
+Two identical preparations followed by simultaneous modular averaging give a single faithful state. The loss of its relative entropy is precisely the mutual information acquired by the readable pointer about the two-record output. At nonzero one-step mean, zero loss forces opposite steps to cancel. The reference state alone has zero loss even in the counterexample.
+
+{\small\color{teal}Pages 2--5 identify the algebras and the two swaps. Pages 6--11 compute the costs and distinguish the balanced and full tests. Pages 12--17 give the entropy criterion, its scope and finite examples. Page 18 summarizes the result.}
+
+\newpage
+\heading{02}{What independence gives before the interaction}{ONE RECORD, TWO ARMS AND ONE PRIME}
+Let \(L_j=\op{lcm}(1,\ldots,j)\), \(\F=\prod_\ell\Z_\ell\). Use the window of [19, 20] in the rational adèles \(\A\),
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\lfloor e^u\rfloor}\F\},\qquad
+ R=e(L^\infty(\A)\rtimes\Q^\times)e,\qquad e=\one_W .
+\]
+The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient against normalized \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\), respectively. Set \(w_q=eU_q e\) for dilation by \(q\in\Q_{>0}\).
+
+One record is the stationary pair algebra \(\M\) generated by positions \(\D=L^\infty(W^2)\) and \(W_q=w_q\otimes w_{1/q}\). Its readout state \(\om=(\psi\otimes\tau)|_\M\) satisfies \(\sigma_t^\om(W_q)=q^{-it}W_q\). Fix \(p\), put \(V=W_p\) and take two complete records in
+\[
+        \mathcal N=\M\bto\M,\qquad \rho=\om\otimes\om,\qquad
+        \bal=V^*\otimes V .
+\]
+Results for one prime work also in \(W^*(\D,V)\) on each record. The opposite arrow \(\bal\) is fixed by simultaneous modular time.
+
+\panel{\topic{A canonical separation}The named data algebras \(\M\otimes1\) and \(1\otimes\M\) commute, intersect in scalars and generate \(\mathcal N\). Their state is a product. On two independent copies of this experiment one may exchange just the first data records. The half-sum of this flip and the identity is a normal state-preserving conditional expectation.}
+
+This exchanges entire records, including the real coordinates. It preserves the product clocks and works on the moving arrows. Partial prime exchanges of the scalar finite labels have different extension conditions [23, 43].
+
+\subh{What the finite ring actually detects}
+At precision \(k\) put \(S=\Z/p^k\Z\). A pair of normalized scalar slots has ring \(S^2\). The two primitive idempotents are \((1,0),(0,1)\) since \(S\) is local. They recover the two slots up to permutation. At the same prime both are under the \emph{same} prime projection. Adding a third scalar slot for a pointer gives three primitive idempotents. It creates no second independent copy of the pointer. For multi-arm records, which slots constitute the same record is specified by the marked pair structure.
+
+\topic{A question about operations}The expectation exists before a preparation is chosen. A further statement would say that the tensor square of every admissible preparation intertwines it. On finite coordinate spaces that statement forces factorization by the mixed-minor test of [22]. We examine which operation actually intertwines it.
+
+\newpage
+\heading{03}{The laboratories have a common algebra}{INDEPENDENCE CONDITIONAL ON THE POINTER}
+Let \(\Zp=L^\infty(T,\pi)\) be the readable pointer positions. For the arithmetic pointer these are \(R_\psi=L^\infty(W)\) with the law of \(\psi\). The centralizer is diagonal because every moving coefficient of label \(q\ne1\) has modular factor \(q^{-it}\). We use this commuting record, without demanding a copy of the whole type \(\mathrm{II}_1\) factor.
+
+In \(\mathcal N\bto\Zp\) take the two algebras of available observables
+\[
+  \mathcal A=\M\otimes1\bto\Zp,\qquad
+  \mathcal C=1\otimes\M\bto\Zp,\qquad
+  E_{\Zp}=\om\bto\om\bto\id .
+\]
+The last map integrates the two data records, keeping the pointer.
+
+\panel{\topic{Proposition 1}The algebras commute and intersect in \(\Zp\). For \(X\in\mathcal A,\ Y\in\mathcal C\),
+\[
+         E_{\Zp}(XY)=E_{\Zp}(X)E_{\Zp}(Y).
+\]
+Their joint algebra is the direct integral over \(t\) of the spatial products of the two data algebras. Scalar product independence on the two enlarged algebras holds exactly when the common probability algebra is trivial.}
+
+\topic{Proof}In each fiber the two data algebras intersect in scalars, and their state factors. Measurable scalar sections give the intersection. For a common event \(P\), scalar independence would give \(\pi(P)=\pi(P)^2\). Conversely a trivial \(\Zp\) leaves the ordinary product. \markend
+
+\subh{Which flip still exists?}
+Take two trials with independent pointers \(t,u\). Swapping the whole first laboratory and leaving the second laboratory fixed would send the first trial's common \(P\) to the second trial's \(P\) and simultaneously fix it. These disagree with probability \(2\pi(P)(1-\pi(P))\). No such automorphism exists for a nontrivial shared record.
+
+For two trials conditioned on a common \(t\), the fiberwise flip does exist. It respects the product of the conditional operations. For a diffuse pointer this is a direct integral of conditional products, with no conditioning on a positive-probability coincidence of two independent draws.
+
+\topic{If sites must have disjoint access}Suppose each readable variable belongs to one site, and each laboratory must use variables at its own site alone. Both sites would have to contain the pointer. With a nontrivial common event, these rules force the laboratories into one site. Separate data sites can instead receive correlated readings. Page 6 computes their supply.
+
+\newpage
+\heading{04}{Two repetitions that need different tests}{EXCHANGE BEFORE AND AFTER FORGETTING THE POINTER}
+Use the shared experiment of [48, 49]. At pointer position \(t\), the inverse data action \(\theta_t\) fixes positions and multiplies the step \(V\) by a unit phase \(c(x,t)\) at its forward endpoint \(x\). It is a state-preserving automorphism. We take the same action on each record and write
+\[
+ \Phi_n(X)=\int\theta_t^{\bto n}(X)\dd\pi(t),\qquad
+ G(x,y)=\int\overline{c(x,t)}c(y,t)\dd\pi(t).
+\]
+Assume \(\int c(x,t)\dd\pi(t)=m\) independent of \(x\). The two forward endpoints in \(\bal\) have law \(\lambda\otimes\lambda\), with \(\lambda(f)=\om(VV^*f)/\om(VV^*)\). Indeed \(\om(V^*fV)=p\,\om(VV^*f)\). The multiplier of \(\Phi_2\) on \(\bal\) is \(G\).
+
+\subh{One pointer at all four positions}
+The average \(\Phi_4\) commutes with every permutation of four records, including exchanging the two backward steps in \(\bal\otimes\bal\). Before integration the four phases are just scalar factors with the same \(t\).
+
+\panel{\topic{Proposition 2}With independent pointers for the two pairs, the operation is \(\Phi_2\bto\Phi_2\). Its output on \(\bal\otimes\bal\) is invariant under exchanging the backward records exactly when
+\[
+ G(x,y)G(x',y')=G(x',y)G(x,y')\quad\text{almost everywhere}.       \tag{1}
+\]
+This means the Gram kernel \(G\) has rank one.}
+
+\topic{Proof}The input is fixed by the exchange. The outputs before and after exchange have the multipliers in (1). A nonzero kernel with these identities factors by fixing one nonzero entry via Fubini. Conversely a product satisfies (1). The integral operator is nonzero since it is the Gram operator of unit vectors, of trace one, as on page 12. \markend
+
+Thus a consistent family \(\Phi_n\) can pass all its permutation tests and fail (1). The independent repetition of a two-record experiment and the four-record extension of that experiment need not be the same map.
+
+Even the reduced \(\Phi_2\) commutes with each one-record expectation that integrates out the other data record, since every \(\theta_t\) preserves \(\om\). Thus keeping these inclusions, expectations and marginals does not imply the independent exchange test on the reduced operation.
+
+\newpage
+\heading{05}{A witness on the original arithmetic records}{THE EIGHT-WORD CONTROL OF NOTE 49}
+At two put \(j=v_2(y_{1,2})\) on the first arm of a record, and form
+\[
+ U=\operatorname{un}_2(y_{1,2})\operatorname{un}_2(y_{2,2}),\qquad
+ \operatorname{un}_2(y)=2^{-v_2(y)}y,\qquad i=(U-1)/2\bmod 8 .
+\]
+Zero coordinates are null. Reciprocal dilation by \(q,1/q\) leaves \(U\) fixed and adds \(v_2(q)\) to \(j\). At prescribed valuations the unit directions are independent Haar. Domain tests use divisibility and depths only, so \(i\) is uniform even on the arrow range. The three unit digits are finite tests at a fixed valuation.
+
+Read an independent uniform word \(t\in\{0,\ldots,7\}\) from the pointer unit in the same way. Put \(z_i(t)=1-2\one_{\{i=t\}}\). Conjugate by multiplication by \(z_i(t)^j\) and use the product of these signs on any number of records. This defines an involution in the original product algebra. It fixes all positions, preserves the trace and arithmetic state and commutes with each modular group. It preserves graph supports and all compressed product identities.
+
+\panel{\topic{Theorem 3}The one-step mean is \(m=3/4\). The opposite-step table is
+\[
+       G_{ij}=\tfrac18\sum_t z_i(t)z_j(t),\qquad
+       G=\tfrac12 I_8+\tfrac12\jmat,\qquad \rk G=8.
+\]
+The four-record operation with one pointer passes the exchange. The independent repetition of the pair fails it on positive-measure cells.}
+
+\topic{Proof}Distinct rows disagree at two words. The eigenvalues of \(G\) are \(9/2\) once and \(1/2\) seven times. In (1) take \(x=y=i,\ x'=y'=j,\ i\ne j\), as class labels. The products are \(1\) and \(1/4\). The half-sum expectation changes the first value by \(3/8\). With the same \(t\) for both trials the products are identically one on these cells, even after exchange. \markend
+
+\topic{What the data retain}The unconditional mean of \(G\) is \(9/16\). The reduced one-record identity weight is \(7/8\), yet every pointer word fails on some class. At the prime site containing all those indices the reversible sign and its inverse have zero entry height.
+
+For comparison use the sign \(z_0(t)\) on \emph{every} class. The one-record channel stays identical at every rational mark, since odd powers still have mean \(3/4\) and even powers are one. Now \(G=\jmat\). Even the full one-record channel and the same physical pointer leave both outcomes possible.
+
+\newpage
+\heading{06}{The pointer is part of the supply}{A SHARED LABEL IS A DIAGONAL TENSOR}
+The two experiments compared on page 5 have different inputs to their local operations. Letters A and B below denote whole data records. The lines indicate which pointer value controls each record.
+
+\begin{center}
+\includegraphics[width=.985\linewidth]{exchange.pdf}
+\end{center}
+
+For a finite pointer with \(s\) positive probabilities \(\pi_t\), supply its readable label to each of two separated sites. The joint probability array is
+\[
+     \Delta_\pi=\sum_{t=1}^s\pi_t\,e_t\otimes e_t,\qquad
+     \rk\Delta_\pi=s .
+\]
+This describes the joint law of two readings of one classical variable. It does not duplicate a noncommuting pointer observable. The label is independent of the original data.
+
+\panel{\topic{An exact local restriction}At left send \(e_t\) to \((\overline{c_i(t)})_i\). At right send it to \((c_j(t))_j\). Applied to \(\Delta_\pi\), the two local maps give \(G\). For an arbitrary data table \(X\), use the local diagonal maps on the data controlled by these labels. Summing over \(t\) yields \(G\odot X\), the entrywise product.}
+
+For the example on page 5 all maps just described have entries \(0,1,-1\). Even the full answer on separated sites is a local restriction once the correct supply is included. Preparing \(\Delta_\pi\) from two independent local words would itself require a shared resource.
+
+\topic{Three-site distinction}A third independent pointer vector leaves rank one across every cut. Page 9 treats the retained label explicitly.
+
+In the placed-tensor language of \emph{Arithmetic Tensor Geometry}, Sections 6--7, a uniform \(\Delta_\pi\) is a rescaled wire. Its weighted length at separation \(d\) is \(d\log_2 s\). The two records can share a prime without their labels being identified. No positive separation \(d\) is inferred from the prime alone.
+
+\newpage
+\heading{07}{The exact price on two separated sites}{DIRECT COPIES, LINEAR HEIGHT AND BOTH ATG ERRORS}
+For the next three pages use fixed nonzero matrices over the rationals. In the strict dyadic version take dyadic targets and supplies. A rational local restriction can be rounded because the inputs are fixed and all tensor dimensions are at most exponential [22, 33].
+
+Write \(C(X\mid Y)\) for the infimum extra rate in bits per trial. For every integer accuracy \(c>0\) and slack \(\epsilon>0\), at large \(n\) allow at most \(2^{(C+\epsilon)n}\) direct copies of \(Y^{\otimes n}\). Direct copies form a block diagonal sum, with the same copy index at the two sites. One dyadic linear map of entry height \(O_{c,\epsilon,X,Y}(n)\) acts at each site. The two-site output \(P_n\) must satisfy
+\[
+      X^{\otimes n}=P_n+2^{cn}Z_n+L_n,\quad Z_n\text{ integral},
+      \qquad |(L_n)_{ij}|\le 2^{-cn}.                              \tag{2}
+\]
+Entry height bounds both log magnitude and log denominator. Cost zero is the original asymptotic comparison. Positive rates quantify the direct copies it would need.
+
+\panel{\topic{Proposition 4 [33, 34]}If \(r=\rk X\) and \(s=\rk Y\), then
+\[
+                  C(X\mid Y)=\big[\log_2(r/s)\big]_+ .            \tag{3}
+\]
+In particular the cost of \(G\) from the product table \(\jmat\) is \(\log_2\rk G\). From a common label \(\Delta_\pi\) the extra cost is zero whenever \(s\ge\rk G\).}
+
+\subh{Upper bound}
+By fixed rational row and column maps, \(Y\) supplies \(I_s\) and \(I_r\) supplies \(X\). At power \(n\) take \(\lceil r^n/s^n\rceil\) copies of \(I_{s^n}\), select \(r^n\) matching coordinates and apply the target maps. All matrices have entries of size at most \(2^{O(n)}\). Rounding the two final site maps to \(Kn\) binary places changes each output entry by at most \(2^{O(n)-Kn}\), since each sum has at most exponentially many terms. Take \(K\) large for the requested \(c\).
+
+For the same overhead one can implement \(X\odot F\) on an arbitrary input table \(F\) using a rank decomposition of \(X\), each term acting as two diagonal maps. Applied to fixed dyadic probes, rounding works as above. The all-ones probe already gives the lower bound. The local maps here are linear restrictions. Their optimal cost need not be achievable by positive or reversible maps alone.
+
+\newpage
+\heading{08}{Why large divisible errors cannot pay the cost}{A DETERMINANT ARGUMENT FOR THE LOWER BOUND}
+Choose fixed integer matrices \(A,B\) with \(AXB=h I_r\), \(h\) a positive integer. They exist by rational elimination and clearing denominators. Apply \(A^{\otimes n}\) and \(B^{\otimes n}\) to (2) with \(d=r^n\) and denote the transformed terms by primes. We obtain
+\[
+            H_n=h^n I_d-2^{cn} Z'_n=P'_n+L'_n .
+\]
+Choose \(c\) once, large enough that \(cn>n v_2(h)\) and \(\norm{L'_n}_{\rm op}\le2^{-n}\). This is possible because the dimension and the fixed transformation norms are only exponential in \(n\).
+
+\panel{\topic{Two constraints on one determinant}Divide \(H_n\) by \(2^{n v_2(h)}\). The resulting matrix is integral and is the identity modulo two. Thus \(H_n\) is nonsingular and \(|\det H_n|\ge1\). If the approximation uses \(D_n\) direct copies, \(\rk P'_n\le D_n s^n\).}
+
+For an exponential copy budget, the linear map heights give \(\norm{H_n}_{\rm op}\le 2^{bn}\) for some fixed \(b>0\) at the chosen accuracy. Put \(l=\min(d,D_n s^n)\). All but at most \(l\) singular values are at most \(2^{-n}\), since deleting \(L'_n\) leaves rank at most \(l\). Hence
+\[
+  1\le |\det H_n|\le 2^{bn l-n(d-l)},\qquad
+        D_n s^n\ge \frac{r^n}{b+1} .
+\]
+Taking rates proves (3). The height constant may depend on \(c\). The argument fixes \(c\) before bounding \(b\). \markend
+
+\subh{The eight-word test}
+On separated sites, \(D_n\ge8^n/(b+1)\) from the product data. With an eight-word common label per trial, the supply already has rank \(8^n\). Page 6 realizes the desired map exactly with one copy at each power. Charging for preparation of that label from product data costs three bits per trial by this same proof.
+
+These are rates of linear restriction. They do not measure heat, Shannon entropy, circuit complexity or a probability of success.
+
+\newpage
+\heading{09}{Keeping a pointer and returning it independently}{THE OUTPUT SPECIFICATION CHANGES THE RANK}
+Take a finite rational sign model. Write \(c_t=(c_i(t))_i\), \(F_t=\overline{c_t}c_t^\top\), and \(G=\sum_t\pi_t F_t\) of rank \(r\). On a product data input of ones, consider two different outputs with the label retained at both sites,
+\[
+    Z=\sum_t\pi_t(e_t e_t^\top)\otimes F_t,
+    \qquad Z_{\rm ind}=\Delta_\pi\otimes G.                         \tag{4}
+\]
+The first gives the phase product conditional on the actual pointer. The second gives the same averaged product at each label. Erasing both label coordinates gives \(G\) in either case.
+
+\panel{\topic{Theorem 5}The ranks are \(s\) and \(sr\). From the supplied shared label \(\Delta_\pi\) the respective extra costs are zero and \(\log_2 r\). The same latter cost holds if any fixed nonzero rational bipartite tensor is supplied per trial and must be returned as a tensor factor of the answer.}
+
+\topic{Proof}In the first case the nonzero blocks have rank one. The controlled local maps of page 6 retain each \(e_t\) and are reversible on their label blocks for signs. In the second case ranks multiply. Apply (3), cancelling the rank of the fixed tensor on both sides in the independent-return case. \markend
+
+Array (4) concerns marked coefficients, which may be signed. On physical positions the pointer law remains \(\pi\) under the device. Page 14 gives a state test for correlations remaining after the interaction.
+
+\subh{A genuine third site}
+For the eight classes, keep a single output pointer index in the order-three tensor
+\[
+                 Z'_{ijt}=\tfrac18 z_i(t)z_j(t).
+\]
+Its flattening across \(i\) has rank eight, since fixing \(j\) gives an invertible signed column scaling of \((z_i(t))_{i,t}=\jmat-2I_8\). Hence three independent product inputs cost at least three bits per trial by grouping the other two sites. The eight terms displayed by \(t\) achieve this bound. Equivalently a diagonal supply \(\sum_t e_t\otimes e_t\otimes e_t/8\) achieves it with no extra copies. The arithmetic record, its accessibility and the linear supply have distinct roles.
+
+\newpage
+\heading{10}{One draw for the batch or one per trial?}{POINTER REUSE DOES NOT SUPPLY A TENSOR POWER}
+One trial uses two records and one readable pointer. To compare \(n\) independent repetitions, the required averaged answer is \(G^{\otimes n}\). Using only one pointer draw throughout gives another array,
+\[
+      B_n=\sum_t\pi_t F_t^{\otimes n},\qquad
+      \rk B_n\le s,\qquad \rk G^{\otimes n}=r^n.
+\]
+Both have the same one-trial averages when the unused trials are idle. In the eight-word example one draw suffices for \(B_n\). It cannot supply \(G^{\otimes n}\) at zero extra rate.
+
+\panel{\topic{Proposition 6}Suppose \(b_n=O(n)\) independent common labels are supplied for \(n\) trials, with \(b_n/n\to\alpha\). The optimal extra linear ATG rate for \(G^{\otimes n}\) is
+\[
+                 \big[\log_2 r-\alpha\log_2 s\big]_+ .              \tag{5}
+\]
+This statement compares sequences. The case \(b_n=n\) is the comparison of fixed tensors.}
+
+\topic{Proof}The supply has rank \(s^{b_n}\). Select the \(r^n\) required directions from \(\lceil r^n/s^{b_n}\rceil\) copies as on page 7. The maps have the same bounds since \(b_n=O(n)\). Page 8 gives the reverse bound \(D_n s^{b_n}\ge r^n/(b+1)\) with a constant \(b\) independent of \(n\). \markend
+
+\subh{How many words can one pointer supply?}
+A single diffuse arithmetic pointer can supply \(n\) independent words. Use \(3n\) successive fair unit digits at two and give both sites access to the same disjoint triples. This realizes \(b_n=n\) on one geometric pointer. Reading the \emph{same} three digits in every trial realizes just \(b_n=1\). More generally, access to only \(k_n=O(n)\) shared fair digits supplies rank \(2^{k_n}\). The argument above requires \(\liminf k_n/n\ge 3\) for zero extra rate in the eight-class test. These counts concern the accessible unit digits after removing the valuation.
+
+\subh{A direct measurement of memory}
+For a given pair of position classes \(i,j\), let \(f_t=\overline{c_i(t)}c_j(t)\). Compare one trial and its conjugate at the same class labels. With a reused pointer the mean product is \(\EE|f_t|^2=1\). With independent draws it is \(|G_{ij}|^2\). At distinct classes in the example the difference is \(3/4\).
+
+The rank in (5) measures the linear resource available to arbitrary local maps. The formula does not claim that a fixed physical circuit with a constrained schedule of resets realizes every such map. The actual repeated and reset experiments above require only their stated controls.
+
+\newpage
+\heading{11}{Which data are being separated?}{A BALANCED GRAPH AND A TABLE WITH IDLE ARROWS}
+On the opposite graph the input labels at each site are the positions of one specified step. The all-ones input produces \(G\). Product comparison at zero extra cost for this input is equivalent to \(\rk G=1\) in the finite rational case. If every row of \(c\) has the same nonzero mean, proportional unit rows must coincide. Then \(G=\jmat\) and opposite steps cancel [49].
+
+\panel{\topic{Proposition 7}Include an idle label at each site and permit all four orientation choices, idle or moving on the prescribed side. The multiplier table is the Gram matrix
+\[
+        \widehat G=\begin{pmatrix}
+                  1&m\mathbf1^\top\\
+                  \overline m\mathbf1&G
+                    \end{pmatrix}.
+\]
+Its rank is one exactly when \(|m|=1\). In particular, even a common noisy phase that cancels on every balanced pair fails this larger unassisted product test.}
+
+\topic{Proof}The extra vector is the constant pointer function one. A principal minor containing it and a step is \(1-|m|^2\). When it vanishes, a unit phase of mean \(m\) must equal \(m\) almost surely. \markend
+
+This test allows single moving steps of nonzero net modular frequency. Those entries are absent on the neutral algebra. Merely adding the idle-idle entry to the balanced graph would not give this rectangular product test.
+
+\subh{Zero one-step mean is exceptional}
+Take a fair pointer sign \(Z\) and two equal orbit classes at two with deterministic signs \(a_1=1,\ a_2=-1\). Use the phase \(a_iZ\) in the control on page 5. Now \(m=0\), \(G_{ij}=a_i a_j\) has rank one and opposite steps fail to cancel across the classes. In every neutral product the common sign disappears. The remaining action is a product of deterministic local signs.
+
+\topic{Consequence}The choice of sites alone does not select the desired theorem. The balanced test with nonzero mean permits common noise. Requiring the full unassisted table to factor would exclude that noise as well.
+
+\newpage
+\heading{12}{A scalar test for rank one}{THE DIFFERENCE BETWEEN REUSING AND RESETTING}
+Work on the forward endpoint space of page 4. The operator \(A:L^2(\lambda)\to L^2(\pi)\) and its Gram operator are
+\[
+ Af(t)=\int c(x,t)f(x)\dd\lambda(x),\qquad T=A^*A .
+\]
+The squared Hilbert--Schmidt norm of \(A\) is one. Thus \(T\) is a positive trace-class operator of trace one, with integral kernel \(G\). Define
+\[
+ J=\la\one,T\one\ra,\qquad
+ \var=1-\Tr(T^2)=\iint (1-|G(x,y)|^2)\dd\lambda(x)\dd\lambda(y).
+\]
+Here \(J\) is the shared response of [49]. The integrand in \(\var\) is the pointer variance of \(\overline{c(x,t)}c(y,t)\). It is the difference measured on page 10. On a diffuse space the integral uses the same endpoint variables in both factors. One can compute it from squared cell averages on refining finite partitions by \(L^2\) convergence.
+
+\panel{\topic{Theorem 8}Exchange in (1) holds exactly when \(\var=0\). For constant one-step mean \(m\),
+\[
+           2|m|^2(1-J)\ \le\ \var\ \le\ 1-J^2.                  \tag{6}
+\]
+If \(m\ne0\), zero variance is equivalent to exact cancellation on \(\bal\) and to a common phase \(c(x,t)=U(t)\) almost everywhere.}
+
+\topic{Proof}The nonnegative eigenvalues of \(T\) sum to one. Their squares sum to one precisely at rank one. The centered vectors \(c(x,\cdot)-m\) have squared norm \(1-|m|^2\), so \(|G-|m|^2|\le1-|m|^2\). Squaring and integrating yields the first inequality. Cauchy--Schwarz gives the second. Finally \(1-J\) is the mean squared deviation of \(c(x,t)\) from its endpoint average at \(t\). It vanishes exactly for a common phase, which gives \(G=1\). \markend
+
+For eight words the eigenvalues of \(T\) are \(9/16\) once and \(1/16\) seven times. Thus \(\var=21/32\). The squared \(L^2\) change under the half-sum exchange on page 4 is \(\tfrac12[(\Tr T^2)^2-\Tr(T^4)]=147/16384\), by expanding the square of the difference in (1) and dividing by four.
+
+\newpage
+\heading{13}{Two identical independent preparations}{A FAITHFUL PROBE FROM THE MARKED STEP}
+The product reference \(\rho\) cannot witness the failure. It is fixed for every \(t\). Instead perturb each copy of \(\om\) in the same marked direction. Write \(\tr=(\tau\otimes\tau)|_\M\) and let \(d\) be the positive density of \(\om\) for this finite trace. For \(0<\delta<1/2\) take
+\[
+ h=1+\delta(V+V^*),\qquad
+ \eta_h(X)=\tr(d^{1/2}h d^{1/2}X).
+\]
+This is faithful and normal since \(1-2\delta\le h\le 1+2\delta\) and \(\om\) is faithful. It is normalized since \(\om(V)=0\). The square roots need only belong to the trace \(L^2\) space.
+
+\subh{Average the simultaneous clock}
+Let \(E_0\) project onto the centralizer of \(\rho\) by averaging the simultaneous modular action. Concretely, characters of the discrete group \(\Q_{>0}\) multiply each \(W_q\) by its character value on both records. Their compact Haar average keeps exactly the terms of total label one, as does modular time. This gives a normal \(\rho\)-preserving conditional expectation.
+
+\panel{\topic{Lemma 9}The stationary state \(\xi=(\eta_h\otimes\eta_h)\circ E_0\) has both marginals \(\om\) and satisfies
+\[
+ \xi(X)=\rho(HX),\qquad H=1+\delta^2(\bal+\bal^*),\qquad
+             1-b\le H\le 1+b,\qquad b=2\delta^2 .
+\]}
+
+\topic{Proof}The characters preserve trace and the arithmetic state, hence fix \(d\). Averaging \(h\otimes h\) between the two copies of \((d\otimes d)^{1/2}\) leaves just \(H\). It commutes with \(d\otimes d\) by modular invariance. This gives the formula by trace cyclicity, or by first truncating the density. The two moving terms vanish on either marginal. \markend
+
+\topic{What has been prepared}Independence holds before averaging. The averaged state has a deliberately retained neutral correlation. The device commutes with \(E_0\), so the same statistics on stationary observables are available with the original independent inputs. Put \(\nu=\rho(\bal^*\bal)=\rho(\bal\bal^*)>0\). The equality uses the centralizer.
+
+\newpage
+\heading{14}{What the forgotten pointer learned}{AN ENTROPY CRITERION ON THE STATIONARY DATA}
+Write \(\xi_t=\xi\circ\theta_t^{\bto2}\), \(\bar\xi=\int \xi_t\dd\pi(t)\). Their densities relative to \(\rho\) are \(H_t=(\theta_t^{\bto2})^{-1}(H)\) and \(\bar H=\int H_t\dd\pi(t)\), in the same centralizer. Use natural logarithms.
+
+\panel{\topic{Theorem 10}The relative entropy lost on the probe is
+\[
+ \loss_\delta=\Ent(\xi\Vert\rho)-\Ent(\bar\xi\Vert\rho)
+             =\int\Ent(\xi_t\Vert\bar\xi)\dd\pi(t).
+\]
+It is the mutual information between the data and the retained classical pointer. It obeys
+\[
+ \frac{\delta^4\nu}{1+b}\var \ \le\ \loss_\delta\
+                        \le\ \frac{\delta^4\nu}{1-b}\var .         \tag{7}
+\]
+Thus one such probe detects every failure of (1). For \(m\ne0\), lossless forgetting is equivalent to cancellation.}
+
+\topic{Proof}For densities \(K,L\) in these bounds in the centralizer, relative entropy is \(\rho(K(\log K-\log L))\). Indeed the two trace densities are \((d\otimes d)K,(d\otimes d)L\), and the common logarithm cancels on spectral truncations of \(d\otimes d\). For \(f(u)=u\log u\), the loss is \(\int\rho(f(H_t))\dd\pi-\rho(f(\bar H))\) by invariance. Integrate the term with \(\log\bar H\) to get the displayed identity. On the direct integral this is precisely entropy relative to the product of the two marginals.
+
+The restriction of \(\rho\) to the centralizer is tracial. There the trace Jensen gap for \(f\) lies between \(1/(2(1+b))\) and \(1/(2(1-b))\) times \(\int\rho((H_t-\bar H)^2)\dd\pi\). Indeed subtract the lower quadratic from \(f\), or subtract \(f\) from the upper quadratic. Both functions are convex by \(f''(u)=1/u\). Apply the scalar tangent inequality to spectral values of \(H_t,\bar H\) with weights \(\rho(P_iQ_j)\ge0\) for their spectral projections, then pass from step approximations to the limit. The averaged linear term is zero.
+
+The two opposite labels are orthogonal in \(L^2(\rho)\). On \(\bal\) the difference in coefficients is \(\delta^2\) times the conjugate of \(\overline{c(x,t)}c(y,t)-G(x,y)\). Its squared norm integrated over the pointer is \(\delta^4\nu\var\) by page 4. The adjoint gives the same contribution. This proves (7). \markend
+
+\newpage
+\heading{15}{One probe for all rational marks}{THE REMAINING FREEDOM IS A COMMON CHARACTER}
+Suppose one measurable family \(\theta_t\) acts on the full record \(\M\), fixes positions, preserves \(\om\), and multiplies every \(W_q\) by an endpoint phase \(c_q(x,t)\). No constant-mean hypothesis is needed yet. Use the coefficients of [46] on these stationary records. For reduced \(q=A/B>1\), set
+\[
+ a_q=\frac1{4A^3},\qquad h=1+\sum_{q>1}a_q(W_q+W_q^*).
+\]
+Since \(2\sum a_q\le\frac12\sum_{A\ge2} A^{-2}<1/2\), the series converges in norm and \(h\) is strictly positive. Apply page 13 to this \(h\). The density after averaging is
+\[
+ H=1+\sum_{q>1} a_q^2(\bal_q+\bal_q^*),\quad
+ \bal_q=W_q^*\otimes W_q,\qquad b=2\sum_{q>1}a_q^2.
+\]
+Only inverse labels survive. Distinct ordered pairs of labels are orthogonal, including after multiplication by positions. Hence (7) holds with \(\delta^4\nu\var\) replaced by \(\sum_{q>1}a_q^4\nu_q\var_q\), using the respective endpoint laws and \(\nu_q=\rho(\bal_q^*\bal_q)>0\).
+
+\panel{\topic{Theorem 11}This single faithful probe loses zero relative entropy exactly when, up to null sets, there are one fixed action \(\theta_{t_0}\) and a measurable family of characters \(\chi_t:\Q_{>0}\to\T\) such that
+\[
+             \theta_t(W_q)=\chi_t(q)\theta_{t_0}(W_q)
+                      \quad\text{for all }q .
+\]
+The conditional actions then agree on every stationary data product, for any finite number of records.}
+
+\topic{Proof}Zero loss gives \(\var_q=0\) for every \(q>1\). Thus the phase ratios between endpoints are independent of \(t\). By Fubini and countability fix a good section \(t_0\). For almost every \(t\), \(c_q(x,t)/c_q(x,t_0)\) is constant in \(x\). Its endpoint integral supplies a measurable \(\chi_t(q)\). Use adjoints for inverse labels. On the nonzero product \(W_q W_r=W_{qr}W_r^*W_r\), comparison of the actions gives multiplicativity. A common domain of positive measure exists by taking depths allowing both moves and finite coordinates sufficiently divisible on bounded depth intervals [44].
+
+A common character disappears whenever the labels multiply to one. Such products with positions span a weakly dense subspace of the fixed algebra by compact averaging. Conversely the character formula makes every \(H_t\) identical. \markend
+
+\newpage
+\heading{16}{Which part of the pointer must be kept?}{THE SMALLEST CLASSICAL RECORD FOR NEUTRAL MEASUREMENTS}
+In Theorem 11, if \(\int c_q(x,t)\dd\pi(t)=m(q)\ne0\) is independent of \(x\), the fixed section at that mark must itself be constant in \(x\). At zero mean the fixed action may remain visible. Even nonzero means at every prime do not suffice on all rational arrows.
+
+\subh{Why prime tests can miss a rational step}
+Take a fixed position sign \(D\), equal to one except where \(u_1+u_2<\log 2\) and \(u_1<\tfrac12\log(3/2)\), where it is minus one. On the shallow region \(u_1+u_2<\log2\) no prime step or its inverse is possible. Conjugation by \(D\) fixes every prime power. It changes \(W_{3/2}\) on a positive set, by taking \(u_1\) just above \(\log(3/2)\), \(u_2\) small and finite coordinates sufficiently divisible.
+
+Multiply this action by a common random character. Select a prime \(p\) with weights \(w_p>0\) summing to one, fix its character value at one and draw all other prime values independently Haar from the diffuse pointer. The mean at every nontrivial prime power is \(w_p\), and at every mixed rational it is zero. The probe loses nothing, yet two endpoints with different deterministic signs fail to cancel at \(3/2\). This example uses measurable actions on the record algebra. No finite-height realization of the random characters is needed for this distinction.
+
+\subh{A minimal record without a nonzero-mean assumption}
+Let \(\mathcal S\) be a sub-\(\sigma\)-field of the classical pointer. Retain just \(\mathcal S\) in the experiment of page 15. The resulting density on data conditional on this record is \(H_{\mathcal S}=\EE(H_t\mid\mathcal S)\). The entropy lost by that coarsening is
+\[
+       \int\rho\big(f(H_t)-f(H_{\mathcal S})\big)\dd\pi .
+\]
+By the same quadratic bounds it vanishes exactly when \(H_t\) is \(\mathcal S\)-measurable as an \(L^2(\rho)\) vector.
+
+\panel{\topic{Corollary 12}For each \(q>1\) integrate
+\(\overline{c_q(x,t)}c_q(y,t)\) over each rectangle in a countable generating algebra of endpoint sets, using \(\lambda_q^{\otimes2}\). The \(\sigma\)-field generated by these numbers, completed modulo null sets, is the smallest classical record giving zero loss on this probe. It determines every conditional stationary data action.}
+
+\topic{Proof}The integrals recover the coefficient fields in \(L^2\) by finite partitions. Conversely the fields are the conjugated moving coefficients of \(H_t\) up to known positive constants. Orthogonal projection onto each graph recovers them. Conditional on these countably many numbers, two draws agree on every ratio. The proof of Theorem 11 makes their actions equal on all stationary products. Use a countable dense family of graph tests and normality. \markend
+
+In the sign example of page 5, the eight columns are distinct even up to a global sign. All three word bits must be retained for lossless observation of the neutral action. The common-sign version needs none.
+
+\newpage
+\heading{17}{A small entropy loss can hide a large rank}{AN EXACT MEASUREMENT ON TWO-LEVEL CHAINS}
+At two let \(N=2^k\ge4\) equally likely classes use the control of page 5 with \(N\) words. With probability \(1-\epsilon\) do nothing, and with probability \(\epsilon\) use a uniform word. Dyadic \(\epsilon\) is implemented by a finite additional pointer test. For \(0<\epsilon\le1\),
+\[
+ m=1-2\epsilon/N,\qquad g=1-4\epsilon/N,\qquad
+ G=(1-g)I_N+g\jmat,\qquad \rk G=N .
+\]
+The \(N\) active sign columns are invertible as a matrix, since \(N>2\). For \(0<\epsilon<1\), the inactive column of ones adds an independent direction to the table with an idle row. Thus \(\rk\widehat G=N+1\) there. In the balanced experiment
+\[
+        J=1-(1-1/N)(1-g),\qquad \var=(1-1/N)(1-g^2).
+\]
+
+\subh{An entropy value on the original records}
+Work in the single-prime algebra and condition each record on the positive central sector of chains of length two [47]. Its two levels have normalized arithmetic weights \(p/(p+1)\) and \(1/(p+1)\) by the modular ratio. The class stays uniform. On two such chains \(\bal\) is a matrix unit between the two middle levels, each of weight \(\nu=p/(p+1)^2=2/9\). The other two levels are unaffected.
+
+\panel{\topic{Exact loss}With \(F(u)=\tfrac12[(1+u)\log(1+u)+(1-u)\log(1-u)]\), the entropy lost in nats on these normalized chains is
+\[
+       \loss_\delta=2\nu(1-1/N)
+                      \big[F(\delta^2)-F(\delta^2|g|)\big].       \tag{8}
+\]
+Indeed the middle block of \(H\) has eigenvalues \(1\pm\delta^2\). After averaging, the off-diagonal entry is multiplied by \(G_{ij}\). Equal classes make no contribution to the loss.}
+
+As \(\epsilon\) decreases to zero with \(N\) fixed, both the loss and the classical label entropy \(h_2(\epsilon)+\epsilon\log_2 N\) tend to zero, with \(h_2\) the binary entropy in bits. Yet the unassisted cost stays at \(\log_2 N\) for every fixed positive dyadic \(\epsilon\). At zero it drops to zero. The comparison takes tensor powers after fixing the device. It gives no uniform statement for devices varying with the power.
+
+\newpage
+\heading{18}{What is intrinsic?}{SCOPE, SOURCES AND A REMAINING QUESTION}
+\topic{The records}The named data algebras and their product law give a spatial cut. Their independent repetitions admit a partial exchange. Enlarging both sides by a readable shared pointer gives a product over that pointer. An exchange of just one enlarged side across independent trials would contradict its action on a shared event.
+
+\topic{The operations}The sign control is reversible, local at two in the sense of [49], and consistent for any number of records sharing its word. It preserves both reference measures and modular time. The word supplies exactly the missing rank on the eight-class table. Insisting on a product supply or a return independent of the answer changes the comparison, even when the data sites stay fixed.
+
+\topic{The measurable condition}For constant nonzero one-step mean the following tests agree on the balanced graph. The independent repetition passes (1), the pointer learns nothing from the stationary probe, and the opposite phases cancel. For a fixed rational table one can add zero unassisted ATG cost to this list. A common noisy phase can still act on nonstationary measurements. Zero mean leaves the further freedom described on page 11.
+
+\panel{\topic{Next question}Can arithmetic modular sufficiency require the shared pointer to be forgettable without loss on the stationary state prepared from two identical independent marked probes? The probe and its minimal retained record can be constructed. Exact preservation of its relative entropy would add content beyond invariance of the reference states.}
+
+\subh{Scope and sources}
+{\small The argument concerns the readable position algebra of the original pointer and the phase actions of [48, 49]. It does not classify all noncommuting interactions, assume unique tensor decompositions of factors, or deduce spacetime locality. The new equivalences concern marked data. The finite checks do not verify the operator-algebraic proofs. This note has not been independently peer reviewed.
+
+Numbered references are to the Adelic ATG series. [19, 20] introduce the window and clock. [22, 23] develop independent exchanges. [33, 34] use the determinant bound for arithmetic comparison. See also \emph{Arithmetic Tensor Geometry}, Sections 3--7 and 31, for the comparison framework. [42--44] treat stationary records and replicated measurements. [45--47] give prime comparisons, marked probes and chain decompositions. [48, 49] specify the reversible pointer, common phases and the balanced graph. The proofs on pages 13--16 use the finite trace formula for relative entropy on the centralizer.
+
+The supplied experiment \texttt{sites.html} runs offline. Use \texttt{python3 check\_sites.py} for the finite tests. The calculator \texttt{sites.py} uses rational arithmetic for the tables and floating point for logarithms.}
+
+\end{document}

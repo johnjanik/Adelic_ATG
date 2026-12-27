@@ -97,6 +97,8 @@ The forty-eighth note, [Which pointer records certify coherence?](pointer/atg-po
 
 The forty-ninth note, [Do opposite arithmetic steps cancel?](cancellation/atg-cancellation.pdf), uses a conserved product of local units to construct a shared pointer whose phases fail to cancel. It gives an exact criterion for cancellation, the sharp range of the shared response and two devices indistinguishable on all neutral data graphs. The [offline experiment](cancellation/cancellation.html) and [calculator and checks](cancellation/README.md) compare eight pointer words, identity weights, a three-record test and the effect of finer resolution.
 
+The fiftieth note, [Do independent records fix the tensor sites?](sites/atg-sites.pdf), separates the product of the data algebras from their common pointer. It computes the ATG cost of returning a shared label independently and constructs one stationary probe detecting failure of the exchange test. The [offline experiment](sites/sites.html) and [calculator and checks](sites/README.md) compare two ways to repeat the experiment, count direct copies and measure relative entropy loss.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

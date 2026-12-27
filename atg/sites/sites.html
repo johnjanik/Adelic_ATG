@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do independent records fix the tensor sites? · Adelic ATG 50</title>
+<style>
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+aside{align-self:start}p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+.formula{font-size:.89rem}.controls{gap:6px}
+input[type="range"]{margin-bottom:0}
+@media(max-width:500px){#chart text{font-size:16px}}
+.formula{font-size:.91rem}.legend span:before{background:var(--swatch,currentColor)}
+#key span{color:var(--ink)}#key{gap:4px 13px}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}nav button{text-align:left}}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.pair label{margin-top:4px}.pair select{margin-bottom:0}
+#chart text.coeff{font-size:18px;font-weight:650;fill:#142d42}
+#chart text.card{font-size:17px;font-weight:650;fill:white}
+#chart text.cap{font-size:16px;font-weight:640;fill:#142d42}
+#chart text.num{font-size:15px;font-weight:640}
+#chart text.light{fill:#fff}
+#chart text.cell{font-weight:640;font-size:15px}
+#chart text.bold{fill:#142d42;font-weight:620}
+#chart{max-height:365px}
+#finding{line-height:1.5;min-height:0}
+@media(max-width:470px){.values b{font-size:1.04rem} #chart text.num{font-size:17px} #chart text.cell{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 50</span><span>Prime two &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>Do independent records fix the tensor sites?</h1>
+<p class="intro">Two records use the same arithmetic pointer. Repeat the experiment, exchange a record and see which correlations survive. Then count the cost of producing them at separate sites.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="swap" aria-pressed="true">Exchange records</button>
+<button id="budget" aria-pressed="false">Count copies</button>
+<button id="idle" aria-pressed="false">Include idle steps</button>
+<button id="probe" aria-pressed="false">Measure entropy</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="swapControls">
+<div class="tag">01 &nbsp; / &nbsp; Two trials</div>
+<h2>Swap A₁ and A₂</h2>
+<p class="note">Each trial pairs a backward step A with a forward step B. Each record has one of eight classes. Its sign is negative just when the pointer word matches that class.</p>
+<label for="rule">Pointer draws</label>
+<select id="rule"><option value="reset">Independent for the two trials</option><option value="one">One word for all four records</option></select>
+<div class="pair">
+<label for="a1">A₁ class<select id="a1"></select></label>
+<label for="b1">B₁ class<select id="b1"></select></label>
+<label for="a2">A₂ class<select id="a2"></select></label>
+<label for="b2">B₂ class<select id="b2"></select></label>
+</div>
+<div class="controls"><button data-pair="0011">Two pairs</button><button data-pair="0110">Crossed</button><button data-pair="0123">All distinct</button></div>
+<div id="swapInfo" class="formula"></div>
+</section>
+<section id="budgetControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Separated sites</div>
+<h2>Supply common words</h2>
+<p class="note">Each trial needs an independent eight-class answer. A supplied word gives both sites the same three bits. Each new word is independent of earlier words.</p>
+<label for="trials">Trials <output id="trialsVal" for="trials"></output></label>
+<input id="trials" type="range" min="1" max="12" value="4">
+<label for="supply">Supplied words <output id="supplyVal" for="supply"></output></label>
+<input id="supply" type="range" min="0" max="12" value="1">
+<div class="controls"><button data-supply="0">None</button><button data-supply="1">One</button><button data-supply="each">One per trial</button></div>
+<label for="give">After the experiment</label>
+<select id="give"><option value="use">Use the labels and forget them</option><option value="back">Return them independently</option></select>
+<div class="formula" id="budgetInfo"></div>
+</section>
+<section id="idleControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; Which test?</div>
+<h2>Allow a single move</h2>
+<p class="note">The balanced test pairs opposite steps. Including an idle choice at each site adds experiments in which just one record moves.</p>
+<label for="kind">Phase control</label>
+<select id="kind"><option value="common">One common random sign</option><option value="words">Eight classes and eight words</option><option value="twist">Opposite signs of zero mean</option><option value="identity">Always positive</option></select>
+<label for="view">Show coefficients</label>
+<select id="view"><option value="with">Include the idle choices</option><option value="without">Balanced steps only</option></select>
+<div class="formula" id="idleInfo"></div>
+</section>
+<section id="probeControls" hidden>
+<div class="tag">04 &nbsp; / &nbsp; Two-level chains</div>
+<h2>Dilute the control</h2>
+<p class="note">Two identical preparations are averaged over their common modular clock. Measure the information lost when the pointer is discarded on chains of length two.</p>
+<label for="bits">Number of classes <output id="bitsVal" for="bits"></output></label>
+<input id="bits" type="range" min="2" max="10" value="3">
+<label for="depth">Active probability <output id="depthVal" for="depth"></output></label>
+<input id="depth" type="range" min="0" max="13" value="0" aria-describedby="depthHint">
+<small id="depthHint">Each step halves the chance of using a pointer word. The last step switches the device off.</small>
+<div class="controls"><button data-depth="0">Always</button><button data-depth="10">1 in 1,024</button><button data-depth="13">Off</button></div>
+<label for="strength">Probe strength δ</label>
+<select id="strength"><option value=".25">1/4</option><option value=".125">1/8</option><option value=".375">3/8</option><option value=".4375">7/16</option></select>
+<div id="probeInfo" class="formula"></div>
+</section>
+</aside>
+
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 50</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,x>0 && x<.00001?x.toExponential(4):fmt(x,x>0 && x<.01?9:6))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="--swatch:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+
+let mode="swap";
+const chart=byId("chart"), pairs=["a1","b1","a2","b2"];
+for(const [i,id] of pairs.entries()){
+  byId(id).innerHTML=seq(8,k=>'<option>'+k+'</option>').join("");
+  byId(id).value=Math.floor(i/2);
+}
+const box=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const caption=(x,y,s,cls="cap",anchor="middle")=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+s+'</text>';
+function startChart(height,desc){
+  chart.setAttribute("viewBox","0 0 530 "+height);
+  chart.setAttribute("aria-label",desc);
+}
+function swap(){
+  const single=byId("rule").value==="one";
+  const [i,j,k,l]=pairs.map(num), phase=(x,t)=>x===t?-1:1;
+  function mean(a,b,c,d){
+    let acc=0;
+    for(let t=0;t<8;t++)for(let u=0;u<8;u++){
+      const word=single?t:u;
+      acc+=phase(a,t)*phase(b,t)*phase(c,word)*phase(d,word);
+    }
+    return acc/64;
+  }
+  const orig=mean(i,j,k,l), after=mean(k,j,i,l), gap=Math.abs(orig-after)/2;
+  set("swapInfo","The exchange expectation averages the original and swapped products. Here the average is "+fmt((orig+after)/2)+".");
+  show("Two backward and two forward steps", gap?"Exchange changes the answer":"Exchange leaves this answer fixed",
+    "The numbers are means of four signs. Record colors show which draw supplies their pointer word.",
+    [["Original",orig],["Exchanged",after],["Half-sum change",gap]],
+    single?[["One shared word",teal]]:[["First word",teal],["Independent word",rust]],
+    single?"One draw makes the product invariant under every exchange. All four signs use the same word. This test alone permits a high-rank two-record response.":
+      gap?"One counterexample suffices. Exchanging the backward records changes which signs share a word. The two-record average cannot factor across the data sites.":
+      "Agreement on a single choice is inconclusive. Select Two pairs with independent draws to see the failure.");
+  startChart(238,"Before and after exchanging backward records. The two mean products are "+orig+" and "+after+".");
+  let s=line(265,10,265,228);
+  for(let side=0;side<2;side++){
+    const x=side?399:131;
+    s+=caption(x,24,side?"After exchange":"Original pairs");
+    for(let row=0;row<2;row++){
+      const y=67+76*row, color=row&&!single?rust:teal, a=row^side;
+      const g=[i,k][a] === [j,l][row]?1:.5;
+      s+=line(x-67,y,x+67,y,color,2)+box(x-118,y-19,85,38,color)+box(x+33,y-19,85,38,color);
+      s+=caption(x-75,y+6,["A₁","A₂"][a]+" · "+[i,k][a],"card");
+      s+=caption(x+75,y+6,["B₁","B₂"][row]+" · "+[j,l][row],"card");
+      s+=label(x,y+37,single?"same word":"pair mean "+fmt(g));
+    }
+    s+=caption(x,218,"Product mean  "+fmt(side?after:orig),"coeff");
+  }
+  chart.innerHTML=s;
+}
+function budget(){
+  const n=num("trials"), b=num("supply"), ret=byId("give").value==="back";
+  const used=ret?0:3*Math.min(n,b), extra=3*n-used;
+  set("trialsVal",n);set("supplyVal",b);
+  set("budgetInfo","The input has rank "+(8**b).toLocaleString("en-US")+". The target has rank 8 raised to the power "+(n+(ret?b:0))+".");
+  show("Rank of the eight-word table",ret?"Independent return restores the cost":extra?"How many extra copies?":"The supply covers every trial",
+    "Each block stands for one bit of log₂ rank. Three bits give a factor of eight in the number of direct copies.",
+    [["Extra bits",extra],["Bits per trial",extra/n],["Exact copies",2**extra]],
+    [["Supplied and used",teal],["Additional",rust],["Kept for return",gray]],
+    ret?"The returned words must be independent of the answer. Their rank appears on both sides and cancels. Simply keeping a correlated word would give a different output.":
+      b<n?"Each new word can cover one trial. Reusing one word across the entire batch gives a different table from the required independent answers.":
+      "Local sign maps controlled by a common word implement each answer exactly. Erasing the labels consumes the supplied correlation.");
+  startChart(206,"Log rank budget in bits. The extra cost is "+extra+" bits.");
+  let s="", w=494/(Math.max(n,b)*3);
+  const bar=(y,title,qty,fn)=>{
+    s+=caption(18,y,title,"cap","start")+caption(512,y,qty+" bits","cap","end");
+    for(let z=0;z<3*Math.max(n,b);z++)
+      s+=box(18+w*z,y+13,w-(z%3===2?4:1.5),32,z<qty?fn(z):"#f1f5f5",2);
+  };
+  bar(28,"Supplied labels",3*b,z=>ret?gray:z<used?teal:"#b0d9d2");
+  bar(121,"Independent answers",3*n,z=>z<used?teal:rust);
+  if(b>n&&!ret)s+=label(18,95,"Pale blocks show unused words.","start");
+  chart.innerHTML=s;
+}
+function idle(){
+  const kind=byId("kind").value, withIdle=byId("view").value==="with";
+  const [n,m,r,a,note]={
+    common:[8,.75,1,2,"One shared sign has mean 3/4. It cancels on every balanced pair. Adding a single move detects the noise."],
+    words:[8,.75,8,8,"All one-record measurements agree with the common sign. Comparing distinct classes produces a half instead of one."],
+    twist:[2,0,1,2,"Each class uses a fair sign, with opposite conventions. The balanced table factors even though different classes give −1. The nonzero mean condition matters."],
+    identity:[2,1,1,1,"Every step has phase one. Both unassisted product tests pass."]
+  }[kind];
+  const g=(i,j)=>i===j?1:kind==="words"?.5:kind==="twist"?-1:1;
+  const names=seq(n,i=>String(i));
+  if(withIdle)names.unshift("I");
+  const at=(x,y)=>x===y?1:x==="I"||y==="I"?m:g(x,y);
+  set("idleInfo","With an idle choice, each step and the idle row give a principal minor of 1 − m² = "+fmt(1-m*m)+".");
+  const current=withIdle?a:r;
+  show("Unassisted product test",current===1?"This table factors":"This table needs shared resources",
+    "Rows label the backward record and columns the forward record. "+(withIdle?"I means the record was idle.":"Only opposite steps are included."),
+    [["One-step mean",m],["Balanced rank",r],["Rank with idle",a]],[],note);
+  const size=names.length, w=Math.min(108,418/size), h=Math.min(64,288/size);
+  const left=278-w*size/2;
+  startChart(40+h*size,"Coefficient matrix with rank "+current+". "+note);
+  let s="";
+  for(const [i,name] of names.entries()){
+    s+=caption(left+w*(i+.5),20,name,"num")+caption(left-15,34+h*(i+.5),name,"num");
+    for(const [j,other] of names.entries()){
+      const v=at(name,other), x=left+w*j,y=29+h*i;
+      s+=box(x,y,w-3,h-3,v===1?teal:v===-1?rust:v===0?"#e3e8e7":v===.75?"#acd6ce":"#d7ece6",3);
+      s+=caption(x+(w-3)/2,y+h/2+4,fmt(v),"cell "+(Math.abs(v)===1?"light":"bold"));
+    }
+  }
+  chart.innerHTML=s;
+}
+function probe(){
+  const k=num("bits"), n=2**k, h=num("depth"), delta=num("strength");
+  const prob=j=>j===13?0:2**(-j), eps=prob(h);
+  const ent=x=>x>0?-x*Math.log2(x):0;
+  const H=e=>ent(e)+ent(1-e)+e*k;
+  const F=x=>((1+x)*Math.log1p(x)+(1-x)*Math.log1p(-x))/2;
+  const loss=e=>(4/9)*(1-1/n)*(F(delta**2)-F((delta**2)*(1-4*e/n)));
+  const v=(1-1/n)*(1-(1-4*eps/n)**2);
+  set("bitsVal",n);set("depthVal",h===13?"0":h===0?"1":"1/"+(2**h));
+  byId("depth").setAttribute("aria-valuetext",byId("depthVal").textContent);
+  byId("bits").setAttribute("aria-valuetext",n+" classes");
+  const small=x=>x===0?"0":x.toPrecision(4);
+  set("probeInfo","The balanced table has rank "+(eps?n:1)+". The mean pointer variance is "+small(v)+".");
+  show("Normalized chains at prime two",eps?"Rare events still carry rank":"Switching off removes the cost",
+    "The plot divides each quantity by its own value at full activity. The readings above the plot are in their original units.",
+    [["ATG bits per trial",eps?k:0],["Label entropy (bits)",H(eps)],["Loss (nats)",loss(eps)]],
+    [["ATG cost",rust],["Label entropy",teal],["Entropy loss","#5961a3"]],
+    "At any fixed positive activity the balanced table has full rank. Entropy loss can be arbitrarily small. Exactly zero activity leaves the identity operation and no extra ATG cost.");
+  startChart(226,"Normalized ATG cost, Shannon entropy and relative entropy loss as the active probability decreases.");
+  plot(0,1.085,[0,.25,.5,.75,1],[[0,"1"],[2/13,"1/4"],[4/13,"1/16"],[7/13,"1/128"],[10/13,"1/1024"],[1,"Off"]],"Comparison of relative costs as the device is diluted","Probability of using a word",(X,Y)=>{
+    let s=line(X(h/13),Y(0),X(h/13),Y(1.05),ink,1.4,"4 4");
+    for(const [fn,c] of [[e=>e?1:0,rust],[e=>H(e)/k,teal],[e=>loss(e)/loss(1),"#5961a3"]]){
+      const pts=seq(14,i=>[X(i/13),Y(fn(prob(i)))]);
+      s+=path(pts,c)+pts.map((p,i)=>dot(...p,c,i===h?6:3.5)).join("");
+    }
+    return s;
+  });
+}
+const sections={swap,budget,idle,probe};
+function draw(){sections[mode]();}
+for(const [name,fn] of Object.entries(sections)){
+  byId(name).addEventListener("click",()=>{
+    mode=name;
+    for(const key in sections){
+      byId(key).setAttribute("aria-pressed", String(key===mode));
+      byId(key+"Controls").hidden=key!==mode;
+    }
+    fn();
+  });
+}
+document.querySelectorAll("select,input").forEach(el=>el.addEventListener("input",draw));
+document.querySelectorAll(".controls button").forEach(el=>el.addEventListener("click",()=>{
+  for(const [key,val] of Object.entries(el.dataset)){
+    if(key==="pair")pairs.forEach((id,i)=>byId(id).value=val[i]);
+    else byId(key).value=val==="each"?num("trials"):val;
+  }
+  draw();
+}));
+draw();
+</script>
+</body>
+</html>

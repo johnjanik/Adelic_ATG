@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 49 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 50 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -68,12 +68,13 @@ flowchart TD
     C46 --> R47["Finite records<br/>Verify an identity branch"]
     R47 --> P48["Reversible pointers<br/>Find the common fixed space"]
     P48 --> J49["Shared pointer<br/>Test opposite steps"]
-    J49 --> O["When do independent records<br/>require separate tensor sites?"]
+    J49 --> S50["Independent data sites<br/>Count the shared pointer"]
+    S50 --> O["When can we forget the pointer<br/>without losing marked information?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49,S50 focus
     class W,R,O,T2 question
 ```
 
@@ -108,6 +109,7 @@ flowchart TD
 | 47 | Determine when a finite record certifies an identity branch. Compare adaptive output experiments with a verified pointer that bounds the mass of nearby phases. | [Can a finite record certify coherence?](atg/records/README.md) |
 | 48 | Find the largest identity projection in a reversible arithmetic pointer. Compare three implementations of one channel and test what survives at finite precision. | [Which pointer records certify coherence?](atg/pointer/README.md) |
 | 49 | Test cancellation on independent position records sharing a pointer. Use a conserved product of local units to separate modular balance from equality of phases. | [Do opposite arithmetic steps cancel?](atg/cancellation/README.md) |
+| 50 | Separate independent data from their shared pointer. Count the cost of returning its label and detect failed exchange with one stationary probe. | [Do independent records fix the tensor sites?](atg/sites/README.md) |
 
 ## From modular time to locality
 
@@ -161,7 +163,11 @@ In the [pointer experiment](atg/pointer/pointer.html), three reversible operatio
 
 In the [shared pointer experiment](atg/cancellation/cancellation.html), a three-bit pointer gives the same mean of $9/16$ whether shared or reset. Selecting records in the same arithmetic class raises the shared response to one while the reset response stays at $9/16$. The balanced tests also compare two devices that agree on every neutral data measurement and have different readable identity weights.
 
-**Can the geometry of independent records require comparing their position coefficients at separate tensor sites when both use one pointer at the same prime?** At nonzero one-step mean, the rank test in Note 49 would then force exact cancellation.
+[Note 50](atg/sites/atg-sites.pdf) distinguishes the two data sites at a single prime. A shared pointer gives both sites access to the same label. Producing the eight-class response from product data costs three extra ATG bits per trial. A fresh common word per trial supplies that rank exactly. Requiring the word back independent of the answer restores the three-bit cost.
+
+In the [independent records experiment](atg/sites/sites.html), exchange the backward records of two trials. Independent pointer draws change the product from one to $1/4$. One draw for all four records leaves it at one. The entropy experiment shows how little information the pointer can acquire while the extra ATG cost stays fixed.
+
+**Can arithmetic modular sufficiency require lossless forgetting of the pointer on the stationary state prepared from two identical independent marked probes?** At a constant nonzero one-step mean, zero relative entropy loss for this state would force opposite phases to cancel.
 
 The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 
