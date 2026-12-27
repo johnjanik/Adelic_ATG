@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambient clocks and arithmetic conditioning · Adelic ATG 36</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+aside{align-self:start}
+.grid section{min-width:0}
+h3{font-size:.96rem;margin-top:1rem}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td{overflow-wrap:anywhere}
+.track{display:flex;overflow:hidden;height:27px;margin:5px 0 8px;border-radius:6px}
+.track b:first-child{background:var(--teal)}.track b+b{background:var(--rust)}
+.labels{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.94rem}
+.bars{margin:12px 0 16px}
+.bars .line{background:#edf2f2;margin:5px 0 11px;height:17px;border-radius:3px}
+.bars .line b{display:block;height:100%;background:currentColor;border-radius:3px}
+.values b{font-size:clamp(1.05rem,2.1vw,1.38rem)}
+@media(max-width:500px){.labels,td,th{font-size:.83rem}.values{gap:9px}th,td{padding:7px 3px}}
+
+svg text{fill:var(--muted);font:15px system-ui,sans-serif}
+.bars .line{height:22px}
+
+svg text{font-size:15px} .values small{line-height:1.3}
+.legend{display:flex;gap:1em;flex-wrap:wrap;font-size:.86rem}
+.legend b:before{content:"";display:inline-block;width:.8em;height:.8em;background:currentColor;border-radius:2px;margin-right:.35em}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair{display:flex;gap:6px}
+.pair select{width:50%}select{cursor:pointer}
+#chamberGrid,#survivors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:.7em 0 1.2em}
+#chamberGrid button,#survivors div{text-align:center;font-size:1.45rem;padding:11px;font-weight:600}
+#chamberGrid button[aria-pressed=true]{border-color:var(--teal)}
+#survivors div{border-radius:6px;background:#edf2f2;color:var(--muted)}
+#survivors div.active{color:white;background:var(--teal)}#survivors small{color:inherit;font-size:.8rem;font-weight:550}
+.controls button:disabled{opacity:.7}#bands,#arrows,#amplitudes{margin:10px 0}
+@media(max-width:520px){svg text{font-size:18px}.values b{font-size:1.04rem}nav button{font-size:.8rem}nav{gap:5px}.hide{display:none}}
+@media(max-width:365px){nav button{font-size:.73rem}.values{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Research note 36</span><span>Arithmetic conditioning</span></div>
+<h1>One height band on adèle classes</h1>
+<p class="intro">A single yes or no question compares the real radius with the finite content. Explore how it detects a change of scale, a hidden phase and the distinction between positions and dilation arrows.</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-controls="band" aria-pressed="true"><span class="hide">01 &nbsp; </span>Height band</button>
+<button aria-controls="packet" aria-pressed="false"><span class="hide">02 &nbsp; </span>Packets</button>
+<button aria-controls="signs" aria-pressed="false"><span class="hide">03 &nbsp; </span>Chambers</button>
+<button aria-controls="arrow" aria-pressed="false"><span class="hide">04 &nbsp; </span>Arrows</button>
+</nav>
+<noscript>Enable JavaScript to run these offline experiments.</noscript>
+<section id="band">
+<div class="grid">
+<aside class="panel"><div class="tag">Content &nbsp; / &nbsp; Finite places</div>
+<h2>Change the content</h2>
+<p>After separating the real clocks, a change in finite content leaves the real radius fixed. Only the ratio d/c matters.</p>
+<label for="c">Input content c <output id="cval" for="c"></output></label>
+<input type="range" id="c" min="1" max="128" value="2">
+<label for="d">Output content d <output id="dval" for="d"></output></label>
+<input type="range" id="d" min="1" max="128" value="3">
+<div class="controls">
+<button id="close">100 to 101</button><button id="double">Double</button><button id="same">Equal</button><button id="reverse">Swap</button>
+</div>
+<div class="formula">The input band accepts a real radius ρ when <b>c ≤ ρ &lt; 2c</b>. At the output, use d in place of c.</div>
+</aside>
+<section class="panel"><div class="tag">Class observable &nbsp; / &nbsp; Equation 8</div>
+<h2>How much of the wave leaves?</h2>
+<p>Give the input a uniform distribution of log₂(ρ/c) between zero and one. A move from c to d translates the allowed interval by log₂(d/c).</p>
+<svg id="bands" viewBox="0 0 540 168" role="img" aria-label="Overlap of the accepted input and output radius intervals"></svg>
+<div class="legend"><b class="green">Overlap</b><b class="red">Lost from input</b><b style="color:#718998">Newly admitted</b></div>
+<div class="values" aria-live="polite">
+<div><small>Shift in doublings</small><b id="shift"></b></div>
+<div><small>Overlap</small><b id="over" class="green"></b></div>
+<div><small>Lost fraction</small><b id="lost" class="red"></b></div></div>
+<p class="hint" id="explain"></p>
+</section></div>
+<div class="strip"><p><b>Why this is a class observable.</b> Multiplying the entire record by a nonzero rational scales both ρ and c by its real absolute value. Their ratio stays fixed. In this experiment we move just the finite content.</p></div>
+</section>
+<section id="packet" hidden>
+<div class="grid">
+<aside class="panel"><div class="tag">Prime two &nbsp; / &nbsp; 256 cells</div>
+<h2>Four occupied cells</h2>
+<p>Each input cell has probability ¼. Rotate the amplitudes on the last two cells by the same phase.</p>
+<label for="angle">Relative phase <output id="degrees" for="angle"></output></label>
+<input id="angle" type="range" min="0" max="180" value="180">
+<div class="controls"><button data-angle="0">Equal</button><button data-angle="90">90°</button><button data-angle="180">Opposite</button></div>
+<label for="ref">Reference yes probability <output id="refval" for="ref"></output></label>
+<input id="ref" type="range" min="0" max="100" value="100">
+<div class="formula">The reference and signal exchange arms with probability ½. The paired yes probability is the mean of the two yes probabilities.</div>
+</aside>
+<section class="panel"><div class="tag">Phase sensitivity &nbsp; / &nbsp; Equations 9–10</div>
+<h2>The same positions, different answers</h2>
+<svg id="amplitudes" viewBox="0 0 540 126" role="img" aria-label="Phases of four amplitudes on the two-dimensional grid modulo 16"></svg>
+<p>Choose the real radius between ½ and 1. The constant component stays at content ½. The sign-changing component moves to ¼, outside the band.</p>
+<div class="bars">
+<div class="labels"><span class="green">Within the height band</span><b id="prob"></b></div><div class="line green"><b id="pbar"></b></div>
+<div class="labels"><span class="red">Paired yes</span><b id="paired"></b></div><div class="line red"><b id="qbar"></b></div>
+</div>
+<div class="labels"><strong>Modular matrix element</strong><strong id="element" aria-live="polite" class="red"></strong></div>
+<p class="hint">At time π / ln 2 the tilted modular unitary has this nonzero entry between two fixed disjoint supports. It depends on the reference, even when the input phase changes.</p>
+</section></div>
+<div class="strip"><p><b>The obstruction survives Fourier symmetry.</b> This unitary commutes with every integral change of frame and acts identically on the original shell. Yet the height band distinguishes inputs with exactly the same probabilities in position.</p></div>
+</section>
+<section id="signs" hidden>
+<div class="grid">
+<aside class="panel"><div class="tag">Two real coordinates</div>
+<h2>Choose chambers</h2>
+<p>Select the allowed signs of the real coordinates inside the band. At least one chamber must remain.</p>
+<div id="chamberGrid" aria-label="Allowed input signs"></div>
+<div class="controls"><button data-mask="1">Positive</button><button data-mask="9">Global pair</button><button data-mask="15">All</button></div>
+<small>The two signs in each cell refer to the first and second real coordinate in that order.</small>
+</aside>
+<section class="panel"><div class="tag">Orientation &nbsp; / &nbsp; Pages 16–17</div>
+<h2>Which reflections can survive?</h2>
+<p>The absolute clock readings leave the real signs undetermined. A reflection survives the restricted band test exactly when it permutes your selected chambers.</p>
+<div id="survivors" aria-live="polite"></div>
+<div class="labels"><b id="count"></b><b id="descend" class="green"></b></div>
+<p class="hint" id="ambiguity"></p>
+</section></div>
+<div class="strip"><p><b>Try the global pair.</b> The selected event then makes sense on the quotient by all nonzero rationals. The resulting stability covers every frame-invariant event unchanged by simultaneous real reversal.</p></div>
+</section>
+<section id="arrow" hidden>
+<div class="grid">
+<aside class="panel"><div class="tag">Two coordinates &nbsp; / &nbsp; Prime two</div>
+<h2>Choose two labels</h2>
+<label for="modulus">Residue modulus m</label>
+<select id="modulus"><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select>
+<div class="twocol"><div><b>Vector x</b><div class="pair"><select aria-label="First x coordinate" id="x1"></select><select aria-label="Second x coordinate" id="x2"></select></div></div>
+<div><b>Vector y</b><div class="pair"><select aria-label="First y coordinate" id="y1"></select><select aria-label="Second y coordinate" id="y2"></select></div></div></div>
+<div class="controls"><button id="witness">Witness pair</button><button id="zero">Zero row</button></div>
+<div class="formula">Within each vector, negate its first coordinate if both entries are nonzero and have the same 2-adic valuation. Leave the second coordinate fixed.</div>
+</aside>
+<section class="panel"><div class="tag">Dilation by 1/m &nbsp; / &nbsp; Page 20</div>
+<h2>Does the Fourier pairing survive?</h2>
+<table><thead><tr><th>Label</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><th>x</th><td id="oldX"></td><td id="newX"></td></tr><tr><th>y</th><td id="oldY"></td><td id="newY"></td></tr>
+<tr><th>Dot product mod m</th><td id="oldDot"></td><td id="newDot"></td></tr></tbody></table>
+<svg id="arrows" viewBox="0 0 540 152" role="img" aria-label="The Fourier phases of the two dot products before and after the operation"></svg>
+<div class="labels"><strong id="verdict" aria-live="polite"></strong><span>Phase = exp(2πi · dot / m)</span></div>
+<p class="hint">A change for a single pair rules out preservation of that arrow. Agreement on one pair is inconclusive. The zero row fixes any phase correction depending on the source.</p>
+</section></div>
+<div class="strip"><p><b>Position windows still survive.</b> This nonlinear permutation preserves every congruence and commutes with scalar multiplication. The Fourier extension in the note passes all the modular tests, while the witness pair has opposite phases modulo four.</p></div>
+</section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Research note 36</span><span>Offline experiments &nbsp; / &nbsp; Pages 9, 12–20</span></footer>
+</main>
+<script>
+
+'use strict';
+const el=id=>document.getElementById(id), num=id=>Number(el(id).value);
+function put(id,v){ el(id).textContent=v }
+function label(x,y,value,anchor='middle'){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+value+'</text>';
+}
+function line(x1,y1,x2,y2,color,width=1){
+ return '<path stroke="'+color+'" stroke-width="'+width+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>';
+}
+const teal='#076860',rust='#a74420',grey='#718998';
+function band(){
+ const c=num('c'),d=num('d'),u=Math.log2(d/c),lost=Math.min(1,Math.abs(u));
+ put('cval',c);put('dval',d);
+ put('shift',u.toFixed(6));put('over',(1-lost).toFixed(6));put('lost',lost.toFixed(6));
+ const l=Math.min(0,u),h=Math.max(1,1+u),X=t=>96+410*(t-l)/(h-l);
+ let svg=label(4,45,'Input','start')+label(4,95,'Output','start');
+ function bar(a,b,y,color){
+   return '<rect x="'+X(a)+'" y="'+y+'" height="31" width="'+Math.max(0,X(b)-X(a))+'" fill="'+color+'"/>';
+ }
+ svg+=bar(0,1,23,rust)+bar(u,u+1,73,grey);
+ if(lost<1)for(let y of [23,73])svg+=bar(Math.max(0,u),Math.min(1,1+u),y,teal);
+ svg+=line(X(l),115,X(h),115,'#9db7b9');
+ for(let j=Math.ceil(l);j<=Math.floor(h);j++){
+   svg+=line(X(j),111,X(j),119,grey)+label(X(j),136,j);
+ }
+ svg+=label(300,162,'Logarithmic radius relative to c');
+ el('bands').innerHTML=svg;
+ put('explain',lost===0?'The intervals agree exactly. No wave can leave the band through this change.':lost===1?'The intervals do not overlap. The entire wave leaves the band.':'A wave concentrated in the lost interval can leave the band entirely, even if the average lost fraction is small.');
+}
+function setBand(c,d){el('c').value=c;el('d').value=d;band()}
+el('same').onclick=()=>setBand(num('c'),num('c'));
+el('double').onclick=()=>setBand(Math.min(num('c'),64),2*Math.min(num('c'),64));
+el('close').onclick=()=>setBand(100,101);
+el('reverse').onclick=()=>setBand(num('d'),num('c'));
+function phase(x,y,r,t,color,title){
+ const cx=x+r*Math.cos(t),cy=y-r*Math.sin(t);
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#9db7b9" stroke-width="1.3" fill="#f8faf8"/>'+
+   line(x-r,y,x+r,y,'#c9d9d9')+line(x,y-r,x,y+r,'#c9d9d9')+
+   line(x,y,cx,cy,color,3)+'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+color+'"/>'+label(x,y+r+26,title);
+}
+function packet(){
+ const a=num('angle'),t=a*Math.PI/180,q=num('ref')/100,p=(1+Math.cos(t))/2;
+ const l=1+q/2,w=Math.sin(Math.PI/2*Math.log2((l+.5)/l));
+ put('degrees',a+'°');put('refval',q.toFixed(2));put('prob',p.toFixed(7));
+ put('paired',((p+q)/2).toFixed(7));put('element',w.toFixed(7));
+ el('pbar').style.width=(100*p)+'%';el('qbar').style.width=(50*(p+q))+'%';
+ el('amplitudes').innerHTML=['(2, 0)','(2, 8)','(10, 0)','(10, 8)'].map((s,i)=>phase(66+136*i,49,39,i<2?0:t,i<2?teal:rust,s)).join('');
+}
+for(const b of document.querySelectorAll('[data-angle]')) b.onclick=()=>{el('angle').value=b.dataset.angle;packet()};
+let mask=9;
+const names=['+ +','+ −','− +','− −'];
+function signs(){
+ let html='',allowed=[];
+ for(let j=0;j<4;j++){
+   const b=el('s'+j);
+   b.setAttribute('aria-pressed',!!(mask & (1<<j)));b.disabled=mask===(1<<j);
+   let ok=true;
+   for(let i=0;i<4;i++) if((mask>>i&1)!==(mask>>(i^j)&1))ok=false;
+   if(ok)allowed.push(j);
+   html+='<div class="'+(ok?'active':'')+'">'+names[j]+'<small>'+(ok?'Allowed':'Excluded')+'</small></div>';
+ }
+ el('survivors').innerHTML=html;
+ put('count',allowed.length+' of 4 allowed');
+ put('descend',allowed.includes(3)?'Invariant under global reversal':'Depends on global orientation');
+ put('ambiguity',allowed.length===1?'Every sign is resolved. The only surviving operation on signs is the identity.':allowed.length===4?'All chambers are selected. No real sign can be recovered by this test.':allowed.includes(3)?'Only simultaneous reversal can remain unresolved. All globally even arithmetic events pass.':'One independent sign can remain unresolved. Only events invariant under that reflection are covered.');
+}
+for(let i=0;i<4;i++){
+ const b=document.createElement('button');b.textContent=names[i];b.id='s'+i;
+ b.onclick=()=>{mask^=1<<i;signs()};el('chamberGrid').appendChild(b);
+}
+for(const btn of document.querySelectorAll('[data-mask]'))btn.onclick=()=>{mask=Number(btn.dataset.mask);signs()};
+const ids=['x1','x2','y1','y2'];
+function arrow(){
+ const m=num('modulus'),x=[num('x1'),num('x2')],y=[num('y1'),num('y2')];
+ function phi([a,b]){return [a&&(a&-a)===(b&-b)?m-a:a,b]}
+ const dot=(a,b)=>(a[0]*b[0]+a[1]*b[1])%m, vec=v=>'('+v.join(', ')+')';
+ const old=dot(x,y),after=dot(phi(x),phi(y)),t=2*Math.PI/m;
+ put('oldX',vec(x));put('oldY',vec(y));put('newX',vec(phi(x)));put('newY',vec(phi(y)));
+ put('oldDot',old);put('newDot',after);put('verdict',old===after?'Same phase on this pair':'Different phases');
+ el('verdict').className=old===after?'green':'red';
+ el('arrows').innerHTML=phase(138,61,51,old*t,teal,'Before · '+old+'/'+m+' turn')+phase(402,61,51,after*t,rust,'After · '+after+'/'+m+' turn');
+}
+function reset(values){
+ const m=num('modulus');
+ for(let i=0;i<4;i++){
+  const input=el(ids[i]);
+  input.innerHTML=Array.from({length:m},(_,j)=>'<option>'+j+'</option>').join('');
+  input.value=values[i]%m;
+ }
+ arrow();
+}
+el('modulus').onchange=()=>reset(ids.map(num));
+el('witness').onclick=()=>reset([1,0,1,1]);
+el('zero').onclick=()=>reset([0,0,num('y1'),num('y2')]);
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{
+ for(const other of document.querySelectorAll('nav button')){
+  const chosen=btn===other;
+  other.setAttribute('aria-pressed',chosen);
+  el(other.getAttribute('aria-controls')).hidden=!chosen;
+ }
+};
+for(const [inputs,fn] of [[['c','d'],band],[['ref','angle'],packet],[ids,arrow]]){
+ for(const id of inputs)el(id).addEventListener('input',fn);
+}
+band();packet();signs();reset([1,0,1,1]);
+</script>
+</body>
+</html>

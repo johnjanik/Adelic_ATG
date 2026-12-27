@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Ambient clocks and arithmetic conditioning},pdfsubject={When does one class-space height band force modular stability?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}AMBIENT CLOCKS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Ambient clocks and arithmetic conditioning}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HR}{\mathcal H_\infty}
+\newcommand{\HF}{\mathcal H_f}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\fr}{\mathcal F_\infty}
+\newcommand{\ff}{\mathcal F_f}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\Zc}{\mathcal Z_c}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Oc}{P_+}
+\newcommand{\Ht}{P_H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\Zt}{\Z_2}
+\newcommand{\Qt}{\Q_2}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Alg}{\mathcal L}
+\newcommand{\eqATG}{\sim_{\mathrm{ATG}}}
+\heading{01}{Ambient clocks and arithmetic conditioning}{NOTE 36 \quad / \quad ADELIC ATG}
+Can the ambient adeles force the modular test of [35] while leaving rational dilation arrows free?
+
+\panel{\topic{Answer}The shell, Fourier symmetry and the availability of the ambient observables alone leave a counterexample. There is an exact positive result for operations compatible with two pieces of geometry. Keep coarse readings of the individual real clocks, including the positive chamber. Require the operation to send waves in one class-space height band back into that band. All the conditional modular tests then follow. No action on a dilation arrow is prescribed.}
+
+\subh{One bit from the class space}
+For \(s\ge2\) complete fields write \(r\) for the real vector and \(x\) for the finite vector. Its finite content \(c(x)\) is a positive rational almost everywhere. The one binary question is
+\[
+          \boxed{\qquad c(x)\ \le\ \norm r_2\ <\ 2c(x) .\qquad}
+\]
+It asks whether the logarithmic ATG height belongs to \([0,\log 2)\). It gives the same answer on every nonzero rational multiple, including the negative ones. No prime or residue class occurs in the question.
+
+\subh{What makes the result work}
+The labelled clocks may be read only in whole doubling intervals. Together with the positive chamber, their projections and Fourier transforms generate the entire real operator algebra. Adding the band makes the finite content algebra appear as the center. A second proof of the crucial support implication uses translated intervals of length one on the logarithmic axis.
+
+At two we exhibit a 256-cell operation respecting every integral change of frame and every joint self-dual resolution cut. It fixes the measured shell. Two inputs with identical positions nevertheless give opposite answers to the band. Separate examples show why the labels and the real orientation matter.
+
+{\small\color{teal}Pages 2--5 state the result and identify the ambient observables. Pages 6--11 prove the reconstruction and two tests for compatibility. Pages 12--15 separate the hypotheses. Pages 16--18 give the quotient variant and quantitative bounds. Pages 19--22 treat the arrows, conclusions and checks.}
+
+\newpage
+\heading{02}{The ambient records}{WHAT IS GIVEN BEFORE ANY CONDITIONING}
+Keep the hypotheses of [32, p.~2]. Take \(s\ge2\), \(F=\widehat{\Z}\), \(G=F^s\), \(X=\AF^s\), and
+\[
+    \HH=L^2(\R^s\times X)=\HR\otimes\HF,\qquad
+    J=(1/2,1),\quad\Omega=J^s\times G .
+\]
+Write \(\M\) for the position multiplication algebra and \(P=M_{\one_\Omega}\). Use self-dual additive Haar measure, \(\vol(G)=1\), and the transform \(\FF=\fr\otimes\ff\) with real kernel \(e^{-2\pi i r\cdot u}\) and finite conductor \(G\).
+
+A unitary \(U\) commutes with \(\FF\) and \(P\). On \(P\HH\) it implements the diagonal action of a normal automorphism of the shell algebra preserving both the trace and the arithmetic state. That algebra keeps position and the simultaneous partial rational shifts inside the shell. The two functionals integrate the identity coefficient against normalized \(\dd r\dd x\) and \(\prod_i(\dd r_i/r_i)\dd x\), respectively. This is the relative modular inclusion of [29, p.~5].
+
+\subh{Two consequences of the shell hypotheses}
+By [32, pp.~6--7] we may remove a real coordinate permutation and a constant phase from \(U\). Write \(U_0\) for the result. It still commutes with \(\FF\) and \(P\). It fixes the real variables on the shell and
+\[
+       U_0(f\otimes\one_{nG})=f\otimes\one_{nG},
+       \qquad f\in L^2(D),\quad D=(1/2,2/3)^s,\quad n\ge1 .       \tag{1}
+\]
+Here and below functions on a subset are extended by zero. For the first conclusion the compressed Fourier kernel fixes the real pairing, and the arithmetic density excludes coordinate reflections. For the second, the modular frequency of \((n+1)/n\) identifies its initial projection, with finite part \(nG\) over \(D\), for every \(n\ge2\). For \(n=1\) the finite function is constant on the shell.
+
+\panel{The only shell input to the positive proof is this normalization and (1). Fourier gives fixed waves \(\widehat f\otimes\one_{n^{-1}G}\) since \(\ff\one_{nG}=n^{-s}\one_{n^{-1}G}\). The larger sets exhaust \(X\) along factorials. Nothing in (1) prescribes transport from the shell to those sets.}
+
+\newpage
+\heading{03}{A band on the quotient and clocks on the cover}{WHICH OBSERVABLES DESCEND?}
+Let \(K=\GL_s(F)\) act on finite vectors. Put
+\[
+      \nu_p(x)=\min_i v_p(x_i),\qquad c(x)=\prod_p p^{\nu_p(x)},
+      \qquad \Sigma_c=\{x:c(x)=c\}.
+\]
+On \(G\) the probability of a common factor \(p\) is \(p^{-s}\). Summability, followed by exhaustion with \(n^{-1}G\), proves \(c(x)\in\Ql\) almost everywhere. Null local zero vectors may be discarded. The \(K\)-orbits there are the \(\Sigma_c\), since an integral invertible matrix carries each primitive local vector to the first basis vector. Their volumes are \(c^{-s}/\zeta(s)\) by the Euler product. Thus
+\[
+     \Zc=L^\infty(c(x)),\qquad
+     \Rad=\M^K=L^\infty(\R^s)\bt\Zc .
+\]
+We write \(E_c=M_{\one_{\Sigma_c}}\) on \(\HF\) and suppress tensor identities.
+
+\subh{The class observable}
+Use the Euclidean real norm and the finite maximum norms of [20, p.~17]. With natural logarithms the height and the band projection are
+\[
+  h=\log\norm r_2+\sum_p\log\norm{x_p}_{p,\max}
+    =\log(\norm r_2/c(x)),\qquad
+  \Ht=M_{\one_{\{0\le h<\log 2\}}}.                               \tag{2}
+\]
+The product formula gives \(c(qx)=|q|_\infty c(x)\) for \(q\in\Q^\times\). Hence \(\Ht\) is a genuine class observable, central also in the crossed product by simultaneous rational scaling.
+
+\subh{The real clock observations}
+Define the abelian algebra \(\Cl\) generated by
+\[
+    C_{i,k}=M_{\one_{\{|r_i|<2^k\}}}\quad (1\le i\le s,\ k\in\Z),
+       \qquad \Oc=M_{\one_{\{r_i>0\ \forall i\}}}.                 \tag{3}
+\]
+The cuts record the integer bins of the individual depths \(-\log |r_i|/\log 2\). On each real factor the ratio of the multiplicative weight to Lebesgue measure is \(|r_i|^{-1}\). Its imaginary powers give the individual modular clocks on the operator algebra with the corresponding weight. The cuts live on the additive cover. The chamber bit continues the positive orientation of the shell. It changes under global sign reversal. The absolute clocks alone have no sign information.
+
+\newpage
+\heading{04}{What modular stability means here}{THE PAIRED EFFECT AND ITS FAITHFUL WEIGHT}
+For any \(K\)-invariant event \(B\), set \(A_B=U^*M_{\one_B}U\). Let \(q_B\) be the yes probability of a fixed reference arm. Averaging the swap between the signal and reference, then reading the arithmetic arm gives the paired effect
+\[
+    C_B=\tfrac12(A_B+q_B I),\qquad L_B=I+C_B,\qquad
+    t_*=\pi/\log 2.
+\]
+The tilted weight on \(\B(\HH)\) is \(T\mapsto\Tr(L_B^{1/2}TL_B^{1/2})\) for positive \(T\). Its modular action is \(\sigma^B_t=\Ad L_B^{it}\). This weight is faithful, normal and semifinite. On a finite grid one may divide the density by its trace. The tilt is the conditioning test of [35, pp.~11--14]. The original shell state and the tilted weight generate different flows.
+
+\panel{\topic{Stability}For all invariant \(B\), require \(\sigma^B_{t_*}(\M)\subseteq\M\). This is equivalent to
+\[
+                       U^*\Rad U\subseteq\M .                     \tag{4}
+\]
+In that case the modular actions fix \(\M\) pointwise at every time. It is immaterial which reference arm was used.}
+
+\topic{Proof}Put \(a=1+q_B/2\), \(b=a+1/2\). The phases of \(V=L_B^{it_*}\) lie on an arc of length \(t_*\log(b/a)\le\pi\log_2(3/2)<\pi\). Rotating the midpoint to one gives strictly positive real part. Neither \(V\) nor \(V^*\) carries a nonzero vector to an orthogonal one.
+
+For a position projection \(Q\), let \(Q'=VQV^*\). Under stability the two commute. A vector in \(Q(I-Q')\) would be carried into \(Q'\), orthogonal to itself. Apply \(V^*\) on \(Q'(I-Q)\) as well. Thus \(Q=Q'\). Maximal abelianness gives \(V\in\M\) and the two distinct phases recover \(A_B\) by functional calculus. Conversely if \(A_B\in\M\) the entire flow fixes position. \markend
+
+By testing invariant events, (4) says exactly that the frame-averaged output density depends only on \(|f|^2\). Indeed equality on all rephasings forces each \(A_B\) to commute with all input phases by polarization. See [35, p.~13].
+
+\newpage
+\heading{05}{Two tests without dilation arrows}{AN EQUIVALENCE FOR THE SAME IMPLEMENTATION}
+All statements refer to the given \(U\). Removing the phase and real permutation of page 2 leaves \(\Ht,\Oc\) unchanged and only relabels the clock cuts.
+
+\panel{\topic{Theorem}Under the shell and Fourier hypotheses, the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item The conditional modular stability of page 4 holds.
+\item The coarse real clocks are still position observations, \(U^*\Cl U\subseteq\M\), and the band obeys the one-sided support condition
+\[
+                         (I-\Ht)U\Ht=0.                            \tag{5}
+\]
+\item \(U^*\Cl U\subseteq\M\) and \(U^*\Ht U\) commutes with the additive characters of the diagonal rational vectors \(\lambda\in\Q^s\).
+\item \(U_0=I\otimes W\), with \(W\) a finite-adele unitary commuting with \(\ff\) and with every \(E_c\).
+\end{enumerate}}
+
+The character in item 3 is \(M_{\chi_\lambda}\) for the self-dual pairing on \(\R^s\times X\). Thus item 3 tests a countable group of phases on one output event. A single inclusion \(U^*W^*(\Cl,\Ht)U\subseteq\M\) suffices. In particular a symmetry of this coarse algebra passes the test.
+
+\subh{How the proof fits together}
+Item 4 gives 1--3 immediately. Item 1 gives 3 by (4), since the clocks and the band belong to \(\Rad\). Pages 6--8 show that the common clock hypothesis already gives \(U_0=I\otimes W\). Page 9 uses (5) to obtain item 4. Pages 10--11 prove the same conclusion from the rational phases, using the finite reciprocal-ball argument of [32].
+
+\subh{What has to be supplied}
+Only the clocks in (3) need remain measurable in the input position. They can initially depend on the entire input, including finite directions. No classicality is assumed for every invariant event. However, the existence of these clock and height observables does not require a shell implementation to respect them. Pages 12--15 separate the hypotheses.
+
+\newpage
+\heading{06}{Why the clock cuts cannot move}{LOCAL FOURIER DATA FOR A POSITIVE MEASURE}
+Let \(D\) be as in (1). Suppose a bounded measurable real set \(S\subset\R^s\) has
+\[
+        U_0^* M_{\one_S} U_0=M_{\one_T}
+\]
+for some measurable \(T\subseteq\R^s\times X\). We claim \(T=S\times X\) modulo null sets.
+
+\subh{Fixed waves give a local identity}
+Choose nonzero \(f\in C_c^\infty(D)\). Small translates of \(f\) remain in \(D\). By (1) and Fourier commutation, both \(\widehat f\otimes\one_{n^{-1}G}\) and its multiples by \(e^{-2\pi i u\cdot r}\) for small \(u\) are fixed by \(U_0\). Test the displayed identity between these two vectors. For each \(n\) the finite positive measures
+\[
+ \begin{split}
+   \dd\mu(r)&=|\widehat f(r)|^2\int_{n^{-1}G}\one_T(r,x)\dd x\ \dd r,\\
+   \dd\nu(r)&=|\widehat f(r)|^2 n^s\one_S(r)\dd r
+ \end{split}
+\]
+have the same Fourier transform in a neighborhood of zero.
+
+\panel{\topic{Local uniqueness}If two such measures have all moments and one has bounded support, equality of their Fourier transforms near zero forces equality of the measures.}
+
+\topic{Proof}Here both densities are bounded by \(n^s|\widehat f|^2\), so differentiation gives equality of all moments. If \(\nu\) is supported in the closed ball of radius \(R\) about zero, then for any \(R'>R\) and every integer \(m\ge1\),
+\[
+       \mu(\norm r_2>R')\le (R/R')^{2m}\nu(\R^s).
+\]
+Send \(m\) to infinity. Both measures now have compact support, so polynomial approximation gives equality. \markend
+
+The real analytic function \(|\widehat f|^2\) is nonzero almost everywhere, since it is not identically zero. The integral over \(n^{-1}G\) is therefore either its full volume or zero as prescribed by \(S\). Exhaust \(X\) along \(n=j!\) to prove the claim.
+
+Intersect each real cut or chamber with the cubes \((-2^k,2^k)^s\) and pass to the increasing limit. The clock hypothesis now implies that \(U_0\) commutes with every generator of \(\Cl\).
+
+\newpage
+\heading{07}{Doubling intervals generate all real operators}{FOURIER COMPRESSION AND THE TWO PARITIES}
+We prove an identity on the ambient representation, irrespective of \(U\),
+\[
+       W^*(\Cl,\FF^*\Cl\FF)=\B(\HR)\otimes I .                   \tag{6}
+\]
+First keep the absolute cuts in just one real coordinate. Put \(P_R=M_{\one_{(-R,R)}}\), \(R=2^k\), and let \(F_1\) be the one-dimensional Fourier transform. On that interval the operator
+\[
+    \frac1{2\delta}P_R F_1^*P_\delta F_1P_R
+\]
+has kernel
+\[
+      \frac{\sin(2\pi\delta(x-y))}{2\pi\delta(x-y)}
+         =\sum_{m\ge0}\frac{(-1)^m(2\pi\delta)^{2m}}{(2m+1)!}
+                                                (x-y)^{2m}.
+\]
+The series converges uniformly for fixed \(R\) and bounded \(\delta\). As \(\delta=2^{-j}\to0\), take the limit, then repeatedly subtract the terms obtained and divide by the next power of \(\delta\). These are Hilbert--Schmidt limits on the interval. Consequently the generated algebra contains every kernel \(K_m(x,y)=(x-y)^{2m}\) there, extended by zero outside.
+
+\subh{Separating even and odd functions}
+The constant kernel gives the rank-one projection \(P_0'\) onto constants on the interval after normalization. Then
+\[
+                (I-P_0')K_1(I-P_0')=-2\,|x\rangle\langle x|
+\]
+in the interval space. Thus we have one line of each parity. The vectors \(K_m\one\) span the even polynomials by their successive leading terms. The vectors \(K_m x\) for \(m\ge1\) span the odd polynomials, since their leading coefficient is \(-2m\int_{-R}^R y^2\dd y\) in degree \(2m-1\).
+
+Products through the two lines give all rank-one kernels within either parity by polynomial density. Increasing \(R\) to infinity gives both full parity blocks on the line. Indeed interval truncations of any two vectors converge in norm, then the associated rank-one operators do too. All generators considered so far commute with reflection, so these are exactly the two blocks.
+
+\panel{Only a sequence of available radii tending to zero and a sequence tending to infinity were used in each coordinate. Whole doubling intervals are a convenient arithmetic choice. No fine readout of the real depths has been assumed.}
+
+\newpage
+\heading{08}{One chamber joins all the parity blocks}{THE ALGEBRA GENERATED BY THE GEOMETRY}
+Apply page 7 in each labelled coordinate. The transform on the other factors cancels in \(\FF^* C_{i,k}\FF\). We obtain the direct sum of full operator algebras on the \(2^s\) joint parity spaces of \(\HR\), amplified by \(I\) on \(\HF\).
+
+Write real functions over \(a=(|r_1|,\ldots,|r_s|)\in(0,\infty)^s\) with a fiber indexed by the signs \(\epsilon\in\{\pm1\}^s\). In the character basis of that finite group, the all-positive sign vector has all entries \(2^{-s/2}\). Consequently every block of \(\Oc\) between two parity spaces is \(2^{-s}I\) in this identification. Cutting down with the parity projections and multiplying by the full diagonal blocks supplies all off-diagonal blocks. This proves (6). \markend
+
+\topic{First application}By page 6, \(U_0\) commutes with \(\Cl\). Fourier commutation gives commutation with the left side of (6). The commutant of \(\B(\HR)\otimes I\) is \(I\otimes\B(\HF)\), so \(U_0=I\otimes W\). Then \(W\ff=\ff W\). In particular (1) gives \(W\one_{nG}=\one_{nG}\) and \(W\one_{n^{-1}G}=\one_{n^{-1}G}\) for every positive integer \(n\).
+
+\panel{\topic{Intrinsic algebra}Before adjoining any rational dilation arrows, put
+\[
+               \Alg=W^*(\Cl,\FF^*\Cl\FF,\Ht).
+\]
+Then
+\[
+       \Alg=\B(\HR)\bt\Zc,\qquad Z(\Alg)=I\otimes\Zc .             \tag{7}
+\]}
+
+\topic{Proof}For a bounded operator in \(\Alg'\), (6) gives \(I\otimes T\). On the sector of content \(c\), the band is the real annulus projection \(J_c=M_{\one_{\{c\le\norm r_2<2c\}}}\). The \(d,c\) block of the commutation relation is
+\[
+                    (J_d-J_c)\otimes E_d T E_c=0.
+\]
+Distinct annuli have a difference of positive measure. Thus \(T\) is block diagonal in content. Conversely every such \(T\) works. Taking the bicommutant proves (7). \markend
+
+The algebra in (7) uses the band in position. We have not added its Fourier transform to the generating list.
+
+\newpage
+\heading{09}{Why one band suffices}{AN EXACT FORMULA FOR THE MASS THAT LEAVES}
+We now have \(U_0=I\otimes W\). For a content \(c\) choose a unit wave \(v\) supported on \(\Sigma_c\). Couple it with a unit real wave \(g_c\) whose squared density has uniform angular law and whose logarithmic radius \(\log_2(\norm r_2/c)\) is uniform on \([0,1)\). In polar coordinates this density is proportional to \(\norm r_2^{-s}\) on the annulus. Thus \(\Ht(g_c\otimes v)=g_c\otimes v\).
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{band.pdf}
+\end{center}
+{\small\color{teal}\textbf{Figure 1.} For \(u=\log_2(d/c)\in(0,1)\), the allowed interval moves from \([0,1)\) to \([u,1+u)\). Its lost fraction equals \(u\).}
+
+\panel{\topic{Exact formula}With \(\lambda(d,c)=\min(1,|\log_2(d/c)|)\),
+\[
+ \norm{(I-\Ht)U_0(g_c\otimes v)}^2
+              =\sum_{d\in\Ql}\lambda(d,c)\,\norm{E_d Wv}^2.         \tag{8}
+\]}
+
+\topic{Proof}The different output contents are orthogonal. On the \(d\)-part the logarithmic real radius must lie in \([\log_2(d/c),1+\log_2(d/c))\) to remain inside the band. Its excluded fraction is exactly \(\lambda(d,c)\). Sum over \(d\). \markend
+
+If (5) holds, every summand is zero. Each weight off \(d=c\) is strictly positive, so \(W\) has no off-diagonal content blocks. This proves \(2\Rightarrow4\) of page 5. In fact it suffices to have zero leakage for these product probes on a dense family of unit vectors in each content sector.
+
+The same argument works for any finite log interval of positive length, dividing the absolute log displacement by that length in matching units. The doubling width is convenient for the arithmetic clock. No uniqueness of the width is claimed.
+
+\newpage
+\heading{10}{A second test with rational phases}{THE ADDITIVE DIAGONAL AFTER SEPARATING THE REAL FACTOR}
+Use item 3 of page 5. The real permutation removed on page 2 fixes the band. In \(U^*\Ht U=U_0^*\Ht U_0\) the real factor now acts only by multiplication. At real radius \(\rho\) the finite operator is
+\[
+           W^* T_\rho W,\qquad
+      T_\rho=\sum_{\rho/2<c\le\rho} E_c .
+\]
+For every \(\lambda\in\Q^s\) the rational character is a product of a scalar phase in \(r\) and a finite character in \(x\). The scalar cancels. Countability and polar coordinates give a common conull set of radii on which each \(W^*T_\rho W\) commutes with all the finite rational characters.
+
+\subh{Why the diagonal works at this step}
+Rational vectors are dense in \(X\). For any finite precision, clear denominators and choose integer residues by the Chinese remainder theorem. The corresponding character multipliers vary strongly continuously and generate \(L^\infty(X)\) by separation of points. Their commutant is that same multiplication algebra. This argument uses density in the finite adeles. The full diagonal rational lattice in \(\R^s\times X\) is discrete.
+
+Choose a countable dense subset of the good radii. For fixed \(c\), intersect the bands for all chosen \(\rho\) in \([c,2c)\). They retain \(c\). For \(d\ne c\), an open interval of those radii excludes \(d\). Hence \(W^*E_cW\) is multiplication. In particular
+\[
+  W^* M_{\one_{qG}} W\text{ is a multiplier for every }q\in\Ql,
+\]
+since membership in \(qG\) is equivalent almost everywhere to \(c(x)/q\in\Z\).
+
+\panel{\topic{Fixed outer balls}Write \(W^*M_{\one_{n^{-1}G}}W=M_{\one_A}\). Applying it to the fixed vector \(\one_{m^{-1}G}\) for multiples \(m\) of \(n\) gives \(\one_{A\cap m^{-1}G}=\one_{n^{-1}G}\). Exhausting the space shows \(A=n^{-1}G\) almost everywhere.}
+
+The conclusion that every pulled-back arithmetic event is multiplication already gives item 1. We include the stronger fixed-content conclusion next. It rules out a hidden relabelling of the arithmetic sizes.
+
+\newpage
+\heading{11}{Recovering every content sector}{THE RECIPROCAL FINITE BALLS}
+We give the remaining argument of [32, pp.~13--14] for clarity. Take \(q=a/b>0\) in lowest terms. Write \(B,B'\) for the sets representing the pulled-back projections of \(qG,q^{-1}G\), respectively. By the fixed outer balls,
+\[
+     B\subset b^{-1}G,\quad B'\subset a^{-1}G,\quad
+     W^*\one_{qG}=\one_B,\quad W^*\one_{q^{-1}G}=\one_{B'} .
+\]
+For example, apply the first pulled-back projection to the fixed vector \(\one_{b^{-1}G}\). Unitarity and Fourier commutation give
+\[
+      \vol(B)=q^{-s},\qquad \vol(B')=q^s,\qquad
+                       \ff\one_B=q^{-s}\one_{B'} .
+\]
+
+\subh{The equality case}
+For almost every \(\xi\in B'\) the integral of its character over \(B\) equals the volume of \(B\). The character must be one there almost everywhere. Let \(H\) be the subgroup of all such \(\xi\). It is closed by Fourier continuity and open because it contains a positive-measure set. For the latter fact, a positive-measure finite subset overlaps its sufficiently small translates, by translation continuity in \(L^2\).
+
+Use a countable dense subset of \(H\) and continuity of characters to get \(B\subseteq H^\perp\) almost everywhere. The annihilator \(H^\perp\) is compact, and positive measure makes it open too. Duality gives compactness of \(H\). The Haar volumes of these two compact open annihilators multiply to one by Plancherel. As the volumes of \(B,B'\) already multiply to one, \(B=H^\perp\) and \(B'=H\) modulo null sets.
+
+\subh{Coprime numerator and denominator}
+Now \(H\subseteq a^{-1}G\), so \(aG\subseteq B\subseteq b^{-1}G\). In the quotient
+\[
+                  b^{-1}G/aG\simeq(\Z/ab\Z)^s
+\]
+the subgroup \(B/aG\) has order \(b^s\). Its projection to the \(a\)-factor is trivial and it fills the \(b\)-factor. The unique lift is \(qG\).
+
+Thus \(W\) commutes with every rational ball. The event \(\nu_p(x)\ge j\), for any integer \(j\), is the union of \((p^j/m)G\) over positive \(m\) coprime to \(p\). These coordinate tests determine \(c(x)\). This finishes \(3\Rightarrow4\) and the theorem on page 5. \markend
+
+\newpage
+\heading{12}{All real clocks can pass while height fails}{A REVERSIBLE EXCHANGE AT TWO}
+Take \(s=2\). On \(\Qt^2\) let \(G_2=\Zt^2\), \(P_j=M_{\one_{2^{-j}G_2}}\), and let \(D_l\) average translations by \(2^lG_2\). Put \(S_j=2^{-j}G_2\setminus 2^{1-j}G_2\). For \(j,l\ge1\) define
+\[
+      Q_{jl}=(P_j-P_{j-1})(D_l-D_{l-1}).
+\]
+The projections commute within this product, since integral translation preserves the indicated balls. Fourier interchanges \(P_j,D_j\), hence \(Q_{jl},Q_{lj}\). Each projection commutes with the full \(\GL_2(\Zt)\) action. Its range has position in \(S_j\) and frequency in \(S_l\).
+
+Let \(Q=Q_{12}\), \(Q'=Q_{21}\), and \((T f)(x)=f(2x)/2\). Haar scaling makes \(T\) unitary. It takes \(Q\) onto \(Q'\), and Fourier conjugates \(T\) to \(T^*\). Thus
+\[
+                       V=I-Q-Q'+TQ+T^*Q'                          \tag{9}
+\]
+is a self-adjoint unitary commuting with Fourier. Use it at two and the identity on all other factors. This modifies the exchange of [33, pp.~4--8] by using vector balls and two adjacent scales.
+
+\panel{\topic{Preserved data}The operation fixes the integral strip pointwise, commutes with the entire frame group \(K\), and commutes with every real operator. In particular all individual clocks and the chamber pass. It also fixes every \(K\)-invariant wave. Such waves are constant on each local sphere in the variable at two, where the differences of translation averages vanish.}
+
+For any \(m\ge0\) the self-dual local resolution cut \(P_mD_m\) is zero on both exchanged spaces if \(m<2\) and one on both if \(m\ge2\). It commutes with (9). This includes the local factors of all joint resolution cuts in [32, p.~19]. Yet \(V^*P_1V=P_1-Q+Q'\) is not a position projection.
+
+The grid \(2^{-2}G_2/2^2G_2\) has \(16^2=256\) cells. The entries of \(Q,Q'\) are dyadic and the dilation between their ranges has factor \(1/2\). The denominator calculation on page 13 makes this a reversible local ATG operation with linear entry height on powers, grouping the two fields at two as one site.
+
+\newpage
+\heading{13}{Two packets and the same input positions}{A BINARY EVENT ON THE FULL CLASS SPACE}
+On the grid use cells \(i/4+4G_2\), \(i\in(\Z/16\Z)^2\). Take the following normalized coefficients, zero elsewhere, in the orthonormal indicator basis.
+\[
+\begin{array}{lrrrr}
+\toprule
+ i&(2,0)&(2,8)&(10,0)&(10,8)\\
+\midrule
+ f_+&1/2&1/2&1/2&1/2\\
+ f_-&1/2&1/2&-1/2&-1/2\\
+\bottomrule
+\end{array}
+\]
+The four cells fill \(e_1/2+2G_2\subset S_1\). Their constant vector is fixed. The difference vector has mean zero on this coset, so it lies in \(Q\) and moves to \(S_2\).
+
+At every odd prime take the primitive part of the integral lattice, using the normalized indicator of their product. It has positive measure because \(\sum_p p^{-2}<\infty\). Give both packets the same real unit wave supported on \(1/2<\norm r_2<1\). The input content is \(1/2\) for both packets. The two output contents are \(1/2\) and \(1/4\). Equation (2) gives band probabilities one and zero.
+
+\panel{\topic{A modular witness}Write \(A=U^*\Ht U\) and include the common factors in \(f_\pm\). These are eigenvectors of \(A\) at one and zero. The vectors \(u=(f_++f_-)/\sqrt2\) and \(v=(f_+-f_-)/\sqrt2\) have disjoint position supports, yet for the tilt of page 4,
+\[
+ |\langle u,L^{it_*}v\rangle|
+    =\tfrac12|b^{it_*}-a^{it_*}|
+    =\sin\!\left(\tfrac\pi2\log_2(b/a)\right)>0 .                 \tag{10}
+\]
+Page 4 then excludes modular stability. No choice of reference cancels the phase difference.}
+
+On the grid \(D_2,D_1,D_0\) have averaging denominators \(1,4,16\). A row of \(TQ\) comes from half a row of \(Q\), whose denominator divides four, and \(T^*Q'\) is its transpose. Thus \(16V\) is integral. Off-diagonal entries within \(S_2\) attain magnitude \(1/16\). Tensor powers in either direction have exact denominator \(2^{4n}\), use one copy and have both approximation errors zero. The signal-by-answer probability table has rank two against identical input columns of rank one [33, p.~10].
+
+\newpage
+\heading{14}{Height and the product clock can both pass}{WHY THE LABELLED REAL COORDINATES MATTER}
+Take \(s\ge2\) and work at two on \(G_2=\Zt^s\). Use the notation of page 12 in this dimension. Let \(Q_0=Q_{11}\) on the finite factor, tensored with the identity at the other primes. It is fixed by Fourier conjugation. It commutes with every content projection since it lives on a single sphere at two and leaves all other factors alone. It annihilates the integral strip.
+
+Let \(S\) exchange the first two real coordinates. Define
+\[
+              U=I\otimes(I-Q_0)+S\otimes Q_0.                      \tag{11}
+\]
+This is a self-adjoint unitary commuting with Fourier and with the action of \(K\). It acts identically on the shell.
+
+\subh{What survives}
+The swap preserves the real Euclidean norm, the product density \(\prod_i |r_i|^{-1}\), the positive chamber, and every symmetric function of the real coordinates. Thus \(U\) commutes with these multipliers, the entire height observable and all unlabelled clock readings. It fixes every simultaneous rational position window
+\[
+          P_q=M_{\one_{qJ^s\times qG}}\qquad(q>0)
+\]
+because the real box is symmetric and \(Q_0\) commutes with finite content. It respects the joint resolution cuts in [32, p.~19] as well, since the same real mesh is used in each field.
+
+\subh{What fails}
+In \(e_1/2+G_2\) take a normalized constant packet and another of the same absolute value with opposite signs on the two halves specified by the first binary digit of the integral displacement in coordinate one. The second belongs to \(Q_0\), the first to its kernel. Choose the same real unit wave with \(0<r_1<1<r_2\). The clock event \(|r_1|<1\) now has probabilities one and zero.
+
+\panel{The band, the product clock and even all rational position windows together do not force stability for the full invariant algebra \(\Rad\). A labelled real event remains an arithmetic observable because the frame averaging acts only at the finite places.}
+
+If the objective is only to recover the windows or the metric on the shell, this example already has those properties. Full conditional modular stability is a stronger objective.
+
+\newpage
+\heading{15}{What the chamber bit does}{AN OBSTRUCTION THAT RESPECTS EVERY ABSOLUTE CLOCK}
+Keep \(Q_0\) from page 14 and replace the real swap in (11) by reflection of the first real coordinate,
+\[
+     (R_1 f)(r)=f(-r_1,r_2,\ldots,r_s),\qquad
+     U=I\otimes(I-Q_0)+R_1\otimes Q_0 .
+\]
+The operation commutes with additive Fourier, every individual absolute clock, the full height and all content projections. It again fixes the shell. Use the same finite packets as on page 14 and a real unit wave in the positive chamber. Only the second packet changes chamber, so \(U^*\Oc U\) cannot be multiplication. The sign of \(r_1r_2\) distinguishes them even on the quotient by global sign.
+
+\subh{Why an orientation is needed on the cover}
+The absolute cuts and their Fourier transforms give precisely the joint parity blocks on page 8. A projection joining the blocks is needed to obtain all real operators by that construction. The bit \(\Oc\) does this in one step. Equivalently one could use positive oriented intervals on every real coordinate, since Fourier squared gives the corresponding reflected intervals.
+
+If we insist on using only observations invariant under simultaneous multiplication by \(-1\), there is an additional ambiguity for the full target \(\Rad\). Replace \(R_1\) by global real reflection and, on the \(Q_0\)-sector, reflect the finite vector as well. More precisely let \(R=\FF^2\) and set
+\[
+             U=(I-I\otimes Q_0)+R(I\otimes Q_0).
+\]
+This unitary commutes with every absolute clock and every multiplier in \(\Rad\) invariant under simultaneous real reversal. Indeed \(Q_0\) commutes with all of \(\Rad\), and global reflection commutes with the indicated subalgebra. The positive chamber still detects failure with the same two packets.
+
+\panel{\topic{Scope}The problem in [32--35] asks about all labelled positions on the additive cover after finite frame averaging. If one changes the target to globally even events, the last ambiguity is invisible. The height band itself is invariant under the full rational group. The extra orientation in (3) belongs to the measured real geometry.}
+
+\newpage
+\heading{16}{Combining orientation and height in one event}{A TEST THAT CAN DESCEND TO THE NEGATIVE RATIONALS}
+Let \(\Gamma=\{\pm1\}^s\) act by real sign changes. Take any nonempty subset \(S\subseteq\Gamma\) of allowed chambers. Write \(H=\{\epsilon:\epsilon S=S\}\) and use
+\[
+          \Cl_0=W^*(C_{i,k}: i,k),\quad
+          P_S=M_{\one_{\{\operatorname{sgn} r\in S\}}},\quad
+          B_S=P_S\Ht .
+\]
+Let \(\Rad^H\) denote the frame-invariant position algebra also invariant under the real signs in \(H\). This time the separate chamber bit is absent from \(\Cl_0\).
+
+\panel{\topic{Chamber theorem}The following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item All conditional modular tests for events in \(\Rad^H\) pass.
+\item \(U^*\Cl_0 U\subseteq\M\) and \((I-B_S)U_0 B_S=0\).
+\item \(U_0\) commutes with \(\Rad^H\).
+\end{enumerate}
+The normalization by the shell permutation matters if it moves \(S\). Item 1 is understood for the events in the normalized output coordinates, equivalently with \(U_0\) throughout.}
+
+\topic{Proof of \(2\Rightarrow3\)}Pages 6--8 before adjoining \(\Oc\) show that \(U_0\) is a constant operator on each real parity block, acting only on the finite factor within it. Transform the finite sign group from characters back to signs. Equivalently,
+\[
+                U_0=\sum_{\epsilon\in\Gamma} R_\epsilon\otimes T_\epsilon,
+        \qquad (R_\epsilon f)(r)=f(\epsilon r).                    \tag{12}
+\]
+Indeed each parity projection is the signed average of these reflections with its character as coefficient. Every \(T_\epsilon\) commutes with \(\ff\) by Fourier commutation and linear independence of the reflections.
+
+Use \(v\in E_c\HF\) of norm one and the real probe of page 9 restricted and renormalized to a single chamber \(\eta\in S\). The summands in (12) go to disjoint chambers. If \(\epsilon\eta\notin S\), zero leakage forces \(T_\epsilon v=0\). For every \(\epsilon\notin H\) some such \(\eta\) exists. For \(\epsilon\in H\), the calculation in (8) forces \(E_d T_\epsilon E_c=0\) for all \(d\ne c\). These conditions imply item 3. Item 3 gives item 1 by page 4.
+
+\newpage
+\heading{17}{Which signs can remain unresolved?}{THE CONVERSE AND THE CLASS-SPACE SPECIALIZATION}
+Assume item 1 on page 16. By page 4 every pulled-back projection in \(\Rad^H\) is multiplication. In particular this holds for the absolute cuts and \(P_S\). Apply page 6, using intersections with bounded cubes. Then \(U_0\) commutes with \(\Cl_0\) and \(P_S\). As in (12) it is a sum of sign changes with finite coefficients. Commuting with \(P_S\) eliminates all coefficients outside \(H\), by testing one input chamber at a time.
+
+\subh{The height band after taking parity blocks}
+On the sign-character block \(\chi\) of the real factor, \(U_0\) acts on finite variables by a unitary
+\[
+                   W_\chi=\sum_{\epsilon\in H}\chi(\epsilon)T_\epsilon .
+\]
+Each commutes with \(\ff\). All fix \(\one_{nG}\) for every positive integer \(n\). To see this, project (1) onto the character block. A nonzero real wave supported in \(D\) has a nonzero component in every parity since its sign reflections have disjoint supports.
+
+At almost every absolute real vector \(a\), the operator \(U_0^*\Ht U_0\) is a multiplication operator on the signs and the finite variables. It commutes with every real sign change, since \(U_0\) and \(\Ht\) do. Thus this multiplier is independent of the signs. In the character basis its blocks
+\[
+                    W_\chi^* T_{\norm a_2} W_\chi
+\]
+are all finite position multipliers, with \(T_\rho\) as on page 10. Polar coordinates give the assertion for almost every radius. Pages 10--11 now give commutation of every \(W_\chi\) with every \(E_c\). Together with the support in \(H\) this gives item 3 and hence item 2. \markend
+
+\panel{\topic{Two useful choices}For the single positive chamber, \(H=\{1\}\). One oriented band and the absolute cuts suffice for the entire target. For the positive and negative chambers together, \(H=\{1,-1\}\) with simultaneous signs. The combined event is then invariant under \(\Q^\times\) and the conclusion covers all globally even arithmetic positions.}
+
+In the second case it covers in particular every frame-invariant class observable. Those are functions of \(r/c(x)\) modulo global sign, since one can scale the content to one. The clock cuts still belong to the additive cover. The equivalence uses the full globally even target, which also contains these cuts.
+
+\newpage
+\heading{18}{Close contents and the limits of approximation}{WHAT AN AVERAGE LEAKAGE BOUND CAN CERTIFY}
+Work after clock separation. Suppose (8) is at most \(\varepsilon\) for all \(c,v\). For \(0<\delta\le1\),
+\[
+      \sum_{|\log_2(d/c)|\ge\delta}\norm{E_d Wv}^2
+                       \ \le\ \varepsilon/\delta .                 \tag{13}
+\]
+On any finite list of contents one may insert the minimum positive log gap, capped at one, to bound mixing inside the list. On all positive rationals there is no such gap.
+
+\subh{A compatible family approaching equality}
+Take \(q=a/b>1\) reduced. For \(p\mid ab\) put
+\[
+        j_p=1+v_p(a),\qquad l_p=1+v_p(b).
+\]
+Use page 12 at prime \(p\) on \(s=2\) fields, replacing two by \(p\). Form \(Q\) from the tensor product of the \(Q_{j_p l_p}\) over these primes, tensored with identity elsewhere. Let \(Q'\) use the reversed indices. The two nonzero projections are orthogonal. On the finite adeles use the unitary
+\[
+                    (T_q f)(x)=q^{s/2} f(x/q).
+\]
+The finite modulus of \(q\) is \(1/q\). Position valuations increase by \(v_p(q)\) and frequency valuations decrease by the same amount. Thus \(T_q\) sends \(Q\) onto \(Q'\) and Fourier conjugates it to its adjoint.
+
+Use (9) with \(T_q,Q,Q'\). The new operation fixes the integral strip and the real variables, and commutes with Fourier and all finite frame changes. Each self-dual local cut contains both exchanged spaces or is orthogonal to both at the affected primes. Elsewhere \(q\) acts by a local unit and preserves the cuts. This dilation is used to build a counterexample. Its covariance is never required of admissible operations.
+
+\panel{\topic{Sharpness}For an input of content \(c\), the \(Q\) part moves to \(qc\), the \(Q'\) part to \(c/q\), and the complement stays at \(c\). The projections reduce content, so the largest value of (8) is \(\min(1,\log_2 q)\). It is attained by a unit vector in \(Q\) of a single content. Such vectors exist by the countable content decomposition.}
+
+Set \(q=(b+1)/b\). The average leakage tends to zero, yet some contents move entirely. Concentrating the real wave on the lost part of the band even gives \(\norm{(I-\Ht)U\Ht}=1\) at each step.
+
+\newpage
+\heading{19}{What happens on the integral labels?}{THE TRANSVERSE METRIC AND A NONLINEAR REALIZATION}
+Page 5 gives \(U_0=I\otimes W\) preserving all finite rational balls, including \(G\). The label action on \(G\) is therefore a fixed measure-preserving pullback, independent of \(r\). It commutes with averaging on every \(mG\)-coset. Indeed the latter projection is the Fourier conjugate of the projection for \(m^{-1}G\). Its range on \(G\) consists of functions of the residue modulo \(mG\).
+
+The pullback and its inverse permute each finite residue algebra. These permutations are compatible under reduction and give a homeomorphism \(\Phi\) of \(G\), equal to the measured one almost everywhere. The simultaneous modular shifts on the shell give
+\(b\Phi(aw)=a\Phi(bw)\) for reduced \(1/2<a/b<2\), by applying their diagonal action on the domain \(bG\). Continuity removes null sets. At \((j+1)/j\) for \(j\ge2\) this gives
+\(2\Phi(jw)=j\Phi(2w)\) for all \(j\ge2\). Taking \(j=1+n!\to1\) in \(F\), then using integer density, yields
+\[
+                  \Phi(tw)=t\Phi(w)\qquad (t\in F).
+\]
+Prime idempotents give dependence only on the corresponding input prime. The congruences recover the ATG transverse metric and its dilated comparisons [29--32].
+
+\subh{An explicit nonlinear operation}
+Use two coordinates \(y,z\) at two and leave the others unchanged. Keep \(z\) and send
+\[
+        y\longmapsto
+       \begin{cases}
+         -y &  v_2(y)=v_2(z)<\infty,\\
+          y &  \text{otherwise}.
+       \end{cases}                                                \tag{14}
+\]
+This involution is homogeneous. Modulo \(2^d\) a nonzero first residue determines \(v_2(y)<d\) and whether the second valuation matches. A zero first residue stays zero. Thus all residue maps are bijections. The map fixes the two coordinate vectors and sends their sum to \((-1,1)\), so is nonlinear already modulo four.
+
+\panel{The map respects all partial simultaneous shifts on the shell by homogeneity, preserves both shell functionals, and acts there by pullback. At fixed nonzero \(y\) a Haar seed \(z\) flips its sign with probability \(2^{-v_2(y)-1}\). This example illustrates a nontrivial randomization. No claim of a constant fair sign law is needed.}
+
+\newpage
+\heading{20}{Why the arrows remain free}{AN EXTENSION AND A FINITE FAILURE OF COVARIANCE}
+Let \(L=L^2(\Zt^2)\) inside \(L^2(\Qt^2)\), \(L_0=L\ominus\C\one_{\Zt^2}\), and \(F_2\) the local transform. Write \(V\) for the pullback of (14). It fixes constants and commutes with reflection. Use the extension of [31, p.~10],
+\[
+ \begin{array}{c|ccc}
+ \toprule
+     &L_0&F_2L_0&(L_0\oplus F_2L_0)^\perp\\
+ \midrule
+  U_2&V&F_2 V F_2^*&I\\
+ \bottomrule
+ \end{array}
+\]
+The first two spaces are orthogonal since \(F_2L_0\) vanishes on the integral ball. Fourier squared is reflection, so \(U_2\) commutes with Fourier. It preserves every inner ball by homogeneity and isometry. Every outer ball contains the whole integral space. On \(F_2L_0\) its cut is Fourier conjugate to residue averaging on \(L_0\), which commutes with \(V\). The cuts preserve both indicated spaces and therefore their orthogonal complement too.
+
+Use identity on the remaining places and real coordinates. This extension satisfies item 4 of page 5 and all the modular tests. It preserves every position window \(P_q\).
+
+\subh{The arrow at one quarter}
+On complete records let \((D_q f)(r,x)=f(r/q,x/q)\), unitary by the product formula. If \(U D_{1/4}P U^*=D_{1/4}P M_\omega\) for an input phase, conjugate \(P\FF D_{1/4}P\) by \(U\). The real kernel is nonzero and cancels. The finite kernel on the shell, up to the convention for complex conjugation, gives
+\[
+  e^{2\pi i\,\Phi(x)\cdot\Phi(y)/4}
+                   =e^{2\pi i\,x\cdot y/4}\omega(u,y)
+\]
+using residues modulo four. Indeed at every odd prime the character is trivial. The operation is an involution, so pullback and inverse pullback coincide. Set \(x=0\bmod4\) on a positive-measure class to get \(\omega=1\).
+
+\panel{At \(x=(1,0)\), \(y=(1,1)\) the pairing changes from \(1\) to \(-1\) modulo four. The phases are opposite. Thus the extension fails to preserve even this one arrow up to a source phase, while preserving every conditioned position test.}
+
+\newpage
+\heading{21}{The implication for Adelic ATG}{WHAT IS INTRINSIC AND WHAT REMAINS A COMPATIBILITY CONDITION}
+\renewcommand{\arraystretch}{1.13}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.415\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Information retained}&\textbf{Consequence}\\
+\midrule
+The shell action, Fourier commutation and the real clocks
+& The finite operation on page 12 can still exchange two contents. Integral frame symmetry and joint self-dual resolution do not exclude it.\\[6pt]
+Height, product clock, orientation and simultaneous position windows
+& A conditional real permutation on page 14 can change a labelled event.\\[6pt]
+All labelled absolute clock bins and the full height
+& A real reflection can still be controlled by a finite projection on page 15.\\[6pt]
+Coarse labelled clock bins, positive chamber and one height band
+& Under the compatibility in item 2 or 3 on page 5, all conditional modular tests pass. The finite content algebra appears as the center in (7).\\[6pt]
+Absolute clock bins and one height band restricted to the two constant-sign chambers
+& Under page 16, all globally even tests pass. These include the frame-invariant class observables.\\[6pt]
+Full conditional stability
+& All simultaneous rational position windows are fixed. The transport arrows can change, as (14) and page 20 show.\\
+\bottomrule
+\end{tabularx}}
+
+\subh{The comparison consequence}
+In the stable case, on any grid of normalized disjoint position cells the compressed invariant effects are diagonal. The full paired readout of [35] is therefore an exact stochastic processing of positions. For rational matrices with matrix entries and outcomes as the two sites this means zero additional ATG rate by [35, p.~10]. General complex amplitudes are handled by the position statement itself or by rounded two-input tables as in [35, p.~14].
+
+\panel{The reconstruction of the algebra is intrinsic to the displayed observables. Preservation of those observations by a proposed implementation requires justification beyond its behavior on the measured shell. The distinction holds even for the identity shell action.}
+
+One remaining question is whether a symmetry of the calibrated Dirac geometry on these same records must respect the coarse clock cuts and the height band. A joint resolution cut alone cannot supply the latter. The measured construction of [20] places its base and coefficient actions on separate factors.
+
+\newpage
+\heading{22}{Experiments and references}{REPRODUCING THE FINITE CALCULATIONS}
+Open \texttt{conditioning.html} locally. Move two finite contents relative to one another, inspect the exchanged packets and test the nonlinear map modulo four. The diagram on page 9 uses the same logarithmic radius convention.
+
+The calculator uses the Python 3.10 or later standard library. The finite checks additionally require NumPy. Run the following commands in the note directory.
+{\small\begin{verbatim}
+python3 conditioning.py band 1/2 1/4
+python3 conditioning.py band 100 101
+python3 conditioning.py packet
+python3 conditioning.py arrow 4
+python3 check_conditioning.py
+\end{verbatim}}
+
+\topic{Scope of the checks}The script constructs the two-dimensional grid exchange using integer matrices. It checks the Fourier relation, frame generators, resolution cuts, the two packets and the tilted modular witness. It tests the overlap calculation, sign stabilizers and homogeneous finite permutations. These checks concern specific finite statements. The reconstruction on the ambient representation and the limiting arguments use the proofs in this note, which have not been independently peer reviewed.
+
+\subh{Sources in this series}
+{\small
+\textbf{[20]} \emph{The trace, the state and ATG distance}, pp.~12--17. The coefficient extension, its Fourier action and the real Euclidean and finite maximum norms in ATG height.
+
+\textbf{[29--30]} \emph{Modular time and the full reversible graph}, pp.~5--7, and \emph{Arithmetic precision for auxiliary systems}, especially pp.~8--10. The simultaneous shift algebra on the shell, the relative clocks, homogeneity and congruences.
+
+\textbf{[31]} \emph{Fourier duality and common translations}, pp.~10--15. Extension of nonlinear isometries, the real permutation and the arrow obstruction.
+
+\textbf{[32]} \emph{Rational windows without dilation arrows}, pp.~2--7, 13--16 and 19--21. The normalization and fixed vectors used in (1), the reciprocal-ball argument, the rational content and the joint resolution cuts.
+
+\textbf{[33--34]} \emph{Tensor comparison and phase independence}, pp.~4--10, and \emph{Arithmetic measurements on replicas}, pp.~8--9. The scalar Fourier exchange, dyadic entry heights, the two-site rank argument and the reference experiment.
+
+\textbf{[35]} \emph{Modular sufficiency and paired measurements}, pp.~7--14. The posterior test, the single modular time, the weight on the ambient Hilbert space and the fixed-grid ATG comparison.}
+\end{document}

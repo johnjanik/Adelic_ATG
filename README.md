@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 35 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
+[Guide to all 36 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Current research question](#the-open-question)
 
 ## A three-prime experiment
 
@@ -75,6 +75,7 @@ flowchart TD
 | 33 | Separate the cost of comparing amplitudes from the cost of reading a phase in averaged arithmetic probabilities. | [Phase independence](atg/phase/README.md) |
 | 34 | Determine when replicated inclusions force independent arithmetic measurements and test the answer with two pairs. | [Measurements on replicas](atg/replicas/README.md) |
 | 35 | Identify the states that position would need to recover and compute the cost and optimal error of simulating a paired measurement. | [Modular sufficiency](atg/recovery/README.md) |
+| 36 | Recover modular stability from coarse real clocks and a single class-space height band while allowing the dilation arrows to change. | [Arithmetic conditioning](atg/conditioning/README.md) |
 
 ## How to apply the framework
 
@@ -122,7 +123,13 @@ In the [paired simulation experiment](atg/recovery/recovery.html) two signals ha
 
 There is a single-time test on each grid. Add the paired yes effect to the identity and normalize to a state. At $t=\pi/\ln 2$, its modular flow preserves position exactly when that arithmetic answer is simulable from positions.
 
-**Which arithmetic observations beyond the original shell could force this modular test while leaving the rational dilation arrows free?**
+[Note 36](atg/conditioning/atg-conditioning.pdf) reduces this test to coarse readings of the individual real clocks and a single question on the quotient. For a real vector $r$ and finite vector $x$ with rational content $c(x)$, is $c(x)\le \|r\|_2<2c(x)$? Scaling both by a nonzero rational preserves the answer.
+
+Keep the labelled doubling intervals and the positive real chamber measurable from input positions. If waves inside this height band stay inside it, the conditional modular tests all pass. The [height experiment](atg/conditioning/conditioning.html) shows how changing the finite content moves the interval and why a nonlinear sign can pass every position test while changing the arrow at $1/4$.
+
+A 256-cell example respects Fourier symmetry, every integral change of frame and all joint self-dual resolution cuts. Two waves still have identical input positions and opposite answers to the height question.
+
+**Does a symmetry of the calibrated Dirac geometry acting on these same records have to respect the coarse real clocks and the class-space height band?**
 
 ## Working with the notes
 

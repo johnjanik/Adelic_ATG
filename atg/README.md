@@ -69,6 +69,8 @@ The thirty-fourth note, [Arithmetic measurements on replicas](replicas/atg-repli
 
 The thirty-fifth note, [Modular sufficiency and paired measurements](recovery/atg-recovery.pdf), identifies the least sufficient algebra of the paired posterior states. It gives an entropy test for zero extra ATG cost, proves a positive information loss for every collective classical measurement in the dyadic example and computes the exact worst-case simulation error. The [interactive experiments](recovery/recovery.html) and [calculator and checks](recovery/) compare phase changes, modular time and simulation on repeated trials.
 
+The thirty-sixth note, [Ambient clocks and arithmetic conditioning](conditioning/atg-conditioning.pdf), recovers the finite content algebra as a center and proves two tests for modular stability using one height band. A 256-cell counterexample separates the shell data from this compatibility. A nonlinear sign preserves the positions in question while changing the arrow at one quarter. The [interactive experiments](conditioning/conditioning.html) and [calculator and checks](conditioning/) explore band overlap, phase changes, real signs and the Fourier pairing.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
