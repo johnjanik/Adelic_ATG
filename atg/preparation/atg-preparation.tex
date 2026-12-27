@@ -1,0 +1,840 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Preparing arithmetic observables},pdfsubject={Positive amplitudes, marked measurements and the continuous sector}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}PREPARATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Preparing arithmetic observables}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\al}{\alpha}
+\newcommand{\T}{\mathbb T}
+
+\newcommand{\pr}{\mathbb P}
+
+\newcommand{\vol}{\operatorname{vol}}
+
+\newcommand{\Ch}{\widehat G}
+\newcommand{\popt}{p_{\rm opt}}
+
+\newcommand{\Rbal}{R_{\rm bal}}
+\newcommand{\bal}{\mathcal E_0}
+\heading{01}{Preparing arithmetic observables}{NOTE 42 \quad / \quad ADELIC ATG}
+Can physical preparation select nonnegative amplitudes in the marked rational basis without an independent rule about their phases?
+
+\panel{\topic{Answer}Yes for a particular observable already defined by replication and modular theory. Take the part of \(Y\otimes Y\) stationary under simultaneous arithmetic time. For a self-adjoint sum \(Y=\sum_q c_qw_q\) it is
+\[
+                 \bal(Y\otimes Y)=\sum_q |c_q|^2 w_q\otimes w_{1/q}.
+\]
+The same data allow other observables and other pointer outcomes. There is no general requirement to perform this experiment.}
+
+\subh{Why the two functionals matter}
+Using the arithmetic state on both copies makes the stationary algebra tracial in that state. Its modular clock stops. Using the trace on the second copy restores the original \(q^{-it}\) clock. There is a converse. If the two positions are independent and the first has the arithmetic law, that clock uniquely determines the state on the stationary algebra. The reference position must have the trace law.
+
+\subh{What survives the limit}
+After source normalization the squared amplitudes give the midpoint law of a prime walk conditioned to return. We prove a local limit and vanishing normalized variation. The real graph, continuous transport and chiral local net of Notes 38--41 are recovered in a fluctuation limit. Unknown common phases cancel exactly. No choice of a positive phase in either input is needed.
+
+\subh{How much is forced?}
+A single-register return experiment also gives positive amplitudes. Two different readings of one physical device demonstrate why measurement positivity and detailed balance alone do not suffice. We determine the success cost of preparing a specified vector and prove that leaving even a fixed positive power of the raw source attenuation can remove the entire continuous part.
+
+\panel{The stationary observables live on two copies. The normalized label space, shifts and clock agree with the original ones. The raw operators have different source probabilities.}
+
+{\small\color{teal}Pages 2--12 give the two-copy construction. Pages 13--19 test physical implementations. Pages 20--25 determine success, stability and attenuation. Pages 26--27 give examples. Pages 28--30 prove clock rigidity and give sources.}
+
+\newpage
+\heading{02}{What is being prepared?}{OPERATOR, VECTOR AND OUTCOME}
+Write \(G=\Ql\), \(\A=\R\times\AF\) and \(F=\prod_p\Z_p\), with \(\vol(F)=1\). Let \(U_q f U_q^*(x)=f(q^{-1}x)\) in the Haar crossed product \(\M=L^\infty(\A)\rtimes\Q^\times\). In the corner \(R=e\M e\) of [19] use
+\[
+  W=\{(e^{-u},y):y\in F,\ 0\le u\le\inf_p(1+v_p(y_p))\log p\},
+           \qquad e=\one_W .
+\]
+The unit of \(R\) is \(e\). The trace \(\tau\) and the state \(\psi\) integrate the identity coefficient over \(W\) against normalized \(e^{-u}\dd u\dd y\) and normalized \(\dd u\dd y\), respectively. Write \(\Om\) for the cyclic and separating state vector. Use the fixed elements
+\[
+   w_q=eU_qe,\quad P_q=w_q^*w_q,\quad \mu_q=\psi(P_q)>0,\quad
+   e_q=\frac{w_q\Om}{\sqrt{\mu_q}} .
+\]
+The \(e_q\) are orthonormal. We have \(w_q^*=w_{1/q}\), \(\mu_{1/q}=\mu_q/q\) and \(\sigma_t^\psi(w_q)=q^{-it}w_q\). The polar shifts \(S_re_q=e_{rq}\) act on the closed arrow span [40]. The \(w_r\) themselves cut down sources. We use natural logarithms.
+
+\subh{Three operational questions}
+\topic{Observable}A self-adjoint \(Y\in R\) admits measurement by its spectral projections. Its centered vector is \((Y-\psi(Y)e)\Om\). That vector is generally different from every state vector produced by measuring \(Y\).
+
+\topic{Accepted branch}A contraction \(K\in R\) is a possible success operator. Use the failure operator \((e-K^*K)^{1/2}\). Success has probability \(\norm{K\Om}^2\) and conditional state \(X\mapsto\psi(K^*XK)/\norm{K\Om}^2\) if nonzero. Our packet target specifies the vector on the state Hilbert space up to a global phase. This retains the phase information used in [40].
+
+\topic{Marked amplitude}For \(K=\sum c_q w_q\), the vector has coefficients \(c_q\sqrt{\mu_q}\). A common global phase can be removed. The question concerns all the relative phases with the same marks held fixed.
+
+\panel{An ordinary state on the left algebra can have several purifications. The optimality results specify the vector or its density matrix on the state Hilbert space. Page 17 also gives a phase test using the left algebra alone.}
+
+\newpage
+\heading{03}{Two copies and two modular actions}{THE STATIONARY PART OF AN OBSERVABLE}
+On \(R\bar\otimes R\) consider the simultaneous action
+\[
+          \gamma_t=\sigma_t^\psi\otimes\sigma_t^\psi,\qquad
+          \Rbal=(R\bar\otimes R)^\gamma .
+\]
+This fixed algebra is the centralizer of \(\psi\otimes\psi\). Its elements will be called balanced. Use the compact character group \(\Ch=\prod_p\T\). Its action \(\beta_z\) fixes position and sends \(w_q\) to \(z(q)w_q\). It preserves both \(\psi\) and \(\tau\), by the identity-coefficient formula. Put
+\[
+    \bal(X)=\int_{\Ch}(\beta_z\otimes\beta_z)(X)\dd z, \qquad
+                   \omega=(\psi\otimes\tau)|_{\Rbal}.              \tag{1}
+\]
+Here the integral is the normal compact group average with Haar probability. The characters \(q\mapsto q^{-it}\) are dense in \(\Ch\) since an integer relation among finitely many prime logarithms is trivial. Thus (1) is a normal conditional expectation onto \(\Rbal\). Equivalently take the simultaneous time average in the state Hilbert space. On a product of two labelled terms one gets
+\[
+       \bal(X_q\otimes Y_r)=\one_{qr=1}\,X_q\otimes Y_r .
+\]
+Position multiples of the \(w_q\) span a weakly dense algebra. Averaging is the orthogonal projection in each of the two product state norms, so the state-preserving conditional expectation onto this specified algebra is unique.
+
+\subh{Theorem 1. The surviving clock}
+Write \(W_q=w_q\otimes w_{1/q}\). On \(\Rbal\) the restriction of \(\psi\otimes\psi\) is tracial, whereas the faithful state \(\omega\) satisfies
+\[
+       \sigma_t^\omega=(\sigma_t^\psi\otimes\mathrm{id})|_{\Rbal},
+           \qquad \sigma_t^\omega(W_q)=q^{-it}W_q.                 \tag{2}
+\]
+Indeed the first statement is the centralizer property. The product modular group of \(\psi\otimes\tau\) preserves \(\Rbal\) because it commutes with \(\gamma\). Its restriction is the modular group by the modular restriction theorem, or directly by restricting the equilibrium identity to analytic elements. \markend
+
+\panel{Selecting the stationary part and reading its time use different, explicitly specified states. Interchanging the trace and arithmetic state in the readout reverses the label clock. We use the first arm for the original orientation.}
+
+\newpage
+\heading{04}{A square without a phase convention}{POSITIVITY OF THE MODULAR AUTOCORRELATION}
+For finite scalar sums \(A=\sum_q c_q w_q,\ B=\sum_q d_q w_q\), (1) implies
+\[
+           \bal(A\otimes B^*)=\sum_q c_q\overline{d_q}\,W_q .       \tag{3}
+\]
+Taking \(B=A\) gives nonnegative coefficients regardless of the phases of the \(c_q\). For \(A=A^*\), this is exactly the stationary part of measuring the same observable on independent copies. The preparation is nonlinear in the description of \(A\) because it uses two copies. There is no antiunitary acting on an unknown input state.
+
+\subh{Proposition 2. A unique stationary component}
+Among all balanced operators \(Z\), \(\bal(A\otimes A^*)\) uniquely minimizes
+\[
+                 \norm{(A\otimes A^*-Z)\Om_{\psi\otimes\tau}} .
+\]
+It is also the unique balanced representative with the same mixed expectations against every balanced test. Indeed for \(C\in\Rbal\),
+\[
+ (\psi\otimes\tau)(C^*(X-\bal X))=0
+\]
+by bimodularity and state preservation. Use the Pythagorean identity and faithfulness. The same proof works for \(\psi\otimes\psi\). \markend
+
+\subh{The two arms need a common preparation}
+For a self-adjoint sum with \(q>1\) terms written as \(c_qw_q+\overline{c_q}w_q^*\), the stationary product with itself has the pair of coefficients \(|c_q|^2\) at \(W_q,W_q^*\). A positive recalibration of either arm leaves the signs unchanged. By contrast, use \(\beta_\chi(A)\) on just one arm with \(\chi(q)=(-1)^{v_3(q)}\). The same projection gives \(\chi(q)|c_q|^2\). Equal marginal probabilities on the two arms are insufficient. The same complex coefficients, or known relative phases, are essential.
+
+\panel{The word positive here concerns the coefficients in (3). For example \(W_3+W_3^*\) is nonzero and centered in a faithful state, so it cannot be a positive operator. It is nevertheless obtained from a self-adjoint observable on two copies.}
+
+The formula concerns the marked scalar span. For general position-dependent coefficients one obtains \(X_q\otimes X_q^*\) in the surviving frequency. This need not be a scalar multiple of \(W_q\).
+
+\newpage
+\heading{05}{The same normalized transport}{AN IDENTIFICATION OF THE TWO LABEL SPACES}
+Let \(\nu_q=\tau(P_q)=\nu_{1/q}\), \(\lambda_q=\omega(W_q^*W_q)=\mu_q\nu_q\). Thus \(\lambda_{1/q}=\lambda_q/q\). In the state space of \(\omega\) put
+\[
+        E_q=\lambda_q^{-1/2}W_q\Om_\omega,\qquad
+          \ip{E_q}{E_r}=\one_{q=r}.
+\]
+All these vectors are nonzero by the common-source argument of page 13. The modular operator and Tomita conjugation satisfy
+\[
+             \Delta_\omega^{it}E_q=q^{-it}E_q,\qquad
+                         J_\omega E_q=E_{1/q}.
+\]
+For the second identity apply the Tomita map to \(W_q\Om_\omega\) and use the ratio of the two source probabilities.
+
+\subh{Theorem 3. Polar shifts on the stationary span}
+Let \(B^{(2)}_r\) be left multiplication by \(W_r\) compressed to the closed span of the \(E_q\). Then
+\[
+ B^{(2)}_r E_q=
+ \frac{\psi(P_qP_{rq})\,\tau(P_{1/q}P_{1/(rq)})}
+            {\sqrt{\lambda_q\lambda_{rq}}}\,E_{rq}.                \tag{4}
+\]
+All weights are strictly positive. Its polar unitary is \(S^{(2)}_r E_q=E_{rq}\).
+
+\topic{Proof}The identity \(w_r w_q=w_{rq}P_q\) retains the intermediate source condition. Apply it independently to both copies, with the inverse labels on the second. The expectation of any other output label vanishes. Each intersection has positive measure, and the diagonal of weights therefore has zero kernel and dense range. This gives the polar unitary. \markend
+
+\panel{The unitary \(e_q\mapsto E_q\) intertwines every polar shift, modular time and conjugation. The raw weights in (4) differ from those of [40]. The identification is between the normalized Hilbert spaces.}
+
+There is a concrete obstruction to treating this identification as a state-preserving decoding of the raw operators. If a unital completely positive \(T:\Rbal\to R\) sent \(W_q\) to \(w_q\) and \(\psi T=\omega\), Schwarz would imply
+\(\mu_q\le\omega(W_q^*W_q)=\mu_q\nu_q\). Already \(\nu_3<1\). Thus even these two requirements together are impossible.
+
+\newpage
+\heading{06}{What happens to the heat packets?}{THE MIDPOINT OF A RETURNING PRIME WALK}
+Use [40] with \(\al_p=\mu_p\). At averaging scale \(s>0\) take independent \(N_p^\pm\) of Poisson law with mean \(s\al_p\), and put
+\[
+ Q_s=\prod_p p^{N_p^+-N_p^-},\qquad p_s(q)=\pr(Q_s=q),\qquad
+                     h_s(q)=\sqrt{p_s(q)} .
+\]
+Here \(\al_p=Z^{-1}\sum_{j\ge p}\log(1+1/j)/M(j)\), where \(M(j)=\lcm(1,\ldots,j)\) and \(Z\) denotes the sum from one. The rates have exponential tails by \(M(j)\ge2^j/(j+1)\). In particular only finitely many jumps occur almost surely. The laws are symmetric convolution probabilities on \(G\).
+
+\subh{The new amplitude}
+Multiplying two heat amplitudes as in (3) gives \(h_s^2=p_s\) before normalization. Define
+\[
+    m_s=p_{2s}(1)=\sum_q p_s(q)^2,\qquad
+    k_s(q)=p_s(q)/\sqrt{m_s},\qquad \pi_s(q)=k_s(q)^2 .             \tag{5}
+\]
+For a walk starting at one with independent increments, \(\pi_s\) is exactly the midpoint law conditional on return to one at time \(2s\). Indeed going to \(q\) and then returning has probability \(p_s(q)p_s(1/q)\). The return conditions separate over primes, so the midpoint exponents remain independent.
+
+\subh{The single-prime characteristic function}
+Define \(I_j(x)=(2\pi)^{-1}\int_{-\pi}^{\pi} e^{x\cos u}\cos(ju)\dd u\). At prime \(p\) the original exponent has law \(e^{-2s\al_p}I_{|j|}(2s\al_p)\), by Fourier inversion of the Poisson characteristic function. The conditional exponent under \(\pi_s\) has characteristic function
+\[
+     \phi_{p,s}(t)=
+          \frac{I_0(4s\al_p\cos(t/2))}{I_0(4s\al_p)} .             \tag{6}
+\]
+Multiply the two exponential Fourier series at arguments shifted by \(t/2\) and \(-t/2\), then integrate their product over a full period. This yields the sum of squared coefficients against \(e^{ijt}\) and proves (6).
+
+\panel{Taking an absolute square changes the packet law. To recover the continuous sector one has to establish the transport and normalization estimates for (5). The old local limit cannot simply be applied to the square.}
+
+\newpage
+\heading{07}{Local normalization after the square}{THE SPECTRAL DENSITY ON THE LOG LINE}
+Set \(\sigma_B^2=\sum_p\al_p(\log p)^2\), \(d_s=\sqrt{2\pi s\sigma_B^2}\), and \(x_q=\log q\). The variance coefficient is half the one in [40].
+
+\panel{\topic{Theorem 4}For every continuous compactly supported \(g\),
+\[
+        d_s\sum_q \pi_s(q)g(x_q)\longrightarrow
+                    \int_{\R}g(x)\dd x .                            \tag{7}
+\]
+Also \(\sup_{s\ge1,y\in\R}d_s\sum_{x_q\in[y,y+1]}\pi_s(q)<\infty\).}
+
+\topic{Proof}On \(x\ge0\) the integral for \(I_0\) gives \(I_0(x)\asymp e^x/\sqrt{1+x}\) by the quadratic bounds on \(1-\cos u\) for \(|u|\le\pi\). Substitution \(u=v/\sqrt x\) gives \(I_0(x)\sim e^x/\sqrt{2\pi x}\) at infinity. Thus for each fixed prime,
+\[
+ \phi_{p,s}(v\log p/\sqrt s)\to
+                  \exp[-\al_p v^2(\log p)^2/2].
+\]
+Differentiating (6) twice at zero gives variance \(s\al_p I_1(4s\al_p)/I_0(4s\al_p)\le s\al_p\). Hence the tails of the scaled log sum have uniformly small second moment. The full product at \(v/\sqrt s\) converges to \(e^{-\sigma_B^2 v^2/2}\).
+
+For a Schwartz test with compact Fourier support use the inverse transform with measure \(\dd t/(2\pi)\) and product \(\prod_p\phi_{p,s}(t\log p)\). Away from zero on that compact support the pair of primes two and three gives exponential decay up to \(O(1+s)\). Indeed \(1-|\cos(t\log p/2)|\) cannot vanish for both there. Near zero one prime bounds the product by \(C e^{-cst^2}\), using the two-sided estimate for \(I_0\) where the cosine is positive and bounded below. Change variable to \(v=t\sqrt s\). The Gaussian integral gives (7).
+
+The same bounds apply in absolute value to translates of a nonnegative Schwartz majorant of \(\one_{[0,1]}\) with compact Fourier support. Obtain it by squaring the modulus of a suitably dilated band-limited Schwartz function nonzero at zero and rescaling. This proves the uniform interval estimate. As in [40, p.~12], approximate continuous compact tests by smooth compact ones and then truncate their Fourier transforms smoothly in the norm \(\sum_j\sup_{[j,j+1]}|g|\). Bounded intervals follow by approximation since endpoints have zero limiting mass. \markend
+
+\newpage
+\heading{08}{Vanishing variation under marked shifts}{THE TRANSLATION LIMIT FOR THE NEW PACKETS}
+For a compact continuous profile \(f\) define
+\[
+        J_s f=\sum_q \sqrt{d_s}\,k_s(q) f(x_q) E_q,\qquad
+                     V_a f(x)=f(x-a).
+\]
+Here \(J_s\) is a packet map, distinct from the Tomita conjugation \(J_\omega\). By (7), \(\ip{J_sg}{J_sf}\to\ip{g}{f}\). Write \(S_r\) for the equivalent label permutation on coefficients.
+
+\subh{Theorem 5. Coherence from identical preparations}
+For every fixed \(r\in G\),
+\[
+ \begin{aligned}
+     \norm{S_r k_s-k_s}^2
+         &=2\left(1-\frac{p_{2s}(r)}{p_{2s}(1)}\right)=O_r(s^{-1}),\\
+     \norm{S_r^{(2)}J_s f-J_s V_{\log r}f}&=O_{r,f}(s^{-1/4}).
+ \end{aligned}                                                     \tag{8}
+\]
+In particular for each \(K>0\) the normalized variation satisfies
+\[
+      d_s\sum_p\al_p\sum_{|x_q|\le K}
+                        |k_s(pq)-k_s(q)|^2\longrightarrow0.         \tag{9}
+\]
+
+\topic{Proof}Symmetry and convolution give the correlation identity on the first line. Its ratio factors into \(I_{|v_p(r)|}(4s\al_p)/I_0(4s\al_p)\) over the finitely many primes dividing \(r\). For fixed \(j\), \(1-I_j(x)/I_0(x)=O_j(1/x)\) as \(x\to\infty\). Insert \(1-\cos(ju)\le j^2u^2/2\) in the integral and use the same Gaussian bounds as on page 7. The second line follows by multiplying the first norm by \(\sqrt{d_s}\norm f_\infty\), factoring the common profile at the output label.
+
+Each term of (9) before its weight tends to zero by the first line of (8). It is bounded uniformly in the prime and in \(s\ge1\) by twice the normalized masses of two translated bands, using (7). Sum against the summable rates. \markend
+
+\panel{This is precisely the variation test from [40, Eq.~(14)] with the normalization appropriate to the new law. The packet scale tends to infinity at each fixed shift before taking the real continuity limit. The original normalized span still has zero continuous part.}
+
+\newpage
+\heading{09}{Implementing the normalized correlation}{THE SOURCE CALIBRATION OF EACH ARM}
+For \(s\ge2\) take \(\mathcal T_s\) consisting of \(p\le\ceil s\), \(|v_p(q)|\le\ceil{s^2}\) there and no other primes. Use a profile \(f\) of compact support in \(x>0\). In sums below take \(q\in\mathcal T_s,\ q>1\), and write \({\rm sa}(X)=X+X^*\). The desired two-copy observable is
+\[
+       Z_s(f)={\rm sa}\sum_{q}
+          \frac{\sqrt{d_s}\,k_s(q) f(x_q)}{\sqrt{\lambda_q}}W_q .  \tag{10}
+\]
+There are two exact realizations. In both, the numbers \(z_q\) have arbitrary modulus-one phases shared by the preparations.
+
+\subh{First realization. Each arm uses its own measured norm}
+For \(l=\psi,\tau\), put
+\[
+ Y_l(f)={\rm sa}\sum_q\frac{z_q h_s(q)f(x_q)}{\sqrt{l(P_q)}} w_q .
+\]
+These are the heat profiles of [40] with the universal scalar outside the arm. Choose a real compactly supported \(g\) equal to one on the support of \(f\) inside \(x>0\). Equation (3) gives
+\[
+              Z_s(f)=\sqrt{d_s/m_s}\,
+                         \bal(Y_\psi(f)\otimes Y_\tau(g)).         \tag{11}
+\]
+Thus the calibrated phases are common even when the positive gains differ. With the scalar normalizations of [40] included on each arm, divide the outside multiplier by \(c_s\) of that note.
+
+\subh{Second realization. Exactly the same observable twice}
+For \(f\ge0\) use
+\[
+       A={\rm sa}\sum_q
+             z_q h_s(q)\sqrt{f(x_q)}\,\lambda_q^{-1/4} w_q .
+\]
+Then \(Z_s(f)=\sqrt{d_s/m_s}\,\bal(A\otimes A)\). The gain per arm is the geometric mean of the two inverse source norms. This is just the positive solution for the gain needed to produce (10). Complex profiles follow by (11) or by polarization of cross correlations.
+
+\panel{Matching phases addresses a different issue from amplitude calibration. Arbitrary common input phases disappear even at finite scale. The scalar factors use the state and trace already fixed in the program. No relation between the two input phases can be inferred from matching probabilities alone.}
+
+\newpage
+\heading{10}{From a finite experiment to a local net}{THE STATE, THE GROUP AND THE ORDERED COVARIANCE}
+\topic{Theorem 6}In independent replicas of \((\Rbal,\omega)\) the observables (10) have the same ordered fluctuation limit as [40, p.~15]. The complexified one-particle space has the untwisted transport of (8) and the original modular time.
+
+\subh{Truncation and operator size}
+Under the midpoint law the variance of each exponent is at most \(s\al_p\). Thus the probability of any nonzero exponent beyond \(\ceil s\) is at most \(s\sum_{p>s}\al_p\). Exceeding the retained exponent bound has probability at most \(s^{-3}\sum_p\al_p\). Both vanish after multiplication by \(d_s\). Hence (7)--(8) still give convergence on compact profiles after truncation by the triangle inequality.
+
+On \(|\log q|\le K\), for \(q=a/d\) reduced put \(H(q)=\max(a,d)\). Both \(\mu_q\) and \(\nu_q\) are comparable to \(H(q)^{-1}\) up to constants depending on \(K\). For \(\psi\) use [40, p.~5]. The trace has bounded density relative to \(\psi\), bounded below on the interval \(K<u<K+1\) used for the common-source lower bound. Also \(m_s\ge e^{-4s\sum_p\al_p}\) by the no-jump event. The rectangular log cardinality is \(O(s\log s)\) and \(\log H(q)=O(s^3\log s)\). Thus \(\norm{Z_s(f)}\le e^{O_f(s^3\log s)}\).
+
+\subh{The fluctuation limit}
+For \(s=(\log\log n)^{1/4}\) and large \(n\) the last bound is \(n^{o(1)}\). The means vanish. By orthogonality, (7) and \(\lambda_{1/q}/\lambda_q=q^{-1}\),
+\[
+ \omega(Z_s(f)Z_s(g))\longrightarrow
+       \int_0^\infty(\overline f g+e^{-x} f\overline g)\dd x .     \tag{12}
+\]
+For a fixed ordered product of \((\exp(iZ_s(f)/\sqrt n))^{\otimes n}\) the one-copy quadratic terms are the ordered covariances and the half-weighted squares with a minus sign divided by \(n\). The remainder times \(n\) is \(O(n^{-1/2+o(1)})\). Taking the \(n\)-th power gives the Weyl limit of [38, pp.~6--8]. Time acts by \(f(x)\mapsto e^{-itx}f(x)\) by (2).
+
+The closed real graph \(H_{\rm real}\) defined by \(F(-x)=e^{-x/2}\overline{F(x)}\) for \(x>0\), together with (8), now gives the positive translation generator and chiral half-sided inclusion of [38, pp.~10--14] and [40, p.~22]. More explicitly, take Fourier convention \(e^{iux}\) so that \(V_{\log r}\) becomes multiplication by \(r^{iu}\). Then \(P(u)=e^{2\pi u}\) has \(P^{i\log r/(2\pi)}=V_{\log r}\) in these coordinates, and the modular group conjugates \(P\) to \(e^{-2\pi t}P\). With \(M_a\) the von Neumann algebra generated by the vacuum Weyl operators of the translated graph \(e^{iaP}H_{\rm real}\), [38] gives
+\[
+       \Delta_{M_0}^{it}M_a\Delta_{M_0}^{-it}
+               =M_{e^{-2\pi t}a}\subsetneq M_a\quad(a>0,\ t<0).
+\]
+This occurs in the fluctuation representation. \markend
+
+\newpage
+\heading{11}{How to implement the stationary projection}{A FINITE AVERAGE AND ITS PHYSICAL INTERPRETATION}
+For finite arm sums there is no need to wait for infinite modular time. Choose any power of two \(M>4\ceil{s^2}\). For every active prime \(p\) take a uniform \(M\)-th root of unity \(z(p)\), independently between primes but shared by the two arms. Apply \(\beta_z\otimes\beta_z\) and average the observable. For each product of two retained labels the multiplier averages to
+\[
+     \prod_{p\le\ceil s} \one_{\{v_p(q)+v_p(r)=0\bmod M\}}
+                         =\one_{\{qr=1\}} .                       \tag{13}
+\]
+The finite average equals (1) exactly on these tests. It is a unital completely positive operation. It need not be the infinite conditional expectation on other inputs.
+
+\subh{An alternative using only the given clock}
+Take the mean over \(0\le t\le T\) of \(\gamma_t\). For a nonstationary pair the absolute multiplier is bounded by \(2/(T|\log(qr)|)\). If \(H(q),H(r)\le B\) then \(|\log(qr)|\ge1/B^2\) for \(qr\ne1\), by the log difference of two distinct integers at most \(B^2\). Thus the norm error is at most \(2B^2/T\) times the sum of the absolute product coefficients. All these factors except \(1/T\) are bounded by \(\exp(O_f(s^3\log s))\) for the preparations on pages 9--10, including the outside normalization. A choice such as \(T=e^{s^4}=n^{o(1)}\) gives vanishing error. The nonstationary terms have zero mean in the product state, so the same ordered covariance argument applies.
+
+\subh{An observable is different from its sampled value}
+To reconstruct means, it suffices to randomize the angles and record products of two measured values. To measure fluctuations of the averaged operator one must implement that operator, or recover the ordered products with independent integrations for each factor. In general \(\bal(X^2)\ne\bal(X)^2\). A random selection of a single angle per trial need not realize (12).
+
+\panel{The frequency test separates prime by prime. On a finite exponent array it uses equality of two opposite exponents at each prime. This is local if the arms at that prime share one site. A different assignment of tensor sites can change the cost. The finite phase rotations themselves need not be dyadic ATG maps.}
+
+\newpage
+\heading{12}{What follows for the original label space?}{A DISTINGUISHED CONSTRUCTION AND ITS LIMITS}
+The new observable has a unique normalized coefficient vector under the identification \(E_q\leftrightarrow e_q\). A state-preserving physical map between the raw arrows is obstructed on page 5. A different operation can return the coefficients to a single copy if one specifies a reference in the second arm.
+
+\subh{A reference determined by the marks}
+There is a unique character \(\epsilon\) on \(C^*(w_q:q\in G)\) taking every \(w_q\) to one. For existence exhaust the primes and take growing exponent boxes \(D_j\subset G\) with \(|rD_j\triangle D_j|/|D_j|\to0\) for every fixed \(r\). For instance use \([-j,j]\) on the first \(j\) primes. Use the common-source construction on page 13 with input labels \(D_j\) and a growing finite list of shifts and their inverses.
+
+The unit vectors \(\xi_j=|D_j|^{-1/2}\sum_{g\in D_j}U_g v_j\) then satisfy \(\norm{(w_r-e)\xi_j}\to0\) and the same for adjoints. Telescoping any fixed word proves that their states converge on the generated algebra to evaluation of every word at one. This is a character, unique by the generators.
+
+It has no normal state extension to \(R\). Such an extension would give value one on \(P_m\) for all positive integers \(m\), by Schwarz. But \(P_m\) decreases to zero since its real support has \(t\le1/m\) [19, p.~6]. On finite balanced sums the slice \({\rm id}\otimes\epsilon\) sends \(W_q\) to \(w_q\). It preserves the raw coefficients, changing their state normalization. The slice is a reference choice and is outside the normal decoding excluded on page 5.
+
+\subh{What the construction settles}
+No common phase choice is required for the autocorrelation of a fixed self-adjoint observable. Retaining this correlation is a particular use of replication. Two independently prepared signals with the same classical data need not have the same phases. For example changing just one by the sign at three gives the transport \(\chi(r)V_{\log r}\) with zero continuous part as in [41, p.~14].
+
+\panel{Even the choice of state on the stationary algebra matters. The equal arithmetic product loses modular time there. The mixed product keeps it. Both are available. Pages 28--29 prove uniqueness of the independent readout with the first position law and clock fixed. This is an existence and conditional uniqueness result, without a universal selection of the experiment.}
+
+\newpage
+\heading{13}{A norm identity for the actual arrows}{THE CORNER PRESERVES EVERY FINITE GROUP POLYNOMIAL NORM}
+Let \(Q\subset G\) be finite. Characters of the discrete abelian group \(G\) are arbitrary assignments of circle values to primes, extended multiplicatively. Write \(\Ch=\prod_p\T\). For scalar or finite matrix coefficients \(C_q\), put \(A=\sum_{q\in Q}C_q\otimes w_q\).
+
+\panel{\topic{Theorem 7}
+\[
+   \norm A=\max_{\xi\in\Ch}\left\|\sum_{q\in Q} C_q\,\xi(q)\right\|.
+                                                                       \tag{14}
+\]
+Moreover \(A\ge0\) if and only if the matrix polynomial on the right is positive semidefinite at every character.}
+
+\topic{Upper bound}The uncompressed positive dilations act as an amplification of the left regular representation of \(G\). Indeed on each sign of the rational slot one can undo the physical dilation at that slot. Fourier series on the discrete label group then give multiplication by the displayed polynomial. Compression by \(e\) is contractive and preserves positivity.
+
+\subh{Lower bound by common sources}
+Every finite set \(B\subset G\) admits a measurable source of positive Haar measure inside \(W\) on which \(gx\in W\) for all \(g\in B\) [40, p.~3]. To see this choose a bounded depth interval strictly above \(\max_{g\in B\cup\{1\}}\log g\). If \(T\) bounds all target and source depths, take finite points divisible by a common denominator times \(\lcm(1,\ldots,\ceil{e^T})\).
+
+Take any finitely supported vector in the regular label representation, with support \(D\). Use \(B=D\cup QD\cup\{1\}\). Choose a unit wave \(v\) on the common source in slot one. Then the \(U_gv\), \(g\in B\), are orthonormal by the distinct slots. For \(q\in Q,\ g\in D\),
+\[
+                    w_q U_gv=U_{qg}v .
+\]
+Transferring the finite vector to this family preserves its norm, the norm of its image and the quadratic form. This also works with the matrix factor. Density gives the lower bound and the converse positivity assertion. \markend
+
+\panel{The map from group polynomials to the marked span is isometric and preserves the matrix order in both directions. It does not preserve multiplication. For example \(w_3^*w_3=P_3\ne e\). Replacing a product by the product of its scalar symbols would be invalid.}
+
+\newpage
+\heading{14}{A positive detector with a negative coefficient}{OPERATOR POSITIVITY DOES NOT ORDER THE LABEL COORDINATES}
+Consider the degree-two polynomial
+\[
+     f(\theta)=1-\tfrac14(1-\cos\theta)^2
+         =\tfrac58+\tfrac12\cos\theta-\tfrac18\cos(2\theta).
+\]
+Since \(0\le f\le1\), Theorem 7 applied with \(\xi(3)=e^{i\theta}\) proves
+\[
+  0\le L=\tfrac58 e+\tfrac14(w_3+w_{1/3})
+                       -\tfrac1{16}(w_9+w_{1/9})\le e .             \tag{15}
+\]
+Measure the effect \(E=L^2\) by the L\"uders rule. Its positive success operator is exactly \(L\), and the amplitude of \(e_9\) on success is negative. All marks, including \(w_9\), are unchanged.
+
+The scalar polynomial has value one at the identity character. The coefficients in (15) therefore sum to one, although their absolute values sum to \(5/4\). The rule is contractive on these particular arrows. It would fail the test of independently variable inputs on page 16.
+
+\subh{Why positivity can even obstruct a target}
+Self-adjointness of \(A=\sum c_qw_q\) requires \(c_{1/q}=\overline{c_q}\). For the coefficients \(a_q=c_q\sqrt{\mu_q}\) this gives
+\[
+                   a_{1/q}=q^{-1/2}\overline{a_q}.
+\]
+In particular the symmetric heat amplitudes \(h_s(q)=h_s(1/q)\) cannot themselves be the unmodified coefficients of a positive success operator on any nontrivial inversion-symmetric support. If \(A\ge0\) and \(a_1=0\) then \(A=0\) by faithfulness of \(\psi\). The nonzero centered fluctuations of [38] are meant to have mean zero.
+
+\subh{The Tomita cone}
+The character \(\chi(q)=(-1)^{v_3(q)}\) gives a state-preserving automorphism sending \(w_q\) to \(\chi(q)w_q\). Its standard implementation fixes \(\Om\), commutes with modular time and preserves the closure of \(\Delta_\psi^{1/4}R_+\Om\), the natural cone. It changes signs of individual coordinates [41, p.~4].
+
+\panel{The square root of a positive effect, the natural representative of a normal state and the coordinatewise square root of a probability table solve three different problems. The third is uniquely nonnegative in the chosen basis. Selecting it operationally is the issue.}
+
+\newpage
+\heading{15}{How to cancel all control phases}{PREPARE, APPLY THE MARKS, UNDO AND READ}
+Let \(Q\) be finite. A unitary \(U\) prepares the control register in a unit vector \(u=U|0\rangle=\sum_{q\in Q}u_q|q\rangle\). In arm \(q\) apply \(w_q\) as the successful branch of a physical operation. An explicit unitary on a second two-state register, in matrix notation over \(R\), is
+\[
+       V_q=
+        \begin{pmatrix}
+          w_q & e-w_qw_q^*\\
+          e-w_q^*w_q & -w_q^*
+        \end{pmatrix}.                                            \tag{16}
+\]
+Unitarity follows from the partial isometry identities. The second register starts in its first state. We accept its first output and undo \(U\) on the control, selecting control output zero.
+
+\panel{\topic{Proposition 8. Return to the prepared state}For arbitrary control phases the success operator and probability in \(\psi\) are
+\[
+      K_u=\sum_q |u_q|^2 w_q,\qquad
+      P_u=\sum_q |u_q|^4\mu_q .                                   \tag{17}
+\]
+Indeed the forward amplitude \(u_q\) is paired with its complex conjugate on return. Orthogonality of the \(w_q\Om\) gives the probability.}
+
+\subh{Designing a target}
+For a finite nonnegative unit packet \(a\) in the marked basis define
+\[
+     S(a)=\sum_q\frac{a_q}{\sqrt{\mu_q}},\qquad
+     |u_q|^2=\frac{a_q}{S(a)\sqrt{\mu_q}} .                          \tag{18}
+\]
+Then \(K_u\Om=S(a)^{-1}\sum_q a_q e_q\). The conditional amplitudes are exactly \(a_q\), and the success probability is \(S(a)^{-2}\). This rule follows by solving (17). It incorporates the probability of the corner accepting the label. Page 20 proves its optimality for this vector target.
+
+\subh{What has to remain coherent?}
+Equation (16) uses the literal operator \(w_q\) with the same success flag in every arm. No information distinguishing the successful arms is left in an unobserved environment. Orthogonal residual records would eliminate the cross terms after tracing them out. Any preparation of \(u\) works if the same preparation is undone. Choosing only a classical distribution and sampling one path per trial gives a different experiment.
+
+\newpage
+\heading{16}{When positive coefficients are forced}{A TEST OF THE APPARATUS INDEPENDENT OF THE ARITHMETIC INPUT}
+For another accepted control vector \(v\) the amplitude operator is
+\[
+       K_{v,u}(X)=\sum_q\overline{v_q}u_q X_q,\qquad \norm u=\norm v=1 .
+\]
+Here \(X_q\) may be any arm contraction. With all arms equal to \(e\), the acceptance probability is \(|\ip{v}{u}|^2\). Certainty forces \(v\) proportional to \(u\) by Cauchy--Schwarz. After a global phase choice (17) follows. This is an operational way of characterizing the original-state readout.
+
+\subh{Theorem 9. A universal property}
+In a factor \(R\), a linear rule \(T:\bigoplus_{q\in Q}R\to R\) with
+\[
+    \norm{T((X_q))}\le\max_q\norm{X_q},\qquad T((X)_q)=X
+                         \quad\text{for all }X\in R                \tag{19}
+\]
+must be \(T((X_q))=\sum_q r_q X_q\), with \(r_q\ge0,\ \sum_q r_q=1\). Conversely every such average satisfies both requirements.
+
+\topic{Proof}The rule is a unital contraction and is therefore positive. Indeed composing with any state gives a norm-one functional taking value one on the unit, hence a state. States detect positivity. Define \(T_q(X)\) by inserting \(X\) only in arm \(q\). For any projection \(P\), \(0\le T_q(P)\le P\) since the maps are positive and sum to the identity map. The same applies to \(e-P\), and hence
+\[
+                 T_q(P)=P T_q(e)=T_q(e)P .
+\]
+Thus \(T_q(e)\) commutes with every projection, so is a scalar \(r_q e\) in the factor. Spectral approximation gives \(T_q(X)=r_qX\) for all \(X\). Summing completes the proof. \markend
+
+\panel{If the task is to average a classical arm choice and to transmit a common signal unchanged, positivity of the coefficients follows without a separate phase postulate. Every such rule has the return realization \(u_q=\sqrt{r_q}\) of page 15. The theorem leaves the probabilities \(r_q\) free.}
+
+The second condition tests a common unknown signal. It is stronger than the normalization of total outcome probability for a quantum instrument. For a scalar linear combination, separate contractivity on all input tuples already gives \(\sum|c_q|\le1\) by choosing each arm to cancel its coefficient phase. In that restricted class, \(\sum c_q=1\) alone then forces nonnegativity.
+
+\newpage
+\heading{17}{Two readings of one unchanged apparatus}{A FIXED INSTRUMENT BEFORE CHOOSING A COHERENT OUTPUT}
+Take two arms labelled \(1,3\), both with input amplitude \(1/\sqrt2\). Instead of reading the path, measure the control in the basis \((|1\rangle\pm|3\rangle)/\sqrt2\). Keeping the common success flag gives two outcomes
+\[
+         K_\pm=\tfrac12(e\pm w_3),\qquad
+         \psi(K_\pm^*K_\pm)=\tfrac14(1+\mu_3).                     \tag{20}
+\]
+Their contributions to the nonselective map add to \((X+w_3^*Xw_3)/2\). The failure effect is \((e-P_3)/2\). In the arithmetic state all probabilities of an ensuing position measurement on either accepted branch are identical between the signs, because the mixed terms have nonidentity label.
+
+\subh{An accessible distinction}
+Writing \(\psi_\pm(X)=\psi(K_\pm^*XK_\pm)/\psi(K_\pm^*K_\pm)\), we have
+\[
+     \psi_\pm\!\left(\frac{w_3+w_3^*}{2}\right)
+                       =\pm\frac{\mu_3}{1+\mu_3}.                  \tag{21}
+\]
+Only the product \(w_3^*w_3\) contributes in the numerator for \(w_3\). This uses the same physical reference for both cases. Equality of the probabilities in (20) is a statement about \(\psi\). The two effects differ on other inputs.
+
+\subh{A finite family of labels}
+Pad the register to dimension \(D=4^m\), with zero incoming amplitude on unused arms. Assign binary addresses so that one address bit is \(v_3(q)\bmod 2\), using sufficiently many addresses. A normalized Walsh matrix has the constant row and the row \(\chi(q)=(-1)^{v_3(q)}\) on the occupied arms. Its entries are dyadic. Use any real nonnegative control \(u\). The two corresponding success operators are
+\[
+            K_0=D^{-1/2}\sum_q u_qw_q,\qquad
+            K_1=D^{-1/2}\sum_q \chi(q)u_qw_q .
+\]
+They give equal \(\psi\)-probabilities and amplitudes related by the sign of [41]. Each arm and its control operation are identical in the two cases. On a register arranged by prime exponents one can also switch the two rows by the diagonal sign on the exponent \(v_3\). This is a local integral isometry with integral inverse. Its arithmetic height cost is zero under the comparison of [39--41]. The rest of the apparatus can still have nonzero cost.
+
+\panel{Choosing an outcome changes the conditional preparation. It changes neither the list of marked arrows nor the complete measurement. Probability conservation over the outcomes cannot distinguish a preferred accepted row. In the two-arm case the return row is distinguished by the identity-input test of page 16.}
+
+\newpage
+\heading{18}{The same ambiguity with detailed balance}{A REVERSIBLE CHANNEL FOR THE ARITHMETIC STATE}
+Take an inversion-symmetric finite \(Q\) and a symmetric unit packet \(a_q=a_{1/q}\ge0\). Put
+\[
+       C=\sum_{q\in Q}a_q^2/\mu_q,\qquad
+       d_q=\frac{a_q}{\sqrt{C\mu_q}},\qquad
+       F_0=\Big(e-\sum_q d_q^2 P_q\Big)^{1/2}.
+\]
+Thus \(\sum d_q^2=1\) and \(d_{1/q}^2=q d_q^2\). Keep the common successful branches \(d_qw_q\) coherently tagged, with one separate failure branch \(F_0\). This is a physical isometry since the summed effects give \(e\). Measuring in any orthonormal basis of the success register gives the same nonselective channel
+\[
+                   \Phi(X)=F_0 X F_0+\sum_q d_q^2 w_q^* X w_q .
+\]
+The Walsh outputs of page 17 give the accepted vectors proportional to \(a,\chi a\), each with probability \(1/(DC)\).
+
+\subh{Proposition 10. Stationarity and reversibility}
+The map \(\Phi\) is unital, completely positive, modular covariant, preserves \(\psi\), and is self-adjoint for the inner product \(\psi(X^*Y)\).
+
+\topic{Proof}Each arrow is a modular eigenoperator, so its two phases cancel in its channel term. The failure operator is fixed by modular time. To compute the inner product adjoint, use the state density \(h=d\psi/d\tau\) satisfying \(h w_q=q^{-1}w_qh\) on the corresponding graph. The trace rotation gives
+\[
+       \psi(X^* w_q^*Yw_q)=q\,\psi((w_qXw_q^*)^*Y).
+\]
+The equality is also the modular equilibrium identity for this analytic arrow. The adjoint term therefore has label \(1/q\) with the required weight. The failure term is self-adjoint since \(F_0\) commutes with \(h\). Unitality then gives stationarity by pairing with \(e\). \markend
+
+\panel{This is detailed balance of the channel when the outcome is ignored. The coherent pointer outcomes separately need not be modular covariant. Covariance of the complete channel and covariance of each individual branch have different consequences.}
+
+The same example applies to a compact even heat profile and inversion-symmetric truncations. The control entries \(d_q\) use the measured source probabilities. We do not assume that their preparation costs zero at the prescribed tensor sites.
+
+\newpage
+\heading{19}{When symmetry forbids a signal}{A CHANNEL, A BRANCH AND A REFERENCE}
+Two strengthened readings of physical admissibility have especially simple consequences. Neither yields the desired selection.
+
+\subh{Requiring covariance of the accepted operation}
+Let \(T\) be a normal completely positive map with \(T(e)\le e\). Suppose \(T\sigma_t^\psi=\sigma_t^\psi T\) for all \(t\). If the branch has positive probability then the state \(\eta=\psi T/\psi(T(e))\) is invariant. Hence
+\[
+               \eta(w_q)=q^{-it}\eta(w_q)\quad\text{for all }t,\qquad\eta(w_q)=0\quad(q\ne1)
+\]
+where the last equality follows by choosing \(t\) with \(q^{-it}\ne1\). In particular neither state of (21) arises this way. This statement concerns expectations in the prepared state. It does not say that every purification of a stationary state has only one frequency. Even an eigenoperator can produce a stationary state.
+
+In (1) the simultaneous clock supplies the symmetry being averaged. The mixed readout uses a different modular action. Measuring a nonstationary observable relative to the second clock is part of the experiment. Covariance under the first action alone places no ban on this measurement.
+
+\subh{Requiring both functionals to be invariant}
+Consider a unital channel \(\Phi(X)=\sum_j K_j^*XK_j\) with finitely many \(K_j\in R\). If it preserves both \(\tau\) and \(\psi\), each \(K_j\) lies in the centralizer of \(\psi\).
+
+\topic{Proof}Here \(h=d\psi/d\tau\) is proportional to \(e^u\) in the depth coordinate. We have \(h\in L^2(R,\tau)\) since \(\int_W e^u\dd u\dd y=\sum_{j\ge1}1/M(j)<\infty\). Trace and state invariance give \(\sum K_jK_j^*=e\) and \(\sum K_j h K_j^*=h\). Expanding the squares using also unitality gives
+\[
+     \sum_j\norm{h K_j-K_j h}_{2,\tau}^2
+        =2\tau(h^2)-2\tau\Big(h\sum_jK_j h K_j^*\Big)=0 .
+\]
+Trace rotation is valid for these products of two square-integrable factors. Commutation with \(h\) then gives commutation with its spectral projections. \markend
+
+\panel{No such internal Kraus operator has a nonzero coordinate on \(e_q\) for \(q\ne1\). The channel on page 18 with a nontrivial arm preserves \(\psi\) alone. Having two functionals available does not require conservation of both by every physical intervention.}
+
+\newpage
+\heading{20}{The price of a particular vector}{OPTIMIZING OVER ALL INTERNAL SUCCESS OPERATIONS}
+Specify a finite unit vector \(\xi=\sum_q a_q e_q\). Allow a successful collection of internal Kraus operators \(K_j\in R\) with \(\sum_j K_j^*K_j\le e\), with a finite or countable outcome set. Discarding the record gives an unnormalized density matrix on the state Hilbert space,
+\[
+           \Gamma=\sum_j |K_j\Om\rangle\langle K_j\Om|,\qquad
+                    P=\Tr\Gamma .
+\]
+The trace here is the ordinary Hilbert space trace. We require \(\Gamma=P|\xi\rangle\langle\xi|\).
+
+\panel{\topic{Theorem 11}The maximal success probability is
+\[
+   \popt(a)=\left(\max_{z\in\Ch}
+      \left|\sum_q\frac{a_q}{\sqrt{\mu_q}}z(q)\right|\right)^{-2}.
+                                                                      \tag{22}
+\]
+At fixed magnitudes the nonnegative choice has the \emph{smallest} optimum. Equality with that value holds precisely for a character times a common phase on the occupied labels.}
+
+\topic{Proof}Each \(K_j\Om\) must be collinear with \(\xi\), by testing \(\Gamma\) on its orthogonal complement. Write \(A=\sum a_q w_q/\sqrt{\mu_q}\). Separation gives \(K_j=t_j A\) and \(\sum|t_j|^2=P\), so \(P A^* A\le e\). Conversely \(A/\norm A\) attains the bound. Theorem 7 gives (22). The triangle inequality gives the comparison with \((\sum|a_q|/\sqrt{\mu_q})^{-2}\) and its equality condition, since the character maximum is attained. Equation (18) attains that value for the positive target. \markend
+
+\subh{Making success more likely need not remove signs}
+Take \(a_q=\sqrt{\mu_q}/\sqrt{1+\mu_3+\mu_9}\) on \(1,3,9\). The all-positive polynomial has norm \(3\) before division by the common normalization. Changing the sign at nine gives \(1+z-z^2\), whose squared modulus on the circle is \(1+4\sin^2\theta\), with \(z=e^{i\theta}\). The new optimum is \(9/5\) times the old one. Changing just the sign at three is a character and ties the positive optimum.
+
+\panel{The result is about preparing a vector relative to the original reference. It does not optimize over purifications giving the same state of the left algebra. It bounds success probability, which is a different quantity from ATG tensor height.}
+
+\newpage
+\heading{21}{Height in a prepared packet}{THE TWO LAWS HAVE DIFFERENT VARIANCES}
+Take \(l=1,2\) for the ordinary and returning walk respectively. Write \(a_s=h_s,k_s\) respectively and \(\rho_s=a_s^2\). For a nonzero \(f\in C_c(\R)\) and arbitrary phases \(|z_s(q)|=1\), normalize
+\[
+       \Psi_s(q)\ \propto\ z_s(q)a_s(q)f(x_q),\qquad
+       R_s(q)=\frac{\log H(q)}{\sqrt s}
+             =\frac{\sum_p |v_p(q)|\log p+|x_q|}{2\sqrt s}.
+\]
+Use independent \(Y_p\sim N(0,\beta_p)\) with \(\beta_p=2\al_p/l\). Put
+\[
+ Y=\sum_p Y_p\log p,\quad V=\sum_p\beta_p\log^2 p,\quad
+ Z_p=Y_p-\frac{\beta_p\log p}{V}Y,\qquad R_*=\tfrac12\sum_p |Z_p|\log p .
+\]
+The sums are absolutely convergent almost surely since \(\sum_p\sqrt{\beta_p}\log p<\infty\).
+
+\subh{Lemma. The height law}
+Under \(|\Psi_s|^2\), \(R_s\) converges in law to \(R_*\). The distribution function \(F_l(u)=\pr(R_*\le u)\) is continuous and strictly increasing for \(u\ge0\), with \(F_l(0)=0\). In particular \(F_2(u)=F_1(\sqrt2 u)\).
+
+\topic{Proof}For the ordinary walk see [41, pp.~10--11]. For the return law insert a finite set of factors \(e^{iu_p v_p(q)/\sqrt s}\) in (7) with \(g=|f|^2\). Two other fixed primes give the same Fourier bounds as on page 7. With \(t=v/\sqrt s\) the limiting integrand after division by the profile mass is
+\[
+     \sqrt{V/(2\pi)}\exp\big(-\tfrac12\sum_p\beta_p(v\log p+u_p)^2\big).
+\]
+Integrating gives the characteristic function of the corresponding \(Z_p\) by completing the square. The same approximation by Fourier cutoffs applies. For any \(p\), condition on every exponent except that of a prime in \(\{2,3\}\) different from \(p\). Its largest atom is \(O(1/\sqrt s)\) by integrating (6), and a bounded log band allows only boundedly many values. Dividing by the profile mass of order \(1/\sqrt s\), the expected normalized absolute exponent is at most \(C_f\sqrt{\beta_p}\). This controls the tail in \(R_s\).
+
+The residual vector is nonzero almost surely with log sum zero. On each pair of opposite signs condition on all other inputs and the pair's log sum. Along the remaining Gaussian line the norm has nonzero slope there. A countable union proves absence of atoms. Every nonnegative norm value occurs on a two-coordinate zero-sum line. Every neighborhood of such an input in weighted \(\ell^1\) has positive probability by the small expected tail and independence. The residual projection is continuous in that norm. \markend
+
+\newpage
+\heading{22}{Sharp fidelity at a given success rate}{MULTIPLE ACCEPTED OUTCOMES AND APPROXIMATE PREPARATIONS}
+On one copy use the target \(\Psi_s=\sum\Psi_s(q)e_q\) of page 21. On the balanced algebra take the same coefficients on the \(E_q\). Let \(m=1\) in the first case and \(m=2\) in the second. Write \(u_q=e_q,E_q\), \(B_q=w_q,W_q\), \(b_q=\mu_q,\lambda_q\), and \(\Omega_0\) for the relevant state vector. Thus \(b_q\asymp_K H(q)^{-m}\) for \(|x_q|\le K\).
+
+\panel{\topic{Theorem 12}Over internal operations as on page 20, for each fixed \(b\ge0\),
+\[
+    \lim_{s\to\infty}\sup_{P\ge e^{-2b\sqrt s}}
+               \frac{\ip{\Psi_s}{\Gamma\Psi_s}}{P}
+                        = F_l(2b/m).                                 \tag{23}
+\]
+The expression optimized is squared fidelity. The limit is independent of every input phase.}
+
+\topic{Upper bound}Let \(Q_q=B_q^*B_q\). It lies in the centralizer, so the inner product of \(u_q\) with \(K_j\Omega_0\) is unchanged on replacing \(K_j\) by \(K_j Q_q\). Thus
+\[
+    \sum_j|\ip{u_q}{K_j\Omega_0}|^2
+      \le\sum_j\norm{K_j Q_q\Omega_0}^2\le b_q .
+\]
+Restrict the target to the rectangle \(D_s\) of primes \(\le(\log s)^2\) with \(|v_p|\le s^2\), zero elsewhere. Its log size is \(O((\log s)^3)\), and the excluded squared mass tends to zero by the variance estimates of page 10 with the new prime cutoff and normalization. On the retained profile band with \(R_s>2b/m+\eps\), the trace of \(\Gamma/P\) projected there is at most
+\(C_K|D_s|e^{-m\eps\sqrt s}=o(1)\).
+Apply \((\Gamma/P)^{1/2}\) separately to the three target pieces. Only the lower heights can contribute in the limit. Page 21 followed by \(\eps\downarrow0\) gives the upper bound.
+
+\topic{Attainment in the limit}For \(b>0\) keep the target on \(D_s\) with \(R_s\le 2b/m-s^{-1/4}\), renormalizing to coefficients \(c_q\). Then
+\[
+ \left\|\sum c_q B_q/\sqrt{b_q}\right\|^2
+    \le\sum_{\text{retained}}1/b_q
+    \le C_K |D_s|\exp(2b\sqrt s-ms^{1/4})\le e^{2b\sqrt s}
+\]
+eventually. Scale this operator to norm one. Its success exceeds the required floor, and its squared fidelity is exactly the retained mass. At \(b=0\) the upper bound is zero and the admissible set contains the identity. \markend
+
+\newpage
+\heading{23}{How accurate must the return be?}{WHY A SMALL ERROR ON IDLE ARMS CAN BE MISLEADING}
+Use the single-copy experiment of page 16. Align the phase of \(v\) with that of \(u\) and put \(p_{\rm idle}=|\ip vu|^2\). Then
+\[
+ \norm{K_{v,u}-K_u}
+ \le\sum_q |v_q-u_q||u_q|\le\sqrt{2(1-\sqrt{p_{\rm idle}})}.
+\]
+Here both operators use the actual marks. Since the target norm before conditioning is \(\sqrt{P_u}\), the distance of normalized vectors is at most twice this bound divided by \(\sqrt{P_u}\) when defined. In particular \(1-p_{\rm idle}=o(P_u)\) suffices.
+
+\subh{A sequence with idle probability tending to one}
+Fix \(b>0\) and \(f\ge0\) as on page 21. Use the positive truncation of page 22 on one copy, with cutoff \(L_s=2b-s^{-1/4}\) and coefficients \(c_q\). By (18) the control probabilities satisfy
+\[
+       r_q=|u_q|^2\ \propto\ c_q/\sqrt{\mu_q}
+                        \ \asymp_K\ c_q e^{R_s(q)\sqrt s/2}
+\]
+before the common normalization. For every fixed \(0<\eps<2b\), the total unnormalized weight below \(2b-\eps\) is at most \(C_K\sqrt{|D_s|}\exp((2b-\eps)\sqrt s/2)\). On \((2b-\eps/2,2b-\eps/4)\) the retained squared mass is bounded below by page 21. The sum of the \(c_q\) there is therefore bounded below too. Hence the \(r_q\)-mass below \(2b-\eps\) tends to zero.
+
+Choose \(\eps_s\downarrow0\) slowly enough for the last conclusion still to hold, with \(\eps_s>s^{-1/4}\). Use \(v_q=\chi(q)u_q\) below \(2b-\eps_s\) and \(v_q=u_q\) elsewhere. Then \(p_{\rm idle}\to1\). On the actual marks the success probability is \emph{exactly} unchanged. But the accepted vector is asymptotic in norm to the signed packet \((\chi(q)c_q)_q\), since the remaining outer strip has vanishing \(c_q^2\)-mass.
+
+\panel{Every fixed shift changes \(R_s\) by at most \(\log H(r)/\sqrt s\). Hence the height truncation preserves the limiting translation formula by the no-atom argument and the negligible rectangle tails. The signed limit has shifts \(\chi(r)V_{\log r}\). Along \(r=3^{2j+1}2^{-k}\to1\) these tend strongly to \(-I\), so its continuous part vanishes. Such shifts exist by irrational rotation.}
+
+The example tests general control readouts. Deciding the threshold uses joint arithmetic height. No claim of a free implementation at separated primes is needed.
+
+\newpage
+\heading{24}{A positive packet can still fail}{LEAVING A FIXED POWER OF THE SOURCE LOSS}
+In (18) suppose one uses \(a_s(q)|f(x_q)|\mu_q^{-1/2+\delta}\) as the unnormalized control probabilities, with any fixed \(\delta>0\). The resulting unit vector on successful return has coordinates
+\[
+             \zeta_s(q)\ \propto\ a_s(q)|f(x_q)|\mu_q^\delta .       \tag{24}
+\]
+Here \(a_s=h_s\) or \(k_s\) and \(f\in C_c(\R)\) is nonzero. Selecting the label by its desired amplitude alone corresponds to \(\delta=1/2\). At fixed \(s\) these controls are summable. Indeed \(\sum_q H(q)^{-3}<\infty\), and \(p_s\) has moments of \(H\) of all positive orders by the bound \(H(Q_s)\le\prod p^{N_p^++N_p^-}\) and the exponential decay of rates. Use Cauchy--Schwarz and page 10. Thus one may use finite truncations with vanishing normalized vector error.
+
+\panel{\topic{Theorem 13}For reduced \(r=A/B\) and every \(\eps>0\),
+\[
+       |\ip{\zeta_s}{S_r\zeta_s}|
+           \le C_{\delta,\eps,f}(AB)^{-\delta/2+\eps}
+                  \qquad(s\ge1).                                    \tag{25}
+\]
+Consequently every limiting cyclic representation from these packets and their fixed rational translates has zero continuous part for the real log topology. The same conclusions hold with arbitrary phases in (24).}
+
+\subh{Proof. A comparison measure on the labels}
+On the profile band \(|x|\le K\) the unnormalized squared coordinates are proportional, up to bounded factors independent of \(s\), to \(|f(x_q)|^2 D_s(q)\), where in this proof
+\[
+ D_s(q)=\prod_p
+       \left(\frac{I_{|v_p(q)|}(2s\al_p)}{I_0(2s\al_p)}\right)^l
+                   p^{-\delta|v_p(q)|}.
+\]
+Indeed \(\mu_q^{2\delta}\asymp_K H(q)^{-2\delta}\) and the height identity on page 21 applies. We have divided out the value \(\rho_s(1)>0\).
+
+The weights are summable for each \(s\) by comparison with \(\rho_s/\rho_s(1)\). The real Fourier sum \(\sum_q D_s(q)e^{itx_q}\) is nonnegative. Each prime factor is the Fourier series of a positive density, by convolution of \(l\) copies of the normalized exponential \(e^{2s\al_p\cos u}/I_0(2s\al_p)\) with the circle Poisson kernel of parameter \(p^{-\delta}\). Multiply over finitely many primes and pass by absolute convergence. The argument also holds with any set of primes omitted.
+
+\newpage
+\heading{25}{Uniform decay of the overlaps}{PROOF OF THEOREM 13, CONTINUED}
+For \(h>0\) let \(M_s(h)=\sum_{|x_q|\le h}D_s(q)\). Every interval of fixed length \(L\) has \(D_s\)-mass at most \(C_{L,h}M_s(h)\), uniformly in its center, even when a set of primes is omitted from both sides. Indeed convolution of the log measure with \((1-|x|/h)_+\) is largest at zero by the preceding Fourier positivity and the nonnegative integrable transform of the triangle. Cover the interval by translates of \([-h/2,h/2]\), where the triangle is at least \(1/2\).
+
+Choose \(q_0\) and \(h>0\) with \(|f|\) bounded below on \([x_{q_0}-h,x_{q_0}+h]\). Let \(J\) be the primes occurring in \(q_0\), and \(M_s^{(J)}\) the central mass with them omitted. Splitting off these primes, the remaining band is translated. The interval estimate gives
+\[
+   M_s(h)\le C M_s^{(J)}(h)\prod_{p\in J}\sum_{j\in\Z}p^{-\delta|j|}.
+\]
+Putting the prescribed exponents of \(q_0\) on this remaining central band recovers a factor \(D_s(q_0)\) bounded below for \(s\ge1\) by positivity, continuity and its positive limit. The normalization \(\sum |f|^2D_s\) is therefore at least \(c_f M_s(h)\).
+
+\subh{Splitting off the shift primes}
+In the overlap sum use absolute values and hold the exponents of primes dividing \(AB\) fixed. The other exponents are identical on the two sides. Their product weight summed over the translated band contributes at most \(C_{K,h} M_s(h)\), cancelling the normalization bound. Each removed prime has Bessel ratios at most one. For \(d=|v_p(r)|\) its remaining sum is bounded by
+\[
+      \sum_{j\in\Z}p^{-\delta(|j|+|j+d|)/2}
+       = p^{-\delta d/2}\left(d+1+\frac{2}{p^\delta-1}\right).
+\]
+The product of the parentheses is \(O_{\delta,\eps}((AB)^\eps)\). For sufficiently large \(p\) each is at most \(p^{\eps d}\) for all \(d\ge1\), and each exceptional prime needs only one constant. This proves (25).
+
+Distinct rationals tending to one have \(AB\to\infty\), as do their products with a fixed rational. In any cyclic limit the shifts along such a sequence converge weakly to zero on the translates and hence on the whole space by density. A continuous vector would have to be zero. \markend
+
+\panel{Using the same raw \(h_s\) coefficients on both arms of (3) leaves \(\sqrt{\lambda_q}\asymp_K H(q)^{-1}\) on the \(k_s\) amplitude. The same proof applies with \(\delta=1\). Removing phases does not by itself compensate for the loss of the source.}
+
+\newpage
+\heading{26}{Two primes and one relative phase}{A FINITE TEST OF THE CANCELLATION}
+In the pointer experiment use \(u=(1,1)/\sqrt2\) and \(v=(\cos\theta,e^{i\phi}\sin\theta)\) on the two arms \(1,3\). With \(\mu_3\simeq0.0750532505\) the readings are
+\[
+\begin{aligned}
+  p_{\rm idle}&=(1+\sin(2\theta)\cos\phi)/2,\\
+  P&=(\cos^2\theta+\mu_3\sin^2\theta)/2,\\
+  \eta(\re w_3)&=\mu_3\cos\theta\sin\theta\cos\phi/(2P).
+\end{aligned}
+\]
+Here \(\eta\) is the accepted state and \(\re w_3=(w_3+w_3^*)/2\). The endpoints \(\phi=0,\pi\) at \(\theta=\pi/4\) have identical success \(0.2687633\), idle probabilities one and zero, and marked readings \(+0.0698135,-0.0698135\).
+
+\subh{Testing the packets}
+Activate only the jumps at two and three. Retain the full arithmetic rates, \(\al_2\simeq0.2843635068\) and \(\al_3=\mu_3\). In (9) use \(K=1\) with the two-prime variance. Compare the matched preparation of page 9 with one having a relative phase \(e^{i\phi v_3(q)}\). For the latter the variation increases by
+\[
+       2\al_3 (1-\cos\phi)\, d_s
+          \sum_{|x_q|\le1} k_s(q)k_s(3q)
+       \ \longrightarrow\ 4\al_3 (1-\cos\phi).
+\]
+The limit uses (7)--(8) and Cauchy--Schwarz. The subgroup still has two incommensurate log steps, so these proofs apply unchanged to this computation.
+
+\begin{center}\includegraphics[width=.985\linewidth]{curves.pdf}\end{center}
+{\small\color{teal}Normalized variation on the vertical axis. The orange curve uses \(\phi=\pi\). Dashed lines mark the two limits. At \(s=16{,}384\) the matched value is \(0.0000305\) and the single sign change gives \(0.6007268\).}
+
+Only the relative phase enters the finite experiment. The two-arm realization cancels a sign common to both preparations at every scale, before the limiting argument.
+
+\newpage
+\heading{27}{How much calibration is needed?}{A SOURCE CALCULATION ON A SINGLE LOG BAND}
+Keep two active primes and \(1\le q<2\). There is one label for each \(j=v_3(q)\),
+\[
+          q_j=2^{i(j)}3^j,\qquad i(j)=-\floor{j\log3/\log2}.
+\]
+Use nonnegative amplitudes proportional to \(k_s(q_j)\mu_{q_j}^\delta\). For a shift \(r=2^u3^v\) the overlap is the sum of products of the normalized amplitudes at \(j,j+v\) over the indices satisfying \(i(j)+u=i(j+v)\).
+
+\subh{Measuring the sources}
+Write \(q=a/d\) reduced. Change variable to \(t=e^{\text{depth}}\) and write \(y=d z\) at the finite places. For \(n=\floor t,\ k=\floor{t/q}\) both positive, let
+\[
+ L_{n,k}=\lcm\Big(\frac{M(n)}{\gcd(M(n),d)},\frac{M(k)}{\gcd(M(k),a)}\Big).
+\]
+This is exactly the divisibility condition on \(z\), because \(y\) and \(qy\) must belong to their respective finite sections. Thus
+\[
+  \mu_q=\frac1{Zd}\sum_{n,k\ge1}\frac1{L_{n,k}}
+      \int_{[n,n+1)\cap[kq,(k+1)q)}\frac{\dd t}{t}.
+\]
+The calculator sums through \(n=127\). In the unnormalized sum, \(M(k)\mid M(n)\) and \(M(k)\mid L_{n,k}\) by coprimality. Since \(k\ge\floor{n/2}\), the omitted part is bounded by \(\sum_{n\ge128}(\floor{n/2}+1)2^{-\floor{n/2}}/n\).
+
+\subh{Limiting overlaps}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Shift \(r\)&Full gain, \(\delta=0\)&\(\delta=1/4\)&\(\delta=1/2\)\\
+\midrule
+\(3/4\)&0.584963&0.551301&0.463928\\
+\(3^5/2^8\)&0.924813&0.515439&0.181522\\
+\(3^{12}/2^{19}\)&0.980450&0.144279&0.008448\\
+\(3^{41}/2^{65}\)&0.983463&0.000147&\(3.23\cdot10^{-9}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first column of overlaps is \((1-|\log r|/\log2)_+\) by (7)--(8), using interval approximation. For \(\delta>0\), divide each amplitude by \(k_s(1)\). The ratios \(k_s(q_j)/k_s(1)\) are bounded by one and tend to one. Since \(H(q_j)\ge3^{|j|}\), dominated convergence gives the normalized vector proportional to \(\mu_{q_j}^\delta\). The displayed values use \(|j|\le700\).
+
+\newpage
+\heading{28}{Does the original clock force the trace?}{RIGIDITY OF THE READOUT ON THE STATIONARY ALGEBRA}
+Put \(\tau_0=(\tau\otimes\tau)|_{\Rbal}\), \(D=L^\infty(W\times W)\), and \(h_0=h\otimes e\) where \(h=d\psi/d\tau\). Thus \(\omega\) has density \(h_0\) relative to the finite trace \(\tau_0\). Say a faithful normal state \(\eta\) on \(\Rbal\) keeps the clock if
+\[
+                 \sigma_t^\eta(W_q)=q^{-it}W_q\qquad(q\in G).        \tag{26}
+\]
+We impose no modular action in advance on the position functions.
+
+\panel{\topic{Theorem 14}The states satisfying (26) are exactly those with densities
+\[
+        k=h_0 c,\qquad c>0\ \text{almost everywhere},\qquad
+             \omega(c)=1 ,
+\]
+where \(c\) is a measurable function invariant under all surviving paired arrows. If the two positions are independent in \(\eta\) and the first position has law \(\psi|_{L^\infty(W)}\), then \(\eta=\omega\).}
+
+\subh{The source projections detect every off-diagonal term}
+Write \(z=(x,y)\), \(r\cdot z=(rx,y/r)\), and \(B_z=\{r\in G:r\cdot z\in W\times W\}\). For almost every \(z\in W\times W\) the set contains one and
+\[
+             B_z\subset [y_\infty,1/x_\infty].
+\]
+Both endpoints are positive and finite. The projection \(Q_q=W_q^*W_q\) is the indicator of \(q\in B_z\). If \(r\in B_z\) then \(B_{r\cdot z}=r^{-1}B_z\). For \(r\ne1\) these sets cannot agree since a nonempty bounded log set cannot be invariant under a nonzero translation.
+
+Thus an element of \(\Rbal\) commuting with all \(Q_q\) belongs to \(D\). Indeed in its \(L^2(\tau_0)\) Fourier expansion only labels \((r,1/r)\) occur by (1). Commutation forces each coefficient on its source to vanish unless \(Q_q(z)=Q_q(r\cdot z)\) for every \(q\). Countability allows a common conull set. The preceding separation removes every \(r\ne1\).
+
+\subh{Determining the density}
+By (26) each \(Q_q\) is modularly fixed. Therefore \(k^{it}\) commutes with all \(Q_q\) and lies in \(D\). Functional calculus gives a positive density \(k(z)\) there. Equation (26) now says \(k(q\cdot z)=k(z)/q\) on each source, by taking a countable dense set of times. The same holds for \(h_0\), so their quotient is invariant. Conversely such a quotient commutes with every position and every paired arrow, hence is central as an affiliated operator. Its normalized density gives (26).
+
+\newpage
+\heading{29}{Independence and its exact role}{THE REFERENCE LAW AND A CORRELATED COUNTEREXAMPLE}
+\topic{Proof of Theorem 14, continued}If positions are independent and the first has the specified law, \(k(x,y)=h(x)b(y)\) with \(b\) a density relative to the second position trace. Invariance of the quotient \(c(x,y)=b(y)\) gives
+\[
+          b(y/q)=b(y)\quad\text{on the source of }w_{1/q}.
+\]
+Indeed each first source has positive measure, so this follows by Fubini on each product source. The spectral projections of \(b\) then commute with all \(w_r\) and all positions in the original corner. These generate \(R\), which is a factor [19]. Consequently \(b\) is constant, and its integral forces \(b=1\). This proves the theorem. \markend
+
+The conclusion fixes the state \emph{on the stationary algebra}. If a reference state \(\rho\) on the second copy is used in \(\psi\otimes\rho\), the restriction sees only its position law, since every nonidentity first label has zero mean. One cannot use this test to determine all off-diagonal expectations of \(\rho\) outside \(\Rbal\).
+
+\subh{Fixed marginals allow different joint laws}
+For a position \(x\) with nonzero \(3\)-adic coordinate let \(s(x)\in\{1,-1\}\) be the representative modulo three of the unit \(3^{-v_3(x_3)}x_3\). The exceptional zero set is null. Under either original position law the sign is uniform even conditional on real depth and all valuations, since the depth restriction uses only valuations.
+
+Take \(-1<\eps<1\). On \(W\times W\) put
+\[
+                  c_\eps(x,y)=1+\eps s(x)s(y).
+\]
+Multiplication by \(q\) on one arm and \(1/q\) on the other leaves the unit product unchanged. The functions \(c_\eps\) therefore give states by Theorem 14. They keep both specified marginals, the full clock and every paired source probability, since source conditions use only depth and valuations. Yet their expectation of \(s(x)s(y)\) is \(\eps\). The states are distinct.
+
+\panel{With independent records the original orientation algebraically singles out the mixed readout. With the same marginal laws alone there is freedom in the center. Neither result restricts the two arms to be measurements of one and the same observable. The sign on a single arm of (3) is available even in the unique independent state.}
+
+\newpage
+\heading{30}{What is intrinsic?}{CONCLUSIONS, SOURCES AND REPRODUCTION}
+\topic{A construction}The same marked observable on both copies gives a unique stationary autocorrelation. Its coefficients are nonnegative. The original clock forces the trace on an independent reference when the first position law is arithmetic. For the calibrated heat family we obtain the continuous sector and the real graph, with their chiral local net in the fluctuation representation.
+
+\topic{A limit to the conclusion}The given geometry admits a second coherent readout of the same instrument. The sign at three can persist even with identical position data and a reversible nonselective channel. A requirement of exact return on idle inputs would select one reading. Probability conservation alone leaves both available. The examples use the usual quantum rules for instruments. They do not derive those rules from ATG or select the heat law from all arithmetic observables.
+
+\topic{Arithmetic cost}The phase test (13) factors over primes. The frequency profile, gain from the two source probabilities, coherent pointer and accepted branch need their own implementation. We have not proved sublinear ATG height for the whole experiment on prescribed sites. Equation (23) is a success bound in the internal Kraus model. Neither that bound nor the fluctuation construction gives four-dimensional causal geometry or gravitational dynamics.
+
+\panel{Can the replication rule itself pick out autocorrelations of one marked preparation among all the mixed correlations of two independent copies? The clock fixes the independent readout. The choice of observable remains open.}
+
+\subh{Sources}
+{\small
+\textbf{Adelic ATG} [19] \emph{Modular time and the adelic factor}, pp.~4--7, gives the arithmetic corner. [38] \emph{From arithmetic modular time to a local net}, pp.~6--14, gives the ordered fluctuation limit and the half-sided inclusion. [39] \emph{Rational transport and real continuity}, pp.~13--19, treats the continuous part. [40] \emph{Marked multiplication and the continuous sector}, pp.~2--6 and 11--22, gives the source bounds and heat experiment. [41] \emph{Dirac energy and variation under prime shifts}, pp.~10--22, gives the original height law and variation test.
+
+M.~Takesaki, \href{https://doi.org/10.1016/0022-1236(72)90004-3}{\emph{Conditional expectations in von Neumann algebras}}, J. Funct. Anal. \textbf{9} (1972), 306--321. For admissible tensor comparisons see \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}, Definition 5.1}.}
+
+\subh{Reproduce the examples}
+Open \texttt{prepare.html} locally or use Python 3.10 or later.
+{\small\begin{verbatim}
+python3 prepare.py pointer --phase 180
+python3 prepare.py pair --phase 180
+python3 prepare.py loss --delta .5 --shift 5
+python3 check_prepare.py
+\end{verbatim}}
+Only finite examples are checked. The note has not been independently peer reviewed.
+\end{document}

@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 41 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 42 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -57,12 +57,14 @@ flowchart TD
     T2 --> M2["Marked products<br/>A distinguished modular orbit"]
     M2 --> E2["Dirac energy and prime shifts<br/>Measure phase by interference"]
     D --> E2
-    E2 --> O["Which preparation selects<br/>the continuous limit?"]
+    E2 --> B2["Paired measurements<br/>Cancel common phases"]
+    M --> B2
+    B2 --> O["Why measure the same<br/>observable twice?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2 focus
+    class A,P,D,C,M2,E2,B2 focus
     class W,R,O,T2 question
 ```
 
@@ -89,6 +91,7 @@ flowchart TD
 | 39 | Determine when rational permutations give continuous translations in the limit. Recover the continuous subspace and measure the cost of averaging across prime labels. | [Rational transport](atg/transport/README.md) |
 | 40 | Recover the phase of each rational shift from multiplication. Construct a continuous representation and test when arithmetic fluctuations realize it. | [Marked multiplication](atg/marking/README.md) |
 | 41 | Compute how much of a packet survives at a given Dirac commutator cost. Test whether the spectrum selects its phases and measure the missing correlations. | [Dirac energy and prime shifts](atg/variation/README.md) |
+| 42 | Cancel common phases by measuring the same observable twice. Determine when the original clock fixes the readout and test the effect of incomplete source calibration. | [Preparing arithmetic observables](atg/preparation/README.md) |
 
 ## From modular time to locality
 
@@ -110,7 +113,11 @@ The [marked multiplication experiment](atg/marking/marking.html) shows how to re
 
 In the [two-prime experiment](atg/variation/variation.html), set the threshold at 0.20. The continuous sector carries about 49% of the limiting squared norm and the variation remains positive. A measurement comparing each packet to a fixed prime arrow detects the phase difference.
 
-**Does the physical preparation of the arithmetic observables select the positive amplitudes in the marked label basis?** This would explain why the interference test on page 22 reaches its maximal real overlap. The local net constructed so far has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
+[Note 42](atg/preparation/atg-preparation.pdf) measures the same self-adjoint observable on two copies. Simultaneous modular averaging retains only pairs of inverse arrows. Each coefficient becomes $|c_q|^2$, so any common phase cancels. Reading the surviving observable with the arithmetic state on the first copy and the trace on the second keeps the original clock. This readout is unique on the stationary algebra if the two positions are independent, the first has the arithmetic law and the paired arrows keep their modular frequencies.
+
+In the [preparation experiment](atg/preparation/prepare.html), switch the pointer phase between 0° and 180° at a mixing angle of 45°. The success probability stays fixed and the marked reading changes sign. The paired experiment cancels the sign. The source loss experiment shows why correcting the measured source probabilities matters even after all phases agree.
+
+**Does replication itself single out the autocorrelation of one observable among all the possible two-copy measurements?** The local net constructed so far has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 
 ## How to apply the framework
 

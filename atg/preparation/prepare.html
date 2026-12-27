@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preparing arithmetic observables · Adelic ATG 42</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h2{font-size:clamp(1.32rem,3vw,1.82rem)}
+@media(max-width:480px){.values{grid-template-columns:1fr 1fr}.legend{font-size:.75rem}nav button{font-size:.83rem}}
+
+.controls button.selected{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+@media(max-width:390px){nav button{font-size:.75rem}.controls button{padding:6px 8px}.values b{font-size:1rem}}
+</style></head>
+<body>
+<main>
+<header><div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 42</span><span>Arithmetic state &nbsp; · &nbsp; Trace</span></div>
+<h1>Where does the sign go?</h1>
+<p class="intro">Compare two readings of one apparatus. Pair the same observable with itself to cancel the phases, then measure how much the source probabilities still matter.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="pointer" aria-pressed="true">Pointer</button>
+<button id="pair" aria-pressed="false">Paired observables</button>
+<button id="loss" aria-pressed="false">Source loss</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Preparation</div>
+<h2 id="inputtitle">Choose a readout</h2>
+<p class="note" id="explanation"></p>
+<div data-mode="pointer">
+<label for="theta">Mixing angle θ <output id="thetaNum" for="theta"></output></label>
+<input type="range" id="theta" min="0" max="90" step="1" value="45">
+<div class="controls"><button data-set="theta" data-val="0">0°</button><button data-set="theta" data-val="45">45°</button><button data-set="theta" data-val="90">90°</button></div>
+<label for="phi">Pointer phase φ <output id="phiNum" for="phi"></output></label>
+<input type="range" id="phi" min="0" max="180" step="1" value="0">
+<div class="controls"><button data-set="phi" data-val="0">0°</button><button data-set="phi" data-val="90">90°</button><button data-set="phi" data-val="180">180°</button></div>
+</div>
+<div data-mode="pair" hidden>
+<label for="angle">Phase at three <output id="angleNum" for="angle"></output></label>
+<input type="range" id="angle" min="0" max="180" step="1" value="180">
+<div class="controls"><button data-set="angle" data-val="0">0°</button><button data-set="angle" data-val="60">60°</button><button data-set="angle" data-val="90">90°</button><button data-set="angle" data-val="180">180°</button></div>
+</div>
+<div data-mode="loss" hidden>
+<label for="delta">Residual power δ <output id="deltaNum" for="delta"></output></label>
+<input type="range" id="delta" min="0" max="1" step=".05" value=".5">
+<div class="controls"><button data-set="delta" data-val="0">0</button><button data-set="delta" data-val=".25">0.25</button><button data-set="delta" data-val=".5">0.50</button><button data-set="delta" data-val="1">1</button></div>
+<label for="shift">Test shift r</label>
+<select id="shift"><option value="1">3 / 4</option><option value="5" selected>243 / 256</option><option value="12">3¹² / 2¹⁹</option><option value="41">3⁴¹ / 2⁶⁵</option></select>
+</div>
+<div id="levelControl" hidden>
+<label for="level">Averaging scale s <output id="scale" for="level">1024</output></label>
+<input type="range" id="level" min="1" max="7" step="1" value="5">
+<div class="axis"><span>4</span><span>16,384</span></div>
+</div>
+<div class="formula" id="formula"></div>
+</aside>
+<section class="panel">
+<div class="tag" id="tag"></div>
+<h2 id="title"></h2>
+<div class="legend" id="legend"></div>
+<div id="chart"></div>
+<p id="hint" class="hint">The vertical line marks the selected scale. Dashed lines show limiting values. Each step along the scale axis multiplies s by four.</p>
+<div class="values" aria-live="polite"><div><small id="lab0"></small><b id="v0"></b></div><div><small id="lab1"></small><b class="red" id="v1"></b></div><div><small id="lab2"></small><b class="green" id="v2"></b></div></div>
+<p class="note" id="foot"></p>
+</section>
+</div>
+<section class="strip"><p id="summary"></p></section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Arithmetic modular time is held fixed.</span><span>Offline experiment · Note 42, pp. 26–27</span></footer>
+</main>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const txt=(id,value)=>$(id).textContent=value;
+const num=id=>Number($(id).value);
+const {sqrt,ceil,floor,log,exp,abs,max,min}=Math;
+const A2=.28436350680033307,A3=.07505325046563512,u=log(2),v=log(3);
+const variance=2*(A2*u*u+A3*v*v);
+const scales=[4,16,64,256,1024,4096,16384];
+const ink="#142d42",teal="#066860",rust="#a74420",grid="#c9d9d9";
+function law(mean){
+  const lo=max(0,floor(mean-13*sqrt(mean+1)-30)), hi=ceil(mean+13*sqrt(mean+1)+30);
+  const w=new Float64Array(hi-lo+1), peak=floor(mean)-lo;
+  w[peak]=1;
+  for(let j=peak;j>0;j--)w[j-1]=w[j]*(lo+j)/mean;
+  for(let j=peak;j<hi-lo;j++)w[j+1]=w[j]*mean/(lo+j+1);
+  const total=w.reduce((x,y)=>x+y,0)**2, prob=new Float64Array(w.length);
+  for(let j=0;j<w.length;j++){
+    let x=0;
+    for(let i=0;i+j<w.length;i++)x+=w[i]*w[i+j];
+    prob[j]=x/total;
+  }
+  return prob;
+}
+
+const {sin,cos,PI}=Math,rad=PI/180;
+const index=j=>-floor(j*v/u);
+function rows(s){
+  const x=law(s*A2),y=law(s*A3),band=[];
+  const l2=arr=>sqrt(arr.reduce((acc,z,i)=>acc+(i?2:1)*z*z,0));
+  const norm=l2(x)*l2(y), k=(i,j)=>(x[abs(i)]||0)*(y[abs(j)]||0)/norm;
+  let matched=0, cross=0;
+  for(let j=-y.length;j<y.length;j++){
+    const p=k(index(j),j);
+    if(p>0)band.push([j,p]);
+    for(let i=ceil((-1-j*v)/u);i<=floor((1-j*v)/u);i++){
+      const w=k(i,j), next=k(i,j+1);
+      matched+=A2*(k(i+1,j)-w)**2+A3*(next-w)**2;
+      cross+=2*A3*w*next;
+    }
+  }
+  const d=sqrt(PI*s*variance);
+  return {band,matched:matched*d,cross:cross*d};
+}
+const data=scales.map(rows);
+const cache=new Map(), logs=[0], exponents=[null], shifts={1:-2,5:-8,12:-19,41:-65};
+function isPrime(n){
+  for(let i=2;i*i<=n;i++) if(n%i===0)return false;
+  return n>1;
+}
+for(let n=1;n<=127;n++){
+  let next=logs[n-1];
+  for(let p=2;p<=n;p++){
+    if(!isPrime(p))continue;
+    let j=n;
+    while(j%p===0)j/=p;
+    if(j===1)next+=log(p);
+  }
+  logs.push(next);
+  exponents.push([floor(log(n)/u+1e-10),floor(log(n)/v+1e-10)]);
+}
+const Z=logs.reduce((acc,w,n)=>acc+(n?Math.log1p(1/n)*exp(-w):0),0);
+function source(j){
+  if(cache.has(j))return cache.get(j);
+  const i=index(j),q=exp(i*u+j*v),which=j>=0?0:1;
+  const step=which?v:u, depth=which?-j:-i;
+  let total=0;
+  for(let n=1;n<=127;n++){
+    const k0=floor(n/q);
+    for(let k=k0;k<=k0+1;k++){
+      const lo=max(n,k*q), hi=min(n+1,(k+1)*q);
+      if(!k||lo>=hi)continue;
+      // Only the denominator prime can reduce M(n) in the lcm on page 27.
+      const saved=min(depth,exponents[n][which]-exponents[k][which]);
+      total+=Math.log1p((hi-lo)/lo)*exp(saved*step-logs[n]);
+    }
+  }
+  const value=log(total/Z)-depth*step;
+  cache.set(j,value);
+  return value;
+}
+const flat=Array.from({length:1401},(_,i)=>[i-700,1]);
+function overlap(band,d,h){
+  const a=new Map();
+  let mass=0, sum=0;
+  for(const [j,w] of band){
+    const y=d?w*exp(d*source(j)):w;
+    mass+=y*y;
+    a.set(j,y);
+  }
+  for(const [j,w] of a)if(index(j)+shifts[h]===index(j+h))sum+=w*(a.get(j+h)||0);
+  return sum/mass;
+}
+function pointer(t,phi){
+  const a=t===90?0:cos(t*rad), b=sin(t*rad), cross=phi===90?0:a*b*cos(phi*rad), d=a*a+A3*b*b;
+  return [d/2,(1+2*cross)/2,A3*cross/d];
+}
+
+function graph(series,lo,hi,xs,selected){
+  const width=$("chart").clientWidth<450?355:552;
+  const end=xs.length-1;
+  const x=i=>37+(width-59)*i/end,y=z=>196-178*(z-lo)/(hi-lo);
+  let svg='<svg viewBox="0 0 '+width+' 232" role="img" aria-label="'+$("title").textContent+'. Values at the selected point are listed below.">';
+  function line(x1,y1,x2,y2,c,w=1,d=""){
+    svg+='<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+  }
+  function label(x,y,val){
+    svg+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="#476270">'+val+'</text>';
+  }
+  const count=lo===0?4:5;
+  for(let i=0;i<=count;i++){
+    const z=lo+i*(hi-lo)/count;
+    line(x(0),y(z),x(end),y(z),abs(z)<1e-9?ink:grid);
+    label(16,y(z)+4,String(+z.toFixed(2)));
+  }
+  for(let i=0;i<=end;i+=end/6){
+    line(x(i),y(lo),x(i),y(hi),grid,.6);
+    label(x(i),218,xs[i]);
+  }
+  line(x(selected),y(lo),x(selected),y(hi),ink,1.2);
+  for(const [name,color,values,limit] of series){
+    if(limit!==undefined)line(x(0),y(limit),x(end),y(limit),color,1.3,"4 4");
+    svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.2" points="'+values.map((a,i)=>x(i)+','+y(a)).join(' ')+'"/>';
+    values.forEach((a,i)=>{
+      if(i===selected||i%(end/6)===0)svg+='<circle cx="'+x(i)+'" cy="'+y(a)+'" r="'+(i===selected?4.7:2.8)+'" stroke="white" fill="'+color+'"><title>'+name+' at '+xs[i]+' = '+fmt(a)+'</title></circle>';
+    });
+  }
+  $("chart").innerHTML=svg+'</svg>';
+  $("legend").innerHTML=series.map(([name,color])=>'<span style="color:'+color+'">'+name+'</span>').join("");
+}
+let mode="pointer";
+const fmt=x=>abs(x)<1e-6&&x!==0?x.toExponential(3):x.toFixed(6);
+const degrees=Array.from({length:181},(_,i)=>i);
+function render(){
+  const idx=num("level")-1,s=scales[idx];
+  for(const id of ["theta","phi","angle"])txt(id+"Num",num(id)+"°");
+  txt("deltaNum",num("delta").toFixed(2));txt("scale",s);
+  for(const el of document.querySelectorAll("[data-mode]"))el.hidden=el.dataset.mode!==mode;
+  for(const el of document.querySelectorAll("nav button"))el.setAttribute("aria-pressed",String(el.id===mode));
+  for(const el of document.querySelectorAll("[data-set]"))el.classList.toggle("selected",num(el.dataset.set)===+el.dataset.val);
+  $("levelControl").hidden=mode==="pointer";
+  function readouts(labels,values){
+    const colors=mode==='pair'?[rust,rust,teal]:mode==='loss'?[ink,rust,rust]:[ink,rust,teal];
+    labels.forEach((v,i)=>{$('v'+i).style.color=colors[i];txt("lab"+i,v);txt("v"+i,fmt(values[i]))});
+  }
+  txt("hint","Averaging scale s increases fourfold at each step. The vertical line marks your scale and the dashed lines show limits.");
+  if(mode==="pointer"){
+    const t=num("theta"),phi=num("phi"),samples=degrees.map(a=>pointer(t,a)),col=j=>samples.map(row=>row[j]);
+    txt("inputtitle","Choose a readout");
+    txt("explanation","A control takes paths 1 and 3 with equal input amplitudes. Select one pointer outcome. Both paths lead to the same success flag.");
+    txt("formula","At θ = 45°, choose φ = 0° for the return outcome or 180° for its orthogonal partner. The two use the same device.");
+    txt("tag","Arithmetic state · Paths 1 and 3");
+    txt("title","A sign that success cannot see");
+    graph([["Success",ink,col(0)],["Idle test",rust,col(1)],["Marked reading",teal,col(2)]],-.25,1,degrees,phi);
+    txt("hint","Horizontal axis shows the pointer phase in degrees. The vertical line marks the selected phase.");
+    readouts(["Success","Idle test","Marked reading"],samples[phi]);
+    txt("foot","The idle test replaces both arrows by the identity. The marked reading measures the real part of w₃ in the accepted state.");
+    txt("summary","At 45° the 0° and 180° outcomes succeed with probability 0.268763 and give the same position statistics. Their marked readings have opposite signs. Only the return outcome is certain when the arms are idle.");
+  }else if(mode==="pair"){
+    const a=num("angle"),diff=1-cos(rad*a);
+    const same=data.map(r=>r.matched),rel=data.map(r=>r.matched+diff*r.cross),limit=4*A3*diff;
+    txt("inputtitle","Match the preparations");
+    txt("explanation","Give a label with exponent j at three a phase of j times the chosen angle. Apply this to one arm or to both. Read the stationary product using the arithmetic state and the trace.");
+    txt("formula","At 180°, odd exponents at three carry a minus sign. With the same phase on both arms, every minus sign cancels.");
+    txt("tag","Normalized variation · |log q| ≤ 1");
+    txt("title","Common phases cancel");
+    graph([["One arm",rust,rel,limit],["Both arms",teal,same,0]],0,.8,scales,idx);
+    readouts(["One arm at s","One-arm limit","Both arms at s"],[rel[idx],limit,same[idx]]);
+    txt("foot","The amplitudes come from the midpoint of the walk conditioned to return. The jump rates are the measured source probabilities of 2 and 3.");
+    txt("summary","The matched variation tends to zero. With a phase on just one arm the limit is 4α₃(1 − cos φ). At 0° the curves coincide. At 180° the shift at three detects a persistent relative sign.");
+  }else{
+    const d=num("delta"),h=num("shift"),a=shifts[h],ideal=1-abs(a*u+h*v)/u;
+    const lim=d?overlap(flat,d,h):ideal,full=data.map(r=>overlap(r.band,0,h)),actual=data.map(r=>overlap(r.band,d,h));
+    txt("inputtitle","Correct the source loss");
+    txt("explanation","Use nonnegative packets in the band 1 ≤ q < 2. After calibration a factor μ(q) raised to the power δ remains in each amplitude. Shift the labels by r and measure the overlap.");
+    txt("formula","At δ = 0 the correction is complete. At δ = 0.50 each amplitude still carries the square root of its source probability.");
+    txt("tag","Shift overlap · 1 ≤ q < 2");
+    txt("title","Positive amplitudes can lose overlap");
+    graph([["Full correction",ink,full,ideal],["Selected power",rust,actual,lim]],0,1,scales,idx);
+    readouts(["Full at s","Selected at s","Selected limit"],[full[idx],actual[idx],lim]);
+    txt("foot","The fully corrected limit is "+fmt(ideal)+". The shift has log displacement "+(a*u+h*v).toFixed(6)+". At δ = 0 the two curves coincide.");
+    txt("summary","Try successive shifts closer to one. With a fixed positive residual power the limiting overlaps fall toward zero. The fully corrected limit approaches one. The finite sums use 127 depth intervals and at most 700 exponents in each direction for the residual limit.");
+  }
+}
+for(const el of document.querySelectorAll("nav button"))el.addEventListener("click",()=>{mode=el.id;render()});
+for(const el of document.querySelectorAll("[data-set]"))el.addEventListener("click",()=>{$(el.dataset.set).value=el.dataset.val;render()});
+for(const el of document.querySelectorAll("input,select"))el.addEventListener("input",render);
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>

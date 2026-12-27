@@ -81,6 +81,8 @@ The fortieth note, [Marked multiplication and the continuous sector](marking/atg
 
 The forty-first note, [Dirac energy and variation under prime shifts](variation/atg-variation.pdf), puts the normalized arrows in the calibrated Dirac space. A geometric block bounds the rational heights of the output. At a growing budget a nonzero continuous part can coexist with strictly positive variation. An interference test against each fixed prime detects exactly the missing condition. The [offline experiment](variation/variation.html) and [calculator and checks](variation/) explore phase, height and heat response.
 
+The forty-second note, [Preparing arithmetic observables](preparation/atg-preparation.pdf), pairs the same observable on two copies. Simultaneous modular averaging cancels the phases. The original clock and an independent reference force the trace law on that reference when the first position law is arithmetic. A second reading of the same apparatus shows why this preparation remains optional. The [experiment](preparation/prepare.html) and [calculator and checks](preparation/README.md) separate sign, source loss and success probability.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
