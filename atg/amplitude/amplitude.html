@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The arithmetic cost of field attenuation · Adelic ATG 45</title>
+<style>
+
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 45</span><span>Field amplitude &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>How much of the field survives?</h1>
+<p class="intro">One operation at the prime three can transmit a quarter of the calibrated amplitude. Test the output before rescaling, change the precision, then try a third replica.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="band" aria-pressed="true">Growing band</button>
+<button id="height" aria-pressed="false">Height cost</button>
+<button id="replica" aria-pressed="false">Replica test</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="bandControls">
+<div class="tag">01 &nbsp; / &nbsp; Equal input amplitudes</div>
+<h2>Compare two operations</h2>
+<p class="note">Use one label 2ʲ 3ᵏ in [2, 4) for each exponent <i>k</i> from −L to L. Give each label equal weight in the unit vector <i>u</i>.</p>
+<label for="level">Number of labels<output id="levelVal" for="level"></output></label>
+<input type="range" id="level" min="1" max="5" value="2">
+<div class="controls">
+<button data-level="1">9</button><button data-level="2">81</button><button data-level="3">729</button><button data-level="5">59,049</button>
+</div>
+<p id="bandInfo" class="note"></p>
+<div class="formula"><b>Quarter average</b> keeps the exponent zero and scales all other coefficients by ¼.<br><br><b>Projection</b> keeps multiples of four and sets all other coefficients to zero.</div>
+</section>
+<section id="heightControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Calibrated column</div>
+<h2>Change the precision</h2>
+<p class="note">At three, send the column (1, 1) to (1, 2<sup>−r</sup>). All other tensor sites stay fixed.</p>
+<label for="r">Bits per exact copy <i>r</i><output id="rVal" for="r"></output></label>
+<input type="range" id="r" min="1" max="8" value="2">
+<label for="n">Tensor power <i>n</i><output id="nVal" for="n"></output></label>
+<input type="range" id="n" min="1" max="32" value="8">
+<label for="k">Accuracy exponent <i>k</i><output id="kVal" for="k"></output></label>
+<input type="range" id="k" min="1" max="32" value="12">
+<div class="controls"><button id="halfpreset">Half</button><button id="quarterpreset">Quarter</button><button id="exact">High precision</button></div>
+<div id="budget" class="formula"></div>
+</section>
+<section id="replicaControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; A positivity test</div>
+<h2>Keep the field fixed</h2>
+<p class="note">Choose two operations with the same amplitude and arithmetic height. Flip the sign of the response at three.</p>
+<label for="arms">Replica example</label>
+<select id="arms">
+<option value="3">3 arms &nbsp; · &nbsp; amplitude 1/128</option>
+<option value="10">10 arms &nbsp; · &nbsp; amplitude 1/8</option>
+</select>
+<div class="controls">
+<button data-sign="-1" aria-pressed="true">Negative</button>
+<button data-sign="1" aria-pressed="false">Positive</button>
+</div>
+<label for="length">Probe slots <i>L</i><output id="lengthVal" for="length"></output></label>
+<input type="range" id="length" min="1" max="64" value="16">
+<div id="witness" class="formula"></div>
+</section>
+</aside>
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 45</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+let mode="band", sign=-1;
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,fmt(x))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="color:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const ticks=n=>seq(5,i=>[i/4,n*i/4]);
+function band(){
+  const j=num("level"), d=9**j, L=(d-1)/2;
+  const mean=(d+3)/(4*d), average=m=>9/(16*m), proj=m=>3/16+3/(8*m);
+  set("levelVal",d.toLocaleString("en-US"));
+  byId("level").setAttribute("aria-valuetext",d+" labels");
+  set("bandInfo","L = "+L.toLocaleString("en-US")+". The projection retains "+(L/2+1).toLocaleString("en-US")+" labels, including exponent zero.");
+  show("Page 18   /   Squared distance from u/4","Equal means, different output vectors",
+       "Both means tend to ¼. The graph measures the squared distance of each output from a quarter of the original unit vector.",
+       [["Common mean",mean],["Quarter average",average(d)],["Projection",proj(d)]],
+       [["Quarter average",teal],["Projection",rust]],
+       "For the quarter average, the squared deviation vanishes as the band grows. The projection has a limiting squared deviation of 3/16, even though its coefficients are integers of height zero. This band illustrates the formulas on two primes. The field theorem uses all primes.");
+  plot(0,.25,[0,.05,.1,.15,.2,.25],seq(5,i=>[i/4,9**(i+1)]),
+       "As the band grows, the average approaches zero squared deviation and the projection approaches three sixteenths.",
+       "Labels in the band  ·  logarithmic scale",(X,Y)=>{
+    let s=line(X((j-1)/4),Y(0),X((j-1)/4),Y(.25),ink,1,"3 4");
+    for(const [fn,color] of [[average,teal],[proj,rust]]){
+      s+=path(seq(201,i=>[X(i/200),Y(fn(9**(1+i/50)))]),color);
+      s+=seq(5,i=>dot(X(i/4),Y(fn(9**(1+i))),color,i===j-1?7:4)).join("");
+    }
+    return s;
+  });
+}
+function height(){
+  const r=num("r"), n=num("n"), h=r*n, top=4*Math.ceil((h+r+4)/4);
+  byId("k").max=top;
+  const k=num("k"), a=2**(-r);
+  for(const key of ["r","n","k"]) set(key+"Val",num(key));
+  const price=x=>r*Math.min(n,Math.floor((x-1)/r));
+  const lo=Math.max(0,Math.min(h,k-r-2)), hi=price(k);
+  byId("budget").innerHTML="Each entry may differ by a multiple of 2<sup>"+k+"</sup> plus an error of size at most 2<sup>−"+k+"</sup>. Discard coefficients at or below that tolerance. Keep the rest exactly.";
+  const summary=lo===hi?"is exactly "+hi+" bits":"lies between "+lo+" and "+hi+" bits";
+  show("Page 19   /   Minimum total entry height",r===1?"Half amplitude at one bit":"Transmission of 1/"+2**r+" is allowed",
+       "One direct copy of the tensor power suffices. The solid line gives the least sum of entry heights needed for the output column, even allowing extra copies.",
+       [["Amplitude",a],["Exact cost (bits)",h],["At this precision (bits)",hi]],
+       [["Minimum at precision k",teal],["Exact column cost",rust]],
+       "The specified diagonal matrix has a separate operator height. With both errors allowed it "+summary+" at this setting. ATG permits linear growth in n. Its definition places no one-bit ceiling on the rate.");
+  plot(0,h,[0,h/4,h/2,3*h/4,h],ticks(top),
+       "The minimum height increases in steps of "+r+" bits until it reaches "+h+" bits.",
+       "Accuracy exponent k",(X,Y)=>{
+    const pts=[];
+    for(let t=1;t<=top;t++) pts.push([X((t-0.5)/top),Y(price(t))],[X(Math.min(1,(t+0.5)/top)),Y(price(t))]);
+    return line(X(0),Y(h),X(1),Y(h),rust,4,"6 5")+path(pts,teal)+
+      line(X(k/top),Y(0),X(k/top),Y(hi),ink,1,"3 4")+dot(X(k/top),Y(hi),teal,6);
+  });
+}
+function replica(){
+  const n=num("arms"), L=num("length"), small=n===3;
+  const a=small?1/128:1/8, b=sign*(small?149/256:1/8);
+  const square=x=>n+n*(n-1)*b*((x-1)/x)**2;
+  const value=square(L), fails=value < -1e-12;
+  const title=fails?"This square would be negative":sign===1?"A compatible family exists":"This probe is inconclusive";
+  set("lengthVal",L);
+  byId("witness").innerHTML="Write <i>b</i> for the response at three. An extension would give the expectation<br><b>n + n(n − 1)b(1 − 1/L)²</b><br>for a positive operator. Here <i>n</i> = "+n+".";
+  document.querySelectorAll("[data-sign]").forEach(el=>el.setAttribute("aria-pressed",String(Number(el.dataset.sign)===sign)));
+  const details=sign===1?"The positive example extends to all sizes by the explicit phase construction in the note. Nonnegativity of a single square alone would not prove extension.":fails?
+    "Every square X*X has nonnegative expectation. This rules out an extension to "+n+" replicas, although the continuous field and all absolute multiplier values agree with those of the positive example.":
+    "Try "+(small?16:20)+" slots to see the obstruction for this law. A nonnegative reading for one length leaves other probes untested.";
+  show((small?"Page 16":"Page 14")+"   /   "+n+" replicas",title,
+       "Both choices cost "+(small?8:3)+" bits per copy for the exact diagonal. The curve gives the required expectation of the square as the probe grows.",
+       [["Amplitude",a],["Response at 3",b],["Required expectation",value]],
+       [["Required expectation",teal],["Positivity boundary",rust]],details);
+  const bot=small?-1:-2, top=small?7:22;
+  plot(bot,top,small?[0,2,4,6]:[0,5,10,15,20],[1,16,32,48,64].map(t=>[(t-1)/63,t]),
+       "Expectation of a positive square if a replica extension existed. "+title+".",
+       "Number of probe slots L",(X,Y)=>{
+    const x=X((L-1)/63);
+    return line(X(0),Y(0),X(1),Y(0),rust,2,"5 4")+
+      path(seq(64,i=>[X(i/63),Y(square(i+1))]),teal)+
+      line(x,Y(top),x,Y(value),ink,1,"3 4")+dot(x,Y(value),fails?rust:teal,6);
+  });
+}
+const views={band,height,replica};
+function refresh(){views[mode]();}
+for(const key in views){
+  byId(key).onclick=()=>{
+    mode=key;
+    for(const name in views){
+      byId(name).setAttribute("aria-pressed",String(mode===name));
+      byId(name+"Controls").hidden=mode!==name;
+    }
+    refresh();
+  };
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",refresh));
+document.querySelectorAll("[data-level]").forEach(el=>el.onclick=()=>{
+  byId("level").value=el.dataset.level; refresh();
+});
+document.querySelectorAll("[data-sign]").forEach(el=>el.onclick=()=>{
+  sign=Number(el.dataset.sign); refresh();
+});
+byId("arms").onchange=()=>{
+  byId("length").value=num("arms")===3?16:20; refresh();
+};
+byId("halfpreset").onclick=()=>{byId("r").value=1; refresh();};
+byId("quarterpreset").onclick=()=>{byId("r").value=2; refresh();};
+byId("exact").onclick=()=>{byId("k").value=byId("k").max; refresh();};
+refresh();
+</script>
+</body>
+</html>

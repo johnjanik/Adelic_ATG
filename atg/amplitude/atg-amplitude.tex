@@ -1,0 +1,601 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={The arithmetic cost of field attenuation},pdfsubject={The half-amplitude guarantee and ATG comparison}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}FIELD AMPLITUDE \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{The arithmetic cost of field attenuation}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+
+\newcommand{\T}{\mathbb T}
+
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\btu}[1]{^{\bar\otimes #1}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\ph}{\varphi}
+\newcommand{\K}{\mathcal K}
+
+\newcommand{\spn}{\operatorname{span}}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathsf W}
+\newcommand{\alg}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\ChiG}{\widehat G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wh}{\widehat}
+\newcommand{\E}{\mathcal E}
+\newcommand{\op}{\operatorname}
+
+\newcommand{\htop}{h_{\rm op}}
+\newcommand{\mt}{\preceq_{\rm M}}
+\newcommand{\htdy}{h_{\rm dy}}
+\newcommand{\atom}{\operatorname{At}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\pr}{\operatorname{Pr}}
+
+\heading{01}{The arithmetic cost of field attenuation}{NOTE 45 \quad / \quad ADELIC ATG}
+Note 44 gave a sharp guarantee for a class of pair channels. If at least half the calibrated field amplitude survives, the pair operation admits consistent extensions to every replica number. Does arithmetic tensor comparison require that much to survive?
+
+\panel{\topic{Answer}No. At the prime three alone, leave the coefficients with \(v_3(q)=0\) unchanged and multiply the others by \(1/4\). This is a physical phase average. It transmits exactly \(1/4\) in the limit with no residual discontinuous component. On every finite exponent table it and its linear inverse use one direct copy, zero approximation error and at most \(2n\) bits of entry height on the \(n\)th power.}
+
+\subh{What the comparison does force}
+Test the operation on product arrays of labels with a separate tensor site for each prime. Zero asymptotic overhead in direct copies then forces independence of the relative phases. The transmitted amplitude is the product of their probabilities of being the identity. A single factor can make it arbitrarily small.
+
+\subh{The distinction between two costs}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}X>{\raggedright\arraybackslash}p{.44\linewidth}@{}}
+\toprule
+Requirement & Consequence for amplitude \(a\)\\
+\midrule
+Original ATG comparison on the tables & Arbitrarily small \(a>0\)\\
+Zero operator height, measuring only the continuous part & \(a=1/d\) is possible for any positive integer \(d\)\\
+No discontinuous remainder and at most one bit of operator height per copy & \(a=0\) or \(a\ge1/2\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The last requirement is stronger than the original comparison. We prove its sharp height bound with both ATG errors allowed. We also construct two operations with the same field response, entry magnitudes and arithmetic price. Just one of them admits a third replica.
+
+{\small\color{teal}Pages 2--7 establish the comparison and the continuous response. Pages 8--12 compute the price. Pages 13--17 test compatibility below one half. Pages 18--20 give finite examples, limitations and sources.}
+
+\newpage
+\heading{02}{The measured field}{WHICH AMPLITUDE IS BEING COMPARED?}
+Use the measured corner of [19, 42, 44]. Put \(G=\Q_{>0}^{\times}\), \(K=\widehat G=\prod_p\T\), \(\F=\prod_p\Z_p\), \(L_j=\lcm(1,\ldots,j)\). In the crossed product of the ad\`eles by rational dilations let
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\floor{e^u}}\F\},\quad
+ e=\one_W,\quad R=e(L^\infty(\A)\rtimes\Q^\times)e,\quad w_q=eU_qe.
+\]
+Here \(U_q\) implements dilation by \(q\). The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient with normalized measures \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\) on \(W\). We have \(w_q^*=w_{1/q}\) and \(\sigma_t^\psi(w_q)=q^{-it}w_q\).
+
+\subh{A pair of copies}
+For \(z\in K\), the automorphism \(\beta_z\) fixes positions and sends \(w_q\) to \(z(q)w_q\), with \(z(q)=\prod_p z_p^{v_p(q)}\). Average \(\beta_z\otimes\beta_z\) over Haar probability. The result \(E_0\) retains exactly the graphs with label product one. Its range \(\B\) is the stationary algebra for simultaneous arithmetic time.
+
+Write \(W_q=w_q\otimes w_{1/q}\) and use \(\omega=(\psi\otimes\tau)|_\B\) for the clock. As in [42], the vectors
+\[
+ E_q=W_q\Om_\omega/\sqrt{\lambda_q},\qquad
+ \lambda_q=\omega(W_q^*W_q)>0
+\]
+are orthonormal. On their closed span the modular unitaries act by \(q^{-it}\) and the marked polar shifts by \(S_rE_q=E_{rq}\).
+
+\panel{\topic{The channel class of [44]}Draw \(z\) Haar and \(v\) independently with a fixed inversion-symmetric probability \(\ell\) on \(K\). Average \(\beta_z\otimes\beta_{zv}\). Then
+\[
+ T_\ell(W_q)=m(q)W_q,\qquad m(q)=\int_K v(q)\dd\ell(v)\in[-1,1].   \tag{1}
+\]
+The same multiplier applies to every position coefficient on that graph. This is a normal unital completely positive channel preserving positions, the two equal reference products and the mixed readout. It commutes with arm exchange and the two arm clocks.}
+
+We write \(A_\ell E_q=m(q)E_q\). The identity label is always fixed. The amplitude \(a\) measures the limit of the response on moving field packets, before any output gain.
+
+\newpage
+\heading{03}{The actual comparison rule}{FIXED DYADIC TENSORS AND THE PLACEMENT OF THEIR INDICES}
+In [A, Definition 5.1] and [B, \S31], \(X\mt Y\) compares fixed dyadic tensors with specified bases on the same set of at least two sites. For every \(\epsilon>0\) and positive integer \(c\), all sufficiently large \(n\) must admit
+\[
+ X^{\otimes n}=P_n+G_n+L_n,\qquad
+ (G_n)_i\in 2^{cn}\Z,\qquad |(L_n)_i|\le 2^{-cn}.                  \tag{2}
+\]
+One dyadic linear map acts at each site on at most \(2^{\epsilon n}\) direct copies of \(Y^{\otimes n}\) to give \(P_n\). Entry height \(h\) bounds both the reduced denominator and the absolute value by \(2^h\). Heights of order \(O_{X,Y,c,\epsilon}(n)\) are allowed. Every bipartite flattening rank is monotone, even with the two errors [A, Lemma 5.2].
+
+\subh{What we submit to this test}
+Take a finite set \(P\) of primes and finite exponent sets \(I_p\subset\Z\) containing zero. The label \(q=\prod_{p\in P}p^{j_p}\) indexes a cell of the rectangle \(\prod I_p\). Give each prime its own site. Write \(D_m\) for the diagonal multiplier with entries \(m(q)\) on that rectangle. All multiplier tables submitted to (2) will be dyadic. An idle site may be adjoined for a single prime.
+
+We test \(D_m X\mt X\) on all such fixed tables \(X\), including the all-ones product input. Real and imaginary parts may be separate registers. This comparison concerns a specified map on the marked coefficients. ATG itself prescribes neither this experiment nor this assignment of sites.
+
+\panel{\topic{What about the two arms?}If both exponents at \(p\) share one site, the test \(j_p+k_p=0\) for \(E_0\) is a local diagonal mask of height zero. With the arms at separate sites we can instead start from the stationary data. The relative phase average then acts on just the second arm. In both readings the extra attenuation in our counterexample acts at three alone.}
+
+The arithmetic comparison is at each fixed rectangle. The field limit on pages 6--7 uses growing rectangles. We will have a single uniform bound for the added map in the basic counterexample. No assumption of costless preparation of the input packets, position fibers or common log bands is used.
+
+\newpage
+\heading{04}{A quarter of the field at one prime}{AN EXACT DYADIC WITNESS IN BOTH DIRECTIONS}
+In (1) take all relative phases other than \(v_3\) equal to one. Write \(U\) for uniform probability on the circle at three. For \(0<a\le1\) take the law
+\[
+            \ell_a=a\delta_1+(1-a)U,\qquad
+ m_a(q)=\begin{cases}1&v_3(q)=0,\\ a&v_3(q)\ne0 .\end{cases}       \tag{3}
+\]
+The multiplier follows by integrating a nonconstant character. On the stationary algebra this is the convex combination of the identity and the expectation onto zero exponent at three. It fixes the unit and preserves both reference states.
+
+\panel{\topic{Proposition 1}Set \(a=2^{-r}\) for an integer \(r\ge1\). On every fixed table of page 3,
+\[
+                  D_{m_a}X\mt X,\qquad X\mt D_{m_a}X .
+\]
+One direct copy suffices at every power in either direction. Both errors vanish. The transmitted field amplitude is \(2^{-r}\), with no discontinuous remainder.}
+
+\topic{Finite proof}Act only at three. On a word of \(n\) exponents with \(s\) nonzero entries the diagonal coefficient is \(2^{-rs}\). For the reverse restriction it is \(2^{rs}\). Both heights are at most \(rn\), regardless of the rectangle.
+
+\topic{Field proof}On a calibrated packet \(J_s f\) of page 6 the difference from \(aJ_s f\) is \(1-a\) times its projection to \(v_3(q)=0\). This projection averages the circle at three. Only the identity on that circle is continuous in the logarithmic topology, since the phases at two and five are fixed. It has Haar measure zero. By (6) the squared norm of the projection tends to zero. \markend
+
+\subh{The inverse has a different meaning}
+On the two coordinates with exponents zero and one the matrix for \(r=2\) is
+\[
+                     \begin{pmatrix}1&0\\0&1/4\end{pmatrix}.
+\]
+Its inverse is allowed as a tensor restriction. A unital positive recovery channel cannot restore \(W_3+W_3^*\) after this attenuation on all inputs. Such a channel contracts the norm on self-adjoint elements. Recovery would have to increase that norm by four.
+
+\subh{Closure under repeated use}
+On the same paired observable, \(D_{m_a}D_{m_b}=D_{m_{ab}}\). Two successive half-amplitude operations already give a quarter. Any rule closed under composition that admits one such \(0<a<1\) admits arbitrarily small positive amplitudes. These examples even extend to all replicas. At three use a common Haar phase on all arms with probability \(a\), and independent Haar phases otherwise. At every other prime use a common Haar phase.
+
+\newpage
+\heading{05}{What prime locality determines}{TURNING A RANK TEST INTO A LAW OF PHASES}
+\panel{\topic{Theorem 2}For the fixed phase average (1) with dyadic multiplier tables, the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Every all-ones product input passes the forward comparison of page 3.
+\item The phase law is a product \(\ell=\bigotimes_p\ell_p\).
+\item On every rectangle, \(D_m\) acts by one exact local map per prime on every input, with height \(O(n)\) on tensor powers.
+\end{enumerate}
+If all entries are nonzero the comparison also holds in reverse.}
+
+\topic{Proof}The all-ones input has rank one across every cut. Its output is the multiplier table itself. By flattening monotonicity in (2) each one-site flattening has rank one, since the identity cell equals one. Split off the first factor using the row and column through this cell, then repeat. Thus
+\[
+ m\Big(\prod_p p^{j_p}\Big)=\prod_p m_p(j_p),\qquad
+ m_p(j)=m(p^j)=\int_\T z^j\dd\ell_p(z).                            \tag{4}
+\]
+The finite rectangular tests recover all coefficients because the same law is used at every resolution. The product of the marginals has exactly these Fourier coefficients. The characters span a dense subalgebra of \(C(K)\), hence the laws agree.
+
+Conversely (4) gives \(D_m=\bigotimes_p\operatorname{diag}(m_p(j))_{j\in I_p}\). Tensor powers of the local diagonals have height at most \(n\) times the largest single entry height at that site. For nonzero entries, the inverse uses rational local matrices. Rational restrictions give (2) by rounding to \(O(n)\) binary places at each fixed accuracy [A, Lemma 5.2]. The reverse need not be exact over the dyadics for general \(m\). \markend
+
+\subh{Why the earlier examples need a new test}
+In [44, Eq.~(7)] use exponents \(0,1\) at two and three. On this square the multiplier matrix has rows \((1,b)\) and \((a,a)\). Its determinant \(a(1-b)\) is nonzero for both examples of [44, p.~8]. They fail this particular product-input test. The construction (3) passes it. The examples on pages 13--17 pass it even when replica compatibility fails.
+
+The independence inferred here is independence \emph{between prime coordinates of a relative phase}. Equation (4) does not demand independent settings across arms.
+
+\newpage
+\heading{06}{How the continuous part is read}{FROM THE ARITHMETIC PACKETS TO A FOURIER COEFFICIENT}
+Set \(x_q=\log q\), \(\iota(u)(q)=e^{iux_q}\) and \(\Ga=\iota(\R)\subset K\). This is the subgroup of characters continuous in the real logarithmic topology. The map \(\iota\) is injective. Its image is Borel by taking the union of compact intervals in the parameter.
+
+Use the normalized packets of [42, pp.~6--10] and [44, pp.~9--10]. If \(p_s(q)\) is the time-\(s\) probability of the walk on \(G\) starting at one, with rates \(\mu_p=\psi(w_p^*w_p)\) in each direction at \(p\), put
+\[
+ J_s f=\sqrt{d_s}\sum_{q\in G}\frac{p_s(q)}{\sqrt{p_{2s}(1)}}f(x_q)E_q,
+ \qquad d_s=\sqrt{2\pi s\sum_p\mu_p(\log p)^2}.
+\]
+For \(f,g\in C_c(\R)\), \(V_y f(x)=f(x-y)\), and fixed \(r\in G\),
+\[
+ \ip{J_sg}{J_sf}\to\ip{g}{f}_{L^2(dx)},\qquad
+                    \norm{S_rJ_sf-J_s V_{x_r} f}\to0.              \tag{5}
+\]
+The results hold also on the usual truncations, retaining primes up to \(\ceil s\) and exponents of modulus at most \(\ceil{s^2}\). The amplitudes in (5) are fixed before applying the channel.
+
+\subh{Which relative phases can be seen?}
+For \(R_z E_q=z(q)E_q\), [44, Lemma 5] gives
+\[
+ \lim_s\ip{J_sg}{R_zJ_sf}=
+ \begin{cases}
+     \ip{g}{e^{iux}f}&z=\iota(u),\\
+     0&z\notin\Ga .
+ \end{cases}                                                       \tag{6}
+\]
+Indeed the first identity follows from (5). For the second apply \(S_r\) to both entries and use \(S_rR_z=\overline{z(r)}R_zS_r\). The upper limit of the modulus of the original matrix element times \(|1-z(r)|\) is at most
+\(\norm{g-V_{x_r}g}\norm f+\norm g\norm{f-V_{x_r}f}\).
+Take \(r\to1\) along a sequence with phase bounded away from one. Such a sequence exists by discontinuity.
+
+\panel{Since \(A_\ell=\int R_z\dd\ell(z)\), only the mass on \(\Ga\) contributes to the response against the original profiles. For the full squared output norm, apply (6) to the phase \(z^{-1}v\) with two independent draws \(z,v\) from \(\ell\). Bounded convergence applies in both cases.}
+
+\newpage
+\heading{07}{An exact formula for the amplitude}{THE PROBABILITY THAT ALL PRIME PHASES ARE TRIVIAL}
+\panel{\topic{Theorem 3}Under Theorem 2, put \(a_p=\ell_p(\{1\})\), \(a=\prod_p a_p\). Then on every compact profile
+\[
+ \begin{aligned}
+ \lim_s\ip{J_sg}{A_\ell J_sf}&=a\ip{g}{f},\\
+ \lim_s\norm{(A_\ell-aI)J_sf}^2
+     &=\norm f^2\sum_{z\ne1}\ell(\{z\})^2 .
+ \end{aligned}                                                      \tag{7}
+\]
+Only point masses appear in the sum. Thus no discontinuous remainder survives exactly when the only possible atom is the identity.}
+
+\topic{Proof}In any coset \(z\Ga\), fixing all but one prime determines at most one value at the remaining prime. Indeed the values at two other primes determine the real parameter by irrationality of the ratio of their logarithms. By independence and Fubini, almost every point of that coset for the restricted law must therefore have an atomic coordinate at each of two chosen primes. Those pairs form a countable set. Each pair determines at most one point in the coset, so its mass comes from atoms of \(\ell\).
+
+Two distinct atoms of a product law can differ at only finitely many primes. At an infinite set of differences one of the two points would have marginal mass at most \(1/2\) infinitely often. But a nontrivial \(\iota(u)\) equals one at at most one prime. Hence each coset contains at most one atom. By inversion symmetry any atom of \(\Ga\) must be its own inverse. This forces \(u=0\), with mass \(a\) by independence.
+
+Integrating (6) gives the first formula. For the squared norm on page 6, almost surely on \(z^{-1}v\in\Ga\) both draws equal the same atom. This gives \(\sum_z\ell(\{z\})^2\norm f^2\) for the full squared norm. Subtract the continuous part. \markend
+
+\subh{The operation on the local net}
+By the ordered fluctuation result [44, Theorem 8], the channel on the continuous Weyl fields has the form
+\[
+ \mathcal L_a(\W(\xi))=
+   e^{-(1-a^2)\norm\xi^2/2}\W(a\xi).                              \tag{8}
+\]
+Here \(\xi(-x)=e^{-x/2}\overline{\xi(x)}\) for \(x>0\) in the real graph. This scalar response preserves the interval algebras and vacuum. In (3) the only atom is the identity of mass \(a\), giving even norm convergence of the packet difference in (7). No second-cut assumption was needed to derive scalarity.
+
+\newpage
+\heading{08}{Zero height has two outcomes}{THE CONTINUOUS RESPONSE AND THE FULL OUTPUT NORM}
+The product \(\prod_p a_p\) is positive exactly when all \(a_p>0\) and \(\sum_p(1-a_p)<\infty\). This follows from the logarithm of the product. No positive lower bound follows from convergence. We first consider an extreme cost requirement in which the diagonal on every rectangle is integral.
+
+\subh{Proposition 4. The integral case}
+Suppose all \(m(q)\) are integral and \(a>0\). Then \(\ell\) is uniform on a finite subgroup of \(K\), and
+\[
+                 a=1/d,\qquad
+      \lim_s\norm{(A_\ell-aI)J_sf}^2=a(1-a)\norm f^2,              \tag{9}
+\]
+where \(d\) is the group order. If the full output must lie asymptotically in the continuous packet space, only \(a=1\) survives.
+
+\topic{Proof}By (7) there is positive mass at the identity. Each integer \(m(q)\in[-1,1]\) is therefore zero or one, since an average of unit complex numbers equal to \(-1\) would require \(-1\) almost surely. The labels with value one form a subgroup \(H\) on which the random character is trivial almost surely. Haar probability on \(H^\perp\) has exactly these Fourier coefficients, hence equals \(\ell\). A compact group with a positive Haar atom is finite, by translation invariance. Apply (7). \markend
+
+\panel{\topic{A zero-height example}At three average uniformly over the \(d\)-th roots of unity. At all other primes use the identity. The local multiplier is
+\[
+                       m(q)=\one_{\{d\mid v_3(q)\}}.
+\]
+All matrices have entries zero or one. With \(d=8\) the continuous field amplitude is \(1/8\). The total squared norm for a unit input tends to \(1/8\), of which \(1/64\) is continuous and \(7/64\) is discontinuous.}
+
+The projection is idempotent on microscopic observables, and it admits compatible replicas by independent subgroup phases followed by a common Haar rotation [44, p.~5]. Its compression (8) need not be idempotent. Applying the projection twice before passing to the continuous part retains the intermediate components. Composing two limiting operations has already discarded those components. This explains the different answers.
+
+The quarter-amplitude channel on page 4 has no such remainder. It has positive arithmetic height, which we now compute.
+
+\newpage
+\heading{09}{What the product formula charges}{THE OPERATOR WITH THE IDENTITY LABEL RETAINED}
+In this section take a fixed rectangle and its specified rational diagonal \(D=D_m\), with entry one at the identity. Use bits for both entry height and projective operator height. For a nonzero rational matrix \(B\) define
+\[
+              \htop(B)=\sum_v\log_2\norm B_v .
+\]
+At infinity take the Euclidean operator norm. At a finite place take the maximum absolute value of the entries in that place. These are the local operator norms of [26]. Multiplication by a nonzero rational scalar does not change their logarithmic sum.
+
+\panel{\topic{Proposition 5}Let \(D_0\ge1\) be the least common denominator of the entries of \(D\). For every \(n\ge1\),
+\[
+ \norm D_\infty=1,\qquad \norm D_p=p^{v_p(D_0)},\qquad
+               \htop(D^{\otimes n})=n\log_2D_0.                    \tag{10}
+\]
+If \(m\) factors as in (4), \(D_0\) is the product of the least common denominators of the local tables.}
+
+\topic{Proof}The diagonal fixes the identity and all its entries have modulus at most one. At \(p\) a reduced denominator with maximal \(p\)-exponent attains the indicated norm, with the unit covering the integral case. Both norms multiply on Kronecker products. Apply this to the site factorization as well. \markend
+
+\subh{Local price monotonicity}
+In the conventions of [C] and [26, p.~3], the allowed change of a local price at \(v\) under a one-site operation \(D\) is bounded above by \(\lambda\log\norm D_v\) in natural units. This follows by rescaling to a contraction. For rational entries one may work over \(\Q(i)\) with the local degree weights over each rational place summing to one.
+
+For the quarter example the diagonal \(\operatorname{diag}(1,1/4)\) at the site for three has norm four at the place two. The local gain bound there is \(\lambda\log 4\), attained on the attenuated basis direction. At infinity the unit direction attains the zero bound. The two witnesses differ. The scalar \(1/4\) by itself satisfies the product formula with sum zero.
+
+\topic{Consequence}Retaining the unit makes attenuation visible to operator height. The order (2) permits this price. Normalized correlation also misses an overall positive multiplier of a moving vector.
+
+\newpage
+\heading{10}{Can either error reduce the price?}{SHARP ASYMPTOTICS FOR THE SPECIFIED MATRIX}
+Write \(T=D^{\otimes n}\) and \(M=2^k\) for \(k\ge1\). Compare all columns at once. Let \(H_n(M)\) be the infimum of \(\htop(B)\) over nonzero dyadic matrices with
+\[
+             T=B+M G+L,\qquad G\text{ integral},\quad
+                                  |L_{ij}|\le1/M.                  \tag{11}
+\]
+We even allow a joint matrix in this lower bound. Prices for a prescribed operation and direct-copy costs for producing a particular tensor are separate.
+
+\panel{\topic{Theorem 6}For \(C=4D_0\),
+\[
+ \min\{n\log_2D_0,\ \log_2(M/C)\}
+       \le H_n(M)\le\min\{n\log_2D_0,\ \log_2 M\}.                  \tag{12}
+\]
+Thus at \(k=\ceil{cn}\), \(c>0\), the rate is \(\min\{\log_2D_0,c\}\). Requiring all accuracies recovers the full price.}
+
+\topic{Proof}We adapt the short integer relations of [26, pp.~9--11]. Flatten the entries and write \(B=\beta Z\) with \(Z\) primitive integral. Then \(U=\norm Z_\infty=2^{\htop(B)}\) bounds every entry in absolute value. Assume \(U<M/C\) and take an index \(o\) with \(T_o=1\). For any integer relation \(rT=0\), \(\norm r_1\le2D_0\), elimination of \(\beta\) at \(o\) gives
+\[
+         rZ=M(G_o rZ-Z_o rG)+ L_o rZ-Z_o rL .
+\]
+The last two terms sum to an integer of absolute value at most \(4D_0 U/M<1\). Hence \(M\mid rZ\), and \(|rZ|\le2D_0 U<M\) forces \(rZ=0\).
+
+Every zero coordinate stays zero. For a nonzero entry replace a factor \(u/v\) in lowest terms by the unit, changing index \(i\) to \(j\). Then \(vT_i-uT_j=0\) has length at most \(2D_0\). Iterating yields \(Z=Z_o T\). Thus \(B\) has the exact price (10), proving the lower bound.
+
+For the upper bound round the diagonal toward zero on the grid \(1/M\), retaining the unit. This costs at most \(\log_2 M\). Alternatively \(D_0^n T\) is integral. Multiply it by a dyadic within \(1/(M D_0^n)\) of \(D_0^{-n}\), rounded upward. This gives the exact projective price and satisfies (11). Both constructions have entry heights \(O(n+k)\). \markend
+
+\newpage
+\heading{11}{A bound that would suffice}{THE NEED FOR BOTH A HEIGHT BUDGET AND A TRANSPORT CONDITION}
+Let \(D_*\) be the common denominator over all finite multiplier tables, with value \(\infty\) when they have no finite common denominator. Assume scalar response \(a\) as on page 7. Say the packet has no discontinuous remainder if
+\[
+                  \norm{(A_\ell-aI)J_s f}\to0
+                     \qquad\text{for every compact test }f .       \tag{13}
+\]
+This is stronger than having a nonzero continuous component. For product laws (7) gives its exact meaning.
+
+\panel{\topic{Theorem 7}If \(D_*<\infty\) and (13) holds, then \(aD_*\) is an integer. In particular, for any positive response,
+\[
+           a\ \ge\ 1/D_*=2^{-h_*},\qquad
+   h_*=\sup_{\rm rectangles}\htop(D_m)=\log_2D_* .                 \tag{14}
+\]
+The bound is sharp. At \(h_*\le1\) it implies the half-amplitude guarantee. For dyadic tables \(h_*<2\) already implies \(h_*\le1\).}
+
+\topic{Proof}Every diagonal entry lies in \(D_*^{-1}\Z\). Hence the squared norm in (13) is at least
+\(\dist(a,D_*^{-1}\Z)^2\norm{J_sf}^2\). Apply (5) with one nonzero test. Nested rectangles eventually contain a finite set realizing all prime exponents of a finite common denominator. This proves the height identity by (10). Equality in (14) follows from (3) with \(a=1/D_*\). For non-dyadic \(D_*\) this last statement concerns rational operator price. \markend
+
+\subh{What has to be added to ATG?}
+By (12), a uniform cap of one bit per copy on the specified matrix, at every fixed resolution and all accuracy rates, would suffice under (13). Sublinear operator height forces \(a=1\) when \(a>0\). A common cap of two bits already permits \(1/4\). The original comparison allows any linear coefficient and also permits it to depend on the compared tensors.
+
+\topic{Why conditioning on nonzero response matters}Uniform phase averaging at three has multiplier \(\one_{\{v_3(q)=0\}}\). Its continuous response and its remainder both vanish by (7). This integral local map still satisfies (2). Thus the height cap alone cannot guarantee the existence of a field.
+
+\newpage
+\heading{12}{When a remainder is allowed}{A SHARP LOWER BOUND FOR ITS SQUARED NORM}
+Suppose \(D_*<\infty\), write \(h=1/D_*\), \(b=h\floor{a/h}\) and normalize \(\norm f=1\). Use \(a\) for the scalar response in matrix elements, without (13). For \(a<1\) we have
+\[
+ \boxed{\quad
+ \liminf_s\norm{(A_\ell-aI)J_sf}^2\ \ge\ (a-b)(b+h-a).
+ \quad}                                                            \tag{15}
+\]
+For \(a=1\) the right side can be set to zero.
+
+\topic{Proof}No multiplier value lies in \((b,b+h)\). Therefore
+\((A_\ell-bI)(A_\ell-(b+h)I)\ge0\).
+Take its quadratic form on \(J_sf\) and expand. The mean tends to \(a\) and the input squared norm tends to one. Subtracting \(a^2\) from the second moment gives the bound. \markend
+
+\subh{Equality at infinitely many amplitudes}
+At three use the probability
+\[
+       b\delta_1+hU_d+(1-b-h)U,\qquad d\ge2,
+\]
+where \(U_d\) is uniform on the \(d\)-th roots and \(U\) is uniform on the circle. Take \(b\in h\Z\cap[0,1-h]\). On a nonzero exponent \(j\) the multiplier is \(b+h\one_{\{d\mid j\}}\). On zero it is one. The two adjacent values give common denominator \(1/h\). The identity mass and remainder from (7) are
+\[
+                   a=b+h/d,\qquad
+                   \sum_{z\ne1}\ell(\{z\})^2=(d-1)h^2/d^2 .
+\]
+These attain (15). In particular a one-bit cap and \(a=1/4\) force at least \(1/16\) of a unit input's squared norm outside the continuous part. With two bits the same amplitude is possible with zero remainder.
+
+\panel{\topic{A relative tolerance}If \(0<a<h\) and the limiting remainder norm is at most \(\delta a\) for a unit input, then \(a(h-a)\le\delta^2a^2\), or \(a\ge h/(1+\delta^2)\). For integral multipliers this recovers \(a\ge1/2\) when the continuous part has at least as much squared norm as the remainder. This relative comparison is an extra test.}
+
+\newpage
+\heading{13}{When does a local law extend?}{THE HALF-AMPLITUDE TEST CAN BE APPLIED PRIME BY PRIME}
+Let a compatible family consist of normal unital completely positive maps \(T_n\) on \(R^{\bar\otimes n}\) commuting with permutations and satisfying
+\[
+             T_{n+1}(X\otimes1)=T_n(X)\otimes1 .
+\]
+We ask for \(T_2=T_\ell\). This is stronger than merely repeating a two-arm experiment on independent pairs.
+
+\subh{The phase criterion}
+We use [44, Theorem 2]. Extension to \(n\) arms is equivalent to an exchangeable list \(z_1,\ldots,z_n\) of characters such that \(z_i^{-1}z_j\) has law \(\ell\) for every \(i\ne j\). A consistent infinite list gives an extension at every size. One adds a common independent Haar rotation to the list and averages the tensor product actions. Necessity in [44] holds even when the extensions sought are general quantum channels.
+
+\panel{\topic{Proposition 8}For a product law as in Theorem 2, extension to \(n\) arms is equivalent to extension of every prime marginal to \(n\) arms. The same equivalence holds for compatible families at all sizes. In particular
+\[
+        a_p\ge1/2\quad\text{at every prime }p
+          \quad\Longrightarrow\quad\text{compatible extension}.    \tag{16}
+\]}
+
+\topic{Proof}Project a character list to each coordinate for necessity. Conversely take independent lists for the countably many primes. Their ratios have the required product law, and the joint list is exchangeable. For unbounded sizes use consistent lists, available by the mixture criterion [44, Eq.~(6)].
+
+For (16) write the local law as \(a_p\delta_1+(1-a_p)\nu_p\) with \(\nu_p\) inversion symmetric, omitting the second branch at \(a_p=1\). Draw \(v\sim\nu_p\) once. Each arm uses \(1\) or \(v\) according to signs which are all the same with branch probability \(2a_p-1\), and independent fair signs otherwise. The chance of agreement is \(a_p\). The ratio on disagreement has law \(\nu_p\). \markend
+
+\subh{More informative than the global product}
+Use independent half-amplitude operations (3) at \(r\) distinct primes. They are compatible by (16), yet their joint field amplitude is \(2^{-r}\). Only the identity is an atom of this finite product, so there is no discontinuous remainder. The global half threshold of [44] is a guarantee from one measured number.
+
+\newpage
+\heading{14}{Same amplitude, same price, opposite verdicts}{AN EXAMPLE AT THE MINIMUM HEIGHT FOR ONE EIGHTH}
+Use just the phase at three, put \(a=1/8\) and take
+\[
+ \ell_+=a\delta_1+(1-a)U,\qquad
+ \ell_-=a\delta_1+(1-a-4a\cos\theta)\frac{\dd\theta}{2\pi}.
+                                                                    \tag{17}
+\]
+The second density is at least \(3/8\), and the total mass is one. Integrating the first harmonic gives the table at \(j=v_3(q)\).
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \(j=0\) & \(|j|=1\) & \(|j|\ge2\)\\
+\midrule
+\(m_+(q)\) & 1 & \(1/8\) & \(1/8\)\\
+\(m_-(q)\) & 1 & \(-1/8\) & \(1/8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The channels transmit the same readout (8) with no remainder. Their full operator prices are three bits, minimal by (14). On stationary tables both are invertible by dyadic restrictions. Their outputs differ by a height-zero local sign at \(|j|=1\). This sign relates coefficient tables. We do not assert that the sign alone is a positive channel.
+
+\subh{An extension and a finite contradiction}
+For \(\ell_+\) use a common Haar phase at three with probability \(a\), and independent Haar phases there otherwise. At every other prime use one common phase. This gives a compatible extension.
+
+For any extension on \(n\) arms the output on identical probes has symmetric pair law \(\rho_2\). Expanding the square of the sum of \(n\) copies of \(w_3\) gives
+\[
+    0\le n\rho_1(w_3^* w_3)+n(n-1)\rho_2(w_3^*\otimes w_3).       \tag{18}
+\]
+Use the equal unit superposition of \(L\) regular group slots \(1,3,\ldots,3^{L-1}\), starting from one common source also supporting \(3^L\). Such sources have positive measure [44, p.~4]. The overlap under the shift is \((L-1)/L\) and every slot survives. The right side of (18) is therefore
+\[
+               n+n(n-1)m(3)(1-1/L)^2 .
+\]
+At \(n=10,\ L=20\) the negative choice gives \(-49/320\), excluding such an extension. The equality of ATG prices does not imply equality of this variance.
+
+\newpage
+\heading{15}{A realization with finite registers}{A POINTER FOR THE RELATIVE PHASE OPERATION}
+The circle integrals in (17) specify the full infinite channel. Here is another realization on each finite list of labels. In the regular representation use the exponent \(j=v_3(g)\) of the second arm's group slot \(g\). Multiplication by a graph of label \(r\) shifts \(j\) by \(v_3(r)\) and can restrict its source. Positions are diagonal in the group slots.
+
+Let \(S\) be a cyclic shift on a pointer with unit vector \(u\). Append the pointer and apply the controlled permutation
+\[
+                 |g\rangle|t\rangle\longmapsto |g\rangle|t+j\rangle .
+\]
+Use the induced isometry \(V\) and the channel \(X\mapsto V^*(X\otimes1)V\). Between slots \(j\) and \(j+k\) this multiplies a coefficient by \(\ip{S^{j+k}u}{S^j u}\). The overlaps used here are real and even. Compression by the corner projection commutes with the control. For all tested \(|k|\le B\) take pointer size greater than \(2B+2\) to avoid wraparound in these overlaps.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Operation & \(k=0\) & \(|k|=1\) & \(2\le |k|\le B\)\\
+\midrule
+Skip the shift & 1 & 1 & 1\\
+Start at \(|0\rangle\) & 1 & 0 & 0\\
+Start at \((|0\rangle-|1\rangle)/\sqrt2\) & 1 & \(-1/2\) & 0\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For \(\ell_+\) use the rows with probabilities \((1,7,0)/8\). For \(\ell_-\) use \((1,3,4)/8\). Three fair bits suffice, and the third pointer density has dyadic entries. Even a pure preparation can use dyadic amplitudes by appending a two-state idle flag and taking equal copies of that difference with amplitude \(1/2\) on each flag. A four-dimensional signed Hadamard matrix divided by two prepares this vector from a basis state.
+
+\panel{The controlled shifts are local permutations. The final map includes the prepared state and forgetting the pointer. Its diagonal price on the marked coefficients is still three bits. For independent trials repeat the preparation independently. On the stationary input the pointer implements the entire extra operation. On general inputs first use \(E_0\), which remains common to both choices.}
+
+\newpage
+\heading{16}{The obstruction already at three replicas}{A PAIR WITH IDENTICAL ABSOLUTE MULTIPLIERS AT EVERY LABEL}
+We strengthen (17) at a smaller amplitude. On the circle use the Fej\'er probability density
+\[
+ F_8(\theta)=\frac18\left|\sum_{j=0}^{7}e^{ij\theta}\right|^2,
+ \qquad g=F_8*F_8,\qquad
+ \widehat g(k)=\big(1-|k|/8\big)_+^2 ,
+\]
+with normalized Haar convolution. Put \(a=1/128,\ t=3/4\). Take the two laws at three to have atom \(a\delta_1\) and the following densities relative to Haar,
+\[
+ \begin{aligned}
+ h_+(\theta)&=1-a-t+t g(\theta),\\
+ h_-(\theta)&=1-a-t+t g(\theta+\pi)
+                      -4a\sum_{k=1,3,5,7}\cos(k\theta).
+ \end{aligned}                                                     \tag{19}
+\]
+Both integrate to \(1-a\). The second is bounded below by \(1-a-t-16a=15/128\). Thus both are valid physical phase laws with a single atom and the same response (8).
+
+\subh{Why even the absolute values match}
+At \(k\ne0\) the positive multiplier is \(a+t\widehat g(k)\). The shift by \(\pi\) reverses the odd coefficients of \(g\), and subtracting the cosine terms contributes \(-2a\) at each \(|k|=1,3,5,7\). Thus precisely those multipliers change sign. All are nonzero. The common denominator is 256, attained already at \(k=1\), where the multipliers are \(\pm149/256\). The operators have identical eight-bit height and pass Theorem 2. Their outputs on every table differ by an integral local sign.
+
+\panel{\topic{Different extension verdicts}The plus channel extends. On the three branches of weights \(a,t,1-a-t\), respectively use a common phase, independent phases of density \(F_8\), or independent Haar phases. Add the common Haar rotation of page 13. The middle ratio has density \(g\) since \(F_8\) is even.
+
+For the minus law the three-arm variance in (18), with \(L=16\), would be
+\[
+                  3-6\frac{149}{256}\left(\frac{15}{16}\right)^2
+                             =-\frac{2271}{32768}.
+\]
+Thus compatibility fails even at the next replica, although the entire continuous response is unchanged.}
+
+\newpage
+\heading{17}{Sharpness under the prime test}{THE WORST DISTANCE WITH ZERO EXTRA DIRECT COPIES}
+Let \(\mathcal C\) be the set of compatible pair channels of [44]. Fix a dyadic \(0<a<1/2\). For a power of two \(M\ge2\), take the law at three
+\[
+ \ell_M=a\delta_1+(1-a)F_M(\theta+\pi)\frac{\dd\theta}{2\pi},
+ \qquad
+ m_M(3^k)=a+(1-a)(-1)^k(1-|k|/M)_+ .                              \tag{20}
+\]
+Here \(F_M\) uses the formula of page 16 with 8 replaced by \(M\). Every table is dyadic and local. There is just one atom. Each \(M\) is kept fixed through the packet and ATG limits.
+
+\panel{\topic{Theorem 9}Among these prime-local dyadic tests and more generally the prime-product channels of amplitude \(a\), the supremum of the distance to \(\mathcal C\) in either ordinary or completely bounded map norm equals \(1-2a\). This holds even with (13) imposed.}
+
+\topic{Proof}For any such channel split its law into the identity atom of mass \(a\) and the remaining probability with weight \(1-a\). Raise the first mass to \(1/2\), keeping the conditional remainder law. The common-sign construction of page 13, now on all of \(K\), makes this a compatible channel. The change costs at most \(2(1/2-a)\) in completely bounded norm, by the triangle inequality for two channels of norm one.
+
+For a compatible channel, (18) at every \(n\) forces nonnegative pair expectation on \(w_3^*\otimes w_3\) for every identical probe. Applying the \(L\)-slot probes of page 14 and then sending \(L\) to infinity yields
+\[
+ \dist(T_{\ell_M},\mathcal C)
+     \ge -m_M(3)=1-2a-\frac{1-a}{M}.                              \tag{21}
+\]
+The test has operator norm one. Let \(M\to\infty\) to prove sharpness. \markend
+
+\subh{The finite-arm thresholds are sharp as well}
+The guarantee in [44, Theorem 10] is \(a\ge(1+l_n)/2\), with \(l_n=-1/(n-1)\) for even \(n\) and \(-1/n\) for odd \(n\). If every law (20) extended to \(n\) arms, a subsequential weak limit of the phase lists of page 13 would realize ratio law \(a\delta_1+(1-a)\delta_{-1}\) at three, by Fourier convergence. The phases then differ only by signs. Their sum of signs has expected square \(n+n(n-1)(2a-1)\), at least zero for even \(n\) and one for odd \(n\). Below the threshold this is impossible.
+
+\newpage
+\heading{18}{Equal readings in a finite band}{TWO OPERATIONS TRANSMIT ONE QUARTER}
+For \(L=4t\), \(t\ge1\), use one normalized label \(2^{j(k)}3^k\) in the band \([2,4)\) for each \(-L\le k\le L\). The integer \(j(k)\) is unique. Put \(d=2L+1\) and let \(u\) be the sum of these orthonormal labels divided by \(\sqrt d\). Compare the quarter channel \(A\) of (3) and the integral projection \(P\) of page 8 with modulus four.
+
+There is one label of exponent zero and there are \(2t+1\) multiples of four, including zero. Consequently
+\[
+ \ip u{Au}=\frac14+\frac{3}{4d}=\frac{2t+1}{d}=\ip u{Pu}.
+\]
+The same mean is compatible with different squared deviations from the target amplitude \(a=1/4\),
+\[
+ \norm{(A-aI)u}^2=\frac{9}{16d},\qquad
+ \norm{(P-aI)u}^2=\frac{3}{16}+\frac{3}{8d}.                       \tag{22}
+\]
+
+\begin{center}
+\includegraphics[width=\linewidth]{curves.pdf}
+\end{center}
+
+\panel{At \(L=40\) both mean responses are \(7/27\). The deviations squared are \(1/144\) and \(83/432\). Enlarging the band makes the first vanish, while the second tends to \(3/16\). The second operation has zero operator height.}
+
+This is a finite two-prime demonstration of the distinction between a scalar response and a norm estimate. The field conclusions use the full-prime packets of (5). No two-prime band calculation establishes the continuum theorem.
+
+\newpage
+\heading{19}{Which price belongs to the tensor?}{ALTERNATIVE WITNESSES AND THE ROLE OF CALIBRATION}
+On two or more sites take the all-ones product tensor \(Y\), with two coordinates at the site for three. Let \(X\) replace just that local column \((1,1)\) by \((1,2^{-r})\), where \(r\) is a positive integer. This is (3) on the exponents zero and one. Theorem 6 priced a specified matrix. Here the restriction may choose any maps that attain the specified output.
+
+\subh{Proposition 10. Entry height for a fixed calibrated tensor}
+Let \(h_i\) be the integer dyadic entry height of the map at site \(i\). At accuracy \(2^{-k}\) with high error divisible by \(2^k\), the exact minimum for \(k\ge1\) is
+\[
+                 \min\sum_i h_i=r\min\big\{n,\floor{(k-1)/r}\big\}.  \tag{23}
+\]
+The lower bound holds even with arbitrarily many direct copies. One copy attains it.
+
+\topic{Proof}Every input coordinate is integral. All entries of the restriction are in \(2^{-\sum h_i}\Z\), since each term uses only one entry per site. Adding an integral high error preserves this grid. For \(j=\min\{n,\floor{(k-1)/r}\}\) there is an output entry \(2^{-rj}\). If \(\sum_i h_i<rj\) the distance of that entry from the grid is \(2^{-rj}>2^{-k}\). This proves necessity.
+
+At the site for three keep each diagonal coefficient \(2^{-rs}\) of the tensor power for \(s\le j\), where \(s\) counts the nonzero exponents in the word. Set the others to zero. The discarded coefficients are at most \(2^{-k}\) and all other sites act by the identity. \markend
+
+\subh{What can be changed}
+At all high accuracies the sum of entry heights must reach \(rn\). The comparison (2) still holds. Choosing a different integral representative may change the entry budget. Projective operator height on a specified matrix is unchanged by overall scaling. Neither price equals the number of direct copies.
+
+The constructions apply exactly to dyadic input arrays. For the Hilbert limit, the truncations of [42] have log dimension \(O(s\log s)\). Rounding the real and imaginary normalized coefficients to a grid of spacing \(2^{-\ceil{s^3}}\) changes their vector norm by \(o(1)\). The contractive multipliers do not amplify this error. This rounding concerns the packet limit. It is separate from the two ATG errors at each fixed table.
+
+\newpage
+\heading{20}{What the half threshold means}{CONCLUSIONS AND SOURCES}
+\topic{Answer}The original ATG comparison gives no positive universal floor on the transmitted amplitude. The witness (3) works even if comparison is required in both directions on the stationary coefficient tables, if the same operation is used at every resolution, and if no discontinuous packet component is allowed. A physical inverse channel would be a stronger condition.
+
+\topic{What is intrinsic to the specified test}Requiring the comparison on every product input with the primes at distinct sites forces independence of the relative phase law. This fixes the formula \(a=\prod_p\ell_p(\{1\})\), the scalar form of the limiting operation and a prime-by-prime criterion for extension. It does not force the comparison to be performed on these particular registers.
+
+\topic{What would suffice}With no discontinuous remainder and a nonzero field, one bit of operator height per copy would suffice. With a bounded common denominator, (15) quantifies the remaining uncertainty. A separate sufficient test for replica extension is to retain at least half at each prime, even if the global response falls below half. None of these statements supplies a new physical axiom.
+
+\panel{\topic{Next test}Can a measured condition on the arithmetic preparation bound the loss of coherence at each prime, without imposing a global height cap? Any candidate should distinguish the two laws (19), whose absolute coefficients, heights and continuous fields agree.}
+
+\subh{References and checks}
+{\small
+[A] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}}, December 2026 preprint, Definition 5.1 and Lemma 5.2. We use the dyadic comparison, rational restriction and flattening monotonicity.
+
+[B] Supplied exposition \emph{Arithmetic Tensor Geometry}, \S\S31, 42--46 and 50. [C] OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex\#L326-L446}{\emph{Adelic comparison for tensors and Hodge filtrations}}, Theorem A.1. The operator price conventions and short-relation proof follow [26, pp.~3--11].
+
+In the Adelic ATG series see [19] for the corner, [38] for the chiral net, [40, p.~20] for finite label comparisons, [42, pp.~3--10] for stationary packets and [44, pp.~5--15] for the phase criterion and limiting channel. The present results concern those observations. They give no zero-cost implementation of the entire measurement at unspecified sites.
+
+The accompanying programs check finite formulas by enumeration and exact rational arithmetic. They do not certify the infinite-dimensional results, which have not been independently peer reviewed.}
+
+\end{document}

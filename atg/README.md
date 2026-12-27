@@ -87,6 +87,8 @@ The forty-third note, [Do replicas select autocorrelation?](autocorrelation/atg-
 
 The forty-fourth note, [Locality and compatible preparations](compatibility/atg-compatibility.pdf), constructs two arithmetic channels giving the same continuous local operation. Only one extends to three replicas. For fixed relative phase averages preserving a second half-line in the limit, transmitting at least half the calibrated field amplitude guarantees extension to all sizes. The [offline experiment](compatibility/compatible.html) and [calculator and checks](compatibility/README.md) test a third copy, a growing band and the response of a local Weyl operator.
 
+The forty-fifth note, [The arithmetic cost of field attenuation](amplitude/atg-amplitude.pdf), gives an exact local comparison at three transmitting one quarter of the calibrated field. With separate prime sites, testing all product inputs forces independent relative phases. A uniform one-bit operator height bound would guarantee at least half for a nonzero response with no discontinuous remainder. The [offline experiment](amplitude/amplitude.html) and [calculator and checks](amplitude/README.md) compare mean responses, entry heights and replica tests.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

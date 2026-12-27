@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 44 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 45 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -62,12 +62,14 @@ flowchart TD
     B2 --> F2["Replica consistency<br/>A fixed law or a batch decision"]
     F2 --> L2["Local preparations<br/>Test a third replica"]
     C --> L2
-    L2 --> O["Can arithmetic bound<br/>the transmitted amplitude?"]
+    L2 --> A45["Field attenuation<br/>Measure the arithmetic height"]
+    P --> A45
+    A45 --> O["Which prime measurements<br/>can detect incompatibility?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45 focus
     class W,R,O,T2 question
 ```
 
@@ -97,6 +99,7 @@ flowchart TD
 | 42 | Cancel common phases by measuring the same observable twice. Determine when the original clock fixes the readout and test the effect of incomplete source calibration. | [Preparing arithmetic observables](atg/preparation/README.md) |
 | 43 | Determine when replica symmetry forces positive pair coefficients. Compare two decisions on the same records and compute sharp bounds under both reference states. | [Do replicas select autocorrelation?](atg/autocorrelation/README.md) |
 | 44 | Compare locality within an interval with consistency across replicas. Determine how much of a calibrated field must survive to guarantee an extension of a phase average. | [Locality and compatible preparations](atg/compatibility/README.md) |
+| 45 | Compute the arithmetic cost of transmitting a fraction of the field. Test two operations with equal costs and different replica behavior. | [The arithmetic cost of field attenuation](atg/amplitude/README.md) |
 
 ## From modular time to locality
 
@@ -130,7 +133,11 @@ In the [batch experiment](atg/autocorrelation/correlate.html), choose four repli
 
 In the [replica experiment](atg/compatibility/compatible.html), switch from a negative to a positive response at three. The continuous amplitude stays at one eighth. The negative choice would give a square with expectation $-1/8$ on three copies. The positive choice works at every size.
 
-**Can arithmetic comparison bound the transmitted field amplitude below by one half before rescaling?** The chiral net alone allows smaller responses. The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
+[Note 45](atg/amplitude/atg-amplitude.pdf) shows why arithmetic comparison allows **less than half** to survive. A phase average at three transmits a quarter before rescaling. The exact linear map on the marked coefficients uses one direct copy and at most $2n$ bits of entry height on the $n$th tensor power. The [field experiment](atg/amplitude/amplitude.html) compares this with a projection of height zero that gives the same mean and a different output norm.
+
+When each prime is a separate tensor site, testing every product table forces the relative phase law to factor. Even then, two operations with the same arithmetic height and absolute multipliers can disagree on the third replica. **Which measurements at individual primes can detect this difference in a physical preparation?**
+
+The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 
 ## How to apply the framework
 
