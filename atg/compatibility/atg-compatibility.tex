@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Locality and compatible preparations},pdfsubject={Which arithmetic preparations survive the continuous limit?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}LOCAL NETS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Locality and compatible preparations}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+
+\newcommand{\T}{\mathbb T}
+
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\btu}[1]{^{\bar\otimes #1}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\ph}{\varphi}
+\newcommand{\K}{\mathcal K}
+
+\newcommand{\spn}{\operatorname{span}}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathsf W}
+\newcommand{\alg}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\ChiG}{\widehat G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wh}{\widehat}
+\newcommand{\E}{\mathcal E}
+\newcommand{\op}{\operatorname}
+
+\heading{01}{Locality and compatible preparations}{NOTE 44 \quad / \quad ADELIC ATG}
+Can the local net on the line require a preparation to keep working when an idle arithmetic replica is added? Does a nonzero continuous sector survive that requirement?
+
+\panel{\topic{Answer}Compatibility is possible and is not forced. Even on the limiting net, two local preparations can have identical one-copy behavior while only one admits a third copy. In the arithmetic model two fixed channels with this distinction give the same continuous fields, including their marked shifts and modular time.}
+
+\subh{One measurement that the limit misses}
+The two arithmetic operations agree on every position and have the same one-arm map. Their action on a stationary pair of rational arrows is multiplication by a real number. Here are four examples.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Mark & Compatible channel & Incompatible channel\\
+\midrule
+\(2\) or \(3/2\) & \(1/8\) & \(1/8\)\\
+\(3\) & \(3/4\) & \(-3/4\)\\
+\(9\) & \(1\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The channels differ only at odd powers of three. A single such power detects a distance of at least \(3/4\) from every compatible family. In contrast, the heat packets put vanishing normalized mass on that set in each bounded log interval. Both channels transmit the same amplitude \(1/8\) in the limit.
+
+\subh{Where a positive theorem holds}
+Within a fixed class of averages over arithmetic phases we give an exact extension criterion. Preserving one further half-line forces a constant limiting response. \textbf{Retaining at least half the calibrated field amplitude guarantees compatible extension.} Below half, compatible and incompatible operations can have the same limiting channel. The bound concerns amplitude before rescaling.
+
+{\small\color{teal}Pages 2--3 test locality directly. Pages 4--8 treat arithmetic channels and exact extension. Pages 9--15 determine what the continuous sector measures. Pages 16--19 construct preparations and give their limitations. Page 20 summarizes the hypotheses.}
+\newpage
+\heading{02}{Two kinds of consistency}{INTERVALS, COPIES AND THE NUMBER OF MEASUREMENTS}
+Write \(\alg(I)\) for the chiral local algebra of [38]. Isotony means \(\alg(I)\subseteq\alg(J)\) for \(I\subseteq J\). Every state on the larger algebra has a restriction to the smaller one. A net operation preserving both algebras acts consistently on the overlap. The same observation applies to a fixed tensor power of the net.
+
+\subh{The separate question about a spectator}
+Let \(M\) denote a one-copy algebra. We work in the Heisenberg picture. A channel is a normal unital completely positive map. Write \(M_n=M^{\bar\otimes n}\). Call channels \(T_n:M_n\to M_n\) compatible if they commute with permutations of copies and
+\[
+                 T_{n+1}(X\otimes1)=T_n(X)\otimes1 .               \tag{1}
+\]
+The formula says that adding an unused copy does not change any old output, even on correlated inputs. To extend \(T_2\) to \(n\) copies it suffices here to ask for a symmetric channel with its action on every pair equal to \(T_2\), tensored with identities on the unused legs. This is an assertion about the image of a pair observable. No action on extra observables is specified.
+
+\panel{\topic{The variance test [43]}On an identical product probe \(\eta^{\otimes n}\) the states \(\rho_n=\eta^{\otimes n}\circ T_n\) must have common pair marginal \(\rho_2\). Thus for \(X\in M\)
+\[
+ 0\le n\rho_1(X^*X)+n(n-1)\rho_2(X^*\otimes X).                    \tag{2}
+\]
+Expand the square of the sum of the \(n\) copies of \(X\). The pair term is real by exchange. Applying this to \(X-\rho_1(X)1\) gives the centered version.}
+
+\subh{Three indices with different meanings}
+We use \(n\) for the number of arms in (1), \(s\) for the width parameter of a packet and \(N\) for the number of independent \emph{pair records} in a fluctuation experiment. Even for \(N\) very large, those \(N\) pairs need not be the common two-arm marginal of a symmetric state of \(2N\) arms. Permuting whole pairs is a different operation.
+
+The first test below takes \(M=\alg(I)\). Starting on page 4 we take \(M\) to be the measured arithmetic corner. No tensor factorization of an interval into neighboring intervals is assumed.
+\newpage
+\heading{03}{A test inside a single interval}{LOCAL OPERATIONS ON THE CONTINUOUS NET ITSELF}
+In [38] the local Weyl operators satisfy \(\W(\xi)\W(\eta)=e^{-i\im\ip{\xi}{\eta}}\W(\xi+\eta)\) and the vacuum expectation of \(\W(\eta)\) is \(e^{-\norm\eta^2/2}\). Inside any nonempty interval \(I\), choose real local vectors with
+\[
+                 2\im\ip{\xi}{\eta}=\pi/2,\qquad
+                 \norm\eta^2=\log(4/3).
+\]
+Indeed [38, pp.~12--13] gives the form \(\pi\int f g'\) for the imaginary part. Take a nonconstant real bump \(g\) in \(I\), \(f=g'\), then rescale both vectors. Define
+\[
+ U_\pm=\W(\pm\xi),\quad B_\pm(X)=U_\pm^* XU_\pm,\qquad
+ A=\frac{\W(\eta)-\W(-\eta)}{2i}.
+\]
+Each operation is the identity on disjoint intervals by locality and preserves algebras containing \(I\). It acts by phases on Weyl generators. In fact it preserves every interval algebra since it preserves both translated half-line Weyl algebras in the defining intersection. The family transforms covariantly on moving its support and vector.
+
+\subh{Proposition 1. The two possible choices of a sign}
+Use a fair common sign on all replicas, \(T_n=(B_+^{\otimes n}+B_-^{\otimes n})/2\). This satisfies (1). Instead give the two copies opposite signs in fair order. The one-copy maps are identical. In the displaced vacuum,
+\[
+ \langle B_\pm(A)\rangle=\pm\sqrt{3}/2,\qquad
+ \langle B_\pm(A^2)\rangle=(1+e^{-2\norm\eta^2})/2=25/32.
+\]
+These follow by conjugating \(\W(\eta)\) and \(\W(2\eta)\). Opposite signs give pair expectation \(-3/4\) on \(A\otimes A\). At \(n=3\), (2) would read \(0\le 75/32-9/2=-69/32\). Thus even the prepared pair state has no symmetric third copy. \markend
+
+\panel{\topic{If the map must preserve the vacuum}Use the global parity \(\theta(\W(v))=\W(-v)\) and the identity in place of \(B_-,B_+\). Their implementers preserve all interval algebras, the vacuum and its modular groups. On the identical probe \(\langle B_+(\,\cdot\,)\rangle\) the same calculation applies since \(\theta(A)=-A\). This version is a symmetry average, without a claim of localization in \(I\).}
+
+\newpage
+\heading{04}{The arithmetic input}{FIXED MARKS AND THE DISTINCTION BETWEEN PREPARATION AND READOUT}
+Set \(G=\Q_{>0}^{\times}\), \(\A=\R\times\mathbb A_f\), \(L_j=\lcm(1,\ldots,j)\) and \(\F=\prod_p\Z_p\). The measured corner of [19] is
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\floor{e^u}}\F\},\qquad
+ R=e\big(L^\infty(\A)\rtimes\Q^\times\big)e,\qquad e=\one_W .
+\]
+We use \(1=e\). On the identity coefficient the normalized trace \(\tau\) and arithmetic state \(\psi\) use normalized \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\) on \(W\), respectively. Let \(U_q\) implement dilation by \(q\). For \(w_q=eU_q e\) put \(P_q=w_q^*w_q,\ \mu_q=\psi(P_q),\ \nu_q=\tau(P_q)\). Then
+\[
+ w_q^*=w_{1/q},\qquad\sigma_t^\psi(w_q)=q^{-it}w_q,\qquad
+ \mu_{1/q}=\mu_q/q,\qquad\nu_{1/q}=\nu_q .
+\]
+Both functionals vanish on moving labels. Every finite set of labels has a common source of positive measure. Choose a bounded depth interval strictly above zero and all their logs. A common multiple of the denominators times a sufficiently large \(L_j\) then works in all finite sections.
+
+\subh{Two arms}
+Use the simultaneous stationary algebra \(\B=(R\bar\otimes R)^{\sigma^\psi\otimes\sigma^\psi}\). In its readout state \(\omega=(\psi\otimes\tau)|_\B\), [42] gives
+\[
+ \begin{aligned}
+ W_q&=w_q\otimes w_{1/q},& \sigma_t^\omega(W_q)&=q^{-it}W_q,\\
+ \lambda_q&=\omega(W_q^*W_q)=\mu_q\nu_q,&\lambda_{1/q}&=\lambda_q/q.
+ \end{aligned}                                                     \tag{3}
+\]
+The vectors \(E_q=W_q\Om_\omega/\sqrt{\lambda_q}\) are orthonormal. The polar part of left multiplication by \(W_r\) compressed to their span is \(S_r E_q=E_{rq}\), by the positive common sources. The marks and these shifts are fixed in both experiments.
+
+\panel{Symmetric preparation uses equal probes before the readout. The mixed state in (3) distinguishes the arms. Requiring it to extend symmetrically would fail already on one-arm marginals. Also, imposing the independent prime exchanges of [23] on the same two stationary arms leaves only positions [43, p.~4]. We use ordinary tensor powers here.}
+\newpage
+\heading{05}{A fixed channel on the rational arrows}{AVERAGING A RELATIVE PHASE}
+Write \(K=\ChiG=\prod_p\T\), with Haar probability \(dz\). The action \(\beta_z\) fixes positions and multiplies each graph of label \(q\) by \(z(q)\). It preserves the trace and the arithmetic state. Let \(\D=\int_K\beta_z\dd z\) be the position expectation.
+
+Use an inversion-invariant probability \(\ell\) on \(K\). Choose \(z\) Haar and \(v\) independently with law \(\ell\). Apply phases \(z,zv\) to the two arms. The average is
+\[
+ T_\ell=\int_{K^2}\beta_z\otimes\beta_{zv}\dd z\dd\ell(v),\qquad
+                 m(q)=\int_K v(q)\dd\ell(v).                       \tag{4}
+\]
+This normal unital completely positive map commutes with exchange by the change \((z,v)\mapsto(zv,v^{-1})\). It preserves either product reference and the mixed one, fixes the full position algebra and commutes with both arm clocks. Its one-arm restriction is \(\D\) on either side.
+
+\subh{What is measured}
+For homogeneous graphs \(X_q,Y_r\) the rule is
+\[
+ T_\ell(X_q\otimes Y_r)=\one_{qr=1}\,m(q)X_q\otimes Y_r .
+                                                                    \tag{5}
+\]
+Here \(m(q)=m(1/q)\in[-1,1]\). Character orthogonality proves (5), which determines the map by normality. Its action on \(E_q\) in (3) is the diagonal contraction \(A_\ell E_q=m(q)E_q\). For \(\ell=\delta_1\) the channel is precisely simultaneous modular averaging \(E_{0,2}\). Every \(T_\ell\) factors through that same expectation.
+
+\panel{\topic{An idempotent case}If \(T_\ell^2=T_\ell\), then \(m\) takes values in \(\{0,1\}\). The set \(H=\{q:m(q)=1\}\) is a subgroup since its characters equal one almost surely at these labels. The law \(\ell\) is Haar probability on the annihilator \(H^\perp\), by equality of Fourier coefficients. Choose a common Haar phase \(z\in K\) and multiply it on each copy by an independent Haar phase in \(H^\perp\). This extends the channel to every size compatibly.}
+
+The example on page 7 varies the relative phase in a preparation. It does not change which state-preserving expectation projects onto the specified algebra \(\B\).
+\newpage
+\heading{06}{Which pair channels extend?}{A CLASSICAL CRITERION EVEN FOR QUANTUM EXTENSIONS}
+\panel{\topic{Theorem 2}The channel (4) admits an extension to \(n\) arms exactly when there is an exchangeable list \(z_1,\ldots,z_n\in K\) with \(\law(z_i^{-1}z_j)=\ell\) for \(i\ne j\). It extends compatibly to every size exactly when, for a probability \(\pi\) on probabilities \(\gamma\) on \(K\),
+\[
+             m(q)=\int\left|\int_K z(q)\dd\gamma(z)\right|^2
+                    \dd\pi(\gamma)\qquad(q\in G).                 \tag{6}
+\]
+Arbitrarily large finite extensions suffice. The competing extensions may be arbitrary channels.}
+
+\topic{Sufficiency}Multiply the list by one independent common Haar character. Each ordered pair has precisely the law in (4). Average the tensor product of the resulting actions. For (6) draw \(\gamma\) and then take a conditionally independent list with that law. Uniqueness of Fourier coefficients gives the desired ratios. This construction satisfies (1).
+
+\subh{Necessity at finite size}
+Take finite exponent boxes \(B_j\) on the first \(j\) primes, with exponents from \(-j\) to \(j\). For fixed \(r\), \(|B_j\cap rB_j|/|B_j|\to1\). On a common source take a normalized vector in the identity group slot of the regular representation. Its translates by \(B_j\) are orthogonal and lie in the corner. Their normalized equal sum has vector state \(\eta_j\) with \(\eta_j(w_r)=|B_j\cap rB_j|/|B_j|\), by compression.
+
+Apply a proposed extension to the product probe \(\eta_j^{\otimes n}\). Each output defines an ordinary probability on \(K^n\) by first compressing the commuting unitary representation of \(G^n\) to \(e^{\otimes n}\). Indeed its character monomials compress to \(\bigotimes_i w_{q_i}\), giving a unital positive map from \(C(K^n)\). By (5), each ratio has moments \(m(q)|\eta_j(w_q)|^2\). Take a weak limit on the compact space and symmetrize. Every ratio then has law \(\ell\).
+
+\subh{Unbounded sizes}
+With \(\gamma_n=n^{-1}\sum_i\delta_{z_i}\) the expected squared Fourier coefficient is \(1/n+(1-1/n)m(q)\). The laws of \(\gamma_n\) have a weak limit along a subsequence by compact metrizability. Each squared coefficient is continuous, giving (6) simultaneously. \markend
+\newpage
+\heading{07}{An exact threshold at three}{ONE PRIME CAN OBSTRUCT THE NEXT REPLICA}
+For \(0\le a\le1,\ 2a-1\le b\le1\) use the multipliers
+\[
+ m_{a,b}(q)=
+ \begin{cases}
+    a & q\notin 3^\Z,\\
+    1 & q=3^{2j},\\
+    b & q=3^{2j+1}.
+ \end{cases}                                                       \tag{7}
+\]
+The law has mass \(a\) at the identity character. On the remaining branch take independent Haar phases off three and a sign at three. Its unconditional branch masses for plus and minus are \((1+b)/2-a\) and \((1-b)/2\), respectively. This proves (7). Denote the channel by \(T_{a,b}\).
+
+\panel{\topic{Theorem 3}For (7), extension to \(n\ge2\) is equivalent to
+\[
+ b\ge l_n,\qquad l_n=
+    \begin{cases}-1/(n-1)&n\text{ even},\\-1/n&n\text{ odd}.\end{cases}
+                                                                    \tag{8}
+\]
+A compatible family at all sizes exists exactly for \(b\ge0\) in the indicated parameter range.}
+
+\topic{Proof}In the list of Theorem 2, the ratio evaluated at nine has expectation one and modulus one. Thus the phases at three differ only by signs \(\epsilon_i\). Since their common pair product has mean \(b\),
+\[
+  n+n(n-1)b=\Ex\left(\sum_i\epsilon_i\right)^2
+                    \ge \one_{\{n\ {\rm odd}\}} .
+\]
+This gives (8). Conversely mix a uniformly permuted list as balanced as possible with a constant list to get the desired \(b\). For \(b\ge0\) and all sizes, mix independent fair signs and a common fair sign with common branch probability \(b\).
+
+At three use the chosen signs. Independently, with probability \(2a/(1+b)\) give each sign class its own Haar character on the other primes, shared within that class and independent between classes. Otherwise take independent Haar characters per arm. A pair agrees in sign with probability \((1+b)/2\). Hence every label with an off-three component has moment \(a\), regardless of its exponent at three. The exceptional case \(b=-1\) forces \(a=0\) and uses independent off-three characters. A common Haar rotation finishes the construction. \markend
+\newpage
+\heading{08}{A finite witness and an exact distance}{ACTING ON THE SAME CORNER WITH THE SAME CLOCK}
+Take the two fixed channels
+\[
+                  T_+=T_{1/8,\,3/4},\qquad T_-=T_{1/8,\,-3/4}.
+\]
+They agree on both one-arm maps, every position, and every stationary label outside the odd powers of three. Their squared marked multipliers are identical. By Theorem 3, \(T_+\) extends compatibly and \(T_-\) fails already at three replicas.
+
+\subh{A finite probe without a limiting argument}
+Use the equal sum of the six group slots \(1,3,\ldots,3^5\), from a source supporting also \(3^6\), as on page 6. The state \(\eta\) obeys \(\eta(w_3)=5/6,\ \eta(P_3)=1\). For the output of \(T_-\) on two identical copies, inequality (2) at \(n=3,\ X=w_3\) would require
+\[
+           0\le 3+6\left(-\tfrac34\right)\left(\tfrac56\right)^2
+                    =-\tfrac18 .                                   \tag{9}
+\]
+Thus the incompatibility is visible with a normal arithmetic state probe of finite group support. It does not require a singular character state.
+
+\subh{Corollary 4. The distance persists in operator norm}
+Let \(\mathcal C_\infty\) consist of all compatible pair channels on \(R\bar\otimes R\). For (7),
+\[
+  \inf_{L\in\mathcal C_\infty}\norm{T_{a,b}-L}
+   =\inf_{L\in\mathcal C_\infty}\norm{T_{a,b}-L}_{\rm cb}
+   =\max(0,-b).                                                     \tag{10}
+\]
+Indeed if \(b<0\), every such \(L\) gives a nonnegative expectation of \(w_3^*\otimes w_3\) on each identical product probe by (2) at unbounded sizes. Testing with longer lists in (9) gives the lower bound \(-b\) on the ordinary map norm. The choice \(L=T_{a,0}\) is allowed since \(2a-1\le b<0\).
+
+The difference is \(b\) times the projection to the stationary odd powers of three. Implement that projection by \(E_{0,2}\), then average the first arm over all phases off three, then take half the difference of the identity and the sign at three on the first arm. Each step has completely bounded norm at most one. Testing \(W_3\) attains one for the projection. This proves (10). \markend
+
+\newpage
+\heading{09}{What survives continuous transport?}{THE PACKET SPACE AND ITS MODULAR ORBIT}
+Use \(x_q=\log q\), the shift \(V_c f(x)=f(x-c)\) and characters \(\iota(u)(q)=e^{iux_q}\). The subgroup \(\Ga=\iota(\R)\) of \(K\) is Borel since it is the union of images of compact intervals. The map is injective by density of \(\log G\). Its inverse on \(\Ga\) is Borel by compact restriction. These are exactly the characters continuous for the real log topology, by continuous extension from the dense subgroup.
+
+\subh{The two packet estimates we need}
+Write \(J_s f\) for vectors on the normalized labels \(E_q\), with \(f\in C_c(\R)\). We use the following properties of [42, pp.~6--10],
+\[
+ \begin{aligned}
+ \ip{J_sg}{J_sf}&\longrightarrow\ip{g}{f}_{L^2(dx)},&
+ S_rJ_sf-J_sV_{x_r}f&\longrightarrow0\quad\text{in norm},\\
+ D_zE_q&=z(q)E_q,& D_{\iota(u)}J_sf&=J_s(e^{iux}f).
+ \end{aligned}                                                     \tag{11}
+\]
+To specify them, start a symmetric walk with rates \(\mu_p\) in each direction of prime exponent \(p\). Write \(p_s(q)\) for the probability at time \(s\) starting from one. With \(d_s=(2\pi s\sum_p\mu_p\log^2 p)^{1/2}\) put
+\[
+ k_s(q)=p_s(q)/\sqrt{p_{2s}(1)},\qquad
+ J_sf=\sqrt{d_s}\sum_q k_s(q) f(x_q)E_q .                          \tag{12}
+\]
+The local limit for the midpoint conditioned on return is \(d_s\sum_q k_s(q)^2\delta_{x_q}\to dx\) on compact tests. Also \(\norm{S_r k_s-k_s}^2=2(1-p_{2s}(r)/p_{2s}(1))=O_r(s^{-1})\). These give (11). Truncating to primes at most \(\ceil s\) and exponents of modulus at most \(\ceil{s^2}\) changes the vectors by \(o(1)\) on compact tests. We use this finite version in experiments.
+
+\panel{For any fixed label the normalized mass tends to zero. Bound its mass by the integral of a continuous bump equal to one there, take the limit, then shrink the bump. The same holds for any locally finite set of labels on the log line. This already explains why the difference between \(T_+\) and \(T_-\) is lost on compact packets.}
+\newpage
+\heading{10}{Which part of a phase law is visible?}{A DECOMPOSITION BY COSETS OF THE CONTINUOUS CHARACTERS}
+\topic{Lemma 5}For \(z\notin\Ga\) and compact continuous tests,
+\[
+                     \ip{J_sg}{D_zJ_sf}\longrightarrow0 .         \tag{13}
+\]
+Indeed \(S_rD_z=\overline{z(r)}D_zS_r\). Compare the inner product with that of both shifted vectors. By (11) the upper limit of its modulus times \(|1-z(r)|\) is bounded by
+\[
+             \norm{g-V_{x_r}g}\norm f+\norm g\norm{f-V_{x_r}f}.
+\]
+Choose \(r_j\to1\) with \(|1-z(r_j)|\) bounded below. Such a sequence exists by discontinuity. Take the packet limit first. Continuity of ordinary translations finishes the proof. For \(z=\iota(u)\), (11) gives instead \(\ip{g}{e^{iux}f}\). \markend
+
+\panel{\topic{Theorem 6}For each coset \(C=z_C\Ga\) of positive \(\ell\)-mass transport the restriction of \(\ell\) to a measure \(\ell_C\) on \(\R\) using \(u\mapsto z_C\iota(u)\). Set \(a_C(x)=\int e^{iux}\dd\ell_C(u)\), with \(z_\Ga=1\) and \(a_\Ga=0\) if this coset has zero mass. Then
+\[
+ A_\ell J_s f=\sum_C D_{z_C}J_s(a_C f)+o(1)\quad\text{in norm}.      \tag{14}
+\]
+Distinct summands are asymptotically orthogonal. In particular
+\[
+ \lim_s\norm{A_\ell J_sf}^2=\sum_C\norm{a_C f}^2,\qquad
+ \lim_s\ip{J_sg}{A_\ell J_sf}=\ip{g}{a_\Ga f}.
+                                                                    \tag{15}
+\]}
+
+\topic{Proof}There are at most countably many positive-mass cosets. Integration over one coset gives its summand exactly from (12). The tail is at most its mass times \(\norm{J_sf}\), uniformly bounded for large \(s\). The remaining measure \(\ell_0\) gives zero mass to every coset. Its contribution has squared norm
+\[
+       \int\!\!\int \ip{J_sf}{D_{z^{-1}v}J_sf}\dd\ell_0(z)\dd\ell_0(v).
+\]
+The integrand tends to zero almost everywhere by (13) and Fubini. The uniform bound is \(\norm{J_sf}^2\). Dominated convergence removes the remainder. Apply (13) to distinct cosets and (11) to each diagonal. \markend
+\newpage
+\heading{11}{A condition that does force compatibility}{LOSSLESS TRANSPORT ON THE ORIGINAL PACKETS}
+In the joint limiting space of (14) the \(C\)-component carries the shifts \(\overline{z_C(r)}V_{x_r}\), since \(S_rD_z=\overline{z(r)}D_zS_r\). The \(\Ga\)-component is the ordinary continuous representation. Every nonzero vector in another component fails continuity along a sequence \(r_j\to1\) as in Lemma 5. Orthogonality rules out cancellation across components. Thus the continuous part of an output has norm \(\norm{a_\Ga f}\).
+
+\subh{Corollary 7. Rigidity with absolutely calibrated amplitude}
+Suppose the output of (4) on every packet is asymptotically in the original continuous space and has its full input norm. Equivalently, in (15) the continuous part has norm \(\norm f\) for every \(f\), since \(A_\ell\) is contractive. Then
+\[
+                        \ell=\delta_1,\qquad T_\ell=E_{0,2}.        \tag{16}
+\]
+Indeed \(|a_\Ga|=1\) almost everywhere, hence everywhere by continuity. At zero this means \(\ell(\Ga)=1\). Equality in the triangle inequality at each rational \(x\) makes \(e^{iux}\) constant almost surely for those \(x\). They separate points of \(\R\), so the law is a point mass. Inversion invariance forces \(u=0\). Conversely the expectation acts as the identity on stationary packets and extends by common phase averaging. \markend
+
+\panel{\topic{A second sufficient condition}If the channel is idempotent, has no components outside the original packet space in (14), and transmits a nonzero continuous signal, then again (16) holds. Applying the contraction twice to (14) gives \(a_\Ga^2=a_\Ga\). A continuous idempotent on the connected line is constant and the nonzero choice is one. Idempotence alone already gives extension by page 5.}
+
+\subh{Continuity by itself}
+The symmetric law on \(\iota(u),\iota(-u)\) for \(u\ne0\) has \(a_\Ga(x)=\cos(ux)\). All outputs are in the continuous representation and their span is dense there, since the zeros have measure zero. Yet some rationals have negative multiplier by density of \(\log G\), contradicting (6). Thus even eliminating all discontinuous components leaves a separate question about calibration.
+\newpage
+\heading{12}{The same nonzero continuous sector}{WHAT THE MARKED MEASUREMENTS RETAIN}
+For (7), both branches with free Haar phases off three give zero measure to every coset of \(\Ga\). Indeed fixing the value at three cuts each coset down to countably many points, and a free phase at two is nonatomic. The atom at one therefore gives
+\[
+                   A_{a,b}J_sf=aJ_sf+o(1).                         \tag{17}
+\]
+Equivalently, subtract the action of \(aI\). Its support on the packet is in \(3^\Z\), which is locally finite in the log variable. Page 9 proves the same estimate directly. Any fixed word of the polar shifts, modular unitaries and these contractions acts on the limiting packets by the corresponding word with \(A_{a,b}\) replaced by \(aI\), by (11) and contractivity.
+
+\subh{From normalized arrows to local fields}
+Use the finite truncation of (12). For \(f\in C_c((0,\infty),\C)\) define
+\[
+ Z_s(f)=\sum_{q>1}\frac{\sqrt{d_s}\,k_s(q)}{\sqrt{\lambda_q}}
+         \big(f(x_q)W_q+\overline{f(x_q)}W_q^*\big).
+\]
+Each \(Z_s(f)\) is self-adjoint and centered. Write \(E f\) for the extension to the line by \(Ef(-x)=e^{-x/2}\overline{f(x)}\) for \(x>0\). Equations (3), (11) and symmetry of \(k_s\) give
+\[
+ \begin{aligned}
+ Z_s(f)\Om_\omega&=J_s(Ef),\\
+ C(f,g)&=\lim_s\omega(Z_s(f)Z_s(g))=\ip{Ef}{Eg},\\
+ \norm{(T_{a,b}Z_s(f)-aZ_s(f))\Om_\omega}&\longrightarrow0 .
+ \end{aligned}                                                      \tag{18}
+\]
+Here and below \(J_s\) uses the same truncation. The graph is real linear and tests with both quadratures have dense complex span on the line [38, 42].
+
+\panel{With \(s=(\log\log N)^{1/4}\) and large \(N\), [42, p.~10] gives \(\norm{Z_s(f)}=N^{o(1)}\). The product-state fluctuations of \(T_{a,b}Z_s(f)\) therefore give the Weyl fields \(\W(aEf)\) by the ordered exponential expansion on page 13. For every \(a>0\) these generate the same graph algebra. The polar shifts and the original clock give the same half-lines and local net. No shift has been rephased.}
+\newpage
+\heading{13}{The limiting channel on the fields}{APPLYING THE MAP TO THE EXPONENTIAL}
+Applying a channel to an exponential can differ from exponentiating the image of its generator. Write
+\[
+       V_N(f)=(e^{iZ_s(f)/\sqrt N})^{\otimes N},\qquad
+       \omega_N=\omega^{\otimes N},\qquad T=T_\ell|_\B .
+\]
+\panel{\topic{Theorem 8}Let \(A\) on \(L^2(\R,dx)\) be multiplication by the continuous part \(a_\Ga(x)\) of (14). In matrix elements between fixed words of the \(V_N\) on the product vacuum, \(T^{\otimes N}(V_N(f))\) has limit
+\[
+ \LL_A(\W(\xi))=
+ e^{-(\norm\xi^2-\norm{A\xi}^2)/2}\W(A\xi),\qquad \xi=Ef .           \tag{19}
+\]
+For (7), \(A=aI\). In particular the two channels of page 8 have identical limiting operations on these fields.}
+
+\topic{Proof}Write the word as \(L_N T^{\otimes N}(V_N(f))R_N\), taking signs for adjoints. Its expectation is the \(N\)-th power of a one-record expression. Expand each exponential through degree two. Linear means vanish. A single square contributes minus half its expectation divided by \(N\). Two different factors contribute minus their ordered covariance divided by \(N\). After multiplication by \(N\) the remainder is \(O(N^{-1/2+o(1)})\) by page 12 and contractivity.
+
+By (15), a mixed covariance \(\omega(Z_s(g)T(Z_s(f)))\) tends to \(\ip{Eg}{A\xi}\), with conjugation for the reverse order. The square term retains \(\omega(T(Z_s(f)^2))=\omega(Z_s(f)^2)\). The same expansion without a channel gives the vacuum word on Weyl vectors by [38, Eq.~(4)]. Relative to inserting \(A\xi\), the extra square cost is \((\norm\xi^2-\norm{A\xi}^2)/2\). Taking the power gives (19). For a fixed word inside the map, all internal covariances are retained, so the same calculation applies with the sum of its vectors and the original Weyl phase.
+
+\subh{A normal realization}
+By inversion symmetry \(a_\Ga\) is real and even, so \(A=A^*\) preserves the real graph \(H\) of page 12. So does \(B=(1-A^2)^{1/2}\). On two copies of the one-particle space use the unitary with columns \((A,B)\) and \((-B,A)\). Second quantize it and slice the second output by the vacuum. This gives (19) as a normal vacuum-preserving channel, preserving the half-line algebra generated by \(H\). The convergence proved above concerns the specified matrix elements. \markend
+\newpage
+\heading{14}{How much does a second cut force?}{A LOCALITY TEST WITH BOTH MODULAR GROUPS}
+Use [38, 42] with log coordinate \(x\). The half-lines have standard real spaces \(H_c=e^{icP}H\), algebras \(M_c=\{\W(v):v\in H_c\}''\), and one-particle modular groups \(\delta_c^{it}\). Here \(P\) is multiplication by \(e^{2\pi u}\) in the Fourier convention \(e^{iux}\). Thus \(\delta_0^{it}\) multiplies by \(e^{-itx}\), and
+\[
+                  \delta_c^{it}\delta_0^{-it}
+                     =e^{i(1-e^{-2\pi t})cP}.
+\]
+\panel{\topic{Theorem 9}For (19), \(\LL_A(M_c)\subseteq M_c\) at even one \(c>0\) holds exactly when \(A=aI\), \(0\le a\le1\). Then every interval algebra is preserved. If also the limiting channel is idempotent and transmits a nonzero field, the original pair map is \(E_{0,2}\).}
+
+\topic{Proof}For \(v\in H_c\), the nonzero scalar in (19) implies \(\W(Av)\in M_c\). Commuting with all Weyl operators from the symplectic complement \(H_c'\), including their real multiples, gives \(Av\in H_c''=H_c\). Self-adjointness implies \(AH_c'\subset H_c'\) by the imaginary inner product.
+
+Consequently \(A\) commutes on their domains with the Tomita involution \(S_c(v+iw)=v-iw\) of \(H_c\) and its adjoint, the involution for \(H_c'\). It preserves the product domain and commutes there with \(S_c^*S_c\). Passing to the resolvent gives commutation with \(\delta_c^{it}\). It already commutes with \(\delta_0^{it}\). The displayed formula and inverses give commutation with all \(e^{iyP}\), hence also \(P^{iy/(2\pi)}=V_y\). A continuous multiplier commuting with all translations is constant. Its value at zero is \(a=\ell(\Ga)\).
+
+Conversely a scalar rotation on the two copies in page 13 preserves the doubled \(H_c\) and \(H_c'\) at every cut. Slicing preserves both defining algebras of each interval \(M_c\cap M_d'\). The rotation also commutes with the doubled translations and modular groups. Composing (19) twice replaces \(a\) by \(a^2\). Idempotence and a nonzero transmitted field force \(a=1\), and (16) applies. \markend
+
+\topic{A single sharp test}For \(a<1\), (19) sends every nontrivial Weyl unitary to an operator of norm strictly below one. Preserving the unitarity of one such local test also forces \(a=1\). Local channels need not preserve unitarity.
+
+\newpage
+\heading{15}{A sharp half-amplitude threshold}{WHAT THE LIMIT CAN CERTIFY ABOUT ALL REPLICAS}
+Let \(T_\ell\) be as in (4) and suppose (19) preserves one more half-line \(M_c\) with \(c>0\). By Theorem 9 the continuous amplitude is constant \(a\). In fact
+\[
+             \ell=a\delta_1+(1-a)\nu,\qquad \nu(\Ga)=0             \tag{20}
+\]
+for an inversion-invariant probability \(\nu\) when \(a<1\). Indeed the Fourier transform of the positive measure \(\ell_\Ga\) is the constant \(a\). Equality at every rational frequency forces \(u=0\) almost everywhere as on page 11. The case \(a=0\) is immediate.
+
+\panel{\topic{Theorem 10}Every such channel extends to \(n\) copies if \(a\ge(1+l_n)/2\), with \(l_n\) from (8). Every such channel extends compatibly to all sizes if \(a\ge1/2\). The bounds are sharp as guarantees from \(a\) alone. For each \(a\), the largest possible distance to compatible channels, in either norm of (10), is
+\[
+                          \max(0,1-2a).                            \tag{21}
+\]}
+
+\topic{Proof}Draw \(v\sim\nu\) once and assign each arm either \(1\) or \(v\) according to an exchangeable sign list. Choose the probability that two signs agree to be \(a\). This requires pair product \(2a-1\), attainable by the balanced-list construction of page 7 exactly when \(2a-1\ge l_n\). For \(a\ge1/2\) mix common and independent fair signs in proportions \(2a-1\) and \(2-2a\) for all sizes. Equal signs give ratio one. Unequal signs give law \(\nu\) by inversion symmetry. A common Haar rotation realizes the desired channel by Theorem 2. At \(a=1\) use only the common phase.
+
+For \(a<1/2\) replace \(a\) in (20) by \(1/2\) with the same \(\nu\). This gives a compatible map at completely bounded distance at most \(2(1/2-a)\) since channels have completely bounded norm one. Equality is attained by \(T_{a,2a-1}\) by (10). The same example proves sharpness at finite \(n\) by (8). In contrast \(T_{a,1}\) always extends, with exactly the same limiting channel. \markend
+
+\topic{An observable criterion}On any nonzero local Weyl vector \(\xi\), the guarantee \(a\ge1/2\) is equivalent to
+\(\norm{\LL_A(\W(\xi))}\ge e^{-3\norm\xi^2/8}\) by (19). This uses the absolute calibration. The mere presence of the local net does not give this inequality.
+
+\newpage
+\heading{16}{One fixed compatible preparation}{HOW TO RECOVER THE FIELDS FROM A SINGLE PAIR DENSITY}
+Take \(H(q)=\max(A,B)\) for \(q=A/B\) reduced. On one copy use
+\[
+  h=1+\sum_{q>1}c_q(w_q+w_q^*),\qquad
+  c_q=\frac1{4H(q)^3},\qquad \eta(X)=\tau(hX).
+\]
+Indeed \(\norm{h-1}\le\tfrac12\sum_{A\ge2}(A-1)/A^3<1/2\), so this is a faithful normal preparation. Use this same probe for all \(n\) in the compatible extension of \(T_+\) on page 7. Each pair has trace density
+\[
+ F_+=T_+(h\otimes h)=1+\sum_{q>1}m_+(q)c_q^2(W_q+W_q^*).            \tag{22}
+\]
+Here \(m_\pm=m_{1/8,\pm3/4}\). The map is self-adjoint for the product trace by (5), proving the density assertion. Replacing \(+\) by \(-\) also gives a valid pair density \(F_-\), but its expectation of \(w_3^*\otimes w_3\) is \(-3c_3^2\nu_3^2/4<0\). Thus this particular probe already excludes unbounded symmetric extensions of the state. The three-copy witness (9) uses a different probe.
+
+\subh{Recovering a packet}
+Treat the density as an observable in \(\B\) with readout \(\omega\). The component of \(F_\pm-1\) at a label \(q>1\) is obtained by averaging its modular translates against \(e^{itx_q}\) over \(0\le t\le L\) and letting \(L\to\infty\). Absolute norm convergence of (22) justifies termwise extraction. Multiply that component by
+\[
+                 \frac{\sqrt{d_s}\, k_s(q) f(x_q)}
+                      {m_+(q)c_q^2\sqrt{\lambda_q}},
+\]
+sum over the finite truncation, then add the adjoint. For \(F_+\) this is exactly \(Z_s(f)\). For \(F_-\) the very same procedure reverses only the odd powers of three. Their contribution vanishes in (18), so both recover the same fields.
+
+\panel{This uses a fixed compatible preparation for all packet widths. Its readout varies. The real and imaginary parts of the spectral averages are linear operations on observables. They need not be probability-preserving channels. The gains can diverge. A fixed unprocessed state in the original representation still has the recurrent arithmetic clock.}
+\newpage
+\heading{17}{A growing experiment with a state signal}{IDENTICAL PROBES BEFORE THE MIXED READOUT}
+One can also put the signal in a prepared state. Fix a real nonnegative nonzero compact profile \(f\) in \(x>0\). With \(s=s(N)\) as on page 12 set
+\[
+ B_s=\sum_{q>1}\left(
+       \frac{\sqrt{d_s}\,k_s(q) f(x_q)}
+              {m_+(q)\sqrt{\lambda_q}}\right)^{1/2}(w_q+w_q^*),
+ \qquad h_N=1+N^{-1/4}B_s .
+\]
+Use the finite truncation throughout. The sum of the coefficient magnitudes of \(Z_s(f)\) and the number of terms are \(N^{o(1)}\) by [42, p.~10], and \(m_+\ge1/8\). Cauchy--Schwarz gives \(\norm{B_s}=N^{o(1)}\). Thus \(h_N\) is eventually a positive trace density. For fixed \(N\), the plus preparation works with any number of arms. Formula (5) gives
+\[
+ F_{\pm,N}=T_\pm(h_N\otimes h_N)=1+N^{-1/2}Z_s^\pm,\qquad Z_s^+=Z_s(f).
+\]
+In \(Z_s^-\) only the coefficients at odd powers of three change sign. The exponent \(1/4\) compensates for the square in the pair response.
+
+\subh{Proposition 11. A nonzero displacement}
+Read each density by the unit vector \(F_{\pm,N}^{1/2}\Om_\omega\), then take its \(N\)-fold tensor power. This is a specified change of state for readout. In the resulting states the expectations of \(V_N(g)\) tend to
+\[
+       \exp\big(-\tfrac12\norm{Eg}^2+i\re C(f,g)\big) .            \tag{23}
+\]
+For any ordered word the vacuum answer acquires the same phase with \(g\) replaced by the sum of the profiles. This is the coherent vector \(\W(-iEf/2)\Om\) in the limiting Fock representation.
+
+\topic{Proof}The vectors have norm one because \(\omega(F_{\pm,N})=1\). Write \(Z=Z_s^\pm\). In each record expand the square root as \(1+Z/(2\sqrt N)-Z^2/(8N)+O(N^{-3/2+o(1)})\) in norm. The pure square terms on the two sides of the word cancel the product of the two linear terms. For each exponential the surviving mixed term is \(i\re\omega(ZZ_s(g))/N\). Both signs have the same limit for this covariance by page 9. The remaining expansion is that of page 13. Conjugation by the displayed Weyl displacement gives precisely this phase. \markend
+\newpage
+\heading{18}{What a fixed tower cannot do}{NORMALITY, GAIN AND THE PRICE OF CONDITIONING}
+\subh{A fixed readout with bounded gains}
+On the original span the transport \(S_r\) has no nonzero continuous vector. For any distinct \(r_j\to1\), the shifts converge weakly to zero by testing finite supports and using density. For any fixed square-summable coefficient vector, all its diagonal recalibrations by multipliers bounded by one common constant form a relatively compact set. The tails are uniformly small, and bounded finite-dimensional sets are precompact.
+
+Every nonzero limiting packet \(J_s f\) tends weakly to zero on that span by page 9, while its norm tends to \(\norm f>0\). Thus the fixed density on page 16 cannot produce those packets by uniformly bounded diagonal gains. The claim concerns this readout class. Changing the probe, the observable or the representation is a distinct operation.
+
+\subh{A single infinite normal state}
+Let \(\varphi\) be a faithful normal reference on \(R\). In the infinite tensor product representation of \(\varphi^{\otimes\infty}\), every normal permutation-invariant state equals the product state. Indeed, move a fixed local observable to disjoint blocks tending to infinity. On pairs of vectors with finitely many excited slots, its matrix elements eventually equal the reference mean times their inner product. Density and uniform boundedness give weak operator convergence to that scalar, hence ultraweak convergence. Normality and permutation invariance now determine each finite restriction. The nontrivial compatible towers above have normal finite marginals, without this global normality.
+
+\subh{An elementary lower bound for conditional laws}
+Suppose \(D_n\) are compatible symmetric trace densities and \(D_k\ne1\). Choose a projection \(P\) with \(u=\tau_k(P)\), \(v=\tau_k(D_kP)>u\), where \(\tau_k=\tau^{\otimes k}\). Use the spectral projection of \(D_k\) above one. For \(m=\floor{n/k}\) let \(S_m\) sum \(P\) on \(m\) disjoint blocks. Jensen's inequality in its spectral law gives, for \(t>0\),
+\[
+ e^{tmv}\le\tau_n(D_ne^{tS_m})\le\norm{D_n}(1-u+ue^t)^m .
+\]
+Small positive \(t\) gives a strictly positive exponent for \(\norm{D_n}\) since \(v>u\). If \(p_nD_n\) is an acceptance effect on the product trace, \(p_n\le1/\norm{D_n}\). The resulting exponential penalty concerns this conditioning protocol. It is not a lower bound on the cost of a channel supplied with a prepared probe, or an ATG height theorem.
+\newpage
+\heading{19}{A finite way to see the difference}{THE TWO-PRIME BAND AND A FIXED MARK}
+Consider the two-prime demonstration with \(-L\le k\le L\). For each \(k\) there is a unique integer \(j(k)\) such that
+\[
+                      2\le 2^{j(k)}3^k<4 .
+\]
+These \(d=2L+1\) normalized labels are orthogonal. Let \(u_L\) be their sum divided by \(\sqrt d\). For \(L\ge1\) the only pure power of three is \(3\). The same coefficients as on page 8 give
+\[
+ \norm{(A_+-A_-)u_L}=\frac{3}{2\sqrt d},\qquad
+ \norm{A_\pm u_L}=\frac18\sqrt{1+\frac{35}{d}},\qquad
+ \norm{(A_+-A_-)E_3}=\frac32 .                                     \tag{24}
+\]
+The first formula follows by changing a single amplitude from \(3/4\) to \(-3/4\) in the normalized sum. The other \(d-1\) terms have amplitude \(1/8\) before normalization.
+
+\begin{center}
+\includegraphics[width=\linewidth]{curves.pdf}
+\end{center}
+
+\panel{At \(L=40\) the two outputs differ by \(1/6\) in norm. At \(L=364\) the difference is \(1/18\). The single mark still sees \(3/2\) at either size. The bound \(3/4\) in (10) compares the negative channel with the \emph{nearest} compatible channel. These two distances answer different questions.}
+
+This finite band illustrates the loss of one coefficient. It is not the full-prime packet construction. Equations (11)--(18) give the continuous transport statement for all positive rational shifts.
+\newpage
+\heading{20}{What follows for the program}{ASSUMPTIONS, NEXT TEST AND SOURCES}
+\topic{Locality}Within an interval, both local displacements on page 3 are possible. Isotony, disjoint commutation and the half-sided modular inclusion constrain intervals within a net. A rule for idle copies compares different nets. The contradiction at three arms concerns that second rule.
+
+\topic{Compatibility}For the relative phase channels, (6) is necessary and sufficient. One can impose a common preparation and realize the continuous sector. The pair of arithmetic channels on page 8 shows that this property cannot be recovered from the limiting fields, marked shifts or their limiting vacuum channel. Both operations even preserve the same microscopic product states. The pair law of a specified nonreference probe can distinguish them.
+
+\topic{What additional evidence would suffice?}In this channel class, preservation of a second cut makes the limiting response scalar. An amplitude of at least one half guarantees a compatible extension. Preserving one nontrivial local Weyl unitary as a unitary forces the common modular expectation. Requiring only a channel that preserves the vacuum and admits a local action allows attenuation as in (19). A physical reason for demanding the stronger condition remains open.
+
+\panel{\topic{Next test}Can a microscopic comparison involving the original marks and the limiting observables bound the response in (19) below by one half before any rescaling? Such a test must explain why smaller responses are excluded while allowing the packet construction. It would also need control of the implementation at the prescribed ATG sites.}
+
+\subh{Dependencies and scope}
+{\small
+[19] \emph{Modular time and the adelic factor} supplies the measured corner. [23] \emph{Adelic symmetry and tensor locality} and [43] \emph{Do replicas select autocorrelation?}, pp.~3--7 and 25, distinguish the exchange domains and the spectator condition. See also [43, pp.~10--16] for the state version of the extension problem.
+
+[38] \emph{From arithmetic modular time to a local net}, pp.~6--14, gives the Weyl normalization and the interval construction. [40] \emph{Marked multiplication and the continuous sector}, pp.~4--9, identifies the polar shifts. [42] \emph{Preparing arithmetic observables}, pp.~3--10 and 13, gives the two-arm clock, packet estimates and common-source compression. We retain their one-dimensional chiral limit. No higher-dimensional causal cone or dynamics follows here.
+
+The accompanying calculator checks (8), (9), (19), (21) and (24) in finite examples. The proofs are analytic and have not been independently peer reviewed.}
+
+\end{document}

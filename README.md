@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 43 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 44 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -60,12 +60,14 @@ flowchart TD
     E2 --> B2["Paired measurements<br/>Cancel common phases"]
     M --> B2
     B2 --> F2["Replica consistency<br/>A fixed law or a batch decision"]
-    F2 --> O["Which preparations does<br/>the local net require?"]
+    F2 --> L2["Local preparations<br/>Test a third replica"]
+    C --> L2
+    L2 --> O["Can arithmetic bound<br/>the transmitted amplitude?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2 focus
+    class A,P,D,C,M2,E2,B2,F2,L2 focus
     class W,R,O,T2 question
 ```
 
@@ -94,6 +96,7 @@ flowchart TD
 | 41 | Compute how much of a packet survives at a given Dirac commutator cost. Test whether the spectrum selects its phases and measure the missing correlations. | [Dirac energy and prime shifts](atg/variation/README.md) |
 | 42 | Cancel common phases by measuring the same observable twice. Determine when the original clock fixes the readout and test the effect of incomplete source calibration. | [Preparing arithmetic observables](atg/preparation/README.md) |
 | 43 | Determine when replica symmetry forces positive pair coefficients. Compare two decisions on the same records and compute sharp bounds under both reference states. | [Do replicas select autocorrelation?](atg/autocorrelation/README.md) |
+| 44 | Compare locality within an interval with consistency across replicas. Determine how much of a calibrated field must survive to guarantee an extension of a phase average. | [Locality and compatible preparations](atg/compatibility/README.md) |
 
 ## From modular time to locality
 
@@ -123,7 +126,11 @@ In the [preparation experiment](atg/preparation/prepare.html), switch the pointe
 
 In the [batch experiment](atg/autocorrelation/correlate.html), choose four replicas and reverse the decision at three. The coefficient at two stays at $1/512$. The coefficient at three changes sign while the acceptance probability stays at one half. The centered pair signal is small, but either sign survives rescaling by the replica count.
 
-**Does the local net require its observables to come from a compatible family of preparation maps?** Such a requirement would have to explain how a nonzero signal survives as the number of copies grows. The local net constructed so far has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
+[Note 44](atg/compatibility/atg-compatibility.pdf) shows that a compatible preparation can retain a continuous sector. Another preparation gives the same limiting operation on the local fields and fails at the third replica. The difference is visible on odd powers of three, which carry vanishing weight in the limiting packets. Within the fixed averages of relative arithmetic phases, preserving a second half-line forces a constant response. Retaining at least half the calibrated field amplitude guarantees a compatible extension.
+
+In the [replica experiment](atg/compatibility/compatible.html), switch from a negative to a positive response at three. The continuous amplitude stays at one eighth. The negative choice would give a square with expectation $-1/8$ on three copies. The positive choice works at every size.
+
+**Can arithmetic comparison bound the transmitted field amplitude below by one half before rescaling?** The chiral net alone allows smaller responses. The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 
 ## How to apply the framework
 

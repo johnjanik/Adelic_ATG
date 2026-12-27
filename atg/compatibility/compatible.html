@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locality and compatible preparations · Adelic ATG 44</title>
+<style>
+
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 44</span><span>Modular time &nbsp; · &nbsp; Local nets</span></div>
+<h1>Can the same pair have a third copy?</h1>
+<p class="intro">Two operations transmit the same field on a line. A measurement at three can still tell which operation works on any number of copies.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="arms" aria-pressed="true">Replica test</button>
+<button id="band" aria-pressed="false">Growing band</button>
+<button id="field" aria-pressed="false">Local field</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="armControls">
+<div class="tag">01 &nbsp; / &nbsp; Pair measurement</div>
+<h2>Keep the amplitude fixed</h2>
+<p class="note">Use the family in Eq. (7). The multiplier is <i>a</i> away from pure powers of three, <i>b</i> on odd powers, and 1 on even powers.</p>
+<div class="controls">
+<button data-pair="minus">Negative at 3</button>
+<button data-pair="plus">Positive at 3</button>
+<button data-pair="half">Half amplitude</button>
+</div>
+<label for="a">Field amplitude <i>a</i><output id="aVal"></output></label>
+<input type="range" id="a" min="0" max="1" step=".025" value=".125">
+<label for="b">Response <i>b</i> at three<output id="bVal"></output></label>
+<input type="range" id="b" min="-.75" max="1" step=".025" value="-.75">
+<small id="allowed"></small>
+<label for="n">Number of arms<output id="nVal"></output></label>
+<input type="range" id="n" min="2" max="24" value="3">
+<div class="formula" id="witness"></div>
+</section>
+<section id="bandControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Two-prime example</div>
+<h2>Follow the mark at three</h2>
+<p class="note">Keep each ratio 2ʲ 3ᵏ between 2 inclusive and 4 exclusive. There is exactly one admissible <i>j</i> for each <i>k</i> from −L to L.</p>
+<label for="level">Number of labels<output id="levelVal"></output></label>
+<input type="range" id="level" min="1" max="10" step="1" value="4">
+<div class="controls">
+<button data-level="1">3</button><button data-level="4">81</button>
+<button data-level="6">729</button><button data-level="10">59,049</button>
+</div>
+<p id="bandinfo" class="note"></p>
+<div class="formula">Only one label changes. Its contribution to the distance shrinks by the inverse square root of the number of labels.</div>
+</section>
+<section id="fieldControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; The second cut</div>
+<h2>How much is transmitted?</h2>
+<p class="note">For the relative phase averages of Note 44, preserving a second half-line forces the response on continuous fields to be constant.</p>
+<label for="gain">Amplitude <i>a</i><output id="gainVal"></output></label>
+<input type="range" id="gain" min="0" max="1" step=".025" value=".125">
+<div class="controls"><button data-gain=".125">One eighth</button><button data-gain=".5">Half</button><button data-gain="1">Full</button></div>
+<label for="norm">Squared vector norm<output id="normVal"></output></label>
+<input type="range" id="norm" min=".25" max="4" step=".25" value="1">
+<div class="formula" id="fieldinfo"></div>
+</section>
+</aside>
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 44</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+let mode="arms";
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,fmt(x))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="color:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const xticks=[0,.25,.5,.75,1].map(x=>[x,x]);
+function arms(){
+  const a=num("a"), min=(2*a-1).toFixed(3);
+  byId("b").min=min;
+  if(num("b")<Number(min)) byId("b").value=min;
+  const b=num("b"),n=num("n"),lo=-1/(n%2?n:n-1),ok=b>=lo-1e-12;
+  const sq=n+n*(n-1)*b*25/36;
+  set("aVal",fmt(a));set("bVal",fmt(b));set("nVal",n);
+  set("allowed","The phase probabilities require b ≥ "+fmt(Number(min))+".");
+  set("witness","The six-slot probe would give "+fmt(sq)+" for the expected square at this size. "+(sq < -1e-10?"A negative value rules out the extension.":"A nonnegative result is inconclusive. The exact threshold uses all the phase moments."));
+  let title=b>=0?"Compatible at every size":ok?"Possible at "+n+" arms, with a finite limit":"No extension to "+n+" arms";
+  show("Response at three · Eqs. (7)–(10)",title,
+    "The dot shows the tested pair. Its height must reach the dashed line for this many arms. Reaching zero works for every size.",
+    [["Minimum b",lo],["Distance to compatible",Math.max(0,-b)],["Square expectation",sq]],
+    [["Chosen pair",ink],["Lowest valid b",rust],["Minimum for "+n+" arms",teal]],
+    "At amplitude "+fmt(a)+", the largest possible distance from compatible preparations is "+fmt(Math.max(0,1-2*a))+". "+(a>=.5?"Every phase average covered by the second-cut theorem extends.":"The limiting amplitude alone leaves the answer open. Try changing b while keeping a fixed."));
+  plot(-1,1,[-1,-.5,0,.5,1],xticks,"Threshold for a symmetric extension and the current pair response at three.","Field amplitude a",(X,Y)=>
+    '<polygon points="54,18 500,18 54,178" fill="#086d66" opacity=".06"/>'+
+    line(X(0),Y(-1),X(1),Y(1),rust,2.2)+line(X(0),Y(lo),X(1),Y(lo),teal,2.4,"6 4")+
+    line(X(0),Y(0),X(1),Y(0),ink,1.2)+line(X(a),Y(-1),X(a),Y(b),ink,1,"3 3")+dot(X(a),Y(b),ink,6));
+}
+function band(){
+  const power=num("level"), d=3**power, size=(d-1)/2;
+  set("levelVal",d.toLocaleString("en-US"));
+  set("bandinfo","L = "+size.toLocaleString("en-US")+". Compare b = +3/4 with b = −3/4. Both operations have a = 1/8.");
+  show("Norm difference · Eq. (24)","One mark stays different",
+       "The mark test uses the same rational arrow every time. The band test gives all d labels equal weight in a unit vector.",
+       [["Fixed mark",1.5],["Growing band",1.5/Math.sqrt(d)],["Each output norm",Math.sqrt(1+35/d)/8]],
+       [["Fixed mark at three",rust],["Normalized band",teal]],
+       "The band difference is "+fmt(1.5/Math.sqrt(d))+". The individual output norms approach 1/8 as the band grows. This finite two-prime calculation illustrates the loss of a sparse measurement. The full transport argument uses all primes.");
+  plot(0,1.5,[0,.5,1,1.5],[[0,3],[2/9,27],[4/9,243],[6/9,"2,187"],[1,"59,049"]],
+       "Norm difference at three stays constant while the band difference decays.","Number of labels d (log scale)",(X,Y)=>{
+    const pts=Array.from({length:181},(_,i)=>[X(i/180),Y(1.5/Math.sqrt(3**(1+i/20)))]);
+    const x=X((power-1)/9);
+    return line(X(0),Y(1.5),X(1),Y(1.5),rust,2.5)+line(x,Y(1.5),x,Y(0),ink,1,"4 4")+path(pts,teal)+dot(x,Y(1.5),rust)+dot(x,Y(1.5/Math.sqrt(d)),teal);
+  });
+}
+function field(){
+  const a=num("gain"), m=num("norm"), value=x=>Math.exp(-(1-x*x)*m/2);
+  set("gainVal",fmt(a));set("normVal",fmt(m));
+  set("fieldinfo","One application retains amplitude "+fmt(a)+". Applying it twice retains "+fmt(a*a)+". "+(a===1?"The field passes unchanged.":a===0?"Only the vacuum mean survives.":"The second application reduces the amplitude again."));
+  show("Output operator norm · Eqs. (19)–(21)",a>=.5?"Compatibility is guaranteed":"The response alone is inconclusive",
+       "The norm of a transmitted Weyl operator crosses the dashed line at half amplitude. Its vacuum mean is unchanged for every setting.",
+       [["Output norm",value(a)],["Threshold norm",value(.5)],["Vacuum mean",value(0)]],
+       [["Weyl operator norm",teal],["Threshold",rust]],
+       "The worst possible distance from a compatible channel at this amplitude is "+fmt(Math.max(0,1-2*a))+". The guarantee assumes the fixed averages of relative phases in Eq. (4) and preservation of the second half-line. It concerns the response before any rescaling.");
+  plot(0,1,[0,.25,.5,.75,1],xticks,"The transmitted norm and the guarantee at half amplitude.","Field amplitude a",(X,Y)=>{
+    const pts=Array.from({length:201},(_,i)=>[X(i/200),Y(value(i/200))]);
+    return line(X(.5),Y(0),X(.5),Y(1),rust,1.4,"4 3")+line(X(0),Y(value(.5)),X(1),Y(value(.5)),rust,2,"6 4")+path(pts,teal)+dot(X(a),Y(value(a)),teal,6);
+  });
+}
+const views={arms,band,field};
+function refresh(){views[mode]();}
+const controls={arms:"armControls",band:"bandControls",field:"fieldControls"};
+for(const key in views){
+  byId(key).onclick=()=>{
+    mode=key;
+    for(const name in views){
+      byId(name).setAttribute("aria-pressed",String(mode===name));
+      byId(controls[name]).hidden=mode!==name;
+    }
+    refresh();
+  };
+}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",refresh));
+document.querySelectorAll("[data-pair]").forEach(el=>el.onclick=()=>{
+ const sign=el.dataset.pair;
+ byId("a").value=sign==="half"?.5:.125;
+ byId("b").min=-1; byId("b").value=sign==="half"?0:sign==="plus"?.75:-.75;
+ byId("n").value=3; refresh();
+});
+for(const control of ["level","gain"]){
+ document.querySelectorAll("[data-"+control+"]").forEach(el=>el.onclick=()=>{
+   byId(control).value=el.dataset[control]; refresh();
+ });
+}
+refresh();
+</script>
+</body>
+</html>

@@ -85,6 +85,8 @@ The forty-second note, [Preparing arithmetic observables](preparation/atg-prepar
 
 The forty-third note, [Do replicas select autocorrelation?](autocorrelation/atg-autocorrelation.pdf), separates synchronized motion from stationary pairs. An extendible fixed pair law has nonnegative marked coefficients. Two decisions on the same growing batch give opposite signals at the fluctuation scale. The [offline experiment](autocorrelation/correlate.html) and [calculator and checks](autocorrelation/README.md) compare pair laws, decisions and sharp scores under the trace and the arithmetic state.
 
+The forty-fourth note, [Locality and compatible preparations](compatibility/atg-compatibility.pdf), constructs two arithmetic channels giving the same continuous local operation. Only one extends to three replicas. For fixed relative phase averages preserving a second half-line in the limit, transmitting at least half the calibrated field amplitude guarantees extension to all sizes. The [offline experiment](compatibility/compatible.html) and [calculator and checks](compatibility/README.md) test a third copy, a growing band and the response of a local Weyl operator.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
