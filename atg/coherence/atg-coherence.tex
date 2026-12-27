@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Measuring coherence loss at each prime},pdfsubject={Signed arithmetic probes and replica compatibility}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}COHERENCE \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Measuring coherence loss at each prime}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+
+\newcommand{\T}{\mathbb T}
+
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\btu}[1]{^{\bar\otimes #1}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\ph}{\varphi}
+\newcommand{\K}{\mathcal K}
+
+\newcommand{\spn}{\operatorname{span}}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathsf W}
+\newcommand{\alg}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\ChiG}{\widehat G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wh}{\widehat}
+\newcommand{\E}{\mathcal E}
+\newcommand{\op}{\operatorname}
+
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\rp}{\rho_\ell}
+\newcommand{\mup}{\ell_p}
+\newcommand{\Lp}{L_p}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\up}{U_{p,d}}
+\newcommand{\la}{\lambda}
+\newcommand{\av}{\mathsf A}
+\newcommand{\suppf}{\mathrm{supp}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\tn}{\tau_2}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}{\tfrac12}
+\heading{01}{Measuring coherence loss at each prime}{NOTE 46 \quad / \quad ADELIC ATG}
+How much coherence can a preparation lose at a single prime? Can the arithmetic experiment itself measure that loss, without setting a limit on the height of its tensor maps?
+
+\panel{\topic{Answer}For a fixed phase average, the original marked pair preparation determines the loss at every prime. The loss is the supremum of the drops in probability for events that were certain before the operation. It is also half the completely bounded distance to the ideal operation on that prime. There is no universal ceiling below total loss.}
+
+\subh{Which observations suffice?}
+Write \(a_p\) for the weight of phase one at \(p\) and \(L_p=1-a_p\). This choice of loss refers to the continuous field of [45]. The response to one marked arrow is a separate measurement.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.402\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Available data & What follows\\
+\midrule
+Positions and the two reference states & All phase averages agree on these tests.\\[2pt]
+Finitely many signed responses at \(p\) & A sharp lower bound on \(L_p\). Usually the loss can still approach one.\\[2pt]
+All responses at powers of \(p\) & Exact recovery by an increasing sequence of finite loss measurements.\\[2pt]
+A calibrated lower bound on total transmission, with independent primes & Finite measurements elsewhere bound \(L_p\) from above. They can certify compatibility at every prime.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{An example}Suppose the total field amplitude is \(25/64\). Four local readings suffice in the example on page 10 to certify transmission of at least \(25/48\) at each of the two measured primes and \(25/36\) everywhere else. The global amplitude is below one half. Every local law still clears the half threshold of [45].
+
+{\small\color{teal}Pages 2--8 derive the measurement and finite bounds. Pages 9--14 treat calibration, finite precision and rational marks. Pages 15--19 test replica compatibility. Page 20 records the assumptions and sources.}
+
+\newpage
+\heading{02}{The preparation being tested}{TWO MARKED ARMS AND ONE FIXED RELATIVE PHASE LAW}
+Use the measured corner of [19, 42]. For \(G=\Q_{>0}^{\times}\), let \(K=\wh G=\prod_p\T\), \(D_j=\lcm(1,\ldots,j)\), \(\F=\prod_p\Z_p\), and set
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in D_{\floor{e^u}}\F\},\qquad
+ e=\one_W,\qquad R=e(L^\infty(\A)\rtimes\Q^\times)e.
+\]
+Here \(\A\) denotes the adèles of \(\Q\). The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient on \(W\) against normalized \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\), respectively. Write \(w_q=eU_q e\) for a compressed dilation. We use
+\[
+ w_q^*=w_{1/q},\qquad P_q=w_q^*w_q,\qquad
+ \nu_q=\tau(P_q)=\nu_{1/q}>0,\qquad \sigma_t^\psi(w_q)=q^{-it}w_q .
+\]
+In particular \(w_q\) need not be unitary.
+
+\subh{The stationary part}
+The automorphism \(\beta_z\) fixes positions and multiplies a graph of label \(q\) by \(z(q)\). Averaging \(\beta_z\otimes\beta_z\) over Haar probability on \(K\) gives the simultaneous stationary expectation \(E_0\). Its range \(\B\) is generated by positions and \(W_q=w_q\otimes w_{1/q}\). Read it with \(\omega=(\psi\otimes\tau)|_\B\). Then \(\sigma_t^\omega(W_q)=q^{-it}W_q\).
+
+\panel{\topic{Operation}Draw \(z\) Haar and independently draw \(v\) from a fixed inversion-symmetric probability \(\ell\) on \(K\). Average \(\beta_z\otimes\beta_{zv}\) to obtain \(T_\ell\). Character orthogonality gives
+\[
+ T_\ell(W_q)=m(q)W_q,\qquad m(q)=\int_K v(q)\dd\ell(v)\in[-1,1].   \tag{1}
+\]
+The same multiplier applies to all position multiples of \(W_q\). The map preserves both equal product states, the mixed readout, positions and the arm clocks.}
+
+For a prime \(p\) let \(\mup\) be the distribution of \(v(p)\), \(m_k=m(p^k)\), \(a_p=\mup(\{1\})\). Pages 3--8 require no independence across primes. Under the separate prime tests of [45, Theorems 2--3] the law factors and the calibrated continuous amplitude is \(a=\prod_p a_p\).
+
+\topic{What amplitude means}On the normalized packet \(J_s f\) of [42] the multiplier acts by \(A_\ell E_q=m(q)E_q\) on \(E_q=W_q\Om_\omega/\norm{W_q\Om_\omega}\). For a product law, [45, Eq.~(7)] gives \(\ip{J_s f}{A_\ell J_s f}\to a\norm f_2^2\). Only the atom of the trivial character contributes to this continuous reading. If there are no other atoms, the output differs from \(aJ_s f\) by a vector tending to zero in norm.
+
+\newpage
+\heading{03}{One preparation reads all the signs}{RECOVERY FROM A SINGLE FIXED PAIR DENSITY}
+For \(q=A/B>1\) in lowest terms, put \(H(q)=A\) and \(c_q=1/(4H(q)^3)\). Use the faithful one-arm density of [44, p.~16],
+\[
+         h=1+\sum_{q>1}c_q(w_q+w_q^*),\qquad \eta(X)=\tau(hX).
+\]
+Indeed \(\norm{h-1}\le\frac12\sum_{A\ge2}(A-1)A^{-3}<1/2\). The trace of every moving arrow is zero. Prepare \(\rp=(\eta\otimes\eta)\circ T_\ell\) and denote the product trace by \(\tn=\tau\otimes\tau\).
+
+\panel{\topic{Proposition 1}For \(C_q=(W_q+W_q^*)/2\) and \(q>1\),
+\[
+      \rp(C_q)=s_q m(q),\qquad
+      s_q=c_q^2\nu_q^2=(\eta\otimes\eta)(C_q)>0.                  \tag{2}
+\]
+Thus a single choice of the input state determines every signed multiplier. Either the known reference \(s_q\) or a control run with \(E_0\) calibrates the measurement.}
+
+\topic{Proof}By traciality and label orthogonality, \(\eta(w_q)=\eta(w_q^*)=c_q\nu_q\). Apply (1). Equivalently the density of \(\rp\) relative to \(\tn\) is
+\[
+          F_\ell=1+\sum_{q>1}m(q)c_q^2(W_q+W_q^*).               \tag{3}
+\]
+Indeed \(T_\ell\) is self-adjoint for the product trace by symmetry of the phase law. The series converges in operator norm. \markend
+
+\subh{What the apparatus records}
+The two effects \((1\pm C_q)/2\) give the mean in (2) as the difference of their probabilities. The same operation can also be tested by the mixed correlation
+\[
+            \omega(W_q^*T_\ell(W_q))/\omega(W_q^*W_q)=m(q).
+\]
+The ratio in (2) uses only the prepared state and a fixed scale. Reading different \(q\)'s can require fresh copies. No simultaneous joint measurement of noncommuting effects is assumed.
+
+\topic{Blind measurements}The one-arm outputs are the trace and all position tests agree for every \(\ell\). The reference states themselves are fixed. Discarding the joint marked tests would remove the information in (2).
+
+\newpage
+\heading{04}{What one frequency can certify}{SIGN, INTERFERENCE AND FINITE ANGULAR RESOLUTION}
+For \(v(p)=e^{i\theta}\) take \(-\pi<\theta\le\pi\). The one-step visibility \(m_1\) and the attenuation of the squared norm of a normalized label have different meanings,
+\[
+ \int|1-e^{i\theta}|^2\dd\mup=2(1-m_1),\qquad
+         1-\norm{T_\ell(W_p)\Om_\omega}^2/\norm{W_p\Om_\omega}^2
+            =1-m_1^2 .
+\]
+The second reading misses the difference between a phase reversal and the identity. We seek \(L_p=\Pr\{\theta\ne0\}\), the loss relevant to all the prime powers together.
+
+\panel{\topic{A finite measurement}For \(0<\delta<\pi\) put \(L_p(\delta)=\Pr\{|\theta|\ge\delta\}\). Then
+\[
+ \frac{1-m_1}{2}\le L_p,\qquad
+ \max\left(0,\frac{\cos\delta-m_1}{1+\cos\delta}\right)
+ \le L_p(\delta)\le \min\left(1,\frac{1-m_1}{1-\cos\delta}\right).  \tag{4}
+\]}
+
+\topic{Proof}The function \(1-\cos\theta\) is at most two, at most \(1-\cos\delta\) inside the open arc, and at least \(1-\cos\delta\) outside it. Take expectations. For \(L_p\) the lower bound is attained by phases \(1,-1\) with probabilities \((1+m_1)/2,(1-m_1)/2\). For every \(m_1<1\), the phases at angles \(\pm\arccos m_1\), taken with equal probabilities, also realize the mean and have \(L_p=1\). \markend
+
+\subh{Finite accuracy}
+With \(N\) independent pairs per setting, let \(\wh m(q)\) be the average of the signed outcomes divided by the known \(s_q\). For \(J\) settings, with probability at least \(1-\epsilon\), every setting obeys
+\[
+     |\wh m(q)-m(q)|\le s_q^{-1}\sqrt{2\log(2J/\epsilon)/N}.      \tag{5}
+\]
+This is Hoeffding's bound and a union bound. Intersect with \([-1,1]\). If the control is also estimated, use a joint interval for the numerator and denominator and divide only when the denominator interval stays positive. A small reference signal matters even for a perfectly calibrated observable.
+
+\newpage
+\heading{05}{A return test inside the corner}{FINITE MATRIX UNITS FROM THE ORIGINAL RATIONAL ARROWS}
+Let \(\Bp\subset\B\) be generated by position functions and \(W_{p^k}\), \(k\in\Z\). On this algebra \(T_\ell\) depends only on \(\mup\). We can realize arbitrarily long chains in the original corner without identifying a compressed arrow with a unitary.
+
+\subh{A chain of length \(n=d+1\)}
+Choose the position projection \(Q\) onto \(d\log p\le u<(d+1)\log p\) in \(W\). It has positive trace. The maps \(S_j=w_{p^j}Q\), \(0\le j\le d\), have common initial projection \(Q\) and disjoint ranges. Indeed multiplication by \(p^j\) lowers the depth by \(j\log p\), and the required finite divisibility only decreases. Set
+\[
+     V_j=S_j\otimes S_{d-j},\qquad E_{ij}=V_iV_j^* .
+\]
+Then \(V_i^*V_j=\delta_{ij}Q\otimes Q\). The \(E_{ij}\) form matrix units in \(\Bp\), with labels \((p^{i-j},p^{j-i})\). Thus \(T_\ell(E_{ij})=m_{i-j}E_{ij}\).
+
+\panel{\topic{A physical return probability}Take the projection \(R_n=n^{-1}\sum_{i,j}E_{ij}\) and the normal state \(\xi_n(X)=\tn(R_n X)/\tn(R_n)\). For this test,
+\[
+ \begin{aligned}
+ \xi_n(R_n)&=1,\qquad \tn(R_n)=\tau(Q)^2,\\
+ B_{p,n}=\xi_n(T_\ell(R_n))
+ &=\frac{n+2\sum_{k=1}^{n-1}(n-k)m_k}{n^2}
+   =\int_\T\left|\frac1n\sum_{j=0}^{n-1}z^j\right|^2\dd\mup(z).
+ \end{aligned}                                                     \tag{6}
+\]}
+
+Indeed \(\xi_n(E_{ij})=1/n\) by matrix multiplication. The state \(\xi_n\) requires a separate joint preparation. The middle formula in (6) computes exactly the same number from the fixed probe (2), without preparing any chains.
+
+\subh{An increasing measurement of loss}
+The integrand is at most one and tends to \(\one_{\{1\}}\). Doubling \(n\) multiplies it by \(|1+z^n|^2/4\le1\). Hence \(1-B_{p,2^j}\uparrow L_p\) by dominated convergence. The geometric sum in (6) also gives, for \(0<\delta<\pi\),
+\[
+  0\le B_{p,n}-a_p\le
+       \mup\{0<|\theta|<\delta\}+\frac{1}{n^2\sin^2(\delta/2)} .
+\]
+The first term is the unresolved near-identity mass. A bound on it would turn a finite return probability into a lower bound on transmission.
+
+\newpage
+\heading{06}{An operational meaning for the loss}{THE BEST CERTAIN EVENT AND THE IDENTITY COMPONENT}
+Write \(T_p=T_\ell|_{\Bp}\). Ideal simultaneous averaging is the identity on this algebra. The channel \(T_p\) is an average of phase rotations at \(p\) on one arm.
+
+\panel{\topic{Theorem 2}The following formulas hold for any fixed symmetric relative phase law,
+\[
+\begin{aligned}
+ a_p &= \max\{t\in[0,1]:T_p-t\,\id\text{ is completely positive}\},\\
+ L_p &= \sup_{\rho,F:\ \rho(F)=1}\big[1-\rho(T_p(F))\big]\\
+     &= \tfrac12\norm{T_p-\id}
+      = \tfrac12\norm{T_p-\id}_{\cb}.
+\end{aligned}\tag{7}
+\]
+The supremum uses normal states and effects \(0\le F\le1\) in \(\Bp\). Here \(\norm{\cdot}_{\cb}\) allows all finite matrix amplifications.}
+
+\topic{Proof}Split the phase law at one. Then \(T_p=a_p\,\id+(1-a_p)S\) for a channel \(S\), omitting it when \(a_p=1\). This gives the upper bounds on event loss and both norms. If \(T_p-t\,\id\) is even positive, then (6) gives \(B_{p,n}\ge t\), so \(a_p\ge t\). Those same events attain loss \(L_p\) in the limit. On the contraction \(2R_n-1\) the difference of expectations is \(2(1-B_{p,n})\) in magnitude. This gives the lower bound for the ordinary norm as well. \markend
+
+\subh{Why the identity weight is intrinsic}
+The first equality in (7) maximizes over \emph{all} decompositions of the channel. A laboratory need not record a classical flag saying which rotation it applied. Conversely a known implementation with an observed, exact identity branch of probability \(b\) certifies \(L_p\le1-b\). Observing such a branch requires access beyond the unlabelled pair output.
+
+\panel{\topic{No automatic ceiling}At \(p\) alone choose \(b\delta_1+(1-b)U\), with \(U\) uniform on \(\T\). This gives \(L_p=1-b\). Every \(b=2^{-r}>0\) passes both tensor comparisons in [45] and extends to all replica counts. The continuous field is nonzero and has no discontinuous remainder. Its loss can approach one.}
+
+\newpage
+\heading{07}{The best bound from a finite list}{A TRUNCATED TRIGONOMETRIC MOMENT PROBLEM}
+Suppose we know \(m_1,\ldots,m_d\) exactly, with \(m_0=1,\ m_{-k}=m_k\). Put \(M=(m_{i-j})_{0\le i,j\le d}\) and \(u=(1,\ldots,1)^\top\). This is the Gram matrix of the powers of a phase. In particular \(M\ge0\).
+
+\panel{\topic{Theorem 3}Among symmetric phase laws with these moments the largest possible mass at one is
+\[
+ \up=\max\{t:M-tuu^*\ge0\}
+     =\min_{u^*w=1} w^*Mw .                                        \tag{8}
+\]
+For \(M>0\), this is \(1/(u^*M^{-1}u)\) and every mass in \([0,\up]\) occurs. For singular \(M\) the representing probability is unique. In all cases
+\[
+      1-B_{p,d+1}\le 1-\up\le L_p,\qquad \up\downarrow a_p .
+\]}
+
+\topic{Proof}A nonnegative Toeplitz matrix \(A\) admits a representing positive measure. Indeed realize it as a Gram matrix of \(x_0,\ldots,x_d\). Sending \(x_j\) to \(x_{j+1}\) for \(j<d\) preserves the Gram matrix, hence defines an isometry between two subspaces of the same dimension. Extend it to a unitary on the finite span. Its spectral measure at \(x_0\) gives the moments. Average with the inverted measure for real symmetric data.
+
+Subtracting mass \(t\) at one subtracts \(tuu^*\). The preceding construction proves sufficiency, and the quadratic form gives the minimum in (8). For \(M>0\) use \(w=M^{-1}u/(u^*M^{-1}u)\). Uniform \(w=u/(d+1)\) gives (6). The feasible sets of laws shrink with \(d\), so (6) squeezes the decreasing upper bounds to \(a_p\).
+
+If \(M\) is singular, a nonzero null polynomial has zero squared integral. All representing laws are supported on its at most \(d\) circle zeros. The weights are unique by the Vandermonde matrix. For \(M>0\) subtract any \(0\le t<\up\). The remainder is positive definite. Page 8 constructs a density for it, avoiding further atoms. At \(\up\) any extra atom would contradict maximality. \markend
+
+\topic{A singular example}If \(m_2=1\) the phase is supported on \(\{1,-1\}\). Then \(a_p=(1+m_1)/2\) follows already from the first two powers.
+
+\newpage
+\heading{08}{Why finite readings usually give one side}{THE OBSTRUCTION PERSISTS WITH DYADIC COMPARISON}
+Take \(M>0\) and \(0\le b<\up\). We give a symmetric law realizing the measured moments with just \(b\) at one and the rest absolutely continuous. If \(m_k,b\) are dyadic, all its Fourier coefficients can be dyadic.
+
+\subh{A construction with room for rounding}
+The residual table \(A=M-buu^*\) is positive definite. Pick a small \(\epsilon>0\) with \(A-\epsilon I>0\). Denote its Toeplitz coefficients by \(r_k\). Divide each \(r_k\) by \(1-|k|/N\) for \(|k|\le d\). For sufficiently large \(N>d\) the resulting table is still positive definite. Use the representing measure on page 7 and convolve it with the probability density
+\[
+           F_N(z)=\frac1N\left|\sum_{j=0}^{N-1}z^j\right|^2
+          \quad\text{relative to Haar probability }U.             \tag{9}
+\]
+Its Fourier coefficients are \((1-|k|/N)_+\). Adding the constant density \(\epsilon\) gives a trigonometric polynomial \(f\ge\epsilon\) with exactly the coefficients of \(A\) through degree \(d\). The law \(b\delta_1+fU\) works. For dyadic data, round the finitely many higher cosine coefficients to dyadics with total uniform error less than \(\epsilon\). This leaves all prescribed coefficients fixed.
+
+\panel{\topic{Consequence}If \(M>0\), a finite list alone gives no upper bound on \(L_p\) below one, even with a nonzero continuous signal and no discontinuous remainder. Choose arbitrarily small positive dyadic \(b\) for dyadic data, and identity phases elsewhere. When the prescribed multipliers are nonzero, the rounding can avoid the value that would make any further multiplier zero. Then the reverse ATG comparison also holds [45, Theorem 2].}
+
+\subh{A bound with uncertain readings}
+For a chosen vector \(w\) with \(u^*w=1\), substitute the measured moments in (8). If the errors are at most \(e_k\), a valid upper bound on \(a_p\) is
+\[
+   \wh U=w^*\wh M w+
+       2\sum_{k=1}^d e_k\sum_{j=0}^{d-k}|w_j w_{j+k}| .             \tag{10}
+\]
+Cap at one. On a simultaneous confidence event this is valid even if \(w\) was selected from the data. Directly inverting a noisy moment table can fail.
+
+\newpage
+\heading{09}{Using the total field as a calibration}{THE REVERSE BOUND COMES FROM THE OTHER PRIMES}
+Assume the relative phase law factors as in [45]. In that note one sufficient test is to require the comparison on all product inputs, with one tensor site for each prime. Rank monotonicity forces every multiplier table to factor. Fourier uniqueness then gives \(\ell=\bigotimes_p\mup\). For the calibrated packets of [42] this gives the unrescaled continuous response \(a=\prod_p a_p\).
+
+\panel{\topic{Theorem 4}Suppose \(0<A\le a\) is certified. At a finite set \(S\) take upper bounds \(a_q\le U_q\le1\) from (8) or (10). Set \(U_q=1\) elsewhere. For every prime \(p\),
+\[
+ \boxed{\quad 1-U_p\ \le\ L_p\ \le\
+      1-\frac{A}{\prod_{q\in S,\ q\ne p} U_q}\quad} .             \tag{11}
+\]
+In particular every unmeasured prime has transmission at least \(A/\prod_{q\in S}U_q\). If \(A>\prod_{q\in S}U_q\), the data and assumptions are inconsistent.}
+
+\topic{Proof}In \(A\le a_p\prod_{q\ne p}a_q\), replacing the other factors by their upper bounds only increases the right side. Divide and subtract from one. \markend
+
+\subh{Sharpness and convergence}
+For exact moment lists and known \(a>0\), use (8) for each \(U_q\). If \(p\) is unmeasured or its moment matrix is positive definite, every value of \(a_p\) in (11) occurs among product laws. Set the other measured masses to their maxima and choose the indicated mass at \(p\) by Theorem 3. Use one further unmeasured prime to lower the product to \(a\), by mixing an identity atom with Haar measure. All remaining phases can be one. For a singular table at \(p\) use its unique answer. This sharpness statement allows all symmetric probability laws.
+
+For \(A=a\), enlarge \(S\) to exhaust the primes while increasing each order to infinity. The upper product excluding \(p\) converges to \(a/a_p\). It is bounded below by this number and its upper limit is at most the product of the true masses on any finite subset excluding \(p\). Both ends of (11) therefore converge to \(L_p\).
+
+\topic{Direction of the calibration}The same fixed probe determines \(a\) in the limit. Multiply the returns \(B_{p,2^j}\) over the first \(j\) primes. The products decrease to \(a\) by (6) and the preceding finite-subset argument. These approximants approach from \emph{above}. Substituting one of them for \(A\) in (11) would be unjustified.
+
+\newpage
+\heading{10}{Four readings that certify all primes}{THE GLOBAL AMPLITUDE MAY BE LESS THAN ONE HALF}
+Use primes two and three. Let the calibrated total response be \(a=25/64\) and suppose
+\[
+             m(2)=m(4)=m(3)=m(9)=5/8.
+\]
+For each prime the order-two table is \(M=(3/8)I+(5/8)uu^*\), where \(u\) has three entries. The uniform vector minimizes (8), so both upper bounds are \(U=3/4\). Formula (11) gives
+\[
+          \frac{25}{48}\le a_2,a_3\le\frac34,\qquad
+               a_p\ge\frac{25}{36}\quad(p\ne 2,3).                 \tag{12}
+\]
+Only the four local readings and the total amplitude are used. For the figure, continue the same readings to successively higher powers. The bounds on either measured prime are \(U_d=5/8+3/[8(d+1)]\) and \(a/U_d\).
+
+\begin{center}
+\includegraphics[width=\linewidth]{curves.pdf}
+\end{center}
+
+\panel{\topic{A margin for errors}If only \(a\ge0.38\) is known and each of the four moments is within \(0.01\) of \(5/8\), (10) gives \(U\le 3/4+(2/3)0.01=227/300\). Both measured primes still transmit at least \(114/227>1/2\). The lower bound elsewhere is even larger.}
+
+By [45, Proposition 8] these data certify extension to all replicas. One realizing preparation uses the law \((5/8)\delta_1+(3/8)U_{\T}\) at two and three and the identity elsewhere, with \(U_{\T}\) uniform. The calculation did not assume that particular law.
+
+\newpage
+\heading{11}{Can the global calibration be omitted?}{EXACT FINITE AGREEMENT EVEN FOR COMPATIBLE PREPARATIONS}
+A finite packet reading need not be a lower bound on its limiting amplitude. To see how much the early data can miss, fix any largest tested exponent \(d\) at a prime. Let \(0<s<1\) be dyadic. One law \(s\delta_1+(1-s)U\) has \(m_k=s\) for every \(k\ne0\).
+
+\panel{\topic{Proposition 5}For any dyadic \(0<b<s\) there is another law with the same first \(d\) responses, with all multipliers positive and dyadic, with identity mass \(b\) and no other atoms. It extends compatibly to every replica count.}
+
+\topic{Proof}Choose a power of two \(N>d\) and put
+\[
+ g_N(e^{i\theta})=F_N(e^{i\theta})+
+             2\sum_{k=1}^d(k/N)\cos(k\theta),\qquad
+ t=\sqrt{\frac{s-b}{1-b}}<1.
+\]
+Its mean is one, its first \(d\) coefficients are one, and \(g_N\ge-d(d+1)/N\). For \(N\) large enough,
+\(\gamma=(1-t+t g_N)U\) is a probability. Draw phases on all arms identically with probability \(b\), and independently from \(\gamma\) otherwise. As in [44], apply a common independent Haar phase as well. The relative law is
+\[
+         b\delta_1+(1-b)\gamma*\widetilde\gamma,\qquad
+         m_k=b+(s-b)|\wh g_N(k)|^2\quad(k\ne0),                  \tag{13}
+\]
+where the tilde means inversion. These are positive dyadics, equal to \(s\) through order \(d\) and \(b\) from order \(N\) on. Convolution of densities creates no atoms. The list construction gives compatible extensions. \markend
+
+\subh{What can be held fixed}
+Use identity phases at all other primes. Any prescribed finite list of rational arrows, including finite truncations of the calibrated packets, sees identical action if \(d\) covers their exponents. Both examples satisfy the separate prime comparison in both directions. Each transmits a nonzero field with no discontinuous remainder. Letting \(b\) approach zero shows why finite data alone cannot certify a positive universal floor.
+
+\newpage
+\heading{12}{What even a known product can miss}{TWO COMPATIBLE PREPARATIONS ON THE SAME INPUT PROBE}
+At each of two primes use (13) with \(s=15/16\), taking the baseline law for \(b=s\). Set the other local laws to the identity. Choose masses as follows.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Preparation & \(a_2\) & \(a_3\) & \(a\) & Both clear half\\
+\midrule
+First & \(15/16\) & \(3/8\) & \(45/128\) & No\\
+Second & \(5/8\) & \(9/16\) & \(45/128\) & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any \(d\) the complete tables on \(|v_2(q)|,|v_3(q)|\le d\) agree. Both laws extend to every replica count. The half condition is sufficient and the first example extends without it. A known product makes the bounds converge for each fixed law. It does not give a uniform order at which every law can be resolved.
+
+\subh{A limit on measurements of a fixed density}
+The examples also obstruct a uniform statistical procedure using a bounded number of copies of (3). Suppose two laws agree whenever \(H(q)<B\), with \(B\ge2\) integral. For \(q>1\) there are at most \(j-1\) labels with \(H(q)=j\). Equation (3) gives
+\[
+ \norm{F_\ell-F_{\ell'}}\le 4\sum_{q>1:H(q)\ge B}c_q^2
+   \le \frac14\sum_{j\ge B}j^{-5}
+   \le \frac{1}{16(B-1)^4}.                                      \tag{14}
+\]
+Here one may set \(B=2^{d+1}\). The trace norm with normalized trace is at most the operator norm. Telescoping \(N\) tensor factors shows that any effect on \(N\) independent pair records distinguishes the two probabilities by at most \(N/[32(B-1)^4]\).
+
+\panel{\topic{Consequence}For any fixed number of copies the difference can be arbitrarily small, although the two losses at three differ by \(3/16\). The same argument with page 11 shows that the total response cannot be estimated uniformly from these records alone. This does not limit arbitrary choices of new input states for testing a channel.}
+
+\newpage
+\heading{13}{Recovering the loss in one log interval}{A WAY TO AVOID THE SMALLEST REFERENCE SIGNALS}
+The reference \(s_{p^k}\) in (2) can be extremely small. There is an alternative using only rational marks between one and two. Assume a product law with \(a>0\). For each \(k\ge1\), choose the least prime \(r_k\) strictly between \(p^k\) and \(2p^k\), which exists by Bertrand's postulate. The intervals are disjoint. Put
+\[
+         q_k=r_k/p^k,\qquad y_k=m(q_k)=m_k\,m(r_k).
+\]
+The sign of the exponent at \(p\) is immaterial by inversion symmetry.
+
+\panel{\topic{Theorem 6}Define a reading on these new labels by
+\[
+ \widetilde B_{p,n}=\frac{n+2\sum_{k=1}^{n-1}(n-k)y_k}{n^2}.
+\]
+Then
+\[
+ \left|\widetilde B_{p,n}-B_{p,n}\right|
+      \le \frac{4}{n}\log(1/a),\qquad
+          \lim_{n\to\infty}\widetilde B_{p,n}=a_p .               \tag{15}
+\]
+The limit needs no numerical value for \(a\). For a finite error bound one may use any certified \(0<A\le a\) in its place.}
+
+\topic{Proof}By (4) and the product formula for the amplitude,
+\[
+ \sum_{k\ge1}|y_k-m_k|\le 2\sum_{k\ge1}(1-a_{r_k})
+         \le 2\sum_r(-\log a_r)=2\log(1/a).
+\]
+Every coefficient in the difference of the two averages is at most \(2/n\). Apply (6). \markend
+
+\subh{What the error bound controls}
+The rate in (15) is for changing the labels. The approach of \(B_{p,n}\) to the atom still depends on how much mass lies very near one. In particular \(\widetilde B_{p,n}\) need not itself be a probability. Add the error in (15) to get an upper bound on \(a_p\), and use the absolute weights in the sum to propagate the errors of (5).
+
+\newpage
+\heading{14}{The cost paid in signal size}{WHAT THE ACTUAL HAAR SOURCE CONTRIBUTES}
+Put \(x=p^k\), \(Z=\int_W e^{-u}\dd u\dd y\) and \(D_j=\lcm(1,\ldots,j)\). For the integer mark \(x\), \(P_x\) simply imposes \(u\ge\log x\) on \(W\). Hence
+\[
+       \nu_x=\frac1Z\sum_{j=x}^\infty\frac1{j(j+1)D_j}
+           \le\frac1{ZxD_x},\qquad
+       s_x\le\frac1{16Z^2x^8 D_x^2}.                              \tag{16}
+\]
+Here \(D_x\ge 2^x/(x+1)\), since each \(\binom{x}{j}\) divides \(D_x\). In the factorial valuation formula each prime power up to \(x\) contributes at most one to the corresponding valuation of the binomial. The largest binomial is at least the average of the row.
+
+\subh{The same probe with a rational mark}
+For \(q=r_k/x\) of page 13, integrality of \(qy\) requires \(y\in x\F\). Conversely the source contains \(\log2\le u<\log3\) with \(y\in 2x\F\). Both finite sections then require at most divisibility by two, and \(u-\log q\ge0\). Integrating gives
+\[
+           \frac{1}{12Zx}\le\nu_q\le\frac{1}{Zx},\qquad
+           s_q=\frac{\nu_q^2}{16r_k^6}\asymp x^{-8}.             \tag{17}
+\]
+Thus the reference scale for this experiment changes from at most exponentially small in \(x\) to a power of \(x\). The price is still exponential in the exponent \(k\). These are signal sizes for (2), with no optimal sample complexity claim.
+
+\panel{\topic{An exact check using two extra primes}Take primes \(x<r<2x<t<4x\) with \(m(r),m(t)>0\). The three marks \(r/x,t/x,t/r\) lie in \((1,4)\). By factorization,
+\[
+      m_k=\op{sgn}(m(r/x))
+            \sqrt{\frac{m(r/x)m(t/x)}{m(t/r)}} .
+\]
+Positivity holds for all sufficiently large \(x\) when \(a>0\), since \(a_r\to1\). It can be certified for unmeasured primes by (11) and (4) when their lower transmission bound is strictly above one half.}
+
+\newpage
+\heading{15}{Testing replica compatibility separately}{WHAT THE FULL LAW CAN SAY BEYOND THE AMOUNT LOST}
+For a product law, a compatible family exists exactly when each prime law admits one [45, Proposition 8]. Compatibility means permutation-equivariant channels on every number of arms, with \(T_{n+1}(X\otimes1)=T_n(X)\otimes1\) and prescribed \(T_2\). At one prime [44, Theorem 2] says the law of a phase ratio must be a mixture of \(\gamma*\widetilde\gamma\). Here \(\gamma\) ranges over all circle probabilities.
+
+\subh{A sufficient condition using only the loss}
+If \(a_p\ge1/2\), write the phase law as \(a_p\delta_1+(1-a_p)\nu\). With probability \(2a_p-1\) give every arm phase one. Otherwise draw \(v\) with the symmetric law \(\nu\) and let the arms choose independently and fairly between \(1\) and \(v\). The agreement branch has total weight \(a_p\). Add a common Haar rotation. Apply this construction independently at each prime for (12). A law concentrated at one uses only the common rotation.
+
+\panel{\topic{Proposition 7}The exact criterion for all sizes at one prime is the family of finite tests
+\[
+ \sum_{k=1}^d c_k m_k\ \le\
+ \max_{\gamma\in\PP(\T)}\sum_{k=1}^d c_k
+                 \left|\int z^k\dd\gamma(z)\right|^2              \tag{18}
+\]
+for all \(d\) and all real \(c_k\). Rational \(c_k\) suffice. Thus every failure has a finite signed witness.}
+
+\topic{Proof}For fixed \(d\), the right side is the support function of the compact convex hull of the displayed moment vectors in \(\R^d\). The inequalities characterize membership by separation. A strict violation persists under rational approximation. If every test passes, the probabilities on \(\PP(\T)\) representing the first \(d\) moments form nonempty nested compact sets. Their intersection represents all moments. Fourier uniqueness and the criterion above finish the proof. \markend
+
+The maximization in (18) is finite dimensional in principle. By convexity of moment space and Carathéodory's theorem, the first \(d\) complex moments of \(\gamma\) can be represented on at most \(2d+1\) points. The maximization over those points and weights need not be easy.
+
+\newpage
+\heading{16}{A sign hidden above the last tested power}{IDENTICAL ABSOLUTE VALUES AND IDENTICAL LOSS}
+Take an integer \(J>d\). At \(p\) let \(b=1/128,\ t=3/4\), and \(g=F_8*F_8\) with normalized circle convolution. Consider an atom \(b\) at one and the following respective densities for the remainder,
+\[
+\begin{aligned}
+ h_+(\theta)&=1-b-t+t g(J\theta),\\
+ h_-(\theta)&=1-b-t+t g(J\theta+\pi)
+                      -4b\sum_{j=1,3,5,7}\cos(jJ\theta).
+\end{aligned}                                                       \tag{19}
+\]
+The notation \(g(\theta)\) means evaluation at \(e^{i\theta}\). This moves the example of [45, p.~16] to higher exponents. Both densities integrate to \(1-b\) and the second is at least \(1-b-t-16b=15/128\).
+
+\subh{What the fixed probe sees}
+Both laws have \(a_p=b\). For \(k>0\) not divisible by \(J\) both multipliers equal \(b\). At \(k=jJ\) the positive choice has multiplier
+\[
+                 b+t(1-j/8)_+^2 .
+\]
+The shift by \(\pi\) negates the odd Fourier coefficients of \(g\), and the four cosine terms contribute \(-2b\) at those frequencies. The second choice thus reverses the signs exactly at \(j=1,3,5,7\). All absolute values agree at every order. The two tables are dyadic and the exact operator height in [45] has the same supremum of eight bits.
+
+\panel{\topic{An observed distinction}At \(k=J\) the responses are \(+149/256\) and \(-149/256\). The plus law extends by using a common phase, independent phases of density \(F_8(J\theta)\), or independent Haar phases, with respective probabilities \(b,t,1-b-t\). Apply a common Haar rotation as usual. For the minus law, three exchangeable phases \(z_i\) would give
+\[
+       \Ex\left|\sum_{i=1}^3 z_i^J\right|^2
+                 =3-6(149/256)=-63/128 .
+\]
+Hence the pair channel has no third copy.}
+
+With other primes fixed at one both channels give the same nonzero continuous field with no discontinuous remainder. Every preassigned finite list of powers can miss the distinction.
+
+\newpage
+\heading{17}{A test using three positive responses}{A BOUND FROM THE GEOMETRY OF PHASE DIFFERENCES}
+An infinite compatible list requires \(m_k\ge0\) for all \(k\) by (18). Could this sign condition alone suffice? We first derive a test using only \(m_1,m_3,m_4\). Put
+\[
+ \begin{aligned}
+ G(x)&=9x(7/10-x)(1-x^2),\\
+ g(\ell_p)&=\int G(\cos\theta)\dd\ell_p(e^{i\theta})\\
+       &=\frac{63}{40}(m_1-m_3)-\frac98(1-m_4).
+ \end{aligned}                                                     \tag{20}
+\]
+The identity follows by expanding \(\cos\theta-\cos^3\theta\) and \(\cos^2\theta-\cos^4\theta\).
+
+\panel{\topic{Proposition 8}For any extension of the pair channel to \(n\ge2\) arms,
+\[
+          g(\ell_p)\le\frac{2\floor{n^2/4}}{n(n-1)}.              \tag{21}
+\]
+In particular \(g(\ell_p)\le1/2\) is necessary for compatibility at all sizes. Also \(g(\ell_p)\le L_p\) for every law.}
+
+\topic{Proof}Join two phases by an edge when their angular difference has cosine strictly between zero and \(7/10\). Their circular distance is then in \((\pi/4,\pi/2)\). There are no triangles. From a common vertex, two such angles in the same direction differ by less than \(\pi/4\), and in opposite directions their separation exceeds \(\pi/2\).
+
+The polynomial \(G\) is nonpositive off these edges. On the edges set \(u=x(7/10-x),\ v=1-x^2\). Then
+\[
+     G=9uv\le(9/32)(8u+v)^2
+       \le (9/32)(421/225)^2<1 ,
+\]
+using \(8u+v=1+28x/5-9x^2\). This also proves \(G(\cos\theta)\le\one_{\{\theta\ne0\}}\).
+
+A triangle-free graph with \(e\) edges has at most \(\floor{n^2/4}\) edges. Each adjacent pair has degree sum at most \(n\), so the sum of squared degrees is at most \(ne\) and at least \(4e^2/n\). Apply this bound to the phase list of [44, Theorem 2] and average over ordered distinct pairs. \markend
+
+\topic{Allowing experimental error}If each of the three signed moments has absolute error at most \(\epsilon\), then the score error is at most \((171/40)\epsilon\). Subtract this margin before declaring a violation.
+
+\newpage
+\heading{18}{Positive at every power, yet incompatible}{AN EXPLICIT DYADIC LAW WITH NO DISCONTINUOUS REMAINDER}
+Set \(b=29/64,\ M=256,\ \phi=\arccos(5/16)\). At just one prime take
+\[
+ \ell_p=b\delta_1+
+       \frac{1-b}{2}\left[F_M(\theta-\phi)+F_M(\theta+\phi)\right]U,
+\]
+with angle notation as on page 16. The other prime phases are one. This is a symmetric probability with a single atom. Its field amplitude is \(b\), with no discontinuous remainder. Its multipliers are
+\[
+          m_k=b+(1-b)(1-|k|/M)_+\cos(k\phi).                       \tag{22}
+\]
+They are dyadic by the recurrence \(c_{k+1}=(5/8)c_k-c_{k-1}\), \(c_0=1,\ c_1=5/16\), for \(c_k=\cos(k\phi)\).
+
+\subh{All the multipliers are strictly positive}
+Write \(\alpha=2\pi/5\). Since \(\cos\alpha=(\sqrt5-1)/4\),
+\[
+ 0<\alpha-\phi\le\frac{5/16-\cos\alpha}{\sqrt{1-(5/16)^2}}
+          <1/256 .
+\]
+Thus for \(0\le k\le M\) and \(y=k/M\), \(c_k\ge-\cos(\pi/5)-y\). Since \(\cos(\pi/5)<81/100\),
+\[
+            (1-y)(81/100+y)\le (181/100)^2/4<29/35=b/(1-b).
+\]
+Beyond this range \(m_k=b\). Hence even the reverse comparison of [45] holds.
+
+\panel{\topic{The contradiction}Three entries of (22) are
+\[
+       m_1=\frac{163409}{262144},\quad
+       m_3=\frac{208251}{16777216},\quad
+       m_4=\frac{20533837}{33554432}.
+\]
+Their score is
+\[
+   g(\ell_p)=\frac{141112755}{268435456}
+          \simeq 0.525686>\frac{11}{21}.
+\]
+Equation (21) rules out 21 arms and therefore all larger sizes. A single negative coefficient is unnecessary for detecting the obstruction.}
+
+The law \(b\delta_1+(1-b)U\) has the same loss and extends to all sizes. Even perfect knowledge of loss and positivity of every response leave the multi-frequency test relevant.
+
+\newpage
+\heading{19}{How far is a prime from compatibility?}{A SECOND MEASURABLE QUANTITY WITH A DIFFERENT ZERO SET}
+For a symmetric probability \(\mu\) on \(\T\) let \(T_\mu\) denote its multiplier on \(\Bp\). Let \(\mathcal C\) be the compact convex set of compatible phase laws, the mixtures in (18). Use total variation norm \(\norm{\sigma}_{\tv}=|\sigma|(\T)\), so two mutually singular probabilities have distance two.
+
+\panel{\topic{Theorem 9}On the prime algebra,
+\[
+   \norm{T_\mu-T_\nu}=\norm{T_\mu-T_\nu}_{\cb}
+                         =\norm{\mu-\nu}_{\tv}.                    \tag{23}
+\]
+In particular the distance from \(T_\mu\) to \(\{T_\nu:\nu\in\mathcal C\}\), in either norm, equals
+\[
+ \sup_{f}\left(\int f\dd\mu-\max_{\nu\in\mathcal C}\int f\dd\nu\right),\tag{24}
+\]
+where \(f\) runs over real even trigonometric polynomials with \(\norm f_\infty\le1\).}
+
+\topic{Proof}Integration of rotations gives both upper bounds in (23). For a real even trigonometric polynomial \(f\), the matrix \((\wh f(i-j))_{0\le i,j<n}\) is a compression of multiplication by \(f\) on the circle. Use it in the matrix units of page 5. Its norm is at most \(\norm f_\infty\). Applying \(T_\mu-T_\nu\) and evaluating at \(\xi_n\) gives
+\[
+       \sum_{|k|<n}(1-|k|/n)\wh f(k)
+                        \int z^k\dd(\mu-\nu)(z)
+                \longrightarrow \int f\dd(\mu-\nu).
+\]
+Continuous tests of norm at most one recover total variation by the Riesz representation theorem. Symmetry permits even real tests. Fejér approximation preserves this norm bound and converges uniformly, proving (23).
+
+For (24), take \(0\le r\) smaller than the distance to \(\mathcal C\). The weak-star compact convex set \(\mathcal C+rB\), where \(B\) is the closed unit ball of real signed measures, excludes \(\mu\). Strict separation gives a continuous test of norm one with excess greater than \(r\). Symmetrize and approximate as above. The opposite inequality follows by integration. \markend
+
+In (24) each inner maximum uses (18). The formula concerns the phase channels on the prime algebra. For (22), the nonconstant terms of (20) divided by \(171/40\) give an admissible test. The distance is at least \((g(\ell_p)-1/2)/(171/40)>0.006\). We make no such distance claim for the larger class of arbitrary quantum channels.
+
+\newpage
+\heading{20}{What the preparation determines}{CONCLUSIONS, ASSUMPTIONS AND SOURCES}
+\topic{An intrinsic measurement}The same calibrated input probe, measured on repeated pairs, determines the signs in (2). The return tests (6) recover \(L_p\) as a monotone limit along powers of two. The identity branch and the channel distance in (7) give this number an operational meaning. The procedure uses no operator-height cap.
+
+\topic{What finite tests do}For a positive definite moment table, every exact identity mass from zero up to (8) is possible among symmetric phase laws. This is a one-sided bound on loss. A positive lower bound on the total continuous amplitude, combined with prime independence, supplies the other side through (11). This works even when the total is less than one half. A finite approximation to the field limit does not by itself certify such a lower bound.
+
+\topic{Scope}The fixed phase law, calibrated probe and access to the marked effects are hypotheses of the experiment. The product conclusion uses the comparison with separate prime sites in [45]. It need not hold for arbitrary preparations. The continuous field is the fluctuation limit of [42, 44]. The original arithmetic modular clock remains recurrent. No preparation cost for the whole experiment or physical selection of its input has been derived.
+
+\panel{\topic{Next question}Can an observable record of the preparation give a certified lower bound on the identity component, or a bound on the phase mass in a shrinking punctured arc? Either would address the finite uncertainty in (6) without a height budget. Pages 11--12 specify the counterexamples that such a record would have to distinguish.}
+
+\subh{Sources and checks}
+{\small
+In the Adelic ATG series, [19] gives the measured corner. See [42, pp.~2--10] for marks and packets, [44, Theorem 2 and pp.~9--16] for the extension criterion, field and fixed probe, and [45, Theorems 2--3 and Proposition 8] for the prime test, field amplitude and local half criterion. The ATG comparison is that of \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}, Definition 5.1}.
+
+Equations (6) and (8) use the classical Fejér kernel and the Christoffel function for the circle moment problem. Pages 7--8 give the finite proofs. Page 17 uses Mantel's bound with its degree proof. Equation (5) uses Hoeffding's inequality for independent bounded observations.
+
+The calculator and checks test the finite formulas, including the signs and triangle bound. They do not verify the operator-algebraic proofs or limits. This research note has not been independently peer reviewed.}
+
+\end{document}

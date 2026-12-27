@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measuring coherence loss at each prime · Adelic ATG 46</title>
+<style>
+
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 46</span><span>Coherence &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>Measuring coherence loss at each prime</h1>
+<p class="intro">How much of the calibrated field survives? Combine measurements at two primes, see what finite data can miss, and test compatibility across replicas.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="bounds" aria-pressed="true">Prime bounds</button>
+<button id="pair" aria-pressed="false">Return test</button>
+<button id="replica" aria-pressed="false">Replica test</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="boundsControls">
+<div class="tag">01 &nbsp; / &nbsp; Independent primes</div>
+<h2>Measure at two and three</h2>
+<p class="note">At each prime, read 5/8 at powers 1 through <i>d</i>. Both sites use the same error tolerance. Other primes are unmeasured.</p>
+<label for="minimum">Certified lower bound on the product</label>
+<select id="minimum">
+<option value="0.390625">25/64 &nbsp; · &nbsp; calibrated example</option>
+<option value="0.38">0.38 &nbsp; · &nbsp; weaker calibration</option>
+<option value="0">Unknown &nbsp; · &nbsp; local readings alone</option>
+</select>
+<label for="d">Highest exponent <i>d</i><output id="dVal" for="d"></output></label>
+<input type="range" id="d" min="1" max="15" value="2">
+<label for="err">Error in each reading<output id="errVal" for="err"></output></label>
+<input type="range" id="err" min="0" max=".15" step=".005" value="0">
+<div class="controls"><button id="exact">Four readings</button><button id="noisy">Allow error</button><button id="off">No calibration</button></div>
+<div id="localInfo" class="formula"></div>
+</section>
+<section id="pairControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Fixed preparation</div>
+<h2>Where does loss appear?</h2>
+<p class="note">Two compatible phase laws at one prime give 5/8 on the first <i>d</i> powers. Their true losses are 3/8 and 7/8. The return test uses powers below the chain length.</p>
+<label for="shared">Matching powers <i>d</i><output id="sharedVal" for="shared"></output></label>
+<input type="range" id="shared" min="1" max="12" value="4">
+<label for="slots">Chain length <i>n</i><output id="slotsVal" for="slots"></output></label>
+<input type="range" id="slots" min="0" max="16" value="2">
+<div class="controls"><button data-slots="2">4</button><button data-slots="5">32</button><button data-slots="8">256</button><button data-slots="16">65,536</button></div>
+<div id="returnInfo" class="formula"></div>
+</section>
+<section id="replicaControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; Three signed readings</div>
+<h2>All responses are positive</h2>
+<p class="note">This phase law transmits 29/64. The three readings below can still rule out an extension by testing angular differences among arms.</p>
+<div id="coeffs" class="formula"></div>
+<label for="arms">Replica count <i>n</i><output id="armsVal" for="arms"></output></label>
+<input type="range" id="arms" min="5" max="65" value="21">
+<label for="tol">Error in each reading<output id="tolVal" for="tol"></output></label>
+<input type="range" id="tol" min="0" max=".008" step=".0001" value="0">
+<div class="controls"><button data-arms="20">20 arms</button><button data-arms="21">21 arms</button><button data-arms="51">51 arms</button></div>
+</section>
+</aside>
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 46</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+let mode="bounds";
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,3),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,fmt(x))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="color:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+function drawSeries(X,Y,values,selected,color){
+  const curve=values.map((y,i)=>[X(i/(values.length-1)),Y(y)]);
+  const points=values.length<20?curve.map(([x,y])=>dot(x,y,color,3.3)).join(""):"";
+  return path(curve,color)+points+dot(...curve[selected],color,6);
+}
+function reference(X,Y,value){
+  return line(X(0),Y(value),X(1),Y(value),ink,1.5,"5 4");
+}
+function bounds(){
+  const d=num("d"), a=num("minimum"), err=num("err");
+  const upper=j=>(1+j*(5/8+err))/(j+1);
+  const high=upper(d), low=a/high, outside=low/high;
+  const ok=low>=.5;
+  set("dVal",d); set("errVal",fmt(err));
+  set("localInfo","On each measured prime, coherence loss lies between "+fmt(1-high)+" and "+fmt(1-low)+". The local return bounds the loss from below. The product bounds it from above.");
+  const title=!a?"Only a lower bound on loss":ok?"Every prime clears one half":"Half transmission remains undecided";
+  const details=!a?
+   "The finite local data allow zero transmission at a measured prime. Even requiring a nonzero field leaves arbitrarily small positive values possible.":
+    ok?"Each local lower bound is at least ½. Under prime independence, compatible extensions to all replica counts follow for these phase averages.":
+    "The current bounds leave smaller transmissions possible. A local law below half can still extend. More readings or a tighter calibration may decide this test.";
+  show("Pages 9–10   /   Transmission before rescaling",title,
+       "The first two values bound transmission at each measured prime. The third gives the minimum transmission that the data guarantee at each other prime.",
+       [["Measured lower",low],["Measured upper",high],["Other primes, lower",outside]],
+       [["Local upper bound",rust],["Lower from product",teal],["Half threshold",ink]],details);
+  plot(0,1,[0,.25,.5,.75,1],[1,3,5,7,9,11,13,15].map(x=>[(x-1)/14,x]),
+       "Transmission bounds on each measured prime. "+title+".",
+       "Highest measured exponent d",(X,Y)=>{
+    const highs=seq(15,i=>upper(i+1)), lows=highs.map(u=>a/u);
+    const area=highs.map((u,i)=>[X(i/14),Y(u)]).concat(lows.map((l,i)=>[X(i/14),Y(l)]).reverse());
+    const fill='<polygon fill="#e7f4f1" points="'+area.map(x=>x.join(",")).join(" ")+'"/>';
+    return fill+reference(X,Y,.5)+line(X((d-1)/14),Y(0),X((d-1)/14),Y(1),ink,1,"2 4")+
+     drawSeries(X,Y,highs,d-1,rust)+drawSeries(X,Y,lows,d-1,teal);
+  });
+}
+function pair(){
+  const d=num("shared"), j=num("slots"), n=2**j;
+  const size=2**Math.ceil(Math.log2(4*d*(d+1)));
+  set("sharedVal",d); set("slotsVal",n.toLocaleString("en-US"));
+  byId("slots").setAttribute("aria-valuetext",n+" slots");
+  const first=seq(17,i=>3/8*(1-1/2**i));
+  const second=seq(17,i=>{
+    const N=2**i;
+    let correction=0;
+    for(let k=1;k<Math.min(N,size);k++){
+      const c=k<=d?1:1-k/size;
+      correction+=(N-k)*c*c;
+    }
+    return 7/8*(1-1/N)-correction/(N*N);
+  });
+  const same=n<=d+1;
+  const title=same?"The two readings still agree":"The losses begin to separate";
+  set("returnInfo","The first differing power is "+(d+1)+". The second law reaches its constant tail at exponent "+size+". Both operations transmit a nonzero field.");
+  show("Pages 5 and 11   /   Finite return probabilities",title,
+       "Detected loss is one minus the probability of returning to the original state. Doubling the chain length can only increase this lower bound.",
+       [["First detected loss",first[j]],["Second detected loss",second[j]],["Difference",second[j]-first[j]]],
+       [["First preparation",teal],["Second preparation",rust]],
+       same?"The two curves overlap while every power tested is shared. The true losses differ by ½. Increase the chain length to reveal the difference.":
+       "As the chain grows the two readings tend to 3/8 and 7/8. The difference approaches ½. By matching more initial powers one can delay the separation as long as desired.");
+  plot(0,1,[0,.25,.5,.75,1],[0,4,8,12,16].map(i=>[i/16,2**i]),
+       "Two increasing lower bounds on loss tend to three eighths and seven eighths.",
+       "Chain length n  ·  logarithmic scale",(X,Y)=>{
+     const x=X(j/16);
+     return line(x,Y(0),x,Y(1),ink,1,"3 4")+
+         drawSeries(X,Y,second,j,rust)+drawSeries(X,Y,first,j,teal)+
+         (same?'<circle cx="'+x+'" cy="'+Y(first[j])+'" r="8" fill="none" stroke="'+rust+'" stroke-width="2"/>':"");
+  });
+}
+function replica(){
+  const n=num("arms"), err=num("tol"), b=29/64, c=[1,5/16], m=[1];
+  for(let k=1;k<=4;k++){
+     c.push(5/8*c[k]-c[k-1]);
+     m.push(b+(1-b)*(1-k/256)*c[k]);
+  }
+  byId("coeffs").innerHTML=[1,3,4].map(k=>'<div class="outputline"><span>Exponent '+k+'</span><span class="fig">'+fmt(m[k])+'</span></div>').join("");
+  set("armsVal",n);set("tolVal",fmt(err));
+  const g=63/40*(m[1]-m[3])-9/8*(1-m[4]), low=g-171/40*err;
+  const bound=l=>2*Math.floor(l*l/4)/(l*(l-1));
+  const ceiling=bound(n), fail=low>ceiling;
+  const title=fail?"No extension to "+n+" arms":"This test is inconclusive";
+  show("Pages 17–18   /   Triangle-free phase differences",title,
+       "The score bounds from below the chance that two phases are more than 45° and less than 90° apart. Among three phases, at least one pair must fall outside that range.",
+       [["Score lower bound",low],["Replica ceiling",ceiling],["Excess",low-ceiling]],
+       [["Minimum score",teal],["Ceiling for n arms",rust]],
+       fail?"The score remains above the replica ceiling after allowing for error. All single-power responses are positive, yet these three readings together rule out this replica count.":
+       "A score at or below the ceiling does not prove an extension exists. With exact readings this test first rules out 21 arms. Try a smaller error or more replicas.");
+  plot(.48,.64,[.48,.52,.56,.60,.64],[5,15,25,35,45,55,65].map(x=>[(x-5)/60,x]),
+       "The replica ceiling decreases towards half. "+title+".",
+       "Replica count n",(X,Y)=>{
+    const x=X((n-5)/60);
+    return line(x,Y(.48),x,Y(.64),ink,1,"3 4")+
+       drawSeries(X,Y,seq(61,i=>bound(i+5)),n-5,rust)+line(X(0),Y(low),X(1),Y(low),teal,2.5)+dot(x,Y(low),teal,5);
+  });
+}
+const views={bounds,pair,replica};
+function refresh(){views[mode]();}
+for(const key in views){
+  byId(key).onclick=()=>{
+    mode=key;
+    for(const name in views){
+      byId(name).setAttribute("aria-pressed",String(mode===name));
+      byId(name+"Controls").hidden=mode!==name;
+    }
+    refresh();
+  };
+}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",refresh));
+for(const name of ["slots","arms"]){
+ document.querySelectorAll("[data-"+name+"]").forEach(el=>el.onclick=()=>{
+  byId(name).value=el.dataset[name];
+  refresh();
+ });
+}
+byId("exact").onclick=()=>{
+  byId("d").value=2; byId("err").value=0; byId("minimum").value="0.390625"; refresh();
+};
+byId("noisy").onclick=()=>{
+  byId("d").value=2; byId("err").value=.01; byId("minimum").value="0.38"; refresh();
+};
+byId("off").onclick=()=>{byId("minimum").value="0"; refresh();};
+refresh();
+</script>
+</body>
+</html>

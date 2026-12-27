@@ -89,6 +89,8 @@ The forty-fourth note, [Locality and compatible preparations](compatibility/atg-
 
 The forty-fifth note, [The arithmetic cost of field attenuation](amplitude/atg-amplitude.pdf), gives an exact local comparison at three transmitting one quarter of the calibrated field. With separate prime sites, testing all product inputs forces independent relative phases. A uniform one-bit operator height bound would guarantee at least half for a nonzero response with no discontinuous remainder. The [offline experiment](amplitude/amplitude.html) and [calculator and checks](amplitude/README.md) compare mean responses, entry heights and replica tests.
 
+The forty-sixth note, [Measuring coherence loss at each prime](coherence/atg-coherence.pdf), recovers the loss as a limit of return measurements using one fixed probe. It gives sharp bounds from finitely many powers and shows when a calibrated total amplitude can certify every prime. Three positive readings can also exclude 21 replicas. The [offline experiment](coherence/coherence.html) and [calculator and checks](coherence/README.md) test both conclusions and the effect of measurement error.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
