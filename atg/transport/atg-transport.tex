@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Rational transport and real continuity},pdfsubject={Which arithmetic profiles admit continuous transport?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}RATIONAL TRANSPORT \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Rational transport and real continuity}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Qh}{\widehat{\Z}}
+\newcommand{\cut}{\mathcal W}
+\newcommand{\AQ}{\mathcal Q}
+\newcommand{\lab}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Lu}{\mathcal U}
+\newcommand{\GG}{\Gamma_{\!s}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ddt}{\Delta^{it}}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\W}{\mathsf W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\alg}{\mathcal R}
+\newcommand{\Nt}{\mathcal N}
+\newcommand{\Ht}{\mathsf H}
+\newcommand{\U}{\mathsf U}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\G}{G}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\dml}{\mathcal D}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Proj}{P_{\rm c}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\UA}{\mathsf A}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Kt}{\mathcal K_{\rm c}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+\heading{01}{Rational transport and real continuity}{NOTE 39 \quad / \quad ADELIC ATG}
+When a positive rational \(r\) approaches one, must multiplication of the labels of a normalized arrow profile by \(r\) move that profile only a little? This question separates the real geometry of the modular frequency from the arithmetic geometry of its label.
+
+\panel{\topic{Answer}ATG asymptotic tensor comparison alone does not force strong continuity. On the height windows of Note 38, the exact rational translate of a unit packet becomes asymptotically orthogonal to it as distinct rationals approach one. There is also a family of packets on which the exact same label permutations give continuous translations in the limit.}
+
+\subh{Three experiments with the same clock}
+Use the coordinate \(x(q)=\log_2 q\). In each row, a unit profile has limiting frequency measure \(|f(x)|^2\,dx\). First take the packet limit at a fixed ratio \(r\), then take \(r_j=(9j+3)/(9j+2)\to1\). The last column is the limiting norm of the difference from the original vector.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+Preparation & Transport near one & Distance\\
+\midrule
+Reduced fractions of bounded height & Vanishing overlap & \(\sqrt2\)\\
+Broad boxes of prime exponents & Real translation & \(0\)\\
+The same boxes with sign \((-1)^{v_3(q)}\) & Reversed sign & \(2\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The sign in the last row is a reversible operation at one prime. Every tensor power has height zero, uses one direct copy and has both ATG errors zero. The sign also comes from a state-preserving automorphism of the original finite corner. There is a version using only nonnegative amplitudes and a local bit.
+
+\subh{A constructive result}
+For a given rational transport we exhibit a projection onto its largest real-continuous subspace. Finite sums of rational translations with dyadic weights recover this projection in two strong limits. The construction makes the continuous part accessible even when it is not the whole representation.
+
+{\small\color{teal}Pages 2--7 study the original height windows. Pages 8--13 construct and distinguish the limits. Pages 14--18 identify the continuous part and its arithmetic cost. Pages 19--22 return to modular locality, experiments and open questions.}
+
+\newpage
+\heading{02}{What is being transported?}{THE NORMALIZED ARROWS AND THE TOPOLOGY}
+Put \(G=\Q_{>0}^{\times}\), \(x(q)=\log_2q\), and \(\htn(a/b)=\max(a,b)\) for coprime positive integers \(a,b\). Thus the logarithmic height is \(\log\htn(q)\). The coordinate of Note 38 was \(k=(\log 2)x/(2\pi)\). Rescaling the frequency variable to \(x\) simplifies the arithmetic and leaves modular time unchanged.
+
+In the ATG corner \(R=e(L^\infty(\A)\rtimes\Q^\times)e\) of Note 19, let \(w_q=eU_q e\), \(\mu_q=\psi(w_q^*w_q)>0\). In the GNS space the vectors
+\[
+       e_q=\mu_q^{-1/2}w_q\Om_\psi,\qquad q\in G,
+\]
+are orthonormal. Indeed the state kills every nonidentity label. Their closed span is \(\ell^2(G)\), with \(e_1=\Om_\psi\). The ordered weights satisfy \(\mu_{1/q}=\mu_q/q\). The modular group, conjugation and exact rational transport on this span are
+\[
+ \begin{aligned}
+    D_t e_q&=q^{-it}e_q,& J e_q&=e_{1/q}\quad\text{antilinearly},\\
+    S_r e_q&=e_{rq},& D_t S_r D_{-t}&=r^{-it}S_r .
+ \end{aligned}                                                     \tag{1}
+\]
+The \(S_r\) are unitary permutations of normalized coefficients. They need not fix the vacuum. Multiplying by \(w_r\) in the algebra can truncate a source. It is a different operation.
+
+\subh{The target property}
+On a limiting space carrying rational unitaries \(U_r\), continuity means
+\[
+     \lim_{\substack{r\in G\\x(r)\to0}}\norm{U_r\xi-\xi}=0
+                       \quad\text{for every fixed }\xi .           \tag{2}
+\]
+On the original \(\ell^2(G)\) even \(e_2\) moves by \(\sqrt2\) for every \(r\ne1\). The main issue is what happens after forming macroscopic packets on growing sets of labels.
+
+\panel{There are two possible operations. One can translate a limiting profile by \(V_s f(x)=f(x-s)\), or first apply \(S_r\) on the finite support and then pass to the limit. The central calculation checks whether these procedures agree for \(s=x(r)\).}
+
+\newpage
+\heading{03}{What ATG can require}{FIXED TENSORS, CHANGING WINDOWS AND EXACT LOCAL MAPS}
+Use the original asymptotic preorder [A, Definition 5.1] on fixed dyadic tensors in specified bases with at least two sites. For every \(c\in\Z_{>0}\) and every \(\epsilon>0\), all sufficiently large powers must admit
+\[
+     X^{\otimes n}=P_n+G_n+L_n,\quad
+     (G_n)_i\in 2^{cn}\Z,\quad |(L_n)_i|\le 2^{-cn}.
+\]
+Here \(P_n\) is obtained from at most \(2^{\epsilon n}\) direct copies of \(Y^{\otimes n}\) using one dyadic linear map per specified tensor site. Their entry heights are \(O(n)\). Height \(h\) allows denominators dividing \(2^h\) and absolute values at most \(2^h\).
+
+\subh{An exact invariance}
+If \(C\) is a signed permutation at one site, \(X=(C\otimes I)Y\) is mutually comparable with \(Y\) through \(C^{\otimes n}\) and its inverse. Both have height zero. The conclusion holds for every input and any additional sites. Complex amplitudes may be stored as real and imaginary parts. The same sign acts on both.
+
+Rationals have finitely supported prime-exponent coordinates \(q=\prod_p p^{v_p(q)}\). In these coordinates \(S_r\) adds \(v_p(r)\) at each prime. For a finite list of vectors, ratios and words, pad each exponent interval to contain every visited value. Cyclic translations on these larger intervals agree exactly on the tested paths and are local permutations. Unused primes are trivial. No finite interval realizes all translations faithfully at once.
+
+\panel{\topic{Fixed two-state witness}Store the parity of \(v_3(q)\) at the site for three by splitting \(v_3(q)=2j+b\), \(b\in\{0,1\}\). The single fixed matrix
+\(\operatorname{diag}(1,-1)\) on that bit gives the sign of page 1 at every window and every power. All other coordinates can be left unchanged.}
+
+The preorder compares fixed tensors. It does not prescribe a topology on their labels, the sequence of measurement windows, or a limiting Hilbert space. We use exact comparisons on every finite register, with the same local sign at every scale. The numerical cost of a rational dilation on the ad\`eles, \(\log\htn(r)\), is separate from the entry height of a permutation of its normalized labels.
+
+\newpage
+\heading{04}{The height packets of Note 38}{A CONTINUOUS MODULAR PROFILE}
+Let \(m_L\) count the reduced fractions \(1<q\) with \(\htn(q)\le L\). Write \(w(q)=\max(q,q^{-1})\). For \(f\in C_c(\R)\) set
+\[
+  (A_L f)(q)=\one_{\htn(q)\le L}
+                 \sqrt{\frac{w(q)}{m_L\log 2}}\ f(x(q)) .          \tag{3}
+\]
+On \(q>1\) this is exactly the profile normalization of Note 38 in the variable \(x\), after the unitary change of measure. Reflect through \(q\mapsto1/q\) on the other half. The single coefficient at one may be dropped at a norm cost \(O_f(L^{-1})\).
+
+\subh{Lemma 1. The norm limit}
+\[
+       m_L\sim\frac{L^2}{2\zeta(2)},\qquad
+       \ip{A_L f}{A_L g}\longrightarrow\int_\R\overline f g\,dx .
+\]
+Indeed primitive pairs \((a/L,b/L)\) have asymptotic density \(1/\zeta(2)\) in the unit square. Insert the M\"obius sum for \(\gcd(a,b)=1\). Each fixed divisor \(d\) gives an ordinary Riemann sum with factor \(d^{-2}\) and the remainder is bounded by a constant times \(\sum_{d>D}d^{-2}\). Restrict to the lower triangle for the count. On that triangle the ratio \(u/v\) of the coordinates has probability law \(dq/q^2\), by substituting \(v=u/q\). The extra factor \(q/\log 2\) gives \(dx\). Inversion accounts for the other triangle. Compact log support makes the weighted tests bounded. \markend
+
+\subh{What passes to the limit immediately}
+The following identities are exact, with \(J_0 f(x)=\overline{f(-x)}\),
+\[
+        D_t A_L f=A_L(2^{-itx}f),\qquad J A_L f=A_L J_0 f.
+\]
+Thus the limiting modular frequency is continuous. The untwisted inner products here involve no multiplication of the rational labels.
+
+\panel{\topic{The missing test}For the exact shift to agree with the real one on these profiles we would need
+\[
+       \norm{S_r A_L f-A_L V_{x(r)}f}\longrightarrow0
+\]
+for fixed \(r\). At the next step the height cutoff enters twice, once on the input and once on its translate.}
+
+\newpage
+\heading{05}{Why nearby rational shifts lose overlap}{AN ESTIMATE UNIFORM IN THE HEIGHT CUTOFF}
+\topic{Theorem 2}For \(r=A/B\) in lowest terms and \(f,g\in C_c(\R)\),
+\[
+ \big|\ip{A_L g}{S_r A_L f}\big|
+       \le C_{f,g}\frac{\tau_0(AB)}{\max(A,B)}\qquad(L\ge2),       \tag{4}
+\]
+where \(\tau_0\) counts positive divisors. In particular, along any \(L_j\to\infty\) and any \(r_j\ne1\) tending to one,
+\[
+     \norm{S_{r_j}A_{L_j}f-A_{L_j}f}^2\longrightarrow2\norm f_2^2 .
+\]
+The same limit holds with the second term replaced by \(A_{L_j}V_{x(r_j)}f\).
+
+\subh{Proof by counting the surviving labels}
+For a reduced \(q=a/b\) contributing to the overlap, write
+\[
+      d=\gcd(Aa,Bb)=\gcd(A,b)\gcd(B,a)=d_A d_B .
+\]
+This factorization uses coprimality of each input pair. For a fixed divisor \(d\mid AB\) the factors \(d_A\mid A,d_B\mid B\) are uniquely determined. The two height bounds imply
+\[
+  d_B\mid a,\quad a\le L\min(1,d/A),\qquad
+  d_A\mid b,\quad b\le L\min(1,d/B).
+\]
+Discarding the other coprimality conditions only increases the count. There are at most
+\[
+      L^2\frac{\min(1,d/A)\min(1,d/B)}{d}
+           \le \frac{L^2}{\max(A,B)}
+\]
+pairs for this divisor. Each contribution to the scalar product is \(O_{f,g}(L^{-2})\) by compact support and Lemma 1. Summing proves (4).
+
+The elementary bound \(\tau_0(N)\le C_\epsilon N^\epsilon\) follows by bounding \(e+1\) by \(p^{\epsilon e}\) for every sufficiently large prime and absorbing the finitely many other suprema. Use \(\epsilon<1/2\). Bounded height gives only finitely many ratios, so \(\htn(r_j)\to\infty\). Expanding the squared norm proves the first limit. The second follows by uniform continuity of \(f\) on a common compact support and Lemma 1. \markend
+
+\panel{The estimate also works for arbitrary bounded packet phases and any supports of height at most \(L\) with coefficients \(O(1/L)\). Smoothing the edge while keeping that amplitude bound does not repair continuity.}
+
+\newpage
+\heading{06}{The exact survival factor}{TAKING THE HEIGHT LIMIT AT A FIXED RATIO}
+For \(r=A/B,\ q=a/b\), define
+\[
+      \gamma_r(q)=\frac{\max(Aq,B)}{\max(q,1)},\qquad
+      d=\gcd(A,b)\gcd(B,a).
+\]
+Then \(\htn(rq)=\htn(q)\gamma_r(q)/d\) and
+\(\sqrt{w(rq)/w(q)}=\gamma_r(q)/\sqrt{AB}\).
+The random variable \(d\) in the formula below has the distribution of this cancellation factor for a uniform primitive residue pair modulo \(AB\).
+
+\subh{Proposition 3. Overlap kernel}
+With \(s=x(r)\) and inner products linear in the second variable,
+\[
+\begin{aligned}
+ \lim_L\ip{A_L g}{S_r A_L f}
+   &=\int_{\R}\overline{g(x+s)}f(x)\,c_r(2^x)\dd x,\\
+ c_r(q)&=\frac1{\sqrt{AB}}\E\!\left[\min\left(\gamma_r(q),
+                              \frac{d^2}{\gamma_r(q)}\right)\right].
+\end{aligned}                                                       \tag{5}
+\]
+\topic{Proof}For a fixed reduced residue pair the same M\"obius argument as on page 4 leaves only divisors coprime to \(AB\). Each allowed class has the same limiting density, independent of position in the square. Along the ray \(a/b=q\), use \(\rho=\max(a,b)/L\). The conditional radial law has density \(2\rho\) on \([0,1]\) by scaling of area. For the second height cutoff we need \(\rho\le d/\gamma_r(q)\). Its surviving fraction is \(\min(1,d/\gamma_r(q))^2\). Multiply by the ratio of amplitudes and average. The integration boundaries have area zero. \markend
+
+\subh{A product calculation}
+For \(p^e\Vert AB\) take \(j=v_p(d)\). The Chinese remainder theorem gives independent components, with
+\[
+    \Pr(j\ge i)=\frac{p^{1-i}}{p+1}\quad(1\le i\le e).
+\]
+Indeed one specified coordinate is divisible by \(p^i\) and the other is a unit, conditioned on primitivity. Thus \(\E p^j=1+e(p-1)/(p+1)\). Since \(\min(\gamma,d^2/\gamma)\le d\),
+\[
+      c_r(q)\le\prod_{p^e\Vert AB}
+              \frac{1+e(p-1)/(p+1)}{p^{e/2}} .
+\]
+For \(q,rq>1\), \(\gamma_r=A\) and \(c_r\) is constant on that region. For example at \(r=2\) it is \(1/\sqrt2\).
+
+\newpage
+\heading{07}{The space generated by exact translates}{NO CONTINUOUS VECTORS FOR THE HEIGHT EXPERIMENT}
+To ask about continuity on a limiting representation, we must keep all rational translates. Otherwise \(S_r\) need not even descend to the chosen profile space.
+
+\subh{Construction without choosing a subsequence}
+Take finite linear combinations of sequences \(S_u A_L f\) for fixed \(u\in G\) and \(f\in C_c(\R)\). Use the limit of the finite inner products, quotient by null sequences and complete. Every required limit exists by (5), since
+\[
+        \ip{S_u A_L g}{S_v A_L f}=\ip{A_L g}{S_{v/u} A_L f}.
+\]
+Positivity follows by taking limits of squared norms. Denote the result by \(\K_{\rm ht}\). Left multiplication \(u\mapsto ru\) induces unitaries \(U_r\). They obey the group law exactly. The operators \(D_t\) of (1) induce a strongly continuous modular action there by page 4, covariance and density.
+
+\subh{Corollary 4. No continuous summand}
+For every \(\xi,\eta\in\K_{\rm ht}\),
+\[
+           \ip{\eta}{U_r\xi}\longrightarrow0
+                 \quad\text{as }\htn(r)\to\infty .                 \tag{6}
+\]
+For generating vectors this is (4) applied to \(rv/u\), whose height escapes every bound when that of \(r\) does. Extend by linearity and uniform approximation using the unitary norm bound. Along distinct ratios tending to one, (6) forces
+\(\norm{U_r\xi-\xi}^2\to2\norm\xi^2\). Only zero can satisfy (2). \markend
+
+\subh{How the translation of Note 38 survives}
+Let \(I_{\rm ht}\) be the isometric embedding \(f\mapsto[A_L f]\). The compression \(I_{\rm ht}^*U_r I_{\rm ht}\) acts by a weighted shift with weight (5). In particular \(r=2\) gives a factor \(1/\sqrt2\) on inputs supported in \(x>0\). This compression cannot be the unitary translation \(V_1\).
+
+\panel{Note 38 built a local net by translating functions in the limiting \(L^2(\R)\). Its modular proof still applies. The calculation here rules out interpreting that translation as the action of the unmodified rational permutation on those height packets, even after adjoining all their translates.}
+
+\newpage
+\heading{08}{Another preparation of the same profiles}{PRIME EXPONENTS WITH GROWING RANGE}
+Write a rational as \(q=2^j\prod_{p\ {\rm odd}}p^{\nu_p}\), with integer exponents of finite support. The role of two is to tile the real logarithmic line by intervals of length one. For \(m\ge3\), take
+\[
+\begin{aligned}
+  S_m^{\rm odd}&=\{p:3\le p\le m,\ p\text{ prime}\},&
+  R_m&=4^{\ceil{\log_4(m^2)}},\\
+  E_m&=\{-R_m/2,\ldots,-1,1,\ldots,R_m/2\},&
+  B_m&=E_m^{\,S_m^{\rm odd}},\quad b_m=|B_m|.
+\end{aligned}
+\]
+Regard a vector in \(B_m\) as zero off its indexing set of odd primes. The box is invariant under negation and \(b_m^{-1/2}\) is dyadic. Omitting zero in each active coordinate gives both features simultaneously. Let \(\alpha(\nu)=\sum_{p\ {\rm odd}}\nu_p\log_2p\).
+
+\panel{For \(f\in C_c(\R)\) use
+\[
+       (B_m^\natural f)(q)=b_m^{-1/2}\one_{\nu(q)\in B_m}\,
+                       f(j+\alpha(\nu(q))).
+\]
+Only finitely many \(j\)'s contribute for each \(\nu\). No weight depends on the value of \(f\).}
+
+\subh{Lemma 5. The norm limit is unchanged}
+The law of \(\alpha(\nu)\bmod1\) under uniform sampling in \(B_m\) tends to Haar measure on the circle. For any nonzero integer \(l\), its Fourier coefficient factors over the primes. Its absolute value is at most
+\[
+       \left|\frac1{R_m}\sum_{a\in E_m}
+                   e^{2\pi i l a\log_2 3}\right|\longrightarrow0,
+\]
+by the geometric series and irrationality of \(\log_2 3\). Approximation by trigonometric polynomials proves the assertion.
+
+Periodize \(\overline{g}f\) by summing its integer translates. Its integral over a period is the original integral over \(\R\). Averaging this continuous periodic function over the box gives
+\(\ip{B_m^\natural g}{B_m^\natural f}\to\ip{g}{f}_{L^2(dx)}\). The proof also works for bounded compactly supported tests with finitely many jumps by approximation at the jump points. \markend
+
+\newpage
+\heading{09}{Exact shifts now induce real translations}{A BOUNDARY ESTIMATE IN THE EXPONENT COORDINATES}
+\topic{Theorem 6}For fixed \(r\in G\), let \(s=x(r)\) and \(\beta=(v_p(r))_{p\ {\rm odd}}\). Then
+\[
+ \boxed{\quad
+ \norm{S_r B_m^\natural f-B_m^\natural V_s f}\longrightarrow0 .
+ \quad}                                                            \tag{7}
+\]
+Moreover \(D_t B_m^\natural f=B_m^\natural(2^{-itx}f)\) and \(J B_m^\natural f=B_m^\natural J_0 f\) exactly. Thus the entire one-particle transport in this limit is the strongly continuous regular translation group on \(L^2(\R,dx)\).
+
+\subh{Proof}
+Once \(m\) contains the odd primes of \(r\), both terms have the same profile \(f(x(q)-s)\) on their common support. Only the symmetric difference of \(B_m+\beta\) and \(B_m\) remains. Write \(C_f=\sup_{u\in\R}\sum_{j\in\Z}|f(j+u)|^2<\infty\). The difference satisfies
+\[
+  \norm{S_r B_m^\natural f-B_m^\natural V_s f}^2
+   \le C_f \frac{|(B_m+\beta)\mathbin{\triangle} B_m|}{b_m}
+   \le \frac{4C_f}{R_m}\sum_{p\ {\rm odd}}|v_p(r)|.
+\]
+The last bound uses two intervals per coordinate, each losing at most twice the absolute shift in its symmetric difference. A union bound gives the product estimate. Conjugation uses symmetry of the box. Lemma 5 identifies the completed space, and (7) identifies the action first on a dense set. The translations are strongly continuous there by dominated convergence, then on all \(L^2\) by unitarity. \markend
+
+\subh{Order of limits matters}
+For the unit profile \(f=\one_{[0,1)}\), each \(\nu\) has exactly one integer \(j\) in the band. The limiting overlap is
+\[
+        \ip{f}{V_s f}=(1-|s|)_+ .
+\]
+At fixed \(m\), an odd prime outside the box acting with nonzero valuation gives exactly zero overlap. For example use \(r=p/(p-1)\) with \(p>m\) an odd prime. This also disproves uniform control over all rational shifts close to one before the limit.
+
+\panel{The statement in (2) concerns a fixed vector of the limiting representation. Interchanging the cutoff and the choice of a near-identity ratio would ask for a stronger property.}
+
+\newpage
+\heading{10}{Back to the arithmetic state}{A JOINT LIMIT OF OBSERVABLES ON THE ORIGINAL REPLICAS}
+For \(f\in C_c([0,\infty))\) use \(b(q)=(B_m^\natural f)(q)\) only on \(q>1\). In the finite corner form
+\[
+      Y_m(f)=\sum_{q>1}
+       \frac{b(q) w_q+\overline{b(q)}w_q^*}{\sqrt{\mu_q}} .
+\]
+The vector \(Y_m(f)\Om_\psi\) has coefficients \(b(q)\) at \(q\) and \(q^{-1/2}\overline{b(q)}\) at \(1/q\). By Lemma 5,
+\[
+ \psi(Y_m(f)Y_m(g))\longrightarrow
+ \int_0^\infty(\overline f g+2^{-x}f\overline g)\dd x .
+\]
+Thus we recover the same real graph \(F(-x)=2^{-x/2}\overline{F(x)}\) for \(x>0\) as in Note 38. The two normalizations of frequency differ by a constant change of measure.
+
+\subh{The joint schedule}
+If \(|x(q)|\le C\), the chosen exponent box gives
+\[
+       \log\htn(q)\le C\log 2+2\sum_{p\ {\rm odd}}|\nu_p|\log p
+                          =O_C(m^3\log m).
+\]
+For large \(n\) use \(m=\max(3,\floor{(\log\log n)^{1/4}})\). The largest naive height \(H_n\) in any fixed test list is \((\log n)^{o(1)}\). With \(\ell_j=\lcm(1,\dots,j)\), the source estimate [38, p.~4] gives
+\(\mu_{a/b}\ge(\log 2)/(Z b\ell_{2a})\)
+for \(q=a/b>1\), where \(Z\) normalizes the state. There are \(O(H_n^2)\) terms. Using \(\ell_{2a}\le(2a)!\) gives \(\norm{Y_m(f)}\le n^{o(1)}\).
+
+\subh{Fluctuations}
+For \(W_n(f)=(e^{iY_m(f)/\sqrt n})^{\otimes n}\) the product-state expectation of an ordered word is the \(n\)-th power of the one-copy expectation. The linear term vanishes. The quadratic term uses exactly the ordered covariance above. After multiplication by \(n\) the remainder is \(O(n^{-1/2+o(1)})\) by absolute Taylor bounds. This proves the same Weyl limit as [38, Eq.~(4)], including at fixed modular times.
+
+The finite coefficient permutations act on the complex one-particle span. They need not map each self-adjoint test vector to another such vector. No finite algebra automorphism implementing \(S_r\) is used.
+
+\newpage
+\heading{11}{A zero-height change reverses the answer}{THE FIXED SIGN AT THREE}
+Use the character \(\chi(q)=(-1)^{v_3(q)}\) and put \(C e_q=\chi(q)e_q\). This unitary is self-adjoint and commutes with \(D_t\) and \(J\). It satisfies
+\[
+            S_r C=\chi(r) C S_r .
+\]
+The packets \(C B_m^\natural f\) therefore have identical untransported inner products, modular action and real graph. Under the identification \(f\mapsto[C B_m^\natural f]\), their exact limiting transport is
+\[
+            U_r^\chi f=\chi(r)V_{x(r)}f.                            \tag{8}
+\]
+
+\subh{A state-preserving operation on the actual corner}
+On the finite integral ad\`ele coordinate let \(c(y)=(-1)^{v_3(y_3)}\), defining it as one on the null set \(y_3=0\). This bounded diagonal unitary commutes with the trace density. It fixes position functions by conjugation and preserves both the trace and \(\psi\). The ratio \(c(qy)/c(y)\) is \(\chi(q)\), so
+\[
+       \Ad c(w_q)=\chi(q)w_q.
+\]
+All untransported joint moments, including their modular translates, agree at every finite stage. On the normalized coefficient registers this operation is precisely the one-site sign of page 3. Its tensor powers and inverses have entry height zero and both errors zero. In particular \(f=\one_{[0,1)}\) gives unit packets with entries exactly \(0\) or \(b_m^{-1/2}\) before the sign. These are dyadic tensors at every cutoff. No rounding of the test or its norm is needed.
+
+\subh{Test at ratios approaching one}
+For \(r_j=(9j+3)/(9j+2)\), \(v_3(r_j)=1\). Plain translations approach the identity strongly. In (8) they approach minus the identity. Hence for any unit \(f\),
+\[
+    \lim_j\norm{V_{x(r_j)}f-f}=0,\qquad
+    \lim_j\norm{U_{r_j}^\chi f-f}=2 .
+\]
+The same two limits hold for the packet norms with the inner limit \(m\to\infty\) taken first.
+
+\panel{\topic{What is held fixed}We keep the marked permutation \(e_q\mapsto e_{rq}\) when we change the preparation. Conjugating the transport together with the packets would preserve continuity by definition. Demanding that all comparisons intertwine this specified transport is a new requirement on the compared structure.}
+
+\newpage
+\heading{12}{A comparison using only permutations}{KEEPING A LOCAL BIT AT THREE}
+One might insist that the amplitudes used to compare profiles be nonnegative. Here is a version of the obstruction preserving that cone. Use two channels in the normalized coefficient register, with the channel bit stored at the same site as the valuation parity at three. The unmodified transport on this register is \(S_r\otimes I\).
+
+\subh{A reversible local operation}
+Let \(a(q)=v_3(q)\bmod 2\), and let \(X\) exchange the two bit values. At the prime three apply the fixed permutation
+\[
+           C_+ e_{q,b}=e_{q,\,b\oplus a(q)} .
+\]
+Its matrix on the parity and bit is a four-by-four permutation, equal to its inverse. On every finite register it satisfies
+\[
+        (S_r\otimes I) C_+
+            =C_+(S_r\otimes X^{a(r)}) .
+\]
+Both directions have entry height zero on every tensor power. This is a local comparison with the indicated site assignment. If the channel bit belongs to a different ATG site, this controlled operation need not be local.
+
+\subh{Nonnegative profiles}
+Start with \(B_m^\natural f\otimes e_0\), \(f\ge0\) a unit profile. Before the permutation the limit carries \(V_{x(r)}\otimes I\) on the two channels. In the new coordinates the limit carries \(V_{x(r)}\otimes X^{a(r)}\). On \(r_j\) of page 11 the two channel values are orthogonal. The difference has limiting norm \(\sqrt2\), even though the scalar magnitudes at each rational label, summed in quadrature over the two channels, agree.
+
+One may realize the two independent fluctuation channels by taking two copies of the experiment of page 10. Routing each test coefficient to its selected copy preserves the quadratic covariance because distinct labels and centered independent copies are orthogonal. The same Taylor estimate applies. This routing is a comparison of test arrays. It need not be an automorphism of the two-copy factor.
+
+\panel{\topic{A single-channel variant}Retain only even \(v_3\) in the original box. The surviving mass tends to one half by equidistribution on the even progression, using irrationality of \(2\log_2 3\). After normalization, odd shifts of \(v_3\) have zero overlap. The parity filter is a height-zero projection, with no claim of reversibility.}
+
+\newpage
+\heading{13}{What continuity costs at every prime}{A NECESSARY CONDITION ON THE PROBABILITY DISTRIBUTIONS}
+Let \(\xi_n\) be unit vectors of normalized rational coefficients, possibly with extra channels unchanged by transport. Suppose \(\norm{S_r\xi_n-\xi_n}\to d(r)\) for each fixed \(r\) and \(d(r)\to0\) as \(r\to1\). For a finite prime set \(F\), let \(\pi_n\) be the law of \((v_p(q))_{p\in F}\) under the squared amplitudes.
+
+\subh{Proposition 7. The valuations spread out}
+For every \(h\in\Z^F\),
+\[
+     \TV(\pi_n,\pi_n(\,\cdot-h))\longrightarrow0 .
+\]
+Here total variation is half the sum of absolute differences. Indeed every \(r\) with valuation vector \(h\) shifts the measured law by \(h\). Cauchy--Schwarz applied to the difference of squared magnitudes gives
+\[
+       \TV(\pi_n,\pi_n(\,\cdot-h))\le\norm{S_r\xi_n-\xi_n}.
+\]
+Such \(r\) exist arbitrarily close to one. Put \(C=\prod_{p\in F}p^{h_p}\), \(D=\prod_{p\in F}p\) and take \(r=C u/v\) with \(u,v\equiv1\bmod D\) positive and \(u/v\to1/C\), by rounding \(v/C\) to the progression. First take the upper limit in \(n\), then let \(r\to1\). \markend
+
+For each prime \(p\) the largest single valuation probability tends to zero. It is bounded by the total variation from the unit shift, by telescoping the mass function from both tails. Reduction modulo any fixed integer at finitely many primes therefore gives the uniform joint law by translation invariance on the finite quotient. This last conclusion uses the joint shift assertion.
+
+\subh{Consequence for rational height}
+If \(\xi_n\) is supported on \(\htn(q)\le L_n\), then for every fixed \(b\) the mass of \(|v_p(q)|\ge b\) tends to one. At most \(2L_n^2 p^{-b}\) labels satisfy this bound, by divisibility of numerator or denominator. Hence the mass concentrates on sets of vanishing relative size by taking \(b\) slowly to infinity.
+
+\panel{This explains the failure of ordinary height counting. The condition is necessary. It cannot suffice, since the sign change of page 11 preserves every squared amplitude and changes continuity.}
+
+\newpage
+\heading{14}{A criterion for transporting profiles}{WHAT A COMPARISON PRINCIPLE WOULD HAVE TO CONTROL}
+Consider arbitrary scalar weights \(b_n(q)\) such that
+\[
+       \sum_{q\in G}|b_n(q)|^2\delta_{x(q)}
+                \ \longrightarrow\ dx
+\]
+on compactly supported continuous tests. Set \(I_n f(q)=b_n(q)f(x(q))\). This hypothesis gives the correct frequency law and limiting modular norm. It makes no assertion about transport.
+
+\subh{Proposition 8. Exact agreement with the plain shift}
+For each fixed \(r\), \(\norm{S_r I_n f-I_n V_{x(r)} f}\to0\) for every compact continuous \(f\) if and only if for every compact interval \(K\subset\R\),
+\[
+        \sum_{x(q)\in K}|b_n(rq)-b_n(q)|^2\longrightarrow0 .        \tag{9}
+\]
+Indeed the squared norm is exactly \(\sum_q |f(x(q))|^2|b_n(rq)-b_n(q)|^2\). Bound by the supremum of \(|f|^2\) on its support in one direction. In the other direction choose \(f=1\) on \(K\). \markend
+
+For nonnegative amplitudes this tests a local squared Hellinger distance up to a conventional factor. It compares the two weights at the same rational label after exact relabelling. Weak convergence of the two log-frequency measures cannot test that overlap.
+
+\subh{A useful conditional uniqueness}
+Suppose the limiting scalar space \(L^2(\R,dx)\) is already invariant under the unitaries \(U_r\), with \(D_t\) as on page 4 and covariance (1). Then \(U_r V_{-x(r)}\) commutes with all \(D_t\). The spectral representation has multiplicity one, so this product is multiplication by a unimodular function. If \(U_r\) preserves nonnegative functions, this multiplier must be one. Consequently the plain shift is forced and (2) follows.
+
+\panel{Invariance of the scalar profile space is substantive. Page 7 shows exactly how the height packets lose it. Extra multiplicity permits the permutation on page 12. Condition (9) characterizes the particular plain shift in the given coordinates. Conjugating the shift by a fixed phase multiplier, for example, also gives a continuous group.}
+
+\newpage
+\heading{15}{The largest continuous part}{AN INTRINSIC PROJECTION FOR A GIVEN TRANSPORT}
+Fix \emph{any} unitary representation \(U\) of the discrete group \(G\) on a Hilbert space \(\K\). No continuity in the real topology is assumed. The vectors satisfying (2) form a closed reducing subspace \(\Kt\), by unitarity and commutativity. On it the representation extends uniquely to a strongly continuous group on \(\R\) since \(x(G)\) is dense. For each vector the orbit is uniformly continuous, so extending along Cauchy sequences gives isometries with inverse at the negative parameter.
+
+\subh{Theorem 9. Spectral description}
+Let \(E\) be the joint spectral resolution of the commuting unitaries \(U_p\) at the primes. The character space is \(\widehat G=\prod_p\TT\), with \(\chi(q)=\prod_p\chi(p)^{v_p(q)}\). Set
+\[
+      \mathcal C=\{\chi_\lambda:\lambda\in\R\},\qquad
+      \chi_\lambda(q)=e^{i\lambda x(q)} .
+\]
+The orthogonal projection onto \(\Kt\) is
+\[
+                        \Proj=E(\mathcal C).
+\]
+The map \(\lambda\mapsto\chi_\lambda\) is injective by density. Its image is a countable union of compact sets obtained from the intervals \([-j,j]\). On each such image the inverse is continuous relative to that image. In particular the parameter is Borel measurable there and on the union.
+
+\topic{Proof}On \(E(\mathcal C)\K\), dominated convergence gives (2). On \(\Kt\), Stone's theorem supplies a self-adjoint generator for the extension in the real variable \(x\). Its spectral measure pushes forward to a joint spectral resolution supported on \(\mathcal C\). By uniqueness of the joint spectral resolution this is the restriction of \(E\). \markend
+
+\subh{Compatibility with the clock}
+Under (1), applying \(D_t\) twists the transport by a real character, preserving \(\mathcal C\). Inversion with complex conjugation preserves it as well. Thus \(\Proj\) commutes with \(D_t\) and with the antiunitary \(J\) when \(J U_r J=U_{1/r}\).
+
+\panel{This is canonical once exact transport and its real logarithmic coordinate are specified. The projection can be zero, as on page 7. It can also be the identity, as on page 9. The next page recovers it by explicit arithmetic averages.}
+
+\newpage
+\heading{16}{A dyadic formula for the projection}{TWO STRONG LIMITS IN A SPECIFIED ORDER}
+Use the exponent boxes of page 8. For \(l\ge1\) put \(\varepsilon_l=2^{-l-1}\) and \(r(j,\nu)=2^j\prod_{p\ {\rm odd}}p^{\nu_p}\). Set
+\[
+  Q_{m,l}=\frac{2^l}{b_m}
+      \sum_{\nu\in B_m}\
+      \sum_{|j+\alpha(\nu)|<\varepsilon_l} U_{r(j,\nu)} .
+\]
+There is at most one integer per inner sum. The finite coefficients are dyadic. For fixed \(l\) the sum of coefficients tends to one by equidistribution. We claim
+\[
+             \boxed{\quad\Proj=\underset{l\to\infty}{\rm s\!-\!lim}\
+               \underset{m\to\infty}{\rm s\!-\!lim}\ Q_{m,l}.\quad}   \tag{10}
+\]
+\subh{Proof on a character}
+Choose \(\theta\) with \(\chi(2)=e^{i\theta}\). Put \(\rho_p=\chi(p)e^{-i\theta\log_2p}\) for odd primes. The scalar of the average is the box mean of
+\[
+    \prod_p\rho_p^{\nu_p}\,F_l(\alpha(\nu)),\qquad
+    F_l(y)=2^l\sum_{|j+y|<\varepsilon_l}e^{i\theta(j+y)},
+\]
+where the product uses the active odd primes. For a Fourier mode \(e^{2\pi i h y}\), the mean tends to zero unless
+\(\rho_p e^{2\pi i h\log_2 p}=1\) for every odd prime. One failing prime suffices by the geometric series. If all pass, the mean is exactly one. The test can be extended from trigonometric polynomials to \(F_l\) by \(L^1\) approximation. For each fixed approximant the mean of the absolute error tends to its integral by Lemma 5, since it has only finitely many jumps.
+
+At most one integer \(h\) passes, by irrationality at three. It passes precisely for \(\chi=\chi_\lambda\) with \(\lambda=\theta-2\pi h\). The surviving Fourier coefficient is
+\[
+     2^l\int_{-\varepsilon_l}^{\varepsilon_l} e^{i\lambda u}\dd u
+     =\frac{\sin(\lambda\varepsilon_l)}{\lambda\varepsilon_l},
+\]
+with value one at zero. For fixed \(l\) all scalar sums are bounded by \(2^l\). Dominated convergence in the spectral representation gives the first strong limit. The resulting multipliers are bounded by one, vanish off \(\mathcal C\) and converge to one on it. A second application proves (10). \markend
+
+\newpage
+\heading{17}{Why the order of the limits matters}{A UNIVERSAL OBSTRUCTION AND A FINITE RANK TEST}
+Formula (10) works for all rational transports. When the limiting representation is known and separable, one can choose a diagonal sequence for that representation. Take increasing \(l\), then \(m\) large enough to approximate the inner strong limit on the first \(l\) vectors of a dense sequence and ensure \(\norm{Q_{m,l}}\le2\) by the coefficient sum. Uniform boundedness extends the convergence.
+
+\subh{Proposition 10. No single universal sequence}
+No one sequence of finite linear combinations of rational shifts converges strongly to \(\Proj\) in \emph{every} representation. On one-dimensional characters such a sequence would give continuous functions on \(\widehat G\) converging pointwise to \(\one_{\mathcal C}\).
+
+The set \(\mathcal C\) is dense. On every finite prime set the numbers \(\log_2 p\) have no nontrivial integer linear relation, by unique factorization. Averaging the corresponding real one-parameter group over long intervals annihilates every nonconstant Fourier mode, giving density in that torus. The complement is dense as well. In any finite cylinder, fix a value at two. Only countably many \(\lambda\) can have this value. An unconstrained odd prime admits a value outside their countable list. Thus the indicator is nowhere continuous. The Baire theorem on pointwise limits of continuous functions on a compact metric space excludes such a sequence. \markend
+
+\subh{A test using only finitely many characters}
+For a finite sum \(\sum_r a(r)U_r\) view \(a\) as a matrix with row \(v_2(r)\) and column the list of odd valuations. Fix \(d\) distinct \(\lambda_i\in[0,2\pi)\) and evaluate the sum on the \(d^2\) characters taking their value at two from \(\chi_{\lambda_i}\) and every odd value from \(\chi_{\lambda_j}\). This matrix of evaluations has rank at most \(\operatorname{rank}a\), since each evaluation factors by rows and columns.
+
+Only the diagonal characters lie in \(\mathcal C\). Values at three and five determine a real parameter uniquely by irrationality of \(\log 3/\log 5\). Matching at two then forces \(i=j\). The desired evaluation matrix is \(I_d\).
+
+\panel{Any approximation accurate to less than \(1/d\) entrywise on this finite test must have coefficient rank at least \(d\), by invertibility. This lower bound applies to any universal family of finite shift sums, including iterated limits.}
+
+\newpage
+\heading{18}{A dyadic average can still be expensive}{A TWO-SITE ATG TEST WITH BOTH ERRORS}
+Separate the exponent of two from the joint odd-prime register. In the regular representation a finite dyadic sum \(\sum_r a(r) S_r\) sends the product basis input \(e_1\) to the matrix \(a\) of page 17. If its rational rank is \(d>0\), the optimal direct-copy overhead for this fixed output, in bits per repetition, is
+\[
+                         \log_2 d .
+\]
+The same lower bound applies to implementing the map independently on all inputs. This tests the coefficients of the finite approximant, even when the ultimate continuous projection in the regular representation is zero.
+
+\subh{Why the two errors cannot hide the rank}
+A rank decomposition and tensor powers give the upper bound, rounding rational factors to sufficiently many \(O(n)\) binary places [A, Lemma 5.2]. For the lower bound suppose a rate \(R<\log_2 d\) were attainable. Choose a block length \(k\) and integer \(j\) with \(R<j/k<\log_2 d\). At powers \(kn\), allocate \(2^j\) product inputs per block of \(k\) outputs. This gives a comparison of \(a^{\otimes k}\) with the direct sum of \(2^j\) product inputs in the original preorder, since every accuracy rate and linear height bound rescales by the fixed \(k\). Flattening monotonicity [A, Lemma 5.2] would give \(d^k\le2^j\), a contradiction.
+
+\subh{An eight-term example}
+For \(Q_{3,1}\) the odd exponent is \(v=v_3(r)\in\{\pm1,\ldots,\pm8\}\). The window is \(|j+v\log_2 3|<1/4\). Exactly eight pairs pass, namely
+\[
+             (j,v)=\pm(-3,2),\quad\pm(-5,3),\quad
+                      \pm(-8,5),\quad\pm(-11,7).
+\]
+Each has weight \(1/8\), and all rows and columns are distinct. The two-site matrix has rank eight, giving precisely three bits per repetition. All eight individual shifts are permutations on padded input grids.
+
+\panel{A single average shared over a batch with eight choices uses at most eight direct copies for that batch. Independent averages give the rank cost above. Page 17 also proves that the two-site ranks needed for universal character tests are unbounded. Dyadic coefficients alone do not make the selection procedure free.}
+
+\newpage
+\heading{19}{What the continuous projection selects}{COMPARING ALL THREE PREPARATIONS ON ONE SPACE}
+Use the common schedule of page 10 for the box packets and \(L(n)=\max(2,\floor{\sqrt{\log n}})\) for (3). Include all fixed rational translates of all three preparations and form the limiting space as on page 7. No ultrafilter is needed.
+
+\subh{The cross terms vanish}
+A box packet on compact log support has \(O_f(b_m)\) coefficients. Here \(\log b_m=O(m\log m)=o(\log L(n))\). A height packet has maximal amplitude \(O_f(1/L(n))\). Cauchy--Schwarz on the common support forces every cross term between the two kinds of packets to vanish, also after fixed shifts or signs.
+
+For the two box packets, insertion of the sign \((-1)^{\nu_3}\) kills the equidistribution integral of page 8. At each integer Fourier mode \(h\), the average over the exponent at three now uses frequency \(h\log_2 3+1/2\), never an integer. The first proof on page 8 applies unchanged. By (7) and (8) this covers all translates as well.
+
+\panel{The resulting transport splits orthogonally as
+\[
+       \K_{\rm ht}\ \oplus\ L^2(\R)\ \oplus\ L^2(\R),
+       \qquad U_r^{\rm ht}\ \oplus\ V_{x(r)}\
+                      \oplus\ \chi(r)V_{x(r)} .
+\]
+On this space the projection (10) is \(0\oplus I\oplus0\). All three preparations have the same limiting modular profile norm.}
+
+\subh{Why comparison cannot single it out}
+The sign \(C\) exchanges the two box preparations. In any transport representation with a unitary \(C\) satisfying \(U_r C=\chi(r)C U_r\), it sends the continuous part into its orthogonal complement. Indeed \(U_{r_j}\xi\to\xi\) on continuous vectors, while \(U_{r_j}C\xi\to-C\xi\). Unitarity makes the two subspaces orthogonal. There is no nonzero continuous subspace invariant under this sign.
+
+A scalar sign disappears if one tests only individual rays. The bit permutation of page 12 moves a ray to an orthogonal ray. Replacing vectors by their rays therefore cannot in general restore continuity. This argument concerns the fixed label transport. It makes no assertion that every ATG map is a symmetry of a specified Dirac operator.
+
+\newpage
+\heading{20}{Returning to the local net}{AN ARITHMETIC REALIZATION OF THE TRANSLATION STEP}
+With the positive box weights, exact permutations of rational labels induce continuous translations on \(L^2(\R,dx)\). Let \(V_s=e^{isX}\) be its unique real extension. On this space
+\[
+      D_t f(x)=2^{-itx}f(x),\qquad J_0 f(x)=\overline{f(-x)} .
+\]
+Set \(\delta^{it}=D_t\), \(H=\operatorname{Fix}(J_0\delta^{1/2})\). The calculated covariance gives this standard real subspace by page 10. On it \(F(-x)=2^{-x/2}\overline{F(x)}\) for \(x>0\).
+
+\subh{The modular normalization}
+The base-two coordinate gives
+\[
+      D_t V_s D_{-t}=e^{-ist\log2}V_s,\qquad
+      P=\exp\!\left(\frac{2\pi}{\log2}X\right),\qquad
+      D_t P D_{-t}=e^{-2\pi t}P .
+\]
+Use \(T(a)=e^{iaP}\). In the Fourier variable \(u\) dual to \(x\), with kernel \(e^{ixu}\), \(X\) is multiplication by \(u\). With \(p=\exp(2\pi u/\log2)\) this is exactly the positive affine pair of [38, pp.~10--12]. The strip estimate there gives \(T(a)H\subset H\) for \(a\ge0\). Second quantization and intersection give
+\[
+           M_a=\alg(T(a)H),\qquad
+           \lab((a,b))=M_a\cap M_b',\quad a<b .
+\]
+Here \(\alg\) denotes the von Neumann algebra generated by the Weyl operators of the real subspace in the fluctuation representation. By [38, pp.~11--14] the inclusion \(M_a\subset M_0\) for \(a>0\) is proper and standard, with a cyclic vacuum also for the relative commutant.
+
+\panel{\topic{Advance over Note 38}The positive generator used there now has a realization in which its imaginary powers come from exact rational reindexing of normalized arrows. The choice of packets and phase convention remains visible. The arithmetic state and the ATG comparison do not require every realization to have this property.}
+
+This addresses one chiral direction of modular localization. It adds no spatial directions, no assignment of the prime channels to coordinates, and no conclusion about gravitational dynamics.
+
+\newpage
+\heading{21}{One band, three limiting distances}{A REPRODUCIBLE COMPARISON}
+Take the unit band \(f=\one_{[0,1)}\), i.e. \(1\le q<2\). For \(r>1\) put \(a_r=(1-\log_2r)_+\). The three limiting overlaps are \(c_r a_r,\ a_r,\ \chi(r)a_r\), where \(c_r\) is the constant from (5) for positive frequencies. For unit vectors with real overlap \(z\), distance is \(\sqrt{2-2z}\). We take the packet limit first in all three cases.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{overlap.pdf}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(j\)& \(\log_2 r_j\)& Height distance & Box distance & Signed distance\\
+\midrule
+1    & 0.125531 & 1.311637 & 0.501061 & 1.936218\\
+4    & 0.037475 & 1.369758 & 0.273769 & 1.981174\\
+16   & 0.009848 & 1.401485 & 0.140341 & 1.995070\\
+64   & 0.002494 & 1.410942 & 0.070624 & 1.998753\\
+256  & 0.000625 & 1.413448 & 0.035369 & 1.999687\\
+1024 & 0.000156 & 1.413835 & 0.017692 & 1.999922\\
+Limit & 0 & \(\sqrt2\) & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Check before the limit}At \(r=12/11\), a cutoff of \(192\) gives \(5615\) band labels. Exactly \(805\) stay in the band and below the cutoff after reduction. Summing \(q\) over these survivors, multiplying by \(\sqrt r\) and dividing by the full band sum gives \(0.143996\). The limiting height overlap is \(0.139804\). The exponent-box overlap tends to \(0.874469\).
+
+\panel{The ratio can be arbitrarily close to one while its valuation at three stays odd. In the nonnegative two-channel version the distance is exactly \(\sqrt2\) along the entire sequence. The plot uses analytic limits evaluated at finite ratios.}
+
+\newpage
+\heading{22}{What remains to be derived}{CONCLUSIONS, SOURCES AND REPRODUCTION}
+\topic{Negative result}Real continuity of normalized label transport is not invariant under reversible local ATG comparisons. Height packets and exponent boxes also show that the continuous modular frequency law, even with its thermal graph, does not ensure continuous rational transport.
+
+\topic{Positive result}Once the rational action is specified, a largest continuous subspace exists and has the explicit arithmetic projection (10). It is nonzero for the exponent boxes. It vanishes on the entire space generated by exact translates of the original height packets. The finite sums for a universal projection have unbounded two-site ranks, which limits what one can infer from their dyadic coefficients.
+
+\panel{\topic{Next question}Can the marked rational arrows and their multiplication select a nonzero continuous sector in a way compatible with the original ATG site structure? A criterion must explain why consistent phase choices and the spreading of finite valuations are required. An answer that merely asks for continuity would assume the desired conclusion.}
+
+\subh{Sources and scope}
+{\small
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}, Definition 5.1 and Lemma 5.2}. Page 18 uses monotonicity of flattening rank with both errors allowed.
+
+\textbf{Adelic ATG} [19] \emph{Modular time and the adelic factor}, pp.~4--6. [20] \emph{The trace, the state and ATG distance}, pp.~4--6. [33] \emph{Tensor comparison and phase independence}, pp.~2 and 10. [38] \emph{From arithmetic modular time to a local net}, pp.~4--16, for the normalized arrows, fluctuation construction and standard half-sided inclusion.
+
+\textbf{Operator theory} Pages 15--17 use the joint spectral theorem for commuting unitaries, Stone's theorem for a strongly continuous unitary group, and the Baire category theorem for pointwise limits of continuous functions. The specific projection and finite character tests are proved here.}
+\subh{Run the checks}
+Open \texttt{transport.html} locally or use Python 3.10 or later.
+{\small\begin{verbatim}
+python3 transport.py table
+python3 transport.py shift 12/11 --height 192
+python3 transport.py average 3 1
+python3 check_transport.py
+\end{verbatim}}
+The finite checks do not certify the analytic limits. This manuscript has not been independently peer reviewed.
+\end{document}

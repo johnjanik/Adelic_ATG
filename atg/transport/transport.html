@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rational transport and real continuity · Adelic ATG 39</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.track{height:12px;background:#ecf1f2;border-radius:3px;overflow:hidden;margin:6px 0 0}
+.track span{display:block;height:100%;background:currentColor;transition:width .16s}
+.item{margin:12px 0;font-size:.94rem}.item b{float:right}
+.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.ratio{font:normal 2.05rem Georgia,serif;color:var(--teal);margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.light{color:#738898}
+table{width:100%;font-size:.91rem;border-collapse:collapse;text-align:right}
+td,th{padding:5px 7px;border-bottom:1px solid var(--line)}
+th{color:var(--teal);font-weight:600}td:first-child,th:first-child{text-align:left}
+.figure{text-align:center;margin-top:12px}
+.figure svg{max-width:540px;margin:auto}
+@media(prefers-reduced-motion:reduce){.track span{transition:none}}
+@media(max-width:480px){.item{font-size:.87rem}table{font-size:.8rem}td,th{padding:5px}nav button{font-size:.77rem}}
+</style>
+</head>
+<body><main>
+<header><div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 39</span><span>Rational transport</span></div>
+<h1>How far does a small shift move a profile?</h1>
+<p class="intro">Multiply every rational label by a number just above one. Compare three ways to prepare the same unit profile on 1 ≤ q &lt; 2, then inspect which fractions survive the shift.</p>
+</header>
+<nav aria-label="Experiments">
+<button aria-pressed="true" aria-controls="distance">Distances</button>
+<button aria-pressed="false" aria-controls="window">Height window</button>
+<button aria-pressed="false" aria-controls="average">Dyadic averages</button>
+</nav>
+<section id="distance">
+<div class="grid">
+<aside class="panel">
+<div class="tag">Rational shift</div><h2>Approach one</h2>
+<p class="note">Set r = (9j + 3) / (9j + 2). The numerator always has exactly one factor of 3. The denominator has none.</p>
+<label for="j">Index j <output id="jVal"></output></label>
+<input id="j" type="range" min="1" max="1024" value="16">
+<div id="presets" class="controls"></div>
+<div class="ratio" id="ratio"></div>
+<small id="log"></small>
+<div class="formula">The real log shift tends to zero. The parity of the change in valuation at 3 stays odd.</div>
+</aside>
+<div class="panel">
+<div class="tag">Limiting norm distances</div><h2>Same shift, different answers</h2>
+<div id="rows" aria-live="polite"></div>
+<div class="scale"><span>0 · Same</span><span>√2 · Orthogonal</span><span>2 · Opposite</span></div>
+<div class="values"><div><small>Height overlap</small><b id="hOver"></b></div><div><small>Box overlap</small><b id="bOver" class="green"></b></div><div><small>Signed overlap</small><b id="cOver" class="red"></b></div></div>
+<p class="note">The signed box uses (−1) raised to the valuation at 3. The local bit records parity in a second channel. Both changes use reversible height-zero matrices at that site.</p>
+</div></div>
+<div class="strip"><p>The profile limit comes first at each fixed ratio. The distances are calculated from the three limiting overlap formulas. The height curve retains the exact labels. The exponent boxes spread coefficients over prime valuations before the limit.</p></div>
+</section>
+<section id="window" hidden>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Reduced fractions</div><h2>Keep both endpoints</h2>
+<p class="note">Start with coprime pairs (a, b) satisfying 1 ≤ a/b &lt; 2 and a ≤ L. Multiply by r, reduce again and retest both conditions.</p>
+<label for="r">Ratio r</label>
+<select id="r"><option value="12/11">12 / 11</option><option value="39/38">39 / 38</option><option value="147/146">147 / 146</option><option value="3/2">3 / 2</option><option value="1/1">1 · Identity</option></select>
+<label for="L">Height cutoff L <output id="lv"></output></label>
+<input type="range" id="L" min="4" max="192" value="36">
+<div class="controls" id="limits"></div>
+<p class="hint">Each point has weight a/b. The overlap is √r times the fraction of that weight which survives.</p>
+</aside>
+<div class="panel">
+<div class="tag">Finite experiment</div><h2 id="cloudtitle"></h2>
+<div class="legend"><span class="green">Survives</span><span class="light">Leaves the window</span></div>
+<div class="figure" id="cloud"></div>
+<small>Columns give the numerator a. Rows give the denominator b, increasing upward.</small>
+<div class="values" aria-live="polite"><div><small>Surviving labels</small><b id="kept"></b></div><div><small>Finite overlap</small><b id="finite"></b></div><div><small>Limit overlap</small><b id="limit"></b></div></div>
+</div></div>
+<div class="strip"><p>Even a tiny change in the real value can increase the reduced numerator beyond the ceiling. Cancellation at the individual primes controls the exact fraction of points that remain.</p></div>
+</section>
+<section id="average" hidden>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Continuity test</div><h2>Average nearby shifts</h2>
+<p class="note">Choose a vector of odd exponents ν. Add an exponent of two, j, so that r is as close as possible to one in log scale. Keep the term if |log₂ r| &lt; 2<sup>−l−1</sup>.</p>
+<label for="m">Largest active prime</label>
+<select id="m"><option value="3">3 · 16 candidate shifts</option><option value="5">5 · 4,096 candidate shifts</option><option value="7">7 · 262,144 candidate shifts</option></select>
+<label for="level">Window level l <output id="levelv"></output></label>
+<input type="range" id="level" min="1" max="8" value="1">
+<div class="formula" id="formula"></div>
+</aside>
+<div class="panel"><div class="tag">Cut at the prime two</div>
+<h2 id="ranktitle"></h2>
+<div class="values" aria-live="polite"><div><small>Selected terms</small><b id="terms"></b></div><div><small>Coefficient rank</small><b id="rank"></b></div><div><small>Bits per copy</small><b id="bits"></b></div></div>
+<table><thead><tr><th>Odd exponents</th><th>At two</th><th>log₂ r</th></tr></thead><tbody id="examples"></tbody></table>
+<p class="hint" id="exampleText"></p>
+</div></div>
+<div class="strip"><p>The exponent at two indexes rows and odd exponents index columns. Each column has at most one term, so the rank is the number of occupied rows. The cost applies to independent repetitions of the finite output on a product input. The full continuous projection takes two limits.</p></div>
+</section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Note 39</span><span>Offline experiment · No external data</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), show=(id,v)=>{$(id).textContent=v};
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function survival(a,b){
+  let n=a*b, law=[[1,1]];
+  function factor(p){
+    let e=0;while(n%p===0){n/=p;e++}
+    let tmp=[];
+    for(let [d,w] of law){
+      let prev=1;
+      for(let j=0;j<=e;j++){
+        let next=j===e?0:1/((p+1)*p**j);
+        tmp.push([d*p**j,w*(prev-next)]); prev=next;
+      }
+    }
+    law=tmp;
+  }
+  for(let p=2;p*p<=n;p++)if(n%p===0)factor(p);
+  if(n>1)factor(n);
+  return law.reduce((acc,[d,w])=>acc+w*Math.min(a*a,d*d),0)/(a*Math.sqrt(a*b));
+}
+function shift(){
+ const j=+$("j").value,a=9*j+3,b=a-1,s=Math.log2(a/b),box=1-s;
+ show("jVal",j);show("ratio",a+" / "+b);show("log","log₂ r = "+s.toFixed(8));
+ const h=box*survival(a,b);
+ show("hOver",h.toFixed(5));show("bOver",box.toFixed(5));show("cOver",(-box).toFixed(5));
+ const names=["Height window","Exponent box","Signed exponent box","Box with local bit"];
+ $("rows").innerHTML=[h,box,-box,0].map((v,i)=>{
+    const d=Math.sqrt(2-2*v), col=["","green","red","light"][i];
+    return '<div class="item">'+names[i]+'<b id="d'+i+'">'+d.toFixed(6)+'</b><div class="track '+col+'"><span style="width:'+50*d+'%"></span></div></div>';
+ }).join("");
+}
+function windowTest(){
+ const [A,B]=$("r").value.split("/").map(Number),L=+$("L").value;
+ show("lv",L);
+ let total=0,kept=0,n=0,c=0;
+ const dots=[[],[]], size=Math.min(4,175/L);
+ for(let a=1;a<=L;a++)for(let b=Math.floor(a/2)+1;b<=a;b++){
+   if(gcd(a,b)!==1)continue;
+   n++;total+=a/b;
+   const top=a*A,base=b*B;
+   const ok=top>=base && top<2*base && top<=L*gcd(top,base);
+   if(ok){kept+=a/b;c++}
+   dots[+ok].push('<circle cx="'+(8+490*a/L).toFixed(1)+'" cy="'+(197-190*b/L).toFixed(1)+'" r="'+size+'"/>');
+ }
+ $("cloud").innerHTML='<svg viewBox="0 0 506 202" role="img" aria-label="Surviving reduced pairs in green"><path d="M8 197 L498 7 L498 102 Z" fill="#f4f8f7"/><g fill="#bdcace">'+dots[0].join("")+'</g><g fill="#086d66">'+dots[1].join("")+'</g></svg>';
+ show("cloudtitle",c+" of "+n+" labels survive");
+ show("kept",c);show("finite",(Math.sqrt(A/B)*kept/total).toFixed(6));
+ show("limit",(Math.max(0,1-Math.log2(A/B))*survival(A,B)).toFixed(6));
+}
+function averageTest(){
+ const m=+$("m").value,l=+$("level").value,primes=[3,5,7].filter(p=>p<=m),R=m===3?16:64,N=R**primes.length,eps=2**(-l-1);
+ show("levelv",l);
+ const rows=new Set(),parts=[],examples=[];
+ let count=0;
+ function visit(k,x){
+   if(k===primes.length){
+     const j=-Math.round(x);
+     if(Math.abs(j+x)<eps){
+       count++;rows.add(j);
+       if(count<=8)examples.push('<tr><td>'+parts.join(", ")+'</td><td>'+j+'</td><td>'+(j+x).toFixed(6)+'</td></tr>');
+     }
+     return;
+   }
+   const w=Math.log2(primes[k]);
+   for(let i=-R/2;i<=R/2;i++)if(i){parts[k]=i;visit(k+1,x+w*i)}
+ }
+ visit(0,0);
+ const rank=rows.size;
+ show("formula","Each weight is 2^"+(l-Math.log2(N))+". The total weight is "+(count*2**l/N).toFixed(6)+".");
+ show("ranktitle",rank===0?"The finite window is empty":rank+" occupied "+(rank===1?"row":"rows"));
+ show("terms",count);show("rank",rank);show("bits",rank?Math.log2(rank).toFixed(4):"–");
+ $("examples").innerHTML=examples.join("");
+ show("exampleText",count?(count>8?"First eight terms. ":"All selected terms. ")+"Odd exponents are listed in prime order ("+primes.join(", ")+").":"Try a wider window or a larger set of odd primes.");
+}
+for(const btn of document.querySelectorAll("nav button"))btn.onclick=()=>{
+ for(const b of document.querySelectorAll("nav button")){
+   $(b.getAttribute("aria-controls")).hidden=b!==btn;
+   b.setAttribute("aria-pressed",String(b===btn));
+ }
+};
+for(const [id,fn] of [["j",shift],["r",windowTest],["L",windowTest],["m",averageTest],["level",averageTest]])$(id).oninput=fn;
+for(const [id,group,numbers] of [["j","presets",[1,4,16,64,256,1024]],["L","limits",[12,36,96,192]]])
+ for(const v of numbers){
+  const btn=document.createElement("button");btn.textContent=v;btn.id=id+v;
+  btn.onclick=()=>{$(id).value=v;$(id).oninput()};$(group).append(btn);
+ }
+shift();windowTest();averageTest();
+</script>
+</body></html>

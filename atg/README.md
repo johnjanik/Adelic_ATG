@@ -75,6 +75,8 @@ The thirty-seventh note, [Symmetries of the calibrated Dirac geometry](symmetry/
 
 The thirty-eighth note, [From arithmetic modular time to a local net](emergence/atg-emergence.pdf), constructs a local net on a line by taking fluctuations of normalized rational arrows in growing height windows. The original modular parameter survives in a new representation with proper half-sided modular inclusions. Following individual arrows instead keeps a recurrent clock. The [interactive experiment](emergence/emergence.html) and [calculator and checks](emergence/) compare returns, cuts and residue channels. Selection of the limit and spacetime dimension remain open.
 
+The thirty-ninth note, [Rational transport and real continuity](transport/atg-transport.pdf), tests exact rational relabelling of normalized arrows. The height windows lose overlap as distinct ratios approach one. Wide ranges of prime exponents give continuous translations, and a reversible sign at three breaks continuity at zero ATG height. The [interactive experiment](transport/transport.html) and [calculator and checks](transport/) compare these limits and test the rank of finite averages that recover the continuous part.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

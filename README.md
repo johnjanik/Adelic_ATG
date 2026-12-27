@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 38 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 39 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -53,13 +53,14 @@ flowchart TD
     S --> D["Calibrated Dirac symmetries<br/>Which clocks and heights survive?"]
     D --> P
     M --> C["Fluctuations of rational arrows<br/>A local net on a line"]
-    C --> O["What selects the limit<br/>and spacetime dimension?"]
+    C --> T2["Rational transport<br/>Which profiles move continuously?"]
+    T2 --> O["What selects the limit<br/>and spacetime dimension?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
     class A,P,D,C focus
-    class W,R,O question
+    class W,R,O,T2 question
 ```
 
 ## Research goals and reading paths
@@ -82,6 +83,7 @@ flowchart TD
 | 36 | Recover modular stability from coarse real clocks and a single class-space height band while allowing the dilation arrows to change. | [Arithmetic conditioning](atg/conditioning/README.md) |
 | 37 | Classify exact symmetries of the replicated calibrated energy and determine which preserve the real clocks and the full height. | [Dirac symmetries](atg/symmetry/README.md) |
 | 38 | Construct a local net from arithmetic fluctuations. Test whether the modular time of the original state can survive in a representation with proper half-sided inclusions. | [Modular time and locality](atg/emergence/README.md) |
+| 39 | Determine when rational permutations give continuous translations in the limit. Recover the continuous subspace and measure the cost of averaging across prime labels. | [Rational transport](atg/transport/README.md) |
 
 ## From modular time to locality
 
@@ -91,7 +93,11 @@ One long-term goal is to determine whether spacetime can emerge from the adèle 
 
 In the [recurrence experiment](atg/emergence/emergence.html), fix the time at 24 and change the numerator limit from 3 to 192. A signal that nearly returns to its starting value now has about 1% of its original magnitude. Keeping each arrow separately gives a different limit with a recurrent clock.
 
-**Can arithmetic tensor comparison select the continuous profiles and their transport?** The construction gives one chiral direction. A four-dimensional causal order and gravitational dynamics remain open.
+[Note 39](atg/transport/atg-transport.pdf) distinguishes shifting the limiting profile from multiplying the original rational labels. The latter loses overlap in the height windows of Note 38. Spreading the prime exponents over growing ranges allows exact rational multiplication to recover the desired translations. A reversible sign at three preserves the arithmetic state and costs zero ATG height, yet breaks this continuity.
+
+The [transport experiment](atg/transport/transport.html) compares these outcomes for the same rational shift. For any specified transport, two successive limits of arithmetic averages isolate its largest continuous subspace. That subspace can be zero.
+
+**Can the marked arithmetic arrows select a nonzero continuous sector compatibly with ATG locality?** The construction gives one chiral direction. A four-dimensional causal order and gravitational dynamics remain open.
 
 ## How to apply the framework
 
