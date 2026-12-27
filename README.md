@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 40 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 41 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -55,12 +55,14 @@ flowchart TD
     M --> C["Fluctuations of rational arrows<br/>A local net on a line"]
     C --> T2["Rational transport<br/>Which profiles move continuously?"]
     T2 --> M2["Marked products<br/>A distinguished modular orbit"]
-    M2 --> O["What fixes the packet phases<br/>and spacetime dimension?"]
+    M2 --> E2["Dirac energy and prime shifts<br/>Measure phase by interference"]
+    D --> E2
+    E2 --> O["Which preparation selects<br/>the continuous limit?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2 focus
+    class A,P,D,C,M2,E2 focus
     class W,R,O,T2 question
 ```
 
@@ -86,6 +88,7 @@ flowchart TD
 | 38 | Construct a local net from arithmetic fluctuations. Test whether the modular time of the original state can survive in a representation with proper half-sided inclusions. | [Modular time and locality](atg/emergence/README.md) |
 | 39 | Determine when rational permutations give continuous translations in the limit. Recover the continuous subspace and measure the cost of averaging across prime labels. | [Rational transport](atg/transport/README.md) |
 | 40 | Recover the phase of each rational shift from multiplication. Construct a continuous representation and test when arithmetic fluctuations realize it. | [Marked multiplication](atg/marking/README.md) |
+| 41 | Compute how much of a packet survives at a given Dirac commutator cost. Test whether the spectrum selects its phases and measure the missing correlations. | [Dirac energy and prime shifts](atg/variation/README.md) |
 
 ## From modular time to locality
 
@@ -103,7 +106,11 @@ The [transport experiment](atg/transport/transport.html) compares these outcomes
 
 The [marked multiplication experiment](atg/marking/marking.html) shows how to realize this representation using a symmetric random walk on prime exponents. Positive square roots of the resulting probabilities give continuous transport in the limit. Giving some amplitudes a minus sign at three can destroy continuity while preserving all the probabilities and keeping the marked operators fixed.
 
-**Can the calibrated Dirac geometry force the amplitudes to vary less and less under the marked prime shifts, while retaining a nonzero limit?** Equation (14) of Note 40 makes this question precise. The resulting local net has one chiral direction. A four-dimensional causal order and gravitational dynamics remain open.
+[Note 41](atg/variation/atg-variation.pdf) tests this sign in the calibrated Dirac geometry. The operator preserves each rational label. It measures height and leaves the energy distribution unchanged when signs in the packet change. Bounding the commutator uniformly rules out the continuous limit. A growing budget retains a calculable fraction, and the signs still matter.
+
+In the [two-prime experiment](atg/variation/variation.html), set the threshold at 0.20. The continuous sector carries about 49% of the limiting squared norm and the variation remains positive. A measurement comparing each packet to a fixed prime arrow detects the phase difference.
+
+**Does the physical preparation of the arithmetic observables select the positive amplitudes in the marked label basis?** This would explain why the interference test on page 22 reaches its maximal real overlap. The local net constructed so far has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 
 ## How to apply the framework
 

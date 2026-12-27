@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dirac energy and variation under prime shifts · Adelic ATG 41</title>
+<style>
+
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+
+
+
+aside{align-self:start}p:last-child{margin-bottom:0}
+
+.track{height:12px;background:#ecf1f2;border-radius:3px;overflow:hidden;margin:6px 0 0}
+.track span{display:block;height:100%;background:currentColor;transition:width .16s}
+.item{margin:12px 0;font-size:.94rem}.item b{float:right}
+.scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.ratio{font:normal 2.05rem Georgia,serif;color:var(--teal);margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.light{color:#738898}
+table{width:100%;font-size:.91rem;border-collapse:collapse;text-align:right}
+td,th{padding:5px 7px;border-bottom:1px solid var(--line)}
+th{color:var(--teal);font-weight:600}td:first-child,th:first-child{text-align:left}
+.figure{text-align:center;margin-top:12px}
+.figure svg{max-width:540px;margin:auto}
+@media(prefers-reduced-motion:reduce){.track span{transition:none}}
+@media(max-width:480px){.item{font-size:.87rem}table{font-size:.8rem}td,th{padding:5px}nav button{font-size:.77rem}}
+
+label select{margin-top:6px} input[type=checkbox]{width:auto;accent-color:var(--teal);margin-right:6px;vertical-align:middle}
+#path{font:normal 2rem Georgia,serif;color:var(--ink);margin:.85rem 0 1.25rem}
+.values .number{font-size:1.24rem}
+.compare{margin:1.4rem 0} .compare b{float:right}
+.sliderline{display:flex;justify-content:space-between;align-items:center}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+#draw{margin:14px 0 8px}
+.switch{display:flex;gap:6px;align-items:center;cursor:pointer}
+@media(max-width:440px){nav button{font-size:.76rem}.compare{font-size:.87rem}.over{letter-spacing:.06em}}
+
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h2{font-size:clamp(1.32rem,3vw,1.82rem)}
+@media(max-width:480px){.values{grid-template-columns:1fr 1fr}.legend{font-size:.75rem}nav button{font-size:.83rem}}
+</style></head>
+<body>
+<main>
+<header><div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 41</span><span>Two active primes &nbsp; · &nbsp; 2 and 3</span></div>
+<h1>What can Dirac energy see?</h1>
+<p class="intro">Two packets can have the same energy distribution and move differently under the same prime shift. Change a sign at three, then explore the cost and heat measurements.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="phase" aria-pressed="true">Phase</button>
+<button id="budget" aria-pressed="false">Cost</button>
+<button id="heat" aria-pressed="false">Dirac heat</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<div class="tag">Preparation</div>
+<h2 id="inputtitle">Where the sign changes</h2>
+<p class="note" id="explanation"></p>
+<div data-mode="phase">
+<label for="a">Threshold a <output id="anum" for="a"></output></label>
+<input type="range" id="a" min="0" max="1" step=".01" value=".20">
+<div class="controls"><button data-set="a" data-val="0">Parity</button><button data-set="a" data-val=".2">0.20</button><button data-set="a" data-val=".4">0.40</button><button data-set="a" data-val=".8">0.80</button></div>
+</div>
+<div data-mode="budget" hidden>
+<label for="b">Budget coefficient b <output id="bnum" for="b"></output></label>
+<input type="range" id="b" min="0" max=".6" step=".01" value=".15">
+<div class="controls"><button data-set="b" data-val="0">0</button><button data-set="b" data-val=".05">0.05</button><button data-set="b" data-val=".15">0.15</button><button data-set="b" data-val=".35">0.35</button></div>
+</div>
+<div data-mode="heat" hidden>
+<label for="t">Scaled heat time τ <output id="tnum" for="t"></output></label>
+<input type="range" id="t" min="0" max="8" step=".05" value="1">
+<div class="controls"><button data-set="t" data-val="0">0</button><button data-set="t" data-val="1">1</button><button data-set="t" data-val="2">2</button><button data-set="t" data-val="4">4</button></div>
+</div>
+<label for="level">Averaging scale s <output id="scale" for="level">1024</output></label>
+<input type="range" id="level" min="1" max="7" step="1" value="5">
+<div class="axis"><span>4</span><span>16,384</span></div>
+<div class="formula" id="formula"></div>
+</aside>
+<section class="panel">
+<div class="tag" id="tag"></div>
+<h2 id="title"></h2>
+<div class="legend" id="legend"></div>
+<div id="chart"></div>
+<p class="hint">The vertical line marks the selected scale. Dashed lines show limiting values. Each step along the scale axis multiplies s by four.</p>
+<div class="values" aria-live="polite"><div><small id="lab0"></small><b id="v0"></b></div><div><small id="lab1"></small><b class="red" id="v1"></b></div><div><small id="lab2"></small><b class="green" id="v2"></b></div></div>
+<p class="note" id="foot"></p>
+</section>
+</div>
+<section class="strip"><p id="summary"></p></section>
+<footer><span>Adelic ATG &nbsp; / &nbsp; Arithmetic modular time is held fixed.</span><span>Offline experiment · Note 41, pp. 13–23</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const txt=(id,value)=>$(id).textContent=value;
+const num=id=>Number($(id).value);
+const {sqrt,ceil,floor,log,exp,abs,max,min}=Math;
+const A2=.28436350680033307,A3=.07505325046563512,u=log(2),v=log(3);
+const variance=2*(A2*u*u+A3*v*v),sd=sqrt(2*A3*(1-2*A3*v*v/variance));
+const scales=[4,16,64,256,1024,4096,16384];
+const ink="#142d42",teal="#066860",rust="#a74420",grid="#c9d9d9";
+function fraction(x){
+  const top=min(x/sd,10),d=top/320;
+  let sum=0;
+  for(let i=0;i<=320;i++) sum+=exp(-.5*(i*d)**2)*((i===0||i===320)?1:(i%2?4:2));
+  return sqrt(2/Math.PI)*sum*d/3;
+}
+function law(mean){
+  const lo=max(0,floor(mean-13*sqrt(mean+1)-30)), hi=ceil(mean+13*sqrt(mean+1)+30);
+  const w=new Float64Array(hi-lo+1), peak=floor(mean)-lo;
+  w[peak]=1;
+  for(let j=peak;j>0;j--)w[j-1]=w[j]*(lo+j)/mean;
+  for(let j=peak;j<hi-lo;j++)w[j+1]=w[j]*mean/(lo+j+1);
+  const total=w.reduce((x,y)=>x+y,0)**2, prob=new Float64Array(w.length);
+  for(let j=0;j<w.length;j++){
+    let x=0;
+    for(let i=0;i+j<w.length;i++)x+=w[i]*w[i+j];
+    prob[j]=x/total;
+  }
+  return prob;
+}
+function rows(s){
+  const root=sqrt(s),x=law(s*A2),y=law(s*A3);
+  const mass=(i,j)=>(x[abs(i)]||0)*(y[abs(j)]||0);
+  const band=[], terms=[];
+  for(let j=-y.length;j<y.length;j++){
+    const i=-floor(j*v/u),z=max(max(i,0)*u+max(j,0)*v,max(-i,0)*u+max(-j,0)*v)/root;
+    band.push([z,mass(i,j)]);
+    for(let k=ceil((-1-j*v)/u);k<=floor((1-j*v)/u);k++){
+      const r=sqrt(mass(k,j)), r2=sqrt(mass(k+1,j)), r3=sqrt(mass(k,j+1));
+      terms.push([j,r,r3,A2*(r2-r)**2]);
+    }
+  }
+  return {s,root,band,terms};
+}
+const input=scales.map(rows);
+function measures({s,root,band,terms},a,b,t){
+  let mass=0,ret=0,heat=0,plain=0,threshold=0,parity=0;
+  const sign=j=>abs(j)<=a*root||j%2===0?1:-1;
+  for(const [z,p] of band){
+    mass+=p;
+    if(z<=2*b)ret+=p;
+    heat+=p*exp(-t*(z/u)**2);
+  }
+  for(const [j,x,z,step2] of terms){
+    plain+=step2+A3*(z-x)**2;
+    parity+=step2+A3*(z+x)**2;
+    threshold+=step2+A3*(sign(j+1)*z-sign(j)*x)**2;
+  }
+  const c=sqrt(2*Math.PI*s*variance);
+  return [plain*c,threshold*c,parity*c,ret/mass,heat/mass];
+}
+function graph(series,cap,idx){
+  const width=$("chart").clientWidth<450?355:552;
+  const x=i=>32+(width-52)*i/6,y=z=>197-180*z/cap;
+  let svg='<svg viewBox="0 0 '+width+' 232" role="img" aria-label="Measurements over seven averaging scales. Select a scale to read its values below.">';
+  function line(x1,y1,x2,y2,c,w=1,d=""){
+    svg+='<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+  }
+  function label(x,y,val){
+    svg+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="#476270">'+val+'</text>';
+  }
+  for(let i=0;i<=4;i++){
+    const z=i*cap/4;
+    line(x(0),y(z),x(6),y(z),grid);
+    label(12,y(z)+4,String(+z.toFixed(2)));
+  }
+  for(let i=0;i<7;i++){
+    line(x(i),y(0),x(i),y(cap),i===idx?ink:grid,i===idx?1.4:.6);
+    label(x(i),218,scales[i]);
+  }
+  for(const [name,color,values,limit] of series){
+    line(x(0),y(limit),x(6),y(limit),color,1.3,"4 4");
+    svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+values.map((a,i)=>x(i)+','+y(a)).join(' ')+'"/>';
+    values.forEach((a,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(a)+'" r="'+(i===idx?4.7:2.8)+'" stroke="white" fill="'+color+'"><title>'+name+' at '+scales[i]+' = '+a.toFixed(6)+'</title></circle>'});
+  }
+  $("chart").innerHTML=svg+'</svg>';
+  $("legend").innerHTML=series.map(([name,color])=>'<span style="color:'+color+'">'+name+'</span>').join("");
+}
+let mode="phase";
+function render(){
+  const a=num("a"), b=num("b"), t=num("t"), idx=num("level")-1, s=scales[idx];
+  const data=input.map(r=>measures(r,a,b,t)), col=j=>data.map(row=>row[j]);
+  const rho=fraction(a),ret=fraction(2*b/v), response=1/sqrt(1+2*t*(sd*v/u)**2);
+  const fmt=x=>x.toFixed(6),pct=x=>(100*x).toFixed(2)+"%";
+  for(const id of ["a","b","t"])txt(id+"num",num(id).toFixed(2));
+  txt("scale",s);
+  for(const el of document.querySelectorAll("[data-mode]"))el.hidden=el.dataset.mode!==mode;
+  for(const el of document.querySelectorAll("nav button"))el.setAttribute("aria-pressed",String(el.id===mode));
+  function readouts(labels,values){
+    labels.forEach((v,i)=>{txt("lab"+i,v);txt("v"+i,fmt(values[i]))});
+  }
+  if(mode==="phase"){
+    txt("inputtitle","Where the sign changes");
+    txt("explanation","Inside the threshold all signs are positive. Outside it, odd exponents at three receive a minus sign. Squared magnitudes stay fixed.");
+    txt("formula","At s = "+s+", keep the positive sign through exponent magnitude "+floor(a*sqrt(s))+".");
+    txt("tag","Normalized variation · |log q| ≤ 1");
+    txt("title","The same energy law, three signs");
+    graph([["Positive",teal,col(0),0],["Threshold",rust,col(1),8*A3*(1-rho)],["Parity",ink,col(2),8*A3]],.8,idx);
+    readouts(["Threshold at s","Threshold limit","Continuous fraction"],[data[idx][1],8*A3*(1-rho),rho]);
+    txt("foot","At the selected scale the positive variation is "+fmt(data[idx][0])+" and the parity variation is "+fmt(data[idx][2])+". Coincident curves overlap.");
+    txt("summary","Without a height cut, the continuous part carries "+pct(rho)+" of the limiting squared norm. The parity part carries "+pct(1-rho)+". The threshold sign acts only at three.");
+  }else if(mode==="budget"){
+    txt("inputtitle","Set the cost of a test");
+    txt("explanation","The commutator budget is exp(b√s). The finite experiment keeps labels with log height at most 2b√s.");
+    txt("formula","At s = "+s+", the log budget is "+(b*sqrt(s)).toFixed(3)+" and the log height cutoff is "+(2*b*sqrt(s)).toFixed(3)+".");
+    txt("tag","Fraction of squared norm · 1 ≤ q < 2");
+    txt("title","How much of the packet remains?");
+    graph([["Finite height cut",teal,col(3),ret],["Discarded fraction",rust,col(3).map(z=>1-z),1-ret]],1,idx);
+    readouts(["Retained at s","Limiting error²","Retained limit"],[data[idx][3],1-ret,ret]);
+    txt("foot","The finite cut is a height statistic. The optimal state error formula is asymptotic and applies before renormalizing the retained profiles.");
+    txt("summary","All three sign choices have the same limiting cost curve. A fixed commutator bound corresponds to b tending to zero. Full approximation requires the log budget divided by √s to diverge.");
+  }else{
+    txt("inputtitle","Choose the heat scale");
+    txt("explanation","Apply the Dirac heat operator in the first geometric spin slot. The heat time is τ/s. The state’s modular clock stays unchanged.");
+    txt("formula","At s = "+s+", the heat time is "+(t/s).toPrecision(5)+".");
+    txt("tag","Heat response per unit mass · 1 ≤ q < 2");
+    txt("title","The height contribution to heat");
+    graph([["Finite height statistic",teal,col(4),response]],1,idx);
+    readouts(["Statistic at s","Scaled time τ","Dirac heat limit"],[data[idx][4],t,response]);
+    txt("foot","The finite calculation uses exp(−τ log₂² H(q) / s). The offset, ceiling and physical resolution have vanishing effect in the limit by Theorem 7.");
+    txt("summary","The limiting heat response is "+pct(response)+" for all three preparations. The full Dirac spectral distribution in the fixed apparatus is phase independent even at finite scales.");
+  }
+}
+for(const el of document.querySelectorAll("nav button"))el.onclick=()=>{mode=el.id;render()};
+for(const el of document.querySelectorAll("[data-set]"))el.onclick=()=>{$(el.dataset.set).value=el.dataset.val;render()};
+for(const el of document.querySelectorAll("input"))el.oninput=render;
+window.addEventListener("resize",render);
+render();
+</script>
+</body></html>

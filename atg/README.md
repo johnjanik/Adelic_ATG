@@ -79,6 +79,8 @@ The thirty-ninth note, [Rational transport and real continuity](transport/atg-tr
 
 The fortieth note, [Marked multiplication and the continuous sector](marking/atg-marking.pdf), recovers the exact label shifts as polar unitaries of compressed multiplication. The modular orbit of their identity character gives a canonical continuous representation. It has zero spectral mass in the original normalized arrow span. Positive amplitudes from a random walk on prime exponents realize it in a fluctuation limit. The [interactive experiment](marking/marking.html) and [calculator and checks](marking/) show how a local sign changes the limit with every arrow held fixed.
 
+The forty-first note, [Dirac energy and variation under prime shifts](variation/atg-variation.pdf), puts the normalized arrows in the calibrated Dirac space. A geometric block bounds the rational heights of the output. At a growing budget a nonzero continuous part can coexist with strictly positive variation. An interference test against each fixed prime detects exactly the missing condition. The [offline experiment](variation/variation.html) and [calculator and checks](variation/) explore phase, height and heat response.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

@@ -1,0 +1,821 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Dirac energy and variation under prime shifts},pdfsubject={Height, phase and a continuous sector of arithmetic fluctuations}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}ENERGY AND PHASE \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Dirac energy and variation under prime shifts}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\AF}{\mathbb A_f}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ql}{\Q_{>0}^{\times}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\bt}{\mathbin{\bar\otimes}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Qh}{\widehat{\Z}}
+\newcommand{\cut}{\mathcal W}
+\newcommand{\AQ}{\mathcal Q}
+\newcommand{\lab}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Lu}{\mathcal U}
+\newcommand{\GG}{\Gamma_{\!s}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ddt}{\Delta^{it}}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\W}{\mathsf W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\alg}{\mathcal R}
+\newcommand{\Nt}{\mathcal N}
+\newcommand{\Ht}{\mathsf H}
+\newcommand{\U}{\mathsf U}
+
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\G}{G}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\dml}{\mathcal D}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Proj}{P_{\rm c}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\UA}{\mathsf A}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Kt}{\mathcal K_{\rm c}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\newcommand{\HHh}{\mathcal H_{\rm ar}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sh}{\mathcal S}
+\newcommand{\ax}{\mathrm{ax}}
+\newcommand{\Ax}{\mathcal H_{\rm ax}}
+\newcommand{\Jz}{J_0}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HHt}{\mathcal H_{\rm ht}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\al}{\alpha}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\vph}{\varphi}
+\newcommand{\trm}{\rm}
+\newcommand{\HtL}{\mathsf h}
+\newcommand{\rn}{\mathrm{ran}}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\muv}{\mu}
+\newcommand{\ord}{\operatorname{ord}}
+
+\newcommand{\Cal}{D_\Delta}
+\newcommand{\Lg}{L_\Delta}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\ellq}{\ell(q)}
+\newcommand{\xc}{x_q}
+\newcommand{\Tg}{T_{\mathbb A}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\va}{\mathsf V}
+\newcommand{\rr}{\rho}
+\newcommand{\trc}{\operatorname{Tr}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\ee}{\mathsf e}
+\newcommand{\ut}{\mathsf U}
+\newcommand{\pa}{\mathcal P}
+\newcommand{\norms}{\mathsf N}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Iar}{\iota}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\hg}{\mathsf H}
+\newcommand{\he}{\mathsf h}
+\newcommand{\labq}{\mathsf Q}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\sm}{\small}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\od}{\operatorname{ord}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\indic}{\mathbf{1}}
+\heading{01}{Dirac energy and variation under prime shifts}{NOTE 41 \quad / \quad ADELIC ATG}
+Does the calibrated, Fourier self-dual operator of Note 6 compel the amplitudes in Note 40 to vary negligibly under multiplication by each prime while keeping a nonzero continuous limit?
+
+\panel{\topic{Answer}No for the spectral and commutator tests of the existing geometry. The operator resolves rational height but preserves each rational label. A single local sign changes the limiting transport at exactly equal Dirac cost. A fixed cost bound suppresses the continuum itself.}
+
+\subh{Three results on the actual calibrated representation}
+\topic{Energy}The arithmetic state can be represented directly on the Haar space of the calibrated operator. There the spectral law of every packet is independent of its coefficient phases. Even the signed operator, additive Fourier symmetry and real reflection admit the parity sign at three. The marked arrows are held fixed when we compare packets.
+
+\topic{Cost}A geometric block gives a lower bound on the full commutator norm by the root mean square of the rational bit lengths of the output. For the heat packets of Note 40 we determine the optimal limiting error at every budget \(\exp(b\sqrt{s})\). It is governed by a Gaussian distribution conditioned on zero total log shift. Each \(b>0\) retains a positive fraction. Both signs have the same cost curve.
+
+\topic{Phase}A mixed measurement comparing the packet with a fixed marked prime arrow in the presence of the Dirac heat operator detects exactly the missing variation condition. The condition is measurable. Its saturation is an additional requirement. Even a preparation with a nonzero continuous component can have positive variation.
+
+\subh{What this means for the local net}
+The positive preparation still realizes the chiral net of Note 38 with its original modular clock. Neither this preparation nor a physical energy scale for its emergent translations follows from the calibration. No identification of the calibrated Dirac operator with a spacetime Hamiltonian enters the argument.
+
+{\small\color{teal}Pages 2--8 give the operator estimates. Pages 9--13 compute the distribution and heat response. Pages 14--16 test the phases. Pages 17--22 give the cost law, locality and the mixed measurement. Pages 23--24 give examples and the scope of the result.}
+
+\newpage
+\heading{02}{The arithmetic state in the Dirac space}{THE SAME RATIONAL LABEL ON BOTH SIDES}
+Write \(G=\Ql\), \(\A=\R\times\AF\), \(F=\Qh=\prod_p\Z_p\), with \(\vol(F)=1\). The action of \(q\) on the ad\`eles is multiplication at every place. We use natural logs except in bit lengths. On \(\M=L^\infty(\A)\rtimes\Q^\times\) take \(U_q f U_q^*(x)=f(q^{-1}x)\). The arithmetic corner and state of [19] are
+\[
+\begin{aligned}
+ W&=\{(e^{-u},y):y\in F,\ 0\le u\le k_f(y)\},&
+ k_f(y)&=\inf_p(1+v_p(y_p))\log p,\\
+ e&=\one_W,\qquad R=e\M e,&
+ Z&=\int_F k_f(y)\dd y ,\\
+ \psi(A)&=Z^{-1}\int_W E(A)(e^{-u},y)\dd u\dd y .
+\end{aligned}
+\]
+Here \(E\) takes the identity coefficient. On a regular copy with positive rational slot \(g\), multiplication acts on \(x\), and \(U_q\) sends \((x,g)\) to \((qx,qg)\). The product formula preserves Haar measure. For \(x=(t,y)\) take
+\[
+           \Om(x,g)=\one_{\{g=1\}}\one_W(x)(Zt)^{-1/2},
+\]
+with value zero outside \(W\). The vector state agrees with \(\psi\) on \(R\), since every nonidentity term changes the slot. We can use any one of the regular copies of page 3.
+
+\subh{Normalized arrows and the fixed reference}
+Put \(w_q=eU_qe,\ P_q=w_q^*w_q,\ \mu_q=\psi(P_q)\) and let
+\[
+        \Iar e_q=\zeta_q=\mu_q^{-1/2}w_q\Om,\qquad q\in G ,
+\]
+where \(e_q\) is the standard basis of \(\ell^2(G)\). These are unit vectors in distinct slots. Their compressed multiplication is [40, Theorem 1]
+\[
+ \Iar^*w_r\Iar=B_r,\qquad
+ B_re_q=b(r,q)e_{rq},\qquad
+ b(r,q)=\frac{\psi(P_qP_{rq})}{\sqrt{\mu_q\mu_{rq}}}>0 .             \tag{1}
+\]
+The polar unitary is \(S_re_q=e_{rq}\). The arithmetic modular group acts on the span by \(D_t e_q=q^{-it}e_q\). We keep these operators fixed throughout. \(D_t\) denotes time, and \(\Cal\) denotes the calibrated Dirac operator.
+
+\newpage
+\heading{03}{Why energy preserves the label}{THE TWO SUMMANDS OF THE SELF-DUAL OPERATOR}
+We use precisely the realization of [6, pp.~5--13] with gap endpoints \(\pm1/2\) and same-sign spacing scale \(2^{-20}\). In regular coordinates [19, p.~7], let \(\labq_g\) project onto the positive label \(g\) in all copies. The two signs of a rational are accounted for by pairing Fourier copies. Positive dilations multiply \(g\), and negative sign swaps the paired copies.
+
+\subh{Proposition 1. Exact grading}
+Every \(\labq_g\) reduces the signed operator \(\Cal\). Stabilized additive Fourier transformation \(\Jc\) sends \(\labq_g\) to \(\labq_{1/g}\), and real reflection \(\Rc\) preserves it.
+
+\topic{Index summand}The positive label is the seed rational \(n\). The real frequency multiplier, the finite Clifford flips and the resolution projections preserve \(n\). The normalized ball insertion intertwines each projection onto a fixed \(n\). Its range and orthogonal complement therefore split by \(n\), including the domains of the transported seed and auxiliary operator. Functional calculus preserves the splitting under calibration.
+
+\topic{Geometric summand}The dilation label is \(g\). For a nonzero pair \(w\) of rational coordinates and integer \(i\ge1\), the block couples two spin components by translation of the physical ad\`ele through \(gw\). It never translates \(g\). Both summands are copied by Fourier conjugation, inverting the positive label, and real reflection, leaving that label unchanged. These are permutations of the splitting. This proves the assertion including domains. \markend
+
+\subh{A useful block}
+Take the unrotated geometric copy with \(i=1,\ w=(1,0)\) and first spin coordinate. Here the coupling vanishes. Write \(H(q)=\max(a,d)\) for \(q=a/d\) reduced with \(a,d>0\) and put \(\ellq=\ceil{\log_2 H(q)}\). On this copy
+\[
+                \Cal|_g=1+\ell(g)+2^{-12}\Tg .                     \tag{2}
+\]
+The physical resolution operator \(\Tg\) is defined on page 6. Its lowest level is one. We use this existing copy to prove lower bounds for the whole operator and for the explicit heat experiment. No extra energy term is added.
+
+\newpage
+\heading{04}{What rephasing can preserve}{VECTOR SPECTRA AND OPERATOR COSTS}
+For any choice \(|z(g)|=1\) write \(C_z=\sum_g z(g)\labq_g\). By Proposition 1 this unitary commutes with all spectral projections of \(\Cal\). For bounded Borel \(F_0\) and \(a\in\ell^2(G)\),
+\[
+ \ip{\Iar a}{F_0(\Cal)\Iar a}
+       =\sum_q |a(q)|^2\ip{\zeta_q}{F_0(\Cal)\zeta_q}.              \tag{3}
+\]
+The formula extends to nonnegative unbounded functions by truncation. This is an equality of full spectral laws, including all finite moments whenever defined. It also holds jointly with the arithmetic clock, which is diagonal in the same labels.
+
+\subh{A single reversible sign}
+Put \(\chi(q)=(-1)^{v_3(q)}\). Since \(\chi(q^{-1})=\chi(q)\), \(C_\chi\) commutes with \(\Jc,\Rc\), the signed operator and all operators acting only on the physical ad\`eles. It fixes \(\Om\). For every bounded represented crossed-product element \(X\) define
+\[
+    \beta_\chi(X)=C_\chi X C_\chi^*,\qquad
+    \Lg(X)=\norm{[\Cal,X]} ,
+\]
+with value \(+\infty\) if domain preservation or boundedness fails. The action fixes all position multipliers and multiplies each \(U_q\) by \(\chi(|q|)\). It preserves the trace, arithmetic state and modular group. In particular
+\[
+     \norm{\beta_\chi(X)}=\norm X,\qquad
+     \Lg(\beta_\chi(X))=\Lg(X).                                   \tag{4}
+\]
+Conjugation also gives equality of the norms of commutators after any common spectral change of \(\Cal\). On replicas one can apply the sign independently to each rational register.
+
+\panel{\topic{The marks stay fixed}The automorphism itself sends \(w_3\) to \(-w_3\). We use it to construct a second test \(X'\) of the same cost in one unchanged apparatus. We do not identify \(w_3\) with \(-w_3\). A measurement involving the same reference \(w_3\) can distinguish the tests.}
+
+\subh{Positivity in standard form}
+On the cyclic state space the sign preserves the Tomita natural cone. Indeed it fixes \(\Om\), commutes with \(\Delta_\psi^{it}\) and maps \(R_+\) onto itself. Apply it to \(\Delta_\psi^{1/4} X\Om\), \(X\in R_+\), and take the closure. Thus preservation of that cone is compatible with a sign in the arrow coefficients. The nonnegative coordinate cone in \(\ell^2(G)\) is a separate object.
+
+Arbitrary \(z\) in (3) need not act by an automorphism of the represented algebra. The passage from (3) to (4) uses a character. On the coefficient factor of [20, pp.~12--15, 19--20] the same character preserves the height seminorm and the graph commutator norms, since the reference in each graph commutator acquires only a scalar.
+
+\newpage
+\heading{05}{Why fixed low energy loses the continuum}{A CONSEQUENCE OF LOCAL COMPACTNESS}
+Let \(P_B=\one_{[-B,B]}(\Cal)\). The corner is contained in the compact set \([0,1]\times F\). Choose a continuous compactly supported position function \(\phi\) equal to one there. Local compactness of [6] implies \(P_B M_\phi\) is compact, by factoring it through the resolvent. Hence \(P_B e\) is compact even though \(e\) is a measurable projection.
+
+\subh{Proposition 2. Escape of spectral mass}
+Suppose \(a_j\) are bounded in \(\ell^2(G)\) and \(a_j(q)\to0\) at every fixed label. Then, for each finite \(B\) and each \(t>0\),
+\[
+            \norm{P_B\Iar a_j}\to0,\qquad
+            \norm{e^{-t\Cal^2}\Iar a_j}\to0 .                     \tag{5}
+\]
+Indeed the embedded vectors tend weakly to zero and are supported in \(W\). Apply compactness for the first assertion. On the complementary energy range the heat norm is at most \(e^{-tB^2}\), giving the second assertion. The same argument works for any function vanishing at both ends of the spectrum. \markend
+
+\subh{A converse for bounded energy}
+A normalized family on the arrow span with uniformly bounded second energy moments has relatively compact closure there. To see this, truncate at \(B\), which leaves a tail in norm at most the common root mean square energy divided by \(B\). The truncated family is relatively compact by the preceding argument. Now use total boundedness and the isometry \(\Iar\).
+
+For any convergent subsequence, matrix coefficients of the fixed shifts \(S_r\) are therefore those of the original permutation representation. In this representation
+\[
+            \ip{a}{S_r a}\to0
+              \quad\text{as distinct rational }r\to1 .
+\]
+Approximate by finite support, where the coefficient vanishes outside a finite set of ratios. Thus no nonzero vector moves continuously in \(\log r\). In particular a normalized continuous packet limit cannot have bounded second moments of the original Dirac energy on this span.
+
+\panel{The scale \(t\) in (5) is a heat parameter. The Tomita--Takesaki parameter in \(D_t\) is a real group parameter with no heat damping. We never scale the modular clock.}
+
+\newpage
+\heading{06}{A height bound for every commutator}{AN EXACT TEST IN THE FIRST GEOMETRIC SPIN SLOT}
+For \(X\in\M\) write \(f_q=E(XU_q^*)\) for its bounded graph coefficients. This notation does not require a norm-convergent Fourier expansion. Use (2) and take the input in slot one.
+
+\panel{\topic{Theorem 3}For almost every source \(z\in\A\),
+\[
+        \sum_{q\in G}\ellq^2\,|f_q(qz)|^2\le\Lg(X)^2 .             \tag{6}
+\]
+This applies in particular to finite continuous sums, dilation multipliers and any bounded measurable extension with bounded commutator.}
+
+\subh{Two vectors at exactly the same resolution}
+In [6], \(L_j=2^{4^j}\), \(M_j=\lcm(1,\ldots,L_j)\), \(m_j=M_{2j}^3\). Let \(A_j\) select real steps of mesh \(1/L_j\) on \([-L_j,L_j)\) and finite functions supported in \(m_j^{-1}F\) constant on \(m_jF\)-cosets. With \(A_0=0\),
+\[
+                 \Tg=\sum_{j\ge1}\sqrt j\,(A_j-A_{j-1}).
+\]
+Fix finite \(Q\subset G\) containing one, and a box \(I\times V\) with \(I\) a bounded interval of positive length and \(V\) a compact open coset of positive measure. Approximate \(I\) by intervals \(I_j\) with endpoints in \((d/L_j)\Z\), where \(d\) clears all denominators in \(Q\). Every \(q I_j\) is a union of whole level-\(j\) real cells for large \(j\).
+
+On \(I_j\times V\) use the normalized indicator times a character at two with conductor \(2^{h_j}\Z_2\). Choose \(h_j\) so that
+\[
+          v_2(m_{j-1})< h_j+v_2(q)\le v_2(m_j)
+                                      \qquad(q\in Q).
+\]
+The gap tends to infinity, so this is possible. Call this unit vector \(v_j\). Each physical dilation \(v_j(q^{-1}\cdot)\) lies in \(A_j\) and is orthogonal to \(A_{j-1}\). Indeed \(qV\) is a union of coarse finite cells inside the fine support for large \(j\). The dilated character is constant on fine cells and integrates to zero on each coarse one.
+
+\subh{Proof of (6)}
+Pair the commutator on \(v_j\) with the orthonormal outputs \(U_qv_j\) in their respective slots. By (2) the two resolution energies cancel. The matrix element is exactly \(\ellq\) times the mean of \(f_q(qz)\) on \(I_j\times V\). Apply Bessel's inequality and let \(j\to\infty\). Shrinking dyadic intervals and nested finite cosets then give (6) by differentiation of averages, first on bounded boxes and then by exhaustion. Take a countable exhaustion of \(G\). \markend
+
+\newpage
+\heading{07}{The price of preparing an arrow packet}{OUTPUT ERROR IN THE ARITHMETIC STATE}
+We measure the observable \(X\) in the ambient geometry before the corner cut. Define
+\[
+         a_X=\Iar^*eXe\Om,\qquad
+         a_X(q)=\frac{1}{\sqrt{\mu_q}}\int_{P_q} f_q(qz)\dd\psi(z),
+\]
+where \(P_q\) also denotes its source set. By Cauchy--Schwarz and (6),
+\[
+ \boxed{\quad
+       \sum_{q\in G}\ellq^2|a_X(q)|^2\le\Lg(X)^2,\qquad
+       \ellq |a_X(q)|\le\sqrt{\mu_q}\,\Lg(X) .\quad}              \tag{7}
+\]
+The first inequality still holds for the full graph components if each squared coefficient is replaced by \(\int_{P_q}|f_q(qz)|^2\dd\psi(z)\).
+
+\subh{Uniform bounds and exact lifts}
+A bounded family of projected outputs with bounded commutators has uniformly small tails outside the finite sets \(\ellq\le M\), by (7). It is relatively compact in the normalized arrow span, with the same obstruction to continuous transport as on page 5. There is no need for a uniform bound on \(\norm X\) in this statement.
+
+If \(a\) has finite support and we require the full equality
+\(eXe\Om=\Iar a\), then \(f_q(qz)=a(q)/\sqrt{\mu_q}\) almost everywhere on \(P_q\). All the finitely many sources intersect in positive measure [40, p.~3]. Using (6) on this intersection gives
+\[
+       \Lg(X)^2\ge\sum_q\ellq^2\,\frac{|a(q)|^2}{\mu_q}.          \tag{8}
+\]
+This proof uses exact realization. For state-norm approximation we use (7).
+
+\subh{A lift that always exists}
+Take the finite multiplier sum
+\[
+                 X(a)=\sum_q a(q)\mu_q^{-1/2}U_q .                 \tag{9}
+\]
+It gives the required equality. If an observable in the original continuous algebra is desired, multiply on the left by a fixed compactly supported ATG Lipschitz function equal to one on \([0,1]\times F\). A piecewise linear real plateau times \(\one_F\) works. This adds at most a fixed factor to the bound on \(\norm X+\Lg(X)\) by Leibniz.
+
+\panel{We charge the lift. We make no bounded-commutator assumption on the sharp window projection \(e\). The cut and the state are the already specified measurement.}
+
+\newpage
+\heading{08}{Controlling the cost of the lift}{A UNIFORM ESTIMATE FOR DILATIONS}
+\topic{Lemma 4}There is a constant \(C\) independent of \(q\) with
+\[
+ \Lg(U_q)\le C(1+\ellq)^2,\qquad
+ \norm{X(a)}+\Lg(X(a))\le C\sum_q
+                     \frac{(1+\ellq)^2 |a(q)|}{\sqrt{\mu_q}} .    \tag{10}
+\]
+The polynomial power is sufficient here. The second bound follows from the first.
+
+\subh{Dependence of the resolution estimates on the ratio}
+Put \(J=2+\ellq\). We detail the dependence in [5, pp.~9--12] and [6, pp.~6--8]. For \(j\ge J\), both numerator and denominator of \(q\) are at most \(L_j\). The label cutoffs pass to level \(j+1\), since the corrected numerator and rational height grow by at most \(H(q)\). Both finite subgroup requirements pass too, since \(m_{j+1}/m_j\) is divisible by every integer up to \(L_j\). Indeed \(L_{2j+2}=L_{2j}^{16}\), so each required prime power is gained in the least common multiple.
+
+Real supports fit the next window. Dilated cells have length \(q/L_j\). The two boundary cells per step give leakage norm at most \(C\sqrt{H(q)L_j/L_{j+1}}\le C/L_j\) by summing squared boundary errors. This applies also to \(q^{-1}\). For \(j<J\) bound leakage by one. In the block argument the seven central diagonals cost a constant, and the other rows and adjoint rows cost at most
+\[
+ C\sum_{j\ge1}\sqrt{j+4}
+             \big(\one_{j<J}+L_j^{-1}\big)=O(J^{3/2}).
+\]
+This bounds each resolution commutator. It also bounds the insertion error weighted on the right by the seed resolution. The normalized balls intertwine dilations exactly, and the copy vectors \(h_j=j^{-1/2}\one_{[j,2j)}\) satisfy \(\sqrt j\,\norm{h_j-h_i}\le2\sqrt{|j-i|}\) on the central diagonals [5, p.~11].
+
+\subh{Remaining terms}
+The geometric offset and coupling change by \(O(J)\). Real and corrected numerator band indices change by at most \(J+1\) since the thresholds grow by fourth powers. In the seed the squared distance of the vectors of square roots of local weights is at most \(2\log H(q)\). For total weight \(W>0\), normalizing increases the distance by at most \(2/\sqrt W\), and the band index divided by \(W\) is bounded [6, p.~6]. If a vector vanishes the other has weight \(O(J)\). The seed change is thus \(O(\sqrt J)\).
+
+The lift formula of [6, p.~8] multiplies the two weighted errors by at most \(33\) each. Fourier copies use the inverse bound, and the bounded sign correction costs a constant. This proves (10) on the full domain. \markend
+
+\newpage
+\heading{09}{The packets and the two limiting variables}{PRIME EXPONENTS AT FIXED REAL LOG FREQUENCY}
+Use the symmetric averaging process of [40, pp.~11--16]. Its measured rates are
+\[
+ \al_p=\mu_p=Z^{-1}\sum_{j\ge p}\frac{\log(1+1/j)}{M(j)},
+        \qquad M(j)=\lcm(1,\ldots,j).
+\]
+They are strictly positive and decay exponentially since \(M(j)\ge 2^j/(j+1)\). At averaging scale \(s\) let \(K_p=N_p^+-N_p^-\) for independent Poisson counts of mean \(s\al_p\). Set
+\[
+ Q_s=\prod_p p^{K_p},\quad X_s=\log Q_s,\quad
+ \sigma^2=2\sum_p\al_p(\log p)^2,\quad c_s=\sqrt{2\pi s\sigma^2}.
+\]
+Only finitely many jumps occur almost surely. Let \(p_s(q)=\pr(Q_s=q)\) and \(h_s(q)=\sqrt{p_s(q)}\). On \(\ell^2(G)\), for any lift \(|\eta_s|=h_s\), form the packet
+\[
+          I_s^\eta f(q)=\sqrt{c_s}\,\eta_s(q) f(x_q),
+                   \qquad x_q=\log q .                            \tag{11}
+\]
+We write \(I_s\) for the positive lift and use continuous compactly supported profiles unless specified otherwise. The squared norm converges to \(\norm f_2^2\) and
+\[
+ \norm{S_r I_s f-I_s V_{\log r}f}=O_{r,f}(s^{-1/4}),\qquad
+                 V_a f(x)=f(x-a),                                  \tag{12}
+\]
+for each fixed \(r\) by [40, Lemma 6 and Theorem 7]. The estimate uses the square-root distance between a Poisson law and its translate. We take the packet limit first.
+
+\subh{The second variable}
+For \(K_p=v_p(q)\), unique factorization gives
+\[
+  R_s(q)=\frac{\log H(q)}{\sqrt s}
+     =\frac{\sum_p |K_p|\log p+|x_q|}{2\sqrt s}.                    \tag{13}
+\]
+On a fixed real log band, the signed sum \(\sum K_p\log p\) stays bounded while the sum of the absolute contributions can grow. The distribution of this second variable controls both the Dirac heat experiment and the cost of approximating the packets.
+
+\panel{The measured rates give one explicit family of tests. The conclusions about this family use its independence and tails. The operator estimates of pages 3--8 are independent of that choice.}
+
+\newpage
+\heading{10}{A conditional Gaussian limit}{THE ARITHMETIC LOG BAND HAS FIXED WIDTH}
+Let \(Y_p\) be independent centered real normals of variance \(2\al_p\). Write
+\[
+  Y=\sum_p Y_p\log p,\qquad
+  Z_p=Y_p-\frac{2\al_p\log p}{\sigma^2}Y,\qquad
+  R_*=\tfrac12\sum_p|Z_p|\log p .
+\]
+All sums converge absolutely almost surely, by \(\sum_p\sqrt{\al_p}\log p<\infty\). The residual vector is independent of \(Y\) and \(\sum_p Z_p\log p=0\). This defines exactly what conditioning the Gaussian on zero total logarithm means.
+
+\panel{\topic{Theorem 5}For \(g\in C_c(\R)\), finite \(A\) of primes and bounded continuous \(\Phi\),
+\[
+ c_s\E\left[g(X_s)\Phi\left((K_p/\sqrt s)_{p\in A},R_s(Q_s)\right)\right]
+       \ \longrightarrow\
+          \int g(x)\dd x\ \E\Phi\left((Z_p)_{p\in A},R_*\right).     \tag{14}
+\]}
+
+\subh{Proof for finitely many coordinates}
+Start with a Schwartz test of compact Fourier support and omit \(R_s\). Insert \(\exp(i\sum_{p\in A}u_p K_p/\sqrt s)\), taking \(u_p=0\) elsewhere. With \(\widehat g(t)=\int g(x)e^{-itx}\dd x\), Fourier inversion gives
+\[
+ \frac{c_s}{2\pi}\int \widehat g(t)
+    \exp\!\left(-2s\sum_p\al_p
+                [1-\cos(t\log p+u_p/\sqrt s)]\right)\dd t .
+\]
+Use \(1-\cos(x+y)\ge(1-\cos x)/2-y^2/2\), by the chord triangle inequality. Two primes have irrational log ratio. Their unperturbed terms bound the integrand by a decaying exponential away from zero on the compact Fourier support and give a Gaussian majorant near zero after putting \(t=v/\sqrt s\). The perturbation costs at most a constant factor. Dominated convergence gives
+\[
+ \widehat g(0)\frac{\sigma}{\sqrt{2\pi}}
+   \int_{\R}\exp\!\left(-\sum_p\al_p(v\log p+u_p)^2\right)\dd v
+     =\widehat g(0)\,\E e^{i\sum_{p\in A}u_p Z_p}.
+\]
+The equality follows by completing the square. The uniform bound on \(c_s\pr(X_s\in[y,y+1])\) from [40, p.~12] permits approximation in the norm \(\sum_j\sup_{[j,j+1]}|g|\), also with a phase inserted. Smooth compact tests are approximated by smooth Fourier cutoffs. This proves the characteristic function limit for continuous compact tests. For \(g\ge0\) normalize by its mass and apply the continuity theorem. Linear combinations give the general case.
+
+\newpage
+\heading{11}{Height on the limiting hyperplane}{UNIFORM TAILS AND THE ABSENCE OF ATOMS}
+\subh{Passing to all primes in (14)}
+For every \(p\), condition on all counts except those of either two or three, choosing a prime different from \(p\). Membership in a fixed band \(|X_s|\le K\) allows only a bounded number of values for that remaining exponent. Its largest atom is \(O(1/\sqrt s)\) by the Fourier integral of \(e^{-2s\al(1-\cos t)}\) on the circle. Consequently, uniformly in \(p\) and \(s\ge1\),
+\[
+ c_s\E\!\left[\one_{|X_s|\le K}|K_p|/\sqrt s\right]
+         \le C_K\,\E |K_p|/\sqrt s\le C_K\sqrt{2\al_p}.
+\]
+Sum the tails against \(\log p\) and use (13). This gives (14) first for bounded Lipschitz tests by finite truncation, then for bounded continuous tests by weak convergence. The same reasoning allows bounded test intervals and sets with null boundary under the limiting measure. \markend
+
+\subh{The distribution \(F_*(u)=\pr(R_*\le u)\)}
+It is continuous, vanishes at zero and satisfies \(0<F_*(u)<1\) for every \(u>0\). Here are the details.
+
+\topic{No atoms}The vector \((Z_p)_p\) is almost surely nonzero since \(Z_3\) has positive variance. Its weighted sum is zero, so some two coordinates have strictly opposite signs. For a fixed pair, resolve the two independent Gaussian inputs into their log sum and an independent nondegenerate Gaussian on its kernel. Conditional on the sum and all other inputs, the two residuals vary along the same kernel line. Where their signs are opposite, \(R_*\) is piecewise affine with nonzero slope. Each level has conditional probability zero there. Take the countable union over pairs.
+
+\topic{Both tails}The unbounded tail follows from \(R_*\ge|Z_3|\log3/2\). Also \(R_*\le\sum_p|Y_p|\log p\). The latter can be made arbitrarily small with positive probability by bounding a finite set of coordinates and using the small expected tail independently.
+
+\panel{In a packet of bounded log support, the bit length divided by \(\sqrt s\) therefore converges in distribution to \(R_*/\log2\), after dividing the packet by its norm. The limit is the same for every phase choice. It is independent of the limiting real log coordinate.}
+
+\newpage
+\heading{12}{What the resolution term contributes}{AN ESTIMATE ON THE ACTUAL ARITHMETIC VECTORS}
+Use the embedding in (2). On each compact log band \(|\log q|\le K\), write \(q=a/d\) reduced. From [40, Lemma 2] we have, with comparison constants depending only on \(K\),
+\[
+           \mu_q\asymp_K d^{-1}\asymp_K H(q)^{-1}.                  \tag{15}
+\]
+In the output position \((t,y)\), the unit vector \(\zeta_q\) is \(\sqrt{q/(Z\mu_q t)}\) on \(W\cap qW\) in slot \(q\). In particular \(y\in aF\).
+
+\subh{Lemma 6. The physical resolution is lower order}
+Uniformly in this band,
+\[
+             \norm{\Tg\zeta_q}^2
+                \le C_K[1+\log(1+\log H(q))].                     \tag{16}
+\]
+\topic{Proof}At \(t=e^{-u}\) both endpoints are admitted. Write \(y=az\) and the input finite point as \(dz\). One of \(a,d\) is odd. The corresponding endpoint gives
+\(u\le K+(1+v_2(z_2))\log2\). By (15), after substituting \(y=az\) the squared norm density in \(\dd u\dd z\) is bounded by a constant depending only on \(K\). Integrating the geometric tail at two shows that \(u>R\) carries squared norm \(O_K(e^{-R})\) for \(R\ge0\).
+
+Suppose \(L_j\ge H(q)\) and \(j\) is large enough in terms of \(K\). Discard \(t<L_j^{-1/4}\). At other \(t\) the two finite conditions use \(M(\floor{1/t})F\) and \(q M(\floor{q/t})F\), when both real coordinates are in range. Their intersection contains \(m_j F\), since \(a\) and the two least common multiples each divide \(M_{2j}\). The intersection lies in \(F\), so the finite cut is exact.
+
+The endpoints and the two integer parts change on at most \(O_K(L_j^{1/4})\) real cells. Discard them too. On the retained range the squared density integrated over \(aF\) is at most \(C_K L_j^{1/4}\), so these boundary cells cost \(O_K(L_j^{-1/2})\) in squared norm. Elsewhere \(t^{-1/2}\) changes by relative error \(O(L_j^{-3/4})\) within a cell. This constructs an approximant in \(A_j\) with total squared error \(O_K(L_j^{-1/4})\).
+
+Finally \(\norm{\Tg\zeta_q}^2=\sum_{j\ge0}\norm{(1-A_j)\zeta_q}^2\). The early terms cost at most one each and the remaining bounds sum, proving (16). \markend
+
+\newpage
+\heading{13}{A heat scale with nonzero response}{THE SIGNED DIRAC OPERATOR IN THE GEOMETRIC COPY}
+For \(\tau\ge0\) set
+\[
+ M_{s,\tau}=\Iar^* e^{-\tau\Cal^2/s}\Iar,\qquad
+ m_{s,\tau}(q)=\ip{\zeta_q}{e^{-\tau\Cal^2/s}\zeta_q}.
+\]
+This compression is the diagonal multiplier by \(m_{s,\tau}\). It need not satisfy a semigroup law after compression. The heat operators used here are those of [6], distinct from the symmetric random walk of [40].
+
+\subh{Theorem 7. Limiting heat response}
+Let \(G_\tau(u)=\exp[-\tau (u/\log2)^2]\). For each lift in (11),
+\[
+ \begin{split}
+  \norm{e^{-\tau\Cal^2/s}\Iar I_s^\eta f
+           -\Iar G_\tau(R_s)I_s^\eta f}&\longrightarrow0,\\
+  \ip{I_s^\eta f}{M_{s,\tau} I_s^\eta f}
+        &\longrightarrow\norm f_2^2\,\E G_\tau(R_*) .
+ \end{split}\tag{17}
+\]
+Here \(G_\tau(R_s)\) multiplies label \(q\) by \(G_\tau(R_s(q))\).
+
+\topic{Proof}The function \(y\mapsto e^{-\tau y^2}\) is Lipschitz. By (2), on \(R_s(q)\le A\) in a fixed log band, the error per unit vector in the first line is at most
+\[
+           C_\tau(2+2^{-12}\norm{\Tg\zeta_q})/\sqrt s=o(1)
+\]
+uniformly, by (16). The two units absorb the offset and ceiling. Errors at distinct labels are orthogonal. Outside this height range use the bound two and then tightness from (14) as \(A\) increases. The second line follows from (14). \markend
+
+\subh{Which sectors survive?}
+For fixed \(r\), \(|\log H(rq)-\log H(q)|\le\log H(r)\) by submultiplicativity and inversion. Thus the limiting weight in (17) is asymptotically unchanged by each fixed shift. After normalizing by \((\E G_{2\tau}(R_*))^{-1/2}\), which is finite and positive, the filtered positive packets still realize the plain translations. The parity packets still realize the signed translations. This follows by (12), the Lipschitz bound and (17) after compression.
+
+\panel{A fixed positive heat time kills the escaping vectors by (5). Heat time \(\tau/s\) resolves a nonzero distribution of their energies in this copy. It preserves both phase choices. This is a computed scale for a chosen experiment, independent of modular time.}
+
+\newpage
+\heading{14}{The normalized variation can stay positive}{AN EXACT DEFECT AT EQUAL DIRAC COST}
+For \(K>0\) use the variation of [40, Eq.~(14)]
+\[
+     \va_s(\eta;K)=c_s\sum_p\al_p
+          \sum_{|x_q|\le K}|\eta_s(pq)-\eta_s(q)|^2 .              \tag{18}
+\]
+For \(|\eta_s|=h_s\), its vanishing for every \(K\) is equivalent to
+\(\norm{S_r I_s^\eta f-I_s^\eta V_{\log r}f}\to0\) for every fixed \(r,f\). Indeed the squared norm is the inner sum with \(r\) and weight \(c_s|f(x_q)|^2\). Single-prime estimates telescope on enlarged bands. The uniform translated-interval bound on page 10 dominates each prime term before its summable weight.
+
+\subh{Proposition 8. The limit for characters}
+For any character \(z\) of the discrete group \(G\),
+\[
+           \lim_s\va_s(zh;K)=2K\sum_p\al_p|z(p)-1|^2 .             \tag{19}
+\]
+For each fixed prime replace \(h_s(pq)\) by \(h_s(q)\) in the root mean square norm on the band. The error tends to zero by (12) with a profile equal to one there. The normalized band mass tends to \(2K\). Summing by the domination just given proves (19). \markend
+
+For the sign \(\chi(q)=(-1)^{v_3(q)}\) the limit is \(8K\al_3>0\), while the positive lift gives zero. Nevertheless (3) holds exactly. For every finite truncation the lifts in (9) satisfy \(X(\chi a)=\beta_\chi(X(a))\), so (4) holds exactly too. The same is true of the optimal commutator cost for a prescribed approximation error, by applying \(\beta_\chi\) in both directions.
+
+\subh{A bound for any pair of lifts}
+For any phase, the parallelogram identity at three gives
+\[
+ \va_s(\eta;K)+\va_s(\chi\eta;K)\ \ge\
+  2\al_3 c_s\sum_{|x_q|\le K}\big(h_s(3q)^2+h_s(q)^2\big)
+                   .
+\]
+The right side tends to \(8K\al_3\). Thus no nonempty class of such preparations closed under the sign can force vanishing for all its members.
+
+\subh{The continuity test}
+In the two profile coordinates the limiting actions are \(V_{\log r}\) and \(\chi(r)V_{\log r}\). Along \(r_j=(9j+3)/(9j+2)\to1\), the former tends strongly to \(I\) and the latter to \(-I\). Thus the latter has zero continuous part. This uses the limit in averaging scale at each fixed ratio before taking \(r_j\to1\).
+
+\panel{Minimizing a cost that is invariant under (4) cannot by itself distinguish these two alternatives whenever one is admissible. A minimizer, if it exists, has a partner. This applies to spectral costs and the commutator cost, with the same packet magnitudes.}
+
+\newpage
+\heading{15}{A nonzero continuous component is insufficient}{AN EXACTLY LOCAL CHANGE WITH A TUNABLE LIMIT}
+One might restrict attention to experiments already known to retain some continuous transport. The following family passes that test while violating (18).
+
+For \(a>0\) use the coefficient sign
+\[
+ z_s(q)=
+ \begin{cases}
+   1& |v_3(q)|\le a\sqrt s,\\
+   (-1)^{v_3(q)}& |v_3(q)|>a\sqrt s .
+ \end{cases}
+ \qquad \rho_a=\pr(|Z_3|\le a)\in(0,1).
+\]
+This diagonal unitary tends strongly to the identity on the original label space and commutes with the signed Dirac operator, stabilized Fourier transform and modular clock. It is eventually one on each fixed label. It need not normalize the crossed product. We use (3) here, without claiming (4) for a variable sign.
+
+\subh{Proposition 9. Two sectors from one preparation}
+The space generated in the limit by these profiles and their fixed shifts is
+\[
+ L^2(\R)\oplus L^2(\R),\qquad
+ S_r^{\rm lim}=V_{\log r}\oplus \chi(r)V_{\log r}.
+\]
+The initial profile \(f\) corresponds to \((\sqrt{\rho_a} f,\sqrt{1-\rho_a} f)\). In particular its continuous squared norm fraction is exactly \(\rho_a\), and
+\[
+                 \lim_s\va_s(z_s h;K)=8K\al_3(1-\rho_a)>0.         \tag{20}
+\]
+
+\topic{Proof}Split each packet on the two disjoint exponent sets. Equation (14) gives the indicated masses. Every fixed shift changes membership only in a strip of width \(O_r(s^{-1/2})\) in the scaled coordinate at three. The strip has vanishing normalized mass on compact log bands, since the limiting Gaussian has no atoms. Thus (12) applies separately on each piece with the displayed phases. Their joint scalar products give the direct sum on the generated span. The strong limit of the shifts along \(r_j\) is \(I\oplus(-I)\). Adding or subtracting its action separates the two components, proving that the generated space is the entire sum.
+
+Only the shift at three changes parity. Off the vanishing boundary, the positive piece has zero limiting defect and the parity piece contributes four times its mass. The domination from page 14 proves (20). \markend
+
+\panel{At each finite cutoff the change is a diagonal sign at the single prime three. This gives the obstruction with a nonzero continuous projection, while the positive and pure parity examples give the two endpoints.}
+
+\newpage
+\heading{16}{Even full continuity leaves a convention}{THE DIFFERENCE BETWEEN A REPRESENTATION AND ITS COORDINATES}
+Can one require the whole profile experiment to be continuous and deduce the exact phase convention of (18)? There are two distinct examples.
+
+\subh{A shift of the origin}
+For \(z(q)=q^{i\lambda}\), \(\lambda\in\R\), the limiting action \(r^{-i\lambda}V_{\log r}\) is strongly continuous. Formula (19) is positive for \(\lambda\ne0\) by irrationality of \(\log2/\log3\). These characters preserve the spectral laws and commutator norms by the character argument of page 4. They intertwine Fourier transformation with the inverse character and in general do not commute with it. Fixing the identity character of [40] as an origin eliminates this freedom for the pointed orbit.
+
+\subh{A real even change of profile}
+On the already measured real log coordinate put
+\[
+        u(x)=\begin{cases}
+           1&\cos(\pi x/\log3)\ge0,\\
+          -1&\cos(\pi x/\log3)<0 .
+        \end{cases}
+\]
+It is even, so multiplication by \(u(\log q)\) commutes with the stabilized additive Fourier symmetry and with the modular conjugation \(Je_q=e_{1/q}\) extended antilinearly. It preserves all spectral laws. The limiting shifts on profile coordinates are
+\[
+                 M_u V_{\log r} M_u .
+\]
+These act continuously on the whole space by unitary conjugation. This follows from (12) applied to the profile \(uf\). The estimate only requires boundedness for the shift error, and (14) applies since the jumps on compact bands form a null set. But \(u(x+\log3)=-u(x)\) almost everywhere. The single prime three contributes \(8K\al_3\) in the limit of (18).
+
+\panel{\topic{Scope}This is a redefinition of a common real profile. There is no claim that evaluating it jointly from separated prime registers is a free local tensor map. The example on page 15 needs only one prime register and has both sectors.}
+
+\subh{What would settle the reference?}
+A literal identification with the untwisted shifts in fixed profile coordinates is stronger than continuity up to unitary equivalence. It fixes the measured correlation with each reference arrow. The Dirac spectral law of a single packet loses these correlations when the distinct output labels are orthogonal. Page 22 gives a way to measure them.
+
+\newpage
+\heading{17}{The optimal error at a growing budget}{APPROXIMATION IN THE PHYSICAL STATE NORM}
+We now quantify the cost of retaining the heat profiles. Take a fixed \(f\in C_c(\R)\) and any \(|\eta_s|=h_s\). For \(b\ge0\) put
+\[
+  d_s(b)=\inf_{\Lg(X)\le e^{b\sqrt s}}
+           \norm{eXe\Om-\Iar I_s^\eta f}.
+\]
+Here \(X\) may be complex, corresponding to measuring both quadratures. The infimum can range over all bounded elements of the represented crossed-product von Neumann algebra with the indicated commutator bound, or over the original finite sums of compactly supported Lipschitz coefficients. We obtain the same limit.
+
+\panel{\topic{Theorem 10. Sharp cost curve}
+\[
+             \lim_s d_s(b)^2=\norm f_2^2\,[1-F_*(2b)] .             \tag{21}
+\]
+The same formula holds if we charge \(\norm X+\Lg(X)\) or measure the error only after projection to the normalized arrow span. The coefficient two comes from the square root of the source probability.}
+
+\subh{A small set of labels carrying almost all the mass}
+For \(s\) sufficiently large, take the finite rectangle
+\[
+ \mathcal T_s=\{q:v_p(q)=0\ (p>(\log s)^2),\
+                       |v_p(q)|\le\ceil{s^2}\ \text{otherwise}\}.
+\]
+Then \(\log|\mathcal T_s|=O((\log s)^3)=o(\sqrt s)\). The chance of any excluded large-prime jump is at most \(2s\sum_{p>(\log s)^2}\al_p\). The chance of more than \(s^2\) jumps in total is \(O(1/s)\). Both vanish after multiplication by \(c_s\). These conclusions also hold after every fixed shift, using the same argument with the exponent threshold decreased by a fixed amount once the cutoff includes its primes.
+
+\subh{Lower bound}
+Let \(K\) contain the support in \([-K,K]\). For \(q\in\mathcal T_s\) in this band with \(R_s(q)>2b+\eps\), the second part of (7) and (15) imply
+\[
+             |a_X(q)|\le C_K e^{-\eps\sqrt s/2}.
+\]
+The squared norm of these output coefficients tends to zero uniformly in the budget. On exactly this set the target squared norm tends to \(\norm f_2^2[1-F_*(2b+\eps)]\) by (14). Project onto those coordinates and apply the reverse triangle inequality. Then let \(\eps\downarrow0\). This proves the lower bound even in the projected norm.
+
+\newpage
+\heading{18}{Building packets at the optimal cost}{THE UPPER BOUND AND ITS CONSEQUENCES}
+Suppose \(b>0\). Choose \(\delta_s=s^{-1/4}\), and retain only
+\[
+        A_s(b)=\mathcal T_s\cap\{q:R_s(q)\le 2b-\delta_s\}.
+\]
+Use \(a=\one_{A_s(b)}I_s^\eta f\) in (9). On its support,
+\[
+       \mu_q^{-1/2}\le C_K e^{(b-\delta_s/2)\sqrt s},\qquad
+       \ellq=O_b(1+\sqrt s).
+\]
+The \(\ell^1\) norm of \(a\) is at most \(|\mathcal T_s|^{1/2}\norm a_2\) with \(\norm a_2=O_f(1)\). By (10) the norm plus commutator cost, including the optional position plateau, is bounded by
+\[
+       C_{K,b,f}\exp\big(b\sqrt{s}-s^{1/4}/2+O((\log s)^3)\big).
+\]
+This is eventually at most \(e^{b\sqrt s}\). The corner output equals the truncated vector exactly. Its squared error tends to the right hand side of (21) by continuity of \(F_*\) and (14). For \(b=0\) use the zero observable. This finishes the proof of Theorem 10. \markend
+
+\subh{Three regimes}
+For nonzero \(f\), the error has a particularly simple interpretation. Write \(B_s\ge1\) for the available commutator budget.
+\begin{center}
+\begin{tabularx}{.98\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Growth of \(\log B_s\)} & \textbf{Best squared error as a fraction of target mass}\\
+\midrule
+\(o(\sqrt s)\) & Tends to one.\\
+\(\log B_s/\sqrt s\to b\in(0,\infty)\) & Tends to \(1-F_*(2b)\), strictly between zero and one.\\
+\(\log B_s/\sqrt s\to\infty\) & Tends to zero.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+These follow by monotonicity and comparison with fixed \(b\). Full approximation requires the last regime, since any bounded subsequence of the ratio would have a nonzero error floor.
+
+\panel{This growth law refers to a specified heat scale and a specified target in the state norm. The clock does not dictate how fast \(s\) grows with the number of replicas. A slow choice can keep the cost subpolynomial in that number. No universal price as a function of physical time follows.}
+
+\newpage
+\heading{19}{Transport at the optimal error}{THE RETAINED FRACTION IS A GENUINE LIMIT}
+The optimal approximation could in principle retain some mass while destroying the shift action. For the construction on page 18 we can compute that action. Write
+\[
+         J_s f=\one_{A_s(b)}I_s f,\qquad \theta_b=F_*(2b)>0
+                 \qquad (b>0).
+\]
+Then
+\[
+ \ip{J_s g}{J_s f}\to\theta_b\ip{g}{f},\qquad
+           \norm{S_rJ_s f-J_sV_{\log r}f}\to0.                      \tag{22}
+\]
+The first assertion follows from (14). For the second, the part of the discrepancy from the heat amplitudes tends to zero by (12). Crossing the rectangular boundary has negligible mass by page 17. The height boundary can be crossed only inside a strip of width \(2\log H(r)/\sqrt s\) centered at \(2b-\delta_s\) in \(R_s\). The mass of this strip on each fixed log band tends to zero by (14) and the absence of atoms. This proves (22).
+
+\subh{The sign survives every such cut}
+After multiplying \(J_s\) by \(\theta_b^{-1/2}\) we have a nonzero isometric limit with untwisted transport. The cost estimate of page 18 absorbs this constant factor. For \(C_\chi J_s\), the identical argument gives the signed transport. Normalized or unnormalized, their finite costs in (9) agree exactly.
+
+For the two normalized truncated lifts the limits in (18) are again \(0\) and \(8K\al_3\). The termwise proof uses (22) and the summation is dominated by the original interval bound times \(\theta_b^{-1}\). These lifts now have the same truncated magnitudes.
+
+\subh{Keeping a continuous component at this budget}
+For the sign of page 15, the continuous fraction in the normalized retained family is
+\[
+       \frac{\pr(R_*\le2b,\ |Z_3|\le a)}{\pr(R_*\le2b)} .
+\]
+Indeed the two cuts have asymptotically stable boundaries and the joint limit is (14). As \(a\) goes from zero to infinity this fraction changes continuously from zero to one. An intermediate choice gives positive variation with a nonzero continuous sector at the same budget.
+
+\panel{The displayed approximation error in (21) is for unnormalized truncation of a specified target. Renormalizing the retained profiles gives the isometry in (22) divided by its mass factor. It changes the error against the original target.}
+
+\newpage
+\heading{20}{Can the height cut be made prime by prime?}{LOCAL EXPONENT WINDOWS WITH POSITIVE LIMITING MASS}
+The sharp cut \(A_s(b)\) uses a joint height. To retain a nonzero sector one can use a more restrictive product of windows. For \(b>0\), choose \(\gamma_p=c\,\al_p^{1/4}\) with \(c>0\) small enough that
+\[
+                        \sum_p\gamma_p\log p<2b .
+\]
+On \(\mathcal T_s\) keep only \(|v_p(q)|\le\floor{\gamma_p\sqrt s}\) for every prime. Call the resulting rectangle \(\mathcal B_s\). Its log height is at most \(\sqrt s\sum_p\gamma_p\log p\). The proof of page 18 gives the budget with strict exponential slack.
+
+\subh{Proposition 11. Positive mass in a product of windows}
+For each compact profile the retained squared norm tends to
+\[
+       \norm f_2^2\ \pr(|Z_p|\le\gamma_p\text{ for every }p)>0
+                  \quad(f\ne0).
+\]
+As on page 11, conditioning on a different prime gives, for \(s\ge1\),
+\[
+ c_s\pr\big(|X_s|\le K,\ |K_p|>\gamma_p\sqrt s\big)
+                 \le C_K\frac{2\al_p}{\gamma_p^2}.
+\]
+These tail bounds sum. Thus finite-coordinate convergence gives the full limit by exhausting the primes. The rectangular restriction \(\mathcal T_s\) itself loses vanishing mass.
+
+For positivity, take \(d>0\) small. The event \(|Y_p|\le d\gamma_p\) for all primes has positive probability by independence, positivity of each factor, and summability of the excluded probabilities. On it \(|Y|\le d\sum_p\gamma_p\log p\), and
+\(\sup_p\al_p\log p/\gamma_p<\infty\). The formula for \(Z_p\) on page 10 puts every \(|Z_p|\) below \(\gamma_p\) for sufficiently small \(d\). \markend
+
+A fixed shift moves only finitely many exponents. Their Gaussian marginals have no boundary atoms, so the proof of (22) works for this rectangle. The signs of pages 14 and 15 still act at a single site. Their limiting fractions are obtained by conditioning on the new rectangle.
+
+\panel{This answers the locality question for the exponent windows. Evaluating \(f(\sum_p v_p(q)\log p)\) and dividing by \(\sqrt{\mu_q}\) remain separate operations. No free ATG implementation of these joint measurements is assumed.}
+
+\newpage
+\heading{21}{Returning to arithmetic fluctuations}{THE LIMIT WITH THE ORIGINAL MODULAR CLOCK}
+Let \(s=(\log\log n)^{1/4}\) for large replica number \(n\). Use either positive cut on pages 19--20 and divide its coefficients by the square root of the limiting retained fraction. Denote the map by \(J_s^0\). For a continuous profile compactly supported in \(x>0\), take the self-adjoint test
+\[
+    Y_s(f)=\sum_{q>1}
+        \frac{(J_s^0 f)(q)w_q+\overline{(J_s^0 f)(q)}w_q^*}
+             {\sqrt{\mu_q}} .
+\]
+It is the corner cut of a self-adjoint finite multiplier sum with norm plus commutator cost \(O_f(e^{b\sqrt s})=n^{o(1)}\) by page 18 or 20. A real plateau on both sides gives a continuous algebra lift as well. The bound concerns a one-copy observable before compression. We do not apply the Dirac commutator to the sharp cut.
+
+\subh{The ordered covariance}
+Since different labels are orthogonal, \(\psi(Y_s(f))=0\) and \(\mu_{1/q}=\mu_q/q\) give
+\[
+ \lim_s\psi(Y_s(f)Y_s(g))
+          =\int_0^\infty(\overline f g+e^{-x} f\overline g)\dd x .
+\]
+The same result holds if each profile is prepared with the same sign. Time acts at every stage by \(f(x)\mapsto e^{-itx}f(x)\). For a fixed ordered list, the expectation of the product of \((e^{iY_s(f)/\sqrt n})^{\otimes n}\) is the \(n\)-th power of its one-copy expectation. The linear term vanishes. The error after retaining the ordered quadratic terms and multiplying by \(n\) is \(O(n^{-1/2+o(1)})\) by the norm bound. This gives the Weyl limit of [38, pp.~6--8].
+
+\subh{What changes under a local sign?}
+On the real subspace \(F(-x)=e^{-x/2}\overline{F(x)}\) for \(x>0\), the positive family carries the arithmetic realization of the translations of [40, p.~22] on the complexified profile space. The signed family gives the same covariance and a different limiting action of the marked shifts. The local net construction uses the continuous action.
+
+On each fixed finite exponent array the parity sign and the threshold sign are reversible dyadic matrices with entries \(0,\pm1\) on the site at three. Their tensor powers use one direct copy, no errors and zero entry height in [A, Definition 5.1]. The signed rounded arrays can be taken to be the exact sign changes of the rounded positive arrays [40, p.~20]. This operation neither determines the preparation nor identifies the Dirac budget with ATG height.
+
+\newpage
+\heading{22}{An observable for the missing condition}{INTERFERENCE WITH ONE FIXED PRIME ARROW}
+The label grading removes phase from a spectral law. A comparison against a fixed reference restores it. Use the geometric copy of (2), full magnitudes \(h_s\), and \(M_{s,\tau}\) from page 13 for a fixed \(\tau\ge0\). For a prime \(p\) set \(f=\one_{[-K,K]}\), \(g=V_{\log p}f\) and
+\[
+       A^\eta_{p,s}=\ip{I_s^\eta g}{M_{s,\tau} B_p I_s^\eta f},
+        \qquad d_{p,s}=A^h_{p,s}-\real A^\eta_{p,s}.
+\]
+The protocol compresses the marked product and the heat separately to the measured arrow span. It uses neither a commutation assumption nor a replacement of \(B_p\) by a permutation. The positive reference value is computable from the magnitudes, marks and heat.
+
+\subh{Theorem 12. A necessary and sufficient interference test}
+For \(|\eta_s|=h_s\), the following are equivalent for every \(K>0\).
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item The normalized variation (18) tends to zero.
+\item The weighted deficit \(\sum_p\al_p d_{p,s}\) tends to zero.
+\end{itemize}
+Indeed, with \(z_s(q)=\eta_s(q)/h_s(q)\), (1) and (3) give
+\[
+   2d_{p,s}=c_s\sum_{|x_q|\le K} m_{s,\tau}(pq)b(p,q)h_s(pq)h_s(q)
+                            |z_s(pq)-z_s(q)|^2 .                   \tag{23}
+\]
+This is nonnegative. Removing the two weights \(m,b\) yields exactly the prime term of (18) minus its positive-lift value, before the factor \(\al_p\). Thus vanishing variation implies vanishing deficit.
+
+Conversely, for fixed \(p\), the common-source bound [40, pp.~5--6] gives \(b(p,q)\ge c_{K,p}>0\) throughout the band. For \(R_s(q)\le A\), (16)--(17) give a strictly positive lower bound on \(m_{s,\tau}(pq)\) for large \(s\), depending on \(A,p,K,\tau\). Outside that range the unweighted terms have negligible limiting mass as \(A\to\infty\), by (14), the height shift bound and \(2uv\le u^2+v^2\). Thus vanishing deficit gives vanishing variation for each prime. Sum by the interval domination on page 14. \markend
+
+\panel{For the parity sign, \(A^\chi_{3,s}=-A^h_{3,s}\). The latter stays bounded away from zero by the same lower bounds, (12) and (14). The Dirac geometry supplies a witness. Requiring every test to attain the positive reference is exactly the selection condition under investigation.}
+
+\newpage
+\heading{23}{One energy law, three phase choices}{A TWO-PRIME EXAMPLE WITH CLOSED FORM LIMITS}
+Use only two and three with rates \(\al_2\simeq0.284364,\ \al_3\simeq0.075053\) from the full state. In their subgroup, ratios of odd valuation at three approach one since \(\Z\log2+2\Z\log3\) is dense.
+
+With this convention \(\sigma^2=2\al_2\log^22+2\al_3\log^23\). Theorem 5 gives
+\[
+ d^2=\var Z_3=2\al_3\left(1-2\al_3\log^23/\sigma^2\right),\quad
+ d\simeq0.300434,\qquad R_*=|Z_3|\log3 .
+\]
+For \(b=0.15,\ \tau=1\) the retained fraction and heat response per unit mass tend to
+\[
+ F_*(2b)=\operatorname{erf}\frac{2b}{\sqrt2\,d\log3}\simeq0.636609,\qquad
+ \E G_\tau(R_*)=\frac{1}{\sqrt{1+2\tau(d\log3/\log2)^2}}\simeq0.829457.
+\]
+
+\subh{Variation on \(\boldsymbol{|\log q|\le1}\) before the height cut}
+Take \(a=0.2\) on page 15. Then \(\rho_a=\operatorname{erf}(a/(\sqrt2\,d))\simeq0.494399\). The graph shows (18) with dashed lines for the limits. Parity and threshold signs coincide at the first two scales.
+
+\begin{center}\includegraphics[width=.99\linewidth]{curves.pdf}\end{center}
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(s\)& Positive & Threshold & Parity\\ \midrule
+\(64\)&0.004069&0.245823&0.610383\\
+\(1024\)&0.000245&0.321125&0.605536\\
+\(16384\)&0.000015&0.299678&0.600693\\
+Limit&0&0.303576&0.600426\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{teal}With all primes active, \(Z_3\) has standard deviation about \(0.307888\). The uncut threshold example then has continuous fraction about \(0.484040\) and limiting variation \(0.309796\). The two-prime error function for height does not apply to that full law.}
+
+\newpage
+\heading{24}{What remains to be selected}{SCOPE, REFERENCES AND REPRODUCIBILITY}
+\panel{\topic{Conclusion}There is a nonzero continuous realization compatible with the calibrated geometry. The signed Dirac spectrum and commutator bounds leave its phase undetermined. Uniform bounds lose the continuous limit. At a growing budget, a reversible one-prime sign can preserve the complete spectral law while changing the continuous fraction.}
+
+\subh{The remaining issue}
+A requirement to maximize the real overlap with each marked prime would select the positive phase at the level of transport. Theorem 12 identifies that requirement with the original variation test. Positing either one would add the selection rule. The next question is whether a physical preparation of the arithmetic observables already selects the nonnegative lift in the label basis. Preservation of the Tomita cone alone allows the parity sign. A preparation would also have to account for measuring a shared frequency at the assigned tensor sites.
+
+The obstruction concerns the present experiments. Equation (21) measures the cost of observing a specified packet. The energy of a many-particle vacuum and the dimension of spacetime remain open.
+
+\subh{Sources}
+{\small
+\textbf{Adelic ATG} [5] \emph{An explicit self-dual Dirac spectrum on ad\`ele classes}, pp.~9--12, and [6] \emph{Arithmetic orientation from the rational diagonal}, pp.~5--13, supply the resolution estimates and full operator. [19] \emph{Modular time and the adelic factor}, pp.~4--7, identifies the standard coordinates. [20] \emph{The trace, the state and ATG distance}, pp.~12--20, gives the separate coefficient comparison. [37] \emph{Symmetries of the calibrated Dirac geometry}, pp.~2--5, separates record and label actions.
+
+[38] \emph{From arithmetic modular time to a local net}, pp.~6--14, gives the fluctuation and local net construction. [39] \emph{Rational transport and real continuity}, pp.~13--19, gives the spectral projection. [40] \emph{Marked multiplication and the continuous sector}, pp.~2--6, 11--22, provides the source estimates, heat packets and variation criterion.
+
+\textbf{[A]} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{\emph{Arithmetic tensor geometry}, Definition 5.1}. We use the standard spectral theorem, differentiation on refining partitions and the continuity theorem for characteristic functions.}
+
+\subh{Reproduce the examples}
+Open \texttt{variation.html} locally or use Python 3.10 or later.
+{\small\begin{verbatim}
+python3 variation.py limits
+python3 variation.py phase --a 0.2
+python3 variation.py table --b 0.15 --tau 1
+python3 check_variation.py
+\end{verbatim}}
+The finite source and Poisson sums are truncated as described in the accompanying guide. The checks do not prove the limit theorems. The note has not been independently peer reviewed.
+\end{document}
