@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-09 · Can the Dirac operator protect the pointer?](Black_Hole_Information/stability/bhi-09.pdf) gives a finite test on the calibrated pointer coordinates, identifies the sharp tolerance for word errors in one entropy probe and computes optimal four- and six-site visit counts.
+
+[Explore the pointer, probe and circuits](Black_Hole_Information/stability/stability.html) · [Read the guide and reproduce the checks](Black_Hole_Information/stability/README.md)
+
 **Computation** · [BHI-08 · What must the observer retain?](Black_Hole_Information/closure/bhi-08.pdf) classifies which interactions preserve the arithmetic observer, derives an entropy test at a single replica count and gives an optimal four-site controller in a specified two-bit permutation model.
 
 [Explore the pointer, entropy and controller](Black_Hole_Information/closure/closure.html) · [Read the guide and reproduce the checks](Black_Hole_Information/closure/README.md)

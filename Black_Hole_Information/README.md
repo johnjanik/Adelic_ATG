@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-09 · Can the Dirac operator protect the pointer?
+
+[Study](stability/bhi-09.pdf) · [Guide and reproduction](stability/README.md) · [Offline experiments](stability/stability.html) · [Spectral bounds](stability/bounds.csv) · [Gates](stability/gates.csv)
+
+**Computation** · An exact symmetry of the measured height operator can lose three quarters of a paired arrow. The calibrated operator on the pointer coordinates gives a finite uniform test under a bounded differential. Pages 9–18 derive the sharp word-error allowance $\exp(-Aq+O(\sqrt q))$ for the single-probe implication in the symmetric channel model.
+
+**Computation** · Clean circuits with one charge bit require nine visits at four sites and fifteen at six. The six-site optimum needs eight classical neutral states on the three promised weights and nine for the unsigned operation on all words. Overlapping clean smaller blocks have a parity obstruction.
+
 ## BHI-08 · What must the observer retain?
 
 [Study](closure/bhi-08.pdf) · [Guide and reproduction](closure/README.md) · [Offline experiments](closure/closure.html) · [Entropy minima](closure/bounds.csv) · [Controller histories](closure/histories.csv)
