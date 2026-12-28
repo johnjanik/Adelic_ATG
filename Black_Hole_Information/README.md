@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-05 · When does recovery force parity?
+
+[Study](selection/bhi-05.pdf) · [Guide and reproduction](selection/README.md) · [Offline experiments](selection/selection.html) · [Bounds](selection/bounds.csv) · [Kraus entries](selection/kraus.csv)
+
+**Computation** · An entire protected factor survives loss of the parity flag. Requiring recovery of every operator on both conditional supports forces a sign in the local binary experiment. Pages 23–24 relate the probability of reporting a wrong parity to the best entanglement fidelity after losing one site. Arithmetic comparison alone permits noisy reporting and forgetting.
+
+**Computation** · The three follow-up calculations reduce the sufficient length for pair recovery, give polynomial charge-conserving transport and improve the prices of two instruments. Linear visits and the unrestricted minimum price remain open.
+
 ## BHI-04 · Uniform recovery on every sign label
 
 [Study](whole/bhi-04.pdf) · [Guide and reproduction](whole/README.md) · [Offline experiments](whole/whole.html) · [Calculator](whole/whole.py) · [Data](whole/costs.csv)

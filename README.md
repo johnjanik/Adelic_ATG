@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-05 · When does recovery force parity?](Black_Hole_Information/selection/bhi-05.pdf) separates protection of a growing factor from recovery of the entire conditional algebra. It bounds the probability of a wrong parity report using one-loss entanglement fidelity and improves the length, transport and instrument estimates.
+
+[Explore recovery and retention](Black_Hole_Information/selection/selection.html) · [Read the results and reproduce the calculations](Black_Hole_Information/selection/README.md)
+
 **Computation** · [BHI-04 · Uniform recovery on every sign label](Black_Hole_Information/whole/bhi-04.pdf) gives a symmetry-breaking construction on the entire sign space along a subsequence. It also bounds charge transport, prices a parity update using two occupation residues and tests which hypotheses select the sign.
 
 [Explore the four computations](Black_Hole_Information/whole/whole.html) · [Read the proof guide and run the checks](Black_Hole_Information/whole/README.md)
