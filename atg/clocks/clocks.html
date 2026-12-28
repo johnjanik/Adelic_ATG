@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do the two modular clocks agree? · Adelic ATG 52</title>
+<style>
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+aside{align-self:start}p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+.formula{font-size:.89rem}.controls{gap:6px}
+input[type="range"]{margin-bottom:0}
+@media(max-width:500px){#chart text{font-size:16px}}
+.formula{font-size:.91rem}.legend span:before{background:var(--swatch,currentColor)}
+#key span{color:var(--ink)}#key{gap:4px 13px}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}nav button{text-align:left}}
+
+.formula{line-height:1.47}
+.values b{font-size:clamp(1rem,1.64vw,1.29rem)}
+#chart{max-height:355px}
+#chart text {font-size:14px}
+#finding{font-size:.94rem}
+#chart text.unit{font-size:14px;font-weight:650;fill:#142d42}
+@media(max-width:600px){.values b{font-size:1.04rem} #chart text{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 52</span><span>Modular clocks &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>Do the two modular clocks agree?</h1>
+<p class="intro">Two records share a pointer. Evolve first and forget the pointer, or forget it first and then evolve. The same position law can hide a difference between the two sequences.</p>
+</header>
+<nav aria-label="Experiment">
+<button id="parity" aria-pressed="true">Follow parity</button>
+<button id="reading" aria-pressed="false">Test a reading</button>
+<button id="grid" aria-pressed="false">Depth intervals</button>
+<button id="bounds" aria-pressed="false">Finite precision</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="parityControls">
+<div class="tag">01 &nbsp; / &nbsp; Prime two</div>
+<h2>Read the parity twice</h2>
+<p class="note">Select different arithmetic classes and the two middle levels of a pair of length-two chains. A single reading of valuation parity is always fair.</p>
+<label for="device">Shared pointer</label>
+<select id="device"><option value="split">Sign depends on the class</option><option value="common">One common sign</option></select>
+<label for="delta">Probe strength δ</label>
+<select id="delta"><option value=".125">1/8</option><option value=".25" selected>1/4</option><option value=".375">3/8</option><option value=".4375">7/16</option></select>
+<label for="time">Modular time s <output id="timeVal" for="time"></output></label>
+<input id="time" type="range" min="0" max="60" value="10">
+<div class="controls"><button data-time="0">Start</button><button data-time="10">Time one</button><button data-time="60">Time six</button></div>
+<div class="formula" id="parityInfo"></div>
+</section>
+<section id="readingControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Position phases</div>
+<h2>Change the reading</h2>
+<p class="note">Assign phases 1 and exp(iφ) to the two levels. At zero they agree. At 180° they give the parity sign. The joint off-diagonal strength is 1/16.</p>
+<label for="angle">Phase difference φ <output id="angleVal" for="angle"></output></label>
+<input id="angle" type="range" min="0" max="180" value="180">
+<div class="controls"><button data-angle="0">Constant</button><button data-angle="90">Quarter turn</button><button data-angle="180">Parity</button></div>
+<label for="mean">Mean phase modulus g <output id="meanVal" for="mean"></output></label>
+<input id="mean" type="range" min="0" max="100" value="0">
+<div class="controls"><button data-mean="0">Erased edge</button><button data-mean="50">Half</button><button data-mean="100">Preserved</button></div>
+<div class="formula" id="readingInfo"></div>
+</section>
+<section id="gridControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; One isolated edge</div>
+<h2>Can a shift hide?</h2>
+<p class="note">Two positions differ by log q. Shift an interval grid by a uniform random offset. Only measurements that separate the two levels can detect the change.</p>
+<label for="numerator">Mark q = A / (A − 1) <output id="numeratorVal" for="numerator"></output></label>
+<input id="numerator" type="range" min="2" max="128" value="101">
+<div class="controls"><button data-numerator="2">2</button><button data-numerator="11">11/10</button><button data-numerator="101">101/100</button></div>
+<label for="width">Interval width h <output id="widthVal" for="width"></output></label>
+<input id="width" type="range" min="1" max="200" value="100">
+<div class="controls"><button data-width="100">0.10</button><button data-width="20">0.02</button><button data-width="5">0.005</button></div>
+<div class="formula" id="gridInfo"></div>
+</section>
+<section id="boundsControls" hidden>
+<div class="tag">04 &nbsp; / &nbsp; All rational marks</div>
+<h2>Bound the hidden part</h2>
+<p class="note">Use Note 50’s coefficients 1/(16 A⁶) and b ≤ 1/8. Cut the first depth into intervals of width 1/K up to log N, followed by one tail interval.</p>
+<label for="mesh">Inverse width K <output id="meshVal" for="mesh"></output></label>
+<input id="mesh" type="range" min="1" max="32" value="8">
+<label for="shell">Cutoff index N <output id="shellVal" for="shell"></output></label>
+<input id="shell" type="range" min="2" max="64" value="32">
+<div class="controls"><button data-mesh="2" data-shell="10">Coarse</button><button data-mesh="8" data-shell="32">Medium</button><button data-mesh="32" data-shell="64">Fine</button></div>
+<div class="formula" id="boundsInfo"></div>
+</section>
+</aside>
+
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 52</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,4),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,x>0 && x<.00001?x.toExponential(5):fmt(x,x>0 && x<.01?9:6))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="--swatch:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+
+let mode="parity";
+const modes=["parity","reading","grid","bounds"];
+const flip=(x,s=1)=>Math.sin(s*Math.atanh(x))**2;
+const curve=(X,Y,f,c,w=2.7)=>path(seq(253,k=>[X(k/252),Y(f(k/252))]),c,w);
+const pct=x=>fmt(100*x,4)+"%";
+function parity(){
+  const t=num("time")/10,d=num("delta"),u=d*d,g=byId("device").value==="common"?1:0;
+  const p=flip(u,t),q=flip(g*u,t),cap=Math.ceil(1000*flip(u,6))/10;
+  set("timeVal",fmt(t,1));
+  set("parityInfo","Each device gives a mean multiplier of 1/2 for one record at two. The opposite step has mean "+g+" between these classes. Its strength before averaging is δ² = "+fmt(u)+".");
+  show("Two projective readings · conditional probabilities",
+       g?"The two clocks move together":t?"Forgetting first freezes parity":"Both clocks start at the same position",
+       "The graph shows the chance of a parity change in percent. The three numbers below are probabilities on a scale from zero to one.",
+       [["Joint flip",p],["Reduced flip",q],["Return gap",p-q]],
+       [["Joint, in %",teal],["Reduced, in %",rust]],
+       g?"The same sign occurs in both records. It cancels on the opposite step, so both probabilities equal "+pct(p)+". Change the device while keeping the single-record channel fixed.":
+       "The joint transition probability is sin²(s arctanh δ²). The two signs average to zero in the reduced density, so its clock is stationary. At this time the gap is "+pct(p-q)+" of the selected trials.");
+  plot(0,cap,[0,cap/4,cap/2,3*cap/4,cap],seq(7,k=>[k/6,k]),
+       "Parity flip percentage versus modular time. Selected joint "+pct(p)+", reduced "+pct(q)+".","Modular time s",
+       (X,Y)=>line(X(t/6),Y(0),X(t/6),Y(cap),gray,1.4,"4 3")
+         +curve(X,Y,x=>100*flip(u,6*x),teal,g?5:2.8)
+         +curve(X,Y,x=>100*flip(u*g,6*x),rust,g?2:2.8)
+         +dot(X(t/6),Y(100*p),teal,7)+dot(X(t/6),Y(100*q),rust,g?3.5:6));
+}
+function reading(){
+  const a=num("angle"),g=num("mean")/100,u=1/16,v=u*g,m=(u-v)*(u+v);
+  const s=x=>Math.sin(x*Math.PI/2)**2;
+  const b=m/(Math.sqrt(1-v*v)+Math.sqrt(1-u*u));
+  const k=2*(u*Math.atanh(u)-v*Math.atanh(v)),r=s(a/180);
+  set("angleVal",a+"°");set("meanVal",fmt(g,2));
+  set("readingInfo","The reduced strength is g/16. Both scalar tests scale with sin²(φ/2). The squared density difference M = "+fmt(m,9)+" is independent of the phase chosen for the reading.");
+  show("Two-level block · modular states",
+       !g&&a===180?"Parity gives the largest signal":!m?"The density survives erasure":!a?"A constant reading hides the loss":"The phase distinguishes the levels",
+       "The midpoint compares square-root overlaps. The slope compares the relative entropy cost of changing the position phase. The graph uses a scale of thousandths.",
+       [["Phase contrast",r],["Midpoint gap",b*r],["Slope gap, nats",k*r]],
+       [["Midpoint gap × 1,000",teal],["Slope gap × 1,000",rust]],
+       !m?"A phase of mean modulus one is deterministic. Both tests vanish at every angle.":
+       !a?"Both clocks fix a reading that assigns the same value to both endpoints. This gives no information about the missing edge.":
+       "A nonzero phase difference detects the lost edge in this block. For all rational marks the separating depth reading plays this role. The midpoint is also accessible by integrating real-time correlations.");
+  plot(0,8,[0,2,4,6,8],seq(7,j=>[j/6,j*30+"°"]),
+       "Midpoint and slope gaps grow as the position phases separate.","Phase difference",
+       (X,Y)=>line(X(a/180),Y(0),X(a/180),Y(8),gray,1.4,"4 3")
+        +curve(X,Y,x=>1000*s(x)*b,teal,4)+curve(X,Y,x=>1000*s(x)*k,rust)
+        +dot(X(a/180),Y(1000*r*b),teal,7)+dot(X(a/180),Y(1000*r*k),rust,5));
+}
+function grid(){
+  const a=num("numerator"),h=num("width")/1000,shift=Math.log1p(1/(a-1));
+  const visible=k=>Math.min(1,Math.log1p(1/(k-1))/h);
+  const prob=visible(a),gap=flip(1/16),at=(a-2)/126;
+  set("numeratorVal",a+"/"+(a-1));set("widthVal",fmt(h,3));
+  set("gridInfo","Here δ = 1/4, g = 0 and s = 1. Fully separated levels give a return gap of "+fmt(gap,9)+". This illustration holds the edge strength fixed as q changes.");
+  show("Random offset · two positions",prob===1?"Every offset resolves the shift":"Most offsets "+(prob>.5?"separate the levels":"can hide the transition"),
+       "The graph shows the percentage of grid offsets that separate two depths. The separation probability below is on a scale from zero to one.",
+       [["Depth shift",shift],["Separation",prob],["Mean return gap",gap*prob]],
+       [["Separation, in %",teal],["Chosen numerator",rust]],
+       "The interval boundary falls between the two positions with probability min(1, log q / h) = "+pct(prob)+". With several interacting marks, use the bounds under Finite precision.");
+  plot(0,100,[0,25,50,75,100],[2,16,32,48,64,80,96,112,128].map(k=>[(k-2)/126,k]),
+       "Grid separation probability versus numerator. Selected "+pct(prob)+".","Numerator A",
+       (X,Y)=>line(X(at),Y(0),X(at),Y(prob*100),rust,1.3,"4 4")
+        +path(seq(127,j=>[X(j/126),Y(100*visible(j+2))]),teal,3)+dot(X(at),Y(100*prob),rust,6));
+}
+function gcd(a,b){return b===0n?a:gcd(b,a%b);}
+const far=(()=>{
+  const table=[0,0];let m=1n;
+  for(let n=2;n<=64;n++){
+    const k=BigInt(n);m=m/gcd(m,k)*k;
+    table[n]=Math.min(1,(Math.log(Number(m+1n)/n)+1)/(Number(m)*Math.log(2)))/16;
+  }
+  return table;
+})();
+function bounds(){
+  const k=num("mesh"),n=num("shell"),slow=1/(1280*k**10),tail=far[n],lim=20*(slow+tail);
+  const count=Math.ceil(k*Math.log(n))+1;
+  set("meshVal",k);set("shellVal",n);
+  set("boundsInfo","This partition uses "+count+" intervals. The squared density difference M must exceed 20 times the sum of the two error bounds for this certificate to ensure a positive return gap.");
+  show("Sufficient threshold · Note 50",
+       slow>=tail?"Small shifts set the larger error":"The tail sets the larger error",
+       "The graph shows the threshold for M as the cutoff increases. The vertical axis is logarithmic. The width stays fixed.",
+       [["Small shifts",slow],["Tail bound",tail],["Threshold for M",lim]],
+       [["Sufficient threshold",teal],["Selected cutoff",rust]],
+       "These are upper bounds on unresolved contributions. Passing the threshold is sufficient. A smaller M could still be detected. "+(slow>=tail?"Try increasing K to reduce the small-shift term.":"Try increasing N to tighten the tail bound."));
+  const low=-20,high=1,ticks=[0,-4,-8,-12,-16,-20],at=(n-2)/62;
+  plot(low,high,ticks,[2,12,24,36,48,60].map(j=>[(j-2)/62,j]),
+       "Base-ten log of a sufficient variance threshold as cutoff index increases.","Cutoff index N",
+       (X,Y)=>path(seq(63,j=>[X(j/62),Y(Math.log10(20*(slow+far[j+2])))]),teal,3)
+        +line(X(at),Y(low),X(at),Y(Math.log10(lim)),rust,1.3,"4 4")
+        +dot(X(at),Y(Math.log10(lim)),rust,6));
+  byId("chart").querySelectorAll("text").forEach((el,i)=>{if(i<ticks.length)el.textContent=ticks[i]===0?"1":"1e"+ticks[i]});
+}
+function render(){
+  for(const name of modes){
+    byId(name).setAttribute("aria-pressed",String(mode===name));
+    byId(name+"Controls").hidden=mode!==name;
+  }
+  ({parity,reading,grid,bounds})[mode]();
+}
+for(const name of modes)byId(name).onclick=()=>{mode=name;render()};
+for(const el of document.querySelectorAll("input,select"))el.addEventListener("input",render);
+for(const el of document.querySelectorAll(".controls button"))el.onclick=()=>{
+  for(const [key,value] of Object.entries(el.dataset))byId(key).value=value;
+  render();
+};
+render();
+</script>
+</body>
+</html>

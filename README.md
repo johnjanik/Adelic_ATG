@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 51 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 52 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -70,12 +70,13 @@ flowchart TD
     P48 --> J49["Shared pointer<br/>Test opposite steps"]
     J49 --> S50["Independent data sites<br/>Count the shared pointer"]
     S50 --> T51["Modular sufficiency<br/>Transport the four-arm clock test"]
-    T51 --> O["When do the joint and reduced clocks<br/>agree on a position reading?"]
+    T51 --> U52["Modular clocks<br/>Compare two position readings"]
+    U52 --> O["Which two-time experiments must<br/>arithmetic comparison preserve?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49,S50,T51 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49,S50,T51,U52 focus
     class W,R,O,T2 question
 ```
 
@@ -112,6 +113,7 @@ flowchart TD
 | 49 | Test cancellation on independent position records sharing a pointer. Use a conserved product of local units to separate modular balance from equality of phases. | [Do opposite arithmetic steps cancel?](atg/cancellation/README.md) |
 | 50 | Separate independent data from their shared pointer. Count the cost of returning its label and detect failed exchange with one stationary probe. | [Do independent records fix the tensor sites?](atg/sites/README.md) |
 | 51 | Determine which arithmetic experiment must survive pointer erasure. Test a single modular time and find a sharp identity threshold for commuting expectations. | [When can the shared pointer be forgotten?](atg/forgetting/README.md) |
+| 52 | Classify the positions on which both clocks must agree. Detect lost information through a modular correlation or repeated depth measurements. | [Do the two modular clocks agree?](atg/clocks/README.md) |
 
 ## From modular time to locality
 
@@ -173,7 +175,11 @@ In the [independent records experiment](atg/sites/sites.html), exchange the back
 
 In the [modular sufficiency experiment](atg/forgetting/forgetting.html), choose **Count pairs** and set the identity probability to 60%. If the phase law has no other atom and the ordinary and transported expectations commute on the tested balanced graphs, four opposite pairs force cancellation. Three still allow a counterexample. The precision experiment shows what changes when commutation is only approximate.
 
-**Does the arithmetic geometry require the joint modular clock, followed by pointer erasure, to agree with the reduced clock on one position reading?** Agreement for the depth reading in Note 51 would suffice for lossless forgetting on the marked probe.
+[Note 52](atg/clocks/atg-clocks.pdf) shows that the joint and reduced clocks must agree on a position reading for every shared phase control exactly when the marked opposite steps leave the reading unchanged. Both clocks fix these positions. For the existing all-rational probes, measuring the same depth interval twice detects any loss at sufficiently fine resolution.
+
+In the [modular clocks experiment](atg/clocks/clocks.html), both readings of valuation parity are individually fair in the selected two-level sector. With class-dependent signs the joint clock changes the result with probability about 0.00391 at time one. The reduced clock never changes it. Switch to a common sign to make the clocks agree while keeping the same single-record channel.
+
+**Can the arithmetic preparation itself determine which two-time position experiments a comparison must preserve?** For the separating depth phase, preserving the relative entropy cost of that phase change would suffice for lossless forgetting.
 
 The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 

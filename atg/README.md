@@ -101,6 +101,8 @@ The fiftieth note, [Do independent records fix the tensor sites?](sites/atg-site
 
 The fifty-first note, [When can the shared pointer be forgotten?](forgetting/atg-forgetting.pdf), derives the stationary test from four copies of the original clock perturbation. A single modular time detects the loss. Two commuting expectations can still erase a graph, but a sharp bound on the identity probability can exclude that failure. The [offline experiment](forgetting/forgetting.html) and [calculator and checks](forgetting/README.md) compare the clocks, exact thresholds and finite precision.
 
+The fifty-second note, [Do the two modular clocks agree?](clocks/atg-clocks.pdf), identifies the positions protected under every shared phase control. A single modular correlation or sufficiently fine depth returns can detect information lost with the pointer. The [offline experiment](clocks/clocks.html) and [calculator and checks](clocks/README.md) compare parity changes, position phases and finite resolution.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

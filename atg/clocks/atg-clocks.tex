@@ -1,0 +1,665 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Do the two modular clocks agree?},pdfsubject={Position observables, modular correlations and arithmetic return probabilities}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}MODULAR CLOCKS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Do the two modular clocks agree?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\bto}{\bar\otimes}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\renewcommand{\AA}{\mathcal A}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\op}{\operatorname}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\pp}{P_{\rm ptr}}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bal}{\mathsf{B}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\ellg}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\suppop}{\operatorname{supp}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Zp}{\mathcal Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\jmat}{\mathbf 1\mathbf 1^*}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\var}{\mathcal V}
+\newcommand{\loss}{\mathcal L}
+
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sig}{\varsigma}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\HHt}{\widehat H}
+\newcommand{\gt}{\mathfrak g}
+\newcommand{\ut}{\mathcal U}
+\newcommand{\HHs}{\widehat S}
+\newcommand{\ar}{\mathcal R}
+\newcommand{\ddp}{\dd\pi(t)}
+\newcommand{\La}{\Lambda}
+\newcommand{\MD}{\operatorname{MD}}
+\newcommand{\nat}{\operatorname{nat}}
+
+\newcommand{\ah}{\alpha^H}
+\newcommand{\invD}{\D^{S}}
+\newcommand{\ED}{E_{\D}}
+\newcommand{\ata}{\operatorname{arctanh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\flip}{\operatorname{flip}}
+\newcommand{\UJ}{U_{\rm J}}
+\newcommand{\UR}{U_{\rm R}}
+\newcommand{\RJ}{R_{\rm J}}
+\newcommand{\RR}{R_{\rm R}}
+\newcommand{\CJ}{C_{\rm J}}
+\newcommand{\CR}{C_{\rm R}}
+\newcommand{\bd}{b}
+\newcommand{\Diag}{\mathrm{diag}}
+\newcommand{\Diff}{\mathsf{W}}
+
+\heading{01}{Do the two modular clocks agree?}{NOTE 52 \quad / \quad ADELIC ATG}
+Two records take opposite rational steps using one pointer. Evolve a position observable with the joint modular clock, then forget the pointer. Does this give the same observable as forgetting first and using the modular clock of the data?
+
+\panel{\topic{Answer}The arithmetic assumptions protect exactly the position functions unchanged by each marked opposite step, when agreement is required for every allowed phase action. Both clocks leave these functions still. For a reading that distinguishes the two ends of a step, the answer can change even with the entire one-record channel held fixed.}
+
+\subh{A discrepancy in a two-outcome measurement}
+At two, read whether the first valuation is even or odd. In a genuine two-level sector, the probability of a change at modular time one can be
+\[
+      \Pr_{\rm joint}(\text{change})=\sin^2\!\big(\ata(1/16)\big)
+                 \simeq 0.003911,\qquad
+      \Pr_{\rm reduced}(\text{change})=0 .
+\]
+Each single reading is fair in that sector. The difference appears when comparing two readings. The device uses two pointer bits, preserves the original arithmetic clocks and admits commuting expectations at every neutral replica count.
+
+\subh{What detects the missing information?}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Test for agreement & Detects every loss?\\
+\midrule
+Position law at one time in each clock's own state & No\\
+One depth observable evolved for one unit of time [51] & Yes\\
+One scalar modular correlation at the strip midpoint & Yes\\
+Parity change at time one, for a single prime & Yes\\
+Fine depth returns at time one, for the probes of [50, 51] & Yes, in the limit\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The last test uses only position projections and tracial sampling. The difference of return probabilities bounds the variance lost to the pointer on both sides. It can be detected by a finite partition whenever it is positive.
+
+{\small\color{teal}Pages 2--5 give the experiment. Pages 6--9 classify the protected readings. Pages 10--13 give scalar state tests. Pages 14--19 treat real-time position measurements. Page 20 states the scope and the next question.}
+
+\newpage
+\heading{02}{Which clocks are being compared?}{THE STATIONARY ARITHMETIC RECORDS}
+Use the measured window of [19, 20]. For \(\F=\prod_p\Z_p\) and \(L_n=\op{lcm}(1,\ldots,n)\), put
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\lfloor e^u\rfloor}\F\},\qquad
+ R=e(L^\infty(\A)\rtimes\Q^\times)e,\qquad e=\one_W.
+\]
+The trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient against normalized \(e^{-u}\dd u\dd y\) and \(\dd u\dd y\), respectively. The first depth \(u\) is the logarithm of the density of \(\psi\) relative to \(\tau\), up to a constant. For \(q\in\Q_{>0}\) put \(w_q=eU_qe\). Then \(\sigma_s^\psi(w_q)=q^{-is}w_q\).
+
+\subh{Two arms per record}
+On one record and then on two independent records take
+\[
+\begin{aligned}
+ W_q&=w_q\otimes w_{1/q},&
+ \M&=W^*(L^\infty(W^2), W_q:q>0),& \om&=(\psi\otimes\tau)|_{\M},\\
+ \N&=\M\bto\M,& \rho&=\om\otimes\om,& \Ac&=\N^\rho .
+\end{aligned}
+\]
+Here \(\sigma_s^\om(W_q)=q^{-is}W_q\). On the centralizer \(\Ac\), the restriction \(\sig=\rho|_{\Ac}\) is a faithful normal trace. Its position algebra is \(\D=L^\infty(W^4)\). Write \(\ED\) for the trace expectation onto positions.
+
+\panel{\topic{A moving observation can be stationary}The graphs of \(\Ac\) have labels \((q^{-1},q,q,q^{-1})\) and partial isometries
+\[
+             \bal_q=W_q^*\otimes W_q,\qquad \bal_{1/q}=\bal_q^* .
+\]
+Each changes the first depth \(u_1\) by \(\log q\). Each has positive domain measure. One may choose depths in bounded open intervals permitting the moves and finite coordinates sufficiently divisible for both endpoints. Their position multiples span a weakly dense space by averaging the clocks defining the centralizers [42, 51]. The different graph spaces are orthogonal in trace \(L^2\). Only the identity graph survives \(\ED\).}
+
+The reference modular flow on \(\Ac\) is trivial. To obtain the two clocks in the question we use a faithful perturbation of this reference, then transport it through a reversible interaction. Its modular flow can move positions.
+
+\newpage
+\heading{03}{Averaging and evolving in opposite orders}{THE TWO MAPS ON OBSERVABLES}
+The readable pointer is the position algebra \(L^\infty(T,\pi)=R^\psi\) with law \(\pi=\psi|_{R^\psi}\). In \(\Y=\Ac\bto L^\infty(T,\pi)\), with trace \(\Omega=\sig\otimes\pi\), let \(\iota\) include constant sections and \(F\) integrate over the pointer. At \(z\in T\) use the same position-fixing, state-preserving phase action \(\theta_z\) on each record [49]. Write
+\[
+ j(A)(z)=(\theta_z\otimes\theta_z)^{-1}(A),\quad
+ H=1+\sum_{q\in S}b_q(\bal_q+\bal_q^*),\qquad b=2\sum_{q\in S} b_q\le\tfrac12 .
+\]
+The marks in \(S\) are positive rationals greater than one, with \(b_q>0\). The action multiplies each arrow by an endpoint phase. Both embeddings preserve the trace and \(j(d)=\iota(d)\) for \(d\in\D\). Define
+\[
+ \HHt=j(H),\quad \bar H=F\HHt,\quad
+ \Xi=\Omega(\HHt\,\cdot),\qquad \bar\xi=\sig(\bar H\,\cdot).
+\]
+Every density here has diagonal one and spectrum in \([1-b,1+b]\).
+
+\panel{\topic{Joint clock followed by erasure, and reduced clock}
+\[
+ T_s(d)=F\big(\HHt^{is}\iota(d)\HHt^{-is}\big),\qquad
+ S_s(d)=\bar H^{is}d\bar H^{-is}.
+\]
+These are the Tomita--Takesaki flows for the indicated states, with trace averaging after the joint flow. The map \(F\) preserves the reference. Preservation of \(\Xi\) by \(\iota F\) would already imply zero loss.}
+
+Keeping the full pointer factor leads to the same joint action on data. In that description its own reference density commutes with \(\HHt\) and acts trivially on the data leg [51]. The reduction above is the specified trace average, with no recovery assumption.
+
+\topic{Three strengths}At one prime \(b_p=\delta^2\), \(0<\delta<1/2\). On all reduced \(q=A/B>1\), [50] uses \(b_q=(4A^3)^{-2}\). The four copies of [24] in [51] give \(b_q=(t_A t_B)^4\), with \(t_n=\tau(\log n\le u<\log(n+1))\). Both full sums have \(b\le1/8\), by \(2\sum(4A^3)^{-1}<1/2\) and \(2\sum t_A t_B<1\). The latter experiment originally uses \(\psi^{\otimes4}|_\Ac\) as trace. All arguments work with this equivalent trace as well.
+
+\subh{Could another conditional expectation preserve the new state?}
+A normal conditional expectation \(G\) onto the ordinary data which preserves \(\Xi\) would already equal \(F\), with the inclusion understood. Indeed \(G(1\otimes f)\) is central by bimodularity and hence diagonal by the depth shifts. Against every \(d\in\D\), preservation gives
+\[
+ \sig\big(d\,G(1\otimes f)\big)=\Xi(d\otimes f)=\sig(d)\pi(f).
+\]
+Thus \(G(1\otimes f)=\pi(f)1\). Bimodularity and normality give \(G=F\). State preservation would now force \(\HHt=\iota\bar H\) by trace duality.
+
+\newpage
+\heading{04}{What follows without a compatibility rule?}{THREE DIFFERENT SENSES OF AGREEMENT}
+\topic{One reading}For any position event \(P\) and any real \(s\), stationarity gives
+\[
+    \Xi(\sigma_s^\Xi(\iota P))=\bar\xi(S_s(P))=\sig(P).
+\]
+This identity compares each clock in its own state. It does not determine the evolved operator. Even before comparing with the reduced clock, the joint evolution satisfies a stronger identity. With \(\ah_s=\Ad H^{is}\),
+\[
+    \sigma_s^\Xi(\iota d)=j(\ah_s(d)),\qquad
+           \ED T_s(d)=\ED\ah_s(d) \qquad(d\in\D).                   \tag{1}
+\]
+The second equality follows since the action fixes the diagonal and preserves graph labels. The joint position transitions are independent of the choice of phase control.
+
+\subh{Operator equality at a specified time}
+Put \(Z=\sigma_s^\Xi(\iota d)\). Orthogonal projection onto constant sections gives
+\[
+ \norm{Z-\iota FZ}_{2,\Omega}^2
+             =\norm{d}_{2,\sig}^2-\norm{T_s(d)}_{2,\sig}^2.
+\]
+Thus \(T_s(d)=S_s(d)\) requires \(Z=\iota S_s(d)\), since \(S_s\) is isometric. The converse is immediate. This holds for every bounded \(d\).
+
+\panel{\topic{Separating the depths [51]}For \(L=\exp(i\arctan u_1)\) one has
+\[
+      T_1(L)=S_1(L)\quad\Longleftrightarrow\quad
+      \HHt=\iota\bar H\quad\Longleftrightarrow\quad
+      T_s(d)=S_s(d)\text{ for every }s,d .
+\]
+In the last test \(d\) may range over \(\Ac\). The bounded self-adjoint reading \(\arctan u_1\) also works in the first test.}
+
+Indeed if \(Z\) is constant then \(\HHt(z')^{-i}\HHt(z)^i\) commutes with the reading for almost all pairs. Every nonidentity graph shifts the depth, so the quotient is diagonal. Both unitaries \(\HHt(z)^i,\HHt(z')^i\) have the same diagonal with real part at least \(\cos(\log 2)>0\). Bimodularity forces the quotient to be one. The function \(x^i\) is injective on \([1/2,3/2]\). Thus \(\HHt\) is constant, as claimed. \markend
+
+\topic{A state-dependent alternative}The unital completely positive map
+\[G_\Xi(Y)=\bar H^{-1/2}F(\HHt^{1/2}Y\HHt^{1/2})\bar H^{-1/2}\]
+satisfies \(\bar\xi G_\Xi=\Xi\). Even \(G_\Xi(\iota L)=L\) at time zero would force zero loss. Put \(K=\HHt^{1/2}\iota(\bar H^{-1/2})\). Since \(F(K^*K)=1\), the equality gives \(F([L,K]^*[L,K])=0\) by expansion. Hence \(K\) is diagonal in the data. Taking position expectations in \(\HHt^{1/2}=K\iota(\bar H^{1/2})\) gives \(K\) constant in the pointer, since the left diagonal is constant and the right diagonal factor invertible.
+
+\newpage
+\heading{05}{Two pointer bits change a clock}{A COUNTEREXAMPLE WITH THE SAME ONE-RECORD CHANNEL}
+For the record \(x\), put \(j_2(x)=v_2(y_{1,2})\). Write \(\op{un}_p(y)=p^{-v_p(y)}y\) off a null set, and use the class
+\[
+   h_p(x)=\op{un}_p(y_{1,p})\op{un}_p(y_{2,p}),\qquad
+   d(x)=(h_2(x)-1)/2\bmod 2 .
+\]
+Reciprocal multiplication cancels in \(h_p\). Divisibility restrictions leave both unit directions Haar, even on arrow domains. The class bit is fair and independent between records.
+
+On the original pointer let \(\chi\) be the sign character of the unit modulo four and \(Z\) an independent fair sign from the next bit. Conjugate each record by the position sign \(z_{d(x)}^{j_2(x)}\). Compare two devices on that same pointer.
+\[
+\begin{array}{c|cc}
+     (z_0,z_1) & \chi=1 & \chi=-1\\
+ \hline
+ \text{common sign}&(1,1)&(Z,Z)\\
+ \text{class-dependent sign}&(1,1)&(Z,-Z)
+\end{array}
+\]
+On every \(W_q\) both have mean multiplier one for even \(v_2(q)\) and \(1/2\) for odd \(v_2(q)\). They fix positions, so they have identical reduced one-record channels. The common sign cancels on the opposite steps. At two the second device gives the random sign \(\chi\) across different classes.
+
+\panel{\topic{A real position test}In the prime subalgebra condition on two length-two chains, different classes and the two middle levels, as in [47, 51]. This sector has positive weight. Orient the levels so that valuation parity is \(L=\diag(1,-1)\), up to sign on each chain. For the second device
+\[
+     \HHt(z)=I+u\chi(z) X,\qquad \bar H=I,\qquad
+     X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad u=\delta^2 .
+\]
+Conjugation gives \(T_s(L)=\cos(2s\ata u)L\), whereas \(S_s(L)=L\). The probability of opposite results in two projective readings is \(\sin^2(s\ata u)\) versus zero. The common device gives equal clocks.}
+
+The probability on page 1 uses \(\delta=1/4\) and this conditioning. It is a conditional probability, with no extrapolation to all adèles.
+
+\newpage
+\heading{06}{Why the arithmetic constraints survive}{REVERSIBILITY, REPLICAS AND THE INFORMATION LOSS}
+Both devices are diagonal involutions of data and pointer. They preserve the trace and arithmetic reference laws, commute with each original modular flow and preserve the rational graph supports and products. A neutral list \(\prod_i q_i=1\) of complete record labels has class-dependent multiplier
+\[
+      \prod_i z_{d_i}^{v_2(q_i)}=\chi^{\sum_i d_i v_2(q_i)} .
+\]
+The two data expectations on each such graph project onto the constant line and the multiplier line of the pointer. The latter is constant or orthogonal to constants, so the projections commute. Every pointer unit average also preserves the character line or sends it to zero [51].
+
+\topic{ATG comparison}On each fixed table at the grouped prime site the neutral signs and their inverses have entries \(0,\pm1\), and the averaged mask has entries zero or one. Tensor products use one copy and zero entry height. The single-record means are dyadic and have linear height. One can replace \(Z\) by a Haar phase from the remaining digits in both devices. The stationary multipliers are unchanged, even though the marginal phase now has only one atom, of mass \(1/2\) at one. This variant uses a measurable control. Requiring separate sites with no shared label changes that resource specification [50]. Static families with the original pointer prior are recoverable simply by appending the prior.
+
+\subh{One quantity for both clocks}
+Let \(G_q(x,y)\) be the pointer mean of the unit phase of \(j(\bal_q)\), indexed by the two forward endpoints, and let \(\var_q\) be the normalized graph average of \(1-|G_q|^2\). Put \(\nu_q=\sig(\bal_q^*\bal_q)>0\). Orthogonality yields
+\[
+ \Diff=\HHt-\iota\bar H,\qquad M=\norm{\Diff}_{2,\Omega}^2
+               =2\sum_q b_q^2\nu_q\var_q .                          \tag{2}
+\]
+For the class-dependent example \(\var_2=1/2\) on the full graph. Thus the effect survives removal of the conditioning on page 5.
+
+\panel{\topic{Entropy in nats}The information lost on the probe satisfies
+\[
+ \frac{M}{2(1+b)}\le\loss=\Ent(\Xi\Vert\bar\xi\otimes\pi)
+   =\Omega(\HHt\log\HHt)-\sig(\bar H\log\bar H)\le\frac{M}{2(1-b)} .
+\]
+Apply the scalar second derivative bounds for \(x\log x\) under the trace along the two densities. The linear term pairs a constant section with \(\Diff\) and vanishes. Page 14 spells out the trace argument.}
+
+\newpage
+\heading{07}{Which positions must agree for every device?}{THE MAXIMAL PROTECTED ALGEBRA}
+Call a position reading invariant for \(S\) when it has the same value at the two ends of each allowed opposite graph in the probe, up to null sets. Let
+\[
+       \invD=\{d\in\D:[d,\bal_q]=0\text{ for every }q\in S\}.
+\]
+This includes bounded functions of \(u_1+u_2\), of the unit products on page 5 and of any other conserved position quantity. For all rational marks \(\invD=Z(\Ac)\), since commuting with the separating depth forces any central element to be diagonal.
+
+\panel{\topic{Theorem 1}For the shared position-controlled phase actions on page 3, a bounded position observable \(d\) satisfies \(T_1(d)=S_1(d)\) for \emph{every} action exactly when \(d\in\invD\). These readings are fixed by both flows for every time. The same universal algebra is obtained by varying only the finite sign controls on page 8, or by using the two actions with one common marginal channel on page 9.}
+
+\topic{Proof}Invariance means \([d,H]=0\), by resolving the commutator graph by graph and using the nonzero coefficients. The embeddings agree on positions. Consequently \(d\) commutes with every \(\HHt(z)\) and with \(\bar H\), which proves sufficiency.
+
+For necessity form the single operator \(A=H^i dH^{-i}\) before the interaction. It is independent of the device. By page 4, agreement implies that \(j(A)\) is constant in the pointer. If a graph coefficient of \(A\) is \(a_r\), constancy implies
+\[
+               |a_r(x,y)|^2\big(1-|G_r(x,y)|^2\big)=0               \tag{3}
+\]
+almost everywhere. This follows by projection onto the graph and computation of its conditional variance. Here \(r\) ranges over \emph{all} positive rationals, including products arising in the functional calculus.
+
+If the tested devices expose every moving graph almost everywhere, (3) gives \(A\in\D\). Then \(H^i d=A H^i\) gives \(\ED(H^i)d=A\ED(H^i)\). Invertibility of this diagonal gives \(A=d\), so \(d\) commutes with \(H^i\) and hence \(H\). The next two pages prove the needed coverage. \markend
+
+\newpage
+\heading{08}{Finite signs suffice for the universal test}{COUNTABLY MANY ARITHMETIC CONTROLS}
+Fix a prime \(p\) and put \(j_p(x)=v_p(y_{1,p})\). Let \(a_m(j)\) be bit \(m\ge0\) in the binary expansion of the nonnegative integer \(j\). Let \(d_C(x)\) indicate membership of \(h_p(x)\) in a chosen residue class \(C\) of units modulo \(p^k\).
+
+Choose a fair multiplicative sign \(\chi_p\) of the pointer unit at \(p\). At two use the sign modulo four. At an odd prime use the quadratic character of the nonzero residue. Use the same diagonal involution in each record,
+\[
+             D_z(x)=\chi_p(z)^{\,d_C(x)\,a_m(j_p(x))}.
+\]
+Every choice addresses a single prime. These are finite tests of the unit and valuation labels. Like the parity test they need not have bounded precision on the unstripped finite coordinate near zero.
+
+\subh{Detect a specified moving graph}
+Take \(r\ne1\). Choose \(p\) with \(\ell=v_p(r)\ne0\). On a forward edge \(j_p\) changes by \(\ell\), so at least one bit changes. In fact bit \(m=v_2(|\ell|)\) always changes, since the two integers differ by an odd multiple of \(2^m\). The value of \(h_p\) stays fixed.
+
+For two independent forward endpoints \(x,y\), their unit products are distinct almost surely. Some residue class \(C\) contains the first and excludes the second. The multiplier on that part of the opposite graph is then \(\chi_p\). Its mean is zero. Taking the countable family of classes and primes exposes almost every point of every moving graph as needed in (3).
+
+\panel{\topic{What this strengthens}The universal result holds even on a family in which ordinary and transported expectations commute at every stationary replica count. Every neutral multiplier is a power of one character. On the fixed tables the reversible controls have height zero. The one-record means of this particular family can vary by endpoint. Page 9 handles the stronger requirement of fixed, nonzero scalar means.}
+
+An individual sign device can preserve more positions than \(\invD\). The proof intersects the agreement sets over all tests. The same \(A\) in (3) is essential for that intersection.
+
+\newpage
+\heading{09}{Fix even the full one-record channel}{TWO MEASURABLE REALIZATIONS ON THE ORIGINAL POINTER}
+Here is a particular common channel for which the intersection in Theorem 1 is already attained. Independently at each \(p\), activate the control with probability \(\eps_p=2^{-p-h}\), \(h\) a fixed nonnegative integer. Use measurable functions of the independent, nonatomic pointer unit directions. Only finitely many primes activate almost surely, since \(\sum\eps_p<\infty\).
+
+\topic{Common phases}On activation take a Haar unit phase \(Z_p\). Conjugate on each record by \(\prod_{\text{active }p} Z_p^{j_p(x)}\). The random character cancels on every opposite graph. All positions agree at every modular time.
+
+\topic{Class-dependent phases}On activation choose an integer \(k\ge1\) with probability \(2^{-k}\). For each unit class modulo \(p^k\) take an independent Haar phase. In the same formula replace \(Z_p\) by the phase indexed by \(h_p(x)\bmod p^k\). Both records use the same table. The index is invariant under every reciprocal rational shift.
+
+\panel{\topic{Identical marginals}In both devices the single-record multiplier on \(W_r\) has mean
+\[
+             m_r=\prod_{p:\,v_p(r)\ne0}(1-\eps_p)>0 .
+\]
+These means fix the channel on all position multiples, hence on \(\M\) by normality. The common lower bound \(\prod_p(1-\eps_p)\) tends to one as \(h\) increases.}
+
+For each \(r\ne1\) choose a prime dividing its numerator or denominator. The two unit products there differ almost surely. Activation with sufficiently fine \(k\) makes the conditional mean of the opposite multiplier zero by independent Haar integration at a nonzero exponent. All other cases have mean of modulus at most one. Thus \(|G_r|<1\) almost everywhere. Equation (3) forces \(A\) diagonal with this single device.
+
+For a fixed prime and fixed resolution one can instead compare a common phase with a separate phase per class at that resolution. The resulting means on fixed replica tables are dyadic, since Haar integration tests whether the net exponent in each class is zero. The countable construction here is measurable. No finite exact arithmetic implementation of the Haar controls is assumed.
+
+\newpage
+\heading{10}{One scalar can test the whole evolution}{CORRELATIONS IN THE TWO MODULAR STATES}
+For a unitary position function \(L\), suppress its constant inclusion. Use the two states themselves and define
+\[
+ \CJ(s)=\Xi(L^*\sigma_s^\Xi(L)),\qquad
+ \CR(s)=\bar\xi(L^*\sigma_s^{\bar\xi}(L)).
+\]
+Equation (1) gives \(\CJ(s)=\sig(HL^*\ah_s(L))\). The densities are bounded above and below, so these correlations extend to entire functions. Both equal one at \(s=0,-i\), the two boundary points from the modular KMS identity in our time convention.
+
+\panel{\topic{Theorem 2}Define the two real gaps
+\[
+   B_L=\CR(-i/2)-\CJ(-i/2),\qquad
+   K_L=i\big(\CJ'(0)-\CR'(0)\big).
+\]
+Both are nonnegative. Vanishing of either is equivalent to
+\[
+          \sigma_s^\Xi(\iota L)=\iota S_s(L)\qquad(s\in\R).
+\]
+For the separating depth on page 4, either scalar vanishes exactly when \(M=0\). At one prime the same holds for valuation parity.}
+
+\subh{Two ways to read the test}
+Write \(A\) for the relevant density and \(\tr\) for its trace. The midpoint equals
+\[
+ C_A(-i/2)=\tr(A^{1/2}L^*A^{1/2}L)
+          =1-\tfrac12\norm{[A^{1/2},L]}_2^2.
+\]
+It is the overlap of the square roots before and after a position phase change. The initial slope measures the relative entropy of that change,
+\[
+ i C_A'(0)=\tr(A\log A)-\tr(LAL^*\log A)=\Ent(LAL^*\Vert A),
+\]
+where densities label their trace states. Thus \(K_L\) is the distinguishability of a fixed phase perturbation lost on forgetting the pointer. For parity in the middle block of page 5, \(B_L=1-\sqrt{1-u^2}\) and \(K_L=2u\ata u\).
+
+In that block one may replace parity by \(L_\phi=\diag(1,e^{i\phi})\). Both gaps acquire the factor \(\sin^2(\phi/2)\). Indeed in the eigenbasis of the exchange matrix \(X\), the off-diagonal entries of \(L_\phi\) have that squared modulus. Only these entries contribute to either difference.
+
+These are coherent two-time correlations. The projective protocol on pages 14--19 uses a different preparation and detects the same obstruction for the stated probes.
+
+\newpage
+\heading{11}{Proof by compressing the modular operator}{WHY EQUALITY AT THE MIDPOINT IS RIGID}
+Work in the two trace \(L^2\) spaces with inner product linear in the second variable. For a bounded invertible density \(A\) let \(\Delta_A(Y)=AYA^{-1}\). This is a bounded, strictly positive operator, since left and right multiplication commute. Write \(\widehat\Delta=\Delta_{\HHt}\), \(\bar\Delta=\Delta_{\bar H}\). Define
+\[
+       V(X\bar H^{1/2})=\iota(X)\HHt^{1/2},
+            \qquad v=L\bar H^{1/2}.
+\]
+This map is isometric by \(F\HHt=\bar H\). Moreover \(V^*\widehat\Delta V=\bar\Delta\). Indeed both quadratic forms on \(X\bar H^{1/2}\) equal \(\sig(X^*\bar H X)\). The correlations are matrix elements of \(\widehat\Delta^{is}\) at \(Vv\) and \(\bar\Delta^{is}\) at \(v\).
+
+\subh{The same nonnegative integrand}
+For \(r>0\), put \(D=\widehat\Delta+rI\), \(D_0=\bar\Delta+rI\). Expand the square and use \(V^*DV=D_0\) to obtain
+\[
+ \begin{aligned}
+ d(r)&=\la Vv,D^{-1}Vv\ra-\la v,D_0^{-1}v\ra\\
+     &=\norm{D^{1/2}(D^{-1}Vv-VD_0^{-1}v)}^2\ge0 .
+ \end{aligned}
+\]
+The scalar resolvent integrals for the square root and logarithm give
+\[
+ B_L=\frac1\pi\int_0^\infty\sqrt r\,d(r)\dd r,\qquad
+ K_L=\int_0^\infty d(r)\dd r .                                      \tag{4}
+\]
+For the first use \(\sqrt x=\pi^{-1}\int_0^\infty r^{-1/2}x/(x+r)\dd r\). For the second use \(\log x=\int_0^\infty[(1+r)^{-1}-(x+r)^{-1}]\dd r\). Constant terms cancel. The spectral bounds make both differences integrable.
+
+If one gap vanishes, continuity gives \(D^{-1}Vv=VD_0^{-1}v\) for all \(r>0\). Expansion at infinity intertwines every power on this vector. Indeed both convergent series in \(1/r\) agree coefficient by coefficient, giving \(\widehat\Delta^n Vv=V\bar\Delta^n v\) for every \(n\ge0\). Polynomial approximation on the compact positive spectral interval gives \(\widehat\Delta^{is}Vv=V\bar\Delta^{is}v\). Cancel the invertible right factor \(\HHt^{1/2}\) to obtain the operator identity. Conversely this identity equates the correlations for all real times and hence everywhere. Pages 4 and 14 give the last claims. \markend
+
+\newpage
+\heading{12}{How to read the midpoint in real time}{A WEIGHTED AVERAGE WITH A CONTROLLED TAIL}
+There is no need to treat imaginary time as a physical evolution. Use the two orientations \(L,L^*\) of the same position phase. Write \(C_{A,L}\) for either correlation on page 10. Then
+\[
+ C_{A,L}(-i/2)=
+ \int_{\R}\frac{\re\big(C_{A,L}(s)+C_{A,L^*}(s)\big)}
+                    {2\cosh(\pi s)}\dd s .                          \tag{5}
+\]
+
+\topic{Proof}Resolve left and right multiplication by \(A\) simultaneously in trace \(L^2\), with spectral variables \(x,y\) and vector \(L\). Its scalar measure \(\mu\) gives
+\[
+        C_{A,L}(s)=\int y\,e^{is\log(x/y)}\dd\mu(x,y).
+\]
+Taking the adjoint swaps the variables. The Fourier transform
+\(\int_{\R}e^{isw}/\cosh(\pi s)\dd s=1/\cosh(w/2)\)
+therefore replaces the symmetrized weight by
+\[
+     \frac{x+y}{2}\,\sech\!\left(\frac12\log(x/y)\right)=\sqrt{xy}.
+\]
+This is the midpoint integrand. The argument uses the spectral theorem and applies also to diffuse spectra. \markend
+
+\panel{\topic{Finite time window}Truncating (5) to \([-T,T]\) costs at most \(4e^{-\pi T}/\pi\) per clock since the correlations have modulus at most one. At \(T=4\) the error on the gap is at most \(8.89\times10^{-6}\), before quadrature and measurement errors. A strictly positive gap can be certified by sufficient precision. A small unresolved gap cannot certify exact equality.}
+
+\subh{What the boundary identities miss}
+Both endpoints \(0,-i\) are fixed by normalization and the KMS boundary relation. Yet in the class-dependent block of page 5 the reduced correlation is identically one, while the joint one is
+\[
+        \CJ(s)=\cos(2s\ata u)-iu\sin(2s\ata u).
+\]
+It equals one at both specified boundary points. At the midpoint it drops to \(\sqrt{1-u^2}\). Thus the two states can each satisfy its full modular equilibrium condition while disagreeing on this reading.
+
+\newpage
+\heading{13}{What the phase perturbations cost}{DEPTH AVERAGING AND THE ENTROPY OF ERASURE}
+For the unitary \(L_v=\exp(iv u_1)\) consider \(K_{L_v}\) in (4). The parameter \(v\) labels a depth phase, separate from modular time. Averaging removes the choice of frequency.
+
+\panel{\topic{Proposition 3}The mean lost relative entropy of these perturbations is
+\[
+ \lim_{V\to\infty}\frac1{2V}\int_{-V}^{V}K_{L_v}\dd v
+       =\loss+J,\qquad J=\sig(\log\bar H)-\Omega(\log\HHt).
+\]
+In particular
+\[
+             \frac{M}{2(1+b)^2}\le J\le\frac{M}{2(1-b)^2}.
+\]
+The mean vanishes precisely at zero loss. The additional term is the loss in relative entropy with the reference and probe reversed.}
+
+\topic{Proof}Conjugation by \(L_v\) multiplies a graph by the phase \(e^{iv\log q}\). On averaging, each nonidentity coefficient acquires a factor \(\sin(V\log q)/(V\log q)\). The norm summability on page 3 implies convergence of the averaged conjugates of \(\HHt,\bar H\) to the identity in operator norm. Apply the slope formula of page 10. The two terms \(\tr(A\log A)\) contribute \(\loss\) and the other terms contribute \(J\). The bounds follow from the trace curvature of \(-\log x\), as on page 6. \markend
+
+\subh{A quantitative truncation}
+For a single clock the error from replacing its averaged conjugate by one in the logarithmic term is at most
+\[
+   2[-\log(1-b)]\sum_{q\in S} b_q
+          \min\{1,1/(V\log q)\}.
+\]
+Add the two errors for the gap. The coefficient and height enter separately. For \(q=A/B>1\) reduced, \(\log q\ge 1/A\), so any bounded numerator range has a uniform convergence rate. A rational step near one can be slow to resolve despite its large arithmetic height.
+
+The cost here is measured in nats by relative entropy. The argument supplies no conversion to the copy rates or linear map heights of ATG comparison.
+
+\newpage
+\heading{14}{A single parity measurement repeated once}{A REAL-TIME TEST FOR AN ENTIRE PRIME GRAPH}
+Take \(S=\{p\}\) and \(L=(-1)^{v_p(y_{1,p})}\). For \(A=\HHt\) or \(\bar H\), put \(X=A-1\). Both satisfy \(LXL=-X\), since the first valuation changes by one. With the corresponding normalized trace, let
+\[
+     c_A=\re\tr(L A^i L A^{-i})=\tr f(X),\qquad
+     f(x)=\cos(2\ata x).
+\]
+The identity follows from \(LAL=2-A\). The trace law of \(X\) is symmetric, so weighting by \(A\) leaves this real part unchanged. With tracial preparation, the probability \(P_A\) of opposite results from reading \(L\) at times zero and one is \((1-c_A)/2\), by expanding its two projections \((1\pm L)/2\).
+
+\panel{\topic{Theorem 4}For \(b\le1/2\) the whole prime experiment satisfies
+\[
+      \cos(\log3)\,M\ \le\ P_{\HHt}-P_{\bar H}\
+             \le\ \frac{1+b}{(1-b^2)^2}\,M .
+\]
+In particular, equality of these two scalar probabilities forces lossless forgetting. There is no chain conditioning in the theorem.}
+
+\topic{Proof}On \([-b,b]\),
+\[
+ -f''(x)=4\,\frac{\cos(2\ata x)+x\sin(2\ata x)}{(1-x^2)^2}.
+\]
+The numerator inside the fraction lies between \(\cos(\log3)\) and \(1+b\). Apply the resulting curvature bounds to the difference \(\tr f(\bar H-1)-\tr f(\HHt-1)\) and divide by two. \markend
+
+\subh{Why scalar curvature applies}
+For bounded self-adjoint \(X,Y\) in the same finite algebra, use the joint spectral measure of left multiplication by \(X\) and right multiplication by \(Y\) at the trace vector \(1\). Integrating \(g(x)-g(y)-g'(y)(x-y)\) gives
+\(\tr(g(X)-g(Y)-g'(Y)(X-Y))\). The integral of \((x-y)^2\) is \(\norm{X-Y}_2^2\). If \(Y=\iota FX\), the linear trace term vanishes by conditional expectation. Scalar Taylor bounds now give the claimed factors even when \(X,Y\) do not commute.
+
+\newpage
+\heading{15}{Returning to the same depth interval}{A POSITION TEST FOR ALL RATIONAL MARKS}
+A single parity can miss many rational steps. Instead, measure which interval contains the first depth. Prepare the normalized trace, read the interval, evolve by the modular flow of the specified tilted state for one unit and read the interval again. Use the same partition for the two experiments.
+
+For a finite partition with projections \(P_i\), let \(E(X)=\sum_i P_i X P_i\). Use the same symbol on the data and joint spaces. The probability of returning to the original interval is
+\[
+        R_E(A)=\sum_i \tr(P_i A^{\,\mathrm i} P_i A^{-\mathrm i})
+                     =\norm{E(A^{\,\mathrm i})}_2^2 .
+\]
+Here \(\mathrm i^2=-1\), and \(\tr\) is \(\sig\) or \(\Omega\). The clock is state dependent even though the sampling is tracial. The joint return equals the pre-interaction return by (1).
+
+\subh{A limit of actual measurements}
+Use bounded intervals of mesh tending to zero up to a cutoff tending to infinity, plus one tail interval. On each nonidentity graph the two depths differ by a fixed nonzero amount, so its same-interval indicator tends pointwise to zero. Dominated convergence and graph orthogonality give \(E\to\ED\) strongly on trace \(L^2\), leaving the pointer unchanged. Define
+\[
+       \RJ=\norm{\ED(\HHt^i)}_{2,\Omega}^2,\qquad
+       \RR=\norm{\ED(\bar H^i)}_{2,\sig}^2 .
+\]
+This passage uses no conditioning on an individual depth of measure zero.
+
+\panel{\topic{Theorem 5}For \(b\le1/8\), in particular for both all-mark probes on page 3,
+\[
+                \frac25 M\ \le\ \RR-\RJ\ \le\ \frac85 M .           \tag{6}
+\]
+For every finite depth partition one has
+\[
+  \frac{M}{10}-2\norm{E\Diff}_{2,\Omega}^2
+       \ \le\ R_E(\bar H)-R_E(\HHt)\ \le\ 2M.                       \tag{7}
+\]
+Thus whenever information is lost, some finite depth partition already witnesses a discrepancy at time one.}
+
+\newpage
+\heading{16}{A uniform estimate for modular evolution}{PROOF OF THEOREM 5 \quad / \quad FIRST STEP}
+Identify the data with constant sections and write \(F\) also for the resulting trace expectation. Let \(X=\HHt-1,\ Y=FX=\bar H-1,\ \Diff=X-Y\). Thus \(M=\norm{\Diff}_2^2\) and \(\norm X,\norm Y\le b\). Set
+\[
+   U=(1+X)^i,\quad U_0=(1+Y)^i,\quad C=FU-U_0 .
+\]
+Expand \((1+x)^i=\sum c_kx^k\). The first coefficients are \(1,i,(-1-i)/2\). For \(k\ge1\), \(|c_{k+1}/c_k|=\sqrt{k^2+1}/(k+1)\). Thus \(|c_k|\le a=1/\sqrt2\) for \(k\ge2\) and \(|c_k|\le\sqrt{10}/6\) for \(k\ge3\).
+
+\subh{Why the first-order discrepancy cancels}
+Telescope \(X^k-Y^k=\sum_{j=0}^{k-1} X^j\Diff Y^{k-1-j}\). After \(F\) we can replace \(X^j\) by \(X^j-Y^j\), since \(F\Diff=0\). Telescoping that difference gives \(\binom{k}{2}\) terms, each with two factors \(\Diff\). Trace Hölder gives
+\[
+       \norm{F(X^k)-Y^k}_1\le\binom{k}{2} b^{k-2} M,\qquad k\ge2 .
+\]
+For example, \(\norm{X^k-Y^k}_1\) alone could be of order \(\sqrt M\). Passing through \(F\) before estimating is what makes the bound linear in \(M\).
+
+The quadratic term is \(F(\Diff^2)\). Summing the tail gives
+\[
+ r=\tfrac{\sqrt{10}}6\big((1-b)^{-3}-1\big),\qquad
+ \norm{C}_1\le(a+r)M,\qquad
+ |{-2}\re\Omega(C)-M|\le2rM .                                    \tag{8}
+\]
+
+\subh{Two bounds on the remaining terms}
+Use the geometric series and its derivative to obtain
+\[
+ \begin{aligned}
+ \max\{\norm{U-1-iX},\norm{U_0-1-iY}\}&\le d_0=\frac{ab^2}{1-b},\\
+ \norm{U-FU-i\Diff}_2&\le e_0\sqrt M,\qquad e_0=a((1-b)^{-2}-1).
+ \end{aligned}                                                     \tag{9}
+\]
+For the second line apply \(I-F\), contractive in trace \(L^2\), to \(U-U_0-i\Diff\). A single telescoping gives \(\norm{X^k-Y^k}_2\le k b^{k-1}\sqrt M\). All expansions converge absolutely.
+
+\newpage
+\heading{17}{Where depth resolution enters the bound}{PROOF OF THEOREM 5 \quad / \quad SECOND STEP}
+The two expectations \(E,F\) commute, since the position projections act only on the data. By orthogonal decomposition and polarization,
+\[
+ \begin{aligned}
+ D_E&=R_E(\bar H)-R_E(\HHt)\\
+    &=\norm{EU_0}_2^2-\norm{EFU}_2^2-\norm{E(U-FU)}_2^2\\
+    &=-\re\Omega\big((EU_0+EFU)^* C\big)-\norm{E(U-FU)}_2^2 .
+ \end{aligned}                                                   \tag{10}
+\]
+The last equality uses self-adjointness of \(E\) in trace \(L^2\). This identity holds also for the limiting diagonal expectation.
+
+\subh{The diagonal limit}
+The diagonal of \(U=j(H^i)\) is independent of the pointer. Therefore \(\ED(U-FU)=0\). Also \(\ED X=\ED Y=0\), so (9) bounds the distance of each of \(\ED U_0,\ED FU\) from one by \(d_0\) in operator norm. Equations (8) and (10) give
+\[
+       |D_{\ED}-M|\le\big(2r+2d_0(a+r)\big)M .
+\]
+The coefficient is increasing in \(b\) and is below \(0.544\) at \(1/8\), proving (6) with room to spare.
+
+\subh{A finite partition}
+Now each distance from one is at most \(b+d_0\). The first term in the last line of (10) differs from \(M\) by at most \(k_0 M\), where
+\[
+     k_0=2r+2(b+d_0)(a+r)<0.786\quad (b\le1/8).
+\]
+The subtracted square is at most \(2\norm{E\Diff}_2^2+2e_0^2M\) by (9). Since \(e_0<0.217\), \(1-k_0-2e_0^2>1/10\) and \(1+k_0<2\). This proves (7). \markend
+
+\panel{\topic{Interpretation}The limiting return rises on erasure for either all-mark probe. At finite resolution a partition can hide a transition inside a single interval. The correction in (7) counts the part of the pointer-dependent density that still connects positions inside the same interval.}
+
+\newpage
+\heading{18}{How fine must the intervals be?}{AN EXPLICIT FINITE PRECISION ESTIMATE}
+Use intervals of width at most \(h>0\) on \([0,B)\), plus \([B,\infty)\). The projection onto the tail is \(P_\infty\). On the bounded intervals, only marks with \(\log q<h\) can have both endpoints in the same interval. On the tail, \(\norm{P_\infty\Diff P_\infty}_2^2\le4b^2\sig(P_\infty)\). Thus
+\[
+    \norm{E\Diff}_2^2\le
+   2\sum_{\log q<h} b_q^2\nu_q\var_q +4b^2\sig(u_1\ge B) .        \tag{11}
+\]
+The tail probability is known from the window. For \(B=\log N\), it is the ratio
+\[
+ \frac{\sum_{n\ge N}\log(1+1/n)/L_n}{\sum_{n\ge1}\log(1+1/n)/L_n}
+            \ \le\ \frac{1}{(N-1)\log2}\qquad(N\ge2),
+\]
+using \(L_n\ge n\), \(\log(1+1/n)\le1/n\) and the first term of the denominator. The first arm has arithmetic law in both reference conventions. A sharper bound is
+\[
+           \sig(u_1\ge\log N)
+       \le \frac{\log((L_N+1)/N)+1}{L_N\log2}.
+\]
+Through \(n=L_N\) bound \(1/L_n\) by \(1/L_N\) and telescope the logarithms. Thereafter use \(\sum_{n>L_N} n^{-2}\le1/L_N\).
+
+\subh{An estimate independent of the phase control}
+For the coefficients \(b_q=1/(16 A^6)\) of [50], take \(h=1/K\) with integer \(K\ge1\). Since \(\log(A/B')\ge1/A\) for \(A>B'\), the first term of (11) is bounded by
+\[
+     \frac1{128}\sum_{A>K} A^{-11}\le\frac{1}{1280 K^{10}} .
+\]
+Here there are fewer than \(A\) denominators and \(\nu_q\var_q\le1\). For [51] one can keep the corresponding sum with its own coefficients. Both tails vanish by summability.
+
+\panel{\topic{A finite certificate}Given a lower bound \(M\ge m>0\), choose the right side of (11) below \(m/40\). Then (7) guarantees a return gap at least \(m/20\). Conversely \(D_E\le2M\) makes a positive measured gap a lower bound on \(M\) after dividing by two. For an upper bound one must account for the unresolved term in (11).}
+
+For [50], \(K=8,\ N=32\) give 29 intervals including the tail. Using \(b\le1/8\), (7) certifies a positive gap if \(M>1.493\times10^{-11}\). These are sufficient estimates. The same finite resolution is not asserted to decide exact equality for all possible devices.
+
+\newpage
+\heading{19}{How a small rational shift can hide}{A TWO-LEVEL EXPERIMENT WITH A RANDOM GRID OFFSET}
+Take two depths separated by \(\ell=\log q>0\). Shift a regular grid of width \(h\) by a uniform offset in \([0,h)\). Away from any tail cutoff, the chance of separating the depths is
+\[
+         w(q,h)=\min(1,\ell/h).
+\]
+Indeed the separating offsets are those placing a boundary between the depths. This provides a position interpretation of the small shifts in (11).
+
+\begin{center}
+ \includegraphics[width=.99\linewidth]{returns.pdf}
+\end{center}
+{\small\color{teal}At \(101/100\) the two depths fall in different intervals about \(10\%\) of the time at width \(0.10\) and about \(50\%\) at width \(0.02\). Both percentages refer to the random offset, before any clock evolution.}
+
+\subh{A solvable block}
+Take a single edge of strength \(u\), with a pointer phase of mean modulus \(g\). On its two levels the joint density has diagonal one and off-diagonal modulus \(u\). The reduced modulus is \(gu\). The return difference at time one after averaging the grid offset is exactly
+\[
+      w(q,h)\big[\sin^2(\ata u)-\sin^2(\ata(gu))\big].
+\]
+When the grid separates the levels this is the difference in flip probabilities, as on page 5. Otherwise every return is certain. For a fixed grid containing both levels in one cell the gap is zero even if \(M=u^2(1-g^2)>0\) in this block.
+
+This calculation explains finite resolution on an isolated edge. Products of different graphs enter the functional calculus for the full probe. Summing isolated flip probabilities would omit these terms. Equations (6)--(11) control them directly.
+
+\newpage
+\heading{20}{What the geometry fixes}{CONCLUSIONS, SOURCES AND LIMITS}
+\topic{Forced}The two reference laws, the graph structure, the common position algebra and each modular equilibrium identity are compatible with many reversible phase controls. They fix the one-time position law. For the probe of page 3 the largest position algebra guaranteed to evolve identically under both clocks consists of the functions constant across the marked opposite steps. Both clocks fix that algebra pointwise.
+
+\topic{Detected}A reading separating the first depths tests losslessness at time one. A single scalar midpoint overlap or an initial entropy response also suffices. For the existing probe strengths one can use ordinary tracial position returns. These measurements compare repeated observations even though each separate position distribution is unchanged.
+
+\topic{Additional content}Agreement on a separating position forces the transported probe to be independent of the pointer. For nonzero, endpoint-independent means, each marked phase then agrees across endpoints [51]. Indeed the phase ratios are independent of the pointer by (2), and taking means identifies every such ratio with one. This conclusion is conditional on the dynamic comparison. The examples show why inserting it into the definition of admissibility would assume the desired result.
+
+\panel{\topic{Next question}Can the arithmetic preparation itself identify the two-time position experiment that a comparison must preserve? One concrete test is whether comparing the preparation together with a depth phase perturbation must preserve its relative entropy cost. Theorem 2 explains exactly what this requirement would buy.}
+
+\subh{Sources and limits}
+{\small Numbered references refer to the Adelic ATG notes. [19--20] give the measured window. [24] supplies the clock test. [35, 42] treat modular comparisons and stationary records. [46--49] develop marked probes, chains and phase controls. [50--51] give the site convention, four-arm experiment, entropy bounds and the separating observable. The resolvent argument follows the modular approach to sufficiency of D.~Petz, \emph{Sufficient subalgebras and the relative entropy of states of a von Neumann algebra}, Comm.\ Math.\ Phys.\ 105 (1986), 123--131. All scalar equality and return estimates used here are proved above.
+
+The results concern the specified position-controlled actions and record algebras. They are not a classification of general quantum interactions or of symmetries of the full Dirac operator. Modular time one is dimensionless. No spacetime dynamics or external Hamiltonian has been deduced. The general arguments have not been independently peer reviewed.
+
+Run \texttt{python3 check\_clocks.py} for the finite tests. The offline experiment \texttt{clocks.html} illustrates conditional blocks, correlations and depth resolution.}
+
+\end{document}
