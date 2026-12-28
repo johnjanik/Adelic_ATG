@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-03 · Recovery, resources and arithmetic correlations
+
+[Study](recovery/bhi-03.pdf) · [Guide and reproduction](recovery/README.md) · [Offline experiments](recovery/recovery.html) · [Calculator](recovery/recovery.py) · [Data](recovery/affine.csv)
+
+**Computation** · Two constructions protect growing matrix algebras after any pair loss by selecting subspaces of the original sign codes. On the entire sign space, replica symmetry obstructs uniform recovery. A swap across one loss costs two bits of shared tensor index. A symmetric extension by one replica also rules out exact noncommutative subsystem recovery from occupation alone.
+
+**Computation** · A single parity outcome and the arithmetic Petz transpose generate the missing global correlation. Pages 19–22 distinguish the cost of the effect, the postmeasurement state and the assumption that the outcome is retained.
+
 ## BHI-02 · Which codes does the modular clock select?
 
 [Study](codes/bhi-02.pdf) · [Guide and reproduction](codes/README.md) · [Offline experiment](codes/codes.html) · [Calculator](codes/codes.py) · [Data](codes/rates.csv)

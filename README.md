@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-03 · Recovery, resources and arithmetic correlations](Black_Hole_Information/recovery/bhi-03.pdf) constructs two subcodes for pair loss, prices a recovered swap and proves an obstruction to quantum subsystem recovery under replica symmetry. One retained outcome bit of a marked parity experiment generates the sign correlation through the arithmetic Petz transpose.
+
+[Explore recovery and cost](Black_Hole_Information/recovery/recovery.html) · [Read the hypotheses and reproduce the results](Black_Hole_Information/recovery/README.md)
+
 **Computation** · [BHI-02 · Which codes does the modular clock select?](Black_Hole_Information/codes/bhi-02.pdf) constructs growing codes from the marked doubling experiment and recovers noncommuting operators exactly after a known single loss. One extra symmetric replica obstructs selection of these codes by total occupation alone.
 
 [Compare the four experiments](Black_Hole_Information/codes/codes.html) · [Read the proofs and run the checks](Black_Hole_Information/codes/README.md)
