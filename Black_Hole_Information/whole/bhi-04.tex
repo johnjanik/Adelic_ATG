@@ -1,0 +1,580 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Uniform recovery on every sign label},pdfsubject={Symmetry breaking, charge transport and the parity instrument}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ADELIC ATG}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}BLACK HOLE INFORMATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}BHI--04\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Uniform recovery on every sign label}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.10}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\color{ink}
+
+\newcommand{\one}{\mathbf 1}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pgt}[3]{\newpage\heading{#1}{#2}{#3}}
+\newcommand{\tagword}[2]{\textsf{\small\bfseries\textcolor{#1}{#2}}\enspace}
+\newcommand{\co}{\tagword{teal}{Computation}}
+\newcommand{\thm}{\tagword{ink}{Theorem}}
+\newcommand{\an}{\tagword{amber}{Analogy}}
+\newcommand{\ex}{\tagword{amber}{Expectation}}
+\newcommand{\qu}{\tagword{teal}{Question}}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+\newcommand{\fnote}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/ebb3764019471894d218686a74007d513ecae37a/atg/#1}{\textsf{\small Foundations #2}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\prev}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/ebb3764019471894d218686a74007d513ecae37a/Black_Hole_Information/recovery/bhi-03.pdf}{\textsf{\small BHI--03, #1}}}
+\newcommand{\arxivATG}{\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\textsf{\small ATG, Def.~5.1 and Lemma~5.2}}}
+\newcommand{\calD}{\mathcal D}
+
+\newcommand{\alg}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Per}{\mathfrak S}
+\newcommand{\ol}[1]{\overline{#1}}
+
+
+\heading{01}{Uniform recovery on every sign label}{BLACK HOLE INFORMATION \quad / \quad FOURTH STUDY}
+\qu Can a symmetry-breaking matrix factor survive the loss of any two records on the \emph{whole} original sign space?
+
+\panel{\co \textbf{Yes, along a subsequence.} For either sign we construct a unital factor \(M_{2^q}\) on the entire space, with \(q\to\infty\). One recovery map per announced pair works uniformly on its unit ball with error \(O(1/q)\). No input label is removed. The protected rate tends to zero and the lengths used in this proof are enormous.}
+
+\co The construction needs a chosen hierarchy. A binary digit argument gives many two-state systems on \emph{every} balanced word. Their locations can change when a bit changes. We show how to use them without letting a shift of the list change all the logical generators. Pages 2--11 give the proof.
+
+\subh{What does recovery cost?}
+\co \textbf{Charge transport.} With a bounded carrier, repeated sweeps in one order require quadratically many visits. A fixed arbitrary schedule must have large cuts. We give a constant-memory construction with \(\exp(O(\log^2 n))\) visits. The unrestricted linear-visit question remains open for fixed sites. See pp.~12--14.
+
+\co \textbf{Sign measurement.} Keeping the state update costs strictly more than keeping its probabilities, for every instrument in the two-reference class on p.~15. The positive square-root instrument has cut rank \(4(m+1)^2\) in the density-matrix representation for \(n=2m\). Pages 16--20 price it with an explicit convention for its irrational coefficient. A cheaper dyadic update uses two occupation residues to achieve the same reference posteriors.
+
+\subh{What forces the experiment?}
+\co \textbf{Selection.} The two references and the comparison preorder allow the sign to be forgotten. If a binary experiment is required to be invisible on all proper subsystems at \emph{both} references, symmetry and extremality single out parity in a precise class. These requirements and retention need separate justification. See pp.~21--22.
+
+\ex Interpreting these matrices as an interior algebra remains a physical hypothesis. This is a working argument, especially the new construction on pp.~3--11. Finite checks cannot certify its limiting claim. Labels apply to the paragraph and displays. Primary text and source links were checked. No citation is from memory.
+
+\pgt{02}{The test on the entire input space}{1 \quad PAIR LOSS AND THE ERROR NORM}
+\co Use the marked binary record of \fnote{entropy/atg-entropy.pdf}{21, p.~4}. Write \(X\) for the bit flip and \(Z=\operatorname{diag}(1,-1)\). Let \(S\) project onto words of weight \(m=n/2\). The common modular average of \(F=X^{\otimes n}\) is \(G=FS\). For \(s=\pm1\) put
+\[
+ \Pi_s=(S+sG)/2,\qquad C_s=\Ran\Pi_s,\qquad
+ \dim C_s=\tfrac12\binom n m .
+\]
+\co Every complementary pair of words occurs. A unital \(M_k\) acts on \(C_s\simeq\C^k\otimes\C^g\) as \(M_k\otimes I_g\). Recovery means that for the inclusion \(W\) of \(C_s\) and each known pair \(E\), there is one unital completely positive survivor map \(B_E\) with
+\[
+ \sup_{\norm A\le1,\ A\in M_k}\norm{(I_E\otimes B_E(A))W-WA}\le\e .
+\]
+\thm Exact recoverability is the commutant condition of \src{quant-ph/0608071}{B\'eny, Kempf and Kribs, Thm.~2}. For one pair the relevant projections are the joint outcomes of \(Z_iZ_j\) and the swap \(T_{ij}\), as in \prev{pp.~3--4, 24}.
+
+\subh{A sufficient estimate}
+\co Write \(P=(I+Z_iZ_j)/2\) and \(P_\pm=(I\pm T_{ij})/2\) on \(C_s\). The three outcomes are \(P,P_+-P,P_-\). Indeed the equal bits have one symmetric paired sector. Opposite bits have a one-dimensional local vector for each swap sign with mutually orthogonal matching survivor signs. Different paired occupations also have orthogonal survivor sectors.
+
+\co Pinch a logical contraction by these three projections. Its block matrices can be copied to the corresponding survivor subspaces, with the complement conjugate on the second equal-bit branch. Fill unused space by a state times the identity. This gives a unital completely positive map with vector error bounded by the sum of the three commutator norms, hence by
+\[
+               \norm{[A,Z_i Z_j]}+\norm{[A,T_{ij}]} .
+\]
+\co We construct exact factors approximately commuting with these physical tests. Any permutation-normalized noncommutative algebra would have error at least one. Any factor with vanishing error has zero rate by \(\log_2 k\le(n-1)h_2(\e^2)\) for small \(\e\), where \(h_2\) is binary entropy. Both bounds are proved in \prev{p.~3}.
+
+\pgt{03}{A hierarchy chosen by the binary digits}{1 \quad HOW TO FIND QUBITS EVEN ON EXCEPTIONAL WORDS}
+\qu How can one rule out a balanced word on which every proposed local qubit is missing?
+
+\co Let \(L\) be a large integer. Take \(h=5L,\ K=2L+1\), and take \(B\) to be the least power of two at least \(32K\). Choose
+\[
+ n=(K-1)+K\sum_{i=1}^{h}B^i,\qquad m=n/2 .
+\]
+\co Make an ordered forest. It has \(K\) complete \(B\)-ary trees of height \(i\) for each \(1\le i\le h\) and \(K-1\) isolated leaves. A node at height \(i\) contains \(B^i\) bits. Call the roots at height \(i\) the extra blocks there. The shape and leaf labels are fixed independently of the word.
+
+\panel{\co We work at all three weights \(M=m-1,m,m+1\). For \(1\le i<h\),
+\[
+    \lfloor M/B^i\rfloor\bmod B=B/2+(K-1)/2 .
+\]
+\co The next digit of \(n\) is odd so division by two contributes \(B/2\). The units digit of \(m\) lies strictly between \(1\) and \(B-2\). Adding or subtracting one makes no carry into the displayed digits.}
+
+\subh{The information recorded in a sector}
+\co A node is pure if all its bits agree and mixed otherwise. Record the set of mixed nodes. A mixed node has one of three types according to its number of mixed children.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \co A terminal has no mixed children. Its pure children have both colors.
+\item \co A unary node has one mixed child. Also record whether its other children are all zero, all one, or contain both colors. In the last case call it productive.
+\item \co A branch has at least two mixed children.
+\end{itemize}
+\co Fixing this information and the weight gives a sector spanned by the corresponding words. Its definition leaves the colors of the children of terminals and the detailed assignments at productive nodes free, subject to the stated tests and the weight.
+
+\co A terminal gives one qubit. Among its \(B\) pure children fix the number \(0<j<B\) of ones. There are \(\binom B j\) assignments, an even number because \((1+x)^B=1+x^B\) modulo two. Pair them. Page 5 specifies the convention under complementation.
+
+\pgt{04}{The other qubits come from whole levels}{1 \quad THE COUNT WHEN THERE ARE FEW TERMINALS}
+\co Write \(T\) for the number of terminals. If \(T\ge L\) there are already enough qubits. Suppose \(T<L\). Call a level \(1\le i<h\) regular if all extra blocks at height \(i\) are pure and no parent of height \(i+1\) is a terminal or a branch. There are at most \(T\) mixed roots and at most \(T\) branches, by counting edges of the forest of mixed nodes. Thus at least \(h-1-3T\ge L\) levels are regular.
+
+\co At a regular level collect the \(K\) extra blocks and the \(B-1\) pure children of each productive parent. Let \(p\) be the number of such parents and \(j\) the number of collected blocks colored one. Every productive group must still use both colors. The number of assignments at this \(j\) is
+\[
+       [x^j](1+x)^K\big((1+x)^{B-1}-1-x^{B-1}\big)^p .
+\]
+\co Since \(p\le T<K\), modulo two this polynomial is
+\[
+                  (1+x)^{K-p}(x+x^{B-1})^p .
+\]
+\co Its possible exponents lie within \(K\) of a multiple of \(B\). In fact they are \(a+p+(B-2)b\) for \(0\le a\le K-p,\ 0\le b\le p\).
+
+\subh{Why the actual coefficient is even}
+\co Count the weight in units of \(B^i\). Pure parents contribute multiples of \(B\). Let \(d\) count unary parents whose pure children are all one. They add \(d(B-1)\). Remaining mixed children number at most \(T\), and all extra blocks below level \(i\) have total size less than \(B^i\). Therefore
+\[
+ \lfloor M/B^i\rfloor\equiv j-d+c\pmod B,\qquad 0\le c\le T,\quad 0\le d\le T .
+\]
+\co The digit on p.~3 puts \(j\) farther than \(K\) from any multiple of \(B\). There is at least one assignment, namely the original one. Thus the number of allowed assignments is positive and even. Pair these assignments to obtain a qubit on this level.
+
+\panel{\co A regular level uses only pure blocks immediately below mixed parents and pure extra roots. Every such block has a unique place in the forest. These blocks are disjoint across levels and from terminal qubits. Fixing each local count \(j\) and the unused colors gives independent assignment sets. No test of a typical word has entered.}
+
+\pgt{05}{What a physical bit can disturb}{1 \quad A SPARSE MATRIX OF SECTORS}
+\co Order the terminal qubits by node identifiers, then the regular qubits by level. Keep the first \(L\) entries of this \emph{list of qubits}. This instruction drops no words or dimensions. A listed qubit acts on each paired assignment, with all other choices giving multiplicity. Use the same ordering of assignments on both sides of every comparison.
+
+\co At complementary counts choose complementary pairings with reversed basis order. At a self-complementary count pair each assignment with its complement, which has no fixed assignment. Thus under \(F\) the qubit Pauli matrices transform as \(X\mapsto X,\ Z\mapsto-Z\). Fix the conventions using only the identities of the blocks in this qubit, the constraints on its groups and its own count. This local dependence matters below.
+
+\subh{Changing a leaf}
+\co Let \(U\) flip one leaf, between weights \(m\) and \(m\pm1\) in either direction, with the appropriate weight projections. Consider the blocks \(P'UP\) between sectors of p.~3. Each row and column has at most eight nonzero blocks. Here is a direct check.
+
+\co If the leaf is in a pure child of size greater than one, changing it makes a chain of mixed nodes inside that child. Its bottom node is a terminal. Each intervening unary node has the same old color on all its pure siblings. At the first already mixed parent one mixed child is gained. It can change from terminal to unary, with at most three records for the remaining colors, or from unary to branch. Above that point nothing changes. If no mixed parent is met the chain ends at a root. An isolated leaf has no chain.
+
+\co If the leaf has a terminal as immediate parent, that parent can stay mixed or become pure of one of two colors. When a mixed child disappears, a unary parent becomes pure exactly if its recorded uniform siblings agree with the new color. Otherwise it becomes a terminal. At a branch, losing a mixed child leaves a branch or a unary node, with at most three records. Propagation then stops. The old sector and the new pure color determine the path up to that stop. This gives at most \(1+2\cdot3\) cases. The same argument applies in reverse.
+
+\co A single \(Z\) acts within sectors. It is diagonal but can act on the raw qubit whose blocks contain the leaf. We handle both kinds of tests by allowing a few exceptional list entries.
+
+\pgt{06}{Why a long chain causes only a short edit}{1 \quad COMPARING THE RAW LISTS}
+\co Fix a nonzero block \(D=P'UP\) of p.~5. A matched entry means the qubit has the same identifier, constituent blocks and assignment rule on both sides and acts away from the changed bit. Its Pauli matrices satisfy
+\[
+                           X'D=DX,\qquad Z'D=DZ .
+\]
+\co To see this, turn a basis assignment into its partner. Every terminal is still mixed and every productive group still has both colors. This change leaves both sector tests intact, including the test for which target sector the leaf flip enters. The local count has the same value on both sides. If a word fails the target test, the inverse pairing proves that its partner also fails. We give the bookkeeping in detail.
+
+\subh{Entries that must be set aside}
+\co The chain gained inside a uniform subtree has only one new terminal. Its intermediate unary nodes have uniform siblings, so none contributes to any collected group. The first pre-existing mixed node met can lose terminal status or change productivity or branch status. For the reverse change read the same chain from the other end. A direct terminal-to-terminal change needs only that terminal set aside.
+
+\co Thus before truncation, at most two terminal identifiers need be set aside on either side. For the level entries set aside the levels directly below the two ends of the changed chain when those levels are in range, and the height of a root whose purity changes. At every intermediate level a pure parent has been exchanged with a unary parent with uniform siblings. Neither contributes to the collected group or spoils regularity. This is the reason for excluding unary parents with monochromatic siblings in the counting argument. Every untouched collected group entirely misses the changed leaf. A uniform subtree can occur in such a group only as a whole pure child at the stopping parent or as a pure extra root, both already set aside.
+
+\co For \(Z\), set aside the entry containing the leaf if present. For a flip, the remaining entries have the same relative order. Truncating both lists to \(L\) costs at most the original number of exceptional entries again. If either side has \(T\ge L\), no level entries are used there. The other side then needs at most two levels since the terminal count changes by at most two.
+
+\panel{\co We use the loose common constant \(c=16\). Delete at most \(c\) entries per list to get identical ordered identifiers with the displayed intertwining property. The rank of each matched identifier in the list changes by at most \(c\). The length of the path to a root does not enter this bound.}
+
+\pgt{07}{Select well-spaced entries by local tests}{1 \quad A STABLE CHOICE INSIDE A MOVING LIST}
+\qu Why not just take entries at equally spaced ranks? An insertion near the start would change all of them. We first choose widely spaced anchors that are unchanged far from an edit.
+
+\co Give the \(L\) entries their distinct forest identifiers from an alphabet of \(N\le 3n+h\) possibilities. Join two ranks at distance at most \(a\). This graph has degree at most \(d=2a\). We need a deterministic maximal independent set whose decision at a rank uses a bounded interval about it. The next construction includes the constants to avoid any uniformity assumption about the growing alphabet.
+
+\subh{Reducing colors in one round}
+\co Start with any proper coloring using \(C\) colors. There exists a table with one set \(A_x\subseteq\{1,\ldots,f(C)\}\) per color, with
+\[
+         f(C)=\lceil 8(d+1)^2\log(2C)\rceil .
+\]
+\co For each color \(x\) and each list of at most \(d\) colors excluding \(x\) there is an element of \(A_x\) in none of their sets. Indeed include each color independently in each row with probability \(1/(d+1)\). The probability of a separating row is at least \(1/(4(d+1))\). There are at most \((2C)^{d+1}\) tests. The union bound on failures is less than one. Fix a first successful table in a specified order, common to every sector.
+
+\co At each entry choose the first row separating its color from the neighbor colors. Adjacent entries cannot choose the same row, so the result is again proper. Apply twice, starting at the identifiers, with \(C_2=f(f(N))\) colors after two rounds. Visit these colors in order, selecting every entry of that color that has no previously selected neighbor.
+
+\panel{\co Selected ranks are separated by more than \(a\). Every rank has a selected rank within \(a\). The decision depends only on the ordered identifiers in radius
+\[
+ R=a(2+C_2)=O\big(a^3(\log a+\log\log(3n))\big).
+\]
+\co Each round propagates dependence by at most \(a\) ranks. For \(L\) polynomial in a parameter \(r\) and \(a=r^4\), we have \(R=O(r^{12}\log r)\), since \(\log n=O(L\log L)\). The size of the table is not a circuit efficiency claim.}
+
+\pgt{08}{Move a qubit continuously between anchors}{1 \quad ONE MATRIX ALGEBRA PER WINDOW}
+\co Use \(r\equiv1\bmod4\), \(L=r^{20}\), \(a=r^4\). Give each of the \(\binom r2\) edges of a complete graph its own consecutive window of
+\(w=\lfloor L/\binom r2\rfloor\) ranks. Ignore the tail. For large \(r\), \(w\gg R+a+c\).
+
+\co In each window use a continuous piecewise linear function of relative rank \(t\in[0,1]\), equal to zero outside \([1/4,3/4]\), equal to \(\pi/2\) on \([3/8,5/8]\), linear between, with Lipschitz constant \(4\pi\). At an anchor \(j\) take \(\theta_j\) to be its value at the rank within the window divided by \(w\). Some anchor has angle \(\pi/2\) since the plateau is wider than \(2a+2\).
+
+\subh{A reversible transfer}
+\co Start a qubit representation \(\alpha\) at the first anchor. At each subsequent anchor with fresh representation \(\beta\), replace \(\alpha\) by its conjugate under \(\exp(i\theta_j V_{\alpha,\beta})\), where
+\[
+ V_{\alpha,\beta}=\tfrac12(I+\alpha(X)\beta(X)+\alpha(Y)\beta(Y)
+                                      +\alpha(Z)\beta(Z)).
+\]
+\co This is the ordinary swap on the two matrix factors. A full angle replaces \(\alpha\) by \(\beta\), erasing dependence on all earlier choices. The resulting edge qubit commutes with the other windows. Every swap in this prescription is invariant under simultaneous conjugation by \(F\), since the two \(Y\)'s and the two \(Z\)'s both reverse sign. The edge qubit has the same complement convention as a raw qubit.
+
+\subh{A useful norm estimate}
+\co Use an abstract starting qubit and successively swap its contents with the anchors by these angles. In Heisenberg form, if \(U\) already carries the starting representation to \(\alpha\), the next implementing unitary is \(U\exp(i\theta_j V_{\rm start,j})\), since \(U\) misses the fresh qubit. This gives a product of fixed swaps with variable angles. The final representation is independent of the abstract qubit once a full angle has occurred. In particular it agrees with the prescription above, regardless of how the first anchor was initialized.
+
+\co Two lists using the same anchors therefore differ on any contraction by at most \(2\sum_j|\theta_j-\theta'_j|\), by telescoping the product of unitaries. The same estimate holds across a contraction intertwining all matched raw matrices, by tensoring it with the identity on the starting qubit.
+
+\pgt{09}{From the windows to a growing factor}{1 \quad THE ERROR OF A SINGLE GENERATOR}
+\co For a block \(D\) of p.~6 mark as bad any window containing an exceptional rank on either side, or within \(R+2c+2\) ranks of one. Since \(w>2(R+2c+2)\) eventually, at most \(6c\) windows are bad. List endpoints use the same convention on both sides.
+
+\co In a good window all anchors in the support of either angle function have identical matched neighborhoods out to radius \(R\). The margin to the window ends exceeds \(R+2c+2\). Match the anchors by identifier, taking missing zero angles as zero. A full angle occurs in the common plateau. The shift is at most \(c\), and there are at most \(2w/a\) contributing anchors for large \(r\). Thus the two actions on each edge generator obey
+\[
+       \norm{A'D-DA}\le\delta,\qquad
+       \delta=16\pi c/a .
+\]
+\co Here and below \(D\) has norm at most one. The full-angle reset permits dropping unmatched initial anchors far from the angle support.
+
+\subh{Distribute the disturbance}
+\co Orient the complete graph cyclically so that every vertex has \((r-1)/2\) incoming edges. Form
+\[
+  \Gamma_j=\prod_{e\ {\rm outgoing\ at}\ j} X_e
+            \prod_{e\ {\rm incoming\ at}\ j} Z_e .
+\]
+\co These self-adjoint involutions anticommute in distinct vertices by their single common edge. They preserve weight and commute with \(F\), since the incoming degree is even. Use the same graph in every sector. A vertex outside the at most \(12c\) endpoints of bad edges has intertwining error at most \((r-1)\delta\), by telescoping the products.
+
+\panel{\co Take \(q\) even, \(b=q^4,\ r=2qb+1\). Divide \(2qb\) vertices into \(2q\) groups \(J_l\) of \(b\). The operators
+\[
+       H_l=b^{-1/2}\sum_{j\in J_l}\Gamma_j
+       \quad\text{satisfy}\quad
+       \norm{H'_lD-DH_l}\le \eta
+       :=24c/\sqrt b+\sqrt b\,r\delta .
+\]
+\co A bad vertex costs at most two. The \(H_l\)'s again square to one and anticommute. Every step used a fixed rule independent of the announced loss.}
+
+\pgt{10}{Uniform control on every contraction}{1 \quad PASSING FROM GENERATORS TO THE UNIT BALL}
+\co The \(2q\) generators give a unital representation of \(M_{2^q}\) on each sector. Indeed ordered monomials span at most \(4^q\) dimensions. The usual Pauli realization, taking \(X,Y\) at each site preceded by \(Z\)'s at the earlier sites, spans the full \(4^q\) dimensions. The universal algebra is therefore this matrix algebra and a nonzero unital representation is faithful.
+
+\co Denote the direct sum of these representations at weight \(M\) by \(\pi_M\). Complement commutes with it at \(m\), so both nonempty sign restrictions are unital and faithful. This is where the proof retains every input.
+
+\subh{An average over intertwiners}
+\co For a block \(D\) between sectors average \(D\mapsto (D+H_l'DH_l)/2\) successively over all \(2q\) generators. These contractions commute because the two anticommutation signs cancel. Their product gives an exact intertwiner \(D_0\). Telescoping and p.~9 yield
+\[
+   \norm{D-D_0}\le q\eta,\qquad
+   \norm{\pi'(A)D-D\pi(A)}\le 2q\eta\quad(\norm A\le1).
+\]
+\co This step controls long products and arbitrary linear combinations simultaneously. By p.~5 at most eight blocks occur in each row and column. A block matrix with that support and entries of norm at most \(t\) has norm at most \(8t\), by Cauchy--Schwarz in each row and counting each input at most eight times. Thus the bound for each physical test \(Z_i\) or projected flip is \(u=16q\eta\).
+
+\subh{Returning to a pair}
+\co On the middle shell the product \(Z_iZ_j\) costs at most \(2u\). For the route out of the shell by \(X_j\), stack the two adjacent-weight blocks, costing at most \(2u\). The reverse route by \(X_i\) has the same estimate. Hence the compressed \(X_iX_j\) costs at most \(4u\). With \(P\) from p.~2, \(T_{ij}=P+(I-P)X_iX_j\) on the shell, giving at most \(6u\) for its commutator.
+
+\panel{\co Restrict to either sign and apply p.~2. The uniform error satisfies
+\[
+       \boxed{\ \e\le 8u=128q\eta=O(q^{-1})\ } .
+\]
+\co Indeed \(\sqrt b=q^2,\ r=2q^5+1,\ a=r^4\). The estimate also survives tensoring with an arbitrary identity.}
+
+\pgt{11}{What the subsequence does and does not buy}{1 \quad CHECKS ON THE CONSTRUCTION}
+\co Here is the parameter order. Increase even \(q\), then set
+\[
+ \begin{gathered}
+ b=q^4,\quad r=2q^5+1,\quad a=r^4,\quad L=r^{20},\\
+ h=5L,\quad K=2L+1,\quad B=2^{\lceil\log_2(32K)\rceil}.
+ \end{gathered}
+\]
+\co The identifier alphabet grows exponentially in \(L\log L\). The two coloring rounds give \(R=O(r^{12}\log r)\), while \(w\) has order \(r^{18}\). Thus all margins used on pp.~8--9 eventually hold. The length satisfies \(\log n=\Theta(q^{100}\log q)\). The loss of rate is extreme. The constants on p.~10 make the error estimate uninformative at small sizes.
+
+\co For example \(q=65{,}536\) gives a bound just above \(0.75\), with \(\log_{10}(\log_{10}n)\) about \(491.06\). The calculator bounds the first color count using \(3n+h<4B^{h+1}\), then uses integer bit lengths for upper bounds on logarithms. In particular \(w>32(R+a+2c+2)\) holds at this choice.
+
+\subh{An integer consistency check}
+\co For a positive integer \(t\), let \(s_2(t)\) count its binary ones. The exponent of two in \(t!\) is \(\sum_{j\ge1}\lfloor t/2^j\rfloor=t-s_2(t)\), by counting factors and expanding the digits. Consequently
+\[
+   \nu_2(\dim C_s)=s_2(m)-1=s_2(n)-1
+              =h\,s_2(K)+s_2(K-1)-1 .
+\]
+\co This easily accommodates the factor \(2^q\). The earlier obstruction at \(m=2^j\) would give an odd dimension. A construction on \emph{every} sufficiently large even length is impossible for a fixed qubit. See \prev{p.~4} for other primes and the stronger pair test.
+
+\subh{Where symmetry was spent}
+\co The forest, assignments, anchor table and graph change if the sites are freely relabelled while that structure is held fixed. There is no permutation-normalized noncommutative algebra with this error. All choices can be made before encoding. The recovery map knows the erased pair and has access to the full survivor algebra.
+
+\ex The result removes the need for further postselection inside a sign code along these lengths. It leaves open how to generate an experimentally privileged hierarchy, how to implement the resulting maps efficiently and whether more economical lengths are possible. It is a Hilbert-space construction. The rotations have no assumed ATG price.
+
+\pgt{12}{Conserving occupation forces large cuts}{2 \quad ONE CROSSING SWAP ON THE ORIGINAL CODE}
+\qu Can a bounded carrier still implement the swap of \prev{pp.~9--11} in linearly many visits? Here we return to its one-loss problem. We are not pricing the factor on pp.~3--10.
+
+\co Lose site \(i\) and reconstruct \(T_{ij}\). Leave \(j\) unchanged and write \(N=n-2\) for the remaining active sites. On the used survivor words the operation complements these \(N\) bits and multiplies by \(s\) at weight \(N/2\). It is the identity at weights \(N/2\pm1\). Each half-weight word occurs as an individual branch after projecting onto the erased bit, with the bit at \(j\) fixed. Thus exact recovery forces the action on every such word.
+
+\subh{A lower bound for any fixed itinerary}
+\co Keep the data at fixed sites. Between visits allow a carrier whose total occupation has range \(c_0\), arbitrary neutral memory and local unitaries conserving the joint occupation. Return working systems clean. Count every point-to-point transmission on the prescribed route. For a cut separating \(u\le N/2\) active sites from the rest, let \(t\) count its crossings. Put passive sites on either side.
+
+\panel{\co Choose a half-weight input filling all \(u\) sites and another filling none. Their required charge changes on this side are \(-u\) and \(+u\). Summing charge conservation over visits gives
+\[
+                         c_0t\ \ge\ 2u .
+\]
+\co Each crossing can change the difference of the two expected currents by at most \(c_0\). Initial and final carrier contributions cancel between the two runs. This argument includes quantum carriers.}
+
+\co In fact if \(c_0t<2u\), at least one exact target branch is outside the reachable charge interval with a clean carrier of definite initial and final charge. Insert intermediate carrier charge projections between visits. Each nonzero path obeys the same constraint. Missing a whole branch gives code vector error at least \(1/\sqrt2\).
+
+\subh{Where a linear schedule fails}
+\co Place the active sites in a line with unit spacing. Summing the bound over prefix cuts gives total travel distance at least
+\[
+        c_0^{-1}\sum_{v=1}^{N-1}2\min(v,N-v)=N^2/(2c_0).
+\]
+\co For repeated complete sweeps in one order, including returns, a middle cut is crossed at most twice per sweep. At least \(N/(2c_0)\) sweeps are required. With free long jumps, linear visits would require large cuts throughout the interaction graph. This test alone does not exclude such graphs.
+
+\pgt{13}{A shorter exact fixed-site protocol}{2 \quad FROM EXPONENTIAL TO QUASIPOLYNOMIAL VISITS}
+\co The following construction uses one empty resonant carrier, two reusable neutral control bits, a bit recording whether the weight is \(N/2\), and a constant neutral register for Boolean tests. All positions, loops and subroutines are compiled into an input-independent schedule. Control description length is external to the working memory count.
+
+\subh{Cancel opposite blocks}
+\co At level zero list all bits. At each level pair consecutive entries of the current list starting with ranks \(1,2\). An entry is a block of \(2^d\) identical bits at level \(d\), possibly at scattered positions. Exchange the contents of opposite blocks. Carry only the equal pairs to the next list as doubled blocks. The lists are defined afresh from the current word, without writing down a mask.
+
+\co The balance test controls this procedure. At balance the list always has equally many zeros and ones. Opposite pairs disappear in equal numbers. The counts remaining after division by two agree, so no unpaired entry can occur. Every site exits after one flip. An exchange of whole blocks preserves all lower lists, and exchanging opposite partners leaves their opposite test unchanged. Once the list is empty the output is the complement.
+
+\panel{\co It suffices to implement, at each level, the controlled exchange of the contents at ranks \(j,k\), with no action if a rank does not exist. Exchange equal contents freely. For level zero a controlled exchange visits the two sites in order first, second, first, swapping with the carrier each time. This returns it empty even on superpositions.}
+
+\subh{The addresses are computable without a stored list}
+\co In the physical array mark the first position of each current block and use its bit as the color. A position is marked at the next level exactly when it is marked with odd rank, has a next marked position, and their colors agree. This follows from the order inherited by the blocks.
+
+\co From the Boolean marking vector, all prefix counts, comparisons and next-position tests have fan-in-two circuits of depth \(O(\log N)\). For counts, compress triples of binary integers into two by parallel sum and carry, shifting carries one digit. This takes \(O(\log N)\) rounds, followed by a ripple addition on \(O(\log N)\) digits. Comparisons and disjunction over candidates have the same depth bound.
+
+\co A prescribed rank or address test through level \(d\) therefore has depth \(O((d+1)\log N)\). The next page turns this bound into controlled visits and deals with addresses changing during an exchange.
+
+\pgt{14}{Two controls suffice at every recursion depth}{2 \quad CLEANUP AND THE SCOPE OF THE BOUND}
+\co A Boolean test of depth \(D\) in AND and NOT can toggle a bit in \(2^{O(D)}\) controlled visits. To verify this, produce a specified three-cycle on a five-state register when the test is true. An AND uses the commutator of the two cycles \((0\,1\,2),(2\,3\,4)\), a three-cycle up to relabelling. A NOT uses the inverse followed by the unconditional cycle. Read the effect on the initial register into the bit and undo the test. This is the construction of \prev{p.~11} with negations included. All neutral states may be encoded in a fixed occupation sector.
+
+\subh{Recursing without a stack of clean bits}
+\co To exchange ranks \(j,k\) of level \(d>0\) under control \(f\), loop over possible pair numbers \(a<b\) one level lower, taking \(j<k\). Test whether those two equal pairs actually supply ranks \(j,k\). Call this predicate \(P\). Let \(V\) exchange their first members and then their second members by lower-level exchanges at the specified ranks.
+
+\co The lower list survives each complete member exchange. Thus \(V\) is an involution. If \(P\) is true, the two equal pairs remain equal after \(V\), in the same ranks. Involutivity then gives \(P\circ V=P\) everywhere, including when a rank is missing.
+
+\panel{\co With the other bit \(g\) initially arbitrary, perform in order
+\[
+  g\gets g\oplus(fP),\quad V^g,\quad
+  g\gets g\oplus(fP),\quad V^g .
+\]
+\co The net operation is \(V^{fP}\) and \(g\) returns unchanged. Each call controlled by \(g\) may borrow \(f\) as its own arbitrary bit. Induction gives a clean return at every depth. This identity is coherent on a superposition of controls.}
+
+\co Exactly the qualifying pair numbers act, since their completed exchanges preserve the qualifying addresses. There are \(O(N^2)\) guesses per call, four lower calls per guess and tests using \(N^{O(d+1)}\) visits. Iterating through \(d\le\log_2 N\), including the outer loop over pairs, costs \(\exp(O(\log^2 N))\) visits. Apply \(s\) on the balance flag, then uncompute the flag by the conserved weight.
+
+\qu An arbitrary fixed route with constant carrier and \(O(N)\) visits remains open. If the data themselves can be sent to a common laboratory, \(2N\) data transmissions and a local weight-preserving permutation suffice. That convention grants joint access to all data there.
+
+\pgt{15}{Price the entire operation, including its flag}{3 \quad WHICH TENSOR IS BEING COMPARED?}
+\co Restore the \(n=2m\) records, \(\rho=\operatorname{diag}(2/3,1/3)\), \(\sigma=\rho^{\otimes n}\), \(w_0=(2/9)^m\). Write \(D=I-S\) on these records. Common-time parity has effects \(M_s=(I+sG)/2\). Its arithmetic posteriors, for the two equiprobable outcomes, are
+\[
+              \Omega_s=2\sqrt\sigma M_s\sqrt\sigma=\sigma+s w_0G .
+\]
+\thm This is the transpose of a measurement in \src{quant-ph/0304007}{Hayden, Jozsa, Petz and Winter, Eq.~(8)}. For its local derivation see \prev{pp.~18--20}.
+
+\subh{Two reference states and all inputs}
+\co Consider completely positive branches \(\mathcal T_s\) satisfying
+\[
+  \mathcal T_s^*(I)=M_s,\qquad
+  \mathcal T_s(\sigma)=\Omega_s/2,\qquad
+  \sum_s\mathcal T_s(I)=I .
+\]
+\co These imply trace preservation and stationarity of \(\sigma\) for the unread channel. We price the linear operation on arbitrary input matrices, with one separate outcome site. At each physical site put the four local indices of
+\[
+    T(s,y,y',x,x')=\bra y\mathcal T_s(\ket x\bra{x'})\ket{y'}
+\]
+together. A kept environment has its own indices. We count the smallest asymptotic number of common binary labels per copy. Pointer reset, gate count and the entropy of the output are separate questions.
+
+\thm For rational tensors, a cut of rank \(R\) costs at least \(\log_2 R\) bits. A rational restriction from \(R\) shared labels supplies the matching upper bound. Use \arxivATG{} and \fnote{comparison/atg-comparison.pdf}{8, p.~2}. Here rank means the rank when the cut indices are grouped into row and column indices.
+
+\co The effect alone costs \(\log_2(m+2)\) by \prev{p.~21}. The coefficient \(1/\sqrt2\) in the positive square root is outside the rational preorder. We give both a precise rational encoding of its coefficients and a rational instrument that needs no such encoding. The strict lower bound below applies directly to every rational instrument in this class.
+
+\co Keeping further working outputs cannot reduce a cut lower bound obtained after local contractions, for example tracing their indices. We do not count a hidden external source of correlated inputs as a free local map.
+
+\pgt{16}{A strict gap for every admissible instrument}{3 \quad CHARGE TRANSFERS THAT A PROBABILITY CANNOT SEE}
+\co Write \(A\) for a Kraus operator in either branch. The sum over all Kraus operators satisfies
+\[
+     \sum_A\norm{[A,\sigma]}_{\rm HS}^2
+        =2\Tr\sigma^2-2\Tr\big(\sigma\sum_A A\sigma A^*\big)=0 .
+\]
+\co Thus each \(A\) preserves weight. In either branch \(A\Pi_{-s}=0\) by the effect. For every balanced \(x\) this gives \(A\ket{\bar x}=s A\ket x\). The diagonal transition probabilities from \(x,\bar x\) agree and have sum \(1/2\) over outputs for each input.
+
+\subh{Count nonzero cut blocks}
+\co Fix \(s\) and put \(m\) records on each side of a cut. Let \(h=|y_L|-|x_L|\), \(k=|y'_L|-|x'_L|\), with bars here denoting Hamming weights on the left. The right transfers are \((-h,-k)\). Thus cut ranks add over blocks \((h,k)\).
+
+\co Contract \(y=y'\) locally and sum to obtain the effect. The off-diagonal part in the word basis pairs \(x\) with \(\bar x\) for every balanced \(x\). For left input count \(j=0,\ldots,m\) this requires a nonzero block with \(h-k=m-2j\). The nonzero differences alone give \(m+1-\mathbf 1_{2\mid m}\) distinct blocks with \(h\ne k\).
+
+\co Let \(H\) contain the transfers with a positive diagonal transition \(T(s,y,y,x,x)>0\). Each gives a nonzero \((h,h)\) block. Zero occurs from the empty input. Positive and negative transfers both occur. In fact the all-left and all-right balanced inputs have identical output laws. They cannot both have zero transfer only. On balance \(\mathcal T_s(S)=\Pi_s\) by stationarity and the prescribed posterior. The sum of left charge changes on the uniform balanced input is therefore zero and some change is nonzero.
+
+\co At every \(j\), choosing a common output for \(x,\bar x\) puts two members of \(H\) at difference \(m-2j\). Hence \(\binom{|H|}{2}\ge\lceil m/2\rceil\). In particular
+\[
+ \boxed{\ \operatorname{rank}_{L|R}T\ \ge\
+ m+1-\mathbf1_{2\mid m}+|H|\ > m+2,\qquad |H|\ge3.\ }
+\]
+\co This already holds after selecting one outcome. The full state update cannot attain the cost of the effect in this class.
+
+\pgt{17}{A sharp price for the positive update}{3 \quad THE SQUARE-ROOT INSTRUMENT}
+\co Write \(Q_s=\sqrt{M_s}=\Pi_s+D/\sqrt2\). Take \(\mathcal T_s(d)=Q_sdQ_s^*\) on every matrix. Put \(a_0=1/\sqrt2\). Across the middle cut, write \(E_j\) for the half-shell projections and \(C_j\) for the half-flip times \(E_j\). These \(2(m+1)\) matrices are independent, by their disjoint entries.
+
+\co The diagonal part of \(Q_s\) in the \(E_j\otimes E_l\) basis is the matrix
+\[
+       a_0{\bf J}+(1/2-a_0)P,\qquad
+       {\bf J}_{jl}=1,\quad P_{jl}=\mathbf1_{j+l=m}.
+\]
+\co This is invertible. Multiply by \(P\) and check the constant vector and its orthogonal complement. The flipped part on \(C_j\otimes C_l\) is \((s/2)P\). Thus \(Q_s\) has cut rank \(2(m+1)\). The density map has the product rank \(4(m+1)^2\), since local index permutations turn it into \(Q_s\otimes\overline{Q_s}\).
+
+\subh{One common expansion for the two outcomes}
+\co For \(z^{m+1}=1\) write \(D_z=\operatorname{diag}(1,z)\), \(V_z=XD_z\). The geometric sum gives
+\[
+ S=\frac1{m+1}\sum_z z^{-m}D_z^{\otimes n},\qquad
+ G=\frac1{m+1}\sum_z z^{-m}V_z^{\otimes n}.
+\]
+\co The only weight between \(0\) and \(2m\) congruent to \(m\) is \(m\) itself. The identity is already the \(z=1\) diagonal term. A common list of \(2(m+1)\) product terms therefore handles both signs, placing coefficients at the pointer. Squaring the list handles the density map including its classical flag.
+
+\panel{\co To make a rational tensor write the density operation uniquely as \(T_0+\sqrt2\, T_1\) with rational coefficients. Keep a two-coordinate index at the outcome site for \(T_0,T_1\). The exact ATG cost of this coefficient tensor is
+\[
+                        2\log_2(2m+2)\ \text{bits per copy}.
+\]
+\co Evaluating the index gives the rank lower bound over the reals. For the upper bound expand the pointer coefficients in the same basis before applying the common list. The next page proves descent to rational restrictions.}
+
+\pgt{18}{Rational descent and a physical alternative}{3 \quad WHAT IS INCLUDED IN THE PRICE?}
+\subh{Why the common list gives an ATG upper bound}
+\co Suppose a rational tensor at a fixed number of sites has \(R_0\) product terms over a fixed finite extension of \(\Q\). In a rational basis of this field with first element one, expand each \emph{local vector} of every term on a block of \(b\) copies. Project the products of basis elements onto their first coordinate. This expresses the block rationally in at most \(C R_0^b\) terms, with \(C\) bounded by the field degree to the power of the number of sites. The field and site count depend on \(m\), held fixed while \(b\) grows.
+
+\co Choose a fixed sufficiently large block to absorb \(\log_2 C/b\) into any rate allowance. Repeat that rational block and handle the bounded remainder. Dyadic rounding as in \arxivATG{} gives linear height and any prescribed exponential precision with zero high error. Here it is enough to adjoin the finitely many roots on p.~17. In forming \(T_0,T_1\), first expand the coefficients formally in \(1,\sqrt2\), using the rational operators \(S,G,I\), then insert the root sums.
+
+\subh{Keeping the auxiliary output explicitly}
+\co A different instrument has the dyadic Kraus list
+\[
+                A_{s,0}=\Pi_s,\qquad A_{s,1}=A_{s,2}=D/2 .
+\]
+\co Keep the sign classical and allow the three-valued register to remain quantum, with output entries \(A_{s,a}d A_{s,b}^*\). Its partial trace has effects \(M_s\), both unread references fixed and the same arithmetic posteriors. It removes the coherence between balance and its complement. Thus it differs from the positive update on general inputs.
+
+\co Put the auxiliary register at a separate site. In the product expansion the coefficient of each ket term is a linear combination of a sign-independent and a sign-dependent auxiliary vector. For clarity, the sign dependence occurs only on the flip terms and is a scalar \(s\). Each ket term therefore has a fixed auxiliary vector times \(1\) or \(s\). Pairing ket and bra leaves one product across the auxiliary and sign sites per ordered pair of terms. The upper bound on p.~17 still holds.
+
+\panel{\co Contracting to \(a=b=0\) leaves \(\Pi_s\otimes\Pi_s\), of cut rank \(4(m+1)^2\). This gives the same sharp price for a fully rational example including the environment. Changing the allowed action on other inputs makes a lower price possible, as shown next.}
+
+\pgt{19}{A cheaper update using two residues}{3 \quad AGREEMENT AT THE REFERENCES LEAVES FREEDOM}
+\qu Can one beat the price of p.~17 while retaining every auxiliary output? Yes. The contrast in occupation needs to distinguish one weight from the rest. Two smaller modular tests suffice.
+
+\co Let \(m\ge3\). Take the smallest positive \(u\) with \(u(u+1)>m\), set \(v=u+1\), \(\ell=m+1\) and \(d=u+v-1=2u\le\ell\). The last inequality follows from \(m\ge (u-1)u\) for \(u\ge3\) and directly for \(u=2\). Let \(R_t\) be the diagonal projection onto weights \emph{different} from \(m\) modulo \(t\). Since the consecutive moduli are coprime and \(uv>m\), the simultaneous zero set of \(R_u,R_v\) is exactly balance.
+
+\co Choose two dyadic unit vectors in four dimensions with inner product \(-1/2\),
+\[
+        e=(1,0,0,0),\qquad f=(-1,1,1,1)/2 .
+\]
+\co For each sign take one register of dimension five with the following Kraus entries
+\[
+     A_{s,0}=M_s,\qquad
+     A_{s,j}=(e_jR_u+f_j R_v)/2,\quad j=1,\ldots,4 .
+\]
+\panel{\co The vectors \(e,f,e+f\) all have norm one. Hence the last four entries have squared sum \(D/4\). Since \(M_s=\Pi_s+D/2\), the full squared sum is \(M_s^2+D/4=M_s\). Each entry is self-adjoint and commutes with \(\sigma\). This proves all three conditions on p.~15.}
+
+\co Use the output \(\sum_{j,k}A_{s,j}xA_{s,k}^*\otimes\ket j\bra k\) with classical sign. This is a trace-preserving instrument on summing the outcome probabilities. Keeping the register means reference preservation is tested on the original records after tracing auxiliary outputs. A clean blank register and the measurement itself are resources in a physical model.
+
+\co On the entire balanced input matrix space this acts by \(\Pi_s x\Pi_s\) in register entry zero. Between different weights it need not act like \(Q_sxQ_s\). For instance between a balanced vector of sign \(s\) and an off-balance vector the traced operation multiplies the matrix unit by \(1/2\) instead of \(1/\sqrt2\). The prescribed arithmetic and trace tests cannot see that change.
+
+\pgt{20}{Exact price with and without the extra register}{3 \quad TWO PRICE CERTIFICATES FOR THE RESIDUE UPDATE}
+\co Expand \(R_t=I-t^{-1}\sum_{z^t=1}z^{-m}D_z^{\otimes n}\) by the geometric sum on p.~17. There are \(d\) distinct diagonal modes from the two moduli, which share only \(z=1\), and \(\ell\) flipped modes from \(G\). For each mode its five-component coefficient depends on the sign only through a factor \(s\) on flipped modes. The doubled tensor therefore has at most \((\ell+d)^2\) product terms including the separate flag and register, with rational descent as on p.~18.
+
+\co On either half of the cut the \(d\) diagonal vectors are independent by the Vandermonde determinant on weights \(0,\ldots,d-1\). The \(\ell\) flipped vectors are independent by the same argument and have disjoint support from the diagonal vectors. Fix a sign and contract the register on ket and bra by a vector nonorthogonal to every coefficient vector. Such a vector exists outside finitely many proper hyperplanes. The resulting cut has rank \((\ell+d)^2\).
+
+\panel{\co With the register kept the price is \(2\log_2(\ell+d)\). With it traced the price is \(\log_2(\ell^2+2\ell+d^2)\). For \(n=32\) the corresponding ranks are \(625\) and \(387\), compared with \(1{,}156\) for the positive update and \(18\) for the effect.}
+
+\subh{Verification after tracing}
+\co Tracing replaces each pair of coefficients by its Hermitian inner product. The cut terms are indexed by independent ordered pairs of half-vectors on both sides. Count the nonzero inner products. All \(\ell^2\) flip pairs remain. A flip meets only the identity among diagonal modes, yielding \(2\ell\) mixed terms. Every diagonal pair remains. Indeed the nonidentity vectors are nonzero scalar multiples of \(e\) or \(f\) in the last four entries. The identity has a component there proportional to
+\((1-1/u)e+(1-1/v)f\), with nonzero overlap with both. This gives \(d^2\) further terms. The remaining factors of \(s\) can still be put at the outcome site.
+
+\co The kept-register rank is strictly below \(4\ell^2\) for \(m\ge4\), and asymptotic to \(\ell^2\). This improves the upper bound on the least cost in the class of p.~15. The strict effect gap on p.~16 still applies. Global optimality of the residue choice is open.
+
+\pgt{21}{Does arithmetic require a retained sign?}{4 \quad ACCESS, CHOICE AND FORGETTING}
+\qu Does the existence of the marked flip, its modular orbit, the two reference states and ATG comparison require us to perform the parity experiment and remember the result?
+
+\co No such requirement follows in the marked record model. The algebra contains \(X\), so it contains the product and its common modular average. The two effects are legitimate observables. The identity evolution with a blank pointer preserves every available record observable. It makes no reading. A fair independent bit with branches \(d\mapsto d/2\) even supplies an identical binary output law on both references. It carries no sector information.
+
+\subh{After an actual measurement}
+\co Compare keeping the sign to replacing it by a fair independent bit after the same instrument. The replacement is the local map on the classical pointer
+\[
+                    (a,b)\longmapsto ((a+b)/2,(a+b)/2).
+\]
+\co It is doubly stochastic, preserves the fair pointer, and commutes with the common record clock. It fixes the unread marginal for every input. Its tensor powers are dyadic local maps of height at most the number of copies. Both ATG errors vanish and no shared label is needed. It also works replica by replica and commutes with discarding entire replicas. Tracing out the pointer instead uses the row \((1,1)\).
+
+\co This is a statement about available forward comparisons. Demanding a reversible record of this particular outcome excludes that erasure by hypothesis. The retained joint posterior itself is not preserved by the replacement. Requiring that joint state as a reference would already distinguish the alternatives.
+
+\subh{The cost of forgetting on a rare branch}
+\co Write \(p_n=\binom{2m}{m}(2/9)^m\). In the joint state from the arithmetic reference, before conditioning, the sign is independent off balance and perfectly distinguishable on balance. The information with the records is \(p_n\) bits, by the orthogonal sector decomposition. On balance alone it is one bit. The replacement reduces both to zero. As \(p_n\le(8/9)^m\), a vanishing unconditioned loss permits this complete failure after conditioning.
+
+\panel{\co Exact preservation of the sign experiment does require both projections. A trace expectation preserving \(\sigma\) contains every occupation projection by spectral calculus. Recovering the two probabilities on all inputs forces \(M_\pm\) into its range by trace duality, hence \(\Pi_\pm\). The smallest resulting algebra is abelian, as in \prev{p.~22}. Its existence does not identify any particular matrix factor inside an atom.}
+
+\pgt{22}{A conditional uniqueness result for parity}{4 \quad WHAT WOULD SINGLE OUT THE EXPERIMENT?}
+\qu Suppose we seek binary effects invariant under permutations and common modular time. Require that conditioning by their reference transpose leave every proper marginal unchanged, separately for the trace and the arithmetic product. Which effects pass?
+
+\co Write \(M\) for one effect. For either \(a=I/2\) or \(a=\rho\), put \(p_a=\Tr(a^{\otimes n}M)\). The condition, including zero-probability cases in unnormalized form, is
+\[
+        \Tr_i[(a_i\otimes I)M]=p_a I \qquad\text{for every site }i .
+\]
+\co Indeed apply partial trace to the unnormalized transpose output and cancel the faithful factors on the other sites. These single deletions imply the remaining proper marginal identities.
+
+\subh{Two distinct populations remove every diagonal letter}
+\co Expand \(M\) in Pauli words. The trace equations remove every nonconstant word with at least one identity letter. Now \(M=cI+H\) where \(H\) has only strings of \(X,Y,Z\) with full support. The arithmetic contraction sees only \(Z\) at the traced site, with coefficient \(1/3\). The remaining strings are linearly independent and traceless for \(n\ge2\), forcing \(p_\rho=c\) and removing every \(Z\).
+
+\co Only matrix units \(\ket x\bra{\bar x}\) remain in \(H\). Modular invariance puts \(x\) at balance. Permutations are transitive there, including a permutation carrying \(x\) to its complement, so the coefficient is a common real number. Conversely these effects satisfy every test. Therefore
+\[
+              M=cI+dG,\qquad 0\le c+d\le1,\quad 0\le c-d\le1 .
+\]
+\panel{\co The feasible set is a square in the coordinates \(c+d,c-d\). Its extremal effects are \(0,I,M_+,M_-\). Thus the only nonconstant extreme experiment is the parity experiment up to relabelling. Equivalently, for a fair outcome maximize the contrast of the two signs.}
+
+\co Extremality here is relative to this constrained set. Unsharp choices, the blank record and the pointer replacement remain possible. The two proper-marginal requirements and an extremality or discrimination task do real work. Neither the choice of this task nor the retention of its answer follows from the stated preorder. This derivation concerns the finite marked corner. A new physical restriction could alter that conclusion.
+
+\pgt{23}{Finite checks and limits of the evidence}{VERIFICATION \quad / \quad COMPANION FILES}
+\co From the directory of the manuscript run \texttt{python3 whole.py} and \texttt{python3 -B check\_whole.py}. The first uses the standard library. The tests use NumPy. The offline companion exposes the same parameters and the arithmetic cost bounds.
+
+\subh{Checks for the full-space argument}
+\co The tests enumerate all words on small trees and leaf flips up to tree symmetry, grouping words only by their recorded sectors. They check the bounded number of neighboring sectors, including creation and collapse of long unary chains. Small radix examples test the parity polynomial by integer convolution, and a separate computation checks the prescribed digits and regular-level parity over a range of parameters.
+
+\co A matrix check compares transported Pauli operators using both the recursive swaps and a fixed starting factor. Another compares logical generators and the averaging map on a finite Clifford representation. These isolate steps where checking probabilities alone would miss an error. No machine calculation here enumerates the construction at its asymptotic lengths.
+
+\subh{Checks for implementation and selection}
+\co The carrier simulation verifies the two-control recursion on small words, including arbitrary initial values of the borrowed bit, missing addresses and the return of the empty carrier. At every completed level the active balanced words have the same occupation. The proof that each elementary exchange conserves total charge includes the carrier.
+
+\co The tests form the positive effect, its square root and both dyadic instruments. The middle ranks below use one outcome for the lower bound. The price in the last column includes the flag of the positive update. A separate test checks the cut ranks of the residue instrument both before and after tracing its register.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(n\)&effect rank&universal lower bound&positive update rank&price in bits\\\midrule
+2&3&5&16&4.000\\
+4&4&5&36&5.170\\
+6&5&7&64&6.000\\
+8&6&7&100&6.644\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co The lower-bound column uses the larger of three and the smallest integer \(t\) with \(\binom t2\ge\lceil m/2\rceil\) for \(|H|\). The checks also compute the space of effects satisfying the two proper-marginal conditions and symmetries. The new arguments have not been independently peer reviewed.
+
+\pgt{24}{Three computations to do next}{QUESTIONS RANKED BY RELEVANCE}
+\subh{1\quad Reduce the length of full-space protection}
+\qu How many original records are necessary for one full unital qubit at error \(\e\) on either sign? Can the huge separation between the construction and the entropy estimate be reduced?
+
+\co For each allowed even length use the three pair projections \(P_{E,a}\) of p.~2. Minimize
+\[
+  \max_{E,a}\ \sup_{U\in{\cal U}(M_2)}
+             \norm{[P_{E,a},\,V(U\otimes I)V^*]}
+\]
+over basis changes \(V\) on the sign space. At fixed length one can reduce the inner supremum to traceless Pauli directions by diagonalizing the two eigenphases of \(U\). The remaining problem still requires control of all embeddings.
+
+\ex \textbf{Output.} A smaller hierarchy with explicit errors or a substantially stronger length lower bound. A negative result for polynomial length would show that the rate obstruction hides a resource penalty even for one qubit.
+
+\subh{2\quad Optimize arbitrary charge-conserving routes}
+\qu Can a sequence of visits realizing the complement use a graph with large cuts and linear length, while restoring a bounded carrier and all control bits?
+
+\co Begin with the two extremal inputs on each cut of p.~12. Impose conservation also on time intervals of visits, keeping the unvisited and already finalized data as boundary conditions. Distinguish charge range from the dimension of neutral memory.
+
+\ex \textbf{Output.} An explicit linear protocol or a superlinear bound valid on arbitrary routes. A negative result would separate fixed-site charge transport from the unrestricted moving-bit circuit of \prev{p.~10}.
+
+\subh{3\quad Minimize the price over all instruments}
+\qu Can mixing inside the two sign spaces lower the exact cost on p.~20 while keeping the effects and both reference updates?
+
+\co For small \(m\) impose positivity on the branch matrices of Kraus coefficients, the two marginals on p.~15 and the transfer blocks on p.~16. Test low cut ranks and seek simultaneous product decompositions. Keep the output flag and report which auxiliary outputs are retained.
+
+\ex \textbf{Output.} A cheaper rational instrument or a stronger rank certificate. A matching lower bound would establish the optimal cost for the specified outputs.
+
+\end{document}

@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-04 · Uniform recovery on every sign label
+
+[Study](whole/bhi-04.pdf) · [Guide and reproduction](whole/README.md) · [Offline experiments](whole/whole.html) · [Calculator](whole/whole.py) · [Data](whole/costs.csv)
+
+**Computation** · A symmetry-breaking construction keeps every original sign label on a subsequence. A growing matrix factor survives every announced pair loss with uniformly vanishing error. The required lengths are very large and the rate tends to zero. Pages 3–11 give the argument.
+
+**Computation** · A charge-conserving carrier must move enough occupation across every cut. The full parity instrument costs strictly more than the outcome probabilities. A cheaper update uses two occupation residues. The final calculation characterizes parity under additional marginal and extremality tests and explains why sign retention remains optional.
+
 ## BHI-03 · Recovery, resources and arithmetic correlations
 
 [Study](recovery/bhi-03.pdf) · [Guide and reproduction](recovery/README.md) · [Offline experiments](recovery/recovery.html) · [Calculator](recovery/recovery.py) · [Data](recovery/affine.csv)
