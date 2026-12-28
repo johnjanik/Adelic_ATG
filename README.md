@@ -6,7 +6,7 @@
 
 **Adelic ATG** uses that comparison to study the noncommutative geometry of the **adèle class space**. Our goal is to determine which distances, spectra and relations between primes follow from arithmetic alone. When several models fit the same data, we look for a measurement that distinguishes them.
 
-[Guide to all 53 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
+[Guide to all 54 research notes](atg/README.md) · [Run the first experiment](#a-three-prime-experiment) · [Modular time and locality](#from-modular-time-to-locality) · [Prime locality](#the-open-question)
 
 ## A three-prime experiment
 
@@ -72,12 +72,13 @@ flowchart TD
     S50 --> T51["Modular sufficiency<br/>Transport the four-arm clock test"]
     T51 --> U52["Modular clocks<br/>Compare two position readings"]
     U52 --> V53["Position phase cost<br/>One sign tests the full preparation"]
-    V53 --> O["Which unchanged trials can<br/>share a pointer with the test?"]
+    V53 --> W54["Unchanged arithmetic records<br/>Recover a shared sign"]
+    W54 --> O["What makes the same sign<br/>persist across trials?"]
     classDef focus fill:#e2f4ef,stroke:#117367,color:#0d423d
     classDef source fill:#f1f5fb,stroke:#68829c,color:#19344d
     classDef question fill:#fff4e9,stroke:#b36138,color:#6c3215
     class G,T,S,M source
-    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49,S50,T51,U52,V53 focus
+    class A,P,D,C,M2,E2,B2,F2,L2,A45,C46,R47,P48,J49,S50,T51,U52,V53,W54 focus
     class W,R,O,T2 question
 ```
 
@@ -116,6 +117,7 @@ flowchart TD
 | 51 | Determine which arithmetic experiment must survive pointer erasure. Test a single modular time and find a sharp identity threshold for commuting expectations. | [When can the shared pointer be forgotten?](atg/forgetting/README.md) |
 | 52 | Classify the positions on which both clocks must agree. Detect lost information through a modular correlation or repeated depth measurements. | [Do the two modular clocks agree?](atg/clocks/README.md) |
 | 53 | Apply a single binary position phase to four identical preparations. Test whether erasing the pointer preserves the phase cost and compute the rate with shared references. | [Who retains the cost of a position phase?](atg/phase-cost/README.md) |
+| 54 | Locate an unchanged reference inside the original arithmetic preparation. Classify the remaining binary ambiguity and bound the rate for one reused sign. | [Can a preparation supply its own reference?](atg/reference/README.md) |
 
 ## From modular time to locality
 
@@ -185,7 +187,11 @@ In the [modular clocks experiment](atg/clocks/clocks.html), both readings of val
 
 In the [position phase experiment](atg/phase-cost/phase-cost.html), open **Shared sign**. Changing all 64 trials can hide their entire cost behind one forgotten bit. Keeping 32 prepared trials unchanged recovers part of the cost and restores the full rate in the large-sample limit. The calculation concerns a conditional two-level sector.
 
-**Can the arithmetic preparation itself distinguish unchanged reference trials that share the same pointer as the perturbed trials?** The recovered rate depends on which trials share the sign and which ones the intervention leaves untouched.
+[Note 54](atg/reference/atg-reference.pdf) applies the midpoint phase to every trial. Some arithmetic pairs stay unchanged and still carry the pointer sign. For the class-dependent device of Note 53 and the original coefficients, one reused sign retains at least 99.99998% of the full joint relative entropy rate. Independent resets retain close to half. A different reversible control can hide the orientation completely.
+
+In the [reference experiment](atg/reference/reference.html), move the fourth arm between the original pair and its partner. Three arm reversals change the pair. Four leave it unchanged. The partner and the test give opposite correlations before and after the intervention when the sign is shared.
+
+**Does the arithmetic preparation force the same effective pointer variable to persist across trials?** One diffuse pointer can supply either a common sign or independent signs from different digits.
 
 The local construction still has one chiral direction. Four-dimensional causal order and gravitational dynamics remain open.
 

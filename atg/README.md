@@ -105,6 +105,8 @@ The fifty-second note, [Do the two modular clocks agree?](clocks/atg-clocks.pdf)
 
 The fifty-third note, [Who retains the cost of a position phase?](phase-cost/atg-phase-cost.pdf), gives a binary position test of lossless forgetting at any positive strength. Reversible preparation preserves the joint phase cost. Forgetting a shared pointer can erase it. The [offline experiment](phase-cost/phase-cost.html) and [calculator and checks](phase-cost/README.md) cover arithmetic depth cuts, weak inputs and repeated uses of one hidden sign.
 
+The fifty-fourth note, [Can a preparation supply its own reference?](reference/atg-reference.pdf), constructs unchanged pairs that carry the same pointer sign. It classifies the remaining ambiguity and proves a full-probe rate bound for the class-dependent sign device. The [offline experiment](reference/reference.html) and [calculator and checks](reference/README.md) compare shared signs, resets and competing orientations.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh

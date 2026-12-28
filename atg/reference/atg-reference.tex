@@ -1,0 +1,666 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Can a preparation supply its own reference?},pdfsubject={Invariant observations and entropy rates with a shared arithmetic pointer}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}UNCHANGED RECORDS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Can a preparation supply its own reference?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\re}{\operatorname{Re}}
+
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\sig}{\varsigma}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bto}{\bar\otimes}
+\newcommand{\bal}{\mathsf B}
+\newcommand{\ata}{\operatorname{arctanh}}
+\newcommand{\ph}{\mathfrak c}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\cut}{c}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\lref}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\odd}{\mathcal O}
+\newcommand{\Fr}{\mathfrak F}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\op}{\operatorname}
+\heading{01}{Can a preparation supply its own reference?}{NOTE 54 \quad / \quad ADELIC ATG}
+Apply the same phase to \emph{every} copy of the arithmetic preparation. Is there still an unchanged observation which experiences the same pointer interaction and carries its orientation?
+
+\panel{\topic{Answer}Yes for the class-dependent sign device of Note 53. Its original arithmetic window contains unchanged two-level records with exactly the required sign. Their location can be read without reading the sign or destroying the moving term. A universal requirement fails. A different reversible interaction can hide the orientation from every unchanged observation.}
+
+\subh{A distinction that changes the rate}
+Selecting only a phase-reversing pair discards the references. In that selected experiment one reused sign can hide the entire cost [53]. Keeping the full preparation changes the answer for the same device. For the midpoint phase, the retained relative entropy per trial converges to at least
+\[
+             \mathbf{99.99998\%}\quad
+             \text{of the joint cost per trial.}
+\]
+This is a bound for the original four-copy coefficients, in the limit of one sign reused across many preparations. It is not a claim of exact equality or an estimate of the number of trials needed. With a fresh sign per trial the contrast is very different.
+
+\subh{What is determined intrinsically?}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+Given data & Consequence\\
+\midrule
+Identical input trials alone & No preferred trial number\\
+A specified position phase & A largest algebra of fixed observations\\
+All marked rational steps & At most two conditional states consistent with a fixed restriction\\
+The sign control from [53] & A reference in the same preparation\\
+General position phase controls & A twofold ambiguity can persist forever\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The unchanged observation retains a moving arithmetic coefficient. The stationary trace by itself has no such coefficient.
+
+{\small\color{teal}Pages 2--6 locate the references. Pages 7--10 classify the ambiguity. Pages 11--14 compute rates for marked measurements. Pages 15--20 bound the full experiment. Pages 21--22 discuss what is accessible and what remains open.}
+
+\newpage
+\heading{02}{Fix the experiment before choosing a reference}{FOUR ORIGINAL COPIES AND ONE READABLE POINTER}
+In the adèles let \(\F=\prod_p\Z_p\), \(L_n=\op{lcm}(1,\ldots,n)\), and use the measured window of [19, 20],
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\lfloor e^u\rfloor}\F\}.
+\]
+The arithmetic position law is \(\dd u\dd y/Z\), the trace law \(e^{-u}\dd u\dd y/V\), with \(\dd y\) normalized Haar on \(\F\). Thus, writing \(d_n=n(n+1)L_n\),
+\[
+ Z=\sum_{n\ge1}\log(1+1/n)/L_n,\quad
+ V=\sum_{n\ge1}1/d_n,\quad t_n=1/(Vd_n).
+\]
+Let \(w_q\) be rational dilation compressed to \(W\). On one two-arm record put \(W_q=w_q\otimes w_{1/q}\). One \emph{trial} uses two such records. On the four arms take the stationary algebra
+\[
+ \Ac=W^*(L^\infty(W^4),\bal_q:q\in\Q_{>0}),\qquad
+ \bal_q=W_q^*\otimes W_q .
+\]
+The product arithmetic law on the diagonal gives the trace \(\sig\) by integration of the identity coefficient.
+
+\panel{\topic{Original source [24, 51, 53]}After stationary restriction the density of four independent copies at strength \(\theta>0\) is
+\[
+ H=1+X,\qquad X=\sum_{q=A/B>1} a_q(\bal_q+\bal_q^*),
+ \qquad a_q=\lambda b_q,\quad b_q=(t_A t_B)^4,\quad\lambda=\theta^4.
+\]
+Use coprime positive \(A,B\) and \(0<\theta\le1\). Indeed the three clock conditions leave only \((1/q,q,q,1/q)\), so each moving coefficient uses four factors \(\theta t_A t_B\). Every rational mark is present.}
+
+Let \(c=\tfrac12\log2\), \(s(u)=1-2\one_{\{u<c\}}\), \(S=s^{\otimes4}\). At pointer value \(z\) the same position-fixing phase automorphism acts on each record. Write \(A_z\) for the transported density, \(A_z'=SA_zS\) for its perturbation. The laws of all positions are identical. The conditional phase cost is independent of \(z\),
+\[
+             J=\Ent(A_z'\Vert A_z)=\Ent(SHS\Vert H),
+\]
+by invariance under the automorphism. Relative entropies use natural logarithms.
+
+\newpage
+\heading{03}{A fixed observation or a fixed trial?}{THREE LEVELS OF THE QUESTION}
+Before the intervention, permuting identical trials preserves their labels up to permutation, their product reference laws and their common conditional action. A rule selecting a deterministic subset of trial numbers from this symmetric specification must select all or none if it commutes with each permutation. This does not prevent a rule based on observed positions from marking some outcomes.
+
+\panel{\topic{Proposition 1}Given \(S\), the largest algebra fixed pointwise by the intervention and its trace expectation are
+\[
+       \calR=\Ac\cap\{S\}',\qquad
+       E_S(Y)=\tfrac12(Y+SYS).
+\]
+In particular \(E_S(A_z)=E_S(A_z')\). The same expectation commutes with the pointer action and with erasure. It is determined before \(z\) is sampled.}
+
+\topic{Proof}The fixed point condition is exactly commutation. Averaging the order-two action gives the trace expectation. The control fixes \(S\) and averaging the pointer acts on the other variable. \markend
+
+Write \(B_z=E_S(A_z)\), \(O_z=A_z-B_z\). The first is the density on the fixed observations. The second contains the terms that change sign. A position alone has no signal about \(z\). The algebra \(\calR\) can contain moving terms.
+
+\subh{A whole trial can sometimes stay unchanged}
+Almost every four-arm orbit is finite [53]. Indeed at a starting vertex the numerator of an admissible ratio must divide the finite coordinates of arms \(1,4\), and the denominator those of \(2,3\). Conditional on fixed depths, outside finitely many primes simultaneous divisibility in either pair has probability at most \(2/p^2\). Borel--Cantelli and finite valuations leave finitely many possible ratios. Products of moves satisfy the same endpoint constraints.
+
+Orbits are finite matrices with uniform trace. All pairs of vertices are connected by their direct rational step. Thus the largest central part on which \(A_z'=A_z\) consists of orbits on which \(S\) is constant. Every moving entry of \(H\) is nonzero and the control only changes phases. This central part is intrinsic to the specified intervention. It is stable under both modular clocks since the corresponding central projection commutes with both densities.
+
+\topic{Scope}A fixed observation on a larger orbit need not be a separate tensor factor. The fixed algebra need not be stable under the modular group of the perturbed preparation.
+
+\newpage
+\heading{04}{The same sign on two different kinds of edge}{THE DEVICE AT TWO FROM NOTE 53}
+Put \(\op{un}(y)=2^{-v_2(y)}y\) on nonzero two-adic inputs. The record class
+\[
+ D(x)=\left(\op{un}(y_{1,2})\op{un}(y_{2,2})-1\right)/2\bmod 2
+\]
+is invariant under reciprocal rational dilation. Unit directions remain Haar and independent after any restrictions on depths and divisibility. In particular this bit is fair on every allowed edge. Two records have independent bits.
+
+Use two fair independent signs \(\chi,Z_0\) from the pointer's unit digits at two. On each record conjugate by the diagonal \(z_{D(x)}^{v_2(y_{1,2})}\), with
+\[
+             (z_0,z_1)=
+          \begin{cases}(1,1),&\chi=+1,\\
+                        (Z_0,-Z_0),&\chi=-1 .
+          \end{cases}
+\]
+The same pointer value is used on both records. On the stationary algebra \(Z_0\) cancels. The remaining multiplier of \(\bal_q\) is
+\[
+                      \chi^{(D_1-D_2)v_2(q)} .                         \tag{1}
+\]
+This fixes positions, preserves the original reference laws and obeys the rational product relations. On fixed valuation and unit tables the controls are signs of zero entry height.
+
+\panel{\topic{Read the edge type without reading its orientation}On a pair connected by \(q=2\) with different record classes, put
+\[
+   A_\chi=I+u\chi T,\quad u=a_2,\qquad
+                 T=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+If \(S\) takes the same sign at both ends, \(A_\chi'=A_\chi\). If it takes opposite signs, \(A_\chi'=I-u\chi T\). Both pairs carry exactly the same conditional amplitude before intervention.}
+
+An edge is a pair of positions. Measuring the individual position first would remove the off-diagonal entry. On an isolated pair we can read the projection onto \emph{both} positions together, then read \(T\). The second measurement has outcome \(X=\pm1\) with mean \(u\chi\) before the phase. A position-blind reference with density \(I\) would have mean zero.
+
+\newpage
+\heading{05}{An unchanged partner of the earlier example}{A MEASURE-PRESERVING IDENTIFICATION INSIDE THE WINDOW}
+Write \(a=\log2=2c\). The exceptional sector of [53, p.~6] uses the following source and target depths of \(\bal_2\),
+\[
+ (t,v+a,w+a,d)\longrightarrow(t+a,v,w,d+a),
+             \qquad 0<t,v,w<c,\qquad a<d<\log(5/2).
+\]
+At two the source valuations are \((2,1,1,3)\). Require the fourth coordinate divisible by three at three. At every odd prime exclude simultaneous divisibility in either pair \((1,4)\), \((2,3)\). Take different class bits.
+
+\panel{\topic{Proposition 2}Subtract \(a\) from the fourth depth at \emph{both} ends while leaving all finite coordinates unchanged. The resulting orbits form an unchanged reference sector of the same arithmetic weight. The step, the control (1), and the two conditional densities before the intervention are identical under this identification.}
+
+\topic{Proof}The new lower depth \(d-a\) lies in \((0,\log(5/4))\subset(0,c)\). Lowering the depths preserves divisibility. For both choices the odd-prime exclusions leave only powers of two as possible steps from the source. A negative exponent violates the first depth bound. At the step \(4\) the first valuation would be zero at depth \(t+2a\), which already requires divisibility by four. Larger exponents fail as well. Only vertices \(1,2\) remain.
+
+Originally three arms change sign. After the shift all four do, so the product is unchanged. The arithmetic law is flat in depth and the shift has unit Jacobian. The classes and all valuations agree. \markend
+
+\subh{An operational check}
+Take a changed pair and an unchanged pair carrying the same fair \(\chi\). In independent trials conditional on \(\chi\), measure \(T\) on each, obtaining \(X,Y\). Then
+\[
+ \EE[XY]=u^2\quad\hbox{before the intervention},\qquad
+ \EE[XY]=-u^2\quad\hbox{after it}.
+\]
+Both marginals are fair throughout. Independent resets give zero in both cases. This measures sharing of the effective sign. It does not certify the physical identity of a hidden register.
+
+The depth shift identifies two parts of the probability space. It need not be an admissible rational arrow, a trace-preserving map for the other law, or a physical procedure that copies a state.
+
+\newpage
+\heading{06}{A sector with no assigned reference slots}{KEEP BOTH OUTCOMES OF THE SAME ARITHMETIC SELECTION}
+Choose edges of \(\bal_2\) for which all four upper depths are in the second shell, so the four lower depths are in \([0,L)\), \(L=\log(3/2)\). Choose source valuations \((2,1,1,2)\), impose the odd-prime exclusions of page 5 and require different classes. No condition uses which side of the midpoint a lower depth occupies.
+
+The same divisibility argument gives isolated pairs. The trace weight of this sector, counting both vertices, is
+\[
+ \omega=2\cdot 2^{-10}\cdot(9/\pi^2)^2\cdot\tfrac12 \cdot (L/Z)^4 .
+\]
+The odd-prime factor is \(\prod_{p>2}(1-p^{-2})^2\) as no prime above two is needed for the second shell. Conditional on the unoriented pair, use its lower-depth labels. Over the selected pairs they are independent uniform variables on \([0,L)\).
+
+\panel{\topic{Theorem 3}Apply \(S\) on every trial. Each lower depth changes its arm's sign with probability \(w=c/L\). The chance of a changed pair is
+\[
+                 f=\tfrac12\{1-(1-2w)^4\}<\tfrac12 .
+\]
+A strict majority in probability supplies unchanged references. In this sector one shared forgotten sign gives the full joint rate \(fC(u)\) per selected trial, where \(C(u)=2u\ata u\). A fresh forgotten sign at every trial gives rate zero.}
+
+\topic{Proof}The four changes are independent and the product reverses precisely at odd parity. The label of the pair and its type can be read together with \(T\). The densities commute in this measurement, so it gives the entire sector entropy. Under the changed hypothesis with sign \(\chi\), comparison to the original branch \(\chi\) costs \(fC(u)\). Comparison to the original branch \(-\chi\) costs \((1-f)C(u)\). The repeated mixture rate is the smaller by the finite-mixture calculation on page 12. Fresh signs make both outputs uniform given the type. \markend
+
+All trials received the same phase. The visible type is part of the observation. Suppressing it changes the comparison. The sector was chosen to make the construction transparent. Its existence alone cannot give the rate of the full preparation.
+
+\topic{Finite samples}Let \(F_n(v)\) be the mean of \(\log\cosh((\ata u)\sum_{i=1}^n X_i)\) for independent signs of mean \(v\). The reduced cost for \(n\) selected trials is exactly
+\[
+                F_n(u)-F_n\big((1-2f)u\big).
+\]
+Indeed the fair-sign mixture has likelihood proportional to \(\cosh((\ata u)\sum_i X_i)\). Undoing the intervention multiplies each sign in the other likelihood by its observed independent type of mean \(1-2f\). Both expressions are even under common reversal, so the plus branch suffices for the expectation.
+
+\newpage
+\heading{07}{What all unchanged observations determine}{THE SINGLE POSSIBLE AMBIGUITY FOR THE FULL SOURCE}
+For a record edge with label \(q>1\) use its forward endpoint \(x\) as label. Let \(c_{q,z}(x)\) be the unit multiplier of the conditional action transporting the record density. It satisfies the cocycle rule on composable moves. Write \(r_q(x)\in\{1,-1\}\) for the change factor of \(s\otimes s\) on this edge. It too satisfies that rule.
+
+On a four-arm edge the two forward labels \(x,y\) have a common normalized law \(\mu_q\) and are independent. Indeed the product law separates records and the forward and inverse endpoint measures agree after transport and normalization [51, 53]. The coefficient and the sign change are respectively
+\[
+       a_q\overline{c_{q,z}(x)}c_{q,z}(y),\qquad
+       r_q(x)r_q(y).
+\]
+Both values of \(r_q\) have positive measure. One lower depth can cross the cut while the other stays above it, or both can stay above. Finite coordinates can be made sufficiently divisible on any such bounded open box.
+
+\panel{\topic{Theorem 4}For the all-rational probe and any two controls of this form,
+\[
+ E_S(A_z)=E_S(A_t)
+       \quad\Longleftrightarrow\quad
+         A_t\in\{A_z,\,SA_zS\}.                                      \tag{2}
+\]
+This is a statement about conditional densities. Different pointer labels can implement the same density. The fixed observations determine it up to at most one binary orientation.}
+
+\topic{Proof}The expectation keeps precisely the edges for which \(r_q(x)=r_q(y)\). If the restrictions agree, the ratio
+\[
+          g_q(x)=c_{q,t}(x)/c_{q,z}(x)
+\]
+is the same on two independent draws within each sign class, almost surely. Hence it is constant there, say \(h_q^+\) or \(h_q^-\). This uses equality of the restrictions on all position multiples, and \(a_q>0\).
+
+At a single mark the two constants could have any relative phase. The next step uses the original multiplication of marked arrows. No continuity in a real parameter or new phase convention is required.
+
+\newpage
+\heading{08}{How multiplication ties the signs together}{PROOF OF THEOREM 4 CONTINUED}
+Compose two forward record moves \(q,v>1\). All four patterns of record changes \((i,j)\in\{+,-\}^2\) occur on positive-measure sets of admissible paths.
+
+To see this, the first arm decreases in depth and the second increases. On the first arm, select a final depth in
+\[
+               [\max(0,c-\log v),c)
+\]
+to have a crossing on the second move alone. Select a final depth above \(c\) for no crossing. Independently, on the second arm use an initial depth in \([\max(0,c-\log q),c)\) to cross on the first move alone, or above \(c\) for none. Take bounded subintervals and clear the finitely many divisibilities at the three vertices. The resulting path measures are absolutely continuous on each constituent graph, so the almost-everywhere identities apply.
+
+\panel{\topic{The cocycle calculation}Since both multipliers are cocycles, and \(r_{qv}=ij\) on such a path,
+\[
+             h_{qv}^{ij}=h_q^i h_v^j .
+\]
+The two ways to give a minus sign imply
+\[
+          h_q^-/h_q^+=h_v^-/h_v^+=\rho.
+\]
+The two ways to give a plus sign imply \(\rho^2=1\). Thus either \(g_q=h_q^+\) on every edge, or \(g_q=h_q^+r_q\) on every edge.}
+
+The constants \(h_q^+\) multiply on positive rational steps and extend by inverses to a character. They cancel from each opposite product. The remaining factor is either one on every graph or \(r_q(x)r_q(y)\) on every graph. This proves the forward direction of (2). The reverse follows from the definition of \(E_S\). \markend
+
+\subh{When the ambiguity disappears}
+If all the record multipliers are functions of the finite coordinates alone, the second alternative cannot occur. At any fixed mark restrict the finite coordinates to an open subgroup divisible enough to admit both depth boxes on page 7. The same finite coordinates then admit both values of \(r_q\) on sets of positive conditional measure. A depth-independent ratio cannot equal a constant times \(r_q\).
+
+Thus the unchanged observations separate the conditional stationary densities for this class of interactions. This gives identifiability from the law. A single measurement of a noisy faithful state cannot read its hidden sign perfectly.
+
+\newpage
+\heading{09}{A finite correlation whenever orientation is visible}{ONE CHANGED READING WITH UNCHANGED COMPANIONS}
+Use one readable pointer draw \(z\) of law \(\pi\) throughout a batch. The two reduced densities on \(n\) trials are
+\[
+ M_n=\int A_z^{\otimes n}\dd\pi(z),\qquad
+ M_n'=\int (SA_zS)^{\otimes n}\dd\pi(z).
+\]
+Let \(B_z=E_S(A_z)\), \(O_z=A_z-B_z\). All conditional densities are measurable in the separable trace \(L^2\) space and uniformly bounded.
+
+\panel{\topic{Theorem 5}For the full marked source the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+ \item \(M_n=M_n'\) for every finite \(n\).
+ \item \(\EE[O_z\mid B_z]=0\).
+ \item The law of \(A_z\) is invariant under \(A\mapsto SAS\).
+\end{enumerate}
+If these fail, a finite product of one odd observable \(Y\), \(SYS=-Y\), and some fixed observables \(R_i\in\calR\) on other trials distinguishes the hypotheses. The number of companions can be zero.}
+
+\topic{Proof}Under the two hypotheses the mean of the indicated product is, up to a sign,
+\[
+   \int \sig(O_zY)\prod_{i=1}^k\sig(B_zR_i)\dd\pi(z).
+\]
+If all such means vanish, conditional expectation against \(B_z\) is zero. Indeed a countable set of bounded self-adjoint fixed observables separates the possible \(B_z\)'s by trace pairings. Their coordinate polynomials are dense in \(L^2\) of the induced law by compactness of the product of the bounded coordinate intervals and Stone--Weierstrass. Now use a countable dense set of odd tests as well.
+
+By (2), conditional on \(B_z\) the possible odd parts consist of a single vector or two opposite vectors. For precision one may first restrict the measurable family to a conull Borel set with the cocycle identities, then disintegrate over \(B_z\) on that set. A conditional mean of zero gives a zero vector or equal weights on the two orientations. This proves invariance in law. Invariance gives equality for all \(n\) immediately. \markend
+
+The result concerns the availability of a comparison. It does not impose a choice of which observations an implementation must retain.
+
+\newpage
+\heading{10}{A pointer that carries the intervention itself}{WHY THE PREPARATION DOES NOT REQUIRE A USEFUL REFERENCE}
+Let \(\epsilon\) be a fair bit of the arithmetic pointer. On each record conjugate by \((s\otimes s)^\epsilon\). This is an involution controlled by a position event. It fixes positions, commutes with the original arithmetic clocks, preserves the two reference laws and respects all marked products. Its entries on fixed sign tables are \(0,\pm1\).
+
+\panel{\topic{Counterexample 6}The conditional stationary densities are \(H\) and \(SHS\). Every fixed observation has the same law on them. For any \(n\), one reused bit gives
+\[
+ M_n=M_n'=\tfrac12 H^{\otimes n}+\tfrac12(SHS)^{\otimes n}.
+\]
+The joint cost is \(nJ>0\). The entire reduced cost vanishes, even on the full rational source.}
+
+The intervention exchanges the two summands. In particular the canonical fixed algebra exists, yet it carries no sign identifying which branch is present. On any graph of any replica count the conditional multiplier is a constant or the fair sign. The ordinary and transported expectations project onto equal or orthogonal pointer lines, so they commute as in [51].
+
+\subh{Even with constant one-record means}
+The simple example allows the one-record mean to depend on the endpoint. In the measurable record model there is a strengthened pair. On bit zero act identically. On bit one multiply the record \(q\)-arrow by a random character \(\eta(q)=\prod_p U_p^{v_p(q)}\), where the independent Haar circle variables \(U_p\) use disjoint further digits of the diffuse pointer. Compare this device to the one multiplying on that branch by \(\eta(q)r_q(x)\).
+
+These are measurable phase automorphisms of the record algebra. The character acts by the dual action on the first arm. Both devices give mean \(1/2\) at every nonidentity rational label, since \(\EE\eta(q)=0\). They have the same reduced one-record channel, even the same one-edge law. On neutral products the character cancels. The first device retains the whole cost and the second has exactly the ambiguity above.
+
+\topic{Scope}This last construction uses a diffuse character, with no claim of an exact finite character circuit. The first counterexample needs only the depth sign and a bit. Both allow control of a real position phase. A restriction to finite-coordinate dependence would exclude that ambiguity by page 8.
+
+\newpage
+\heading{11}{How to read a single marked step}{A MEASUREMENT THAT RETAINS THE PAIR BEFORE READING THE SIGN}
+Fix \(q>1\) and let \(\nu_q=\sig(\bal_q^*\bal_q)\). In the law of a uniformly sampled \(q\)-edge the record labels \(x,y\) are independent with law \(\mu_q\). Put
+\[
+   r=r_q,\quad m=\int r\,\dd\mu_q,\quad
+   f_q=\PP(r(x)r(y)=-1)=\tfrac12(1-m^2).
+\]
+The proportion of unchanged edges is always at least half. This counts available pairs. Some may carry no information about which pointer was used.
+
+\subh{Avoiding a double count}
+Within an orbit matrix, let \((i,j)\) denote an edge of ratio \(q\) oriented by increasing first depth. For each such edge use the two positive effects
+\[
+             \frac12\left|\frac{e_i\pm e_j}{\sqrt2}\right\rangle
+                      \left\langle\frac{e_i\pm e_j}{\sqrt2}\right| .
+\]
+At most two edges touch each vertex. Thus the sum of all effects is at most the identity. Add a failure outcome for the remainder. The probability of a given edge in a matrix of size \(N\), summing over signs, is \(1/N\) because all diagonal entries are one. The overall success probability is \(\nu_q\). The unused outcome is independent of both the pointer and the hypothesis. Isolated pairs on page 6 can instead be read with unit success on that sector.
+
+\panel{\topic{Finite sign controls}Suppose the pointer takes finitely many effective values \(z\) of positive probability, with real sign multipliers \(g_z(x)\) on this edge, up to a common phase at the mark. Conditional on a successful outcome the observed sign \(X=\pm1\) has mean
+\[
+ \begin{array}{ll}
+   a_q g_z(x)g_z(y) & \text{before the intervention},\\
+   a_q r(x)r(y)g_z(x)g_z(y) & \text{after the intervention}.
+ \end{array}
+\]
+Both laws include the labels of the edge.}
+
+The cost for reversing the mean of a sign of amplitude \(u\) is \(C(u)=u\log((1+u)/(1-u))\). A known pointer thus gives cost \(f_q C(a_q)\) per successful observation. The next calculation accounts for keeping the same unknown pointer.
+
+\newpage
+\heading{12}{The repeated comparison has a nearest alternative}{A CLASSICAL LEMMA FOR THE MEASURED OUTPUT}
+Let \(P_z\) be the changed one-trial law and \(Q_t\) the original one. The two finite lists have weights \(\alpha_z,\beta_t>0\), summing to one on each side. Assume common support and bounded pairwise log likelihood ratios, as in the measurements used here. Write
+\[
+             P^{(n)}=\sum_z\alpha_zP_z^{\otimes n},\qquad
+             Q^{(n)}=\sum_t\beta_tQ_t^{\otimes n}.
+\]
+
+\panel{\topic{Lemma 7}In nats per trial,
+\[
+ \lim_{n\to\infty}\frac1n\Ent(P^{(n)}\Vert Q^{(n)})
+                =\sum_z\alpha_z\min_t\Ent(P_z\Vert Q_t).                \tag{3}
+\]
+The same statement holds with continuously valued observed labels. The number of hidden branches here is finite.}
+
+\topic{Proof}Draw \(z\), then sample independently from \(P_z\). For a fixed \(t\),
+\[
+ Y_{n,t}=\frac1n\sum_{i=1}^n\log\frac{\dd P_z}{\dd Q_t}(X_i)
+              \longrightarrow \Ent(P_z\Vert Q_t)
+\]
+almost surely and in mean. The normalized logarithm of \(\dd P_z^{\otimes n}/\dd Q^{(n)}\) lies between \(\min_tY_{n,t}\) and that minimum plus \(\log(1/\min_t\beta_t)/n\), by bounding the finite sum of exponentials. Bounded convergence gives the minimum of the divergences.
+
+Apply the same argument with the \(P\)-list in the denominator. Its minimum is zero because it contains \(P_z\). Subtract and average over \(z\). \markend
+
+\subh{Why learning a sign is a different task}
+If unchanged observations have different laws for every effective sign, the sign can be estimated consistently with enough observations. Relative entropy involves the likelihood of a whole data set under an alternative hypothesis. A competing sign can fit the changed part well enough to offset the evidence of the unchanged part.
+
+Equation (3) is used only after a specified measurement, or on commuting blocks where the measurement is lossless. We do not apply a classical likelihood formula directly to noncommuting tensor powers.
+
+\newpage
+\heading{13}{A sharp criterion for a useful reference}{RATES FOR ALL FINITE SIGN DEVICES AT A MARK}
+Define a real overlap on the law of a forward record edge by
+\[
+                h_{zt}=\int r(x)g_z(x)g_t(x)\dd\mu_q(x).
+\]
+In particular \(h_{zz}=m\). Each effective pointer value \(z\) has prior \(\pi_z>0\).
+
+\panel{\topic{Theorem 8}For the measurement on page 11 with one sign table reused throughout, the reduced rate per successful observation is
+\[
+     \frac{C(a_q)}{2}
+                 \sum_z\pi_z\left(1-\max_t h_{zt}^2\right).             \tag{4}
+\]
+The measured joint rate \(f_q C(a_q)\) survives exactly when
+\[
+                       |h_{zt}|\le |m|\qquad\text{for every }z,t .
+\]
+Multiply both rates by \(\nu_q\) to count attempted trials.}
+
+\topic{Proof}For a comparison of changed branch \(z\) with original branch \(t\), the means have opposite signs precisely when \(r g_z g_t\) takes different values on the two independent edges. The probability is \((1-h_{zt}^2)/2\). The divergence is this probability times \(C(a_q)\). Apply (3) and use positivity of every prior and the available competitor \(t=z\). \markend
+
+\subh{When the arithmetic labels suffice}
+If \(r\) is independent of the vector of multipliers, then \(h_{zt}=m\,\EE[g_zg_t]\). The criterion follows. This covers all finite sign controls using the unit directions alone on the given mark. In particular the class bit on page 4 is independent of all depth labels.
+
+A more general sufficient condition is that \(\EE[r\mid\mathcal G]\) has one weak sign, where \(\mathcal G\) is any field of labels determining the multipliers. Indeed the absolute value of each overlap is at most the integral of the absolute conditional mean, which is then \(|m|\).
+
+A fresh forgotten pointer in each trial instead averages the signs separately. For (1) at two, half the successful observations have distinct classes. That part loses its entire cost under resets. The matching half keeps it. One shared sign restores the full measured rate.
+
+\newpage
+\heading{14}{A reference can be informative and too weak}{A FAMILY OF REVERSIBLE INTERACTIONS}
+Let \(h(x)\) be an invariant unit sign on each record, negative on a fraction \(\delta\in[0,1/2]\) of the unit directions. For dyadic \(\delta\) use finitely many bits of the invariant product on page 4. Use a fair pointer bit. On one branch act identically. On the other conjugate the record by
+\[
+                       (s\otimes s)(x)\ h(x)^{v_2(y_{1,2})}.
+\]
+At \(q=2\) the multipliers are \(g_0=1,\ g_1=rh\). The interaction is the same on both records. It preserves the original laws and the marked products. It allows joint dependence on the tested depth sign and the unit class.
+
+\panel{\topic{Exact tradeoff}Among unchanged edges, the two branches disagree with probability \(2\delta(1-\delta)\), since \(h\) and \(r\) are independent. Thus every \(\delta>0\) identifies the two branch laws using unchanged observations alone. Yet \(h_{01}=1-2\delta\) in (4), so the recovered rate per successful observation is only
+\[
+               C(a_2)\min\{f_2,\,2\delta(1-\delta)\}.
+\]}
+
+For the original coefficients \(f_2\simeq0.497774\). At \(\delta=1/8\) the smaller number is \(7/32\). Even with arbitrarily many trials, only about \(44\%\) of the measured joint rate survives. At \(\delta=0\) we recover the exact counterexample on page 10.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{reference-rates.pdf}
+\end{center}
+{\small\color{teal}The horizontal variable is the frequency of negative unit signs. The vertical scale divides the entropy rate by \(C(a_2)\). The counts of unchanged and changed edges are fixed throughout.}
+
+\newpage
+\heading{15}{The full preparation with one reused sign}{NO EDGE SELECTION OR EXTERNAL TRIAL ALLOCATION}
+Return to (1), all the original coefficients on page 2, and the midpoint cut. A single \(\chi\) is used on an entire batch. The joint cost is \(nJ\). Write \(M_n,M_n'\) as on page 9 and put \(D_n=\Ent(M_n'\Vert M_n)\).
+
+\panel{\topic{Theorem 9}For every fixed \(0<\lambda\le1\) the reduced rate exists. It satisfies
+\[
+           0.9999998\,J\ \le\ R=\lim_{n\to\infty}D_n/n\ \le\ J .
+\]
+The bound includes all other rational steps and every four-arm orbit. For independent resets the corresponding rate \(R_{\rm fresh}\) satisfies
+\[
+                 \tfrac12 J\le R_{\rm fresh}<0.50000002\,J .
+\]
+The lower bound for reuse comes from an explicit measurement with its own full measured rate. Exact equality \(R=J\) is left open.}
+
+\subh{First prove the limit exists}
+Consider the average of the two conditional comparisons,
+\[
+     F_n=\tfrac12\sum_{\chi=\pm1}
+        \Ent\big((A_\chi')^{\otimes n}\Vert M_n\big).
+\]
+Subtracting \(D_n\) leaves \(\tfrac12\sum_\chi\Ent((A_\chi')^{\otimes n}\Vert M_n')\), between zero and \(\log2\) by \(M_n'\ge (A_\chi')^{\otimes n}/2\) and operator monotonicity of the logarithm.
+
+Expansion into four positive terms gives \(M_{n+k}\le2 M_n\otimes M_k\). The same monotonicity and additivity on product states give
+\[
+                    F_{n+k}\ge F_n+F_k-\log2 .
+\]
+Thus \(F_n-\log2\) is superadditive. It is bounded above by \(nJ\) by the preceding estimate and data processing on the pointer. Fekete's lemma gives the limit and the upper bound.
+
+\subh{Strategy for the lower bound}
+Use every changing edge of ratio two. Read longer groups of such edges coherently so that shared endpoints cause no double count. Read the unchanged pairs on the remaining vertices. Even after omitting a few overlapping references, enough remain to discriminate the alternative pointer orientation in relative entropy rate.
+
+\newpage
+\heading{16}{The available reference mass}{COMPUTING THE GRAPH VOLUMES AND THE OVERLAP ERROR}
+Use \(k=2,3,4\) as integer ratios. On a single arm at lower depth \(t\), the high coordinate \(y\) belongs to \(L_{\lfloor k e^t\rfloor}\F\). The lower coordinate \(ky\) automatically meets the weaker condition. The volume at the low end is \(1/k\) times the volume at the high end. Thus
+\[
+ Z_k=\sum_{j\ge k}\frac{\log(1+1/j)}{L_j},\qquad
+                  \nu_k=\left(\frac{Z_k^2}{k Z^2}\right)^2 .
+\]
+The four lower depths conditioned on the graph have independent equal laws with density \(1/(Z_kL_{\lfloor k e^t\rfloor})\). At \(k=2\) the crossing region \(0\le t<c\) lies entirely below \(2e^t=3\). Hence
+\[
+        w=\frac{\log2}{4Z_2},\qquad f=f_2=\frac{1-(1-2w)^4}{2}.
+\]
+Here \(w\simeq0.6291564,\ f\simeq0.49777385\). The mass of references exceeds the mass of changing edges by \(\nu_2(1-2f)\).
+
+\panel{\topic{Lemma 10}Retain every changing edge of ratio two and only those unchanged edges of ratio two which meet no other edge of that ratio. If \(r_0\) is the retained unchanged source mass, then
+\[
+    r_0\ge\nu_2(1-f)-2\nu_4,\qquad
+    \frac{r_0}{\nu_2 f}>1.008 .
+\]}
+
+\topic{Proof}The ratio-two edges form disjoint paths, ordered by first depth. Every adjacent pair gives a step of ratio four between its endpoints. The source determines the middle vertex uniquely. A nonisolated edge belongs to at least one adjacent pair, so the total source mass removed is at most twice \(\nu_4\). This counts an edge by one endpoint of mass \(1/N\) in a uniform matrix of size \(N\). Page 20 verifies the strict numerical inequality. \markend
+
+All these selections depend only on depths, admissibility and graph labels. None depends on unit directions. In particular the events of equal and unequal record classes still split every selected family into equal halves.
+
+\newpage
+\heading{17}{A measurement with no overlapping outcomes}{COMBINE CHANGING EDGES BEFORE MEASURING THEM}
+On each finite orbit take the orthogonal decomposition into the following sets of vertices.
+
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Each maximal connected path of changing ratio-two edges containing at least one edge.
+\item Each isolated unchanged pair retained on page 16.
+\item The remaining individual vertices.
+\end{enumerate}
+
+Read the block, the two class bits and the orbit label. This means using the diagonal projections onto whole blocks, without reading a vertex within the block. In a path number the vertices successively from zero. Two vertices at distance \(k\) have a direct mark \(2^k\). Write the compression of \(H\) as
+\[
+                   I+E+Y ,
+\]
+where \(E\) consists of off-diagonal even distances and \(Y\) of odd distances. Put \(\delta_0=2\sum_{k\ge1}a_{2^{2k}}\), so \(\norm E\le\delta_0\) by the row sums.
+
+\panel{\topic{A common basis for the measurement}On the path the phase \(S\) is alternating up to overall sign. Thus \(SES=E\) and \(SYS=-Y\). Before the perturbation the two conditional densities compressed to this block are
+\[
+    I+E+\chi Y\quad\text{for distinct classes},\qquad
+    I+E+Y\quad\text{for matching classes}.
+\]
+After the perturbation the sign of the \(Y\)-term reverses. Measure the spectral projections of \(Y\), which is specified independently of the unknown sign.}
+
+For an eigenvalue \(y\) with projection \(P_y\), define \(e_y=\Tr(P_y E)/\Tr(P_y)\), using ordinary matrix trace. Since \(SP_y S=P_{-y}\), the two eigenvalues have equal multiplicities and \(e_y=e_{-y}\). Their probabilities use densities \(1+e_y\pm y\) against the trace weights. The sign of the odd part is the only change. This calculation requires no commutation between \(Y\) and \(E\).
+
+On an isolated unchanged pair use \(T\) from page 4. On a singleton no sign is read. Every step defines a measurement in the stationary algebra. The orbit patterns and the finite matrices needed are countable, so the block choices can be made measurably. This is a mathematical readout, without an assertion of bounded circuit precision.
+
+\newpage
+\heading{18}{What the measurement retains}{A LOWER BOUND USING THE ORIGINAL SIGNAL}
+Let \(L\) now denote the measured cost of the changing paths per input trial, with the sign known. Write \(u=a_2\). Put \(W_0=2r_0C(u)\) for the corresponding measured cost of a sign reversal on the retained references if their pointer orientation were reversed. These numbers are unchanged on conditioning on either class relation, since that relation is independent of the relevant matrix patterns.
+
+\panel{\topic{Lemma 11}The measured laws satisfy
+\[
+       L\ \ge\ \frac{4u^2\nu_2 f}{1+\delta_0},
+       \qquad W_0\ \ge\ 4u^2 r_0 .
+\]
+For a fixed changed branch \(\chi\), comparison with the original branch \(\chi\) costs \(L\). Comparison with the original branch \(-\chi\) costs \((L+W_0)/2\).}
+
+\topic{Proof}Pair the contributions of opposite eigenvalues on page 17. Averaging the directed divergences, which agree by the pairing, gives per trace weight
+\[
+       2y\,\ata\!\left(\frac{y}{1+e_y}\right)
+                       \ge\frac{2y^2}{1+\delta_0}.
+\]
+Positivity guarantees that the argument has modulus less than one. The trace of \(Y^2\) over the changing blocks includes both entries of every changing ratio-two edge, hence is at least \(2u^2\nu_2 f\). The isolated pairs have vertex mass \(2r_0\) and \(C(u)\ge2u^2\).
+
+For the other pointer orientation, the changing paths of distinct classes coincide exactly under the two hypotheses, while the retained unchanged pairs of distinct classes disagree. Matching classes ignore the pointer and retain the changing cost. The two halves give the stated expression. \markend
+
+\subh{The required comparison}
+Pages 19--20 give \(L\le J<W_0\). By (3) the entire measured rate \(L\) survives one reused sign. Data processing on every batch gives \(R\ge L\). Nothing here changes the phase on a selected subset. All copies receive it.
+
+The observed class relation is part of this calculation. The result neither assumes a label for which branch was drawn nor uses the pointer directly. The reference observations come from outcomes of the same preparation.
+
+\newpage
+\heading{19}{Controlling all the other rational steps}{AN UPPER BOUND FOR THE UNMEASURED QUANTUM COST}
+Set \(\beta=2\sum_q a_q\), so \(\norm X\le\beta<1\). Put \(Y_-=(Y-SYS)/2\). For the original real positive graph coefficients, define the remainder
+\[
+      T_*=\sum_{q\ne2,\ q>1}(b_q/b_2)^2\nu_q f_q .
+\]
+Here \(f_q\) counts the changing edges conditional on the mark, as on page 11.
+
+\panel{\topic{Lemma 12}The joint relative entropy satisfies
+\[
+ J\le \frac{2\norm{X_-}_2^2}{1-\beta^2}
+   =\frac{4u^2}{1-\beta^2}(\nu_2 f+T_*) .
+\]
+The improved denominator uses nonnegative graph entries in the original source.}
+
+\topic{Proof}Use \(S^2=1\) and the trace to write
+\[
+       J=2\sig\big(X_-\log(1+X)\big).
+\]
+In each orbit matrix \(X_-\) is exactly \(X\) on edges between opposite signs and zero elsewhere. Both \(X_-\) and every \(X^k\) are entrywise nonnegative. Hence \(\sig(X_- X^k)\ge0\), so the negative even terms of the convergent logarithm series may be dropped for an upper bound.
+
+Telescoping \(X^k-(SXS)^k\) gives
+\[
+      \norm{(X^k)_-}_2\le k\beta^{k-1}\norm{X_-}_2 .
+\]
+Only the odd part under \(S\) pairs with \(X_-\). Trace Cauchy--Schwarz and summation over odd powers give the bound. Finally both orientations of a changing edge contribute to \(\norm{X_-}_2^2\). \markend
+
+\subh{Fresh resets}
+For equal classes the full conditional experiment is unchanged by pointer averaging. It costs \(J\), as the class labels are independent of the entire orbit pattern. For distinct classes the average removes every term with odd \(v_2(q)\), including ratio two. The remaining nonnegative matrix satisfies the same proof with just a subset of \(T_*\). The two class relations are central, invariant under both hypotheses and equiprobable. Thus
+\[
+          \tfrac12 J\le R_{\rm fresh}\le
+              \tfrac12 J+\frac{2u^2 T_*}{1-\beta^2}.
+\]
+
+\newpage
+\heading{20}{A numerical bound with analytic tails}{COMPLETION OF THEOREM 9}
+The following outward bounds suffice. The calculator verifies them with rational endpoints.
+\[
+\begin{aligned}
+ .0001737 &< b_2 < .000174,      & .001634 &< \nu_2 < .001635,\\
+ .49777 &< f < .49778,          & \nu_3 &< 4\cdot10^{-6},\qquad
+                                     \nu_4 < 2.7\cdot10^{-8}.
+\end{aligned}
+\]
+For \(Z,Z_k,V\) sum through \(N=32\). Since \(L_j\ge L_N\) for \(j>N\), the volume \(V\) has remaining tail at most \(1/((N+1)L_N)\). For the logarithmic sums use \(L_j\ge2^j/(j+1)\) [19] to bound the remainder by \(2^{1-N}\). Enclose \(\log(1+1/j)=2\ata(1/(2j+1))\) by 20 positive terms and the geometric bound on the remaining powers.
+
+\subh{Coefficients outside the main edge}
+We have \(b_{A/B}/b_2=(12/d_A)^4(2/d_B)^4\). Let \(P=\sum_{A\ge2}(12/d_A)^4\). Since \(d_3=72\) and \(d_A\ge12 A^2\) for \(A\ge4\),
+\[
+      P\le1+6^{-4}+4^{-8}+4^{-7}/7 <1.0008 .
+\]
+It follows that \(\beta\le2b_2 P(1+P/6^4)<0.000349\), and \(\delta_0\le 2b_2(4^{-8}+4^{-7}/7)<9\cdot10^{-9}\).
+
+Use \(f_q\le1/2\), \(\nu_q\le1\) and \(d_4=240\). Keep the better volume at three. Dropping coprimality in the tail gives
+\[
+ 2T_*\le 6^{-8}\nu_3+36^{-8}
+        +(1+2/6^8)(20^{-8}+5^{-16}+5^{-15}/15)
+             <6\cdot10^{-11}.
+\]
+Here \(\sum_{B\ge1}(2/d_B)^8\le 1+P/6^8\) and the tail starting at five uses the decreasing integral bound.
+
+\panel{\topic{Final ratios}Since \(\nu_2 f>0.00081\), Lemmas 10--12 give \(W_0>J\) and
+\[
+       \frac{L}{J}\ge
+       \frac{1-\beta^2}{(1+\delta_0)(1+T_*/(\nu_2 f))}>0.9999998.
+\]
+The fresh upper bound divided by \(J\ge L\) gives the second assertion of Theorem 9. \markend}
+
+\newpage
+\heading{21}{How many references would it take?}{IDENTIFIABILITY AND STATISTICAL RESOLUTION}
+The theoretical recovery is asymptotic. In the full-strength original experiment a reference pair at two with distinct classes gives a sign of mean \(\chi u\), where \(u=b_2\simeq1.73789713\times10^{-4}\). This is a weak signal even after the pair has been located.
+
+\subh{A lower and upper bound for reading the shared sign}
+For \(k\) independent reference outcomes given a fair common \(\chi\), let \(e_k\) be the best average error for guessing it. The two laws of one reading have square-root overlap \(\sqrt{1-u^2}\). For their products the overlap is its \(k\)-th power. Total variation is at most the square root of one minus the squared overlap by Cauchy--Schwarz on the sum and difference of the square roots. Majority vote and Hoeffding give the upper bound.
+\[
+        \frac{1-\sqrt{1-(1-u^2)^k}}{2}
+                 \le e_k\le\exp(-ku^2/2).
+\]
+
+\panel{\topic{One percent error}For a desired error \(\epsilon<1/2\), a necessary count and a sufficient count for this sign experiment are respectively
+\[
+ k_{\rm nec}=\left\lceil\frac{\log(4\epsilon(1-\epsilon))}
+                              {\log(1-u^2)}\right\rceil,\qquad
+ k_{\rm suff}=\left\lceil\frac{2\log(1/\epsilon)}{u^2}\right\rceil.
+\]
+At one percent these are about \(107\) million and \(305\) million usable reference pairs. They count accepted outcomes with the same sign. The cost of locating them is additional.}
+
+These counts concern estimating the sign from isolated reference pairs. They are neither necessary nor sufficient bounds for convergence of the full relative entropy rate. A sign can be estimated accurately while the alternative likelihood in (3) still reduces that rate.
+
+\subh{What arithmetic comparison is being used?}
+The sign controls on fixed grouped tables use only signs, and their neutral averages are dyadic. Spectral measurements on paths, exact real cuts, conditioning on whole orbits and keeping a shared label for many trials are separate operations in this analysis. A trace calculation does not establish a zero-height, zero-extra-copy ATG implementation for that entire measurement.
+
+\newpage
+\heading{22}{What the preparation supplies}{CONCLUSIONS AND SCOPE}
+\topic{An intrinsic observation}After specifying the phase, the fixed algebra is canonical. Its central part consisting of entire unchanged orbits is preserved by both clocks. The class-dependent device already has unchanged pairs on such orbits with the same pointer response as the perturbed pairs. No scheduled control trial is needed for this existence result.
+
+\topic{A sharp obstruction}On the full rational preparation the fixed observations determine the conditional stationary density up to reversal by that very phase. This follows from the multiplication of composable arrows. A fair hidden application of the phase realizes the remaining ambiguity. No unchanged measurement or number of repetitions can then identify the missing orientation.
+
+\topic{A quantitative result}For the original coefficients with the sign device of [53], the midpoint test retains at least \(99.99998\%\) of the full joint rate in the common-sign limit. The lower bound uses an explicit readout on all trials. The same preparation gives close to half with independent resets. These are different experiments even though their one-trial output laws coincide.
+
+\panel{\topic{Next question}Can the arithmetic preparation force persistence of the \emph{same effective pointer variable} across repeated trials? Even a single diffuse arithmetic pointer can supply fresh signs through disjoint digits. Identifying a common physical algebra leaves this distinction unresolved.}
+
+\subh{Dependencies and limits}
+{\small Numbered references are notes in the Adelic ATG series. [19, 20] construct the measured window. [24, 42] give the clock perturbation and stationary records. [48--50] define readable pointers, reciprocal record moves and the tensor site convention. [51, 52] compare stationary probes and modular clocks. [53] supplies the four-copy source, the sign device and the conditioned repeated experiment. The proof here uses those data without assuming that relative entropy has to be preserved.
+
+The observations are in the stated stationary algebra. The classification uses identical position-fixing phase actions, every positive rational mark and the specified binary intervention. The rate bound uses the original coefficients and the device on page 4. It is not a result for arbitrary quantum interactions, other spectra or causal nets. All arguments are research results awaiting independent review.
+
+The accompanying \texttt{reference.html} compares observations and rates offline. Use \texttt{reference.py} for the probability and series calculations, and \texttt{check\_reference.py} for finite checks.}
+
+\end{document}
