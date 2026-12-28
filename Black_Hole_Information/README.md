@@ -1,0 +1,51 @@
+# Black_Hole_Information
+
+[Adelic ATG](../README.md) · [Foundations](../Foundations/README.md) · [Original notes 1–54](../atg/README.md)
+
+**Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
+
+## BHI-01 · What can arithmetic fix?
+
+[Study with primary references](bhi-01.pdf) · [LaTeX](bhi-01.tex) · [Offline experiment](experiment.html) · [Python calculator](probe.py) · [Finite checks](check_probe.py) · [Data](cuts.csv)
+
+**Expectation** · Both physical identifications remain open. The first study separates the continuous core of the Bost–Connes system from the gravitational interpretation of a trace. It makes three tests of proposed identifications and gives a linear arithmetic model for a kernel indexed by zeros.
+
+| Questions | Pages | Subject |
+| --- | --- | --- |
+| 1–3 | 1–2 | Placed tensors, descent along rational arrows and boundary choices |
+| 4–5 | 2–3 | The measured core, modular time and trace scaling |
+| 6–9 | 3–5 | Quantum extremal surfaces, replica moments, factorization and spectral averages |
+| 10–12 | 6–8 | A prime return, the BKL billiard and boundary probes |
+| 13–16 | 9–11 | Common operators, Galois covariance, the adjoint kernel and one-prime codes |
+| 17–19 | 11–14 | Nested cuts, falsification tests, status and three ranked calculations |
+
+## Three experiments
+
+**Computation** · Download the folder and open [experiment.html](experiment.html) locally. All calculations run in the browser. Links to papers require a network connection.
+
+1. **Computation** · In **Returns**, choose three shells and 100 steps. After removing the quadratic character phase the average is $1/50$ for the packet and $1$ for a normalized mode on the prime orbit. Interchange the two numbers to see how a changing preparation can imitate persistence.
+2. **Computation** · In **Operators**, set $r=0$ and reverse the relative sign. Both marginal density matrices stay maximally mixed. The best second-register transfer of $A=|0\rangle\langle1|$ has worst norm error $1/\sqrt2$ on this pair with the basis fixed.
+3. **Computation** · In **Entropy**, use eight registers. Changing $r$ from zero to one moves the maximum from cut four to cuts two and three. Both tensors have total occupation one and admit exact dyadic comparison in both directions. The horizontal axis describes nested subsystems. No evaporation dynamics has been assumed.
+
+## Reproduce the calculations
+
+**Computation** · From this directory, Python 3.10 or later uses only the standard library. The first command gives the smallest two-register comparison. The CSV command reproduces the plotted data on page 12.
+
+~~~sh
+python3 probe.py --slots 2 --r 1
+python3 probe.py --slots 8 --r 1 --csv
+python3 -B check_probe.py
+~~~
+
+**Computation** · The checks include an independent partial trace, a finite difference at replica number one, exact dyadic inverses, a one-prime time average, finite shell overlaps and numerical integration of the windowed Mellin overlap. The calculator uses exact fractions for probabilities and purities. Entropies use natural logarithms.
+
+**Computation** · A separate continuum estimate uses $V=E^*$ from [Connes, §III and Appendix I](https://arxiv.org/abs/math/9811068). At weight parameter two, a packet on $-10\le \log\lvert g\rvert \le 10$ with frequency a nearest integer to a critical zero ordinate loses at least $0.314917$ in squared norm. This bound assumes that particular preparation. It gives no gate count or identification with the states of a black hole.
+
+**Computation** · To rebuild the study, use pdfLaTeX with the packages in the source, including Palatino, Helvetica, microtype and TikZ. Run twice for the outline.
+
+~~~sh
+pdflatex -halt-on-error -interaction=nonstopmode bhi-01.tex
+pdflatex -halt-on-error -interaction=nonstopmode bhi-01.tex
+~~~
+
+**Computation** · Labels in the study apply to the paragraph and its display. The manuscript links primary sources at the point of use and identifies the previous results being used from Foundations. The calculations have not been independently peer reviewed.

@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={What can arithmetic fix?},pdfsubject={Black hole information, singularities and state dependence on the adele class space}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ADELIC ATG}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}BLACK HOLE INFORMATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}BHI--01\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{What can arithmetic fix?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.4pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.12}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+
+\newcommand{\re}{\operatorname{Re}}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\cQ}{C_{\Q}}
+\newcommand{\xQ}{X_{\Q}}
+\newcommand{\pgt}[3]{\newpage\heading{#1}{#2}{#3}}
+\newcommand{\ask}[2]{\subh{Question #1\quad #2}}
+\newcommand{\tagword}[2]{\textsf{\small\bfseries\textcolor{#1}{#2}}\enspace}
+\newcommand{\co}{\tagword{teal}{Computation}}
+\newcommand{\thm}{\tagword{ink}{Theorem}}
+\newcommand{\an}{\tagword{amber}{Analogy}}
+\newcommand{\ex}{\tagword{amber}{Expectation}}
+\newcommand{\qu}{\tagword{teal}{Question}}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+\newcommand{\fnote}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/159e63cd555a297f96661b04f3ed98507b52b110/atg/#1}{\textsf{\small Foundations #2}}}
+\newcommand{\atg}{\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\textsf{\small ATG, Def.~5.1}}}
+\newcommand{\cth}{\href{https://www.numdam.org/item/ASENS_1973_4_6_2_133_0/}{\textsf{\small Connes (1973), Lemma 1.2.2 and Thm.~1.2.4}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\heading{01}{What can arithmetic fix?}{A \quad OBJECTS AND SCOPE}
+\panel{\qu Can ad\`ele classes predict a boundary signature of a spacelike singularity or a common interior operator on several states?\\[4pt]
+\ex Both identifications are open. Two tests survive without a bulk model. A prime stabilizer predicts a persistent, charge-dependent return (pp.~6--7). A single arithmetic comparison class already gives incompatible operator equations (p.~9) and different entropies (p.~12).}
+
+\ask{1}{Which tensors and maps?}
+\co We use based finite-dimensional spaces \(V_i\) at marked sites and rational arrays \(X\in\bigotimes_i V_i\), with dyadic representatives for comparison. A restriction applies one linear map at each site. Parallel composition uses Kronecker powers regrouped by site. Direct sums use separate blocks at every site. The tensor here is a multilinear array. Restricted products, networks and sheaves require extra choices.
+
+\co In the dyadic preorder \(X\preceq_{\rm M}Y\), for every \(c\in\Z_{>0}\) and \(\epsilon>0\), all sufficiently large \(n\) admit
+\[
+ X^{\otimes n}=\Big(\bigotimes_i L_{i,n}\Big)(Y^{\otimes n})^{\oplus m_n}
+     +G_n+E_n,\quad m_n\le 2^{\epsilon n},\quad
+ (G_n)_j\in 2^{cn}\Z,\quad \|E_n\|_\infty\le 2^{-cn}.
+\]
+\co Map entries are dyadic with magnitude and reduced denominator at most \(2^{O(n)}\). The constant can depend on the tensors and accuracy. See \atg{} and the supplied \emph{Arithmetic Tensor Geometry}, \S31.
+
+\thm Flattening rank is monotone here. On two sites rational rank determines comparison. At unit distance the wire cost is \(\log_2\operatorname{rank}X\) bits. See \atg{}, Lemmas 5.2--5.3 and \fnote{comparison/atg-comparison.pdf}{8, p.~2}.
+
+\ask{2}{What descends to an orbit?}
+\co One working extension uses the groupoid \(\Q^\times\ltimes\A_\Q\). Give each site a based field \(V_i(x)\), invertible transports \(u_i(q,x)\) composing along arrows, and
+\[
+ T(qx)=\left(\bigotimes_i u_i(q,x)\right)T(x).
+\]
+\co Require measurable fields for a measured model, compatible local maps and a uniform height bound on each declared finite model. Contract paired edges with dual transports. At zero the tensor must be stabilizer invariant. These are explicit choices for descent. The crossed product alone specifies neither a graph nor its sites.
+
+{\small\co Each label covers the paragraph and its display. Linked citations were checked against primary texts. No citations rely on memory. We use nats for physical entropies.}
+
+\pgt{02}{From a boundary to a continuous core}{A--B \quad SETTINGS AND OPERATOR ALGEBRAS}
+\ask{3}{Which holographic setting and which large parameter?}
+\ex Use one prime for a controlled test and a separate archimedean boundary problem for physical interpretation. No single boundary theory or large-\(N\) limit follows from \(\xQ=\A_\Q/\Q^\times\).
+
+\co For the \(\mathrm{PGL}_2(\Q_p)\) tree the ends form \(\mathbb P^1(\Q_p)\). With a cutoff one can specify a complex boundary code, or specify correlators of a \(p\)-adic theory. A bond dimension \(D\) provides capacity \(\log D\) per cut bond. Large \(D\) can be a control parameter. The valency \(p+1\) fixes no color rank. See \src{1605.07639}{Heydeman et al.} and \src{1812.04057}{their entropy construction, \S\S4--6}.
+
+\an A product over places would require reference vectors, a state, rational descent and a choice of observable algebra. A cutoff on the primes counts places. Treating this count as a gauge rank would be an additional physical hypothesis.
+
+\co At infinity the Schottky quotient of \(\mathbb H^3\) has a Riemann surface at conformal infinity, a torus for Euclidean BTZ. A chosen two-dimensional CFT could supply a large central charge. The uniformization does not specify that CFT. See \src{hep-th/0201036}{Manin--Marcolli}.
+
+\ask{4}{Is the operator construction the same?}
+\thm Yes at the level of continuous cores. The common operation is to adjoin unitaries implementing the modular group of a faithful normal state. The rational Bost--Connes (BC) \(\mathrm{KMS}_1\) factor \(M_\phi\) is type \(\mathrm{III}_1\). With \(U=\R_{>0}\times\F\) and \(e_U=\one_U\), its core is the following measured type \(\mathrm{II}_\infty\) corner
+\[
+ M_\phi\rtimes_{\sigma^\phi}\R
+ \ \simeq\ e_U\big(L^\infty(\A_\Q,dx)\rtimes\Q^\times\big)e_U .
+\]
+{\small \src{1010.4766}{Laca--Neshveyev--Trifkovi\'c, Thm.~2.5}, \src{math/9811068}{Connes, \S III}, \src{2112.12828}{Witten, \S3}, \src{math/0512138}{Connes--Consani--Marcolli, (4.37)--(4.43)}, \fnote{modular/atg-modular.pdf}{19, pp.~2--3}.}
+
+\co On finite arrows \(\sigma_t^\phi(fU_q)=q^{-it}fU_q\) for \(q>0\). Multiplication by \(\lambda^{-it}\) on \(U\) implements this action. The lifted arrows scale both coordinates. Fourier transformation in modular time supplies the logarithmic real coordinate. Cutting again to a set of finite positive measure gives a type \(\mathrm{II}_1\) coefficient algebra. The real-zero locus is Haar null but present in \(C_0(\A_\Q)\rtimes\Q^\times\).
+
+\ex A BC realization of a large-\(N\) exterior with its distinguished state, local observables and dynamics is unknown. Preserving the arithmetic state would also preserve its recurrence obstruction (p.~8). The entropy identification at a bifurcation surface uses gravitational constraints and a class of semiclassical states. See \src{2112.12828}{Witten, \S3} and \src{2209.10454}{Chandrasekaran--Penington--Witten, \S3}.
+
+\pgt{03}{Trace scaling and geometric cuts}{B--C \quad ENTROPY AND ITS NORMALIZATION}
+\ask{5}{Does scaling measure area, energy or time?}
+\co None is fixed. On the full Haar algebra let an id\`ele \(a\) act by \(f(x)\mapsto f(a^{-1}x)\), fixing rational unitaries. The action on the quotient is by \(\cQ=\A_\Q^\times/\Q^\times\). On the algebra changing the lift by a rational changes the action by an inner automorphism. Change of variables gives
+\[
+ \tau\circ\alpha_a=|a|_\A\,\tau,\quad
+ \theta_s f(\lambda,y)=f(e^s\lambda,y),\quad
+ \tau\circ\theta_s=e^{-s}\tau.
+\]
+\co The real lift \((e^{-s},1)\) gives the dual action on the core. The norm-one subgroup preserves trace. Modular time on the embedded BC algebra is implemented by the core unitaries. Dual time acts on these unitaries by a character and fixes the embedded algebra.
+
+\co For a normalized density \(h\) of finite entropy and \(d=|a|_\A\), the pushed state has density \(h'=d^{-1}\alpha_a(h)\). Thus
+\[
+ S_\tau(h')=-\tau(h'\log h')=S_\tau(h)+\log d .
+\]
+\an An area shift would require a gravitational law for this entropy difference and control of the bulk term. An arbitrary energy or time calibration cannot be read from the trace. See \src{2112.12828}{Witten, \S\S3.4--3.5}.
+
+\thm BC has a unique KMS state for \(0<\beta\le1\). For \(\beta>1\) the extremal states form a symmetry orbit. See \src{0710.3452}{Laca--Larsen--Neshveyev, Thm.~2.1} and \src{1010.4766}{Laca et al., Thm.~2.5}.
+
+\co In the Gibbs representation \(E_n=\log n\), so \(N(E)=\lfloor e^E\rfloor\) for \(E\ge0\) and \(Z(\beta)=\zeta(\beta)\) for \(\beta>1\). The critical KMS state survives failure of that Gibbs trace.
+
+\an The abscissa is Hagedorn-like. Neither a string spectrum nor competing Hawking--Page geometries follow from Galois symmetry breaking.
+
+\ask{6}{Is there an arithmetic quantum extremal surface?}
+\ex No canonical prescription is known. The gravitational rule uses stationary generalized entropy and then the least admissible value. Admissibility, a bulk algebra and a state are needed even to propose a discrete version. See \src{1408.3203}{Engelhardt--Wall} and \src{1911.12333}{Almheiri et al.}.
+
+\an On a specified static graph one could minimize \(\sum_{e\in\partial I}\log D_e+S_\rho(R\cup I)\) over allowed cuts, including the empty island. Equality of network entropy with cut cost needs hypotheses such as those in \src{1812.04057}{Heydeman et al., \S5.3}.
+
+\co For \(q=p\), \(\log|q|_\infty=\log p\) and \(\log|q|_p=-\log p\). The signed sum vanishes while the sum of positive parts is \(\log p\). Regulated geodesic lengths and entropies have cutoffs and weights. No entropy sum rule or finite-place island follows.
+
+\pgt{04}{Replicas and the moment problem}{C \quad SADDLES AND CONTINUATION}
+\ask{7}{Can one sum arithmetic orbits of replica saddles?}
+\ex Unknown for this model. One must give the replica boundary conditions, an arithmetic symmetry \(\Gamma_n\), a stabilizer \(P_n\), and a seed with the on-shell action and determinants. A candidate contribution has the form
+\[
+ \sum_{\gamma\in P_n\backslash\Gamma_n} f_n(\gamma z).
+\]
+\ex Orbit enumeration and convergence would need proof. There may also be saddles outside that orbit. Compare the particular gravitational sum in \src{1911.11977}{Penington--Shenker--Stanford--Yang, \S2}.
+
+\thm For the Narain theta integral in the convergent range \(D>g+1\), Siegel--Weil identifies the appropriately normalized genus-\(g\) average with a Siegel Eisenstein series. See \src{2006.04855}{Maloney--Witten, \S3 and App.~A}.
+
+\an The black-hole Farey tail organizes modular data from a protected quantity. Neither that expansion nor the Narain average supplies a sum for a fixed evaporating theory. See \src{hep-th/0005003}{Dijkgraaf--Maldacena--Moore--Verlinde, \S1 including the correction}.
+
+\co Boundary factorization and place factorization test different products. Let a shared label \(u=\pm1\) be uniform and \(Z_1(u)=Z_2(u)=2+u\). Each can be a one-place factor times ones elsewhere. Yet
+\[
+ \mathbb E[Z_1Z_2]-\mathbb E[Z_1]\mathbb E[Z_2]=5-4=1 .
+\]
+\co Independent labels give zero. At fixed label the disconnected value is the product by construction. A diagonal rational quotient specifies no such averaging law.
+
+\ask{8}{Can integer replicas determine the derivative?}
+\co Yes for the exact moments of a trace-class density matrix. For nonzero eigenvalues \(\lambda_i\), set \(\nu=\sum_i\lambda_i\delta_{\lambda_i}\), a probability on \([0,1]\). Then
+\[
+ R(z)=\Tr\rho^z=\int x^{z-1}\,d\nu(x),\qquad -R'(1^+)=\int-\log x\,d\nu(x).
+\]
+\co The integers \(n\ge1\) fix every polynomial integral. Uniform polynomial approximation fixes the measure, hence \(R\) on \(\re z>1\). The right derivative gives the entropy when finite. For unconstrained interpolants, adding \(a\sin\pi(z-1)\) changes that derivative by \(\pi a\).
+
+\ex No \(p\)-adic interpolation or change of ad\`ele stratum follows. Page dominance can change when two generalized entropies cross with the arithmetic labels fixed. A saddle approximation need not preserve exact moments or admit a uniform limit at one. See \src{1304.4926}{Lewkowycz--Maldacena, \S5} and \src{1911.12333}{Almheiri et al.}.
+
+\pgt{05}{What a prime sum can measure}{C \quad SPECTRAL STATISTICS}
+\ask{9}{Does the explicit formula give a Page curve or a ramp?}
+\ex No such deduction is known. A linear trace against a test function specifies a spectral statistic. A radiation entropy also needs a state and a subalgebra. A connected spectral form factor needs pair information and a specified averaging procedure. Squaring a smoothed explicit formula would introduce a double prime sum, including cross terms.
+
+\thm Connes gives a distributional version of the explicit formula with local terms, and a cutoff trace asymptotic for a finite set of places. The critical-line realization on a weighted quotient has a multiplicity bound. These statements have distinct hypotheses. See \src{math/9811068}{Connes, \S III, Thm.~1, \S VII, Thm.~4 and App.~II, Thm.~6}.
+
+\co An exactly computable comparison uses the BC energy levels at a finite nonempty prime set \(P\). Keep every occupation \(k_p\ge0\). For \(\beta>0\) the Gibbs sum is absolutely convergent, with
+\[
+ H(\mathbf k)=\sum_{p\in P}k_p\log p,\qquad
+ Z_P(s)=\prod_{p\in P}(1-p^{-s})^{-1},\qquad
+ K_P(t)=\frac{|Z_P(\beta+it)|^2}{Z_P(\beta)^2}.
+\]
+\co Expanding the logarithm gives a convergent sum over primitive frequencies and their repetitions
+\[
+ \log K_P(t)=2\sum_{p\in P}\sum_{m\ge1}
+       \frac{p^{-m\beta}}m\,\big[\cos(mt\log p)-1\big].
+\]
+\co Unique factorization makes the energies distinct. Time averaging the double sum for \(K_P\) kills every off-diagonal pair. Absolute summability permits the interchange.
+\panel{\co The normalized, unconnected time mean is
+\[
+ \lim_{T\to\infty}\frac1T\int_0^T K_P(t)\,dt
+ =\frac{Z_P(2\beta)}{Z_P(\beta)^2}
+ =\prod_{p\in P}\frac{1-p^{-\beta}}{1+p^{-\beta}} .
+\]
+\co For \(P=\{2,3\}\) at \(\beta=1\) it is \(1/6\). This is also the thermal purity.}
+
+\co Each factor is continuous periodic with period \(2\pi/\log p\). Their finite product returns arbitrarily close to one by simultaneous phase recurrence. For example, at \(t=\pi/\log p\) the corresponding factor is strictly below one. A nonconstant recurrent signal has no pointwise late-time plateau. The mean gives no universal ramp.
+
+\an This calculation concerns positive Gibbs levels. Connes's spectral realization uses zeros and a quotient. For the role of smoothing and connected statistics in a different model see \src{1611.04650}{Cotler et al., \S\S3--5}.
+
+\pgt{06}{Which action has a prime stabilizer?}{D \quad THE SINGULARITY}
+\ask{10}{Can a singular stratum be identified in the boundary?}
+\ex Unknown. The quotient gives a candidate selection rule. It gives no map from a spacelike singularity to that stratum. The distinction between the following two actions matters for any such proposal.
+
+\subh{Rational arrows}
+\co If \(qx=x\) and any \(x_v\ne0\), cancellation in \(\Q_v\) gives \(q=1\). Only \(0\) has nontrivial rational stabilizer. Nonzero ad\`eles with zero components still have free rational orbits. Even a point with no zero component need not be an id\`ele, as \(x_\infty=1,\ x_p=p\) at every prime shows.
+
+\co With additive Haar probability on \(\F\), the probability of a unit at each prime from a finite set \(S\) is \(\prod_{p\in S}(1-1/p)\). Over the primes beyond any fixed cutoff this tends to zero, by divergence of the harmonic series and its finite Euler products. Taking the union over cutoffs shows that id\`eles are Haar null in this chart. Countably many dilates cover the finite ad\`eles.
+
+\subh{Id\`ele classes acting on the quotient}
+\thm At the class of \(x^{(p)}\) with \(x_p=0\) and all other components one, the \(\cQ\)-stabilizer is the embedded \(\Q_p^\times\). Its logarithmic norm image is \((\log p)\Z\). See \src{math/9811068}{Connes, \S VI, (5)--(8)}.
+
+\co Write \(\cQ\simeq\R\times\F^\times\) using log norm and the positive real lift. The stabilizer contains the class of the id\`ele \(p\) at \(p\), one elsewhere. Dividing by rational \(p\) gives
+\[
+ (-\log p,u),\qquad u_p=1,\qquad u_\ell=p^{-1}\quad(\ell\ne p).
+\]
+\co For a finite character \(\chi\) of conductor prime to \(p\), the mode \(e^{i\omega t}\chi(v)\) descends to this orbit exactly when \(e^{-i\omega\log p}\chi(p)^{-1}=1\). Thus
+\panel{\co \(\displaystyle \omega\log p+\arg\chi(p)\in2\pi\Z.\)
+At \(p=2\) the trivial channel has integer frequencies in units \(2\pi/\log 2\). The quadratic channel modulo \(3\) has half-integer frequencies. The pure real motion need only return up to a compact rotation.}
+
+\qu Can a boundary correlator with independently specified charge sectors and time normalization reproduce this relative shift? The stratum itself has zero Haar projection. The next calculation quantifies the cost of seeing a return with ordinary wave packets.
+
+\pgt{07}{A finite test of the return phase}{D \quad QUESTION 10 CONTINUED}
+\subh{A narrow packet loses contrast}
+\co Apply the real lift of \(+\log p\) and then the rational arrow \(1/p\). On the full ad\`ele space this defines \(F(\lambda,y)=(\lambda,y/p)\). The additive Haar Jacobian is \(p\). The unitary transporting packets is
+\[
+ (Vf)(\lambda,y)=p^{-1/2}f(\lambda,py).
+\]
+\co Fix a unit real packet, use normalized indicators of \(p^j\Z_p^\times\) at \(p\), and use the character \(\chi\) on units at primes dividing its conductor, extended by zero off the units and normalized. Elsewhere use \(\one_{\Z_\ell}\). These product waves \(g_j\), \(j\in\Z\), are orthonormal. The shell normalization cancels the Jacobian, giving
+\[
+ Vg_j=\chi(p)\,g_{j-1}.
+\]
+\co Any single shell is orthogonal to its return. A normalized ball \(p^n\Z_p\) in the same channel has overlap \(\chi(p)/\sqrt p\) with its return, independently of depth \(n\). Merely shrinking the ball toward zero does not restore unit contrast.
+
+\subh{The optimal contrast at finite precision}
+\co For \(f=\sum_{j=n}^{n+M-1}a_j g_j\) with \(\sum |a_j|^2=1\), take the inner product linear in the second variable. Then
+\[
+ \langle f,Vf\rangle=\chi(p)\sum_{j=n}^{n+M-2}\bar a_j a_{j+1},\qquad
+ |\langle f,Vf\rangle|\le\cos\frac{\pi}{M+1}.
+\]
+\co Replace \(a_j\) by \(|a_j|\) to bound the modulus. The resulting quadratic form is the path matrix with entries \(1/2\) on both adjacent diagonals. The \(M\) sine vectors \(\sin(k\pi l/(M+1))\), \(1\le k,l\le M\), diagonalize it. The first attains the bound.
+
+\panel{\co Equal amplitudes give \(\chi(p)(1-1/M)\). With three shells at \(p=2\), the best contrast is \(1/\sqrt2\). Using the same real positive envelope in the two channels makes their ratio exactly \(-1\) whenever the overlap is nonzero.}
+
+\co With \(n\ge0\), position probability is supported in \(p^n\Z_p\). Relative entropy against Haar probability on \(\Z_p\) is at least \(n\log p\), by conditioning Haar on that ball and using nonnegativity of relative entropy. These probes use a fixed lift. Their one-step phase alone does not identify a singular orbit.
+
+\subh{A sharper test at fixed preparation}
+\co Average \(\overline{\chi(p)}^{\,k}\langle f,V^kf\rangle\) for \(0\le k<K\). On additive Haar space the limit is zero. Packets supported in finitely many valuation shells have disjoint supports after enough shifts, and they are dense. On \(\cQ/\Q_p^\times\) the inverse pullback by the real step instead acts by \(\chi(p)\) on a normalized compatible character mode, so its average is one. Growing the packet width before taking this limit can mimic the orbit.
+
+\pgt{08}{A billiard and three boundary probes}{D \quad DYNAMICS AND PROPER TIME}
+\ask{11}{How much of the BKL calculation is arithmetic?}
+\co Ordinary adelic \(\mathrm{GL}_1\) supplies characters and degree-one factors. At an unramified prime one such inverse factor is linear in \(p^{-s}\). In the Hartnoll--Yang model the hard walls and Wheeler--DeWitt ordering give, an eigenvalue problem with vanishing boundary data on the three sides of the half modular domain
+\[
+ -y^2(\partial_x^2+\partial_y^2)\psi=(1/4+\epsilon^2)\psi,\qquad
+ \psi|_{x=0,\,x=1/2,\,x^2+y^2=1}=0.
+\]
+\co Odd reflection gives odd level-one Maass forms. In a normalized Hecke basis the local factor and completion obey
+\[
+ L_p(s)=(1-a_p p^{-s}+p^{-2s})^{-1},\qquad
+ \Lambda(s)=-\Lambda(1-s).
+\]
+\co These data are available in the cuspidal \(\mathrm{GL}_2\) description with trivial central character, the specified parity and archimedean eigenvalue. The sign forces a central zero. The dilation wavefunction involves the completed function on the critical line with gamma factors. A node is a property of that state. See \src{2502.02661}{Hartnoll--Yang, (5)--(7), (15)--(18), (53)--(54)}.
+
+\ex The scalar quotient alone supplies neither the billiard walls nor the cuspidal representation. Each local quadratic factors using two reciprocal roots fixed by the chosen Hecke data. The BC gas does not specify them. The calculation describes a regime approaching collapse. What replaces the singularity in a complete boundary theory remains unknown.
+
+\ask{12}{Do arithmetic probes give interior proper time?}
+\an A return amplitude or a continued Mellin matrix element is a candidate for comparison with a secondary-sheet singularity. There is no identified bouncing saddle. See \src{hep-th/0306170}{Fidkowski--Hubeny--Kleban--Shenker}.
+
+\an A phase derivative with respect to an arithmetic spectral parameter is measurable once the family is chosen. The proper-time extraction of \src{2011.01004}{Grinberg--Maldacena} needs a heavy-mass family and its bulk saddle. Log norm has no such calibration.
+
+\co For the marked arithmetic clock, finite matrix elements are sums of \(q^{-it}\) with state-dependent coefficients. Pure point modular unitaries recur strongly along a sequence \(t_j\to\infty\). A one-sided inclusion then holds at negative times by taking \(t_j-s\) for fixed \(s>0\). Invariance and cyclicity for the subalgebra imply equality.
+
+\ex Thus this clock supplies no proper standard half-sided inclusion. A chosen continuous fluctuation limit changes the premise. See \fnote{emergence/atg-emergence.pdf}{38, pp.~2--3}, \src{math/0412061}{Araki--Zsid\'o, Thm.~2.1} and \src{2112.12156}{Leutheusser--Liu, \S\S V--VI}.
+
+\pgt{09}{One equation on two states}{E \quad MIRROR OPERATORS}
+\ask{13}{Does the modular cocycle eliminate state dependence?}
+\thm For faithful normal states on the same von Neumann algebra \(M\), \cth{} gives
+\[
+ \sigma_t^\psi=\Ad(u_t)\sigma_t^\phi,\qquad
+ u_t=(D\psi:D\phi)_t,\qquad u_{s+t}=u_s\sigma_s^\phi(u_t).
+\]
+\co Passing to \(\mathrm{Out}(M)\) removes the inner factor, so the class is state independent.
+
+\co The dual trace-scaling action lives on \(M\rtimes_{\sigma^\phi}\R\). An inner unitary can change expectation values against fixed preparations. The cocycle theorem supplies no gauge identification of those measurements.
+
+\subh{Fix the commutant and change only the vector}
+\co In the physical basis of two marked registers put
+\[
+ \ket{\psi_a}=\frac{\ket{01}+a\ket{10}}{\sqrt{1+a^2}},\quad
+ A=\ket0\bra1,\quad a>0 .
+\]
+\co In the reversed basis of register two the coefficient matrix is proportional to \(D_a=\operatorname{diag}(1,a)\). In this Hilbert--Schmidt realization modular conjugation is the same adjoint map \(J(X)=X^*\) for every positive \(D_a\). Transferring \(A\) across the vector imposes an extra equation.
+\[
+ (A\otimes1)\psi_a=(1\otimes B)\psi_a
+ \quad\Longleftrightarrow\quad
+ B_{\rm reversed}^{\,T}=D_a^{-1} A D_a=aA.
+\]
+\co In the physical basis the unique answer is \(B=a\ket0\bra1\). For two inputs \(a=1,2\), project the residual onto \(\ket{00}\) and set \(b=\bra0 B\ket1\). Its norm is at least \(|a-b|/\sqrt{1+a^2}\). Hence by the triangle inequality
+\panel{\co \(\displaystyle
+ \min_B\max_{a=1,2}\|(A\otimes1-1\otimes B)\psi_a\|
+ =\frac{1}{\sqrt2+\sqrt5}=0.27395147\ldots\)
+\\[5pt]
+\co Equality holds for \(B=b\ket0\bra1\) with \(b=1+\sqrt2/(\sqrt2+\sqrt5)\). }
+
+\co Now take \(a=\pm1\) in the vector formula. These orthogonal purifications both reduce to \(I/2\). With the output basis held fixed, the two required answers are opposite and the optimal error is \(1/\sqrt2\). Only diagonal \(A\) admit a common transfer. The negative sign takes the vector outside the positive cone.
+
+\ex No general resolution of Born-rule, frozen-vacuum or linearity objections follows. This test concerns the displayed vector equation with a fixed output algebra. It allows a lowering operator to reach the ground state. It leaves open restricted codes and other reconstruction laws. See \src{1310.6335}{Papadodimas--Raju, \S6}, \src{1405.1995}{Harlow} and \src{1506.01337}{Marolf--Polchinski}.
+
+\pgt{10}{Galois labels and null directions}{E \quad SYMMETRIES AND NON-ISOMETRIC CODES}
+\ask{14}{Can the mirrors form one Galois orbit?}
+\thm For \(\beta>1\) the rational BC extremal states are indexed by \(\operatorname{Gal}(\Q^{\rm ab}/\Q)\simeq\F^\times\). Extremal zero-temperature arithmetic values lie in \(\Q^{\rm ab}\) with the reciprocity action. See \src{0710.3452}{Laca--Larsen--Neshveyev, Thm.~2.1} and \src{1105.5022}{Yalkinoglu, Thm.~0.2}.
+
+\co Given an action \(\alpha\) on operators, \(B_{g\omega}=\alpha_g(B_\omega)\) is well-defined exactly when every element stabilizing \(\omega\) fixes \(B_\omega\). This transports a chosen seed. It supplies no rule on superpositions. A finite-temperature extremal phase can be mixed.
+
+\ex Unknown as a microstate dictionary. A candidate microstate would be a pure vector ray in a specified physical charge and energy window with the same coarse exterior data. The BC labels give no such window or encoding.
+
+\ask{15}{Can zeros count null directions of an arithmetic map?}
+\thm For the isometry in \src{math/9811068}{Connes, \S III, (18), Thm.~1 and App.~I, (30)--(33)}, the formula at \(\delta>1\) is
+\[
+ E f(g)=|g|^{1/2}\sum_{q\in\Q^\times}f(qg).
+\]
+\thm The map extends isometrically from the completed quotient of Schwartz functions with \(f(0)=\int f=0\) to \(L^2(\cQ,w_\delta\,d^\times g)\), \(w_\delta=(1+\log^2|g|)^{\delta/2}\). In each character sector the cokernel records critical-line zeros with multiplicity truncated to the largest integer below \((1+\delta)/2\) if necessary. See \src{math/9811068}{Connes, Thm.~1}.
+
+\co Yes for a linear model. Choose \(V=E^*\). Then \(VV^*=1\) and \(\ker V=(\operatorname{im}E)^\perp\simeq\operatorname{coker}E\). The spectral action on this space is the transported quotient action. The weighted translations need not be unitary. Each critical-line zero in the chosen sector yields generalized spectral directions, with possible nonorthogonality. An orthogonal list of black-hole microstates would require additional structure.
+
+\co At \(\delta=2\) write \(t=\log|g|\), give the compact factor volume one, and let
+\[
+ h_\omega(t)=\frac{e^{-i\omega t}}{\sqrt{\pi}(1+t^2)}.
+\]
+\co These are unit vectors. A critical zero \(\zeta(1/2+i\gamma)=0\) gives \(h_\gamma\in\ker V\) by the cited Mellin pairing. Integrating the Cauchy density by residues gives
+\(\lvert\langle h_\gamma,h_\omega\rangle\rvert=e^{-|\omega-\gamma|}\). Hence
+\(\|Vh_\omega\|^2\le1-e^{-2|\omega-\gamma|}\). A nearest integer frequency loses at least \(e^{-1}\) of its squared norm.
+
+\pgt{11}{Which measurements are inexpensive?}{E--F \quad CODES AND MINIMAL MODEL}
+\subh{Question 15\quad What counts as complexity?}
+\co Let \(h_{\omega,T}\) be the normalized restriction of \(h_\omega\) to \(|t|\le T\). Its retained mass before normalization is \(m_T=2\arctan(T)/\pi\). The omitted overlap has modulus at most \(1-m_T\). Thus
+\[
+ 1-\|Vh_{\omega,T}\|^2 \ \ge\
+ \frac{\big(e^{-|\omega-\gamma|}-(1-m_T)\big)_+^2}{m_T}.
+\]
+\co For \(T=10\) and a nearest integer this exceeds \(0.31\). If these packets are cheap to prepare, the kernel is visible. This is a conditional obstruction even with a finite log window. The inequality bounds the loss from below using one null vector. It does not approximate a zero count by a matrix rank.
+
+\ex No physical complexity protection follows. A test would specify a finite encoding, allowed gates, accuracy and an entropy parameter. ATG height measures rational entries and denominators. It gives no circuit bound for preparing these packets. Compare \src{2207.06536}{Akers et al., \S3}.
+
+\ask{16}{Does one prime already give a tree code?}
+\co No. \(\Q_p^\times/\Z_p^\times\simeq\Z\) supplies a valuation line. A Bruhat--Tits tree requires the \(\mathrm{PGL}_2\) lattice geometry. A code additionally requires tensors, a cutoff and distinguished logical and physical legs. See \src{1503.06237}{Pastawski et al.} and \src{1812.04057}{Heydeman et al.}
+
+\co In finite dimension \(VA=BV\) has a linear solution \(B\) on the output precisely if \(A\ker V\subseteq\ker V\). Necessity follows by testing null vectors. Conversely define \(B(Vx)=VAx\) on the range and extend. Locality and adjoint compatibility are separate tests. Even \(V=(1\ 0)\) and \(A=\ket0\bra1\) fail this condition.
+
+\ask{17}{What is the smallest nontrivial entropy experiment?}
+\co Use one prime \(p\), two independently marked copies of the levels \(k=0,1\) and \(H=(k_1+k_2)\log p\). All the vectors on p.~9 have energy \(\log p\). One register alone has no nontrivial cut into registers. The copies, state and order of reading are inputs. A single BC Gibbs register would be diagonal and stationary. A Tate quotient already requires more geometry. See \fnote{thermal/atg-thermal.pdf}{16} for the occupation convention.
+
+\co Before Hilbert normalization set \(T_r=\ket{01}+2^r\ket{10}\) for integral \(r\). The site map \(\operatorname{diag}(1,2^r)\) and its inverse have height at most \(n|r|\) on \(n\) copies and commute with the energy. They give exact ATG comparisons both ways. They are generally nonunitary. The rank stays two, while the normalized squared Schmidt weights are \(1/(1+4^r)\) and \(4^r/(1+4^r)\).
+
+\pgt{12}{A turnover without evaporation}{F \quad QUESTION 17 CONTINUED}
+\co For \(L\) registers use the normalized one-excitation vector proportional to \(2^r\ket{10\ldots0}+\sum_{i=2}^L\ket{1_i}\), where \(\ket{1_i}\) has a single occupied register \(i\). Read the first \(j\) registers. The excitation lies on one side or the other, giving two orthogonal Schmidt branches. For \(1\le j\le L\),
+\[
+ u_j=\frac{4^r+j-1}{4^r+L-1},\quad u_0=0,\qquad
+ \Tr\rho_j^n=u_j^n+(1-u_j)^n,\quad S_j=h(u_j).
+\]
+\co We use \(h(u)=-u\log u-(1-u)\log(1-u)\), with \(0\log0=0\). Uniform amplitudes give \(r=0\). Weighting register one by two gives \(r=1\).
+
+\thm For a complex Haar pure state in dimensions \(m\le n\), the average entropy is \(H_{mn}-H_n-(m-1)/(2n)\), where \(H_k=\sum_{i=1}^k1/i\). Here use \(m=2^{\min(j,L-j)}\) and \(mn=2^L\). See \src{gr-qc/9305007}{Page, conjecture} and \src{hep-th/9601132}{Sen, proof}.
+
+\co For Haar in the one-excitation sector, squared amplitudes are normalized independent exponentials. Thus \(u_j\sim{\rm Beta}(j,L-j)\) at interior cuts. Differentiating the beta integral gives \(\mathbb E[u_j\log u_j]=(j/L)(H_j-H_L)\), hence
+\[
+ \mathbb E_{\rm sector} S_j=H_L-\frac{jH_j+(L-j)H_{L-j}}L,\qquad H_0=0 .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=1.37cm,font=\footnotesize\sffamily]
+\foreach \y in {0,0.5,1,1.5,2,2.5} {
+ \draw[line,line width=.35pt] (0,\y)--(8,\y);
+ \node[anchor=east,text=ink] at (-.02,\y) {\y};
+}
+\foreach \x in {0,1,...,8}
+ \node[anchor=north,text=ink] at (\x,-.02) {\x};
+\node[anchor=north] at (4,-.33){Registers in the first block};
+\node[anchor=west,text=ink] at (0,2.68){Entropy in nats};
+\draw[ink,line width=1pt] plot[mark=*,mark size=1.4pt] coordinates {(0,0.0000000) (1,0.6872916) (2,1.3570166) (3,1.9564748) (4,2.2748660) (5,1.9564748) (6,1.3570166) (7,0.6872916) (8,0.0000000)};
+\draw[teal,line width=1.3pt] plot[mark=square*,mark size=1.5pt] coordinates {(0,0.0000000) (1,0.3767702) (2,0.5623351) (3,0.6615632) (4,0.6931472) (5,0.6615632) (6,0.5623351) (7,0.3767702) (8,0.0000000)};
+\draw[amber,line width=1pt] plot[mark=triangle*,mark size=2pt] coordinates {(0,0.0000000) (1,0.6554818) (2,0.6890092) (3,0.6890092) (4,0.6554818) (5,0.5859526) (6,0.4741393) (7,0.3046361) (8,0.0000000)};
+\draw[gray,densely dashed,line width=1pt] plot coordinates {(0,0.0000000) (1,0.3241071) (2,0.5053571) (3,0.6032738) (4,0.6345238) (5,0.6032738) (6,0.5053571) (7,0.3241071) (8,0.0000000)};
+\foreach \y/\colorname/\txt in {2.15/ink/Full Page,1.73/teal/Uniform,1.31/amber/Weighted} {
+ \draw[\colorname,line width=1.4pt] (8.2,\y)--(8.68,\y);
+ \node[anchor=west,text=\colorname] at (8.74,\y) {\txt};
+}
+\draw[gray,densely dashed,line width=1pt] (8.2,.89)--(8.68,.89);
+\node[anchor=west,text=ink] at (8.74,.89) {Sector Haar};
+\end{tikzpicture}
+\end{center}
+
+\co With \(L=8\), the weighted maximum moves to cuts two and three. The full Page mean reaches \(2.27487\) at the middle. Every pure state in this sector stays below or at \(\log 2\). The plotted lines connect discrete cuts from \texttt{cuts.csv}.
+
+\co With \(L=2\), the middle entropies are \(\log2\) and \(h(4/5)=0.500402\) for \(r=0,1\). The sector and full Haar means are \(1/2\) and \(1/3\). Both endpoints vanish. The Hamiltonian supplies only a global phase. No emission law or Page time has been derived.
+
+\pgt{13}{Three ways a dictionary could fail}{F \quad FALSIFIABILITY AND STATUS}
+\ask{18}{Which observations would falsify a claim?}
+\ex \textbf{1. A wrong relative phase.} Suppose two nonzero boundary responses are assigned to the trivial and quadratic modulo-three channels at \(p=2\), with a common packet envelope and a calibrated lift. With a predicted nonzero mode weight, absence of its long-time line at the prescribed phase rejects this assignment. A one-step phase alone also occurs on the Haar control.
+
+\co \textbf{2. Unequal entropies in one class.} A rule depending only on ATG equivalence and total prime energy must agree on \(T_0,T_1\). The two middle values on p.~12 differ by \(0.192745\) nats. This already excludes that rule. A model retaining the normalized state is a different claim.
+
+\co \textbf{3. An error floor on the proposed code.} If the code includes the two orthogonal sign states and demands a fixed second-register operator for the displayed \(A\), any uniform error target below \(1/\sqrt2\) is impossible. A restriction on the code or the observable algebra must be justified independently of this failed test.
+
+\ask{19}{Which correspondences are forced?}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{16pt}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textsf{\bfseries Consequence with inputs fixed} & \textsf{\bfseries Proposed interpretation}\\
+\midrule
+\co Product formula, Haar trace scaling and the measured core (pp.~2--3). &
+\an Area, observer energy, boundary time or a Hawking--Page transition.\\
+\co Character shift from the prime stabilizer and contrast bound for the chosen lift (pp.~6--7). &
+\an A boundary singularity, its location or a proper-time clock.\\
+\co Odd functional equation after specifying the billiard and Hecke sector (p.~8). &
+\an Resolution of collapse by a preferred state, stratum or algebra.\\
+\co Outer modular class, Galois transport of a seed and the weighted adjoint kernel (pp.~9--10). &
+\an Gauge equivalence of purifications, microstate counting or protected bulk reconstruction.\\
+\co Exact moments recover entropy for a density matrix. A fixed cut and state give a computable curve (pp.~4, 12). &
+\an Identifying prime cuts with islands, replica saddles, radiation or evaporation time.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\ex The two physical questions remain open. The sharpest tests fix the measured algebra and preparation before comparing predictions. Changing them after seeing the result would leave the dictionary underdetermined.
+
+\pgt{14}{Three computations worth doing next}{F \quad RANKED BY DISCRIMINATING POWER}
+\subh{1\quad Test one operator on a growing code}
+\qu Can an independently defined restriction of the arithmetic preparations remove the two-state obstruction while retaining a noncommutative interior algebra?
+
+\co For a proposed finite code, write \(C_i\) for coefficient matrices of a spanning family. For each fixed generator \(A\), stack \(C_iB^T=AC_i\) and minimize the worst residual over the allowed output algebra with a prescribed norm bound. Check the adjoint, products and superpositions by computing the operator norm on the whole code.
+
+\ex \textbf{Output.} A table of common generators and worst errors versus code dimension and arithmetic cutoff. A positive result requires errors tending to zero for a noncommuting family with the code chosen in advance.
+
+\ex \textbf{Negative result.} A persistent bound like the one on p.~9 excludes that encoding and observable algebra. A diagonal remnant is insufficient for a full quantum interior.
+
+\subh{2\quad Measure visibility of the adjoint kernel}
+\qu Are the short descriptions of the Mellin packets on p.~11 also short preparations in a specified finite model?
+
+\co Choose a log grid, compact-unit resolution, gate set and particle or entropy scale. Approximate a truncated packet by based rational coefficients, account for the cost of loading and normalizing it, and bound its distance from the continuum vector before estimating loss. For unit vectors \(f,g\), contractivity gives
+\(\big|\|Vf\|^2-\|Vg\|^2\big|\le2\|f-g\|\).
+
+\ex \textbf{Output.} Certified pairs of preparation cost and norm loss. A cheap witness with order-one loss rules out protection for the corresponding class of simple inputs.
+
+\ex \textbf{Negative result.} If this family is inaccessible within budget, this witness fails. Establishing protection would still require a uniform estimate for all allowed inputs.
+
+\subh{3\quad Try to export the return to a boundary correlation}
+\qu Does a specified boundary model admit two charged probes with a common lift, clock and radial envelope?
+
+\co Use two channels at \(2\) modulo \(3\), then reserve a second prime as a test without refitting the clock. Compute the long-time average on p.~7 at each fixed preparation and compare with the Haar control.
+
+\ex \textbf{Output.} A predicted phase ratio \(\chi(p)\) and a persistent spectral line in the proposed channel. The Haar control has no such line. Record cutoff errors.
+
+\ex \textbf{Negative result.} A resolved phase mismatch rejects the proposed assignment. If the control gives the same response, the test has no specificity for a singular stratum.
+
+\end{document}

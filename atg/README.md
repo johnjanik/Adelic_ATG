@@ -1,4 +1,9 @@
-# From Dynkin mutations to adèle classes
+# Foundations · Notes 1–54
+
+[Program guide](../Foundations/README.md) · [Adelic ATG](../README.md) · [Black_Hole_Information](../Black_Hole_Information/README.md)
+
+## From Dynkin mutations to adèle classes
+
 [Read the note](atg-lie.pdf) or open [the seven-weight example](g2-weight-loss.html) locally in a browser. Both stand alone from the teaching site.
 
 The sequel, [Transverse distance on adèle classes](transverse/atg-transverse.pdf), compares two spectral triples that also detect differences in local units. Its [sources and checks](transverse/) are independent of the first note's build.
