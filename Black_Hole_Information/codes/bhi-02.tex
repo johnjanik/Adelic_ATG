@@ -1,0 +1,529 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Which codes does the modular clock select?},pdfsubject={Code spaces in replicated arithmetic records and state-independent reconstruction}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ADELIC ATG}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}BLACK HOLE INFORMATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}BHI--02\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Which codes does the modular clock select?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.4pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.12}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\color{ink}
+
+\newcommand{\one}{\mathbf 1}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pgt}[3]{\newpage\heading{#1}{#2}{#3}}
+\newcommand{\tagword}[2]{\textsf{\small\bfseries\textcolor{#1}{#2}}\enspace}
+\newcommand{\co}{\tagword{teal}{Computation}}
+\newcommand{\thm}{\tagword{ink}{Theorem}}
+\newcommand{\an}{\tagword{amber}{Analogy}}
+\newcommand{\ex}{\tagword{amber}{Expectation}}
+\newcommand{\qu}{\tagword{teal}{Question}}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+\newcommand{\fnote}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/f9fbe4675d5ffe2b4fa49d0c15a38ed0ea36f019/atg/#1}{\textsf{\small Foundations #2}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\prev}{\href{https://github.com/johnjanik/Adelic_ATG/blob/f9fbe4675d5ffe2b4fa49d0c15a38ed0ea36f019/Black_Hole_Information/bhi-01.pdf}{\textsf{\small BHI--01, pp.~9 and 14}}}
+\newcommand{\arxivATG}{\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\textsf{\small ATG, Def.~5.1 and Lemma~5.2}}}
+\newcommand{\calD}{\mathcal D}
+
+\heading{01}{Which codes does the modular clock select?}{BLACK HOLE INFORMATION \quad / \quad SECOND STUDY}
+\qu Can Adelic ATG select growing code spaces on which one operator works for all states, including coherent superpositions, for a noncommuting family of observables?
+
+\panel{\co \textbf{There is a canonical candidate in the marked doubling experiment.} Average the simultaneous flip of \(n=2m\) records over their common arithmetic modular clock. Its fixed space has dimension
+\[
+ d_n=\tfrac12\binom n{n/2}.
+\]
+\co Every logical matrix can be reconstructed exactly after losing any one known record. Two swaps already give a noncommuting test. Each has a representative with at most four product terms on the remaining records.}
+
+\co \textbf{The selection has limits.} The negative eigenspace has equal size and protection. The sum of the two sectors forces worst-case error at least one. One dyadic filter preserves the ATG comparison class and changes the best adjoint-compatible error from zero to \(3/5\).
+
+\co \textbf{One extra replica is decisive.} Suppose the code is the support after measuring total occupation on \(n\) of \(n+1\) symmetrically prepared records. Exact full recovery forces dimension one. At balance the conclusion holds eventually for vanishing uniform error too.
+
+\co \textbf{The preparation has a price.} For permutation-invariant codes that recover the full logical algebra, vanishing error requires at least \(\frac12\log(9/8)\) nats of relative entropy per conditioned record against the arithmetic state. The two eigenspaces attain this rate. Their cost per record against the trace tends to zero.
+
+\ex Adelic ATG therefore supplies a concrete construction once the marked records are specified. It leaves open which preparations are physical, which outputs are accessible and which logical operators represent an interior. Equating these choices with a black-hole dictionary would go beyond the calculation.
+
+\subh{Reading the result}
+\co Pages 2--5 construct the sectors, reconstruct an operator algebra and separate it from transfer across a vector. Pages 6--7 classify the maximal symmetric codes and give error bounds. Pages 8--10 test comparison, arithmetic cost and the role of replica symmetry. Pages 11--14 test preparation and consistency under replication. Pages 15--16 treat larger losses. Pages 17--18 give checks and next calculations.
+
+{\small\co Each label covers its paragraph and displays. Computations include arguments derived here. The primary texts at the linked citations were checked. No reference is from memory. The complementary-pair code is known in quantum error correction. The present question concerns its arithmetic origin and the limits of the resulting selection.}
+
+\pgt{02}{A signed operator from modular time}{THE MARKED ARITHMETIC INPUT}
+\thm In the Haar corner with trace \(\tau\) and arithmetic state \(\psi\), take the second real shell \(P=E_2\), the marked doubling arrow \(v=w_2P\) and \(Q=vv^*\). Up to null sets \(E_2\) has \(1/3<\lambda\le1/2,\ y\in2\widehat{\Z}\). Then
+\[
+ v^*v=P,\quad PQ=0,\quad \tau(P)=\tau(Q),\quad
+ \psi(Q)=\tfrac12\psi(P),\quad \sigma_t^\psi(v)=2^{-it}v .
+\]
+{\small \fnote{modular/atg-modular.pdf}{19, pp.~2--5} and \fnote{entropy/atg-entropy.pdf}{21, pp.~4 and 24}.}
+
+\co Work in the matrix algebra with units \(P,Q,v,v^*\), unit \(P+Q\). In the marked basis, \(v=\ket1\bra0\). After conditioning on that unit the two densities are
+\[
+ \tau_0=I/2,\qquad \rho=\operatorname{diag}(2/3,1/3).
+\]
+\co The identities follow from the finite measure of the shell, the Haar invariance of rational dilation and \(hv=vh/2\) for the arithmetic density \(h\). In particular, the diagonal energies in this matrix block differ by \(\log 2\). In this window \(2\) is also the first \(q>1\) whose modular eigenspace fills its allowed real source. That test selects the frequency. We use the marked arrow itself to fix the matrix units.
+
+\co We use the defining representation of the two-level measurement inside the corner. This leaves other degrees of freedom of the factor outside the model. We take independent copies of this measurement, using the same modular parameter in each. Write \(X=v+v^*\), \(Z=P-Q\) and \(\ell=\log2\).
+
+\subh{What the average retains}
+\co In \(\calH_n=(\C^2)^{\otimes n}\) write \(|x|\) for the number of occupied bits and \(\bar x\) for the bitwise complement. Let \(F=X^{\otimes n}\) and
+\[
+ G_n=\frac{\ell}{2\pi}\int_0^{2\pi/\ell}
+       (\sigma_t^\psi)^{\otimes n}(F)\,dt .
+\]
+\co On \(\ket{x}\) the integrand gives \(e^{-it\ell(n-2|x|)}\ket{\bar x}\). For odd \(n\) the integral vanishes. For \(n=2m>0\) let \(S\) be the projection onto words of weight \(m\). Then
+\[
+ G_n=FS=SF,\qquad G_n^2=S,\qquad
+ \Pi_s=\tfrac12(S+sG_n),\quad \calC_s=\operatorname{ran}\Pi_s,\quad s=\pm1.
+\]
+\co Both projections lie in the centralizer of the replicated state. A common change \(v\mapsto e^{i\theta}v\) cancels between the \(m\) forward and \(m\) backward arrows. Independent changes of phase need not cancel.
+
+\co The positive eigenspace is the fixed space of the average. The support retains both signs. Averaging each replica with its own time instead gives zero. The clock, the marked observable and the decision to retain its fixed space are distinguishable inputs to the proposal.
+
+\pgt{03}{An exact recovery on every superposition}{A SPECIFIED OUTPUT ALGEBRA}
+\co Set \(n=2m\), and label each complementary pair of weight-\(m\) words by \(\alpha\). Choose one representative \(x_\alpha\) for writing a basis. Changing it changes at most a sign. An isometry \(W_s\) onto \(\calC_s\) is
+\[
+ W_s\ket{\alpha}=\frac{\ket{x_\alpha}+s\ket{\bar x_\alpha}}{\sqrt2}.
+\]
+\thm The equal-weight complementary pairs are the optimal one detected-jump construction of \src{quant-ph/0103042}{Alber et al., pp.~2--3}, developed in \src{quant-ph/0208140}{Alber et al., Sec.~III}. The following argument treats loss of a known record, including both of its possible values.
+
+\subh{What one erasure means}
+\co Fix the lost index \(i\) in advance of recovery. Allow all matrices on the surviving records. For any code isometry \(W\) a logical matrix \(A\) has state-independent representative \(B_i(A)\) with error
+\[
+ e_i(A,B)=\norm{(I_i\otimes B)W-WA}_{\rm op}.
+\]
+\co We use the supremum over unit logical vectors, so a small average basis error is insufficient. For the whole algebra we seek a single unital, completely positive map \(A\mapsto B_i(A)\) with small supremum over \(\norm A\le1\). On the used output space our exact solution also preserves products. Dependence on \(i\) is allowed.
+
+\subh{The decoder}
+\co For each pair, delete bit \(i\) from the word having value \(b\) there and retain its coefficient sign. This defines an isometry \(U_b\) from the label space into the survivors. The two ranges have different weights \(m-b\). Hence
+\[
+ W_s=2^{-1/2}\sum_{b=0}^1\ket b_i\otimes U_b,\qquad
+ U_b^*U_c=\delta_{bc}I,\qquad
+ B_i(A)=\sum_b U_b A U_b^* .
+\]
+\panel{\co On the sum of the ranges this is a unital \( * \)-representation and
+\(\ (I_i\otimes B_i(A))W_s=W_sA.\)
+The action after erasure is a mixture of two orthogonal isometric copies of the same logical state. Read the weight branch, apply \(U_b^*\) and forget \(b\). The recovery also works with a reference system.}
+
+\co On the unused space add \(\Tr(A)I/d_n\) to complete the channel. Since each range has fixed weight, this map lands in the survivor modular centralizer. The compression of every single-record matrix \(T_i\) is \(\Tr(T)I/2\). This verifies the criterion of \src{quant-ph/9604034}{Knill--Laflamme, Thm.~3.2}. See also \src{1411.7041}{Almheiri--Dong--Harlow, (3.14)}.
+
+\pgt{04}{Two noncommuting swaps with short formulas}{ARITHMETIC COMPLEXITY}
+\co The logical dimension is \(d_n=\binom{2m}m/2\). Thus \(\log_2 d_n=n-\frac12\log_2 n+O(1)\). Every permutation of positions preserves both codes. On either code, for \(n\ge4\), the restrictions of \(S_{23}\) and \(S_{34}\), the corresponding swaps, satisfy
+\[
+ \norm{[S_{23},S_{34}]|_{\calC_s}}=\sqrt3 .
+\]
+\co The commutator is a three-cycle minus its inverse. A balanced word with unequal bits among \(2,3,4\) has a three-element orbit of complementary pairs. The unchanged first bit lets us choose representatives consistently. The cycle has eigenvalues \(1,e^{\pm2\pi i/3}\) there, and its cube is the identity everywhere.
+
+\subh{An operator that never reads the lost bit}
+\co If a swap misses the erased site, apply it directly as
+\(S_{kl}=\sum_{a,b=0}^1(E_{ab})_k(E_{ba})_l\) in matrix units. Otherwise write it as \(S_{ij}\) with \(i\) lost. Put \(R=\{1,\ldots,n\}\setminus\{i,j\}\), \(H=(-1)^m\prod_{r\in R} Z_r\) and \(K=\prod_{r\in R} X_r\). The survivor at \(j\) is untouched by
+\[
+ \boxed{\displaystyle B_{i,s}(S_{ij})=\frac{I+H}{2}+sK\frac{I-H}{2}.}
+\]
+\co On balanced words \(H=(-1)^{x_i+x_j}\). If the bits agree, do nothing. Otherwise exchanging them and then complementing all bits fixes the two selected positions and flips exactly \(R\). Complementation acts by \(s\) on the code. Since \(|R|\) is even, \(H\) and \(K\) commute and this extension is a self-adjoint unitary.
+
+\co The formula is \( (I+H+sK-sKH)/2\), a sum of four products of local dyadic matrices. On the full survivor tensor product its flattening rank between any two nonempty groups of active sites is four, since \(I,Z,X,XZ\) are independent on each active site. This counts one explicit extension. Other representatives may differ off the used support.
+
+\panel{\co The bound holds with the original site labels. A sum of products uses a shared summation index. ATG does not supply that index for free. The formula gives no uniform bound on implementing an arbitrary matrix in \(M_{d_n}\) by local gates.}
+
+\co Adding the balanced pair \((\ket{01}+\ket{10})/\sqrt2\) embeds \(\calC_s^{(n)}\) in \(\calC_s^{(n+2)}\) and intertwines both swaps. This exhibits compatible growth given a pair preparation, whose cost is separate.
+
+\pgt{05}{Which operators stay inside the code?}{TWO DIFFERENT RECONSTRUCTION PROBLEMS}
+\qu Can the vector-transfer test in \prev{} be passed simultaneously for all code states and all single-record matrices?
+
+\co Yes. Use the same \(U_b\) as on p.~3. In the coordinates \(U_b u\leftrightarrow\ket b\otimes u\), the surviving algebra contains two commuting matrix factors. In those coordinates
+\[
+ \begin{aligned}
+ B_i(A)&=I_2\otimes A,& (I\otimes B_i(A))W_s&=W_s A,\\
+ M_i(T)&=T^{\mathsf T}\otimes I_{d_n},&
+        (I\otimes M_i(T))W_s&=(T_i\otimes I)W_s .
+ \end{aligned}
+\]
+\co The second identity follows by moving \(T\) across the maximally entangled pair formed by the erased bit and the surviving branch. \(M_i\) preserves adjoints and reverses products. It is a representation of the opposite algebra on the used support. Both formulas are independent of the logical vector. Restricting the survivor to its modular centralizer still allows \(B_i\). It excludes transfer of \(X_i\) with error below one, since the target then has different total weight.
+
+\subh{A quantitative obstruction to identifying the two}
+\co A nontrivial Pauli matrix on the lost bit takes the code into its orthogonal complement because \(W_s^*T_i W_s=0\) for traceless \(T\). More generally take any code projection \(\Pi\), physical Pauli matrices \(X_i,Z_i\) and a contraction \(B\) supported outside \(i\). Write
+\[
+ e=\norm{(X_i-B)\Pi},\qquad \lambda=\norm{(I-\Pi)Z_i\Pi}.
+\]
+\co Write \(D=X_i-B\). From \([B,Z_i]=0\) and \(\norm D\le2\) one obtains
+\[
+ 2=\norm{[X_i,Z_i]\Pi}
+ \le \norm{D\Pi Z_i\Pi}+\norm{D(I-\Pi) Z_i\Pi}+\norm{Z_iD\Pi}
+ \le 2e+2\lambda.
+\]
+\co This applies to every nonzero code. Thus \(e+\lambda\ge1\). If the physical \(Z_i\) preserves the code, its incompatible partner \(X_i\) cannot be transferred with small error to disjoint records.
+
+\subh{A small entropy identity}
+\co For every logical density \(r\), the survivors in the exact code have density \(I_2/2\otimes r\) in these coordinates. Therefore \(S_{\rm survivors}=\log2+S(r)\), and relative entropy between logical states is preserved. Compare \src{1607.03901}{Harlow, Thm.~1.1}.
+
+\an The constant is the entropy of one shared bit. An interpretation as horizon area, or an identification of either commuting factor with the interior, requires a physical correspondence.
+
+\pgt{06}{The maximal symmetric choices}{CLASSIFICATION IN THE BALANCED SHELL}
+\co Work in \(\mathcal H_m^{(n)}=S\calH_n\), of dimension \(D=2d_n\). Call a code permutation-invariant if permutations preserve its subspace. Individual vectors may transform nontrivially. Write \(\Pi\) for its orthogonal projection.
+
+\thm Exact correction of a known erasure \(i\) for every logical state is equivalent to scalar compression of every matrix on \(i\). This is the erasure case of \src{quant-ph/9604034}{Knill--Laflamme, Thm.~3.2}. For a logical subalgebra the compressions must commute with it, by \src{quant-ph/0608071}{B\'eny--Kempf--Kribs, Thm.~2}.
+
+\co Off-diagonal bit matrices leave the shell. If each \(Z_i\) has scalar compression, permutation invariance makes the scalars equal and \(\sum_i Z_i=0\) on this shell makes them zero. Consequently full single-erasure correction is equivalent here to
+\[
+                  \Pi Z_i\Pi=0\qquad (1\le i\le n).
+\]
+\co Then \(Z_i\calC\perp\calC\) and \(\dim\calC\le D/2\). At equality every \(Z_i\) interchanges \(\calC\) and its orthogonal complement inside the shell. Thus \(J=2\Pi-I_{\rm shell}\) is a self-adjoint unitary anticommuting with all \(Z_i\).
+
+\subh{The simultaneous position labels determine the pairing}
+\co A matrix entry \(\bra yJ\ket x\) can be nonzero only if \(y_i=1-x_i\) for every \(i\). Thus \(J\ket x=c_x\ket{\bar x}\), with \(|c_x|=1\), \(c_{\bar x}=\overline{c_x}\). Permutations act transitively on the shell. Commuting with them forces \(c_x\) constant and real.
+\panel{\co The only maximum-dimensional permutation-invariant codes correcting every one-record erasure in this shell are \(\calC_+\) and \(\calC_-\). The argument classifies optimizers under these hypotheses. It assumes neither a tensor network nor a choice of basis for the logical states.}
+
+\co If only the displayed zero compressions and maximum dimension are retained, every compatible phase assignment works. Conjugation by a single \(Z_i\) exchanges the two constant signs. It preserves the trace, state, shell and positions but changes the corresponding marked arrow by a sign.
+
+\co The marked \(G_n\) itself distinguishes the eigenvalues. The positive sector uniquely contains the constant vector among the two maximizers. Requiring that vector, or requiring the fixed space of the average, is an explicit choice about preparation.
+
+\co If individual logical observables must also be fixed by every permutation, they commute. Indeed extend them by zero to the shell. Every invariant matrix there is symmetric under transpose by the orbit argument on p.~7. The same holds for every product, forcing commutation. The swaps on p.~4 form part of a covariant family indexed by sites.
+
+\pgt{07}{A gap that survives growth}{EXACT REPLICA SYMMETRY}
+\co For every permutation-invariant subspace of the balanced shell there is a dichotomy. Either all the compressions \(\Pi Z_i\Pi\) vanish, or the code contains vectors with a sharp value of the erased bit, for every erasure location. The estimate below does not deteriorate as the code grows.
+
+\subh{Proof without a dimension-dependent estimate}
+\co In the word basis \(\Pi_{xy}\) depends only on \(|\operatorname{supp}x\cap\operatorname{supp}y|\). This integer specifies the orbit of the ordered pair under relabellings. In particular the entries are real and symmetric. Simultaneous complementation preserves this integer at half filling, so \(\Pi F=F\Pi\).
+
+\co Let \(T=\Pi Z_i\Pi\). If \(x_i\ne y_i\), there is a permutation \(g\) fixing \(i\) and sending \((\bar x,\bar y)\) to \((y,x)\). Indeed the numbers of \(00\) and \(11\) positions agree, and at the unequal positions the ordered pairs already match. The operator \(gF\) exchanges \(x,y\), preserves \(\Pi\) and reverses \(Z_i\). Hence \(T_{xy}=-T_{yx}=0\).
+
+\co Thus \(T\) is block diagonal in bit \(i\). If \(T\ne0\), applying it to a suitable word gives a nonzero code vector \(\xi\) with definite bit \(i\). Normalize it. Its complement \(F\xi\) has the opposite bit. No operator supported off \(i\) can send \(\xi\) toward \(F\xi\). The norm error on this logical unitary is at least one, even with unrestricted output norm.
+
+\panel{\co For the full logical algebra, vanishing uniform error forces exact correctability at every sufficiently large size in this symmetry class. The same conclusion follows just from testing one swap \(S_{ij}\) across the loss. A failing code incurs error at least
+\(\sqrt{m/(2m-1)}\) on that swap.}
+
+\co Indeed in \(\xi\) exactly \(m\) other bits disagree with bit \(i\) on each word. Some \(j\) disagrees with probability at least \(m/(2m-1)\). Permute the other sites to put this \(j\) at a prescribed position. The corresponding component of \(S_{ij}\xi\) has the wrong erased bit for every survivor operator.
+
+\subh{Why the size of the lost region matters}
+\co Erasing two records hides their swap. For \(n\ge4\), on any permutation-invariant balanced code of dimension greater than one this swap has both eigenvalues. Otherwise every transposition would act by the same scalar. The symmetric line has dimension one and a totally antisymmetric vector on more than two qubits vanishes. Mapping a positive eigenvector to a negative one costs error at least one on the surviving algebra.
+
+\co For the full balanced shell, even the largest exact logical algebra common to all single-erasure choices is abelian. It must commute with every \(Z_i\) by the criterion on p.~6. The joint bit labels are simple, and any missing bit is determined by the remaining weight.
+
+\pgt{08}{A dyadic filter breaks recovery}{WHAT ATG COMPARISON CAN DETECT}
+\co Choose representatives \(x_\alpha\) with first bit zero. Replace the positive code by the columns
+\[
+ W_a\ket{\alpha}=\frac{\ket{x_\alpha}+a\ket{\bar x_\alpha}}{\sqrt{1+a^2}},\qquad a>0.
+\]
+\co At \(a=2\), the unnormalized encoding tensor is obtained by applying \(\operatorname{diag}(1,2)\) to site one. Its inverse is dyadic. Both have height at most \(r\) on \(r\) tensor copies, with no errors and no extra direct copies. Here \(r\) is the comparison power, independent of block size \(n\). See \arxivATG{}.
+
+\co The charge and dimension are unchanged. The filter breaks full permutation invariance and changes the normalized state. ATG allows this comparison of tensors. It does not preserve the marked state. Erasing site one still leaves fixed branch probabilities. Erase site three to test a different site.
+
+\subh{The sharp adjoint-compatible error}
+\co In survivor coordinates as on p.~3 the encoder now has branches \(D_0,D_1\) on the labels, with \(D_0=\operatorname{diag}(uI,vI)\), \(D_1=\operatorname{diag}(vI,uI)\), where \(u=1/\sqrt{1+a^2}\), \(v=au\). The blocks are grouped by the representative's third bit. Write \(c=2uv,\ \delta=|u^2-v^2|\).
+\[
+ L(A)=D_0 A D_0+D_1 A D_1,\qquad B(A)=I_2\otimes L(A).
+\]
+\co This unital completely positive map fixes the diagonal blocks and multiplies the others by \(c\). The residuals \(L(A)D_b-D_bA\) vanish on the diagonal. On each off-diagonal block the sum of squared coefficients is \((cu-v)^2+(cv-u)^2=\delta^2\). The worst error over contractions is at most \(\delta\).
+
+\co For \(S_{23}\) take a pair of interchanged labels in opposite blocks. A self-adjoint survivor representative has conjugate transition entries \(z_b,\bar z_b\) in each branch. Projecting the two residuals onto their target labels gives mean squared error at least
+\[
+ \tfrac12\sum_{b=0,1}\big(|uz_b-v|^2+|v\bar z_b-u|^2\big)
+ \ \ge\ 1-c^2=\delta^2 .
+\]
+\panel{\co The optimum for the full unit ball, and already for the two self-adjoint swaps, is \(\displaystyle\delta=\frac{|a^2-1|}{a^2+1}\). It equals \(3/5\) at \(a=2\) for every even \(n\ge4\). For example, its squared image of a swap connecting opposite blocks is \(c^2 I\) on that pair, so products can be distorted. The representation \(I_2\otimes A\) preserves them and has worst error \(\sqrt2|u-v|\).}
+
+\pgt{09}{A sharp cost against the arithmetic state}{SYMMETRY AND RELATIVE ENTROPY}
+\co The conditioned product density is \(\sigma_n=\rho^{\otimes n}\). Within the balanced shell its eigenvalues are all \((2/9)^m\). For either code let \(r_s=\Pi_s/d_n\). Directly,
+\[
+ \begin{aligned}
+ D(r_s\Vert\tau_0^{\otimes n})&=\log(2^n/d_n),\\
+ D(r_s\Vert\sigma_n)&=-\log\big(d_n(2/9)^m\big)\\
+ &=\log(2^n/d_n)+\tfrac n2\log(9/8).
+ \end{aligned}
+\]
+\co The first line is \(\frac12\log n+O(1)\). Conditioning on this code from the arithmetic product state is exponentially rare. Both quantities are per block of already conditioned records. On this shell the states are scalar, so the divergences equal minus the log of the respective selection probabilities. They exclude the earlier cost of restricting to \(P+Q\).
+
+\subh{A converse that does not assume a charge shell}
+\co Let any nonzero permutation-invariant code on \(n\) bits admit recovery of the full logical unit ball after any one known erasure with worst error \(\e\), using the adjoint-compatible convention on p.~3. Let \(r\) be any density supported on that code.
+
+\co Unless the code lies in the pointwise symmetric subspace, some vector has a nonzero difference with its transposed copy. That difference is a bit-pair singlet times a vector on the rest. Relabelling supplies, for each \(i\), a unit code vector with zero expectation of \(Z_i\).
+
+\co A logical unitary sends this vector to any other unit code vector. Use its survivor representative and that of its adjoint. Since both commute with the erased \(Z_i\), the compressed observable obeys
+\[
+ \norm{[W^*Z_iW,A]}\le2\e\quad\Longrightarrow\quad
+ |\Tr(rZ_i)|\le 2\e .
+\]
+\co Here the two error terms come from replacing \(WA\) and \(AW^*\) separately. Expanding \(\log\rho=\frac12\log(2/9)I+\frac12\log2\,Z\) and using \(S(r)\le n\log2\) gives
+\[
+ \frac1n D(r\Vert\sigma_n)\ge \tfrac12\log(9/8)-\e\log2 .
+\]
+\co In the remaining pointwise symmetric subspace the ambient symmetric dimension is \(n+1\) and \(D/n\ge\log(3/2)-\log(n+1)/n\), by the largest eigenvalue of \(\sigma_n\).
+
+\panel{\co Thus for vanishing error the sharp lower limit is \(\frac12\log(9/8)=0.0588915\ldots\) nats per record. The balanced codes attain it. This is a relative entropy bound, distinct from an ATG tensor price or a circuit lower bound.}
+
+\pgt{10}{What changes if replicas have a cyclic order?}{A CONTROL AT THE TYPICAL OCCUPATION}
+\qu Is the positive arithmetic preparation cost inevitable even if the code need only respect a chosen rotation of the sites?
+
+\co No. Take \(n\) divisible by three, \(k=n/3\) and let \(\calD_n\) be the cyclically fixed subspace in weight \(k\). It has an orthonormal basis of normalized sums over distinct rotation orbits. For its projection \(P_D\), transitivity and fixed occupation give
+\[
+ P_D(\ket1\bra1)_iP_D=\frac{k}{n}P_D,\qquad
+ P_D(\ket0\bra1)_iP_D=0 .
+\]
+\co Here the subscripts denote matrices at site \(i\). Thus every known one-record erasure is exactly correctable. More explicitly the branches in the proof on p.~3 are now \(\sqrt{2/3}\,U_0\) and \(\sqrt{1/3}\,U_1\). Both are scalar multiples of isometries and have orthogonal ranges. The same logical representation still works.
+
+\co The dimension \(d'_n\) is the number of binary necklaces at weight \(k\). Counting rotations fixing a word gives
+\[
+ d'_n=\frac1n\sum_{d\mid\gcd(n,k)}\varphi(d)\binom{n/d}{k/d}
+ \ \ge\ \frac1n\binom nk .
+\]
+\co A rotation of order \(d\) has \(n/d\) cycles of length \(d\). The fixed words are constant on each cycle, proving the formula by counting stabilizers. Each word has probability \(w=(2/3)^{n-k}(1/3)^k\) under \(\sigma_n\). The binomial probability \(\binom nk w\) is maximal at \(k\), hence at least \(1/(n+1)\).
+
+\panel{\co For \(r_D=P_D/d'_n\) one obtains \(D(r_D\Vert\sigma_n)=-\log(d'_n w)\le\log(n(n+1))\). The rate vanishes, while \(\log d'_n/n\to h(1/3)\) in nats, with \(h\) binary entropy.}
+
+\co The transfer of p.~5 now uses \(T\mapsto D T^{\mathsf T} D^{-1}\) with \(D=\rho^{1/2}\). For \(T=X\) it has norm \(\sqrt2\). This is the modular weighting of the vector equation. The logical representation still preserves adjoints.
+
+\ex A cyclic enumeration can be supplied by an experiment. Independent replication by itself singles out no particular cycle for large \(n\). The low-cost example changes precisely the permutation requirement used on p.~9.
+
+\pgt{11}{Can an exchangeable source choose the sign?}{REPLICA CONSISTENCY}
+\qu Start with a preparation defined before the code test. Condition only on the balanced shell. Can this naturally populate a growing sector of a single sign?
+
+\thm A complex finite-dimensional preparation admitting symmetric extensions to arbitrarily many replicas is a mixture of identical products \(a^{\otimes n}\). This is quantum de Finetti, \src{quant-ph/0104088}{Caves--Fuchs--Schack, (3.13)--(3.15), Sec.~IV}. Symmetry at just one size is weaker.
+
+\co Let \(D=\binom n m\). Use \(a=\left(\begin{smallmatrix}p&z\\\bar z&1-p\end{smallmatrix}\right)\) and \(c=|z|/\sqrt{p(1-p)}\le1\). Terms with \(p=0,1\) never reach the shell. Its probability is \(D[p(1-p)]^m\). Condition on success and write \(\omega\) for the resulting density. For one product,
+\[
+ \omega_{xy}=D^{-1}c^{d_H(x,y)},\qquad
+ \beta=\Tr(F\omega)=c^n,\qquad
+ \Pr(s\mid S)=(1+s\beta)/2 .
+\]
+\co Indeed mismatches between balanced words come equally in both directions. Here \(d_H\) counts differing bits. For mixtures, average these formulas with posterior weights proportional to the shell probabilities.
+
+\co The original \(\rho\) has \(c=0\). For the periodic preparation already in \fnote{entropy/atg-entropy.pdf}{21, p.~4}, the unitary on this block is a modular translate of \((Z+X)/\sqrt2\). Conjugating \(\rho\) gives \(p=1/2\), \(|z|=1/6\). Its conditional sign bias is only \(3^{-n}\), at any common phase.
+
+\subh{A sharp obstruction on the whole shell}
+\co Let \(u=D^{-1/2}\sum_{|x|=m}\ket x\). The \(D\) diagonal entries and \(c^{d_H}\ge c^n\) elsewhere give, also for mixtures,
+\[
+ f=\bra u\omega\ket u\ \ge\ \beta+(1-\beta)/D .
+\]
+\panel{\co If the positive sign becomes certain, the preparation concentrates on this one vector. The negative sign never has probability above \(1/2\). This is concentration of probability. A density of nearly full overlap can still have large rank.}
+
+\co More sharply, the minimum trace distance to \(r_+=\Pi_+/d_n\) is
+\[
+ \min_\omega\tfrac12\norm{\omega-r_+}_1=\frac{D-2}{2(D-1)} .
+\]
+\co Test the negative sector alone and then its sum with the line of \(u\). This gives lower bounds \((1-\beta)/2\) and \((1-\beta)/2+f-2/D\). After inserting the bound on \(f\), their maximum is minimized at \(\beta=1/(D-1)\). The mixture \((1-\beta)S/D+\beta\ket u\bra u\) attains it, by mixing the trace and the pure \(X=+1\) product before conditioning. Both have the same shell probability.
+
+\pgt{12}{A sign invisible to every proper marginal}{FINITE REPLICA PREPARATIONS}
+\qu Can finite preparations keep the arithmetic state on every strict subset of the records and still populate either code exactly after the same occupation measurement?
+
+\co Yes. Write \(w=(2/9)^m\), \(D=\binom n m\), \(p_n=Dw\). On the full \(n\)-record space let
+\[
+ \sigma_n=\rho^{\otimes n},\qquad
+ \Omega_s=\sigma_n+s\,wG_n,\qquad s=\pm1 .
+\]
+\co These are permutation-invariant stationary states. Outside the shell they equal \(\sigma_n\). Inside, the density is \(w(S+sF S)=2w\Pi_s\). Thus they are positive and normalized. All position probabilities, including the full occupation law, coincide. Every term \(\ket{\bar x}\bra x\) in \(G_n\) vanishes when any record is traced out.
+
+\panel{\co Every proper marginal is exactly \(\rho^{\otimes k}\) on its \(k\) sites. The same shell event has probability \(p_n\) for all three preparations. On success the states are respectively \(S/D,r_+,r_-\). The first fails the single-erasure test on its support. Both alternatives pass with zero error.}
+
+\subh{How much changes before conditioning?}
+\co Using the two eigenvalues on each complementary pair,
+\[
+ \tfrac12\norm{\Omega_s-\sigma_n}_1=p_n/2,\qquad
+ D(\Omega_s\Vert\sigma_n)=p_n\log2,\qquad
+ D(r_s\Vert\sigma_n)=-\log p_n+\log2 .
+\]
+\co The first two quantities vanish exponentially. The third grows linearly. These comparisons concern different states. The change before conditioning does not pay the cost of successful preparation on every trial.
+
+\co There is an explicit separable realization. Choose signs \(e_j=\pm1\) uniformly subject to \(\prod_j e_j=s\), prepare the product of the vectors
+\[
+ \sqrt{2/3}\ket0+e_j\sqrt{1/3}\ket1 ,
+\]
+and average the common modular time. Averaging the signs retains only the diagonal and all-bit mismatches, giving \(\sigma_n+s wF\) before time averaging. Time averaging replaces \(F\) by \(G_n\). The parity constraint is a global choice.
+
+\co For \(n\ge4\), p.~11 rules out infinite symmetric extendibility of either preparation. Even at two successive even sizes the displayed family fails consistency, since tracing out two records of \(\Omega_s^{(n+2)}\) gives \(\sigma_n\).
+
+\ex Thus ordinary restrictions to fewer records cannot decide the sign. A joint marked measurement can. We have not assumed that these altered states induce the original modular automorphisms on the full algebra. Stationarity is the weaker property used here.
+
+\pgt{13}{One more replica already obstructs selection}{THE SUPPORT OF THE PREPARATION}
+\qu Could the code simply be the support left by measuring total occupation on \(n\) out of \(N=n+1\) symmetric records, without testing the sign?
+
+\panel{\co Let a permutation-invariant density on \(N\) records have positive probability of measuring weight \(k\) on the first \(n\). If the resulting support corrects every one-record loss for the full logical algebra, it is the single line of the uniform weight-\(k\) vector. This holds at every \(k\). At \(k=n/2\) it holds eventually even for vanishing uniform recovery error by p.~7. A vanishing error for even one swap across a known loss already suffices in this balanced case.}
+
+\subh{Proof by comparing two omissions}
+\co The cases \(k=0,n\) are immediate. Otherwise let \(\calC\) be the conditional support. This subspace is permutation-invariant. Each site has compression of \(\ket1\bra1\) equal to \((k/n)I\) by the erasure criterion on p.~6 and the sum of the occupations. Thus no nonzero vector in \(\calC\) has a definite bit at any site.
+
+\co Split the source into vectors and take any such vector \(\xi\). Its components at total weights \(k,k+1\) are all that matter. Consider one of these components, denoted \(\xi_b\) at total weight \(k+b\). Omitting \(i\) yields the vector \(\bra b_i\xi_b\) on \(n\) records. Every such vector belongs to \(\calC\) after relabelling, since the conditional density is a positive sum of their outer products and the source is symmetric.
+
+\co Compare omissions of \(i\) and \(j\) by identifying the remaining distinguished bit. Equivalently compare \(\bra b_i\xi_b\) and \(\bra b_i S_{ij}\xi_b\). They agree when bit \(j\) is \(b\). Their difference therefore has bit \(j\) fixed to \(1-b\). It belongs to \(\calC\), so it vanishes.
+
+\co Thus every coefficient is unchanged by exchanging unlike bits. The component \(\xi_b\) is constant on its weight shell, and the same holds for its slices. This proves the claim. In particular even the finite preparations on p.~12 have no symmetric one-record extension for \(n\ge4\).
+
+\subh{Scope of this obstruction}
+\co Only the state before the occupation test must extend. The probability of success can be arbitrarily small. Even if the test is defined only for even sizes, a consistent symmetric source at \(n+2\) supplies one at \(n+1\) by restriction.
+
+\ex This tests selection by support, with no additional collective measurement. Projection onto \(\Pi_s\), use of a smaller logical algebra or a source specified separately at each cutoff are different proposals.
+
+\pgt{14}{How close can a symmetric source get?}{STABILITY UNDER SMALL LEAKAGE}
+\co Keep \(n=2m\), \(N=n+1\), and write \(\omega\) for the conditioned \(n\)-record density from p.~13. Fix a permutation-invariant balanced code with \(\Pi Z_i\Pi=0\). Let \(a=\Tr[\omega(S-\Pi)]\) be the probability of missing it inside the shell.
+
+\subh{High probability forces low entropy per record}
+\co Purify the source and retain just total weights \(m,m+1\), renormalizing to a unit vector \(\xi\). These operations leave \(\omega\) unchanged. Let \(P_i\) test weight \(m\) off \(i\), \(C_i\) test the code there. Put \(q=\norm{P_i\xi}^2=(m+1)/N\). Then \(\norm{(P_i-C_i)\xi}^2=qa\).
+
+\co For \(T=S_{ij}\), the difference \(v=P_i(I-T)\xi\) has sharp bit \(j\) separately in each omitted-bit branch, as on p.~13. Any sharp-bit vector projects with squared norm at most half its own onto this code, since compression of the bit projection is \(I/2\). The two exchanged configurations have equal squared difference and exactly one survives \(P_i\). Hence
+\[
+ \tfrac14\norm{(I-T)\xi}^2=\tfrac12\norm v^2
+ \le\norm{(P_i-C_i)(I-T)\xi}^2\le 4qa ,
+\]
+where the last step uses invariance of the source density. Condition off a third site. Its test commutes with \(T\), so \(\Tr[\omega(I-T)]\le8a\) for every surviving swap.
+
+\co In each block of fixed length \(b\), any permutation is a product of at most \(b-1\) swaps. Telescoping on a purification and averaging gives probability at most \(8(b-1)^2a\) outside the symmetric subspace of dimension \(b+1\). If \(a\to0\), each block entropy is at most \(\log(b+1)+o(1)\), by continuity in fixed dimension. Subadditivity gives \(\limsup S(\omega)/n\le\log(b+1)/b\). Letting \(b\) grow gives zero.
+
+\subh{A direct distance bound for a uniform code}
+\co For \(m\ge2\), put \(B=\sum_i G_{-i}\) on the two retained weights, where \(G_{-i}\) is the balanced flip off \(i\). Write \(A_j\) for adjacency by one exchange of unlike bits on \(j\) records. Then \(B^2=(m+1)I+A_N\). Each word has \(m+1\) admissible omissions. Two successive distinct ones exchange unlike bits in one possible order. Each edge also survives \(m\) common omissions, so \(\Tr(\omega A_n)=m\langle A_N\rangle/(m+1)\).
+
+\co For \(\beta=\Tr(\omega F)\), Cauchy--Schwarz gives \(\beta^2=\langle B\rangle^2/(m+1)^2\le\Tr(\omega K)\), where \(K=(mI+A_n)/(m(m+1))\) is an effect. Indeed \(mI+A_n\) is the Gram matrix of deleting one occupied bit in all possible ways and has row sum \(m(m+1)\). Since \(\Tr(r_s A_n)=0\), trace distance \(\delta\) from \(r_s\) obeys
+\[
+ (1-2\delta)_+^2\le\beta^2\le1/(m+1)+\delta
+ \quad\Longrightarrow\quad \delta\ge\frac{5-\sqrt{9+16/(m+1)}}8\longrightarrow\frac14 .
+\]
+
+\pgt{15}{One prescribed region or every region?}{THE EXACT LOGICAL ALGEBRA}
+\co Fix a sign \(s\) and a nonempty proper erased set \(E\) of \(t\) sites. Let \(R\) be its complement. Write \(H_{E,r}\) for weight \(r\) on \(E\), and use the analogous notation on \(R\). Consider only feasible occupations with \(0\le r\le t\) and \(0\le m-r\le n-t\).
+
+\subh{One fixed loss}
+\co Complementation pairs \(r\) with \(t-r\). For \(r<t/2\) the code in this pair of sectors is isometric to \(H_{E,r}\otimes H_{R,m-r}\) by \(u\mapsto(u+sFu)/\sqrt2\). Compressing arbitrary erased matrices gives precisely \(\calB(H_{E,r})\otimes I\). Cross terms vanish by different survivor weights, and twice a matrix supported only at \(r\) realizes its full action.
+
+\co For even \(t\), the middle contribution is
+\[
+ \bigoplus_{\eta=\pm1} H_{E,t/2}^{\eta}\otimes H_{R,(n-t)/2}^{s\eta}.
+\]
+\co The superscripts specify local complement signs. Opposite survivor signs are orthogonal. The compressed erased matrices act independently and fully on the two first factors. There are no cross terms between distinct paired sectors.
+
+\co Taking the commutant as on p.~6 gives one full logical survivor matrix algebra per displayed tensor block, acting identically on the corresponding erased factor. The representative acts on the survivor factor directly, and by its complement conjugate on the paired branch. For \(t=2\) this gives
+\[
+ M_{\binom{n-2}{m}}\ \oplus\ M_{\frac12\binom{n-2}{m-1}}
+ \ \oplus\ M_{\frac12\binom{n-2}{m-1}} .
+\]
+\co At \(n=12\) the three sizes are \(210,126,126\). For a fixed fraction of records lost with a growing complement, middle or near-middle survivor dimensions grow exponentially in the surviving size. The full algebra on all labels still fails as on p.~7.
+
+\subh{The same logical algebra for every pair}
+\panel{\co If the same logical observable must be recoverable for every erased pair, it commutes with all \(Z_iZ_j\) and all \(S_{ij}\) on \(\calC_s\). Pair products distinguish complementary pairs of words. Thus the observable is diagonal in the label basis. Permutations act transitively, so it is scalar. The decoder was allowed to know which pair was lost.}
+
+\pgt{16}{Two approximate generators for every pair}{A NONUNIFORM LIMIT}
+\qu If only scalars survive every pair loss exactly, can two state-independent operators still have vanishing reconstruction error and a commutator bounded away from zero?
+
+\co Yes. Let \(n=3L\) with \(L\) even. Split the sites into ordered triples. All choices give the same bounds. On each triple put \(A=S_{12}\) and \(B=S_{23}\) in its own numbering. With \(t=L^{-1/2}\) set
+\[
+ u=e^{it A},\qquad v=e^{it B},\qquad
+ U=u^{\otimes L},\qquad V=v^{\otimes L}.
+\]
+\co These logical unitaries preserve the balanced shell and both sign codes. For a known loss of \(r\) records, omit every triple meeting the loss. This gives survivor unitaries with a uniform operator-norm error for each generator bounded by
+\[
+ r\,2\sin(t/2)\ \le\ r/\sqrt L .
+\]
+\co The estimate follows by telescoping on the entire ambient Hilbert space. It covers adjoints. A word of length \(b\) costs at most \(br/\sqrt L\). Fixed words survive every known loss with \(r=o(\sqrt L)\), including any pair.
+
+\subh{The noncommutativity survives as well}
+\co On the one-excitation triple the swaps preserve the two-dimensional space orthogonal to the uniform vector. Their commutator there has both singular values \(\sqrt3\). Thus \(u^*v^*uv\) has determinant one on that space and eigenvalues \(e^{\pm i\theta}\), with
+\[
+ 2\sin(\theta/2)=\norm{uv-vu}=\sqrt3\sin^2 t,\qquad 0\le\theta\le\pi .
+\]
+\co The two-excitation triple gives the identical action by complementation. Take a product of positive-phase eigenvectors, half from each weight. Its complement has the same eigenphase and is orthogonal by triple weights. Their signed sum lies in the desired code. Hence, on either sign,
+\panel{\co \(\displaystyle
+ \norm{UV-VU}\ \ge\ 2|\sin(L\theta/2)|\
+ \longrightarrow\ 2\sin(\sqrt3/2)=1.52352\ldots\)
+\\[4pt]
+\co This lower bound concerns unitaries. Real and imaginary parts give self-adjoint tests, at least one pair with commutator norm at least one quarter as large.}
+
+\co Uniformity fails on the generated algebra. Lose bits 1 and 3 of the first triple. On a complementary pair with \(x_1\ne x_2\), the erased parity \(Z_1Z_3\) is sharp. The component of \(U^b\) reversing that parity has norm \(|\sin(bt)|\). No survivor operator can produce it. For \(b\) nearest \(\pi/(2t)\), this lower bound tends to one.
+
+\co The same construction works on the full shell, so this weaker requirement does not select the code. The rotations are Hilbert-space observables. No claim of free ATG implementation or a distinguished grouping of the triples is needed.
+
+\pgt{17}{Can the arithmetic select the physical code?}{FINITE TESTS AND LIMITS}
+\co The table uses \(b_n=\log_2 d_n/n\) for the balanced logical bits per record. The other columns are relative entropies in nats per conditioned record. The cyclic comparison uses only the arithmetic state.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(n\)& \(b_n\)& Balanced, trace & Balanced, arithmetic & Cyclic, arithmetic\\
+\midrule
+6 & 0.55365 & 0.30938 & 0.36827 & 0.45341\\
+12 & 0.73765 & 0.18185 & 0.24074 & 0.32308\\
+24 & 0.84861 & 0.10493 & 0.16382 & 0.20606\\
+60 & 0.92858 & 0.04950 & 0.10840 & 0.10522\\
+120 & 0.96015 & 0.02762 & 0.08651 & 0.06125\\
+600 & 0.99010 & 0.00686 & 0.06575 & 0.01627\\
+\(\infty\)& 1 & 0 & 0.05889 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\co At \(n=12\) the two sign codes each have dimension 462. Together they span all 924 balanced words. A basis word with unlike bits in positions two and three changes its erased bit under \(S_{23}\) when site three is lost. Its output is orthogonal to every survivor-only output. The full shell therefore fails the same test that either sign passes.
+
+\subh{Three levels of selection}
+\co \textbf{Trace, state and positions.} Independent phase signs \(Z_i\) preserve these data. A code invariant under all of them is spanned by words, by their simple joint spectrum. Any two distinct words can be distinguished at some site. Losing that site obstructs the logical unitary exchanging those words. This rules out any growing code required to respect all these sign symmetries in the record model.
+
+\co \textbf{Marked arrows.} Fixing the same doubling arrow in every replica gives \(G_n\) and the positive fixed space with no fitted coefficients. The sign rotations just used move that mark. The support and the two eigenspaces are all constructible. No principle here requires a physical preparation to occupy just one eigenspace.
+
+\ex \textbf{Interior interpretation.} Neither the selection of a lost region nor the identification of a logical algebra with a bulk region is derived. No new clock, local causal net or gravitational dynamics has been inferred. The two-level calculation makes no assertion about error correction for the full ad\`ele algebra.
+
+{\small\co Reproduce with \texttt{python3 codes.py --table} and \texttt{python3 -B check\_codes.py}. The finite checks illustrate the proofs. This working manuscript has not been independently peer reviewed.}
+
+\pgt{18}{Three computations worth doing next}{RANKED BY RELEVANCE TO AN INTERIOR}
+\subh{1\quad Test uniform recovery of a quantum algebra}
+\qu On a sign code, can a noncommutative matrix factor survive every pair loss with error vanishing uniformly on its unit ball? Page 16 treats fixed words.
+
+\co If \(A\) and \(A^*\) have error at most \(\e\) for each pair, the estimate on p.~9 bounds commutators with its parity and swap by \(2\e\). Average over the even products of \(Z\)'s and then over permutations. These operations reduce \(A\) to a scalar by p.~15. Each product needs at most \(n/2\) pairs and each permutation at most \(n-1\) swaps. Thus
+\(\operatorname{dist}(A,\C I)\le(3n-2)\e\).
+
+\ex \textbf{Output.} A uniform bound or an explicit matrix factor with vanishing error. The estimate excludes \(o(1/n)\) for contractions whose commutator stays bounded away from zero. For channel error compare \src{0907.4207}{B\'eny, Thm.~1}.
+
+\ex \textbf{Negative result.} A size-independent obstruction excludes uniform recovery for every pair loss, even if individual generators look protected.
+
+\subh{2\quad Price a physically accessible reconstruction}
+\qu Can the marked arithmetic operations on survivors implement the swaps on p.~4 with a bounded supply of genuinely shared data?
+
+\co Fix the original sites, include every auxiliary record and require its return independent of the output. Optimize over extensions that agree on the code. Compare the four-term formula to a lower bound obtained from a cut through the surviving records.
+
+\ex \textbf{Output.} A cost per swap at fixed accuracy and its scaling with \(n\), with the cost of filtering into the code reported separately.
+
+\ex \textbf{Negative result.} If the required shared resource is unavailable to the prescribed observers, the abstract representative gives no operational reconstruction for them.
+
+\subh{3\quad Replace full correction by subsystem recovery}
+\qu Can one consistent source evade p.~13 by protecting only a matrix factor on its conditional support, with a second factor carrying the errors?
+
+\co On each support compress the single-record matrix units. Compute their common commutant, its matrix blocks and the source weights of the blocks. Track which blocks and observables persist on adding a replica.
+
+\ex \textbf{Output.} A growing noncommutative factor with a compatible preparation, or quantitative bounds on its maximum size.
+
+\ex \textbf{Negative result.} A purely abelian common algebra would exclude exact quantum recovery by this relaxation for the tested sources.
+
+\end{document}

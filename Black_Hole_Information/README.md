@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-02 · Which codes does the modular clock select?
+
+[Study](codes/bhi-02.pdf) · [Guide and reproduction](codes/README.md) · [Offline experiment](codes/codes.html) · [Calculator](codes/codes.py) · [Data](codes/rates.csv)
+
+**Computation** · Averaging a marked simultaneous flip gives two growing sign codes. Each recovers the full logical matrix algebra after any one known erasure. A symmetric preparation with even a single extra replica cannot select a growing fully correctable support by measuring total occupation alone. The proof is on pp. 13–14.
+
+**Expectation** · Access to the surviving algebra and a physical interpretation of the code remain open. The first study below gives the two-state obstruction that motivated this calculation.
+
 ## BHI-01 · What can arithmetic fix?
 
 [Study with primary references](bhi-01.pdf) · [LaTeX](bhi-01.tex) · [Offline experiment](experiment.html) · [Python calculator](probe.py) · [Finite checks](check_probe.py) · [Data](cuts.csv)

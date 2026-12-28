@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-02 · Which codes does the modular clock select?](Black_Hole_Information/codes/bhi-02.pdf) constructs growing codes from the marked doubling experiment and recovers noncommuting operators exactly after a known single loss. One extra symmetric replica obstructs selection of these codes by total occupation alone.
+
+[Compare the four experiments](Black_Hole_Information/codes/codes.html) · [Read the proofs and run the checks](Black_Hole_Information/codes/README.md)
+
 **Computation** · [BHI-01 · What can arithmetic fix?](Black_Hole_Information/bhi-01.pdf) examines nineteen proposed connections. A two-register example keeps the prime energy and the ATG comparison class fixed while changing entanglement. It gives a sharp lower bound on the error of a common operator for a specified pair of vector equations.
 
 [Explore the three experiments](Black_Hole_Information/experiment.html) · [Run the finite tests](Black_Hole_Information/README.md#reproduce-the-calculations) · [Compare eight-register cuts](Black_Hole_Information/cuts.csv) · [Read the source](Black_Hole_Information/bhi-01.tex)
