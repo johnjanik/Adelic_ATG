@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-08 · What must the observer retain?
+
+[Study](closure/bhi-08.pdf) · [Guide and reproduction](closure/README.md) · [Offline experiments](closure/closure.html) · [Entropy minima](closure/bounds.csv) · [Controller histories](closure/histories.csv)
+
+**Computation** · A growing list of transported pointer checks can miss a fixed loss of three quarters. A uniform pointer test together with injectivity on data forces preservation of the observer's algebra. Pages 8–18 prove that for permutation-covariant channels fixing all word projections, a single repeated preparation has vanishing total conditional loss exactly when the opposite-arrow deficit is $o(1/q)$ on $q$ survivors. No extension is required.
+
+**Computation** · A charged bit and a neutral bit implement the four-site crossing swap in eleven visits, optimal in the specified permutation model. A bound for shared predictions separates the information needed for control from the number of visits. Linear cost at general sizes remains open.
+
 ## BHI-07 · Which arrows must survive?
 
 [Study](sufficiency/bhi-07.pdf) · [Guide and reproduction](sufficiency/README.md) · [Offline experiments](sufficiency/sufficiency.html) · [Correlations and losses](sufficiency/bounds.csv) · [Controller counts](sufficiency/controls.csv)

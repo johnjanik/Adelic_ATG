@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-08 · What must the observer retain?](Black_Hole_Information/closure/bhi-08.pdf) classifies which interactions preserve the arithmetic observer, derives an entropy test at a single replica count and gives an optimal four-site controller in a specified two-bit permutation model.
+
+[Explore the pointer, entropy and controller](Black_Hole_Information/closure/closure.html) · [Read the guide and reproduce the checks](Black_Hole_Information/closure/README.md)
+
 **Computation** · [BHI-07 · Which arrows must survive?](Black_Hole_Information/sufficiency/bhi-07.pdf) computes what an arithmetic pointer can erase and when one repeated experiment forces exact transmission. It also proves a stability result for independent measurements and bounds the cost of reversible controls.
 
 [Explore the entropy and control calculations](Black_Hole_Information/sufficiency/sufficiency.html) · [Read the guide and reproduce the checks](Black_Hole_Information/sufficiency/README.md)

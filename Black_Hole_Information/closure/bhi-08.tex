@@ -1,0 +1,754 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={What must the observer retain?},pdfsubject={Arithmetic closure, finite entropy bounds and clean reversible control}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ADELIC ATG}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}BLACK HOLE INFORMATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}BHI--08\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{What must the observer retain?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.10}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\color{ink}
+
+\newcommand{\one}{\mathbf 1}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pgt}[3]{\newpage\heading{#1}{#2}{#3}}
+\newcommand{\tagword}[2]{\textsf{\small\bfseries\textcolor{#1}{#2}}\enspace}
+\newcommand{\co}{\tagword{teal}{Computation}}
+\newcommand{\thm}{\tagword{ink}{Theorem}}
+\newcommand{\an}{\tagword{amber}{Analogy}}
+\newcommand{\ex}{\tagword{amber}{Expectation}}
+\newcommand{\qu}{\tagword{teal}{Question}}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+\newcommand{\fnote}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/c352c8f43ac3a476644b8f998fbe05d788a0c02a/atg/#1}{\textsf{\small Foundations #2}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\old}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/c352c8f43ac3a476644b8f998fbe05d788a0c02a/Black_Hole_Information/whole/bhi-04.pdf}{\textsf{\small BHI--04, #1}}}
+\newcommand{\arxivATG}{\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\textsf{\small ATG, Def.~5.1 and Lemma~5.2}}}
+\newcommand{\calD}{\mathcal D}
+
+\newcommand{\alg}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Per}{\mathfrak S}
+\newcommand{\ol}[1]{\overline{#1}}
+
+
+\newcommand{\codes}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/c352c8f43ac3a476644b8f998fbe05d788a0c02a/Black_Hole_Information/codes/bhi-02.pdf}{\textsf{\small BHI--02, #1}}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\fifth}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/c352c8f43ac3a476644b8f998fbe05d788a0c02a/Black_Hole_Information/selection/bhi-05.pdf}{\textsf{\small BHI--05, #1}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\ee}{\mathrm e}
+
+\newcommand{\prev}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/c352c8f43ac3a476644b8f998fbe05d788a0c02a/Black_Hole_Information/reference/bhi-06.pdf}{\textsf{\small BHI--06, #1}}}
+\newcommand{\hjpw}[1]{\src{quant-ph/0304007}{Hayden, Jozsa, Petz and Winter, #1}}
+\newcommand{\suff}[1]{\fnote{sufficiency/atg-sufficiency.pdf}{24, #1}}
+\newcommand{\forget}[1]{\fnote{forgetting/atg-forgetting.pdf}{51, #1}}
+\newcommand{\dd}{\mathrm d}
+
+\newcommand{\laststudy}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/c352c8f43ac3a476644b8f998fbe05d788a0c02a/Black_Hole_Information/sufficiency/bhi-07.pdf}{\textsf{\small BHI--07, #1}}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Iden}{\mathrm I}
+\newcommand{\vN}{S_{\rm vN}}
+\newcommand{\Hcl}{H_{\rm cl}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Los}{\mathcal L}
+\newcommand{\az}{\operatorname{arctanh}}
+
+\heading{01}{What must the observer retain?}{BLACK HOLE INFORMATION \quad / \quad EIGHTH STUDY}
+\qu Does arithmetic geometry itself require the original observer to remain sufficient after an interaction? How much replication is needed to detect a loss, and what does it cost to control a recovery?
+
+\panel{\co \textbf{The observer's algebra is the decisive choice.} Preserving both laws, the modular clocks and every position event still permits a fixed loss of \(3/4\) in the paired arrows. One can even pass a growing list of checks on the pointer arrows. Exact preservation of the entire retained pointer algebra, together with injectivity on the data, has a different consequence. It forces closure under the interaction.}
+
+\co \textbf{1. Transport, pp.~2--7.} We classify inner interactions of a marked matrix block with the original arithmetic pointer. A uniform test of the pointer controls the loss on the data quantitatively. We isolate the extra requirement by comparing two orders of operations, one with a restriction inserted between the forward and inverse interactions.
+
+\co \textbf{2. Finite replication, pp.~8--18.} One repeated preparation already suffices at a single size if we require vanishing \emph{total} conditional entropy loss. For permutation-invariant, position-fixing channels on that weight we prove
+\[
+       \Los_q=o(1)\quad\Longleftrightarrow\quad \Delta_q=o(1/q).
+\]
+\co We compute the finite minimum by a search over pairs of spectral degrees. At the critical scale \(\Delta_q=\Theta(1/q)\) the bounds for \(\Los_q/(q\Delta_q)\) differ by about \(0.22\%\). Exponentially rare events can exceed that interval. For the weaker test of vanishing loss per survivor, we determine a sharp power of the deletion error sufficient to recover the same precision.
+
+\co \textbf{3. Reusing a controller, pp.~19--26.} We obtain the exact four-site minimum of eleven visits for a classical controller with one charge and one neutral bit. A counting bound charges shared information once. An exact program for general sizes uses \(O(N^4\log^{5.573}N)\) visits with algebraic gates. Linear visits with fully reusable storage remain open.
+
+\ex These are working mathematical results on marked records, pending independent review. No gravitational identification is assumed. Labels cover the following displays. The cited texts were checked. No citation is from memory.
+
+\pgt{02}{Fix the records before comparing observers}{1 \quad TRANSPORT \quad / \quad THE ARITHMETIC INCLUSION}
+\co Keep a marked matrix block \(D=M_d(\mathbb C)\) and one pointer in the finite Haar corner \(R\). The pointer has trace \(\tau\), arithmetic state \(\psi=\tau(h\,\cdot)\), depth \(s=\log(h/\inf\operatorname{spec} h)\), rational dilation marks \(w_r\) and unit rotations \(\beta_g\). Choose a closed subgroup \(H\) of the compact group of unit rotations. For instance, rotate only the unit direction at two. Define
+\[
+ A=R^H,\quad \M=D\ \overline\otimes\ R,\qquad
+ \B=D\ \overline\otimes\ A,\qquad F=\id\otimes E_H.
+\]
+\co The conditional expectation \(F\) averages the rotations on the pointer, fixing the depth, valuations and all bare rational arrows. Write \(\alpha_g=\id\otimes\beta_g\) and \(\|\cdot\|_2\) for the product trace norm in \(L^2\), normalized on both factors.
+
+\subh{The key property of this pointer}
+\co As in \suff{pp.~2--4}, the common part \(A_0=W^*(s,w_r:r>0\text{ rational})\) lies in \(A\) and is irreducible in \(R\). Indeed a commuting element first commutes with the depth, hence is diagonal by the distinct modular frequencies. Commuting with the rational arrows then makes it constant on the ergodic relation, hence scalar. Consequently
+\[
+ (1\otimes A_0)'\cap\M=(1\otimes A)'\cap\M=D\otimes1,\qquad
+ \B'\cap\M=\mathbb C1 .
+\]
+\co A finite classical pointer alone would generally have a larger relative commutant. The arithmetic property above is used in both the exact and the quantitative result.
+
+\thm Sufficiency concerns a specified family of states. The relative entropy equality and transpose recovery criterion in finite dimensions is given by \hjpw{Thm.~3 and Eq.~(8)}. For trace expectations in this finite corner see \suff{pp.~6--11}.
+
+\panel{\co On trace densities the canonical restriction and return is \(F\). Preserving the information of a family against the trace is equivalent to fixing its densities. The same then holds on the algebra they generate. We specify which algebra is tested each time.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[ink] (a) at (0,0) {\(x\in\B\)};
+\node[ink] (b) at (4.4,0) {\(UxU^*\in\M\)};
+\node[ink] (c) at (9,0) {\(F(UxU^*)\in\B\)};
+\draw[->,teal,thick] (a)--node[above]{\small interaction}(b);
+\draw[->,teal,thick] (b)--node[above]{\small restriction}(c);
+\draw[->,amber,thick] (c.south) -- ++(0,-.6) -| (a.south);
+\node[amber,below] at (4.5,-.91){\small inverse and restriction, tested on p.~7};
+\end{tikzpicture}
+\end{center}
+
+\pgt{03}{Three exact tests for one interaction}{1 \quad THE CLASSIFICATION \quad / \quad THE SAME OBSERVER ON BOTH SIDES}
+\co For a unitary \(U\in\M\) put \(J=\Ad U\) and
+\[
+                         D_g=U^*\alpha_g(U).
+\]
+\co For an input algebra \(C\subset\M\) fixed by the rotations, \(J(C)\subset\B\) precisely when \(D_g\) commutes with \(C\) for every \(g\in H\). Indeed \(\alpha_g(Jx)=J(D_g xD_g^*)\) on \(C\). Strong continuity removes any exceptional group elements. With p.~2 this gives the full classification for these choices.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input algebra \(C\) & Necessary and sufficient condition & Test\\
+\midrule
+\(D\otimes1\) & \(D_g\in1\otimes R\) & Data\\
+\(1\otimes A_0\) or \(1\otimes A\) & \(D_g\in D\otimes1\) & Pointer\\
+\(\B\) & \(D_g=\chi(g)1\) & Both\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co For the last two rows the identity \(D_{gh}=D_g\alpha_g(D_h)\) becomes the ordinary representation law. In the last row \(\chi\) is a continuous scalar character. The inverse unitary transforms by its conjugate, so containment of \(\B\) already implies equality.
+
+\subh{When testing the pointer suffices}
+\co Define the linear map \(K(X)=FJ(X\otimes1)\) from data to retained observables. Assume the pointer row passes. Now \(D_g=d_g\otimes1\) and
+\[
+               K(d_gXd_g^*)=F\alpha_g(J(X\otimes1))=K(X).
+\]
+\panel{\co If \(K\) is injective, every \(d_g\) commutes with the whole data matrix algebra. Thus the pointer test and injectivity force the third row. It even suffices that the data be linearly distinguishable after some further readout. The inverse need not be positive.}
+
+\co The argument uses injectivity of the actual restricted interaction. Abstract comparison of tensor powers does not assert this injectivity for each physical map. Likewise the pointer test is on the transported observables. Knowing that \(F\) fixes the original \(1\otimes A_0\) imposes no such condition on \(U\).
+
+\pgt{04}{Which phase interactions pass?}{1 \quad ONE PRIME \quad / \quad AN EXACT DICHOTOMY}
+\co Suppose \(U=\sum_a\ket a\bra a\otimes u_a\) fixes data position and each \(u_a\) is a diagonal unitary on the pointer. These interactions fix every position projection, hence every finite position filtration, and preserve both reference laws and their clocks for diagonal data references. They preserve arrow supports and products by conjugation.
+
+\co On data matrix units the retained observable has pointer coefficient \(E_H(u_a\overline{u_b})\). The data test passes exactly when all ratios are invariant. Equivalently \(u_a=f_a u_0\) with \(f_a\in A\) diagonal. The pointer test requires each \(\beta_g(u_a)/u_a=\chi_a(g)\) to be a scalar. It then gives
+\[
+ E_H(u_a\overline{u_b})=
+ \begin{cases}
+ u_a\overline{u_b},&\chi_a=\chi_b,\\
+ 0,&\chi_a\ne\chi_b .
+ \end{cases}
+\]
+\co Hence this pointer test permits exact deletion of inter-character coherences. For example use \(u_0=1\) and the nontrivial unit character modulo four for \(u_1\). This passes the pointer test and has a kernel on the data. With injectivity only one character is possible.
+
+\subh{A different phase with a linear inverse}
+\co Rotate all units at two. Write \(z=2^{-v_2(y_2)}y_2\) off a null set and take \(u_1=1-2\mathbf1_{\{z=1\bmod 8\}}\), \(u_0=1\). Conditional on depth and all valuations the four unit classes are Haar uniform under both laws. Thus \(E_Hu_1=1/2\). This is the pointer of \laststudy{p.~4}. Its data map has a dyadic inverse doubling the off-diagonal entries. It fails the transported pointer test.
+
+\panel{\co Use independent copies of this same interaction on the survivors. A move \(L_{ij}=v_i v_j^*\), with doubling mark \(v=\ket1\bra0\), uses two changed sites and is attenuated by \(1/4\). The deficit is \(3/4\). Identity and this interaction have the same bare inclusion, position action and reference states. Their transported statistics differ.}
+
+\subh{Arithmetic comparison sees the inverse}
+\co On \(l\) tensor powers the forward attenuation and the inverse have dyadic entries with denominators and absolute values at most \(2^l\) at each site. Thus both are comparisons with zero errors under \arxivATG{}. Yet the inverse sends a local equal-superposition density to a matrix with eigenvalue \(-1/2\). Linear distinguishability in the data test cannot supply the missing pointer test.
+
+\co An odd pointer dilation by three moves the exceptional unit class to another class. The average product of the two signs is zero, so this interaction fails even a single transported pointer-arrow check. The next construction allows an arbitrarily prescribed finite list instead.
+
+\pgt{05}{Passing more and more pointer tests}{1 \quad FINITE CHECKS CAN MISS A FIXED DEFECT}
+\co Keep \(H=\mathbb Z_2^\times\). For a finite set \(P\) of odd primes use
+\[
+ z_P=\operatorname{un}_2(y_2)
+             \prod_{p\in P}p^{-v_p(y_p)}\pmod 8 .
+\]
+\co In the ambient pointer, dilation by any positive rational supported on \(P\cup\{2\}\) fixes \(z_P\) along its graph. The valuation increments cancel the odd part of the multiplier. The sign from \(z_P=1\bmod8\) therefore fixes these pointer arrows even after conjugation. It keeps the loss on p.~4, since the unit at two remains uniform. This version reads other valuations.
+
+\subh{Using just the real depth and the unit at two}
+\co Even with this restriction we can pass any finite list to arbitrary trace \(L^2\) precision. Take the two independent signs \(\chi_1,\chi_2\) of the four-element unit group modulo eight. Replace the event on p.~4 by
+\[
+ \chi_l(\operatorname{un}_2(y_2))=\operatorname{sgn}\cos(2\pi N_l s/\log2)
+                            \quad (l=1,2).
+\]
+\co It still has conditional probability \(1/4\) and is invariant under doubling. Choose integers \(N_l\to\infty\) so that for \(p\in P\), \(N_l\log p/\log 2\) is close modulo one to \(0\) or \(1/2\) according to \(\chi_l(p)\). Such multiples visit every open box. Indeed each nonconstant character average tends to zero by geometric summation and unique factorization. For a box take a product of continuous periodic triangular bumps supported inside it. Each bump is a convolution of two interval indicators and has absolutely convergent Fourier series, so its product average tends to its positive integral.
+
+\co On the finite list, translation \(s\mapsto s-\log r\) now gives the desired two sign changes except near the zeros of the cosines. On any bounded depth interval the exceptional measure is \(O(\epsilon)+O(1/\min_l N_l)\) at phase mismatch \(\epsilon\). Truncate the integrable depth tails under both laws. This proves the claim by bounding the squared difference by four on the exceptional sets.
+
+\panel{\co Exhaust the rational labels with increasing accuracy. Each fixed bare pointer observable in \(A_0\) is asymptotically unchanged in trace \(L^2\) by density of the generated algebra and isometry of conjugation. The data loss stays fixed. The interactions vary with the list and use increasing resolution.}
+
+\pgt{06}{A uniform pointer test controls the data}{1 \quad QUANTITATIVE CLOSURE}
+\co Consider the stronger uniform defect and the smallest retained data amplitude
+\[
+ \epsilon=\sup_{b\in\mathcal U(A_0)}\|(1-F)J(1\otimes b)\|_2,\qquad
+ \kappa=\inf_{X\ne0}\frac{\|K(X)\|_2}{\|X\|_2}.
+\]
+\co For \(\kappa>0\) and any data matrix \(X\),
+\[
+ \boxed{\quad \|(1-F)J(X\otimes1)\|_2
+       \le\sqrt2(1+\kappa^{-1})\epsilon\,\|X\|_\infty .\quad}
+\]
+\co Average the squared displacement from \(Jx\) under \(\alpha_g\). For rotation-fixed \(x\) this gives
+\[
+ \int_H\|[D_g,x]\|_2^2\,\dd g=2\|(1-F)Jx\|_2^2.
+\]
+\co Write \(d_g=(\id\otimes\tau)D_g\), viewed also in \(D\otimes1\). Averaging conjugations by \(1\otimes\mathcal U(A_0)\) in the Hilbert space \(L^2(H;L^2(\M))\) gives
+\[
+                    \int_H\|D_g-d_g\|_2^2\,\dd g\le\epsilon^2 .
+\]
+\co Here are details of this averaging. The closed convex hull of the orbit has a unique least-norm point, by the parallelogram identity and completeness. It is invariant. All vectors of the orbit have the same projection onto invariants, so that point equals the projection. Invariants are the fields in the relative commutant on p.~2. One may use a countable strongly dense set of unitaries and spectral truncation of invariant operators to pass to \(L^2\). Pair the convex averages with \(D_g\) and expand the squared displacement identity to obtain the inequality.
+
+\co Since \(d_g\) is contractive, replacing \(D_gXD_g^*\) by \(d_gXd_g^*\) costs at most \(2\|X\|_\infty\|D_g-d_g\|_2\). After \(FJ\) the former gives \(K(X)\) by invariance. The latter gives \(K(d_gXd_g^*)\). Injectivity with lower bound \(\kappa\) controls \(\|d_gXd_g^*-X\|_2\) by the same cost divided by \(\kappa\). Add the two bounds, integrate squares and use the displacement identity again.
+
+\pgt{07}{When can a restriction be inserted?}{1 \quad THE EXTRA OPERATIONAL REQUIREMENT}
+\co On \(L^2(\B)\) write \(C_+=FJ|_\B\), \(C_-=FJ^{-1}|_\B\). They are adjoints. For every \(x\in\B\),
+\[
+ \langle x,(1-C_-C_+)x\rangle=\|(1-F)Jx\|_2^2 .
+\]
+\co If the unobserved pointer is kept, the full forward and inverse actions compose to identity automatically. Requiring the same answer after inserting restriction and canonical recovery at the intermediate time is exactly the above zero-defect test. On a generating set of \(\B\) it forces the character condition on p.~3. On the data alone it forces the first row.
+
+\co Equivalently the full interaction gives well-defined retained outputs for all ambient inputs with the same retained restriction precisely when \(FJ=FJF\). By adjunction this is \(J^{-1}\B\subset\B\), which by p.~3 is equality. Neither the modular flow nor invariance of the original positions requires this rule about histories.
+
+\subh{Effect on the correlation after return}
+\co Let \(A=K^*K\) on the data, identifying them with their canonical inclusion. It is the channel when one returns and reads just the data in the trace convention. On \(q=2m-1\) survivors at weight \(m\), set \(a=m(m-1)\). The normalized correlation from \laststudy{p.~2} gives
+\[
+ \Delta(A)=\frac1a\sum_{i\ne j}\|(1-F)J(L_{ij}\otimes1)\|_2^2
+   \le \frac{2q(q-1)}a (1+\kappa^{-1})^2\epsilon^2 .
+\]
+\co Indeed the squared input norms sum to \(a\) and the arrows have operator norm one. The prefactor before the parenthesis is less than eight. If \(\kappa\) stays bounded below, \(o(q^{-1/2})\) uniform pointer error suffices for the desired return precision. This is a conditional guarantee. Tensoring an injective map may make \(\kappa\) exponentially small.
+
+\panel{\co The counterexamples on pp.~4--5 do not give uniform control of the pointer. A single measurement followed by an arbitrary unrecorded change of phase also need not agree with the return test. We now study the raw channel for a specified weight and one specified preparation.}
+
+\pgt{08}{One state on one weight}{2 \quad FINITE REPLICATION \quad / \quad THE HYPOTHESES}
+\co Let \(q=n-1=2k+1\), \(m=k+1\), \(a=k(k+1)\). Label survivor words by their \(k\)-sets of zeros. Put \(d=\binom qk\), \(\partial(x,y)=k-|x\cap y|\). The clock perturbation of \suff{p.~10} repeated on every survivor gives the conditional density of \laststudy{pp.~5 and 10},
+\[
+ \omega(x,y)=d^{-1}\lambda^{\partial(x,y)},\quad
+ \lambda=\gamma^2,\quad
+ \gamma=\frac1{24 V_0^2}\simeq0.114817,\qquad
+ V_0=\sum_{r\ge1}\frac{1}{r(r+1)\operatorname{lcm}(1,\ldots,r)} .
+\]
+\co Take a channel \(T\) fixing every word projection and commuting with every site permutation on this one weight. The first condition makes all Kraus operators diagonal, since their images of a basis vector have to be parallel to it. The second implies
+\[
+ T(B)=M\circ B,\qquad M_{xy}=c_{\partial(x,y)},\quad
+ M\ge0,\quad c_0=1.
+\]
+\co Here \(\circ\) denotes entrywise multiplication. The coefficients are real since a permutation interchanges the two words. Positivity is the Gram condition on the diagonal Kraus entries, also sufficient by factorization. The channel is unital. With ordinary von Neumann entropy and natural logs,
+\[
+  \Delta=1-c_1,\qquad
+  \Los_q=\vN(T\omega)-\vN(\omega).
+\]
+\co These are the raw opposite-arrow deficit and the loss of relative entropy to the trace on the conditioned weight. Without position preservation the permutation average fixes \(\omega\) but need not transmit the marked arrows. Without symmetry a sign on just one site is entropy preserving with \(\Delta=4/q\).
+
+\panel{\co \textbf{The single-size conclusion.} With fixed \(0<\gamma<1\) we will bound \(\Los_q\) above and below by positive constants times \(q\Delta\), uniformly for odd \(q\ge3\). There is no assumption so far about another replica count, a choice of independent phases, or a product channel.}
+
+\co We test one conditioned density at each size against the fixed trace. Its preparation uses \(\eta^{\otimes q}\) on the marked records with no relative time shifts. It is a test of the chosen output channel. The ordinary two reference laws alone restrict to the same logical trace and cannot make this test mandatory.
+
+\pgt{09}{Triples give a finite lower bound}{2 \quad WHY TWO-STATE BLOCKS CAN MISS THE LOSS}
+\co Partition the sites into \(\lfloor q/3\rfloor\) triples and up to two singletons. Pinch by the weight of every triple and each leftover bit, calling this map \(P\). It commutes with \(T\) and preserves the pattern probabilities. Relative entropy monotonicity applied to \(\omega,P\omega\) gives
+\[
+ \Los_q\ge \vN(TP\omega)-\vN(P\omega).
+\]
+\thm This uses \hjpw{Eq.~(7)} and \(D(\rho\Vert P\rho)=\vN(P\rho)-\vN(\rho)\), by trace orthogonality of the pinching.
+
+\co Given a pattern, each mixed triple has three possible positions for the minority bit. Label them by \(\mathbb Z/3\). The conditional input is a product, with local density having diagonal \(1/3\) and other entries \(\lambda/3\). The restricted \(M\) on the \(b\) mixed triples depends only on the number of unequal coordinates. In particular it is translation invariant on \((\mathbb Z/3)^b\).
+
+\co Fourier diagonalization of this positive matrix gives a probability law of phase labels. Indeed the Fourier eigenvalues divided by \(3^b\) are nonnegative, sum to one and reconstruct the entries as averages of characters. Reflection of any one coordinate independently preserves this law. Given the set of nonzero labels their signs are therefore independent fair choices. Each coordinate is nonzero with probability \(p=2\Delta/3\), since \(c_1=1-3p/2\).
+
+\co Conditional on that set the channel averages independent phases. A nonzero label replaces \(\lambda\) by \(-\lambda/2\) at its coordinate. Define
+\[
+ J(z)=\tfrac13[(1+2z)\log(1+2z)+2(1-z)\log(1-z)],\qquad
+ G=J(\lambda)-J(-\lambda/2)>0 .
+\]
+\co This is the exact entropy gain at an active triple, positive by strict concavity for the two distinct phase rotations. A binary alphabet has only one nonzero phase. Its analogous gain can vanish. Concavity over the sets and probability \(3a/[q(q-1)]\) of a mixed triple yield
+\[
+             \boxed{\quad\Los_q\ge
+       \left\lfloor q/3\right\rfloor\frac{2a}{q(q-1)}G\,\Delta .\quad}
+\]
+
+\pgt{10}{All possible symmetric channels on the slice}{2 \quad POSITIVE MATRICES AND SPECTRAL DEGREES}
+\co Put \(A_h(x,y)=\mathbf1_{\partial(x,y)=h}\), \(v_h=\binom kh\binom{q-k}h\). These are the distance matrices and their row sums. They span the permutation-invariant matrices, since pairs of words with the same distance are related by a permutation. Write \(D_z=\sum_h z^h A_h\), so \(d\omega=D_\lambda\).
+
+\co Recall the orthogonal lifts in \laststudy{p.~26}. At level \(j\) take the kernel of the down map, then lift to \(k\) by summing over subsets. Write \(E_j\) for the resulting projection, of rank \(r_j=\binom qj-\binom q{j-1}\) with \(\binom q{-1}=0\). The eigenvalue of \(D_z\) on this space is
+\[
+ b_j(z)=(1-z)^j\sum_{l=0}^{k-j}\binom{k-j}l\binom{q-k-j}l z^l.
+\]
+\co Indeed in the incidence formula there, write \(r=k-u\) and expand \(\binom{q-k-j+r}r=\sum_l\binom{q-k-j}l\binom rl\). Sum over \(r\) by the binomial theorem. Comparing polynomial coefficients gives the eigenvalues \(P_j(h)=[z^h]b_j(z)\) of every \(A_h\).
+
+\subh{Normalize the spectral projections}
+\co Each \(E_j\) is invariant and has constant diagonal \(r_j/d\). The matrices \(M_j=(d/r_j)E_j\) form the extreme points of the invariant correlation matrices, since the invariant algebra has dimension \(k+1\) and positivity means nonnegative eigenvalues. Pairing with \(A_h\) by trace shows
+\[
+     M_j(x,y)=P_j(h)/v_h\quad(h=\partial(x,y)),\qquad
+     \delta_j=1-P_j(1)/a=\frac{j(q+1-j)}a .
+\]
+\panel{\co Thus \(M=\sum_j p_j M_j\) for a unique probability vector and \(\Delta=\sum_jp_j\delta_j\). The feasible interval is \(0\le\Delta\le 1+1/(k+1)\). Negative adjacent correlations are possible at a fixed size.}
+
+\co Write \(T_j\) for the multiplier by \(M_j\). In particular \(T_0\) is identity. The entropy gain is concave in the probabilities \(p_j\).
+
+\pgt{11}{The exact finite optimization}{2 \quad MINIMIZATION WITH A FINITE EXTENSION}
+\co Require the kernel to extend to a symmetric positive correlation matrix on the central weight of \(Q\ge q\) odd sites. Embed a word by appending equally many fixed zeros and ones. This leaves distances unchanged. Restriction from the largest slice supplies every intermediate slice consistently. This is a finite extension problem for \emph{weight kernels}. Extension to all unconditioned inputs is a stronger requirement.
+
+\co Write superscripts for size. For a degree \(j\) of the large slice define its output vector on the observed slice by
+\[
+ t_{ij}=\sum_{h=0}^k\lambda^h P_i^{(q)}(h)
+               \frac{P_j^{(Q)}(h)}{v_h^{(Q)}} .
+\]
+\co For a feasible mixture \(p\), \(t_i=\sum_j p_j t_{ij}\) are the eigenvalues of \(dT\omega\). The gain equals
+\[
+ \frac1d\sum_i r_i\{b_i(\lambda)\log b_i(\lambda)-t_i\log t_i\}.
+\]
+\panel{\co \textbf{Enumeration rule.} Keep each single degree realizing the requested \(\Delta\). For each pair \(u<v\) with \(\delta_u<\Delta<\delta_v\) put weight \((\Delta-\delta_u)/(\delta_v-\delta_u)\) on \(v\) and the rest on \(u\), using the large-slice deficits. Take the smallest gain in this list.}
+
+\co This is global minimization. On three positive entries there is a nonzero direction preserving total mass and deficit. Move to whichever endpoint has no larger gain by concavity and repeat. For the best lower coefficient valid at every deficit it suffices to minimize \(\Los_q(T_j|_q)/(q\delta_j)\) over the nonzero large-slice degrees.
+
+\subh{Numerical illustration at \(q=31\)}
+\co Minimum gains in nats and a minimizing degree or pair, using the arithmetic \(\gamma\), rounded from the finite lists, are
+\begin{center}\small
+\begin{tabular}{@{}rrlrl@{}}
+\toprule
+Deficit & \(Q=31\) & Degrees & \(Q=127\) & Degrees\\
+\midrule
+\(1/31\)&0.001126191&0, 1&0.001126201&1, 2\\
+\(1/4\)&0.007878233&2&0.007881295&8, 9\\
+\(3/4\)&0.017372504&0, 15&0.017374406&0, 63\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pgt{12}{A single-size upper bound}{2 \quad THE ENTROPY WITNESS WORKS BOTH WAYS}
+\co Use \(\sigma_i=E_i/r_i\) for the uniform state of spectral degree \(i\). For \(T_j\sigma_i=\sum_l B_j(i,l)\sigma_l\) the matrix \(B_j\) is stochastic. A product of functions on the slice of degrees at most \(i,j\) has degree at most \(i+j\). Indeed the span through degree \(i\) is spanned by inclusion indicators of sets of size at most \(i\), whose products are indicators for unions. Entries of the Schur product of two positive matrices are Gram entries of products of their coordinate functions. Thus the image has support in degrees through \(i+j\).
+
+\co Self-adjointness of \(T_j\) gives \(r_i B_j(i,l)=r_l B_j(l,i)\). Interchanging \(i,l\) in the support argument proves the bandwidth bound
+\[
+                             |l-i|\le j .
+\]
+\co Let \(I\) be the input degree with probabilities \(r_i b_i(\lambda)/d\), and \(L\) the degree after transition by \(B_j\). The log eigenvalues have bounded step size. With \(t=k-i\),
+\[
+ b_i(\lambda)=(1-\lambda)^i\int_0^{2\pi}
+  |1+\gamma\ee^{i\theta}|^{2t}(1+\gamma\cos\theta)\frac{\dd\theta}{2\pi}.
+\]
+\co Expand the powers and integrate to get p.~10. Adjacent ratios are a weighted mean of \(|1+\gamma\ee^{i\theta}|^2/(1-\lambda)\), hence
+\[
+       |\log b_i-\log b_{i+1}|\le 2\az\gamma.
+\]
+\co Relative entropy of output against input is nonnegative. Thus the gain of any mixture is at most the same mixture of \(\E[\log b_I-\log b_L]\). For each degree \(j\) this is at most \(2j\az\gamma\). Since \(j\le a\delta_j/(q+1-k)\), we obtain
+\[
+           \boxed{\quad\Los_q\le \frac{2a\az\gamma}{q+1-k}\,\Delta .\quad}
+\]
+\co Together with p.~9 this proves both directions of the single-size result. At fixed \(\gamma>0\), total loss \(o(1)\) is exactly the precision needed for this witness. The finite constants are conservative. We next find the sharp large-size interval.
+
+\pgt{13}{Two precision regimes}{2 \quad THE ASYMPTOTIC CONSTANTS}
+\co For \(0\le z<1\) set
+\[
+ h(z)=\tfrac12[(1+\sqrt z)\log(1+\sqrt z)+(1-\sqrt z)\log(1-\sqrt z)],
+\quad
+ h(z)=\sum_{l\ge1}\frac{z^l}{2l(2l-1)} .
+\]
+\co Use \(A=h(\lambda)\) and \(B=\lambda h'(\lambda)=\gamma\az(\gamma)/2\). For any sequence of the channels on p.~8 with \(\Delta_q>0\), the following bounds hold as \(q\) tends to infinity through odd integers.
+\panel{\co For every such sequence, writing \(R_q=\Los_q/(q\Delta_q)\),
+\[
+ A\ \le\ \liminf R_q\ \le\ \limsup R_q\ \le\ 2B .
+\]
+\co If \(\log^+(1/\Delta_q)=o(q)\), then \(\limsup R_q\le B\). Both upper constants and the lower one are sharp in their respective classes. No extension to larger weights is required.}
+
+\co With the original arithmetic coefficient,
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Constant & Nats & Example approaching it\\
+\midrule
+\(A\) &0.006606026& Complete dephasing\\
+\(B\) &0.006620663& First nonconstant degree\\
+\(2B\)&0.013241325& Exponentially rare dephasing\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co The small interval has \(B/A-1\simeq0.002216\). At the critical scale \(\Delta_q=\alpha/q\) with \(\alpha>0\) fixed, the minimum loss tends to \(A\alpha\), even with arbitrarily long finite extensions. The lower bound above applies and mixing complete dephasing into identity with probability \(\alpha/q\) attains it in the limit. The extra binary mixing entropy tends to zero. Each such mixture extends at that fixed probability, although the selected probability changes with \(q\).
+
+\co Pages 14--17 prove the bounds. The distinction between the two upper constants matters when dividing by a very small deficit. Linearizing entropy at the input and estimating the entropy of a mixture have different errors in that limit.
+
+\pgt{14}{Where the spectral degrees concentrate}{2 \quad A SINGLE EXTREME CHANNEL}
+\co Use \(x_i=1-\delta_i\), the normalized adjacent eigenvalue of degree \(i\). If a uniform random neighbor is chosen twice successively, the final distances \(0,1,2\) have probabilities
+\[
+        u_0=1/a,\qquad u_1=(q-2)/a,\qquad u_2=1-u_0-u_1.
+\]
+\co There is one return and \(q-2\) common neighbors for an adjacent pair, by counting the exchanges sharing one end. Thus on degree \(i\), the normalized distance-two eigenvalue \(y_i\) obeys \(x_i^2=u_0+u_1x_i+u_2y_i\), for \(q\ge5\).
+
+\co Any normalized invariant state is a mixture of the \(\sigma_i\) on p.~12. Its adjacent entry divided by its common diagonal is \(\E x_I\), similarly at distance two. Multiplication by \(M_j\) therefore gives
+\[
+ \E x_I=\lambda,\quad \E y_I=\lambda^2,\qquad
+ \E[x_L\mid I]=x_I x_j,\quad
+ \E[y_L\mid I]=y_I y_j .
+\]
+\co The two variances of \(x_I,x_L\) are \(O(1/q)\) uniformly in \(j\) by the walk identity and bounded coefficients. Also \(x_i=(1-2i/q)^2+O(1/q)\) uniformly. For any subsequence with \(\delta_j\to t>0\), necessarily \(t\le1\). Then
+\[
+        I/q\to (1-\gamma)/2,\qquad
+        L/q\to (1-\gamma\sqrt{1-t})/2
+\]
+in probability. The input assertion holds at every degree choice.
+
+\subh{Entropy from multiplicities}
+\co The entropy of a degree mixture is its classical degree entropy plus mean log rank. The former is bounded by \(\log(k+1)\). Uniformly,
+\[
+ q^{-1}\log r_l=H_2(l/q)+O(\log(q)/q),
+\]
+where \(H_2\) is binary entropy in nats. Indeed \(r_l/\binom ql=(q+1-2l)/(q+1-l)\), and the binomial probability at its mean \(l\) lies between \(1/(q+1)\) and one. Thus on this subsequence
+\[
+ \frac{\Los_q(T_j)}{q\delta_j}\longrightarrow
+         \frac{h(\lambda)-h(\lambda(1-t))}{t}\ \in[A,B] .
+\]
+\co The interval follows from convexity of \(h\). The next two pages treat the case \(t=0\), where an additive \(O(\log q)\) error could dominate the answer.
+
+\pgt{15}{Small changes of degree}{2 \quad THE DELICATE CASE \(1\le j=o(q)\)}
+\co By the bandwidth bound \(|L-I|\le j\), where \(q\delta_j\sim4j\). In the bulk \(i/q\to(1-\gamma)/2\) one has, uniformly on shrinking neighborhoods,
+\[
+ \log r_{i+1}-\log r_i\to 2\az\gamma,\quad
+ \log b_i-\log b_{i+1}\to 2\az\gamma,\quad
+ q(x_i-x_{i+1})\to4\gamma.
+\]
+\co The first follows from the binomial ratio on p.~14 and the third from \(\delta_i\). For the second use p.~12. As \(k-i\to\infty\), the weighted mean concentrates at the maximum \((1+\gamma)^2\), since the integral on any closed set away from the maximum is exponentially smaller than on a sufficiently small interval about it.
+
+\co The rank increments are \(O(\log q)\) globally, the other two are bounded. By p.~14 and Chebyshev, \(|x_I-\lambda|>q^{-1/4}\) has probability \(O(q^{-1/2})\). On its complement the entire interval between the two degrees stays in a shrinking bulk neighborhood. Telescope the three differences and take expectations. Since \(\E(x_I-x_L)=\lambda\delta_j\),
+\[
+ \E(\log r_L-\log r_I)=Bq\delta_j+o(j),\quad
+ \E(\log b_I-\log b_L)=Bq\delta_j+o(j).
+\]
+\panel{\co In particular the tangent upper bound on p.~12 already has the desired small-change slope. For a lower bound on the entropy gain we still need to control \(\Hcl(L)-\Hcl(I)\).}
+
+\co Given \(L\), the old degree has at most \(2j+1\) choices, so this difference is at least \(-\log(2j+1)\). If \(j\to\infty\) this is \(o(j)\). A fixed positive \(j\) needs a separate argument.
+
+\subh{An entropy inequality for the transition matrix}
+\co Let \(s_l=\sum_i B_j(i,l)\) be its column sums. Apply classical relative entropy monotonicity to the input degree law and the uniform law on degrees. Their images are the output law and \(s_l/(k+1)\), giving
+\[
+                \Hcl(L)-\Hcl(I)\ \ge\ -\E\log s_L .
+\]
+\co To finish, it is enough to show \(s_l\le1+o(1)\) in the bulk, since \(s_l\le 2j+1\) everywhere.
+
+\pgt{16}{The bounded-degree transition}{2 \quad COLUMN SUMS NEAR THE INPUT PEAK}
+\co Start with \(j=1\). Each row of \(B_1\) has at most the three entries \(i-1,i,i+1\). In the bulk their probabilities have limits independent of the exact sequence of indices approaching \((1-\gamma)q/2\). To check this, take moments of \(W=q(x_L-x_i)\) conditional on \(I=i\). Its possible values converge to \(4\gamma,0,-4\gamma\), all distinct. From p.~14,
+\[
+ \E W=-q\delta_1 x_i,\qquad
+ \E W^2=q^2\{u_1 x_i(x_1-1)+u_2 y_i(y_1-1)+2\delta_1 x_i^2\}.
+\]
+\co Here \(M_1(h)=1-qh/a\). This follows by summing the outer products of the functions \(\mathbf1_{r\in x}-\mathbf1_{s\in x}\) over unordered pairs \(r,s\). Their span has degree one, their sum of squares at each word is \(a\), and their normalized inner product is \(1-qh/a\). Hence \(y_1-1=-2\delta_1\). The second moment reduces to \(q^2\delta_1(2u_0+u_1x_i)\), with a finite limit. Solving the three moment equations gives the claimed limits. Consequently each fixed power \(B_1^j\) has bulk column sums tending to one, by summing its finitely many paths with the limiting translation-invariant probabilities.
+
+\subh{Pass to the pure degree \(j\)}
+\co The Schur kernel \(M_1^{\circ j}\) is the normalized sum of outer products of products of \(j\) differences as above. Terms using disjoint pairs lie in degree \(j\). Indeed they have degree at most \(j\) and are orthogonal to every inclusion indicator of degree less than \(j\), by swapping an untouched pair.
+
+\co The remaining terms have total normalized trace \(O_j(1/q)\). At a fixed word, the squared terms count \(j\) choices with replacement among \(a\) opposite pairs. Each earlier pair excludes at most \(q\) further choices for disjointness. The disjoint sum is invariant, so after normalization it gives \(M_j\). All other terms together give another positive invariant kernel.
+
+\panel{\co Thus \(B_1^j\ge(1-O_j(1/q)) B_j\) entrywise. This proves the required column upper bound, and yields \(\Los_q(T_j)/(q\delta_j)\to B\) whenever \(1\le j=o(q)\), by the bounded and divergent subsequences on p.~15.}
+
+\pgt{17}{Mixtures and exponentially rare events}{2 \quad COMPLETING THE SHARP SLOPES}
+\co By subsequences, the lower estimate \(A-o(1)\) of pp.~14--16 is uniform over all nonzero degrees. Concavity gives it for mixtures. For the unrestricted upper estimate use the tangent cost \(\E(\log b_I-\log b_L)\). Its small-degree ratio tends to \(B\). If \(\delta_j\to t>0\), the concentration on p.~14 and the log ratio on p.~12 give the limiting ratio
+\[
+    \gamma\az\gamma\,\frac{1-\sqrt{1-t}}{t}\le 2B .
+\]
+\co Indeed only \(o(q)\) steps can have \(k-i\le\sqrt q\), and elsewhere the log ratio converges uniformly. Global boundedness permits taking expectations. This proves the universal bound by linearity of the tangent cost.
+
+\subh{Remove the extra factor at the requested precision}
+\co Fix a small \(\epsilon>0\). For all sufficiently small fixed \(b>0\), degrees \(0<\delta_j<b\) have tangent ratio at most \(B+\epsilon\) for large \(q\), by the subsequence result. Group these and identity into one channel. Keep each remaining degree separate. Their total probability \(p\le\Delta/b\). Mixing adds at most \(H_2(p)+p\log(k+1)\) nats beyond the weighted gains, since all outputs are classical on the common eigenbasis. This is \(o(q\Delta)\) when \(\log^+(1/\Delta)=o(q)\), using \(H_2(p)\le p\log(\ee/p)\). Apply the pure-degree bounds to the separate terms. Let \(\epsilon\downarrow0\).
+
+\panel{\co To attain \(2B\), mix word dephasing into identity with probability \(p=\ee^{-Cq}\). Its output is \((1-p)\omega+pI/d\), with deficit \(p\). The tangent cost divided by \(qp\) tends to \(2B\) by the same concentration at \(t=1\), now with output \(I/d\) in the tangent.}
+
+\co The gap from the tangent equals the relative entropy of the mixture to \(\omega\). The matrices commute. By \(\log u\le u-1\) it is at most \(p^2/\min_i b_i\le p^2(1-\lambda)^{-k}\) by p.~10. Any \(C>-\tfrac12\log(1-\lambda)\) suffices. Thus the distinction on p.~13 is genuine.
+
+\pgt{18}{How accurate must deletion be?}{2 \quad FINITE HORIZONS AND AN EXACT THRESHOLD}
+\co Compare successive odd weights by appending a fixed zero and one. Suppose the adjacent multipliers differ by at most \(\epsilon_r\) from size \(r\) to \(r+2\). This follows, for example, from a trace-norm error at most \(\epsilon_r\) on every embedded unit matrix connecting neighboring words. That matrix has trace norm one. The assumption is on the actual channel coefficients. Consistency of the reference states alone is insufficient.
+
+\co For any odd horizon \(Q\ge q\), p.~9 gives
+\[
+ \Delta_q\le\sum_{r=q,q+2,\ldots,Q-2}\epsilon_r+
+ \frac{Q(Q-1)\Los_Q}{2\lfloor Q/3\rfloor a_Q G},
+ \qquad a_Q=(Q^2-1)/4 .
+\]
+\co In particular accumulated error \(o(1/q)\) and terminal loss \(o(Q/q)\) suffice. For a family extending indefinitely, if \(\liminf_Q\Los_Q/Q=0\), the second term can be sent to zero along a subsequence.
+
+\panel{\co A step error \(\epsilon_r=o(r^{-2})\) then forces \(\Delta_q=o(1/q)\). Exact consistency forces \(\Delta_q=0\) at every size. At the borderline \(\epsilon_r=O(r^{-2})\) the conclusion can fail, even for full unconditioned channels tested with a reference.}
+
+\co Indeed take \(T_r=(1-1/r)\id+(1/r)\mathcal D\) on the full \(r\)-bit space, where \(\mathcal D\) is word dephasing. Both components commute with deletion, preserve the two references and act on every weight. The step difference on the embedded adjacent coefficient is \(2/[r(r+2)]\). Even the diamond norm of the deletion mismatch is at most \(4/[r(r+2)]\), by the triangle inequality for channels. Yet \(\Delta_q=1/q\) and the total loss tends to \(A\) by p.~13. Loss per site tends to zero.
+
+\co If consistency is imposed only through size \(Q\), one may take the same mixture probability \(1/q\) at every level through \(Q\). This costs \(\Theta(Q/q)\) terminal loss with zero accumulated mismatch. Thus the two terms in the finite test address independent mechanisms. No extension statement in this section requires exact preparation at infinitely many sizes in a laboratory.
+
+\subh{Which normalization detects the loss?}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Entropy test & Deletion condition & Conclusion\\
+\midrule
+\(\Los_q=o(1)\) & None & \(\Delta_q=o(1/q)\)\\
+\(\liminf\Los_q/q=0\) & Exact at every step & \(\Delta_q=0\) for all \(q\)\\
+\(\liminf\Los_q/q=0\) & \(\epsilon_q=o(q^{-2})\) & \(\Delta_q=o(1/q)\)\\
+\(\liminf\Los_q/q=0\) & \(\epsilon_q=O(q^{-2})\) & \(\Delta_q=O(1/q)\) is sharp\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pgt{19}{Reusing a bounded controller}{3 \quad FIXED VISITS \quad / \quad THE CROSSING SWAP}
+\qu Can a linear schedule work when decisions can depend on the entire previous run through stored information?
+
+\co There are \(N=n-2\) active bits at fixed sites. On weight \(N/2\) complement every bit and apply a known sign \(s\). On the other used weights \(N/2\pm1\) act as identity. Use an input-independent schedule. The mobile register interacts with one site per visit by a gate conserving joint occupation. It starts and finishes clean. See \old{p.~12} and \laststudy{pp.~21--25}.
+
+\subh{Two models of reuse}
+\co We first allow an arbitrary common record of \(r\) classical bits depending on the entire input. Each internal wire current may consult it freely and make fresh adaptive queries to original bits. Later we drop this description and work directly with mutable site contents and the joint state of a small controller. These models charge different resources.
+
+\co In the first model the carrier current takes values \(0,\ldots,c\) for fixed integer \(c\ge1\). The storage currents are bits between visits to a common site. Let \(b_e\) be the worst-case query depth of a predictor for wire \(e\), given the shared record. When every vertex satisfies conservation with terminal data \(x_i\) and \(1-x_i\), summing the equations forces \(x\) to be balanced. This is true even if the recommended currents came from a false record.
+
+\panel{\co Write \(H_t=\#\{e:b_e>t\}\), \(R=r+N-\log_2\binom N{N/2}\) and \(w=\lceil\log_2(c+1)\rceil\). We obtain the simultaneous inequalities
+\[
+                 R+wH_t\ \ge\ \frac{N}{4t+1},\qquad t\ge0\ \text{integer}.
+\]
+\co The common record is charged once, independently of the number of readings. The proof uses a local description of the equations plus a random order of revealing input bits.}
+
+\co The number of currents is finite for any fixed schedule. Query budgets can be defined on valid promised inputs with their correct advice. Extend incomplete decision trees arbitrarily on missing branches, without increasing their depth. The argument uses conservation as a necessary condition and grants unrestricted computation inside each predictor.
+
+\pgt{20}{Count how often a bit is forced}{3 \quad A SELF-CONTAINED COUNTING ARGUMENT}
+\co Fix \(t\). Add the values of the \(H_t\) expensive currents to the common record. There are at most \(2^{r+w H_t}\) extended records. For a fixed record each vertex checks its equation using at most four remaining predictions of depth at most \(t\) and possibly the terminal bit at its own site. Hence every check is a decision tree of depth at most \(b=4t+1\).
+
+\co Let \(\mathcal S\) be the set of words passing every check at this record. All words in it have weight \(N/2\). For any \(x\in\mathcal S\) and any coordinate \(i\), flip that bit. At least one check then fails. Follow a rejecting path for the changed word. It must read \(i\) or it would reject \(x\) itself. It uses at most \(b\) different coordinates.
+
+\subh{Reveal a uniform solution in random order}
+\co If \(i\) is last among the different coordinates of that path, the preceding revealed bits already rule out the opposite value at \(i\). The chance of this event is at least \(1/b\). The path may depend on the solution and coordinate, and can be fixed before drawing the order.
+
+\co In any fixed order the entropy chain rule in bits charges zero to an index forced by its predecessors, and at most one otherwise, averaging over the predecessor values. Average over the random order and uniform solutions, giving
+\[
+                      \log_2|\mathcal S|\le N-N/b
+\]
+for nonempty solution sets. The argument is elementary. It uses no statistical independence among the wire predictors.
+
+\panel{\co Every balanced word passes the tests for at least one extended record. Cover the balanced slice by these solution sets. Thus
+\[
+           \binom N{N/2}\le 2^{r+wH_t}\,2^{N-N/(4t+1)}.
+\]
+\co Taking logarithms gives p.~19. The conservation equations detect all one-bit changes despite arbitrary reuse of the record.}
+
+\co This argument applies to a classical description of integer currents. A real expectation of a quantum current has no fixed-size description of this kind. We have not rounded those currents or assumed discrete outcomes for their intermediate values.
+
+\pgt{21}{The cost after sharing information}{3 \quad WHICH LOWER BOUND APPLIES TO A LIVE CONTROLLER?}
+\co Let \([z]_+=\max(z,0)\). Summing over the thresholds of p.~19 gives a finite estimate for the sum of individual query budgets,
+\[
+    \sum_e b_e=\sum_{t\ge0}H_t\ \ge\
+      \frac1w\sum_{t\ge0}\left[\frac{N}{4t+1}-R\right]_+ .
+\]
+\co For \(R<N\) the summand is decreasing, so its integral gives at least
+\[
+           \frac{N\log(N/R)-N+R}{4w}.
+\]
+\co We use a natural log in this integral. Since \(N-\log_2\binom N{N/2}\le\log_2(N+1)\), any sublinear common record forces a superlinear sum of budgets for fixed \(c\). If \(r\le N^{1-\eta}\) with fixed \(\eta>0\), this is \(\Omega_\eta(N\log N)\). When \(r=0\) the independent prediction bound in \laststudy{p.~22} is stronger. The gain here is allowing shared information.
+
+\subh{A consequence for actual deterministic schedules}
+\co Cut any chosen carrier or bit wires of a deterministic reversible program. Supply their \emph{full} classical states as the shared record at cost \(r\) bits. Unroll the remaining gates in causal order. Every uncut current is a function of its original input ancestors and the recorded states. Let \(a_e\) count distinct original sites in the uncut past of that wire. A predictor can query those \(a_e\) bits and simulate the required gates. Cut currents use zero queries.
+
+\panel{\co For every such cut,
+\[
+ \#\{e\ \text{uncut}:a_e>t\}\ \ge\
+                   w^{-1}[N/(4t+1)-R]_+ .
+\]
+\co Thus a small collection of stored values cannot isolate the rest of the computation into uniformly small input sets. This tests the actual pattern of reuse.}
+
+\co The same input can be an ancestor of many later wires after just one physical visit. In particular \(\sum a_e\) is not bounded above by the physical visit count. A linear route with extensively overlapping pasts is still possible by this argument. The following finite experiment makes no prediction or cut assumption.
+
+\pgt{22}{Eleven visits suffice at four sites}{3 \quad AN EXPLICIT CLEAN PROGRAM}
+\co For \(N=4\) allow one charge bit \(c\) and one neutral bit \(b\), both initially zero. At a visit to bit \(x\), use an arbitrary permutation on the eight triples \((c,b,x)\) preserving \(c+x\). Number a triple by \(4c+2b+x\). A gate is the list of output addresses at inputs \(0,1,\ldots,7\), in order. Use these five permutations.
+\begin{center}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+&0&1&2&3&4&5&6&7\\
+\midrule
+\(A\)&0&3&2&1&6&5&4&7\\
+\(B\)&0&4&2&6&3&5&1&7\\
+\(C\)&0&4&2&1&6&5&3&7\\
+\(D\)&0&3&2&6&1&5&4&7\\
+\(E\)&2&4&0&6&1&7&3&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co Use site indices \(1,\ldots,4\) and the fixed schedule
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Visit &1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+Site &1&2&3&4&1&3&4&1&3&4&2\\
+Gate &\(A\)&\(B\)&\(C\)&\(A\)&\(C\)&\(D\)&\(D\)&\(D\)&\(C\)&\(C\)&\(E\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co For example, on \(0011\) the successive data words, showing only changes, are \(0001,1001,1000,1100\). Between these changes the controller can still change state. Direct substitution gives the table on p.~23. Every gate is a joint occupation permutation, so it also implements a coherent unitary.
+
+\panel{\co The prescribed negative sign costs no extra visits. On the first visit to each bit apply \((-1)^x\) before its gate and supply one overall minus sign. The product on input weight \(w_0\) is \(-(-1)^{w_0}\), negative only on balance among weights \(1,2,3\). For positive sign omit these phases.}
+
+\co The controller must finish clean on the promised subspace. We do not require a clean return at the unused weights zero and four. Imposing it there would change this synthesis problem.
+
+\pgt{23}{Check every word, including the memory}{3 \quad HOW THE SCHEDULE REUSES INFORMATION}
+\co Each entry under a visit number gives the controller bits \(cb\) after that visit. Columns sample three intermediate cuts of the actual schedule. The CSV includes every visit, the data at that time, and the final phase on the promise.
+
+\begin{center}\small
+\begin{tabular}{@{}crrrrcc@{}}
+\toprule
+Input & 4 & 7 & 10 & 11 & Output & Sign\\
+\midrule
+0001 & 01 & 11 & 01 & 00 & 0001 & 1 \\
+0010 & 11 & 01 & 01 & 00 & 0010 & 1 \\
+0011 & 10 & 10 & 10 & 00 & 1100 & -1 \\
+0100 & 10 & 00 & 10 & 00 & 0100 & 1 \\
+0101 & 11 & 11 & 01 & 00 & 1010 & -1 \\
+0110 & 11 & 10 & 01 & 00 & 1001 & -1 \\
+0111 & 10 & 11 & 10 & 00 & 0111 & 1 \\
+1000 & 01 & 00 & 01 & 00 & 1000 & 1 \\
+1001 & 00 & 01 & 10 & 00 & 0110 & -1 \\
+1010 & 00 & 00 & 10 & 00 & 0101 & -1 \\
+1011 & 01 & 11 & 01 & 00 & 1011 & 1 \\
+1100 & 01 & 01 & 01 & 00 & 0011 & -1 \\
+1101 & 00 & 10 & 10 & 00 & 1101 & 1 \\
+1110 & 10 & 00 & 10 & 00 & 1110 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\co The charged wire alone does not identify the internal decision. After visit four on \(0010\) and \(0011\), the carrier charge is one and the first site is zero in both runs. The neutral bits differ. Visit five applies gate \(C\) to addresses 6 and 4 respectively. The first run deposits charge at site one and the second retains it.
+
+\panel{\co With just one classical charged bit and no neutral register, each gate either swaps occupations or leaves them in place. The entire computation acts on occupations by a fixed permutation of wires. Clean return identifies the carrier, and no site permutation complements every balanced input at \(N=4\). Thus the one extra neutral bit is also minimal.}
+
+\co The table checks all three weights on the promise. Correct bit values, the specified phases, and identical final working states also verify coherence on every superposition of these words. The history is calculated for inspection. It is never copied to a physical record in the circuit.
+
+\pgt{24}{Why ten visits cannot work in this model}{3 \quad EXHAUSTIVE FINITE COMPUTATION}
+\co Every last visit must come at or after the last first visit. Otherwise complete a balanced input with zero at an unseen site and change that zero to one. The already finished bit would require opposite final values with exactly the same past. At most one site can be visited once. Thus at least seven visits are required.
+
+\co Consecutive visits to the same site can be merged. Name sites by order of first occurrence. The reversal of any successful list also works, by running inverse gates, since the target is an involution on its promise and the working register returns clean. Keep only a lexicographically first representative under these symmetries.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Visits & 7 & 8 & 9 & 10\\
+\midrule
+Schedules checked & 5 & 30 & 162 & 684\\
+Successful & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subh{One joint truth table at each time}
+\co For each visit and pair of input and output addresses of equal occupation, introduce a Boolean entry. Require at least one output per input and at most one input per output. These constraints give a permutation on each sector. For each of the fourteen promised words, propagate the controller and the last written site bit with these same entries. Whenever an input triple and its table entry hold, require all three successor bits. Require both working bits zero and the target data at the end. This finite Boolean system is satisfiable exactly for a successful schedule.
+
+\co The full encoding with MiniSat and a reduced one with CaDiCaL both gave the counts above. In the reduction, independently rename the outgoing neutral bit at charge zero and one at every visit so that the charge-zero and charge-two \emph{joint} sectors act trivially. Absorb each change into the next gate. The last controller has charge zero and a common neutral value which may be relabeled back to zero. This leaves arbitrary permutations on the joint one-sector.
+
+\panel{\co The lower bound is a reproducible solver calculation, without a separately certified proof trace. The upper bound is the explicit table on p.~22. Eleven visits are optimal under these gate and promise assumptions. The search does not constrain arbitrary coherent rotations or a larger mobile memory.}
+
+\pgt{25}{Test the first crossing of minus one}{3 \quad A FASTER GENERAL PROGRAM}
+\co For arbitrary even \(N\) retain the prefix identity from \fifth{pp.~8--9}, also given in \laststudy{p.~25}. Let \(R_t\) match zeros to later ones in the first \(t\) letters by ordinary parenthesis matching, and replace the unmatched list \(1^j0^{r-j}\) by \(1^{r-j}0^j\) in the same positions. This is an involution since the matched intervals stay matched. With \(X_t\) a bit flip, the weight-preserving steps \(V_t=R_{t-1}X_tR_t\) telescope to give
+\[
+                   V_2\cdots V_N=X_1\cdots X_N R_N .
+\]
+\co The last reflection is identity on balance. Detect balance on the promise by one sweep for parity relative to \(N/2\). With that flag run the steps in descending order. At step \(t\) scan candidates \(i=1,\ldots,t-1\) in order on the current word. Swap \(i,t\) when every suffix of the segment before \(i\) has at least as many ones as zeros, and every prefix strictly between \(i,t\) has at least as many zeros as ones.
+
+\co This is the boundary of the unmatched list in the old prefix. The last bit zero exchanges with the last unmatched one if present. A last bit one exchanges with the first unmatched zero if present. As in BHI--05, after a nontrivial exchange the only possible reversal is at the position just passed. The guards omit the two targets, so they can be undone after each operation. Each controlled swap visits \(i,t,i\) with one empty carrier.
+
+\subh{Replace every inequality with a zero test}
+\co From \(i\) scan the left segment backwards taking \(+1\) for one and \(-1\) for zero. Scan the right segment forwards with the opposite convention. Let \(S_j\) range over the nonempty initial sums in either scan, each starting at zero.
+\panel{\co A failure occurs precisely when some \(S_j=-1\), since each walk changes by one. The whole guard is therefore the single predicate
+\[
+                    \sum_j\mathbf1_{\{S_j+1=0\}}=0 .
+\]
+\co Every integer tested for equality has absolute value at most \(N\). It suffices to distinguish zero using a short list of small moduli.}
+
+\pgt{26}{Two nested counts with bounded memory}{3 \quad EXACT ALGEBRAIC GATES}
+\co Use the least \(L\) with \(\operatorname{lcm}(1,\ldots,L)>N\). An integer of absolute value at most \(N\) is zero exactly when it vanishes modulo each \(2,\ldots,L\). Also \(L=O(\log N)\). For each prime power, the difference of the three floor terms in the prime valuation of \(\binom lr\) is zero or one. Thus every binomial coefficient in row \(l\) divides \(\operatorname{lcm}(1,\ldots,l)\). The maximum coefficient is at least \(2^l/(l+1)\).
+
+\subh{Cost of one modular predicate}
+\co The phase-grid factorization in \fifth{pp.~10--11} tests a specified residue modulo \(u\) using \(O(u)\) queries to the phase \(\exp(2\pi i z/u)\) of an integer count \(z\), with constant neutral scratch dimension. It completes a bounded trigonometric interpolant to a two-level polynomial unitary and removes one degree per projection query. Negative contributions use inverse phases. Copy the flag and undo the evaluator to cancel its phase.
+
+\co To combine the \(L-1\) tests, use the seven-state permutation program of \laststudy{p.~24}. It computes an AND of three by \([ABA^{-1},C]\) with conditional cycles \((3\,4\,7),(1\,2\,3),(4\,5\,6)\). Calls have multiplicities \(4,2,2\). Allocating levels \(h-2,h-1,h-1\) gives capacity of order \((1+\sqrt2)^h\) and call count of order \((2+2\sqrt2)^h\). Thus one conjunction takes \(O(L^\alpha)\) leaf calls for \(\alpha=1+\log2/\log(1+\sqrt2)\).
+
+\panel{\co One inner zero test takes \(O(NL^{1+\alpha})\) visits since its phase is a product of local phases. One query to the outer count computes and undoes at most \(N\) inner tests. Its own zero test multiplies this cost by \(O(L^{1+\alpha})\). There are \(\binom N2\) candidate exchanges, so total visits are
+\[
+           O(N^4 L^{2+2\alpha})=O(N^4\log^{5.573}N).
+\]}
+
+\co The controller reuses scratch space at each of the two fixed nesting depths. The AND program unrolls on one register per depth. A final parity sweep clears the flag. The bound includes cleanup and uses exact algebraic rotations. It does not price approximation by a restricted gate set.
+
+\pgt{27}{Checks and limits of the computation}{REPRODUCTION \quad / \quad WHICH CLAIMS ARE NUMERICAL?}
+\co The calculator, two data tables, tests and offline companion accompany this study. In the study directory use
+\begin{verbatim}
+python3 closure.py --q 31 --extension 127 --delta 3/4
+python3 -B check_closure.py
+python3 closure.py --search
+\end{verbatim}
+\co The first command uses the standard library. The checks require NumPy. The last command is optional and requires the \texttt{python-sat} package. It runs both schedule searches on pp.~22--24. The stored program itself and every promised trajectory are checked without this dependency.
+
+\subh{Transport and spectra}
+\co The pointer checks enumerate finite unit classes and compare character and non-character controls. They check invariance under specified finite rational labels by tracking valuations and unit changes. The uniform bound on p.~6 uses the actual irreducible inclusion. A finite classical matrix of unit classes alone does not establish it.
+
+\co The spectral checks build distance matrices, projectors and conditioned states at small sizes. They test the column-sum argument, the bandwidth restriction, entropy bounds and restrictions from larger slices. The enumeration on p.~11 uses exact rational interpolation weights and integer distance eigenvalues. The entropies in the calculator are floating-point evaluations in nats. The six entries on p.~11 were checked independently using incidence sums at 44 decimal digits. Ties can occur. The proof of reduction to two degrees does not require a numerical ordering of nearly equal gains.
+
+\subh{Controls}
+\co The tests check every four-site gate for charge conservation and invertibility. They replay the transitions and the sign rule, and compare the new prefix tests with direct inequalities through twelve active sites. The logical program passes all \(3{,}430\) promised inputs in these even lengths. The visit estimate uses the phase factorization in BHI--05. No numerical gate synthesis is assumed.
+
+\panel{\ex Independent checks would be particularly useful for the uniformity in the small-degree limit, the observable content of the pointer test and the difference between budgeted predictions and actual physical visits. A successful finite schedule need not extend to arbitrary lengths.}
+
+\co All calculations concern the measured arithmetic model. They establish neither the existence of a black-hole region nor a physical obligation to retain the transported observations.
+
+\pgt{28}{Three computations to do next}{QUESTIONS RANKED BY RELEVANCE}
+\subh{1\quad Can the geometry bound the complexity of hidden phases?}
+\qu Does an independently justified regularity of the interaction imply a uniform pointer test from a finite list?
+
+\co On the sign example of p.~5, compare the cost of the real oscillations with the calibrated Dirac commutator and the local arithmetic height of the full reversible graph. Test whether the corresponding bounds control all retained pointer unitaries in p.~6, with constants uniform in the survivor count.
+
+\ex \textbf{Expected output.} A finite observation theorem with a stated regularity bound, or a bounded-cost sequence that evades it. Failure would rule out using that notion of preparation cost as an explanation of observer closure.
+
+\subh{2\quad Does the one-state test tolerate approximate position preservation?}
+\qu Can we keep the \(o(1)\) total entropy criterion if the channel moves a small part of each word and retains only approximate permutation symmetry?
+
+\co Bound the changes in the triple pinching and the degree transitions under a measured word error. Compare the result with sparse permutations, phase rotations and the partial-flip channel in BHI--07. Separate the raw deficit from the one after recovery.
+
+\ex \textbf{Expected output.} An explicit tolerance as a function of the replica count or a counterexample at every candidate scale. A negative result would clarify which additional off-diagonal tests an approximate observer needs.
+
+\subh{3\quad Can extensive overlap be used constructively?}
+\qu Is a linear route still possible when many controller histories overlap and the cuts on p.~21 are respected?
+
+\co Compute exact minimum schedules on the next small promise, compare neutral memories, and try to compose the short circuits using occupied intermediate sites. Track which global data must be uncomputed before reusing a subroutine.
+
+\ex \textbf{Expected output.} A composable program or a stronger obstruction that counts mutable information only when newly created. A negative result for linear visits would identify a physical cost beyond current feasibility.
+
+\end{document}

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHI-08 · What must the observer retain?</title>
+<style>
+:root{--ink:#142d42;--teal:#086d66;--rust:#9b431f;--rule:#c4d5d5;--muted:#456272;--pale:#edf5f3;--paper:#fcfbf7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:22px 28px 32px}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+header span,.tag{color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+header b{font-size:13px;color:var(--rust)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.018em}
+h1{font-size:clamp(29px,5vw,45px);line-height:1.13;margin:20px 0 18px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.18;margin:4px 0 14px}
+nav{border-bottom:1px solid var(--rule);display:flex;gap:16px;margin-bottom:23px}
+button{border:0;cursor:pointer;font:inherit;font-weight:650;color:var(--muted);padding:10px 4px;background:none;border-bottom:3px solid transparent}
+button:hover{color:var(--teal)}
+button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+input,button{accent-color:var(--teal)}
+:focus-visible{outline:3px solid #bd6427;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(210px,27%) 1fr;gap:26px;align-items:start}
+form{margin:0;background:var(--pale);padding:18px 16px}
+label{display:block;font-weight:600;font-size:14px}
+label+label{margin-top:15px}
+output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;display:block;margin:10px 0 0;min-height:22px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+form p{font-size:14px;color:var(--muted);margin-top:18px}
+figure{margin:0;min-width:0;background:white;border:1px solid var(--rule);padding:8px 9px 10px}
+svg{display:block;width:100%;height:auto;font:14px system-ui;overflow:visible}
+figcaption{display:flex;flex-wrap:wrap;gap:6px 17px;color:var(--muted);font-size:13px;padding:0 4px}
+.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 14px}
+.measures div{border-top:2px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;padding-top:8px;font-weight:550;color:var(--muted);font-size:14px}
+.measures b{display:block;margin-top:4px;color:var(--ink);font:600 clamp(21px,3vw,30px)/1.15 Georgia,serif;font-variant-numeric:tabular-nums}
+p{max-width:90ch;margin:9px 0}
+strong{font-size:.91em;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:3px}
+footer{color:var(--muted);font-size:13px;margin-top:20px;border-top:1px solid var(--rule);padding-top:10px}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:14px 14px 25px}nav{font-size:14px;gap:6px;font-size:13px;justify-content:space-between}nav button{padding:8px 0}
+.grid{grid-template-columns:1fr;gap:12px}form{padding:13px 14px}input[type=range]{margin-top:4px}label+label{margin-top:10px}
+form p{margin:10px 0 0}.measures{gap:8px}.measures div{font-size:12px}.measures b{font-size:clamp(15px,4.65vw,22px)}
+header span{font-size:10px}h1{margin:15px 0 13px}svg{font-size:18px}p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Adelic ATG &nbsp; / &nbsp; Black hole information</span><b>BHI-08</b></header>
+<h1>What must the observer retain?</h1>
+
+
+<nav aria-label="Four calculations">
+<button type="button" data-mode="noise" aria-pressed="true">Pointer</button>
+<button type="button" data-mode="finite" aria-pressed="false">Entropy</button>
+<button type="button" data-mode="step" aria-pressed="false">Deletion</button>
+<button type="button" data-mode="route" aria-pressed="false">Controller</button>
+</nav>
+<noscript>Computation · This experiment requires JavaScript.</noscript>
+<div class="tag">Question</div>
+<h2 id="title">What can a pointer hide?</h2>
+<div class="grid">
+<form id="noise">
+<label>Negative signs <output id="oa"></output><input type="range" min="0" max="4" value="1" id="a"></label>
+<label>Odd multiplier <output id="or"></output><input type="range" min="1" max="7" value="3" step="2" id="r"></label>
+<p><strong>Computation</strong> · Give the first few 2-adic unit classes in the order 1, 3, 5, 7 a minus sign. The pointer averages these four equally likely classes modulo eight. Change the multiplier to test a transported arrow.</p>
+</form>
+<form id="finite" hidden>
+<label>Survivors q <output id="oq"></output><input type="range" min="0" max="2" value="2" id="q"></label>
+<label>Deficit Δ <output id="oi"></output><input type="range" min="0" max="40" value="30" id="i"></label>
+<p><strong>Computation</strong> · Minimize conditional entropy gain on one weight. Require a symmetric extension to Q sites and compare with the minimum at Q = q. The graph displays the extra loss in millionths of a nat.</p>
+</form>
+<form id="step" hidden>
+<label>Survivors q <output id="on"></output><input type="range" min="3" max="255" step="2" value="31" id="n"></label>
+<label>Exponent a <output id="opower"></output><input type="range" min="5" max="15" value="10" id="power"></label>
+<p><strong>Computation</strong> · Fully dephase the word with probability Δ = q<sup>−a</sup>. Keep it intact otherwise. Compare the adjacent sizes q and q + 2 by fixing a pair of opposite bits.</p>
+</form>
+<form id="route" hidden>
+<label>Input word <output id="ow"></output><input type="range" min="1" max="14" value="5" id="w"></label>
+<label>Visit <output id="ov"></output><input type="range" min="1" max="11" value="5" id="v"></label>
+<p><strong>Computation</strong> · Start both memory bits at zero. Each gate visits one site and preserves its combined occupation with the charged bit. Follow all fourteen words with one, two or three occupied sites.</p>
+</form>
+<figure>
+<svg viewBox="0 0 640 280" role="img" id="chart" aria-label="Finite test"></svg>
+<figcaption id="key"></figcaption>
+</figure>
+</div>
+<div class="measures" aria-live="polite" id="values"></div>
+<p id="result"></p>
+<p id="scope"></p>
+<footer>Computation · Offline companion to BHI-08. The links use files in the same folder. <a href="bhi-08.pdf">Study with references</a> · <a href="closure.py">Python</a> · <a href="bounds.csv">Data</a> · <a href="histories.csv">Trajectories</a></footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id), val = id => +el(id).value;
+const ink="#142d42", teal="#086d66", rust="#9b431f", slate="#597285";
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+function draw(lines,xMin,xMax,high,focus,label,ylabel,marks=false,low=0){
+ const x=t=>62+550*(t-xMin)/(xMax-xMin), y=t=>224-181*(t-low)/(high-low);
+ const txt=(x,y,t,anchor="middle")=>'<text x="'+x+'" y="'+y+'" fill="'+ink+'" text-anchor="'+anchor+'">'+t+'</text>';
+ const line=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'"/>';
+ let svg=txt(62,23,ylabel,"start");
+ for(let i=0;i<=4;++i) svg+=line(62,y((low+i*(high-low)/4)),612,y((low+i*(high-low)/4)),"#c4d5d5")+txt(52,y((low+i*(high-low)/4))+5,+((low+i*(high-low)/4)).toFixed(3),"end");
+ const ticks={noise:[1,3,5,7],finite:[0,25,50,75,100],step:[3,63,127,191,255],route:[1,3,5,7,9,11]}[mode];
+ for (let t of ticks) svg+=txt(x(t),247,t);
+ svg+=txt(337,274,label)+line(x(focus),37,x(focus),225,"#87989a");
+ for (const [name,color,pts,dash] of lines){
+    svg+='<polyline points="'+pts.map(([a,b])=>x(a)+','+y(b)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" stroke-dasharray="'+(dash||'none')+'"/>';
+    if(marks) for (const [a,b] of pts) svg+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="3.8" fill="'+color+'"/>';
+ }
+ el("chart").innerHTML=svg;
+ el("chart").setAttribute("aria-label",ylabel+" by "+label+". "+lines.map(s=>s[0]).join(", ")+". Values at selection follow.");
+ el("key").innerHTML=lines.map(([name,color,points,dash])=>'<span style="color:'+color+'"><b>'+(dash?"┄ ":"━ ")+'</b>'+name+'</span>').join("");
+}
+function show(title,measures,answer,scope){
+ el("title").textContent=title;
+ el("values").innerHTML=measures.map(([label,v],i)=>'<div>'+label+'<b id="v'+i+'">'+number(v)+'</b></div>').join("");
+ el("result").innerHTML="<strong>Computation</strong> · "+answer;
+ el("scope").innerHTML="<strong>Computation</strong> · "+scope;
+}
+let mode="noise";
+function number(x){
+ return x!==0 && Math.abs(x)<0.0001 ? x.toExponential(3) : +x.toFixed(6);
+}
+function curves(xs,f,names){
+ const a=xs.map(f);
+ return names.map((name,j)=>[name,[teal,rust,ink][j],xs.map((v,i)=>[v,a[i][j]]),["","9 4","2 4"][j]]);
+}
+// From closure.minimum at deficits 0/40 through 40/40. Columns use Q = q, 2q+1, 127.
+const gains=[
+ [
+  [0,0,0],
+  [0.000049900879525,0.000049900879525,0.000049900879525],
+  [0.000098574946004,0.000098574946004,0.000098575475137],
+  [0.00014602044963,0.00014602044963,0.000146021970291],
+  [0.000192235627194,0.000192235627194,0.000192238538811],
+  [0.000237218701963,0.000237218701963,0.000237223345095],
+  [0.000280967883558,0.000280967883558,0.000280974599319],
+  [0.000323481367826,0.000323481367826,0.000323490414911],
+  [0.000364757336715,0.000364757336715,0.000364768885869],
+  [0.000404793958146,0.000404793958146,0.000404808143542],
+  [0.000443589385881,0.000443589385881,0.000443606310462],
+  [0.000481141759393,0.000481143195112,0.000481161500476],
+  [0.000517449203727,0.000517455363626,0.000517471818878],
+  [0.00055250982937,0.000552520291042,0.000552535362523],
+  [0.000586321732108,0.000586336133381,0.000586350219931],
+  [0.000618882992888,0.000618901032357,0.000618914471375],
+  [0.000650191677673,0.000650213115246,0.000650226188965],
+  [0.000680245837303,0.000680270494743,0.000680283436709],
+  [0.000709043507343,0.000709071268832,0.000709084270572],
+  [0.000736582707937,0.000736613520641,0.000736626738511],
+  [0.000762861443657,0.000762895318303,0.000762908880509],
+  [0.000787877703348,0.000787917103707,0.000787928728584],
+  [0.000811629459976,0.000811674241822,0.000811684306793],
+  [0.000834114670468,0.000834164808436,0.000834173631213],
+  [0.000855340082707,0.000855386864238,0.000855394713737],
+  [0.000875298670884,0.000875338454672,0.000875345561798],
+  [0.000893983999827,0.000894017609793,0.00089402415303],
+  [0.000911394153428,0.000911419932446,0.000911427589736],
+  [0.000927525615831,0.000927545983375,0.000927554315749],
+  [0.00094237230011,0.000942394131456,0.00094240304794],
+  [0.000955939176674,0.00095596233801,0.000955971734462],
+  [0.000968224210434,0.000968248548154,0.00096825830714],
+  [0.000979225350126,0.00097925069064,0.000979260681304],
+  [0.00098894052815,0.000988966677691,0.000988976755627],
+  [0.000997367660406,0.000997394404835,0.00099740441195],
+  [0.001004504646127,0.001004531750734,0.001004541515116],
+  [0.001010349367714,0.001010376577013,0.001010385912796],
+  [0.001014899690559,0.001014926728087,0.001014935435305],
+  [0.001018153462876,0.001018180030979,0.001018187895434],
+  [0.001020108515524,0.001020134295148,0.001020141088257],
+  [0.001020762661824,0.001020787312297,0.001020792790953]
+ ],
+ [
+  [0,0,0],
+  [0.000222245375948,0.000222245375948,0.000222245375948],
+  [0.000439246624456,0.000439246624456,0.000439261188486],
+  [0.000650987139643,0.000650987139643,0.000651029155969],
+  [0.000857450031193,0.000857450031193,0.00085753079296],
+  [0.001058618118027,0.001058618118027,0.00105874741404],
+  [0.001254473921744,0.001254535121674,0.00125466167606],
+  [0.001444999659816,0.001445128401,0.001445253605472],
+  [0.001630177238538,0.001630367684177,0.001630502727026],
+  [0.001809988245703,0.001810235206654,0.001810389663469],
+  [0.001984413943006,0.001984712893384,0.001984894847858],
+  [0.002153476224384,0.002153835542647,0.002153998526043],
+  [0.00231720927117,0.002317525882287,0.00231768075889],
+  [0.002475487743385,0.002475765485289,0.002475921424226],
+  [0.002628293128878,0.002628535598876,0.002628700218507],
+  [0.002775606587759,0.00277583659783,0.002775996658185],
+  [0.002917408944609,0.002917645585556,0.002917790080779],
+  [0.003053680680375,0.003053922669823,0.003054059645627],
+  [0.003184401923953,0.003184648331026,0.003184784334303],
+  [0.003309552443443,0.003309811769002,0.00330994295069],
+  [0.003429111637042,0.003429399277383,0.003429514120679],
+  [0.003543129766147,0.003543371292411,0.003543476291479],
+  [0.003651506351775,0.003651707428761,0.003651807730519],
+  [0.003754221135091,0.003754395875912,0.003754486523903],
+  [0.003851253487669,0.003851413269003,0.003851490689779],
+  [0.00394258240219,0.003942728852946,0.003942798171598],
+  [0.004028186482763,0.004028321265812,0.004028386067004],
+  [0.004107970667446,0.004108125441534,0.004108204803303],
+  [0.004181989571802,0.004182158571285,0.004182245465389],
+  [0.004250232883177,0.004250414612993,0.004250507950676],
+  [0.00431267759332,0.004312870295133,0.004312968809745],
+  [0.004369300254251,0.00436950189853,0.004369604140099],
+  [0.004420076966023,0.004420285243724,0.004420389573259],
+  [0.004464983363932,0.004465195677771,0.004465300261279],
+  [0.004503994605152,0.004504208060431,0.004504310862624],
+  [0.004537085354748,0.004537296749711,0.004537395527387],
+  [0.004564229771037,0.004564435586718,0.00456452788179],
+  [0.004585401490243,0.004585597879776,0.004585681011924],
+  [0.004600573610411,0.004600756387761,0.004600827446682],
+  [0.00460971867452,0.004609883302588,0.004609939139811],
+  [0.004612808652747,0.004612950230809,0.004612987451044]
+ ],
+ [
+  [0,0,0],
+  [0.000875598785584,0.000875598785584,0.000875598785584],
+  [0.001731877410489,0.001731877410489,0.001732110882127],
+  [0.002568730873581,0.002569019454913,0.002569408171614],
+  [0.003386050689541,0.003386931951986,0.003387359942764],
+  [0.004183724747742,0.004185153860556,0.004185832921236],
+  [0.004962640594,0.004964110140605,0.004964716569122],
+  [0.005721791339326,0.005723104614236,0.005723858187812],
+  [0.006460853413633,0.006462316219206,0.006463097049977],
+  [0.007179708211484,0.007181476845873,0.007182290966092],
+  [0.007878233078314,0.007880413074182,0.007881295238386],
+  [0.008557202021322,0.008559122275324,0.008559962676419],
+  [0.009215502786335,0.009217222989907,0.009218143609449],
+  [0.009853008923454,0.009854851332643,0.009855685895355],
+  [0.010469589594896,0.010471538221716,0.010472434925858],
+  [0.011065448198781,0.011067433661401,0.01106823362772],
+  [0.01164039045175,0.011642094745,0.011642922459589],
+  [0.012193922124655,0.012195598396944,0.012196339404068],
+  [0.012725902539835,0.012727569819922,0.012728319954568],
+  [0.013236348513876,0.013238034182484,0.013238697096415],
+  [0.013725230215978,0.01372664426255,0.013727301281625],
+  [0.014192052720511,0.01419338887333,0.0141939603967],
+  [0.014636663532328,0.014637960758782,0.014638499722683],
+  [0.015059069760174,0.015060268864222,0.01506074188664],
+  [0.015459069773135,0.015460087395138,0.015460508946745],
+  [0.015836323570511,0.015837237955797,0.01583762232788],
+  [0.016190664428918,0.01619156408137,0.016191888336347],
+  [0.016521112412755,0.016522168024213,0.016522612552787],
+  [0.016828201230864,0.016829364000407,0.016829854429087],
+  [0.017112063114641,0.017113321133692,0.017113851480692],
+  [0.017372504358543,0.017373843200431,0.017374406264542],
+  [0.017609323565982,0.017610726114311,0.017611313390525],
+  [0.017822311185347,0.017823757443395,0.017824359029046],
+  [0.018011249000068,0.018012715878305,0.018013320368258],
+  [0.018175909566149,0.018177370644377,0.018177965013472],
+  [0.018316055589351,0.018317480849204,0.018318050319771],
+  [0.01843143923256,0.018432794755128,0.018433322646859],
+  [0.01852180134183,0.018523048963878,0.018523516522668],
+  [0.018586870576903,0.018587967497457,0.018588353698908],
+  [0.018626362428496,0.018627260755248,0.018627542077281],
+  [0.018639978099909,0.018640624321721,0.018640774478962]
+ ]
+];
+const gates={A:"03216547",B:"04263517",C:"04216537",D:"03261547",E:"24061735"};
+const program="ABCACDDDCCE", route=[0,1,2,3,0,2,3,0,2,3,1];
+function history(word){
+ const data=Array.from(word,Number);
+ let c=0,b=0,phase=-1;
+ return route.map((site,i)=>{
+   if(route.indexOf(site)===i)phase*=1-2*data[site];
+   const t=+gates[program[i]][4*c+2*b+data[site]];
+   c=t>>2;b=(t>>1)&1;data[site]=t&1;
+   return {c,b,phase,data:data.join("")};
+ });
+}
+function update(){
+ if(mode==="noise"){
+   const a=val("a"),r=val("r"),m=1-a/2,U=[1,3,5,7];
+   el("oa").textContent=a+" of 4";el("or").textContent=r;
+   const sign=z=>z%8<2*a?-1:1;
+   const arrow=t=>U.reduce((s,z)=>s+sign(z)*sign(z*t),0)/4;
+   draw(curves(U,t=>[arrow(t),m*m],["Transported pointer coefficient","Retained data correlation"]),1,7,1,r,"Odd multiplier modulo eight","Coefficient after averaging",true,-1);
+   show("What can a pointer hide?",[["Mean sign",m],["Data deficit Δ",1-m*m],["Pointer coefficient",arrow(r)]],
+     "The original arrows survive averaging. After the interaction the data retain "+number(100*m*m)+"% of their opposite-arrow signal. "+(Math.abs(arrow(r))===1?"This pointer test passes because the phase ratio is constant.":"This pointer test detects leakage because the phase ratio varies."),
+     "The two-sign choice is a character up to an overall sign. It passes every pointer test here and erases the data coherence. The positive result on page 3 also requires injectivity on the data.");
+ }else if(mode==="finite"){
+   const j=val("q"),q=[7,15,31][j],i=val("i"),g=gains[j],row=g[i];
+   el("oq").textContent=q;el("oi").textContent=2.5*i+"%";
+   const extra=x=>[1,2].map(l=>1e6*(g[x/2.5][l]-g[x/2.5][0]));
+   const xs=seq(41,l=>2.5*l);
+   draw(curves(xs,extra,["Q = "+(2*q+1),"Q = 127"]),0,100,[0.064,0.56,3.2][j],2.5*i,"Opposite-arrow deficit (%)","Extra loss (millionths of a nat)");
+   show("How much does finite extension cost?",[["Minimum at Q = "+q+" (milli­nats)",1000*row[0]],["At Q = 127 (milli­nats)",1000*row[2]],["Difference (µnats)",extra(2.5*i)[1]]],
+     "With "+q+" survivors and a deficit of "+2.5*i+"%, extension to 127 sites increases the minimum by "+number(extra(2.5*i)[1])+" millionths of a nat. The first two readings use thousandths of a nat.",
+     "Each point uses the finite optimization on page 11. The channel fixes every word projection and respects permutations. Extension here fixes extra opposite bits in a larger weight. Lines connect sampled deficits.");
+ }else if(mode==="step"){
+   const n=val("n"),a=val("power")/10,d=n**(-a);
+   el("on").textContent=n;el("opower").textContent=a.toFixed(1);
+   draw(curves(seq(127,j=>2*j+3),q=>[q**(1-a),1],["Scaled deficit qΔ","Reference at a = 1"]),3,255,Math.max(1.2,1.06*255**(1-a)),n,"Survivors q","Scaled deficit");
+   show("When does consistency across sizes suffice?",[["Deficit Δ",d],["Scaled deficit qΔ",n*d],["Drift × q²",n*n*Math.abs(d-(n+2)**(-a))]],
+     a===1?"At the boundary the scaled drift tends to two. The scaled deficit stays at one, so total conditional loss need not vanish.":a>1?"Both scaled quantities tend to zero. Total conditional loss vanishes on this family.":"Both scaled quantities grow. The entropy loss per survivor vanishes even as total loss grows.",
+     "For this example the drift equals the change in dephasing probability. Page 18 studies the general implication when the lower limit of the loss per survivor is zero.");
+ }else{
+   const word=val("w").toString(2).padStart(4,"0"),v=val("v"),h=history(word),now=h[v-1],end=h[10];
+   el("ow").textContent=word;el("ov").textContent=v+" of 11";
+   draw(curves(seq(11,j=>j+1),i=>[h[i-1].c,h[i-1].b],["Charged bit","Neutral bit"]),1,11,1,v,"Visit in the fixed schedule","Memory after the visit",true);
+   const signed=r=>(r.phase===1?"+":"−")+r.data;
+   show("How does the memory return to zero?",[["Site visited",route[v-1]+1],["Charged bit",now.c],["Neutral bit",now.b]],
+     "At visit "+v+", gate "+program[v-1]+" leaves the signed word <b>"+signed(now)+"</b>. The final output is <b>"+signed(end)+"</b> with memory "+end.c+end.b+". A sign is applied on each first visit, including a common initial minus sign.",
+     "Only weight two receives a complement and a final minus sign. The schedule is clean on the promised words. The two excluded words are outside this guarantee. Pages 22–24 give the gates and the finite search.");
+ }
+}
+function select(next){
+ mode=next;
+ for (let btn of document.querySelectorAll("button[data-mode]")){
+   const active=mode===btn.dataset.mode;
+   btn.setAttribute("aria-pressed",String(active));
+   el(btn.dataset.mode).hidden=!active;
+ }
+ update();
+}
+for(let btn of document.querySelectorAll("button[data-mode]")) btn.addEventListener("click",()=>select(btn.dataset.mode));
+for(let field of document.querySelectorAll("input")) field.addEventListener("input",update);
+select("noise");
+</script>
+</body>
+</html>
