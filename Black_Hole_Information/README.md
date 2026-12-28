@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-07 · Which arrows must survive?
+
+[Study](sufficiency/bhi-07.pdf) · [Guide and reproduction](sufficiency/README.md) · [Offline experiments](sufficiency/sufficiency.html) · [Correlations and losses](sufficiency/bounds.csv) · [Controller counts](sufficiency/controls.csv)
+
+**Computation** · A reversible arithmetic interaction can lose three quarters of the opposite-arrow correlation when the pointer is averaged, even though the expectation fixes all original arrows. Pages 10–12 and 26–27 show that a single transported product preparation with vanishing entropy loss per survivor forces exact preservation on every weight under consistency and permutation symmetry.
+
+**Computation** · Independent finite local measurements force parity in the limit of uniformly good one-loss recovery. A quadratic cost for predicting separate currents leaves a linear autonomous controller open. A seven-state permutation program improves the general upper bound.
+
 ## BHI-06 · Who protects the reference?
 
 [Study](reference/bhi-06.pdf) · [Guide and reproduction](reference/README.md) · [Offline experiments](reference/reference.html) · [Prices and fidelities](reference/bounds.csv) · [Transfer counts](reference/transfers.csv)

@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-07 · Which arrows must survive?](Black_Hole_Information/sufficiency/bhi-07.pdf) computes what an arithmetic pointer can erase and when one repeated experiment forces exact transmission. It also proves a stability result for independent measurements and bounds the cost of reversible controls.
+
+[Explore the entropy and control calculations](Black_Hole_Information/sufficiency/sufficiency.html) · [Read the guide and reproduce the checks](Black_Hole_Information/sufficiency/README.md)
+
 **Computation** · [BHI-06 · Who protects the reference?](Black_Hole_Information/reference/bhi-06.pdf) derives a quantitative entanglement test from paired doubling arrows. It gives a counterexample to selection by arithmetic comparison and prices the coherence lost in a cheaper update.
 
 [Explore reference fidelity, marginal errors, charge and price](Black_Hole_Information/reference/reference.html) · [Read the guide and reproduce the calculations](Black_Hole_Information/reference/README.md)
