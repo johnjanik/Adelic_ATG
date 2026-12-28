@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-06 · Who protects the reference?
+
+[Study](reference/bhi-06.pdf) · [Guide and reproduction](reference/README.md) · [Offline experiments](reference/reference.html) · [Prices and fidelities](reference/bounds.csv) · [Transfer counts](reference/transfers.csv)
+
+**Computation** · Even with an untouched reference and a retained sign, mutual arithmetic comparison allows the optimal entanglement fidelity after a loss to fall from one to nearly zero. Pages 25–26 derive a test from paired doubling arrows and identify the necessary precision for a uniform guarantee.
+
+**Computation** · The three follow-ups bound errors in approximate proper marginals, distinguish charge routing from coherent control and separate the price of producing a posterior from that of preserving an incoming purification.
+
 ## BHI-05 · When does recovery force parity?
 
 [Study](selection/bhi-05.pdf) · [Guide and reproduction](selection/README.md) · [Offline experiments](selection/selection.html) · [Bounds](selection/bounds.csv) · [Kraus entries](selection/kraus.csv)

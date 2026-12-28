@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-06 · Who protects the reference?](Black_Hole_Information/reference/bhi-06.pdf) derives a quantitative entanglement test from paired doubling arrows. It gives a counterexample to selection by arithmetic comparison and prices the coherence lost in a cheaper update.
+
+[Explore reference fidelity, marginal errors, charge and price](Black_Hole_Information/reference/reference.html) · [Read the guide and reproduce the calculations](Black_Hole_Information/reference/README.md)
+
 **Computation** · [BHI-05 · When does recovery force parity?](Black_Hole_Information/selection/bhi-05.pdf) separates protection of a growing factor from recovery of the entire conditional algebra. It bounds the probability of a wrong parity report using one-loss entanglement fidelity and improves the length, transport and instrument estimates.
 
 [Explore recovery and retention](Black_Hole_Information/selection/selection.html) · [Read the results and reproduce the calculations](Black_Hole_Information/selection/README.md)
