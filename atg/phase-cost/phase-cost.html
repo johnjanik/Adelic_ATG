@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who retains the cost of a position phase? · Adelic ATG 53</title>
+<style>
+:root{--ink:#142d42;--muted:#476270;--line:#c9d9d9;--paper:#f8faf8;--teal:#066860;--rust:#a74420;--mint:#e7f4f1;--peach:#fff0e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:0 auto;padding:32px 0}
+header{border-top:3px solid var(--teal);padding:16px 0 4px}
+.over,.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+.over{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1,h2{font:normal clamp(2rem,4.4vw,3.3rem)/1.1 Georgia,serif;letter-spacing:-.028em}
+h1{margin:.8rem 0 .5rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:.3rem 0 .65rem}
+p{max-width:78ch}.intro{color:var(--muted);font-size:1.03rem}
+nav,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{margin:14px 0 20px;border-bottom:1px solid var(--line);gap:18px}
+button,select,input{color:inherit;font:inherit;border:1px solid #9db7b9;border-radius:6px;background:#fff;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.9rem;font-weight:650}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:10px 2px;font-size:1rem}
+button[aria-pressed=true],button:hover{color:var(--teal);background:var(--mint)}
+nav button[aria-pressed=true]{border-color:var(--teal);background:none}
+input,select{padding:8px 10px;width:100%;margin:5px 0;font-size:1rem;font-weight:500}
+input[type=range]{padding:0;height:1.6rem;accent-color:var(--teal);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e08543;outline-offset:3px}
+label{display:block;font-size:.91rem;font-weight:690;margin:.8rem 0 0}
+label output{float:right;font-size:1rem;color:var(--teal)}
+small,.note{display:block;font-size:.87rem;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(280px, .95fr) minmax(0,1.8fr);gap:16px}
+.controls{margin:10px 0}.controls button{font-size:.81rem;padding:6px 10px}
+.tag{color:var(--rust)}.readout{margin:.6rem 0;line-height:1.3;font:normal 1.4rem Georgia,serif}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0;gap:8px;padding:12px 0}
+.values div{min-width:0}.values b{display:block;font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:650;overflow-wrap:anywhere}
+.values small{font-size:.81rem}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;overflow:visible}
+.formula{background:var(--mint);border-radius:6px;padding:13px;margin-top:15px;color:var(--teal);font-size:.93rem;overflow-wrap:anywhere}
+.x,.green{color:var(--teal)}.y,.red{color:var(--rust)}
+.strip{margin:14px 0 0;padding:14px 18px;border-left:3px solid var(--teal);background:var(--mint);font-size:.94rem}
+.strip p{max-width:none;margin:0}.hint{font-size:.86rem;margin:12px 0 0;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:5px 18px;justify-content:space-between;color:var(--muted);font-size:.8rem;padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ main{padding:16px 0;width:93%}.grid{grid-template-columns:100%;gap:12px}.panel{padding:16px}
+ nav{justify-content:space-between;gap:6px}nav button{font-size:.88rem}
+ .over,.tag{font-size:.68rem}label{margin-top:10px}.values small{font-size:.75rem}
+ .intro{font-size:.95rem}.formula{margin-top:10px}}
+@media(max-width:430px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}.panel{padding:14px}nav button{font-size:.79rem}nav{gap:2px}}
+aside{align-self:start}p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.86rem}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px;border-radius:50%}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.values{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:.72rem}#chart{margin-top:1rem}
+h1{font-size:clamp(2rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+h3{font-size:1.1rem}
+.panel{padding:20px}
+nav button{font-size:.94rem}
+.controls button{font-size:.8rem}
+.wrap{overflow-wrap:anywhere}
+.stat{font-size:1.16rem;font-family:Georgia,serif;color:var(--teal)}
+.vis{display:grid;gap:6px}
+#chart text{fill:var(--muted);font-size:13px}
+#chart{margin:8px 0 0}
+#key{margin-top:.7rem}
+#finding{min-height:3.3em}
+#finding p+p{margin-top:.8em}
+@media(max-width:500px){
+ nav button{font-size:.8rem;padding:8px 0}
+ nav{gap:7px;justify-content:space-between}
+ .values{grid-template-columns:1fr 1fr}
+ .panel{padding:13px}.legend{font-size:.76rem}
+ #chart text{font-size:16px}
+ .tag,.over{letter-spacing:.07em}
+}
+@media(max-width:500px){.values{grid-template-columns:1fr 1fr}.values div:last-child{grid-column:1/-1}}
+@media(max-width:345px){nav button{font-size:.76rem}}
+label output{padding-left:.2em}
+select{font-size:.91rem}
+.outputline{display:flex;justify-content:space-between;gap:.6em}
+.fig{font-variant-numeric:tabular-nums;font-weight:bold}
+@media(max-width:390px){nav button{font-size:.75rem}nav{gap:3px}}
+.formula{font-size:.89rem}.controls{gap:6px}
+input[type="range"]{margin-bottom:0}
+@media(max-width:500px){#chart text{font-size:16px}}
+.formula{font-size:.91rem}.legend span:before{background:var(--swatch,currentColor)}
+#key span{color:var(--ink)}#key{gap:4px 13px}
+@media(max-width:520px){nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}nav button{text-align:left}}
+
+.formula{line-height:1.47}
+.values b{font-size:clamp(1rem,1.64vw,1.29rem)}
+#chart{max-height:355px}
+#chart text {font-size:14px}
+#finding{font-size:.94rem}
+#chart text.unit{font-size:14px;font-weight:650;fill:#142d42}
+@media(max-width:600px){.values b{font-size:1.04rem} #chart text{font-size:17px}}
+.viewtext{margin-top:.75em}
+#chart{display:block}.vis{min-width:0}.formula b{font-weight:650}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="over"><span>Adelic ATG &nbsp; / &nbsp; Note 53</span><span>Relative entropy &nbsp; · &nbsp; Adèle classes</span></div>
+<h1>Who retains the cost of a position phase?</h1>
+<p class="intro">Apply the same position sign to four arithmetic inputs. A reversible interaction preserves the distinction between the two preparations. How much can you still see after forgetting the pointer?</p>
+</header>
+<nav aria-label="Experiment">
+<button id="edge" aria-pressed="true">Phase cost</button>
+<button id="depth" aria-pressed="false">Depth cut</button>
+<button id="weak" aria-pressed="false">Weak input</button>
+<button id="reuse" aria-pressed="false">Shared sign</button>
+</nav>
+<div class="grid">
+<aside class="panel">
+<section id="edgeControls">
+<div class="tag">01 &nbsp; / &nbsp; Opposite signs</div>
+<h2>Forget the pointer</h2>
+<p class="note">Two arithmetic positions are connected by a moving term. The phase reverses its sign. Averaging over the pointer retains a fraction <i>g</i> of its amplitude.</p>
+<label for="strength">Block amplitude <i>u</i></label>
+<select id="strength"><option value="0.00017378971279">Mark 2 at full strength</option><option value="0.0625">1/16</option><option value="0.125">1/8</option><option selected value="0.25">1/4</option></select>
+<label for="mean">Retained fraction <i>g</i> <output id="meanVal" for="mean"></output></label>
+<input id="mean" type="range" min="0" max="100" value="0">
+<div class="controls"><button data-mean="0">Fair sign</button><button data-mean="50">Half</button><button data-mean="100">Common sign</button></div>
+<div class="formula">Joint cost <b>C(u) = 2u atanh(u)</b><br>Reduced cost <b>C(gu)</b><br><span id="edgeInfo"></span></div>
+</section>
+<section id="depthControls" hidden>
+<div class="tag">02 &nbsp; / &nbsp; Section volumes</div>
+<h2>Move the depth cut</h2>
+<p class="note">Change the sign below a chosen depth in the first shell. Repeat this rule on each arm. Compare the endpoints of the selected rational step.</p>
+<label for="mark">Rational step <i>q</i></label>
+<select id="mark"><option value="2">2</option><option value="3/2">3/2</option><option value="5/3">5/3</option><option value="101/100">101/100</option></select>
+<label for="cut">Cut as a fraction of log 2 <output id="cutVal" for="cut"></output></label>
+<input id="cut" type="range" min="0" max="100" value="50">
+<div class="controls"><button data-cut="0">Off</button><button data-cut="50">Midpoint</button><button data-cut="100">Full shell</button></div>
+<div class="formula">One record changes sign if exactly one of its arms does. The four-arm sign changes if the two records disagree.<p class="viewtext" id="depthInfo"></p></div>
+</section>
+<section id="weakControls" hidden>
+<div class="tag">03 &nbsp; / &nbsp; Independent mixing</div>
+<h2>Weaken each input</h2>
+<p class="note">Each of four copies contributes a factor θ to the stationary signal. In this two-level illustration the full amplitude is 1/16. The pointer carries a fair sign.</p>
+<label for="theta">Mixture strength θ <output id="thetaVal" for="theta"></output></label>
+<input id="theta" type="range" min="1" max="100" value="50">
+<div class="controls"><button data-theta="10">10%</button><button data-theta="50">Half</button><button data-theta="100">Full</button></div>
+<div class="formula">Amplitude <b>u = θ⁴ / 16</b><br>Lost cost <b>K = 2u atanh(u)</b><p class="viewtext">The two lines show the exact cost and its leading term 2u². They almost coincide at this scale.</p></div>
+</section>
+<section id="reuseControls" hidden>
+<div class="tag">04 &nbsp; / &nbsp; Unchanged trials</div>
+<h2>Reuse one hidden sign</h2>
+<p class="note">The same sign acts on every prepared block. Phase only the selected trials. The others carry information about the sign. Here <i>u</i> = 1/4 throughout.</p>
+<label for="count">Number of trials <i>n</i></label>
+<select id="count"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select>
+<label for="changed">Changed trials <i>m</i> <output id="changedVal" for="changed"></output></label>
+<input id="changed" type="range" min="0" max="64" value="32">
+<div class="controls"><button data-portion="0.25">Quarter</button><button data-portion="0.5">Half</button><button data-portion="0.75">¾</button><button data-portion="1">All</button></div>
+<div class="formula" id="reuseInfo"></div>
+</section>
+</aside>
+<section class="panel wrap" aria-live="polite">
+<div class="tag" id="subtitle"></div>
+<h2 id="title"></h2>
+<p id="intro" class="note"></p>
+<div class="values">
+<div><small id="m0"></small><b id="v0"></b></div>
+<div><small id="m1"></small><b id="v1"></b></div>
+<div><small id="m2"></small><b id="v2"></b></div>
+</div>
+<div class="vis">
+<svg id="chart" viewBox="0 0 530 222" role="img"></svg>
+<div class="legend" id="key"></div>
+</div>
+<div class="strip" id="finding"></div>
+</section>
+</div>
+<footer><span>All calculations run offline.</span><span>Adelic Arithmetic Tensor Geometry &nbsp; / &nbsp; Research note 53</span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), set=(id,value)=>byId(id).textContent=value;
+const num=id=>Number(byId(id).value);
+const fmt=(x,places=6)=>Number(x.toFixed(places)).toString().replace("-", "−");
+const teal="#066860",rust="#a74420",gray="#c5d7d8",ink="#142d42";
+
+const line=(x,y,u,v,color=gray,width=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="1.3"/>';
+const path=(pairs,c,w=2.4)=>'<polyline points="'+pairs.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+function plot(yMin,yMax,labels,ticks,describe,xTitle,draw){
+  const X=x=>54+446*x, Y=y=>178-160*(y-yMin)/(yMax-yMin);
+  let s="";
+  for(const t of labels) s+=line(54,Y(t),500,Y(t))+label(44,Y(t)+5,fmt(t,4),"end");
+  for(const [x,t] of ticks) s+=label(X(x),197,t);
+  s+=label(277,219,xTitle);
+  byId("chart").setAttribute("aria-label",describe);
+  byId("chart").innerHTML=s+draw(X,Y);
+}
+function show(tag,title,sub,pairs,keys,details){
+  set("subtitle",tag); set("title",title); set("intro",sub);
+  pairs.forEach(([name,x],i)=>{set("m"+i,name);set("v"+i,x>0 && x<.00001?x.toExponential(5):fmt(x,x>0 && x<.01?9:6))});
+  byId("key").innerHTML=keys.map(([name,color])=>'<span style="--swatch:'+color+'">'+name+'</span>').join("");
+  set("finding",details);
+}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+
+const modes=["edge","depth","weak","reuse"];
+let mode="edge";
+const C=x=>2*x*Math.atanh(x);
+const percent=x=>fmt(x*100,1)+"%";
+const ticks=seq(5,i=>[i/4,i*25+"%"]);
+const guide=(X,Y,x,lo=0,hi=1)=>line(X(x),Y(lo),X(x),Y(hi),gray,1.8,"4 4");
+function edge(){
+  const g=num("mean")/100,u=num("strength"),c=C(u),r=C(g*u),k=c-r;
+  set("meanVal",percent(g));
+  set("edgeInfo",percent(k/c)+" of the cost disappears.");
+  show("Conditional two-level sector · nats","What did erasure remove?",
+    "The chart expresses both parts as fractions of the joint cost. The first amplitude in the menu uses the original arithmetic coefficient. Larger examples illustrate the same block formula.",
+    [["Joint cost",c],["Reduced cost",r],["Lost cost",k]],
+    [["Retained cost",teal],["Lost cost",rust]],
+    g===0?"A fair phase on this edge erases the moving term. Both reduced states are now identical. With the pointer present the phase still exchanges two distinct eigenvalues.":
+    g===1?"With a common sign on the two opposite steps their phases cancel. This block retains the full cost.":
+    "The cost is nearly quadratic at small amplitude. Retaining "+percent(g)+" of the amplitude here preserves "+percent(r/c)+" of the cost.");
+  plot(0,1,[0,.25,.5,.75,1],ticks,"Fractions of phase cost retained and lost as the mean phase grows","Retained amplitude",(X,Y)=>
+    guide(X,Y,g)+[teal,rust].map((col,j)=>{
+      const f=x=>j?1-C(x*u)/c:C(x*u)/c;
+      return path(seq(101,i=>[X(i/100),Y(f(i/100))]),col)+dot(X(g),Y(f(g)),col);
+    }).join(""));
+}
+// Natural logs of q, Z_q, and [left depth, right depth, section measure]
+// on the first shell. Z_q uses the higher shell cutoff 80.
+const sections={"2":[0.6931471805599453,0.2754272104144862,[[0.0,0.4054651081081644,0.5],[0.4054651081081644,0.6931471805599453,0.16666666666666666]]],"3/2":[0.4054651081081644,0.7876989075663361,[[0.0,0.28768207245178085,1.0],[0.28768207245178085,0.6931471805599453,1.0]]],"5/3":[0.5108256237659907,0.5910054928780296,[[0.0,0.1823215567939546,1.0],[0.1823215567939546,0.5877866649021191,0.5],[0.5877866649021191,0.6931471805599453,0.5]]],"101/100":[0.009950330853168092,0.9651036346153754,[[0.0,0.6831968497067772,1.0],[0.6831968497067772,0.6931471805599453,1.0]]]};
+function probabilities(q,t){
+  const [l,z,parts]=sections[q], h=t*Math.LN2;
+  const w=parts.reduce((s,[x,y,weight])=>s+weight*Math.max(0,Math.min(h,y)-Math.max(x,h-l)),0)/z;
+  const p=2*w*(1-w);
+  return [w,p,2*p*(1-p)];
+}
+function depth(){
+  const x=num("cut")/100,q=byId("mark").value,vals=probabilities(q,x);
+  set("cutVal",percent(x));
+  set("depthInfo","Exponential cut d = "+fmt(2**x)+". The section integral for this step is "+fmt(sections[q][1])+".");
+  show("Conditioned on the step · probabilities","Where does the sign change?",
+    "These are probabilities for the four original copies on the graph at q = "+q+". They exclude the strength of its moving term and any pointer correlations.",
+    [["One arm",vals[0]],["One record",vals[1]],["Four arms",vals[2]]],
+    [["One arm",ink],["One record",rust],["Four arms",teal]],
+    x===0?"A zero cut applies the identity. Both experiments are the same.":
+    x===.5?"At the midpoint d = √2. No rational multiple of this cut is an integer. That stability gives the exact test at any positive strength in Theorem 5A.":
+    x===1?"The first shell detects every loss in the weak response. Theorem 5B gives one exact mixture for this boundary.":
+    "The shell can change on both arms without changing the record. An even number of reversals cancels in a product of signs.");
+  plot(0,1,[0,.25,.5,.75,1],ticks,"Three conditional probabilities of a sign reversal as the depth cut grows","Fraction of the first shell in depth",(X,Y)=>
+    guide(X,Y,x)+[ink,rust,teal].map((col,j)=>path(seq(201,i=>[X(i/200),Y(probabilities(q,i/200)[j])]),col)+dot(X(x),Y(vals[j]),col,6-j)).join(""));
+}
+function weak(){
+  const t=num("theta")/100,u=t**4/16,k=C(u),x=1+Math.log10(t)/2;
+  set("thetaVal",percent(t));
+  show("Weak preparation · nats","How fast does the cost shrink?",
+    "Both axes use logarithmic scales. The vertical axis shows log₁₀ of the lost cost. A downward step of one unit means ten times less cost.",
+    [["Amplitude",u],["Lost cost",k],["K / (2θ⁸)",k/(2*t**8)]],
+    [["Exact log cost",teal],["Leading log cost",rust]],
+    "The normalized value tends to 1/256 = 0.00390625. Halving θ at the current setting decreases the cost by a factor of "+fmt(k/C(u/16),2)+".");
+  plot(-20,0,[-20,-15,-10,-5,0],[[0,"1%"],[.5,"10%"],[1,"100%"]],"Logarithm of the phase cost against input strength","Mixture strength θ",(X,Y)=>{
+    const curve=f=>seq(121,i=>[X(i/120),Y(Math.log10(f((10**(i/60-2))**4/16)))]);
+    return guide(X,Y,x,-20,0)+path(curve(C),teal,4)+path(curve(a=>2*a*a),rust,1.2)+dot(X(x),Y(Math.log10(k)),teal);
+  });
+}
+const stored=new Map();
+function shared(n){
+  if(stored.has(n)) return stored.get(n);
+  const u=.25,p=(1+u)/2,a=Math.atanh(u);
+  const tab=seq(n+1,j=>Math.log(Math.cosh(a*(2*j-n))));
+  const binom=[[1]];
+  for(let k=1;k<=n;k++){
+    const prev=binom[k-1];
+    binom.push(seq(k+1,i=>(prev[i-1]||0)*p+(prev[i]||0)*(1-p)));
+  }
+  const full=binom[n].reduce((s,w,i)=>s+w*tab[i],0);
+  const rates=seq(n+1,j=>{
+    const m=Math.min(j,n-j); if(!m) return 0;
+    let mixed=0;
+    for(let k=0;k<=m;k++)
+      for(let i=0;i<=n-m;i++)mixed+=binom[m][k]*binom[n-m][i]*tab[i+m-k];
+    return (full-mixed)/n;
+  });
+  const answer={rates,info:a*n*u-full};
+  stored.set(n,answer);
+  return answer;
+}
+function reuse(){
+  const n=num("count");
+  byId("changed").max=n;
+  const m=num("changed"), x=m/n, c=C(.25), {rates,info}=shared(n);
+  set("changedVal",m+" / "+n);
+  set("reuseInfo","Unchanged trials "+(n-m)+". The common sign carries "+fmt(info/Math.LN2,4)+" bits of mutual information. A fresh forgotten sign in each trial gives zero reduced cost throughout.");
+  show("One fair sign · nats per trial","How much do references recover?",
+    "The horizontal axis is the fraction changed. With f of all trials changed, the limiting reduced rate is C(u) × min(f, 1−f). The joint rate is C(u) × f.",
+    [["Joint rate",c*x],["Reduced rate",rates[m]],["Lost per trial",Math.max(0,c*x-rates[m])]],
+    [["Joint",ink],["Limit",rust],["Finite sample",teal]],
+    m===n?"Changing every trial simply exchanges the two hidden possibilities. Even one reused bit can hide the entire cost, for any number of trials.":
+    m===0?"Both hypotheses now leave every trial unchanged. Select some trials to apply the phase.":
+    2*m===n?"At halfway, the lost cost per trial tends to zero while the total gap grows like the square root of the number of trials.":
+    2*m<n?"A strict majority remains unchanged. At this fixed fraction even the total lost cost tends to zero as the number of trials grows.":
+    "There are too few unchanged trials to recover the rate. The limiting loss is "+fmt(c*(2*x-1))+" nats per trial at this fraction.");
+  plot(0,.14,[0,.04,.08,.12],ticks,"Joint rate, reduced rate for one shared sign and its limit","Changed trials as a fraction of all trials",(X,Y)=>
+    guide(X,Y,x,0,.14)+line(X(0),Y(0),X(1),Y(c),ink,4)+
+    path([[X(0),Y(0)],[X(.5),Y(c/2)],[X(1),Y(0)]],rust,2)+
+    path(rates.map((r,i)=>[X(i/n),Y(r)]),teal)+dot(X(x),Y(x*c),ink,6)+dot(X(x),Y(rates[m]),teal,5));
+}
+function render(){
+  for(const name of modes){
+    byId(name).setAttribute("aria-pressed",String(name===mode));
+    byId(name+"Controls").hidden=name!==mode;
+  }
+  ({edge,depth,weak,reuse})[mode]();
+}
+for(const name of modes)byId(name).onclick=()=>{mode=name;render()};
+for(const el of document.querySelectorAll("input,select"))el.addEventListener("input",()=>{
+  if(el.id==="count"){
+    const f=num("changed")/Number(byId("changed").max);
+    byId("changed").max=num("count");
+    byId("changed").value=Math.round(f*num("count"));
+  }
+  render();
+});
+for(const el of document.querySelectorAll(".controls button"))el.onclick=()=>{
+  for(const [key,value] of Object.entries(el.dataset)){
+    if(key==="portion")byId("changed").value=num("count")*Number(value);
+    else byId(key).value=value;
+  }
+  render();
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,779 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={Who retains the cost of a position phase?},pdfsubject={Identical arithmetic preparations, relative entropy and the shared pointer}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}PHASE PERTURBATIONS \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}RESEARCH NOTE\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{Who retains the cost of a position phase?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.135}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\topic}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\markend}{\hfill{\color{teal}\(\square\)}}
+\begin{document}
+\color{ink}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Bp}{\mathcal B_p}
+\newcommand{\F}{\widehat{\Z}}
+\newcommand{\bto}{\bar\otimes}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\renewcommand{\AA}{\mathcal A}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\op}{\operatorname}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\pp}{P_{\rm ptr}}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bal}{\mathsf{B}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\ellg}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\suppop}{\operatorname{supp}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Zp}{\mathcal Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{D}}
+\newcommand{\jmat}{\mathbf 1\mathbf 1^*}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\var}{\mathcal V}
+\newcommand{\loss}{\mathcal L}
+
+\newcommand{\Ac}{\mathcal C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sig}{\varsigma}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\HHt}{\widehat H}
+\newcommand{\gt}{\mathfrak g}
+\newcommand{\ut}{\mathcal U}
+\newcommand{\HHs}{\widehat S}
+\newcommand{\ar}{\mathcal R}
+\newcommand{\ddp}{\dd\pi(t)}
+\newcommand{\La}{\Lambda}
+\newcommand{\MD}{\operatorname{MD}}
+\newcommand{\nat}{\operatorname{nat}}
+
+\newcommand{\ah}{\alpha^H}
+\newcommand{\invD}{\D^{S}}
+\newcommand{\ED}{E_{\D}}
+\newcommand{\ata}{\operatorname{arctanh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\flip}{\operatorname{flip}}
+\newcommand{\UJ}{U_{\rm J}}
+\newcommand{\UR}{U_{\rm R}}
+\newcommand{\RJ}{R_{\rm J}}
+\newcommand{\RR}{R_{\rm R}}
+\newcommand{\CJ}{C_{\rm J}}
+\newcommand{\CR}{C_{\rm R}}
+\newcommand{\bd}{b}
+\newcommand{\Diag}{\mathrm{diag}}
+\newcommand{\Diff}{\mathsf{W}}
+
+\newcommand{\ph}{\mathfrak c}
+\newcommand{\lossH}{\mathcal L}
+\newcommand{\gap}{K}
+\newcommand{\sh}{s}
+\newcommand{\shf}{S}
+\newcommand{\act}{\vartheta}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\obs}{\mathsf S}
+\newcommand{\Wcal}{\mathcal W}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\pk}{\mathsf P}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\An}{\widehat H_\lambda}
+\newcommand{\Br}{\bar H_\lambda}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\nf}{\mathrm{n}}
+\newcommand{\nam}{\mathsf X}
+\newcommand{\sign}{\operatorname{sgn}}
+
+\heading{01}{Who retains the cost of a position phase?}{NOTE 53 \quad / \quad ADELIC ATG}
+Make four identical arithmetic preparations. Change the sign of the first depth shell in each one. Keep the stationary observations and let two records interact reversibly with the same pointer. How much of the relative entropy between the two preparations must still be visible after the pointer is forgotten?
+
+\panel{\topic{Answer}The reversible experiment retains the full stationary cost. The ordinary data can lose it entirely on a sector of positive measure. This remains possible when the perturbation uses exactly the same binary position rule on all four inputs. The preparation supplies a decisive test of preservation. It does not require the test to pass.}
+
+\subh{One binary rule tests every rational step}
+Use the first shell of the measured window,
+\[
+             s(u)=1-2\one_{\{0\le u<\log 2\}},\qquad
+             S=s^{\otimes4}.
+\]
+A common linear clock phase cancels on the stationary algebra. The shell sign survives because different records can cross the boundary differently. With each source mixed at strength \(\theta\) into its arithmetic reference, the lost phase cost first appears at order \(\theta^8\). Its coefficient is positive for every lossy device in the model.
+
+Move the cut to the midpoint \(\tfrac12\log2\) of that shell. Then \emph{at any one positive strength}, including the original unmixed preparation, equality holds exactly when the joint density is independent of the pointer. Almost sure finiteness of the rational orbits is key.
+
+\subh{Why tensor powers matter}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Two-level example with \(n\) trials & Lost phase cost\\
+\midrule
+Keep the pointer during readout & \(0\)\\
+Forget a fresh sign each trial, perturb all trials & \(nC\)\\
+Forget one sign reused throughout, perturb all trials & \(nC\)\\
+Reuse it and leave half the trials as references & \(o(n)\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Here \(C>0\) is the cost per perturbed trial. One reused bit can hide an extensive phase cost while carrying at most one bit of ordinary mutual information.
+
+{\small\color{teal}Pages 2--6 construct the test and counterexample. Pages 7--15 prove the shell criteria. Pages 16--19 recover the loss from finite signs. Pages 20--23 study repetition and scope.}
+
+\newpage
+\heading{02}{The preparation before the pointer}{FOUR COPIES OF THE ARITHMETIC CLOCK EXPERIMENT}
+Write \(\F=\prod_p\Z_p\), \(L_n=\op{lcm}(1,\dots,n)\). Use the window of [19, 20] in the adèles and its corner
+\[
+ W=\{(e^{-u},y):u\ge0,\ y\in L_{\lfloor e^u\rfloor}\F\},
+ \qquad R=e(L^\infty(\A)\rtimes\Q^\times)e,\qquad e=\one_W .
+\]
+The normalized trace \(\tau\) and arithmetic state \(\psi\) integrate the identity coefficient against \(e^{-u}\dd u\dd y/V\) and \(\dd u\dd y/Z\). The constants are
+\[
+ V=\sum_{n\ge1}\frac{1}{n(n+1)L_n},\qquad
+ Z=\sum_{n\ge1}\frac{\log(1+1/n)}{L_n}.
+\]
+Thus \(h=d\psi/d\tau=(V/Z)e^u\), and \(w_q=eU_q e\) has modular frequency \(q^{-it}\) under \(\psi\). Throughout, \(q>0\) denotes a rational number.
+
+\subh{A physical mixing parameter}
+Let \(t_n=1/(Vn(n+1)L_n)\) be the trace probability of shell \(n\). With \(q=A/B>1\) in lowest terms, use the clock observable of [24, 51],
+\[
+ g=1+\sum_{q>1}\gamma_q(w_q+w_q^*),\quad \gamma_q=t_A t_B,\qquad
+ \eta(X)=\tau(h^{1/2}g h^{1/2}X).
+\]
+The sum converges in norm, \(2\sum\gamma_q\le1-\sum t_n^2<1\), and the state is faithful. Put \(\eta_\theta=(1-\theta)\psi+\theta\eta\), \(0\le\theta\le1\). Each copy is mixed independently.
+
+\panel{\topic{Two preparations}Take either \(\eta_\theta^{\otimes4}\) or
+\((\eta_\theta\circ\Ad s^*)^{\otimes4}\), with \(s\) any one-arm position unitary. The same choice is made on every arm. Since \(s\) commutes with \(h\), the second preparation replaces each moving coefficient of \(g\) by the same coefficient times the phase difference between the two positions.}
+
+A position reading alone has the same law for both inputs. The cost will measure their distinguishability by the retained stationary algebra. Restriction to that algebra is itself a processing step.
+
+\newpage
+\heading{03}{Which part of the signal survives?}{STATIONARITY AND THE POWER OF THE SOURCE STRENGTH}
+Use two arms per record. Put \(W_q=w_q\otimes w_{1/q}\), \(\bal_q=W_q^*\otimes W_q\) and define
+\[
+ \D=L^\infty(W^4),\qquad \Ac=W^*(\D,\bal_q:q>0),\qquad
+ \sig=\psi^{\otimes4}|_\Ac .
+\]
+The restriction is a faithful trace. Averaging the simultaneous arithmetic clocks of [42, 51] preserves precisely the labels \((r_1,r_2,r_3,r_4)\) satisfying
+\[
+          r_1r_2=r_3r_4=r_1r_3=1 .
+\]
+They are \((1/q,q,q,1/q)\). Each graph carries arbitrary position coefficients, the graphs are orthogonal in trace \(L^2\), and every rational step has positive domain by choosing admissible depths and sufficiently divisible finite coordinates.
+
+\panel{\topic{Prepared densities}For \(S=s^{\otimes4}\) the two restrictions have densities
+\[
+     H_\lambda=1+\lambda X,\qquad S H_\lambda S^*,\qquad
+     X=\sum_{q>1}b_q(\bal_q+\bal_q^*),\quad
+     b_q=\gamma_q^4,\quad\lambda=\theta^4.                          \tag{1}
+\]
+Every nonidentity term needs all four moving factors. This gives both fourth powers. Position conjugation commutes with stationarity. The reference density \(h^{\otimes4}\) commutes with the surviving terms, so the formula follows by averaging the bounded middle factors between its square roots.}
+
+For \(s(u)=e^{itu}\), the sum of the four depth increments is zero. The stationary pair is identical for every strength. Changing a single arm instead of all four would define a different experiment.
+
+\subh{Other probes}
+We allow any subset of marks \(q>1\) with positive \(b_q\) and \(b=2\sum b_q\le1/2\). Then \(\norm{X}\le b\). In (1), \(b<1/8\). The probe in [50] uses \(b_q=1/(16 A^6)\) and the trace \(((\psi\otimes\tau)^{\otimes2})|_\Ac\). Its two identical record preparations give \(\lambda=\theta^2\) if their marked terms are multiplied by \(\theta\). Statements involving four independent inputs and \(\theta^8\) refer to (1).
+
+\topic{Labels and laws}The relation on four positions is the same in these two trace conventions, and both traces are faithful with equivalent position laws. Numerical graph weights can change. The equality tests use positivity on each allowed open depth region. Page 10 evaluates the weights for the first convention.
+
+\newpage
+\heading{04}{Where a cost can disappear}{EXACT COVARIANCE AND THE DATA PROCESSING INEQUALITY}
+Use the readable position pointer \((T,\pi)\) of [49--52], with the arithmetic prior. In \(\Y=\Ac\bto L^\infty(T,\pi)\) write \(\Omega=\sig\otimes\pi\). Denote the constant inclusion by \(\iota\) and integration of the pointer by \(F\). At \(z\in T\) a position-fixing phase automorphism acts identically on both records. Let \(j\) be the resulting inverse action on data, as a section in \(\Y\). It fixes positions and preserves trace.
+
+Set \(\An=j(H_\lambda)\), \(\Br=F\An\). Suppress \(\iota\) when including data. With \(\tr\) the appropriate finite trace, put
+\[
+ \ph(A,S)=\Ent(SAS^*\Vert A)=\tr((A-SAS^*)\log A),\qquad
+ \gap_\lambda(S)=\ph(\An,S)-\ph(\Br,S).
+\]
+Densities label trace states. All logarithms are natural.
+
+\panel{\topic{Proposition 1}Every position unitary satisfies
+\[
+ \ph(H_\lambda,S)=\ph(\An,S)\ \ge\ \ph(\Br,S).
+\]
+The phase may be applied on either side of the interaction or the erasure. Even exact commutation of these operations with the phase allows strict inequality.}
+
+\topic{Proof}Functional calculus through \(j\) and \(j(S)=S\) give equality. Since \(F(SYS^*)=S F(Y)S^*\), restricting the joint pair to ordinary data gives exactly the reduced pair. Monotonicity of relative entropy proves the inequality. If a common channel recovered both joint states from the reduced ones, monotonicity in the reverse direction would give equality. \markend
+
+\subh{Two different losses}
+For any joint density \(A\) write \(\loss(A)=\Ent(A\Vert\iota FA)\). Every section of \(\An\) is normalized, so \(\loss(\An)\) is the mutual information with the pointer. It is the same for \(S\An S^*\), and
+\[
+ \Ent(\An\Vert1)-\Ent(\Br\Vert1)=\loss(\An).
+\]
+Both states can lose the very same amount against the reference while becoming indistinguishable from one another. Subtracting those two equal losses does not compute \(\gap_\lambda(S)\).
+
+\topic{Why covariance alone is silent}The perturbation itself fixes every position probability. Its cost against the prepared state can be positive because it changes the moving terms. Conjugating the stationary trace itself has zero cost. Relative entropy here always compares two specified states on the same algebra.
+
+\newpage
+\heading{05}{Two devices with the same marginal channel}{A REVERSIBLE ARITHMETIC COUNTEREXAMPLE}
+For a record \(x\), put \(j_2(x)=v_2(y_{1,2})\), using the first arm and its coordinate at two. Remove powers of two by \(\op{un}(y)=2^{-v_2(y)}y\) off the null zero set. Use the bit
+\[
+ d(x)=\frac{\op{un}(y_{1,2})\op{un}(y_{2,2})-1}{2}\bmod 2 .
+\]
+It is invariant under every reciprocal rational move of the record, since the two unit factors cancel. Unit directions remain independent Haar variables under the divisibility and depth restrictions on a graph.
+
+Use two independent fair pointer signs \(\chi,Z_0\) from consecutive digits of the unit direction at two. On each record apply conjugation by \(z_{d(x)}^{j_2(x)}\) with the same table on both records [51, 52].
+\[
+\begin{array}{c|cc}
+  (z_0,z_1)&\chi=1&\chi=-1\\ \hline
+  \text{common}&(1,1)&(Z_0,Z_0)\\
+  \text{class dependent}&(1,1)&(Z_0,-Z_0)
+\end{array}
+\]
+Both have one-record mean multiplier \(1\) for even \(v_2(q)\), \(1/2\) for odd \(v_2(q)\). These means on all position multiples determine the same normal channel. The common sign cancels on every stationary graph. Across different classes the other device places the fair sign \(\chi\) on \(\bal_2\).
+
+\panel{\topic{Constraints retained}These involutions commute with every position phase and preserve both original reference laws, their modular clocks and all marked product relations. On any neutral list \(\prod_i q_i=1\), the second device has multiplier \(\chi^{\sum_i d_i v_2(q_i)}\). Thus the ordinary and transported pointer lines are equal or perpendicular. The two expectations commute at every neutral replica count.}
+
+On a fixed table of valuation, depth and unit labels at the grouped prime site, both reversible actions and the shell phase have entry height zero. The averaged neutral coefficients are zero or one. This assertion does not give a bounded number of raw residue digits for all valuations. Page 6 also describes a finite residue variant.
+
+\subh{An arithmetic erasure}
+One may keep the full pointer factor and use just the average over its finite unit directions [24, 51]. This conditional expectation preserves the pointer depth, all its bare rational arrows and both original reference laws. In the two devices each pointer sign is read from the unit direction, independent of the other coordinates, so unit averaging has exactly the same effect on both transported densities as \(F\). Indeed, relative to \(\sig\otimes\tau\) the full densities have the extra factor \(1\otimes h\). It commutes with the position sections and is fixed by both the averaging and the phase. Its logarithm cancels in the relative entropy difference, leaving the cost on page 4 with prior \(\pi\).
+
+\newpage
+\heading{06}{An entire phase cost vanishes}{A POSITIVE SECTOR OF THE FULL RATIONAL PROBE}
+Write \(a=\log 2\). On the source of \(\bal_2\), choose depths
+\[
+  (t,s_0+a,c+a,d_0)\ \longrightarrow\ (t+a,s_0,c,d_0+a),
+\]
+where \(0<t,s_0,c<\tfrac12\log2\) and \(a<d_0<\log(5/2)\). Exactly three arms change sign, for either the first shell or its first half.
+
+Choose the four valuations at two to be \((2,1,1,3)\) at the source, and require the fourth coordinate at three to be divisible by three. Both endpoints are in the window. At odd primes exclude simultaneous divisibility in the pairs of arms \((1,4)\) and \((2,3)\). These conditions have positive probability since the factors outside three give \(\prod_{p>3}(1-p^{-2})^2>0\). Choose different class bits on the two records.
+
+For a step \(q=A/B\) from this source, \(A\) must divide both coordinates in \((1,4)\) and \(B\) both in \((2,3)\), since the labels are \((1/q,q,q,1/q)\). Only powers of two are possible. Negative exponents violate the first depth bound. For \(q=4\) the first valuation would fall to zero at depth \(t+2a\), which requires divisibility by four. Larger powers are also impossible. Hence the orbit consists of exactly these two vertices.
+
+\panel{\topic{Conditional experiment}Normalize the trace on the union of these orbits. Each pair has uniform trace. Write \(u=\lambda b_2\) and \(J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\). For the class-dependent device,
+\[
+ \An(z)=I+u\chi(z)J,\qquad \Br=I,\qquad SJS^*=-J.
+\]
+The eigenvalues \(1+u,1-u\) exchange under \(S\). Consequently
+\[
+       \ph(\An,S)=2u\ata u,\qquad \ph(\Br,S)=0 .                     \tag{2}
+\]
+The common device preserves the cost. The sector is invariant, its weight unchanged by the phase. The global gap is at least its weight times (2), by data processing on the complement.}
+
+\topic{Size for (1)}The finite-coordinate volume at the source is \(2^{-11}\) for the valuations, \(1/2\) for distinct bits and \((16/81)\prod_{p>3}(1-p^{-2})^2=16/\pi^4\) at odd primes. Doubling for the two endpoints gives sector weight
+\[
+    \frac{(a/2)^3\log(5/4)}{128\pi^4 Z^4}
+          \simeq 8.465\times10^{-7}.
+\]
+At full strength this contributes about \(5.11\times10^{-14}\) nats to the gap for either sign.
+
+\topic{Finite residues}On each record switch the control off if either valuation exceeds three. Data modulo \(32\) suffice and the selected orbit is unchanged. To use only raw pointer digits too, act by \((Z_0,-Z_0)\) on odd pointer values with \(Z_0\) the unit sign modulo four, and by \((1,1)\) otherwise. The reduced strength becomes \(u(1-\pi(\text{odd}))<u\), giving strict loss. The global channel comparison uses page 5.
+
+\newpage
+\heading{07}{The leading response of a weak preparation}{A VARIANCE SEEN THROUGH A BINARY POSITION PHASE}
+Write \(A=j(X)\), \(B=\iota FA\), \(W_0=A-B\), \(M=\norm{W_0}_{2,\Omega}^2\). The full-strength mutual information obeys
+\[
+ \frac{M}{2(1+b)}\le\loss(\HHt_1)\le\frac{M}{2(1-b)} .                \tag{3}
+\]
+Indeed \(\loss(\HHt_1)=\Omega(f(1+A)-f(1+B))\) for \(f(x)=x\log x\). The first-order term pairs a constant section with \(W_0\), hence vanishes. Integrate scalar Taylor bounds against the spectral measure of left multiplication by \(1+A\) and right multiplication by \(1+B\) at the trace vector. These operators commute and the integrated squared difference is \(M\).
+
+For a self-adjoint unitary \(S\in\D\), put \(Y_-=(Y-SYS)/2\). This orthogonal projection selects the parts connecting opposite signs and commutes with pointer averaging.
+
+\panel{\topic{Proposition 2}The normalized lost phase cost satisfies
+\[
+ \kappa(S)=\lim_{\lambda\downarrow0}\frac{\gap_\lambda(S)}{2\lambda^2}
+                =\norm{(W_0)_-}_{2,\Omega}^2,\qquad
+ \left|\frac{\gap_\lambda(S)}{2\lambda^2}-\kappa(S)\right|
+            \le\frac{\lambda b^3}{1-\lambda b}.                    \tag{4}
+\]
+In the original four-arm experiment the denominator is \(2\theta^8\).}
+
+\topic{Proof}For \(Y=A,B\) the cost is \(2\lambda\Omega(Y_-\log(1+\lambda Y))\). Its quadratic term is \(2\lambda^2\norm{Y_-}_2^2\). Subtract and use orthogonality to obtain (4) at the limit. The logarithm after its linear term has norm at most \((\lambda b)^2/(2(1-\lambda b))\). Using \(\norm{Y_-}_1\le b\) for each remainder gives the stated bound. \markend
+
+An arbitrary sign can miss a moving graph. The key to a single sign test is the independence of the two forward endpoints before the pointer acts. We make this dependence explicit next.
+
+\subh{A check on the two-level sector}
+If the off-diagonal modulus decreases from \(\lambda u_0\) to \(g\lambda u_0\), where \(0\le g\le1\), the phase gap between opposite signs is
+\[
+ 2\lambda u_0\big[\ata(\lambda u_0)-g\ata(g\lambda u_0)\big].
+\]
+Dividing by \(2\lambda^2\) leaves the limit \(u_0^2(1-g^2)\). This is the full squared density variance in that block. Other graphs may connect positions of the same sign, contributing to \(M\) while being absent from (4).
+
+\newpage
+\heading{08}{Why the first shell detects every loss}{TWO INDEPENDENT ENDPOINTS AT EACH MARK}
+Label both arrows of \(\bal_q\) by forward endpoints \(x,y\) of \(W_q\). Their normalized graph law is \(\mu_q\otimes\mu_q\). Indeed the two records are independent. Source and range measures on a single graph differ by a constant modular factor, so the normalized forward laws coincide [51]. Denote \(\nu_q=\sig(\bal_q^*\bal_q)>0\).
+
+Let \(c_q(x,\cdot)\) be the conditional unit phase of a record on that edge, a unit vector of \(L^2(\pi)\). Set
+\[
+ V_q(x,y)=1-|\la c_q(x,\cdot),c_q(y,\cdot)\ra|^2,\qquad
+ \var_q=\EE_{\mu_q^{\otimes2}} V_q .
+\]
+This is the conditional variance of the opposite phase. The squared modulus removes the convention of conjugating the inverse edge.
+
+\subh{A binary label on each record}
+Let \(r_q(x)\) be the change factor of \(s\otimes s\) on the edge, with \(s\) the shell sign on page 1. For each of the two arms let \(t\) denote the lower of its two depths. With \(\ell=\log q\), the sign of that arm changes exactly when
+\[
+                  t\in I_q=[\max(0,\log 2-\ell),\log2).
+\]
+The record sign reverses when exactly one lower depth lies in \(I_q\). Both alternatives have positive probability, since both lower depths have positive density on every open subinterval of \([0,\infty)\). Put \(p_q=\PP(r_q=-1)\), \(m_q=\min(p_q,1-p_q)>0\).
+
+\panel{\topic{Two variance sums}Set \(T_q=\EE[V_q(x,y)\one_{\{r_q(x)\ne r_q(y)\}}]\). Resolving \(W_0\) and its odd part on orthogonal graphs gives
+\[
+ M=2\sum_{q>1}b_q^2\nu_q\var_q,\qquad
+ \kappa(S)=2\sum_{q>1}b_q^2\nu_q T_q .                              \tag{5}
+\]
+The opposite sign is \(r_q(x)r_q(y)\). Each orientation contributes the same squared norm.}
+
+The signs may be strongly correlated with the device phases. The next bound allows arbitrary such dependence.
+
+\newpage
+\heading{09}{The two-class inequality}{A QUANTITATIVE CONVERSE FOR THE SHELL TEST}
+\panel{\topic{Theorem 3}For every marked step,
+\[
+                         m_q\var_q\le T_q\le\var_q .
+\]
+Consequently, for the identical first-shell phase on all four arms,
+\[
+ \kappa(S)=0\quad\Longleftrightarrow\quad \loss(\HHt_1)=0
+   \quad\Longleftrightarrow\quad \HHt_1=\iota\bar H_1.               \tag{6}
+\]
+Exact preservation along any sequence of positive strengths tending to zero suffices. The weaker requirement \(\gap_{\theta^4}(S)=o(\theta^8)\) suffices as well.}
+
+\topic{Proof}At a fixed mark view the rank-one projections \(P_x\) onto the phase vectors as points in the Hilbert space of Hilbert--Schmidt operators. Then \(V_q(x,y)=\norm{P_x-P_y}_{\hs}^2/2\). Separate them by the two values of \(r_q\). Write \(p,1-p\) for the masses, \(a_-,a_+\) for the conditional mean squared distances to their own means, and \(d^2\) for the squared distance between those means.
+
+Independence gives the two variance decompositions
+\[
+ \begin{aligned}
+ \var_q&=p a_-+(1-p)a_++p(1-p)d^2,\\
+ T_q&=p(1-p)(a_-+a_++d^2).
+ \end{aligned}
+\]
+Comparison of the three coefficients gives the bounds. Now use (3)--(5). Conversely independence of the joint density from the pointer holds at every strength once it holds at one nonzero strength. This preserves every position phase cost. \markend
+
+\subh{Finite error and a finite list}
+For any nonempty finite list \(E\) of tested marks put \(m_E=\min_{q\in E}m_q\). At a positive strength,
+\[
+ M\le \frac{1}{m_E}
+     \left(\frac{\gap_\lambda(S)}{2\lambda^2}
+             +\frac{\lambda b^3}{1-\lambda b}\right)
+             +2\sum_{q\notin E} b_q^2 .
+\]
+Use an upper error bar on the measured gap. This estimate makes the price of weak response explicit. Absolute accuracy must improve with the eighth power of the original source strength or the bound can become uninformative.
+
+\newpage
+\heading{10}{Computing the shell probabilities}{SECTION VOLUMES FOR THE FOUR ORIGINAL COPIES}
+The two low depths in a record have the same law for (1). For \(q=A/B>1\) put \(n=\lfloor e^t\rfloor,\ m=\lfloor q e^t\rfloor\), and set
+\[
+ D_q(t)=\op{lcm}\left(
+          \frac{L_m}{\gcd(L_m,B)},\,\frac{L_n}{\gcd(L_n,A)}
+                   \right),\qquad Z_q=\int_0^\infty\frac{\dd t}{D_q(t)} .
+\]
+A forward step sends depth \(t+\log q\) to \(t\). Its finite coordinate must be \(Bz\), with \(Bz\in L_m\F\) and \(Az\in L_n\F\). Thus \(z\in D_q(t)\F\). The Haar volumes of the finite sections are \(1/(BD_q)\) at the source and \(1/(AD_q)\) at the target. This proves the identical low-depth laws, also for the reverse arm.
+
+\panel{\topic{For the trace \(\sig=\psi^{\otimes4}|_\Ac\)}
+\[
+ w_q^{\rm sh}=\frac1{Z_q}\int_{I_q}\frac{\dd t}{D_q(t)},\qquad
+ p_q=2w_q^{\rm sh}(1-w_q^{\rm sh}),\qquad
+ \nu_q=\left(\frac{Z_q^2}{AB Z^2}\right)^2 .
+\]
+The first number is the probability that a single arm changes sign. The second concerns a record, and \(2p_q(1-p_q)\) concerns the two-record step.}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Mark & One arm & One record & Opposite pair & \(\nu_q\)\\
+\midrule
+\(2\) & .910148 & .163557 & .273612 & \(1.635\,10^{-3}\)\\
+\(3/2\) & .514746 & .499565 & .500000 & \(1.215\,10^{-2}\)\\
+\(101/100\) & .010310 & .020408 & .039982 & \(9.663\,10^{-9}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These probabilities are conditional on the indicated graph. They do not include its amplitude \(b_q\). The table rounds the value .4999996217 at \(3/2\).
+
+\topic{Midpoint cut}Use \([\max(0,\tfrac12\log2-\ell),\tfrac12\log2)\) in place of \(I_q\). At \(q=2\) the three probabilities become .629156, .466637 and .497774. The graph weight is unchanged. This is the sign in Theorem 5A.
+
+\topic{Numerical control}Integrate in \(x=e^t\) on the common subdivision by integers and multiples of \(1/q\). For \(x\ge N/q\), use \(D_q(t)\ge L_m/B\) and \(L_m\ge 2^m/(m+1)\) from [19]. The omitted integral is at most \(2B(1+1/N)2^{-N}\). The calculator uses \(N=320\) here. This bound excludes floating-point roundoff.
+
+\newpage
+\heading{11}{A finite orbit behind the infinite probe}{WHY ONE NONZERO STRENGTH CAN SUFFICE}
+The limit on page 7 is useful for estimates. We now give exact tests using one preparation at a fixed positive strength.
+
+\panel{\topic{Lemma 4}Almost every orbit of the four-arm graph relation consists of finitely many positions. On each such orbit, the density \(H_\lambda\) is a positive matrix with diagonal one and off-diagonal entries \(\lambda b_q\) for the marked ratios, zero for the other pairs. Only countably many such matrix patterns occur.}
+
+\topic{Proof}Fix the four real depths. For all sufficiently large primes \(p\), the four finite coordinates at \(p\) are independent and Haar on \(\Z_p\). The chance that \(p\) divides both coordinates in one of the pairs \((1,4)\), \((2,3)\) is at most \(2/p^2\). The first Borel--Cantelli lemma and finiteness of each valuation almost surely leave just two finite common divisibility integers
+\[
+        N_{ij}=\prod_p p^{\min(v_p(y_{i,p}),\,v_p(y_{j,p}))},
+        \qquad (i,j)=(1,4),(2,3).
+\]
+From this vertex any reachable \(q=A/B\) requires \(A\mid N_{14}\) and \(B\mid N_{23}\). The same is true of products of steps because their total dilation relates the two actual endpoints. There are finitely many such ratios. Distinct ratios give distinct first depths.
+
+Any two vertices on an orbit are connected by the direct compressed rational arrow between them. Order the vertices by first depth. On each measurable set of fixed ratio pattern, position cutdowns of the arrows give matrix units between these vertices. The trace is uniform along an orbit because it is tracial on those units. This gives the matrix description by direct integration. Finite lists of rational labels form a countable set. \markend
+
+\subh{Which data depend on the pointer?}
+The sign \(S\) is diagonal with values in \(\{1,-1\}\), so adding the sign pattern preserves countability. The section \(j\) acts on a matrix entry by the phase of its graph. In particular it commutes with the functional calculus used next. Nothing here requires that the individual arm or record have finite orbits under all marks.
+
+\newpage
+\heading{12}{An algebraic consequence of equality}{FROM THE LOGARITHM TO ONE MATRIX INVERSE}
+Write \(A=\An\) and \(B=\Br\) on their respective algebras. For any position unitary \(S\), equality of phase costs implies
+\[
+                   A S A^{-1}=\iota(B S B^{-1}).                    \tag{7}
+\]
+This is the imaginary-time consequence of the correlation argument in [52]. Here is a direct proof to make the equality hypothesis explicit.
+
+\subh{Compress the modular operators}
+Use trace \(L^2\) spaces, \(\Delta_A Y=AYA^{-1}\) and similarly for \(B\). Left and right multiplication commute, so these are strictly positive bounded operators with bounded inverse. Put
+\[
+    U(YB^{1/2})=\iota(Y)A^{1/2},\qquad v=SB^{1/2}.
+\]
+This is an isometry by \(FA=B\). Also \(U^*\Delta_A U=\Delta_B\) by comparing the two forms on \(YB^{1/2}\), both equal to \(\sig(Y^*BY)\). The phase cost on the joint algebra equals \(-\la Uv,\log\Delta_A\,Uv\ra\), since \(\log\Delta_A\) acts by the commutator with \(\log A\).
+
+\panel{\topic{Resolvent identity}Put \(D=\Delta_A+rI,\ D_0=\Delta_B+rI\). Integrating the logarithm by resolvents gives
+\[
+ \gap_\lambda(S)=\int_0^\infty
+         \norm{D^{1/2}(D^{-1}Uv-U D_0^{-1}v)}^2\dd r .
+\]
+Indeed expansion of the square gives
+\(\la Uv,D^{-1}Uv\ra-\la v,D_0^{-1}v\ra\).
+The constant terms in the integral for the difference of logarithms cancel.}
+
+The scalar identity used here is \(\log x=\int_0^\infty[(1+r)^{-1}-(x+r)^{-1}]\dd r\). Strict lower and upper bounds on both densities give convergence of the difference near zero and at infinity.
+
+At equality the integrand vanishes for every \(r>0\) by continuity. Comparing the \(r^{-2}\) terms at infinity gives \(\Delta_A Uv=U\Delta_B v\). Cancel the right factor \(A^{1/2}\) to obtain (7). \markend
+
+Thus \(j(H_\lambda S H_\lambda^{-1})\) must be constant in the pointer. On every graph where the indicated matrix entry is nonzero, the phase of the transported graph must itself be independent of the pointer. We use (7) as a necessary condition only.
+
+
+\newpage
+\heading{13}{One sign at any positive strength}{CUT THE FIRST SHELL AT ITS MIDPOINT IN DEPTH}
+\panel{\topic{Theorem 5A}Take any irrational \(d>1\), for instance \(\sqrt2\), and use the same binary position phase on each original arm,
+\[
+    s_d(u)=1-2\one_{\{e^u<d\}},\qquad S_d=s_d^{\otimes4}.
+\]
+For the marked probes on page 3, at \emph{any} fixed \(0<\lambda\le1\),
+\[
+     \gap_\lambda(S_d)=0 \quad\Longleftrightarrow\quad
+           \HHt_1=\iota\bar H_1 .
+\]
+In particular the original strength works. The argument does not require rational coefficients or a lower bound on their magnitudes.}
+
+\topic{Proof}Assume equality. Fix a mark \(q>1\) and write \(P_x\) for the phase line projection of page 9 on the forward record edge \(x\). By (7), whenever the orbit matrix \(H S_d H^{-1}\), \(H=H_\lambda\), has a nonzero entry between vertices \(1,q\) in either direction, the phase ratio is independent of the pointer. Hence \(P_x=P_y\) for almost every such pair of record edges. We will connect almost every two edges by these equalities.
+
+\subh{Varying depths while keeping finite coordinates fixed}
+Write \(\alpha_x,\beta_x\) for the exponentials of the two lower depths on an edge. At the source of \(\bal_q\), the first record is at the target of \(W_q\) and the second at its source. The four exponential depths at any candidate vertex \(r>0\) rational, reached by \(\bal_r\), are
+\[
+        \left(\alpha_x r,\ \beta_x q/r,\ \alpha_y q/r,\ \beta_y r\right).
+\]
+In particular \(r=1,q\) are always present.
+
+For auxiliary edges choose \(\alpha,\beta\) close to \(d\). Restrict the two finite coordinates at the forward source to a sufficiently divisible open subgroup so that the endpoints \(1,q\) remain admissible for all these depths. This is possible by bounding the depths and clearing the finite denominators. Use normalized restricted Haar there. Choose depths with densities on the indicated intervals, independently of those coordinates. Each such edge law is absolutely continuous with respect to \(\mu_q\).
+
+For two independent edges there are almost surely only finitely many candidates \(r\) with integral finite coordinates, by the argument of Lemma 4. This finite list is independent of changes to the real depths. As the auxiliary depths tend to their central values, each varying exponential depth at a candidate tends to a rational multiple of \(d\). None is an integer. Thus all window tests stabilize, even the lower bound at one.
+
+\newpage
+\heading{14}{How the midpoint test reaches every edge}{PROOF OF THEOREM 5A CONTINUED}
+Use two types of auxiliary edge. For a small \(\epsilon>0\), take \(\beta\in(d,d+\epsilon)\) in both. For type \(+\) take \(\alpha\in(d,d+\epsilon)\), for type \(-\) take \(\alpha\in(d-\epsilon,d)\). Use a sequence \(\epsilon\downarrow0\), fixing each sample's finite coordinates and scaling its continuous offsets by \(\epsilon\).
+
+\subh{Two independent auxiliary edges of opposite types}
+For small enough \(\epsilon\) the sign of the four-arm product is positive at every vertex other than \(1,q\). Indeed at each such vertex the four limiting values on page 13 come in two equal pairs away from the cut. At \(1\) the sign is the type of the first edge, and at \(q\) that of the second. Thus there is precisely one negative vertex \(k\). For the other endpoint \(i\),
+\[
+     (H S_d H^{-1})_{ik}
+        = -2 H_{ik}(H^{-1})_{kk}\ne0 .
+\]
+Here \(H_{ik}=\lambda b_q>0\). This identifies the phase lines of these two edges.
+
+\subh{An arbitrary edge and a pair of alternatives}
+Sample \(Y^+,Y^-\) with the \emph{same} finite coordinates, opposite types, and the same \(\beta\). Pair either with an independent ordinary edge \(x\) in first position. Eventually the orbit and \(H\) are identical for both choices by page 13. Only the sign at \(q\) changes, since only \(\alpha_y q/r\) varies across its cut there. The two entries in row \(1\), column \(q\) therefore differ by
+\[
+             \pm2 H_{1q}(H^{-1})_{qq}\ne0.
+\]
+At least one is nonzero. Thus \(P_x\) agrees with at least one of the two auxiliary projections.
+
+\panel{\topic{Why independence is needed}The pair \(Y^+,Y^-\) itself has a singular joint law. Introduce two more independent auxiliary edges \(U^-,V^+\), independent also of the pair. Each adjacent pair in
+\[
+              Y^+\ \longleftrightarrow\ U^-\ \longleftrightarrow\
+                     V^+\ \longleftrightarrow\ Y^-
+\]
+has independent entries and opposite types. The first argument identifies all four projections for sufficiently small \(\epsilon\).}
+
+Use the same alternatives for two independent ordinary edges \(x,x'\). All comparisons used have absolutely continuous pair laws at each of countably many scales. Off a single null set they hold simultaneously. Hence \(P_x=P_{x'}\) almost surely. Apply (5) at every mark. The converse is immediate. \markend
+\newpage
+\heading{15}{An exact setting for the full first shell}{NO DIFFERENTIATION OF SMALL SIGNALS REQUIRED}
+\panel{\topic{Theorem 5B}For the cut at \(d=2\) in (1) set
+\[
+                 \theta_* = V^2\log2 \simeq 0.251540664 .
+\]
+At this single input mixture, equality of the two phase costs for \(S=s^{\otimes4}\) is equivalent to lossless forgetting on the full probe at every strength. For the probe of [50] the same statement holds with \(\lambda=\log2\).}
+
+\topic{Proof}Write \(d_n=n(n+1)L_n\). Then \(t_n=1/(Vd_n)\) and
+\[
+        \theta_*^4 b_{A/B}
+           =\frac{(\log2)^4}{(d_A d_B)^4}.
+\]
+On each orbit the prepared matrix is \(I+zR\) with rational \(R\) and \(z=(\log2)^4\). For [50] take \(R_{ij}=1/(16A^6)\) on the marked entries, \(z=\log2\). Both \(z\)'s are transcendental by Hermite--Lindemann, since \(e^{\log2}=2\) and a nonzero algebraic exponent has transcendental exponential.
+
+Consider the \(i,j\) entry of
+\[
+             (I+zR)S(I+zR)^{-1}.
+\]
+This is a rational function over \(\Q\). On a marked edge connecting opposite signs its first derivative at zero is \(R_{ij}(S_{jj}-S_{ii})\ne0\). Hence its numerator is a nonzero polynomial and cannot vanish at the chosen \(z\). The denominator is nonzero by positivity.
+
+By (7) every such graph part has variance zero. Thus \(T_q=0\) for every mark, and (6) proves the assertion. The converse follows from a constant joint density. \markend
+
+\subh{Choice and precision}
+At \(d=2\) some window boundaries can move with the sign, so the stability argument on page 13 does not apply. The mixture uses the window trace volume and first shell length. It is one convenient witness. There is no uniqueness claim. For any fixed countable coefficient list, the same rational-function argument in \(\lambda\) over the reals excludes at most countably many strengths by Lemma 4.
+
+An exact transcendental mixing probability is not a finite dyadic gate. Positive gaps persist under sufficiently close dyadic approximations by continuity. Theorem 5B does not give a uniform detection threshold at a rounded setting. On page 6 the conditional cost for (1) at this setting is only \(9.68\times10^{-13}\) nats.
+
+\newpage
+\heading{16}{Keeping the original source strength}{AN ENTROPY IDENTITY FOR FINITE POSITION SIGNS}
+There is also a test at \(\lambda=1\) with no real shell cut and no special mixing probability. Choose a finite group of position phases and average their conjugations. This gives a trace expectation \(P\) commuting with \(F\). Write \(A=\HHt_1\), \(B=\iota FA\) and use \(\Omega\) on both. Average the individual phase costs, retaining the setting in the statistics.
+
+\panel{\topic{Proposition 6}For a uniform choice of the position phase \(S\),
+\[
+ \begin{aligned}
+ \EE_S \gap_1(S)
+     &= \loss(A)-\loss(PA)\\
+     &\quad+\Ent(PA\Vert A)-\Ent(PB\Vert B).
+ \end{aligned}                                                     \tag{8}
+\]
+Each line on the right is nonnegative. In particular
+\[
+        \loss(A)\le \EE_S\gap_1(S)+\loss(PA).
+\]}
+
+\topic{Proof}The averaged joint cost is
+\[
+   \Omega((A-PA)\log A)
+        =\Ent(A\Vert PA)+\Ent(PA\Vert A).
+\]
+The term against \(\log PA\) vanishes by the trace expectation property. The same formula holds for \(B\). Now \(\Ent(A\Vert PA)=\Omega(A\log A)-\Omega(PA\log PA)\). Subtracting the corresponding identity for \(B\) gives the first line. Its sign follows by applying \(P\) to the pair \(A,B\). For the second line apply \(F\) to the pair \(PA,A\). \markend
+
+\subh{How to interpret the two terms}
+The first line is the decrease in the mutual information carried by the pointer when the phase setting is randomized and forgotten. Equivalently it is the difference of the two Holevo informations of the phase ensemble before and after pointer erasure. The second line measures the loss when comparing the randomized state back to the original state in the reverse direction.
+
+The next construction uses one and the same finite position function on the four copies. Only the analysis averages over settings. Each comparison can be made on an independent four-copy preparation with a fixed known setting.
+
+\newpage
+\heading{17}{Only residues at two are needed}{IDENTICAL FINITE SIGNS ON FOUR ARMS}
+At precision \(n\) use the position \(y_2\bmod 2^n\) of one arm. For each sign table \(\epsilon:\Z/2^n\Z\to\{1,-1\}\) apply \(S_\epsilon=\epsilon^{\otimes4}\). Let \(P_n\) be the average of their conjugations. On a graph with source values \(x_1,\ldots,x_4\) and target values \(x'_1,\ldots,x'_4\) at two the multiplier is
+\[
+          \EE_\epsilon\prod_{i=1}^4\epsilon(x_i)\epsilon(x'_i)
+           =\one_{\{\text{each residue occurs an even number of times}\}} .
+\]
+This follows by independence of the fair signs. The expectations are nested as the resolution increases.
+
+\subh{Why every moving graph eventually disappears}
+For the graph \((1/q,q,q,1/q)\) with \(q\ne1\), the first value must match one of the seven others modulo \(2^n\) if the multiplier survives. In the limit a match with its own target would require \(x_1=x_1/q\), hence \(x_1=0\). A match with any other arm or its target is null by independence and absence of atoms, even after restricting to the allowed graph. Thus \(P_n\) converges on trace \(L^2\) to the position expectation, with the pointer left intact. Use dominated convergence on each graph and then orthogonality.
+
+\panel{\topic{A smaller exact average}At most \(\sum_{j=0}^3\binom nj\) independent fair bits suffice to implement the same average. Regard a residue as \(n\) bits and use the sign \((-1)^{f(x)}\), with \(f\) a random multilinear polynomial of degree at most three over \(\mathbb F_2\), all coefficients independent and fair.}
+
+Indeed for any chosen point among at most eight distinct residues, an affine binary form equal to one there leaves at most half the other points on average. Choose one no worse than the average. Repeat on the survivors. Three forms suffice to reduce the number including the target from eight to four to two to one. Their product isolates the target. If any multiplicity is odd, adding the isolating polynomial pairs the two opposite signs in the average. All even multiplicities always give one. \markend
+
+\newpage
+\heading{18}{A resolution bound for the identical signs}{UNRESOLVED ENTROPY AT A SINGLE PRIME}
+The first arm has arithmetic law in both trace conventions. Its marginal at two has a density relative to Haar on \(\Z_2\) bounded by
+\[
+ C_2=\frac{1}{Z}\sum_{j\ge1}
+     \frac{2^{v_2(L_j)}\log(1+1/j)}{L_j}
+ \le \frac{\log2+1}{\log2}<\frac52 .
+\]
+Indeed only the factor at two is removed when integrating the other coordinates. For \(j\ge2\) use \(2^{v_2(L_j)}\le j,\ L_j\ge j(j-1)\). The first shell gives \(Z\ge\log2\).
+
+\panel{\topic{Theorem 7}For the sign group on page 17 and \(q=A/B>1\),
+\[
+ \loss(P_n\HHt_1)
+     \le \frac{1}{1-b}\sum_{q>1} b_q^2
+                 \min\{1,\tfrac52(A+5)2^{-n}\}.                     \tag{9}
+\]
+Thus equality of phase costs at the original strength for all finite signs implies zero information loss. For any lossy device a finite sign with a strictly positive gap exists.}
+
+\topic{Proof}In the survival test the first source can match one of six values from other arms. Condition on those arms, dropping the graph restrictions on the first one for this upper bound. Each match has at most \(C_2 2^{-n}\) in unnormalized measure. A self-match requires
+\((A-B)x_1\in A2^n\Z_2\),
+of measure at most \(C_2 2^{v_2(A-B)-n}\le C_2(A-1)2^{-n}\).
+The reverse graph has the same surviving mass by traciality. The pointer variance on a graph is at most one. Use (3) for \(P_n\HHt_1\), resolving the squared norm as in (5). This gives (9). The series tends to zero by domination. Apply (8). \markend
+
+\topic{Example for [50]}At \(n=12\) the residual bound is below \(4.744\times10^{-9}\) nats. Use \(b\le1/8\) and overcount denominators by \(A-1\). Beyond \(A=48\), bound the tail before the factor \(8/7\) by \(3.5(5/2)2^{-n}/(2304\cdot48^9)\), since \(A+5\le3.5A\). This bounds the unresolved term in (8), with no claim that the average phase gap itself is that small.
+
+\subh{What finite precision guarantees}
+If a lower bound \(\loss(\HHt_1)\ge\ell>0\) is known, take the right side of (9) below \(\ell/2\). Then at least one setting at this precision has phase gap at least \(\ell/2\) by (8). Conversely an upper bound on the average gap bounds the full loss after adding the residual term. These implications do not require a lower bound on the individual graph probabilities.
+
+\newpage
+\heading{19}{Recovering the entire loss from phase costs}{VARY THE SOURCE STRENGTH AND INTEGRATE}
+The two terms of (8) need not be equal. One can nevertheless extract the exact information loss by varying the preparation strength. Keep all device parameters fixed.
+
+\panel{\topic{Theorem 8}Using only identical four-arm signs at two,
+\[
+   \loss(\HHt_1)=
+     \lim_{n\to\infty}\int_0^1
+           \EE_{\epsilon,n}\gap_\lambda(S_\epsilon)
+                                  \,\frac{\dd\lambda}{\lambda}.
+                                                                    \tag{10}
+\]
+For (1) this is \(4\int_0^1\lim_n\EE_{\epsilon,n}
+\gap_{\theta^4}(S_\epsilon)\,\dd\theta/\theta\).}
+
+\topic{Proof}Set \(A_\lambda=1+\lambda j(X),\ B_\lambda=\iota FA_\lambda\). Page 17 gives \(P_nA_\lambda\to1\) and \(P_nB_\lambda\to1\) in trace \(L^2\). Hence the average gap tends to
+\[
+ \begin{aligned}
+ &\Omega((A_\lambda-1)\log A_\lambda)
+                 -\Omega((B_\lambda-1)\log B_\lambda)\\
+ &\hspace{45pt}=\lambda\frac{\dd}{\dd\lambda}\loss(A_\lambda).
+ \end{aligned}
+\]
+Differentiate the trace expression on page 7. The derivatives of the linear terms have trace zero. Since \(\norm{A_\lambda-P_nA_\lambda}\le2\lambda b\) and \(\norm{\log A_\lambda}\le\lambda b/(1-b)\), the nonnegative averaged gap is bounded above by the joint average \(2\lambda^2 b^2/(1-b)\). Integrate by dominated convergence and use \(\loss(1)=0\). \markend
+
+\subh{Finite statistics}
+At fixed \(\lambda=1\) the limiting average equals \(\loss(\HHt_1)\) plus the reversed entropy loss against the reference, in agreement with [52]. The strength integral removes this extra term. Omitting \(0<\lambda<\lambda_0\) costs at most \(\lambda_0^2 b^2/(1-b)\).
+
+For a finite \(n\), let \(B_n\) denote the right side of (9). In the proof of (9) the squared norm of \(P_n W_0\) is at most \(2(1-b)B_n\). To bound the integration error itself one can instead use \(P_n j(X)\) and \(P_n\iota F j(X)\). The same bound applies to both by dropping the variance factor on every surviving graph. Thus the error in (10) before taking \(n\to\infty\) is at most
+\[
+ \int_0^1 2\sqrt{2(1-b)B_n}\,\frac{\lambda b}{1-b}\dd\lambda
+       = b\sqrt{\frac{2B_n}{1-b}}
+\]
+by trace Cauchy--Schwarz against the two logarithms.
+
+The signs on each fixed table are exact. Evaluating (10) requires a limit of experiments. Neither the integral nor the average over a growing set of phase choices is assumed to have zero preparation cost in ATG.
+
+\newpage
+\heading{20}{One bit can hide an extensive cost}{INDEPENDENT RESETS AND A REUSED POINTER}
+Return to the conditional block on page 6. In the eigenbasis of \(J\), the conditional states are classical distributions on \(x=\pm1\),
+\[
+        p_z(x)=\frac{1+zux}{2},\qquad z=\pm1,\quad 0<u\le1/4 .
+\]
+The shell phase exchanges \(p_+\) and \(p_-\). Denote their common directed relative entropy by \(C=2u\ata u\). Take \(n\) trials, applying the phase to a prescribed, known subset of \(m\) trials in one hypothesis and to none in the other. All four arms in a changed trial receive the same phase.
+
+\subh{Three distinct comparisons}
+\topic{Pointer known}Conditional independence gives \(mC\) by additivity of relative entropy. This holds for a fresh fair sign in each trial as well as for one sign reused throughout.
+
+\topic{Fresh signs forgotten}Averaging each trial gives the uniform distribution in both hypotheses. The reduced cost is zero. The lost cost is \(mC\).
+
+\topic{One sign reused and forgotten}Averaging the same sign once gives a mixture of two product distributions. When \(m=n\) the two components just exchange and the reduced cost again vanishes. Yet the mutual information of the entire data set with the sole sign is bounded by \(\log2\).
+
+\panel{\topic{A rate obstruction}At \(m=n\) the information about the reused sign per trial tends to zero. The phase cost lost per trial remains exactly \(C\). Sublinear pointer entropy alone cannot imply asymptotic preservation of relative entropy between the two hypotheses.}
+
+\subh{The role of references}
+For \(0<m<n\), unperturbed trials in the same block are observations of the same hidden sign. These trials are still prepared with the moving signal. Replacing them by the unperturbed arithmetic reference \(I\) in the block would give no information about the sign. The reference trials in the calculation are copies of the prepared probe with the phase left off.
+
+The reused experiment has correlated outputs. It must be distinguished from the independent tensor power of the one-trial reduced channel [50].
+
+\newpage
+\heading{21}{How many references restore the rate?}{THE EXACT FINITE EXPERIMENT AND ITS LIMIT}
+Let \(a=\ata u\). Let \(X_i\) be independent signs of mean \(u\) and put
+\[
+     R_n=\sum_{i=1}^n X_i,\qquad
+     T_{n,m}=\sum_{i=m+1}^n X_i-\sum_{i=1}^m X_i.
+\]
+Write \(D_{n,m}\) for the reduced relative entropy when the fair sign is reused.
+
+\panel{\topic{Theorem 9}In the sector on page 20,
+\[
+ \begin{aligned}
+ D_{n,m}&=\EE[\log\cosh(aR_n)-\log\cosh(aT_{n,m})],\\
+ \lim_{m/n\to f,\ n\to\infty} \frac{D_{n,m}}n
+         &= C\min\{f,1-f\},\\
+ \lim_{m/n\to f,\ n\to\infty} \frac{mC-D_{n,m}}n
+         &= C\max\{2f-1,0\}.
+ \end{aligned}
+\]
+The reduced cost is unchanged when \(m\) and \(n-m\) are exchanged.}
+
+\topic{Proof}Since \(p_z(x)=e^{azx}/(2\cosh a)\), the mixture has mass \(\cosh(a\sum x_i)/(2\cosh a)^n\). In the perturbed mass, reverse the selected coordinates. Undoing those reversals in the expectation of the log likelihood ratio gives the first line. Global sign symmetry allows computing both even functions under the plus branch alone.
+
+The inequality \(|x|-\log2\le\log\cosh x\le |x|\) and the common variance \(n(1-u^2)\) give
+\[
+    \left|D_{n,m}- C\min(m,n-m)\right|
+         \le 2a\sqrt{n(1-u^2)}+\log 2 .
+\]
+Divide by \(n\) and use the known joint cost. The symmetry follows also by the global sign exchange. \markend
+
+\subh{Exactly half}
+At \(m=n/2\), \(T_{n,m}\) is a sum of independent centered differences. The central limit theorem and uniform integrability by the second moment give
+\[
+ \frac{mC-D_{n,m}}{\sqrt n}\longrightarrow
+            a\sqrt{2(1-u^2)/\pi} .
+\]
+Indeed \(\EE\log\cosh(aR_n)=anu+O(1)\) since the probability of \(R_n<0\) is exponentially small. The absolute gap therefore grows even though the rate gap tends to zero.
+
+\newpage
+\heading{22}{The two sides of the halfway point}{A FINITE EXPERIMENT WITH ONE SHARED SIGN}
+\begin{center}
+ \includegraphics[width=.99\linewidth]{rates.pdf}
+\end{center}
+{\small\color{teal}The normalized block uses \(u=1/4\) for visibility. The joint line coincides with the rising half of the limiting curve and continues along the dashed segment. The finite curve is computed by the two binomial sums in Theorem 9.}
+
+With 32 of 64 trials changed, the joint cost per trial is \(0.0638532\) nats and the reduced cost is \(0.0376101\) nats. Perturbing 16 trials or 48 gives the same reduced cost per trial, \(0.0263777\) nats. Their joint costs differ by a factor of three. The block amplitude in this illustration is adjustable, separate from the much weaker setting of Theorem 5B.
+
+\subh{Strictly more unchanged trials}
+There is an absolute estimate when \(n-2m\ge\delta n\) for fixed \(\delta>0\). Put \(g(x)=\log(1+e^{-2ax})\). Theorem 9 gives
+\[
+      0\le mC-D_{n,m}=\EE[g(T_{n,m})-g(R_n)]\le\EE g(T_{n,m}).
+\]
+On \(T_{n,m}\ge\delta nu/2\), use \(g(T_{n,m})\le e^{-a\delta nu}\). Elsewhere use \(g\le\log2+2an\). Hoeffding's inequality gives
+\[
+       mC-D_{n,m}\le e^{-a\delta nu}
+                         +(\log2+2an)e^{-\delta^2 n u^2/8}.
+\]
+Thus a strict reference majority makes even the absolute gap vanish in this example. A strict majority of changed trials leaves an extensive gap. This threshold concerns a prescribed trial allocation with one reused sign. It differs from the identity-mass threshold of [51].
+
+\newpage
+\heading{23}{What is intrinsic to the preparation?}{CONCLUSIONS, SOURCES AND LIMITS}
+\topic{The source provides the intervention}The density of the arithmetic state relative to the trace identifies the first depth shell. Applying its sign on every copy gives a stationary comparison built from the original preparation. The affine clock phase would disappear. The first-shell test detects loss in weak response. Cutting the shell halfway in depth gives an exact test at any positive strength.
+
+\topic{The reversible experiment retains the cost}The joint state carries the original phase comparison through the interaction, and the position phase itself is fixed. Erasing the pointer is a further channel. Even if every conditional phase is reversible and both phase choices use identical four-arm preparations, that channel can lose information that distinguishes the two choices.
+
+\topic{Exact preservation would suffice}Equality in Theorem 3, 5A or 5B, or in every finite sign test of Theorem 7, forces the joint density to be independent of the pointer. If the one-record mean phase is a nonzero constant on each marked graph, the endpoint phases must then agree almost everywhere [51]. Indeed variance zero makes their ratios deterministic, and equal nonzero means force those ratios to be one.
+
+\panel{\topic{Next question}Does the arithmetic preparation distinguish a reference record which experiences the same pointer action while remaining unchanged under the phase intervention? In the binary experiment its number and its sharing of the hidden sign determine the recovered rate. The preparation studied here does not prescribe such an allocation.}
+
+\subh{Sources and limits}
+{\small The numbered references are Adelic ATG research notes. [19, 20] give the two measures and the section volumes. [21] compares specifically encoded entropy tests with ATG tensor comparison. [24, 42, 43] supply the clock experiment and stationary restrictions. [49--52] specify the common phase controls, the site convention, the transported probe and its modular tests. For background see D.~Petz, \emph{Sufficient subalgebras and the relative entropy of states of a von Neumann algebra}, Comm.\ Math.\ Phys.\ 105 (1986), 123--131. We use the classical Hermite--Lindemann theorem on page 15 and Hoeffding's bounded sum inequality on page 22.
+
+These results apply to the specified position-controlled interactions and stationary preparations. The rate calculation concerns a conditional two-level sector. Relative entropy in nats is separate from the ATG rate for extra tensor copies. No general classification of quantum couplings or physical time law is asserted. The arguments have not been independently peer reviewed.
+
+The offline experiment \texttt{phase-cost.html} and calculator \texttt{phase\_cost.py} illustrate the results. Run \texttt{python3 check\_phase\_cost.py} for the finite checks.}
+
+\end{document}

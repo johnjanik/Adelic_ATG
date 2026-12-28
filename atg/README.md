@@ -103,6 +103,8 @@ The fifty-first note, [When can the shared pointer be forgotten?](forgetting/atg
 
 The fifty-second note, [Do the two modular clocks agree?](clocks/atg-clocks.pdf), identifies the positions protected under every shared phase control. A single modular correlation or sufficiently fine depth returns can detect information lost with the pointer. The [offline experiment](clocks/clocks.html) and [calculator and checks](clocks/README.md) compare parity changes, position phases and finite resolution.
 
+The fifty-third note, [Who retains the cost of a position phase?](phase-cost/atg-phase-cost.pdf), gives a binary position test of lossless forgetting at any positive strength. Reversible preparation preserves the joint phase cost. Forgetting a shared pointer can erase it. The [offline experiment](phase-cost/phase-cost.html) and [calculator and checks](phase-cost/README.md) cover arithmetic depth cuts, weak inputs and repeated uses of one hidden sign.
+
 The first note uses pdfLaTeX. Run these commands from the extracted directory.
 
 ```sh
