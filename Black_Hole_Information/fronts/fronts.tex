@@ -1,0 +1,636 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Does arithmetic matter determine a common causal speed?},
+pdfsubject={Signal propagation, modular clocks and Archimedean position},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CAUSAL PROPAGATION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Matter probes and modular clocks\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{1d3d0eb}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/1d3d0ebb4b8b562505affc7b67c8cb6efa170207/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\lie}{\mathcal L}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\De}{D_{\mathrm{ret}}}
+\newcommand{\Gf}{G_{\mathrm{far}}}
+\newcommand{\Ward}{\mathcal W}
+\newcommand{\sym}{\mathrm{Sym}}
+\newcommand{\Hess}{\mathsf K}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\la}{\Lambda}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lh}{\mathscr L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\Linf}{L^\infty}
+\begin{document}
+\color{ink}
+
+\pg{01}{Does arithmetic matter determine a common causal speed?}{ARCHIMEDEAN POSITION AND SIGNAL PROPAGATION}
+Two senders act independently on the matter arms of the same rational interaction. A single receiver measures whether the reconstructed real coordinate is at most $1/2$. One sender raises that probability and the other lowers it. This lets us compare arrival times without assigning a speed to an invisible signal.
+
+\boxx{\tagline{The positive result}In the selected local current theory, form the right half-lines generated by the placed interaction and its marked arms. Their own vacuum modular groups recover a common translation. With this comparison as time, the two probes have the same asymptotic front speed. The difference of arrival times between two distances is exactly the same for both.}
+
+\subh{What fixes the answer?}
+The arithmetic exchange alone leaves a choice of which modular cuts compare elapsed time. Even with the receiver fixed, other comparisons available in the same theory give unequal travel times. In this class one can detect exactly when a common speed is necessary by checking whether the moving interaction remains localized on a scale small compared with the distance travelled.
+
+Using the exchange itself as time gives a different obstruction. In the original log position it permits immediate transitions across any gap. Two conserved quantities nevertheless make large displacements extraordinarily improbable.
+
+\subh{What a physical test must distinguish}
+A strict causal front and a signal above a fixed detection threshold can separate. We prove this for an additional null translation with a freely chosen mass on each matter channel. A common longitudinal cone can coexist with loss of one signal at long range. A causal metric and its calibration in physical units remain open.
+
+{\small\color{teal}
+\slink{02}{The original arithmetic dynamics, pp.~2--4}\quad$\cdot$\quad
+\slink{05}{Two working probes, pp.~5--9}\\
+\slink{10}{The clock of the interaction, pp.~10--12}\quad$\cdot$\quad
+\slink{13}{Competing comparisons, pp.~13--16}\\
+\slink{17}{A second null direction, pp.~17--22}\quad$\cdot$\quad
+\slink{23}{Physical interpretation and sources, pp.~23--24}}
+
+\pg{02}{Three coordinates and one receiver}{WHAT IS HELD FIXED}
+Write $x=x_\infty$ and let $y$ have probability Haar measure on $\shl$. With $L_j=\lcm(1,\ldots,j)$ use the arithmetic window
+\[
+ \U=\{0<x\le1,\ y\in L_{\lfloor1/x\rfloor}\shl\},\qquad
+ \dd\tau=\frac{\dd x\dd y}{V},\qquad \dd\psi=\frac{\dd x\dd y}{Zx}.
+\]
+Here $V\simeq0.602409$ and $Z\simeq0.968574$ normalize the laws. In the finite crossed product corner take the identity coefficient first. For $q>0$ rational, $w_q$ is the compressed arrow multiplying both coordinates by $q$. Its initial projection $P_q$ tests membership of $(qx,qy)$ in $\U$ and its final projection is $P_{1/q}$.
+
+\subh{The full interaction from the detector study}
+Take three distinguishable arms in the product state $\rho=\psi\otimes\tau\otimes\psi$. Set $h_q=\tau(P_q)$ and $\mu_q=\psi(P_q)$. Use exactly
+\[
+ J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad
+ G=\sum_{q>1}\lambda_q(J_q+J_q^*),\quad
+ \lambda_q=h_q^2h_{q^2}.                                             \tag{1}
+\]
+For $q=a/b>1$ reduced, the source requires $x\le b/a$ and $y\in b\shl$, so $\lambda_q\le V^{-3}a^{-4}$ and the series converges in norm.
+
+The modular action of the first arm gives $J_q$ the phase $q^{-\ii t}$. Averaging against $e^{\ii t\log q}$ isolates $\lambda_qJ_q$ even for dense frequencies, by absolute summability. Slicing its squared modulus over the other arms and taking support gives $P_q$. The detector study, pp.~11--15, proves
+\[
+ x^{-1}=\sup(\{1\}\cup\{q>1:P_q=1\})\qquad\text{almost surely}.
+\]
+In particular $A=\one_{x\le1/2}=P_2$ on the first arm. Multiplication by two preserves the required integrality and only decreases the required depth.
+
+\boxx{\tagline{Coordinates}The depth $r=-\log x$ belongs to the arithmetic window. The location of a detector on a null line is a separate coordinate. A longitudinal spatial distance requires still more structure. We compare all three.}
+
+\pg{03}{What if the exchange itself generates time?}{STRICT PROPAGATION IN THE ARITHMETIC WINDOW}
+Consider $U(t)=e^{-\ii tG}$. This tests an interpretation of the gate parameter as time. The internal modular group of the original arithmetic state leaves every position event stationary.
+
+\subh{Immediate transitions}
+Let $E,F$ be the first-arm projections of two disjoint open intervals of $r$ in $(0,\infty)$, with $E$ deeper than $F$. There is a rational $q>1$ carrying a subinterval of $E$ into $F$ in one step, since $\log q$ is dense. Restrict to a compact subinterval of that overlap. All finite divisibility conditions then hold on a common positive-measure subgroup. The other two arms have nonzero arrows too.
+
+Consequently $FGE\ne0$. Indeed the nonzero term $FJ_qE$ cannot cancel against other labels, by coefficient extraction on the second arm. Thus
+\[
+   F U(t) E=-\ii t FGE+O(t^2).
+\]
+There is strictly positive transition probability at every sufficiently small nonzero time from the state conditioned on $E$. The same holds in reverse. Even the commutator $[F,U(t)E U(t)^*]$ has a nonzero linear coefficient, as seen in its $F,E$ block.
+
+\boxx{\tagline{Conclusion}No finite propagation cone in the distance $|r-r'|$ governs this dynamics. More generally, bounded $G$ makes each matrix element of a Heisenberg commutator entire in $t$. Exact vanishing on a time interval would imply vanishing for all time.}
+
+\subh{Two conserved quantities}
+On the joint window let $r_j$ be the depth on arm $j$. A step $J_q$ changes the depths by $(-1,-1,2)\log q$. Both
+\[
+                   r_1-r_2,\qquad 2r_1+r_3                          \tag{2}
+\]
+are conserved. All their spectral projections commute with every step and hence with $U(t)$. Every trajectory allowed by these projections has $0\le r_1\le(2r_1+r_3)_{\rm initial}/2$. An arbitrarily fast transition need not carry an appreciable probability.
+
+\pg{04}{An all-time bound on large jumps}{THE OTHER ARMS MUST SUPPLY THE DISPLACEMENT}
+Measure the first depth before and after applying $U(t)$ to the product state. Joint finite partitions of the three initial depths leave the unconditioned state unchanged. With $D>0$, (2) and nonnegativity give
+\[
+\begin{aligned}
+ \Pr(r'_1-r_1\ge D)&\le\psi(r_3\ge2D),\\
+ \Pr(r_1-r'_1\ge D)&\le\tau(r_2\ge D).
+\end{aligned}                                                        \tag{3}
+\]
+These statements also hold after conditioning the initial target on any event of positive probability. They follow by simultaneous position partitions and a limit, since spectral sectors with different conserved values cannot communicate.
+
+For $D=\log n$ with $n$ an integer, the two upper bounds are
+\[
+      \frac1Z\sum_{j\ge n^2}\frac{\log(1+1/j)}{L_j},\qquad
+      \frac1V\sum_{j\ge n}\frac{1}{j(j+1)L_j}.
+\]
+Since $L_j\ge2^j/(j+1)$, each tail beginning at $m$ is at most $2^{2-m}$ before normalization. This elementary estimate follows, for example, because every binomial coefficient in row $j$ divides $L_j$, by the prime-power formula for factorials.
+
+\begin{center}\includegraphics[width=.98\linewidth]{tails.pdf}\end{center}
+{\small The vertical axes give minus the base-ten logarithm of the donor probabilities. Larger values mean less available probability. At $D=\log4$ the bounds are $9.71\times 10^{-8}$ and $0.00861$. The two vertical scales differ.}
+
+\tagline{Scope}At fixed preparation there is no sustained propagation to arbitrarily large depth with fixed nonzero probability. Replenishing the other arms during a run changes this experiment. Equation (3) concerns transfers between depth bins, prior to assigning any spatial location to the device.
+
+\pg{05}{Can both matter arms send a bit?}{ONE ARITHMETIC MEASUREMENT AND TWO INDEPENDENT INPUTS}
+Use the same observable for every trial. At the receiving interval, apply $e^{-\ii\epsilon G}$ and read $A=P_2$ on arm 1. The resulting effect before the gate is
+\[
+                  B=e^{\ii\epsilon G} A e^{-\ii\epsilon G}.
+\]
+A sender encodes zero by doing nothing. For one, use the following unital completely positive map in the Heisenberg picture on a single arm,
+\[
+ \mathcal E_s(X)=w_s^*Xw_s+(1-P_s)X(1-P_s).
+\]
+It carries the part in the source of $w_s$ forward and leaves the unused part in place, discarding the outcome. No postselection occurs. With $b=3/2$, choose
+\[
+      \mathcal E^{(2)}=\mathcal E_b\text{ on arm 2},\qquad
+      \mathcal E^{(3)}=\mathcal E_{b^2}\text{ on arm 3}.
+\]
+Use a fresh trial for each sender. Both arrows are available from the frequency component of (1) at $\log b$. A simple tensor determines each factor line up to scalar. Its partial isometry normalization fixes the modulus, the phase drops out of the channel, and on the third arm we take the adjoint.
+
+\boxx{\tagline{Nonzero contrast at alignment}At pulse strength $\epsilon=8$, write $\Delta_j=\rho(\mathcal E^{(j)}(B))-\rho(B)$. Then
+\[
+             \Delta_2>9\times 10^{-6},\qquad \Delta_3<-19\times 10^{-6}.          \tag{4}
+\]
+The inequalities hold for the infinite generator and every numerator cutoff at least three. They use the trace coefficients of (1). The choice of pulse strength is experimental.}
+
+\subh{Why test a channel?}
+On the second arm a unitary applied within the tracial algebra would preserve its state. The discarded record permits a genuine intervention. A diagonal density remains diagonal. Relative to its initial state the new density on arm 2 is $1-P_b+P_{1/b}$, and on arm 3 it is $1-P_{b^2}+b^2P_{1/b^2}$. This follows by pushing the source measure along the arrow, using trace invariance and the factor $1/x$ in $\psi$.
+
+\pg{06}{The response of the common receiver}{COMPUTING THE COEFFICIENT OF THE PULSE SQUARED}
+Allow any diagonal product state $\psi\otimes\nu\otimes\eta$. Define
+\[
+\begin{aligned}
+ k_q&=\psi(P_q\one_{\{x\le1/2<qx\}}),\\
+ p_q&=\nu(P_q),\qquad \bar p_q=\nu(P_{1/q}),\\
+ z_q&=\eta(P_{q^2}),\qquad \bar z_q=\eta(P_{1/q^2}).
+\end{aligned}
+\]
+Bars distinguish the reverse domain. At the reference state $p_q=\bar p_q=h_q$, $z_q=\mu_{q^2}$ and $\bar z_q=q^{-2}z_q$.
+
+The coefficient of $\epsilon^2$ in the receiver probability is
+\[
+              \sum_{q>1}\lambda_q^2 k_q
+                    (q^{-1}\bar p_q z_q-p_q\bar z_q).                 \tag{5}
+\]
+Indeed the second-order operator is $GAG-(G^2A+AG^2)/2$. Only opposite arrows of equal label have an identity coefficient. A forward transition removes probability from the threshold when it crosses. The reverse transition adds probability, and pulling its target law back to the lower cell contributes $1/q$.
+
+\subh{The selected ratio}
+For $q=b=3/2$ abbreviate $h=h_b$, $m=\mu_{b^2}$, $k=k_b$, and put
+\[
+ v=\tau(P_b P_{1/b}),\qquad z=\psi(P_{b^2}P_{1/b^2}),\qquad
+ F=\lambda_b^2 k.
+\]
+On arm 2 the changes of $p_b,\bar p_b$ are $-(h-v),h-v$. On arm 3 the changes of $z_b,\bar z_b$ are $-m+b^2z,m-z$. Therefore the $b$ contributions to the coefficients of $\Delta_2,-\Delta_3$ respectively are
+\[
+       X=F(h-v)m(b^{-1}+b^{-2}),\qquad
+       Y=Fh\{m-z+(m-b^2 z)/b\}.                                      \tag{6}
+\]
+The overlapping domains are retained here. Discarding their intersections would change the answer. Page 7 bounds the sum of all remaining contributions, allowing either sign.
+
+\pg{07}{Do the remaining ratios cancel the signal?}{ARITHMETIC BOUNDS FOR THE INFINITE SUM}
+A change of density bounded in absolute value by $d$ relative to the original state changes each event weight by at most $d$ times the old weight. Here $d=1$ for arm 2 and $d=b^2$ for arm 3. The two absolute errors in (6) are thus at most $D$ and $b^2D$, where
+\[
+ D=\sum_{q\ne b,\ q>1}\lambda_q^2 k_q h_q\mu_{q^2}(q^{-1}+q^{-2}).
+\]
+We also need
+\[
+ E=\rho(G^2)=\sum_{q>1}\lambda_q^2 \mu_q h_q\mu_{q^2}(q^{-1}+q^{-2}),
+ \qquad M=2\sum_{q>1}\lambda_q\ge\|G\|.
+\]
+The expression for $E$ again uses diagonal extraction. Every bound remains valid after removing terms other than the selected one.
+
+\subh{Finite enclosures and analytic tails}
+For a numerator cutoff $H$, the omitted sum in $M$ is at most $V^{-3}H^{-2}$. For $D$ and $E$ each omitted sum is at most $2/(7V^7H^7)$. Use $h_q\le1/(Va)$ at numerator $a$, drop the state factors bounded by one and count at most $a$ labels. The remaining power sums are bounded by integrals.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Value through $H=32$ & Certified inequality\\
+\midrule
+$X$ & $1.9926653\times 10^{-7}$ & $>1.9926\times 10^{-7}$\\
+$Y$ & $3.7756185\times 10^{-7}$ & $>3.7756\times 10^{-7}$\\
+$D$ & $3.5358145\times 10^{-9}$ & $<3.83\times 10^{-9}$\\
+$E$ & $5.1062370\times 10^{-7}$ & $<5.2\times 10^{-7}$\\
+$M$ & $0.022164913$ & $<0.027$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Page 9 describes the rational interval checks. The last column includes the infinite tails. These inequalities give lower bounds $1.95\times 10^{-7}$ and $3.68\times 10^{-7}$ on the coefficients of $\Delta_2$ and $-\Delta_3$ respectively. A bound on the higher powers is still needed for an actual finite signal.
+
+\pg{08}{A finite pulse with a controlled error}{FROM A SUSCEPTIBILITY TO A DETECTABLE CHANGE}
+The receiver probabilities are even in $\epsilon$ for these diagonal input states. Complex conjugation in the real crossed product representation fixes the partial shifts, the real coefficients of $G$, the event and all three diagonal input laws. It reverses $\ii$ and preserves real expectations of self-adjoint operators.
+
+For any of these states $\varphi$ and $n\ge2$,
+\[
+      |\varphi(\operatorname{ad}_G^n A)|
+                    \le 2^n\varphi(G^2) M^{n-2}.
+\]
+In the binomial expansion, terms with $G$ on both sides of $A$ satisfy this estimate before the factor $2^n$ by Cauchy--Schwarz. For an end term, $\varphi(AG^n)=\varphi(AG^n A)$ since $A$ centralizes $\varphi$. Use $|G^n|\le M^{n-2}G^2$ and $\varphi(AG^2 A)\le\varphi(G^2)$.
+
+The changed state is dominated by $(1+d)\rho$. The constant terms cancel. The absolute remainder of each contrast beyond the quadratic term is bounded by
+\[
+       (2+d) E\,\frac{2 M^2\epsilon^4}{3}
+                        \left(1-\frac{4M^2\epsilon^2}{30}\right)^{-1}, \tag{7}
+\]
+when the denominator is positive. This sums the even powers starting at four using the maximal ratio to the next term.
+
+\begin{center}\includegraphics[width=.99\linewidth]{bounds.pdf}\end{center}
+{\small Colored curves give guaranteed contrasts in the indicated direction, in millionths of probability. Gray curves give bounds on the omitted powers in the same units.}
+
+At $\epsilon=8$, the errors are less than $3.13\times 10^{-6}$ and $4.43\times 10^{-6}$. Subtracting them from the quadratic lower estimates proves (4). Pulse strength times $\|G\|$ is below $0.216$, so this gate also determines its generator by the principal logarithm.
+
+\pg{09}{How to verify the signs}{INTEGER ENCLOSURES AND A SEPARATE MATRIX TEST}
+For $q=a/b'$ and $s=c/d'$ reduced, use $w=1/x$ and subdivide at every change of
+\[
+         j=\lfloor w\rfloor,\quad k=\lfloor w/q\rfloor,\quad
+         m=\lfloor w/s\rfloor .
+\]
+All must be positive. On an interval $[l,h]$ in this partition the finite-coordinate mass for $P_q P_s$ is $1/N$, where
+\[
+       N=\lcm\left(L_j,\frac{b'L_k}{\gcd(a,L_k)},
+                            \frac{d'L_m}{\gcd(c,L_m)}\right).
+\]
+The unnormalized trace and state contributions are $(1/l-1/h)/N$ and $\log(h/l)/N$. For $k_q$ keep $j\ge2,k=1$ with $s=1$. This works for forward and reverse domains.
+
+\subh{A check without floating-point decisions}
+Use all 323 ratios through height 32. For each mass keep $j\le64$ and add at most $2^{-63}$ to its unnormalized upper bound for the shell tail. For the logarithm use $z=(h-l)/(h+l)\le1/3$ and
+\[
+ 0\le\log(h/l)-2\sum_{i=0}^{27}\frac{z^{2i+1}}{2i+1}
+               \le\frac{2(1/3)^{57}}{57(1-1/9)}<10^{-24}.
+\]
+Round each term down in units of $10^{-24}$, allowing 29 units above the sum. Divide by the finite index with outward rounding. Enclose $V,Z$ by the same procedure. Every inequality behind (4) is checked with integers and rational fractions. Decimal values in the tables are for inspection.
+
+\subh{Independent diagnostic}
+Take the labels $2,3,4,6,7,8$ on the first two arms and their squares on the last. Use all 11 forward ratios and trace weights from the finite shifts. Use inverse label weights on arms 1 and 3 and uniform weights on arm 2. On the 216-dimensional product the diagonal of the second-order operator agrees with (5) after taking each state. Direct exponentiation gives the same signs for sufficiently small pulses. This graph tests the algebra of the calculation. The Haar bounds use the actual window.
+
+\pg{10}{Generate local algebras from the interaction}{THE VACUUM AND THE PLACEMENT}
+Use the selected chiral current net of Foundations 38. Keep the half-line algebras $M_a$, vacuum $\Om$, positive translation generator $P$ and interval algebras $\A((a,b))=M_a\cap M_b'$. Write
+\[
+ T(u)=e^{\ii uP},\quad V_s=\Delta_{M_0,\Om}^{-\ii s/(2\pi)},\quad
+ V_s T(u)V_s^*=T(e^s u),\quad W(a,L)=T(a)V_{\log L}.
+\]
+In particular $W(a,L)$ takes $(0,1)$ to $(a,a+L)$ and fixes $\Om$. Three mutually orthogonal groups of real residue channels give independent current factors with product vacuum. We use all channels in the chosen groups and suppress any spectators.
+
+\subh{One placement for the entire test}
+Fix the normal state-preserving local representation of the three arithmetic arms from the detector study, p.~20, in those three factors. Its image lies in $(0,1)$ and the restricted vacuum state is $\rho$. It uses one thermal oscillator and an independent continuous label per arm. We require no particular mode shape. Denote represented operators by the same symbols.
+
+Let $C_j$ be the algebra generated by all normal slices of $G$ on leg $j$, taking functionals on the other legs. Here $C_j$ contains each corresponding partial shift by orthogonal coefficient extraction on the other arms. Conversely the series (1) belongs to $C_1\overline\otimes C_2\overline\otimes C_3$. Thus the three source and receiver operations are available from these marked algebras.
+
+\boxx{\tagline{Interaction half-lines}For $a\in\R$, put
+\[
+ N_a^j=\bigvee_{u\ge a,\,L>0}\Ad W(u,L)(C_j),
+ \qquad N_a=N_a^1\overline\otimes N_a^2\overline\otimes N_a^3\subset M_a.
+\]
+They contain the interaction at every indicated interval. Their construction uses its entire affine family, the arm decomposition and the vacuum law. A single abstract operator has no such interval labels.}
+
+We now check whether restricting to these observed algebras loses the common modular translation.
+
+\pg{11}{The common clock survives restriction}{AN INTERNAL MODULAR RECONSTRUCTION}
+Let $\HH_*=\overline{(\bigvee_a N_a)\Om}$. Both translations and dilations preserve $\HH_*$. We work on that subspace when referring to the modular operators of $N_a$.
+
+\boxx{\tagline{Theorem}Every $N_a$ has cyclic and separating vacuum on $\HH_*$. Its full modular dilation is the restriction of
+\[
+                  V_{a,s}=T(a)V_s T(-a).
+\]
+Consequently the two modular groups of $N_0$ and $N_d$ recover
+\[
+                  V_{0,s}V_{d,s}^*=T((e^s-1)d)                     \tag{8}
+\]
+on $\HH_*$. A single common choice of the separation $d>0$ sets the translation unit.}
+
+\tagline{Cyclicity}If $\xi\in\HH_*$ is perpendicular to $N_a\Om$, then for $C\in N_b$ the function $\ip{\xi,T(u)C\Om}$ vanishes for all sufficiently large $u$, by translation covariance. It is the continuous boundary value of a bounded analytic function in the upper half-plane by $P\ge0$. Reflection across the zero interval and analytic uniqueness imply it vanishes everywhere. Taking all $b,C$ gives $\xi=0$. Separation follows from $N_a\subset M_a$.
+
+\tagline{The clock}Dilating about $a$ permutes the intervals generating $N_a$. The algebra is invariant under the ambient modular group, so modular restriction gives the claimed action. The implementers agree because they fix $\Om$ and agree on $N_a\Om$. Equation (8) follows from the affine law. This argument also works for each arm separately and for the smaller algebra generated solely by the placed $G$'s on its own cyclic space.
+
+\subh{The motion is nontrivial}
+Within $(0,d)$ place a copy of the apparatus. A probe changes the receiver by (4), so the two operations cannot commute. If $N_0=N_d$, the receiver would commute with the sending operations by ambient locality. Hence the inclusions are proper. The identity (8) uses their modular groups directly, without taking a formal difference of unbounded operators.
+
+\pg{12}{A common speed measured by both probes}{FIRST ARRIVAL WITHOUT KNOWING THE PULSE SHAPE}
+Use the marked operations in $(0,L)$, scaled from the unit interval. For arm $j$ write $K_{j,\ell}$ for the two sending operators from p.~5. Set
+\[
+ F_j(u)=\sum_\ell\ip{\Om,K_{j,\ell}^*\,\Ad T(u)(B)K_{j,\ell}\Om}
+                              -\ip{\Om,B\Om}.
+\]
+This is the change in a local probability caused by a nonselective source. It is continuous. At $u=0$, $F_j(0)=\Delta_j$. At $|u|\ge L$, disjoint intervals and $\sum K_{j,\ell}^*K_{j,\ell}=1$ give $F_j(u)=0$. We have an operational response even when the first-order commutator expectation vanishes.
+
+\subh{Use the translation recovered in (8)}
+Place the receiver at $-R$ with $R>L$, and move its Heisenberg observable by $T(t)$ with $t\ge0$. The response equals $F_j(t-R)$. This convention follows propagation in one orientation. For any probability threshold $0\le\eta<9\times 10^{-6}$ define
+\[
+   d_j(\eta)=-\inf\{u:|F_j(u)|>\eta\},\qquad 0<d_j(\eta)\le L .
+\]
+The case $\eta=0$ detects mathematical support. Positive $\eta$ models fixed sensitivity. Exact registration at $u=0$ prevents an empty set.
+
+\boxx{\tagline{Arrival law}The infimum of detection times is
+\[
+        t_j(R;\eta)=R-d_j(\eta),\quad
+        t_j(R_2;\eta)-t_j(R_1;\eta)=R_2-R_1.                          \tag{9}
+\]
+One separation can mix a source offset with a travel time. Two separations remove the offset exactly.}
+
+The value one is a speed in units of a specified null translation per unit of that same group parameter. The measurable fact is equal slopes for both working probes. Absolute first times can differ. At this stage $R$ is a separation on the single line, with no independent spatial ruler or timelike clock.
+
+\pg{13}{What if the observer uses one modular flow?}{DILATION TIME AND TRANSLATION TIME}
+The vacuum modular group of the single half-line $N_0$ acts on a position $a>0$ of the apparatus by $a\mapsto e^{-2\pi t_{\rm mod}}a$. It gives a definite common rate in log distance from that cut. It does not advance ordinary affine distance by a constant per unit modular parameter.
+
+Place the sender in $(a,a+L)$. Place a scaled receiver initially in $e^{-r}(a,a+L)$ with $r>\log(1+L/a)$. Let $s=-2\pi t_{\rm mod}$ increase from zero. The measured response is a function of $s-r$ alone. It equals the contrast (4) at $s=r$ and vanishes before the dilated receiver can meet the sender. Thus
+\[
+     r-\log(1+L/a)\ \le\ s_j(r;\eta)\ \le\ r,\qquad
+     s_j(r_2;\eta)-s_j(r_1;\eta)=r_2-r_1 .                           \tag{10}
+\]
+Here $r$ denotes a logarithm of interval scale ratios, distinct from the target depth on p.~2. The receiver must be rescaled along with its position. A fixed-width detector at varying distances is a different test.
+
+\subh{A choice available even inside the observed algebras}
+The arm algebras in (8) also admit independent cuts. Let $P_j$ generate translation on arm $j$, so $P=P_1+P_2+P_3$. Compare $N_0$ with
+\[
+       N[\mathbf v d]=N_{v_1 d}^1\overline\otimes N_{v_2 d}^2\overline\otimes N_{v_3 d}^3,\qquad v_j>0 .
+\]
+The vacuum is a product. Applying (8) on each factor gives the unitary
+\[
+       e^{\ii(e^s-1)dH_{\mathbf v}},\qquad
+       H_{\mathbf v}=\sum_j v_jP_j\ge0 .                             \tag{11}
+\]
+The comparison commutes with $T$ and scales under $V_s$ exactly as $P$ does. It uses modular groups already present on the marked factors.
+
+\boxx{\tagline{Logical distinction}Each individual modular group is unique. The choice is which pair of cuts supplies a clock. Unequal cuts do not reproduce the modular comparison of two prescribed common half-lines.}
+
+\pg{14}{Changing just the comparison of clocks}{SAME INTERACTION, RECEIVER, VACUUM AND SPACE TRANSLATION}
+In the setup of p.~12 use $e^{\ii tH_{\mathbf v}}$. Normalize $v_1=1$ to keep the target clock fixed. The unused arms are in translation-invariant vacua. Evaluating their partial expectation in the receiver leaves
+\[
+        F_j(v_jt-R),\qquad
+        t_j(R;\eta)=\frac{R-d_j(\eta)}{v_j}.                           \tag{12}
+\]
+This holds for the whole response curve with the very same placed $G$.
+
+\begin{center}\includegraphics[width=.98\linewidth]{arrivals.pdf}\end{center}
+{\small At $R=12$, $L=1$, each segment runs from the earliest time allowed by locality to guaranteed alignment. The choices of $(v_1,v_2,v_3)$ are $(1,1,1)$, $(1,1/2,3/4)$ and $(1,3,2)$. The dots give alignment times. No pulse shape has been fitted.}
+
+\subh{An extra conservation test}
+Apply the three marked arithmetic clock actions at rates $v_j$ to (1). The phase of $J_q$ is $q^{-\ii t(v_1+v_2-2v_3)}$. The interaction is invariant precisely when
+\[
+                           v_1+v_2=2v_3.                             \tag{13}
+\]
+All three examples satisfy this test. Identifying these rates with the spatial transport coefficients is already an extra requirement. Even it leaves a free parameter. The tracial arm uses the marked arithmetic action. Its prepared trace has trivial modular action.
+
+\tagline{A common upper bound}Product locality gives a maximum rate $\max_j v_j$, attained by a noncommuting pair on the fastest arm. Even this maximum varies at fixed target units. The examples assume chiral transport with no common Lorentz boost law.
+
+\pg{15}{A common speed from a localization test}{A NECESSARY AND SUFFICIENT CONDITION FOR (11)}
+Let $G_t=\Ad e^{\ii tH_{\mathbf v}}(G)$ for the interaction initially in $(0,L)$. Define $w_\delta(t)$ as the infimum of the lengths of intervals containing a bounded observable within operator norm $\delta$ of $G_t$. The comparison is in the original common line. Put $\Delta v=\max_j v_j-\min_j v_j$.
+
+\boxx{\tagline{Theorem}For every $0\le\delta<\lambda_{3/2}/2$,
+\[
+   \max(0,|t|\Delta v-L)\le w_\delta(t)\le |t|\Delta v+L .
+\]
+Thus $\lim_{t\to\infty}w_\delta(t)/t=\Delta v$. Sublinear width is equivalent to equality of all three speeds within this class of modular comparisons. The tolerance can be fixed, for example at $0.0028$.}
+
+\tagline{Proof}The upper bound is the length of the hull of the three translated intervals. For the lower bound take the first two arm projections $Q_j=P_2$ and on the third take $Q_3=P_4$. These are available from the respective slices. On every arm,
+\[
+                     \|[G,Q_j]\|\ge\lambda_{3/2}.
+\]
+Indeed the contractive frequency extraction on the first leg from p.~2 sends the commutator to $\lambda_{3/2}[J_{3/2},Q_j]$. The projections are fixed by this internal action. A partial shift crossing a sharp threshold has commutator of norm one. Each crossing occurs on a real interval of positive length with positive finite-coordinate mass, including the reversed shift by $4/9$ on the last leg.
+
+At time $t$ the projection on leg $j$ is supported in $(v_jt,v_jt+L)$. Any approximant missing that interval commutes with the projection, giving a commutator bound at most $2\delta$, a contradiction. An interval meeting all three must have the claimed length. \hfill$\square$
+
+\tagline{A weaker error test}The lower bound also holds if the approximant must be accurate only on $\Om$ and the three vectors $Q_j(t)\Om$, where $Q_j(t)$ is the transported projection. Require error below $\frac12\min_j\|[G,Q_j]\Om\|$ on these four vectors. This tolerance is positive by separation and the commutator bound. If the approximant misses the interval on arm $j$, applying the commutator to $\Om$ contradicts the two vector estimates for that arm.
+
+\subh{What is still assumed}
+Locality of a theory only bounds the outer cone. It does not imply that a composite interaction remains narrow inside it. The theorem isolates a possible additional dynamical requirement. It holds already for the same finite cutoffs as (4).
+
+\pg{16}{What can be done at finite energy?}{CONTROL OF THE APPARATUS AND THE TIME WINDOW}
+The placed representation is algebraically exact. Its sharp operators need not preserve the energy domain. Here is a finite-energy version of the two-probe experiment that retains the arrival slopes.
+
+\subh{Controlled approximations of local operations}
+Implement a sending channel with a two-level pointer initially in its first state. For $w=w_s$, the matrix
+\[
+      U_w=\begin{pmatrix}w&1-ww^*\\ 1-w^*w&-w^*\end{pmatrix}
+\]
+is unitary and its first column gives the sending operators. Use a similar pointer for the projection measurement, with first column $(A,1-A)^{\mathsf T}$. Give the pointer zero translation energy.
+
+For each such unitary take a bounded self-adjoint logarithm $D$ with $e^{\ii D}=U$. For the gate use $D=-8G$. With a smooth nonnegative approximate identity supported in $(-h,h)$, put
+\[
+ D_h=\int f_h(u)\Ad T(u)(D)\dd u,\qquad
+       \|[P,D_h]\|\le\|f'_h\|_1\|D\|.
+\]
+Translation on one arm suffices for its sender. These integrals stay in the enlarged interval. Their exponentials have bounded commutator with $P$ and converge strongly, as do their adjoints. The resulting operations on the vacuum have finite translation energy. For a fixed $h$ this cost is independent of separation.
+
+\subh{A uniform statement at fixed sensitivity}
+The exact contrasts are bounded away from zero for every cutoff $H\ge3$. The sequence $G_H$ converges in norm, so it and its limit are compact as a set of operators. Strong approximation on each fixed vector is uniform over this set by finite nets and contractivity of the averaging. Products of the resulting uniformly bounded strongly convergent families converge uniformly on compact sets of vectors, by the same argument.
+
+Thus a single sufficiently small $h$ retains contrasts above $4\times 10^{-6}$ in magnitude at alignment for all these cutoffs. At any smaller threshold, (9) and (12) apply with the increased width. This gives existence at finite energy for a fixed test. It gives no bound as $h\downarrow0$ or for exact recovery of every position event.
+
+\pg{17}{What changes with a second null direction?}{A CONDITIONAL LONGITUDINAL SPACETIME TEST}
+A single chiral line does not distinguish time translation from a spatial shift. To test a genuine longitudinal cone, keep the same placed receiver and the same positive generator $P_+=P$. Use the optional extension from the modular response study. On each arm take one-particle null momentum $p>0$ and choose
+\[
+   P_{+,j}=p,\qquad P_{-,j}=\frac{m_j^2}{4p},\quad m_j\ge0 .
+\]
+Use their bosonic second quantizations on the current theory and sum over the arms. On a one-particle channel $(P_++P_-)^2-(P_+-P_-)^2=m_j^2$. Total energy dominates the magnitude of spatial momentum. The common null calibration has been built into this completion. None of the masses enters the arithmetic operator (1).
+
+\subh{A spacelike exclusion for the actual receiver}
+Write $S(v)=e^{\ii vP_-}$ and take $U(u,v)=T(u)S(v)$. For displacement from the source to the receiver set
+\[
+          u=t-R,\qquad v=t+R,\qquad t\ge0,\ R>L.
+\]
+Use $\Ad U(u,v)(B)$ in place of $\Ad T(u)(B)$ in the response on p.~12. The initial placement is on the null line. The additional group determines how to compare it with an apparatus off that line.
+
+For $v\ge0$, $S(-v)$ preserves every constant right half-line algebra by inclusion. On the one-particle space the multiplier $\exp(-\ii v m_j^2/(4p))$ is a bounded analytic function of $p$ in the upper half-plane with the real-current reflection property. See also the direct convolution on p.~21. Consequently $\Ad S(v)(M_L')\subset M_L'$. As $B\in M_L'$, the receiver lies in $M_{u+L}'$.
+
+\boxx{\tagline{Common exclusion}For $t<R-L$ the source in $M_0$ commutes with the receiver. Both responses vanish, independently of the $m_j$. On a massless sending arm the response is exactly $F_j(t-R)$ since the other arms are in their vacua.}
+
+This argument tests one direction of communication. It does not assume that the whole interval algebra on the initial null ray is a bounded bulk region.
+
+\pg{18}{A common cone can hide a signal}{A RESULT FOR FIXED SOURCES AND FIXED SENSITIVITY}
+Suppose $m_2=0$ and $m_3>0$. Let $\Delta_j(t,R)$ be the response with the second translation of p.~17. We will show
+\[
+ \boxed{\quad \Delta_2(R,R)=\Delta_2>9\times 10^{-6},\qquad
+          \lim_{R\to\infty}\sup_{t\ge0}|\Delta_3(t,R)|=0 .\quad}      \tag{14}
+\]
+The same arithmetic threshold is measured throughout. The second statement would also hold with any other fixed normal preparation of the massive arm and any fixed bounded local receiver.
+
+\subh{Reduce to one massive current}
+Partial vacuum expectation over the stationary arms gives a bounded local operator $B_j$ on the sending factor. The product representation ensures that the slice is in its interval algebra. The changed state there is the sum of vector functionals of $K_{j,\ell}\Om_j$. Hence it suffices to prove that for $m>0$, fixed local $C$ and every fixed normal state $\varphi$ of the Fock representation,
+\[
+ \lim_{v\to\infty}\ \sup_{u\in\R}
+       |\varphi(\Ad U(u,v)(C))-\omega(C)|=0,                         \tag{15}
+\]
+where $\omega$ is the vacuum. Since $v=t+R\ge R$, this implies (14).
+
+\subh{Why this is more than a group velocity}
+A packet with a fixed momentum has a mass-dependent velocity. That fact alone would not control every possible arrival time or every response of a bounded detector. The uniform supremum in (15) does. The proof uses the dispersion of normalizable packets and the insensitivity of a local measurement to displacements outside its interval.
+
+\boxx[alert]{\warn{What (14) means}At any fixed positive threshold below the stated signal, arm 3 eventually has no detection time. Assigning a slower speed from this absence would be unjustified. One can still ask when any influence is mathematically possible. Pages 20--22 treat that question.}
+
+\pg{19}{Proof of uniform loss at a fixed receiver}{LOCAL DECAY FOR ONE MASSIVE CHANNEL}
+Write the one-particle space as $L^2(\R_+,\dd p/p)$ with residue multiplicity. Use $W_{\rm c}(h)$ for current Weyl operators and $\xi(f)(p)=\ii p\int e^{\ii py}f(y)\dd y$ for real smears. It is enough to prove (15) on matrix elements of coherent vectors with finitely many channels and $h$ smooth of compact momentum support away from zero. Their span is dense. All errors from vector approximation are uniform because the operator norm is bounded by $\|C\|$.
+
+\subh{Move the state back to the fixed receiver}
+Under $U(u,v)^*$ a wave function becomes
+\[
+                 h_{u,v}(p)=e^{-\ii(pu+\kappa v/p)}h(p),
+                     \qquad \kappa=m^2/4>0 .
+\]
+On the support the magnitude of the second derivative of the phase is $2\kappa v/p^3$, uniformly in $u$. The second derivative oscillatory integral estimate gives $h_{u,v}\rightharpoonup0$ uniformly in $u$ against any fixed vector, first by smooth tests and then by density. The real inverse smear $f_{u,v}$ and its first derivative are $O(v^{-1/2})$ on any fixed compact interval, by the same estimate after dividing by $\ii p$ and extending by reality.
+
+Take a smooth compact cutoff $\chi=1$ near the receiver. The local displacement $\xi(\chi f_{u,v})$ tends to zero in norm, since that norm is bounded by a constant times the $H^1$ norm of the smear. The rest is supported to the left and right of the interval. Its Weyl operator commutes with $C$ by locality and approximation by compact smears.
+
+\subh{Off-diagonal coherent elements}
+Replacing each displacement by its exterior part changes its coherent vector by $o(1)$ uniformly, including its Weyl phase. Commute the exterior factors past $C$ and recombine them, then restore the full displacements. The result is the fixed Weyl phase times
+\[
+                \ip{\Om,C W_{\rm c}(h_{u,v}-g_{u,v})\Om}+o(1).
+\]
+The displaced vector here converges weakly to $e^{-\|h-g\|^2/2}\Om$, uniformly in $u$, by the coherent overlap formula and density. Restoring the phase gives $\omega(C)$ times the initial inner product. This proves (15), including trace-class mixtures. \hfill$\square$
+
+\pg{20}{Does any influence reach the null front?}{EXACT SUPPORT WITH A WIDER SET OF PREPARATIONS}
+Keep precisely the arithmetic receiver $B$. Enlarge the sender class to coherent pulses in one of its current factors. This next test concerns the outer limit of causal influence. It does not assert that a current pulse is an operation in the original arithmetic factor.
+
+\boxx{\tagline{Front theorem for the completion of p.~17}On either arm, including a massive one, a fixed finite-energy local coherent pulse gives nonzero contrast at $t=R$ except possibly at isolated positive separations. Allowing arbitrarily small shifts of the pulse gives a nonzero signal arbitrarily close to that time at every large separation. Together with locality this fixes the asymptotic front speed to one in these longitudinal coordinates.}
+
+\subh{Find a pulse for this particular receiver}
+Slice $B$ against the other vacua to obtain $B_j$. It cannot be scalar by (4). Hence some coherent state changes its expectation. Otherwise the diagonal coherent matrix elements of $B_j-\omega(B_j)$ would vanish for every displacement. Expanding in finitely many complex amplitudes and their conjugates gives all occupation matrix elements zero, a contradiction.
+
+Smooth compactly supported real current smears with finitely many real channels give a dense set of displacements. One may first use smooth wave functions of compact positive momentum support, invert using the negative frequencies fixed by reality, then truncate the resulting Schwartz smears. A cutoff equal to one near the receiver leaves the signal unchanged because the exterior displacement commutes with $B_j$. Thus the pulse can lie in $(-h,L+h)$ for any $h>0$.
+
+\subh{Use analyticity along the front}
+Fix such a pulse with nonzero contrast at $(u,v)=(0,0)$. Page 21 shows that its contrast at $u=0$ is real analytic in $v\ge0$. The zeros at $v=2R$ are isolated. Translate the initial pulse by a small $\delta>0$ and read at $t=R+\delta$. Translation covariance gives the same analytic function at $v=2R+\delta$. Arbitrarily small such shifts avoid its zeros.
+
+For this enlarged class there is still no response before $R-L-h$ if the sending interval is kept in $(-h,L+h)$. Choose the seed inside with room to move. The possible delay from this enlargement is bounded independently of $R$. This proves the front theorem.
+
+\pg{21}{Analyticity on the ray}{WHY THE ZERO SET IS SMALL}
+For a real smooth compact pulse $f$ and $\alpha=m^2v/4$, the pulled-back displacement at $u=0$ is the current smear
+\[
+ g_\alpha(y)=f(y)+\int_{-\infty}^y
+        \sum_{n=1}^\infty
+        \frac{(-\alpha)^n(y-x)^{n-1}}{n!(n-1)!}\,f(x)\dd x .          \tag{16}
+\]
+The integral is one-sided. In particular it preserves the initial lower support bound. On every bounded interval the series and its first derivative converge locally uniformly in complex $\alpha$. This follows directly from the factorials and the bounded range of $y-x$ there.
+
+\subh{Check the singular multiplier at zero}
+For real $\alpha\ge0$ damp each integral kernel by $e^{-\epsilon(y-x)}$, $\epsilon>0$. With the Fourier convention of p.~19 the transform of the damped kernel $(y-x)^{n-1}/(n-1)!$ on the positive ray is $(\epsilon-\ii p)^{-n}$. The complete multiplier becomes
+\[
+                 \exp\left(\frac{-\ii\alpha}{p+\ii\epsilon}\right).
+\]
+Its modulus is at most one. Dominated convergence gives the limit $e^{-\ii\alpha/p}$ in its action on the smear in $H^1$ and hence on the current vector. The local series limit is (16). This also proves the stated one-sided inclusion for current generators by support and approximation.
+
+\subh{Why a sharp arithmetic receiver is allowed}
+Only $W_{\rm c}(\xi(\chi g_\alpha))$ is needed in the conjugation of $B_j$, with $\chi$ as on p.~19. The exterior part cancels exactly by locality. The cut-off displacement is real analytic as a Hilbert space vector along the real parameter. Normalized coherent vectors are real analytic in the displacement, by the exponential vector expansion and its scalar normalization. Taking a matrix element of any bounded $B_j$ preserves this property.
+
+\boxx{\tagline{Scope}The analytic continuation uses the compact part of the smear. No continuation of the entire momentum multiplier into a complex time strip is needed. The proof neither gives a nonzero lower bound at infinity nor proves this zero-set statement for the particular sharp sending channels of p.~5.}
+
+\pg{22}{A pulse whose front can be calculated}{A CHECK OF THE SECOND TRANSLATION}
+As an independent diagnostic of (16), take a real continuous pulse that vanishes before zero, equals $y$ for $0\le y\le1$, and tapers continuously to zero beyond one with compact support. A piecewise linear taper suffices. It has a square-integrable first derivative and finite null translation energy. The later part cannot affect (16) inside $(0,1)$.
+
+Taking a derivative inside that interval gives
+\[
+    g_\alpha'(y)=\sum_{k\ge0}\frac{(-\alpha y)^k}{(k!)^2}
+                               =J_0(2\sqrt{\alpha y}).
+\]
+Pair with the real current test $y(1-y)$ on $(0,1)$, zero outside. The symplectic response normalized to its value at zero is
+\[
+\begin{aligned}
+   C(\alpha)&=6\int_0^1 y(1-y) J_0(2\sqrt{\alpha y})\dd y\\
+            &=6\left(\frac{J_2(2\sqrt\alpha)}{\alpha}
+                       -\frac{2J_3(2\sqrt\alpha)}{\alpha^{3/2}}\right).
+\end{aligned}
+\]
+Integrate the series term by term, using $y(1-y)=(1-y)-(1-y)^2$. The expression has limit one at zero. Bessel asymptotics give an oscillating response of order at most $\alpha^{-5/4}$ at large phase.
+
+\begin{center}\includegraphics[width=.99\linewidth]{waves.pdf}\end{center}
+{\small Left, a magnification of the initial oscillations. Right, the same response out to $\alpha=100$. On the front $\alpha=m^2 R/2$ in the chosen units. The numerical check compares the formula with direct quadrature at 401 phase values.}
+
+\tagline{Interpretation}This graph concerns a smeared current measurement. For the arithmetic receiver, (14) and the support theorem give two distinct conclusions without assuming this shape. They allow a vanishing long-range signal and a sharp limit on possible influence at the same time.
+
+\pg{23}{What the result says about a physical metric}{A DECISION FOR THE ADELIC PROGRAM}
+The strongest conclusion is operational. Register a probability change on a single target event at two separations using two independent arms. Under the common modular translation one finds, for the stated range of sensitivities,
+\[
+ \frac{t_2(R_2)-t_2(R_1)}{t_3(R_2)-t_3(R_1)}=1 .
+\]
+This ratio is unaffected by a common change of units. It is $v_3/v_2$ under the other modular comparisons. A disagreement can therefore be detected even when the finite widths and the two profiles are unknown.
+
+\subh{What has been obtained}
+\tagline{From the arithmetic operator}The position threshold, the two partial shifts and the contrast bound use the trace coefficients and the distinguished arms. Arithmetic depth has immediate matrix elements and a strong restriction on large displacements.
+
+\tagline{From the placed family}The observed half-lines have their own modular clocks, which recover a common null translation. The position labels internal to the device remain distinct from the locations of its copies. Choosing different cut advances per leg changes transport while maintaining the preparation and receiver at each fixed location.
+
+\tagline{From a longitudinal completion}A common pair of null coordinates and a positive opposite translation give a common outer cone in the model tested here. A massive channel can lose all fixed-sensitivity contrast on long baselines. Neither a time of peak intensity nor a failure to detect at a single threshold defines the causal cone.
+
+\tagline{One possible symmetry}If (13) is required for the transport rates and the clock comparison is invariant under exchanging arms 1 and 2, all rates coincide. Although $G$ has this swap symmetry, $\psi\otimes\tau\otimes\psi$ breaks it. Extending the symmetry to transport independently of preparation would be additional input.
+
+\boxx{\tagline{Next test}Can the dynamics of a continuously operating interaction require sublinear localization width in the common line? Compare the width of the evolved coupling with the two travel-time slopes. The bound on p.~15 gives the precise test within (11). To reach a spacetime metric, also determine the opposite translation from the same dynamics.}
+
+The receiver here is a switched local interaction. The study does not derive an autonomous Hamiltonian density distributed over space. A new dynamics could change the dispersion or mix the channels. Any such proposal must explain how rods, clocks and interactions agree on physical separations.
+
+\pg{24}{Sources and verification}{RESEARCH STATUS}
+The baseline is Adelic ATG revision \texttt{1d3d0eb}. The calculation and the manuscript build independently of the linked sources. The analytical claims are research results for the models specified here.
+
+\subh{Inputs from the program}
+{\small \Fnd{modular}{19}, pp.~2--7, supplies the finite arithmetic corner and its two states. \Fnd{emergence}{38}, pp.~10--17, constructs the selected null current net, positive translations, modular reconstruction and independent residue channels. See \Fnd{preparation}{42}, pp.~3--4, for the marked action and the actual product-state clocks.
+
+\bhi{detectors}{Real position and modular motion}, pp.~10--15 and 20--22, provides (1), the reconstruction from modular frequencies, the placement of all the shifts in one interval and the distinction between internal and ambient modular actions. \bhi{matter}{Matter exchange}, pp.~9--11 and 15--22, treats finite-energy local signal generation and the obstruction from stationarity.
+
+\bhi{modular-response}{Modular response}, pp.~2--3 and 9, gives independent cylinder cuts and the opposite translation on the current theory. \bhi{constraints}{Constraints}, pp.~16--20, analyzes the separate problem of transverse delay.}
+
+\subh{Mathematical inputs}
+{\small We use the modular restriction theorem as in Takesaki, \emph{Theory of Operator Algebras II}, and the half-sided modular framework of \source{math/0412061}{Araki and Zsid\'o}. For the positive affine representation and the half-line multiplier criterion see \source{1004.0616}{Longo and Witten}, \S2. For null currents see \source{2107.00039}{Morinelli, Tanimoto and Wegener}. The oscillatory estimate on p.~19 is the second derivative form of van der Corput's lemma, as in Stein, \emph{Harmonic Analysis}, Chapter VIII.}
+
+\subh{How to reproduce}
+{\small Run \texttt{python3 -B check\_fronts.py}. Add \texttt{--plot} to regenerate the four vector figures. The guide records the software, the ten tables, the sign checks and the PDF build. The finite graph, the timing windows and the Bessel calculation illustrate separate steps. No numerical plot establishes an infinite-dimensional support theorem.
+
+The comparisons of time in this study are conditional on the selected representation and on the indicated operational protocols. We have no independent physical normalization of light speed, general spacetime reconstruction or inference of a gravitational coupling.}
+
+\end{document}
