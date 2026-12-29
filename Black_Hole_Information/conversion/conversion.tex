@@ -88,7 +88,7 @@ The arithmetic records supply the finite matrix units and an exact price for the
 {\small\color{teal}
 The gate and its price, pp.~2--5\qquad The local experiment, pp.~6--11\\
 Limits and sensitivity, pp.~12--16\qquad Quantitative checks, pp.~17--18\\
-Access and interpretation, pp.~19--24}
+Control and cosmology, pp.~19--23\qquad Position records, pp.~24--30}
 
 \pg{02}{Two marked ratios suffice for the cells}{ARITHMETIC INPUT}
 Use the window of \Fnd{modular}{19}. With $L_j=\lcm(1,\ldots,j)$ it is
@@ -534,5 +534,94 @@ The square-arrow algebra has central projections $e_S$ onto distinct normalized 
 This persists with separate auxiliary registers if every control commutes with $e_S\otimes I$. Such operations cannot move population out of the singleton block or into it from another block.
 
 \boxx{\tagline{Conclusion}An exchange on local apparatus cells can transfer a probability between arms. That achievement leaves the central labels of the internal representation intact. The calculation does not classify physical superselection sectors.}
+
+\pg{21}{Could the early universe have used the faster route?}{A COSMOLOGICAL CONSISTENCY CHECK}
+There are two separate hypotheses. One is that correlations could travel farther per unit time in the early universe. The other is that the expansion of space might be a consequence of those correlations. Our calculation can bound the size of the first effect under a specified background. It has no equation determining the second.
+
+\subh{Recession versus local propagation}
+For illustration only, import a spatially flat expanding metric with scale factor $a(t)$. At fixed cosmic time the proper radial separation from a comoving galaxy is $D=a(t)\chi$. Thus
+\[
+       \dot D=H D,\qquad H=\dot a/a .
+\]
+This recession rate can exceed the local light speed at sufficiently large $D$ even if every local light beam has the same speed. For a radial signal with local physical speed $v(t)$, $\dot D=HD\pm v(t)$. Only the second term describes movement relative to nearby comoving observers.
+
+\subh{Hold the expansion history fixed}
+Suppose the normalized rate one describes today's light speed $c_0$, and replace it on an earlier interval by $c_0 u(t)$ with $1\le u(t)\le c_*$. For identical times $t_i,t_f$ and the same positive $a(t)$, with finite travel integrals,
+\[
+ \frac{\Delta\chi_{\rm trial}}{\Delta\chi_{\rm baseline}}
+   =\frac{\int_{t_i}^{t_f}u(t)\dd t/a(t)}
+          {\int_{t_i}^{t_f}\dd t/a(t)}
+   \le c_* < 1.02238 .
+\]
+If the faster regime occupies a fraction $g$ of that conformal time and the rest runs at one, the relative gain is at most $0.02238g$.
+
+\boxx[alert]{\warn{Interpretation}This conditional gain is below $2.238\%$. It has no direct interpretation as a change in the scale factor. Inflation concerns accelerated expansion and a decreasing comoving Hubble radius in the usual constant-light-speed description. A velocity ratio on one null line predicts neither.}
+
+Our model has no derived cosmological proper time, expansion history, redshift or photon sector. There is no conversion to the first seconds of cosmic history and no fit to observational data. Backreaction changing $a(t)$ would require a separate gravitational equation.
+
+\pg{22}{Does entanglement select speed one?}{KEEP THE ARITHMETIC LAW FIXED}
+Two facts already hold in the reference model with $\alpha=1$. More than $95\%$ of the velocity weight lies at one, and the center of common translation energy moves at one. The same packet has supremal speed $c_*>1$. The internal singleton probability of about $68.49\%$ is yet another quantity. Speed one also occurs on joint orbits when one of the other records blocks a step.
+
+\subh{Experiment I. Record the velocity}
+Let $C=\sum_i v_i Q_i$ be the velocity operator and $\nu_i=\langle\xi,Q_i\xi\rangle$. It has mean one and variance $\sigma^2=\rho(G^2)$, between $5.10623\times10^{-7}$ and $5.10626\times10^{-7}$ by the \bhi{continuous}{continuous study}, pp.~14 and 21. An ideal measurement with its record retained acts by
+\[
+              V\zeta=\sum_i Q_i\zeta\otimes\bket{i}.
+\]
+It entangles a coherent velocity superposition with a record. Forgetting the record pinches the state. For any Borel set $D$,
+\[
+                V^*(\one_D(C)\otimes I)V=\one_D(C).
+\]
+Repeated recording leaves every speed probability and its support fixed. The same holds for any unitary on system and environment commuting with these spectral projections tensored with identity. Coherence-dependent probes can still change.
+
+\subh{Experiment II. Change the memory of the velocity}
+As a separate test, take a travelling system with translation generator $P$ and a record in state $\xi$. Let $Q_i$ control a translation $e^{\ii v_i P T/n}$ in each of $n$ equal intervals. Compare reusing this record to using $n$ independent copies. All individual intervals have identical velocity statistics. The product of the controlled unitaries, followed by ignoring the records, gives a mixture of translations by the random distances
+\[
+        X_{\rm same}=T V_1,\qquad
+        X_{\rm fresh}=\frac Tn\sum_{k=1}^n V_k ,
+\]
+where the $V_k$ are independent with law $\nu$. Orthogonality of the recorded histories gives these formulas without a collapse rule.
+
+\warn{Scope}These controlled translations are comparison models. The local permutation on p.~3 does not by itself implement a sequence of velocity replacements.
+
+\pg{23}{When a sharp speed emerges in a limit}{A TEST OF THE TIME SCALE OF INTERACTIONS}
+Both histories on p.~22 have mean distance $T$. Their variances are $\sigma^2 T^2$ and $\sigma^2 T^2/n$. At every finite $n$ both have supremal speed $c_*$. In the fresh case even a speed arbitrarily close to $c_*$ can recur in all $n$ slots with positive probability. Three limits give different observations.
+
+\subh{Fixed interval between interactions}
+For $n$ proportional to $T$, the speed $X_{\rm fresh}/T$ concentrates at one. The standard deviation of the distance still grows as $\sqrt T$. By the central limit theorem the probability in any fixed window about $T$ tends to zero. A receiver integrating a broad pulse can see a common rate even as a narrow receiver loses contrast.
+
+\subh{Precision held fixed in distance}
+For $n/T^2\to\beta\in(0,\infty)$, $X_{\rm fresh}-T$ converges in distribution to a centered Gaussian of variance $\sigma^2/\beta$. For $n/T^2\to\infty$ the displacement error goes to zero in mean square. These statements use a fixed length unit. At resolution $L$ the relevant ratio for small error is $\sigma T/(L\sqrt n)$.
+
+\subh{A coherent limit at finite momentum}
+For a normalized travelling state $\phi$ in the domain of $P$, including a possible reference, retain all fresh records. Write $W_n$ for the joint unitary. The spectral theorem and $|e^{\ii x}-1|\le|x|$ give
+\[
+ \left\|W_n(\phi\otimes\xi^{\otimes n})
+       -(e^{\ii PT}\phi)\otimes\xi^{\otimes n}\right\|
+            \le \frac{\sigma T}{\sqrt n}\,\|P\phi\|.
+\]
+Indeed the squared norm is a weighted sum over orthogonal histories. Thus in the rapid replacement limit the records actually decouple from this input. The limiting translation has speed one without projection onto a singleton sector.
+
+\boxx{\tagline{Lesson}The correlation time of successive velocities is a measurable candidate for further study. Entanglement with an unchanged velocity label and renewal of that label predict different spreading laws. Neither law follows from the amount of entanglement alone.}
+
+\pg{24}{What if the environment records position?}{A DIRECT TEST ON THE ARITHMETIC VELOCITY OPERATOR}
+The previous two histories used the velocity distribution as their input. We can also start with $G$ itself. Choose a finite partition $\mathcal P=(E_1,\ldots,E_m)$ in the original diagonal position algebra of the three records. Work on the internal direction space for one arm with coefficient one. Write
+\[
+    D_{\mathcal P}(X)=\sum_i E_i X E_i,\qquad
+    G_{\mathcal P}=D_{\mathcal P}(G),\qquad C_{\mathcal P}=I+\pi(G_{\mathcal P}).
+\]
+Copying the cell coherently to a blank pointer and ignoring it realizes the corresponding pinching of a state. This choice of observable matters because the position cells need not commute with velocity.
+
+\subh{Frequent monitoring}
+At fixed total time $T$, perform a nonselective measurement of the same partition initially and after every time step $T/n$. Let the unmeasured one-particle generator be $k C$ in momentum representation. The output converges in trace norm on density operators to initial pinching followed by the evolution generated by $k C_{\mathcal P}$.
+
+\tagline{Proof}First restrict to $k\le K$. On a block diagonal input state $\omega$, the one-step derivatives agree because
+\[
+ D_{\mathcal P}([k C,\omega])=[k C_{\mathcal P},\omega].
+\]
+The two exponential expansions have trace norm remainder bounded by a constant times $(KT/n)^2$ per step for large $n$. Both channels contract trace distance, giving total error $O((KT)^2/n)$. Momentum cutoffs commute with the operations and approximate every trace-class input. \hfill$\square$
+
+\boxx{\tagline{Which speed is tested?}We compute the spectral upper edge of this effective velocity operator. Pinching the initial vector state does not change its statistics on block diagonal observables. The original faithful law sees the entire spectrum. This is a statement about velocity support. The detector theorem on p.~11 concerned the unmonitored local protocol.}
+
+This is a quantum Zeno limit. It takes monitoring frequency to infinity first, uses growing resources and assumes a choice of record. Its physical occurrence is a hypothesis.
 
 \end{document}
