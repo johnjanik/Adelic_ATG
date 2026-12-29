@@ -232,4 +232,82 @@ There is an actual first-order probability change. The added diagonal derivative
 
 \boxx{\tagline{Why include this variation}The local cancellation on p.~8 holds even with this direct probability calibration. It also holds for the original inner perturbation. The extra diagonal change is optional and will be omitted in the exact recovery theorem.}
 
+\pg{06}{Use the same local contact in every trial}{INDEPENDENT ARITHMETIC RECORDS}
+In each of a collection of disjoint intervals use its own independently prepared triple. Put
+\[
+  D_0=\log x_1-\log x_2,\qquad B=(T-X)/2 .
+\]
+The spectral measure $E_0(\dd r)$ of $D_0$ commutes with all joint arrows. $B$ is the negative spectral projection of the exchange $I-T+X$. By the \bhi{conserved}{conservation study}, p.~21,
+\[
+ \rho(P E_0(\dd r))=\delta\,\nu(\dd r),\qquad
+ \rho(Q E_0(\dd r))=2\delta\,\nu(\dd r).
+\]
+Here $r=u-v$, with $u,v$ independent on $(0,d)$, $d=\log(3/2)$, with densities $1/d$ and $e^v/(e^d-1)$ respectively. Doubling both coordinates preserves $r$.
+
+\subh{The field reads a commuting control}
+Take local field unitaries $\mathcal V_r$ as in the \bhi{local-response}{local response study}, pp.~14--16. The fixed interval gate is
+\[
+ W=I\otimes(I-B)+\int\mathcal V_r\otimes B E_0(\dd r).               \tag{4}
+\]
+Orthogonal controls make $W$ unitary. Upon discarding the triple, the field channel for incoming record state $\omega$ is
+\[
+ \mathcal C_\omega(\eta)=\eta+
+     \int(\mathcal V_r\eta\mathcal V_r^*-\eta)\,\omega(B E_0(\dd r)), \tag{5}
+\]
+where $\eta$ is any field state in density notation. The same expression holds with a spectator reference. This follows by testing a field observable through (4).
+
+\boxx{\tagline{Exactly what the field sees}Write $m_{s,t}(\dd r)=\rho_{s,t}(B E_0(\dd r))$. Equations (1)--(2) give, in variation norm,
+\[
+ m_{s,t}(\dd r)=
+ \big(3\delta/2-s\delta\lambda_2\sin(t\log2)\big)\nu(\dd r)+O(s^2). \tag{6}
+\]
+The whole continuous control is included. One may replace $t$ by a bounded measurable $t(r)$ since $D_0$ commutes with the marks.}
+
+At $t=0$ the gate already loses the sign of $s$ exactly for (1). Each control projection is real, so $m_{s,0}=m_{-s,0}$.
+
+\pg{07}{The arithmetic clock can produce a signed signal}{A POSITIVE RESULT AT FIXED CONTACT GAIN}
+Use the contact of (4) on two local oscillator modes labeled by a $3/2$ list of the field. The record still uses the $2$ arrow. The two ratios play different roles. Put $d=\log(3/2)$ and $\lambda=\lambda_{3/2}$. The earlier study gives two allowed rotation angles for $0<g\le1$,
+\[
+       \phi_1(r)=g\lambda\sin(rd),\qquad
+       \phi_5(r)=16(g\lambda)^5\sin^3(rd).
+\]
+Displace the incoming thermal pair by one real unit along its symmetric direction. Write $b_-$ for the oscillator in the direction of the positive turn. For the bounded field test $A=\sin((b_-+b_-^*)/2)$ the conditional change from idle is
+\[
+         f_i(r)=e^{-(1+2N)/8}\sin(\sin\phi_i(r)),\qquad i=1,5,         \tag{7}
+\]
+where $N$ is the occupation of each mode. Indeed the quadrature has variance $(1+2N)/4$ and mean $\sin\phi_i(r)$.
+
+\subh{Let the record supply its own two times}
+In the source use $G_{\pm D_0}$, defined by replacing $e^{\ii t\log q}$ by $e^{\pm\ii D_0\log q}$ in $G_t$. Only $|r|\le d$ enters the contact. This uses the same conserved variable in the preparation and in the interaction, independently in each cell. On separate calibration trials $Y$ has slope $-2\delta\lambda_2 \int\cos(r\log2)\,\nu(\dd r)\ne0$ for either orientation.
+
+\boxx{\tagline{Opposite orientations}Let $a_i^\pm(s)$ be the final field means of $A$. With the same gain, pulse and gate,
+\[
+ (a_i^+-a_i^-)'(0)=-2\delta\lambda_2
+                \int \sin(r\log 2) f_i(r)\,\nu(\dd r)<0 .             \tag{8}
+\]
+Both odd factors have the sign of $r$ throughout the active interval away from zero. There is no cancellation or outside choice of a sampling time.}
+
+For a fixed external $t$ the sine leaves the integral. The remaining mean of $f_i$ is strictly negative since the density satisfies $\nu'(-r)=e^r\nu'(r)$ for $0<r<d$. Thus even the fifth-order contact detects a first-order change of state.
+
+\pg{08}{One existing digit can erase the derivative}{A COUNTEREXAMPLE ON THE FULL ARITHMETIC SOURCE}
+On arm two use the real position phase
+\[
+          D=2\one_{\{4\mid y_2\}}-I,\qquad
+          W'=(I\otimes D)W(I\otimes D).
+\]
+This is a fixed self-adjoint unitary sign. It preserves the trace, the arithmetic state, both diagonal clocks, and all original positions. It also commutes with diagonal conserved charges. The new interaction is reversible and local.
+
+\subh{The sign on an active edge}
+On $P$ the second coordinate has $1/3<x_2\le1/2$ and $y_2\in2\widehat{\Z}$. On $Q$ the finite coordinate has doubled, so $D=+1$ there. Exactly half the sources have $4\mid y_2$, independently of $r$. On these two cells the same $D$ is obtained by the marked operation $I-2E(I-P_{7/4})$ on arm two. Indeed $(7/4)x_2$ is in $(7/12,7/8]$ on $E$, so integrality is the only target test.
+
+Put $X'=DXD$ and $B'=(T-X')/2$. The returning path in (2) now contains the source sign once. Its average vanishes at every $r$. Thus
+\[
+       \left.\partial_s\,\rho_{s,t}(B'E_0(\dd r))\right|_{s=0}=0       \tag{9}
+\]
+for every $t$, including $t=\pm r$. No other term of the full $G$ can close this path. The diagonal addition on p.~5 has zero sum on $T$ conditionally on $r$, so the result remains true with that calibration.
+
+\boxx{\tagline{The same reference experiment}At $s=0$ all joint statistics of field observables and output positions agree for $W,W'$, for every field input. Conjugate the output test by $I\otimes D$ and use $D h D=h$ on the input. Yet (8) is strictly nonzero for $W$ and (9) kills the whole first derivative for $W'$ by (5), even with a field reference.}
+
+The argument concerns loss after forgetting the record. Keeping the complete output of a reversible gate preserves the joint distinguishability.
+
 \end{document}
