@@ -511,4 +511,103 @@ follows by taking $F$ of size $m$. Thus in every nonzero normal reducing represe
 
 \boxx[alert]{\warn{Why directly compressed ratios matter}Merely adding all integer multiplications and their adjoints to the squares can fail. Take $x>1/2$ and $y$ squarefree. No nontrivial rational square is possible. An integer $a\ge2$ leaves the real window, and division by $a$ requires $a^2\mid y$ since $L_{\lfloor a/x\rfloor}$ contains $a$. The joint failure of all nonidentity generator tests thus defines a nonzero central projection onto isolated sites.}
 
+\pg{23}{How little weight reaches the common edge?}{A SHARP ASYMPTOTIC FOR TWO PROBABILITIES}
+Return to the original square controls and the common speed law (2). For small $\epsilon>0$ compare the two quantities
+\[
+   F(\epsilon)=\nu((c_*-\epsilon,c_*]),\qquad
+   W(\epsilon)=\sum_{S:c_S>c_*-\epsilon}\rho(e_S).
+\]
+The first counts velocity weight of the active direction. The second counts whole sectors that can reach this range. By the spectral bound on each block, $0<F\le W$.
+
+\boxx{\tagline{Edge theorem}With natural logarithms and
+$\displaystyle B_0=\frac{\pi^2}4\sum_{q>1}\lambda_q\log^2q$,
+\[
+ \lim_{\epsilon\downarrow0}\sqrt\epsilon\log\log\frac1{F(\epsilon)}
+ =
+ \lim_{\epsilon\downarrow0}\sqrt\epsilon\log\log\frac1{W(\epsilon)}
+ =4\sqrt{B_0}\in(0.2376,0.2434).                                     \tag{14}
+\]
+Both probabilities decrease doubly exponentially in $1/\sqrt\epsilon$ at this logarithmic scale. The result gives no equality of the probabilities themselves.}
+
+\begin{center}\includegraphics[width=.99\linewidth]{coefficient.pdf}\end{center}
+{\small Bounds on $B_0$ as the numerator cutoff increases. The scales differ because the upper estimate covers all omitted ratios.}
+
+For reduced $q=a/b$ use $\lambda_q\le V^{-3}a^{-4}$ and $\sum_{b<a}\log^2(a/b)\le 2a$ by integration. The tail in the sum before multiplying by $\pi^2/4$ is at most $V^{-3}/H^2$ through numerator $H$. Outward rounding for 19,947 ratios through 256 gives $0.003529<B_0<0.003702$.
+
+The constant is the position-conditioning coefficient of the continuous study, p.~24. Here the square-coordinate range determines how it enters a different experiment. The proof occupies pp.~24--26.
+
+\pg{24}{A wide orbit requires a rare position}{UPPER BOUND ON THE PROBABILITY OF FAST SECTORS}
+Take an integer $H\to\infty$. Call an orbit deep if it contains any third site of real position at most $1/H$. On every other orbit the index $k$ lies in
+\[
+                \sqrt{T/H}<k\le\sqrt T .
+\]
+The log span of the sites is at most $L/2$, where $L=\log H$. A ratio $q>1$ therefore forms paths with at most $N_q=1+\lfloor L/(2\log q)\rfloor$ vertices. The largest eigenvalue of a path of length $N_q$ in vertices is $2\cos(\pi/(N_q+1))$. Sum the separate quadratic-form bounds to get
+\[
+ c_*-c_S\ge \sum_{q>1}2\lambda_q
+          \left(1-\cos\frac{\pi}{N_q+1}\right)
+       \ge \frac{16B_0-o(1)}{L^2}.                                    \tag{15}
+\]
+For the last inequality multiply by $L^2$ and use Fatou's lemma. Each summand tends after scaling to $4\pi^2\lambda_q\log^2 q$.
+
+\subh{A single deep site is already rare}
+Put $M=2^{H/2}$. The probability of $T>M$ is $O(H\,2^{-H/8})$. Indeed discard $1/x>\sqrt M$ by the shell tail. Otherwise $d>M^{1/4}$ is necessary, and integration in $x$ costs at most $\log(\sqrt M)$ times the squarefree tail $\sum_{d>M^{1/4}}d^{-2}$ divided by $Z\zeta(2)$.
+
+At fixed $T,u$ the root probabilities are proportional to $k^{-2}$ by (11). For $T\le M$ every site therefore has probability at least $1/(M\zeta(2))$. If the orbit is deep the conditional probability of starting deep is at least that large. Unconditionally $\psi(x\le1/H)\le2^{2-H}/Z$. The total probability of a deep orbit is bounded by
+\[
+        O(H\,2^{-H/8})+M\zeta(2)2^{2-H}/Z\le e^{-\gamma H}
+\]
+for some $\gamma>0$ and large $H$.
+
+Choose $0<b<4\sqrt{B_0}$ and $H=\lfloor e^{b/\sqrt\epsilon}\rfloor$. By (15) every orbit counted in $W$ must be deep for small $\epsilon$. Hence the lower limit of $\sqrt\epsilon\log\log(1/W)$ is at least $b$. Let $b$ increase to $4\sqrt{B_0}$.
+
+\pg{25}{Fitting a near-optimal signal into a finite range}{A TRIAL VECTOR WITH CONTROLLED DENOMINATORS}
+We need the opposite bound for the smaller probability $F$. Let $A$ denote the full convolution of (1) on $\ell^2(\Gamma)$ with shifts $q,q^{-1}$ of weight $\lambda_q$. Its upper edge is $c_*-1$. Keep $L=\log H$ and define
+\[
+       R=L/4,\quad h(s)=\cos(\pi s/(2R))\one_{\{|s|<R\}} .
+\]
+
+\subh{Finite boxes with a moving log interval}
+Use the primes through $K=\lceil L^2\rceil$ and let $\mathcal B$ consist of their products with each exponent from zero through $m=\lceil L^4\rceil$. For real $s$ take
+\[
+    v_s(r)=|\mathcal B|^{-1/2}\one_{\mathcal B}(r) h(\log r-s).
+\]
+The integral over $s$ of the squared norm is $\|h\|_2^2$. The integrated quadratic form divided by this norm is
+\[
+ \sum_{q>1}2\lambda_q
+    \frac{|\mathcal B\cap q\mathcal B|}{|\mathcal B|}
+    \frac{\ip{h,h(\cdot+\log q)}}{\|h\|_2^2}.
+\]
+This follows by summing pairs in the box. For numerator at most $K$ the loss of overlap is at most $2\log_2(K)/(m+1)$, by summing the absolute prime exponents. Beyond $K$ the total weight is $O(K^{-2})$. Both errors are $o(L^{-2})$.
+
+The loss from the last quotient is at most
+$(\log q)^2\|h'\|_2^2/(2\|h\|_2^2)$ by the translation estimate in $H^1$. Thus some normalized vector has Rayleigh quotient at least
+\[
+                    c_*-1-\frac{16B_0+o(1)}{L^2}.
+\]
+Divide its nonzero labels by their minimum. Translation preserves the form, and the resulting set $D$ lies in $[1,\sqrt H]$ since the log span is at most $2R$. Every reduced numerator and denominator divides $M_H=\prod_{\ell\le K,\ \ell\ {\rm prime}}\ell^m$. In particular $\log M_H=O(L^6\log L)$ and $\log |D|\le K\log(m+1)$. These costs are small compared with $H$.
+
+\pg{26}{Turn the trial vector into probability}{LOWER BOUND ON THE ACTIVE VELOCITY WEIGHT}
+Use the set $D$ of p.~25. Choose a positive-measure set $E$ of triples by requiring
+\[
+  \frac1{2\sqrt H}<x_1,x_2\le\frac1{\sqrt H},\quad
+  \frac12<x_3\le1,\qquad y_j\in L_{2H}M_H^2\shl\quad(j=1,2,3).
+\]
+For all $r\in D$ the joint shift $(r,r,r^{-2})$ gives real coordinates in $(1/(2H),1]$. Its finite coordinates remain divisible by $L_{2H}$. Every label in $D$ is present at once and the trial matrix is the corresponding principal submatrix. The product measure of $E$ is a fixed positive constant times $H^{-1/2}(L_{2H}M_H^2)^{-3}$. Since $L_{2H}\le(2H)!$,
+\[
+                           \rho(E)\ge e^{-O(H\log H)} .
+\]
+
+\subh{Avoid assuming a large overlap with the starting site}
+Choose $b>4\sqrt{B_0}$ and $H=\lceil e^{b/\sqrt\epsilon}\rceil$. Fix $16B_0/b^2<\theta<1$. The trial vector for the speed matrix $I+A$ has expectation at least $c_*-\theta\epsilon$ for all sufficiently small $\epsilon$. Every such orbit matrix is bounded above by $c_*$. The vector therefore has weight at least $1-\theta$ in the top $\epsilon$ interval.
+
+Let $w(z)$ be the diagonal spectral weight of that interval at the starting site of the triple $z$, so $\int w\dd\rho=F(\epsilon)$. The trace of the spectral projection over the coordinates of $D$ dominates the trial vector weight. Relabelling an orbit with its new root gives
+\[
+           \sum_{r\in D} w(r\cdot z)\ge 1-\theta \quad (z\in E)
+\]
+almost surely. The joint change of variables has $\dd\rho(r\cdot z)=r\,\dd\rho(z)$, since the two arithmetic densities contribute $r^{-1}$ and $r^2$. Every $r\ge1$. Integrating the last display gives
+\[
+             |D| F(\epsilon)\ge(1-\theta)\rho(E).
+\]
+Consequently $\limsup\sqrt\epsilon\log\log(1/F)\le b$. Decrease $b$ to $4\sqrt{B_0}$ and use $F\le W$ and p.~24. This proves (14). \hfill$\square$
+
 \end{document}
