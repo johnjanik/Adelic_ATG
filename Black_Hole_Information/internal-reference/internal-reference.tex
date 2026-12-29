@@ -367,4 +367,89 @@ Indeed the integrand is odd and strictly positive on $0<r<d$, and the negative s
 
 The shared clock asymmetry matters for this particular product. At a symmetric clock law an odd change times an even response would integrate to zero.
 
+\pg{11}{Which information has been recovered?}{FIRST ORDER IN THE STATE VERSUS IN THE CONTACT}
+On a fixed signal pair consider the two nearby states with common baseline $\gamma_0=\diag(1,2)/3$. Their difference is
+\[
+    \gamma_+(s)-\gamma_-(s)=s c(r) X+O(s^2),\qquad
+                  c(r)=\tfrac{2\lambda_2}{3}\sin(r\log2).
+\]
+The trace distance, defined with factor $1/2$, is $|s c(r)|+O(s^2)$. The total variation distance of the binary product in (8) is the same to first order. The sign-independent measurement attains the entire local slope. With $r$ retained one can also orient each outcome by $\sgn r$ before averaging. Discarding $r$ need not attain the integrated absolute slope.
+
+\subh{At the unshifted modular sample}
+At $t=0$ the tangent is along $Y$. A real $X$ control cannot read that component even in the absence of a sign. Replacing the first analyzer by $Y$ in (7) reads that derivative with the same sign cancellation. This requires the corresponding known quadrature, for example the marked basis change of the \bhi{tangent}{preceding study}, p.~4. It concerns the choice of measured direction, independently of the hidden digit.
+
+\subh{What is unchanged in the field experiment}
+Before encoding and after encoding the reference label has density $I/2$ at every selected address. Tracing out the independent fields after the two contacts preserves this marginal. For fixed $z$ the second field induces a mixture of dephasings and phase rotations in the $X_R$ basis, which fixes $I/2$. The first probe is local to the signal for this conditional calculation. Conditional states given measurement outcomes can change.
+
+\boxx[alert]{\warn{Two meanings of first order}Equation (10) is linear in the prepared change $s$. Its slope scales as $g^2$ for the first contact and $g^{10}$ for the fifth-order contact at small gain. Recovery of a nonzero state derivative does not establish a linear matter coupling or the full distinguishability of the arithmetic state.}
+
+\pg{12}{Exact cancellation with a controlled reflection}{A STRONGER INTERFACE}
+Suppose the same position control is available with a field reflection $F_r=F_r^*=F_r^{-1}$. Both passes now use the same field. Write $B(D)=(I-D)/2$ for a self-adjoint involution $D$. In the joint eigenbasis of the two $X$ operators a pair of equal controls gives either zero or two reflections, and unequal controls give one. Hence
+\[
+ \Wt_\chi^R(F_r)\Wt_\chi^S(F_r)=
+       I\otimes[I-B(X\otimes X_R)]+F_r\otimes B(X\otimes X_R).
+\]
+Conjugating by the encoding from (7) yields the operator identity
+\[
+ \boxed{\quad\CZ^*\Wt_\chi^R(F_r)\Wt_\chi^S(F_r)\CZ
+          =\Wt_+^S(F_r)\otimes I_R .\quad}                           \tag{11}
+\]
+The unknown sign disappears before taking a state, derivative or field expectation. The identity holds with spectators entangled with either label. A product reference is returned uncorrelated on the available branch.
+
+\subh{Implement the original real turn}
+On two modes let
+\[
+ F_\phi=\begin{pmatrix}\cos\phi&\sin\phi\\
+                      \sin\phi&-\cos\phi\end{pmatrix}.
+\]
+Then $F_\phi F_0$ is rotation through $\phi$. The usual bosonic second quantization preserves products and involutions, with vacuum fixed. Apply (11) to $F_0$ and then $F_{\phi_i(r)}$ on the mode pair. Four uses of the position control give the full sign-free turn, including its action on coherent superpositions. Its unconditional signed slope for the test of p.~10 is
+\[
+       -2\kappa\delta\lambda_2
+          \int\sin(r\log 2) f_i(r)\,\nu(\dd r).                       \tag{12}
+\]
+
+\boxx{\tagline{What was added}This result uses programmable reflections on the same local modes. It does not follow from access to a single fixed rotation. Equation (10) needs only repeated fixed contacts with independently initialized probes.}
+
+\pg{13}{Why small turns lose a power of gain}{A BOUND FOR A RESTRICTED EXPERIMENT}
+There is a reason to separate (10) and (12). Fix a clock value and suppose the only coupling of the labels to the output field is through $n$ calls to the twisted small turn or its inverse. Allow arbitrary known operations within the labels and within the fields separately between calls. Use initially independent fields, retain only the fields, and average a common fair sign independent of the conditional input. Take a bounded generator $K$ with $\|K\|\le1$ so each turn is $e^{\pm\ii uK}$. Label operators may differ between calls.
+
+\subh{At zero gain the linear term vanishes}
+In an interaction picture the generator at each call is of the form
+\[
+               K_j\otimes(I-\chi X_j)/2 .
+\]
+Here $\|K_j\|\le1$, $X_j$ is a conjugate of the endpoint flip, and the full label is active. The first derivative averaged over the sign retains only $K_j\otimes I/2$. This term acts on the field alone. Its commutator with the input state derivative vanishes after tracing the labels because that derivative has trace zero. At $u=0$ the reduced derivative is also zero.
+
+For a trace-zero Hermitian tangent $D_s$ on the labels let $R(u)$ be its reduced output with a fixed normalized field input. Each differentiated conjugation has induced trace norm at most $2$, and two derivatives cost at most $4$. The product rule bounds $\|R''(u)\|_1$ by $4n^2\|D_s\|_1$. Therefore
+\[
+                     \|R(u)\|_1\le 2 n^2 u^2\|D_s\|_1 .              \tag{13}
+\]
+
+\boxx{\tagline{Scope}This bound is for a fixed number of calls in the active fiber with separate interleavings. On a fixed particle cutoff one rescales $u$ by the generator norm. No uniform norm bound on an unbounded oscillator is assumed. The explicit Gaussian formula proves the power in (10) without a cutoff.}
+
+A reflection in (11) remains a finite operation at zero turn angle. It falls outside the small-turn hypothesis.
+
+\pg{14}{When the reference cannot work}{A MODULAR OBSTRUCTION AND A RESET TEST}
+There are two independent ways the comparison can fail. The first persists even with a perfectly stable hidden sign.
+
+\subh{Intermediate operations preserving the actual modular state}
+Fix the biased signal pair and any stationary reference density $\omega$ of full rank. Suppose every known label unitary is independent of the sign and commutes with $\gamma_0\otimes\omega$. Take all hidden contacts to act on the signal by the same position twist as in (9). The hidden sign is fair at fixed clock and independent of the reduced input. Put
+\[
+          M=(\gamma_0\otimes\omega)^{\ii\pi/\log2}.
+\]
+Its action on the signal is $Z_s$ up to a scalar, because the population ratio is two. The other factor fixes $\omega$. Thus every twisted negative contact equals the positive contact conjugated by $M$, and every known operation commutes with $M$. All intermediate conjugations cancel, even in a long circuit.
+
+After tracing the labels, the negative circuit on $\gamma\otimes\omega$ gives exactly the positive circuit on $Z_s\gamma Z_s\otimes\omega$. The fair average removes (2). This argument also covers independent field operations. The same argument controls small violations. For known unitaries $L_j$, the trace norm of the averaged field tangent is at most
+\[
+        \|\dot\gamma\|_1 \sum_j \|[L_j,M]\|.
+\]
+Indeed replace each $L_j$ in the negative circuit by $ML_jM^*$. The norm cost of one changed conjugation on a tangent of norm one is at most twice the operator discrepancy, and the fair average divides by two.
+
+\boxx[alert]{\warn{Where the construction escapes}For a tracial reference $\CZ$ commutes with the baseline, but $\SW$ exchanges the unequal populations of $01$ and $10$. Equation (9) needs access beyond the actual modular centralizer. Returning the reference at the end does not remove that intermediate requirement.}
+
+\subh{If the position is reset instead}
+For two possibly unequal signs (8) replaces $\tr(\gamma X)$ by $\chi_1\chi_2\,\tr(\gamma X)$. A constant mismatch probability $\eta$ independent of the signal multiplies the slope by $1-2\eta$. Conditional mismatch inserts the same conditional factor inside the integral. Independent fair signs give zero. Two independent random sign conjugations erase every off-diagonal matrix element of the encoded two-label state.
+
+Neither independent preparations in different intervals nor a common law for their interactions guarantees reuse at a single physical address.
+
 \end{document}
