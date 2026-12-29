@@ -237,4 +237,138 @@ These diagonal expectations determine every bounded operator. Indeed the test ve
 
 \boxx{\tagline{Conclusion}At each chosen speed the limiting difference is real analytic in $\theta$, with nonzero derivative at zero. Avoid the countable union of its discrete zero sets. One arbitrarily small fixed angle then gives (4) with finite preparation energy. This argument supplies existence, with no uniform lower bound on contrast or price for implementing the smearing.}
 
+\pg{09}{What can the interaction control independently?}{A SECOND MEANING OF MATTER SECTOR}
+We now allow arithmetic operations on the current multiplicity in (2). Take the full von Neumann algebra of independent marked slices of (1),
+\[
+ \begin{split}
+  N&=W^*(w_q:q\in\Gamma),\qquad
+  B=W^*(w_{1/q^2}:q\in\Gamma),\\
+  \mathcal M&=N\,\overline\otimes\,N\,\overline\otimes\,B .
+ \end{split}                                                        \tag{8}
+\]
+Indeed a normal coefficient functional on a different arm isolates each shift on the selected arm. The converse follows from (1). All three arms may be used independently. Both adjoints and all spectral projections are included. This tests a larger family than joint steps alone.
+
+\subh{The first two arms have no central splitting}
+The \bhi{detectors}{detector study}, p.~13, gives
+$x^{-1}=\sup(\{1\}\cup\{q>1:P_q=1\})$ almost surely. Thus $x\in N$. A central element of $N$ commutes with $x$. In the ambient factor $\F$ this makes it diagonal, since a coefficient at $q\ne1$ would have to be supported where $qx=x$.
+
+A diagonal element commuting with all $w_q$ commutes with the entire diagonal and all the arrows. These generate $\F$, a factor. The element is scalar. Hence $N$ is a factor even though it can miss unit residues. The same argument applies if the original diagonal is included from the start.
+
+\subh{The third arm is different}
+Only squares of rational dilations act on this arm. The marked control algebra contains $G$ and is stable under the internal modular groups, which multiply each arrow by a phase. But the third coordinate can now have finite orbits even before imposing any condition on the other arms.
+
+\boxx[alert]{\warn{Change in the experiment}In (8) the arithmetic algebra is acting on the multiplicity of a current. On pp.~5--8 it acts as localized operators on the active currents. These two actions are explicit in the model. A central projection for (8) need not define a superselection rule for the local net.}
+
+\pg{10}{A finite orbit hidden in the square dilations}{ONE INTEGER AND A SQUAREFREE RECORD}
+For a third record $(x,y)$ write
+\[
+ d=\prod_\ell\ell^{\lfloor v_\ell(y)/2\rfloor},\qquad
+ y=d^2u,\qquad T=d^2/x,\qquad n=\lfloor T\rfloor .
+\]
+Here $u$ is squarefree, meaning $v_\ell(u)\le1$ at every prime. Conditional on $x$, all sufficiently large prime coordinates are Haar. The probabilities of $\ell^2\mid y$ are then $1/\ell^2$ and summable. Every valuation is finite almost surely. Consequently $d$ is a finite positive integer almost surely.
+
+\boxx{\tagline{Orbit formula}The entire orbit of this record under compressed rational squares consists of the points
+\[
+   (k^2/T,k^2u),\quad
+   k\in K_n(u)=\{1\le k\le\sqrt n:L_{\lfloor n/k^2\rfloor}\mid k^2u\}. \tag{9}
+\]
+The current site is $k=d$. An arrow $w_{1/q^2}$ sends it to $k=d/q$ if that site exists.}
+
+\tagline{Proof}Integrality of $(d/q)^2u$ forces $d/q$ integral. A prime in its reduced denominator would require valuation at least two in $u$. The real endpoint imposes $k^2\le T$. The remaining window condition is exactly the test in (9), since $\lfloor T/k^2\rfloor=\lfloor n/k^2\rfloor$. Conversely the rational choice $q=d/k$ realizes every site. Both $T$ and $u$ stay fixed. \hfill$\square$
+
+\subh{What the marks actually reveal}
+The observer of the square arrows knows the rooted list
+\[
+      \{q:P_{1/q^2}=1\}=\{d/k:k\in K_n(u)\}.
+\]
+The normalized list of sites is $S=K_n(u)/\min K_n(u)$ and its root is $i=d/\min K_n(u)$. Equivalently divide the largest observed $q$ by every entry. The largest entry itself is $i$. Thus the measurements determine $S$ and $i$ without measuring the absolute values of $d$, $u$ or $T$.
+
+These are countable tests. A proof of finiteness almost surely does not give a stopping certificate for an individual record.
+
+\pg{11}{The algebra of all independent square controls}{EXACT CENTRAL DECOMPOSITION}
+Let $\mathscr S$ be the countable set of finite lists $S$ of positive probability from p.~10. Write $e_{S,i}$ for the event with list $S$ and root $i$, and $e_S=\sum_{i\in S}e_{S,i}$. These projections belong to $B$ by countable intersections of the tests $P_{1/q^2}$ and their complements.
+
+\boxx{\tagline{Block theorem}As von Neumann algebras,
+\[
+ B\simeq\prod_{S\in\mathscr S} M_{|S|}(\C),\qquad
+ Z(\mathcal M)\simeq\ell^\infty(\mathscr S).
+\]
+The product consists of bounded families. Its minimal central projections are the $e_S$ on the third arm.}
+
+\tagline{Proof}Every square arrow preserves $S$. On a fixed list it takes root $j$ to $i$ exactly when $q=j/i$. Thus
+\[
+       E_{ij}=e_{S,i}\,w_{(i/j)^2}\,e_{S,j}
+\]
+maps the entire $j$ site onto the $i$ site and is a matrix unit. The compressed product of these maps is exact since the specified intermediate site is present. The adjoint reverses the two sites. All sites of a list of positive probability have positive probability by nonsingularity.
+
+Conversely every generator on this block is the sum of those matrix units with its prescribed ratio. There is no extra observable on the unmeasured part of the record in this generated algebra. Strong sums over the countable lists give the product. The first two factors have scalar center by p.~9. \hfill$\square$
+
+\subh{Stability of the sectors}
+Each $e_S$ commutes with $G$, every control in (8), and the internal modular clocks. It survives joins, conditioning by the allowed effects, sequential operations and tensoring with an independent apparatus on which the projection acts trivially, provided the system operations remain in the amplified algebra. Common translations, dilations and (2) preserve its one-particle range.
+
+Adding the entire diagonal on the third arm refines the accessible records. It still cannot transfer amplitude between these lists. Admitting new arrows can do so.
+
+\pg{12}{The fastest signal available in a block}{THE WHOLE SECTOR AND ITS SPEED}
+For each $S$ let $A_S$ be the finite symmetric matrix with diagonal zero and entries
+\[
+            (A_S)_{ij}=\lambda_{\max(i/j,j/i)}
+                  \quad(i\ne j).
+\]
+Write $\Lambda_S$ for its top eigenvalue. For a singleton use $\Lambda_S=0$.
+
+\boxx{\tagline{Speed theorem}On the whole $e_S$ sector the maximum speed for (2) is
+\[
+                    c_S=1+\Lambda_S<c_* .                          \tag{10}
+\]
+The upper edge is an atom of the law seen by the normalized current direction $\pi(e_S)\xi/\sqrt{\rho(e_S)}$. We suppress identities on untouched arms.}
+
+\tagline{Upper bound}At a triple of records the joint orbit from (1) uses a subset of the labels $q=i/j$, $j\in S$, for the starting third root $i$. Multiplying the partial shifts shows that the matrix of $G$ on this orbit is the corresponding principal submatrix of $A_S$. The conditional state at $e_S$ averages the spectral measures at the starting sites, by taking the identity coefficient of each power. Faithfulness on the block gives the bound for its full spectrum.
+
+\tagline{Attainment}Fix a third root of positive mass. On each of the first two independent arms choose a small real interval bounded away from zero where all the finitely many scaled real coordinates fit. Divisibility by a common integer makes every required finite coordinate admissible. These two events have positive probability. The whole list is then present. For $|S|\ge2$ the top eigenvector is strictly positive by Perron--Frobenius, so this atom has positive weight at the root. The singleton case is immediate.
+
+\tagline{Strict gap}Every row omits infinitely many positive coefficients of the full convolution, hence its sum is strictly smaller than $2\sum_{q>1}\lambda_q$. Taking the maximum over the finite list proves (10). \hfill$\square$
+
+Any nonzero reducing subspace within a block has the same spectral endpoint. Its normal representation of that block is faithful because the block is a factor. In particular the upper atom remains nonzero.
+
+\pg{13}{Two sectors with different nonzero exchanges}{CONCRETE ARITHMETIC COUNTEREXAMPLES}
+The distinction persists after removing all sectors in which the interaction vanishes. Use (9) to examine the following two events.
+
+\subh{A pair with ratio three halves}
+Take $9\le T<12$. The possible integers are $1,2,3$. The first fails since $4$ would divide the squarefree $u$. Both $2$ and $3$ pass, since their shell indices are $2$ and $1$. Thus $S=\{1,3/2\}$ for every such record.
+
+\subh{A pair with ratio two}
+Take $18\le T<20$ and require $u$ odd with $3\mid u$. The first integer again fails. At $2$ the test is $12\mid4u$, which holds. At $3$ it is $2\mid9u$, which fails. The fourth site passes. Here $K_n(u)=\{2,4\}$ and $S=\{1,2\}$. Both events have positive probability, as one can choose $d$ at either passing site.
+
+\boxx{\tagline{Different fastest speeds}Each matrix consists of one positive off-diagonal pair. With the trace weights of (1),
+\[
+ \begin{array}{ll}
+ S=\{1,3/2\}: & c_S=1+\lambda_{3/2}\simeq1.0056134599,\\[2pt]
+ S=\{1,2\}:   & c_S=1+\lambda_2\simeq1.0002488224 .
+ \end{array}
+\]
+No operation in (8) can give the second sector access to the faster front.}
+
+\subh{A signal at the endpoint}
+For a source in the normalized $e_S$ direction use a receiving current in the original direction $\xi$. Since $e_S$ commutes with $C$, the cross measure for these two vectors is $\sqrt{\rho(e_S)}$ times the conditional probability law. The endpoint has positive mass. The current phase response of p.~14 detects it at a strictly positive fixed sensitivity depending on $S$.
+
+This source requires access to a sharp internal direction. The two events defining it involve all primes. The local position probes of p.~5 require no such preparation.
+
+\pg{14}{From a spectrum to a signal}{A FINITE-ENERGY CURRENT TEST}
+For a real current direction $v$ of norm one use the smear $f(y)=\sin(\pi y)$ on $[0,1]$ and zero elsewhere. A Weyl displacement in this direction has finite translation energy since $f\in H^1$. Reading the phase of a receiving Weyl operator in direction $w$ gives, after an overall calibration,
+\[
+ S_{w,v}(t,R)=\int K(R-ct)\,\dd\ip{w,\one_{(-\infty,c]}(C)v},
+ \qquad K(z)=(1-|z|)_+\sin(\pi z).
+\]
+Indeed the current symplectic form differentiates the autocorrelation of $f$. The overall pulse can be chosen sufficiently small to avoid phase wrapping. This uses the convention of the continuous interaction study, p.~19, omitting its division by the peak value.
+
+\subh{Positive measures and exact first times}
+When $w=v$ the cross measure is positive. The same holds for the choices on p.~13. If its upper support is $b>0$, the first possible time for $R>1$ is $(R-1)/b$. Before then every term vanishes. Just after that time and before $R/b$, some terms are positive and none is negative.
+
+When $b$ has mass $p>0$, choose $z_0\in(0,1)$ and take $t=(R-z_0)/b$. Every strictly slower term tends to zero. Dominated convergence gives limiting contrast $pK(z_0)>0$. Thus this atom admits a distance-independent positive threshold.
+
+\subh{Arbitrary families of internal sectors}
+Suppose real current directions in a reducing subspace are available and the receiver may test the same direction. Its speed is the supremum of the $c_S$ over all blocks occurring there. The upper bound follows from directional locality and the speed decomposition. For the lower bound use an available real unit vector in the top spectral projection of any occupied block. Alternatively, a vector with nonzero weight in every occupied block can test a supremum.
+
+\boxx{\tagline{Two different preparations}The endpoint may also be observed using the conditional state direction with the same original receiver, as above. The existence of a spectral projection does not by itself make preparation in its range inexpensive.}
+
 \end{document}
