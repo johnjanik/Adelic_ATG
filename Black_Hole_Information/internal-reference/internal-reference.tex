@@ -452,4 +452,67 @@ For two possibly unequal signs (8) replaces $\tr(\gamma X)$ by $\chi_1\chi_2\,\t
 
 Neither independent preparations in different intervals nor a common law for their interactions guarantees reuse at a single physical address.
 
+\pg{15}{If the hidden phase is continuous}{OPPOSITE TRANSITIONS}
+For an unknown phase $\theta$ write
+\[
+       X_\theta=e^{\ii\theta}\bket{1}\Br{0}
+                         +e^{-\ii\theta}\bket{0}\Br{1}.
+\]
+Two uses give $X_\theta\otimes X_\theta$. This exchanges $01$ and $10$ exactly, while the transition $00\to11$ acquires $e^{2\ii\theta}$. The binary sign had no such residual phase.
+
+\subh{A uniform construction on half the reference weight}
+Under $\CZ$ the two states with initial reference label $1$ become
+\[
+     \bket{0,1}\longmapsto\bket{0,1},\qquad
+     \bket{1,1}\longmapsto\bket{1,0}.
+\]
+They have equal total occupation. Every common position phase is scalar on this sector. The observable
+\[
+    \bket{01}\Br{10}+\bket{10}\Br{01}
+       =\tfrac12(X\otimes X_R+Y\otimes Y_R)
+\]
+reads the signal $X$ there and is zero on the other sector. Here $Y_R=\ii(U-U^*)$. This is an invariant three-outcome measurement. The null outcome counts in every probability. With an available tracial reference it retains half the signed slope uniformly in $\theta$.
+
+For a field realization one may record whether the reference starts in level $1$, enable both contacts only on that branch, then decode. The arithmetic flag concerns the reference level alone. It never resolves the signal endpoint. Keep the flag during both calls since a single call can leave the sector. With involutions the product returns to the sector and implements (11) on it, for every $\theta$. Include $\kappa/2$ in place of $\kappa$ in (12). With independent probes the same restriction works for the joint control law (8).
+
+\boxx{\tagline{Timing}The cancellation requires equal relative phases during the two calls. A drift changes the surviving transition by the phase difference. Keeping just the real quadrature then weights its response by the cosine of that difference for an $X$ tangent.}
+
+\pg{16}{The optimal fraction for a shared unknown phase}{A FINITE-DIMENSIONAL THEOREM}
+Suppose $m$ tracial reference labels are available. Allow an arbitrary reversible encoding preserving $\gamma_0\otimes I/2^m$ followed by one common unknown phase $\diag(1,e^{\ii\theta})$ on each of the $m+1$ labels. The output can be measured jointly. There are no additional flags or bypasses. For a nonzero real off-diagonal tangent the largest fraction of trace-distance slope surviving a uniform phase average is
+\[
+        \boxed{\quad R_m=1-2^{-m}\binom{m}{\lfloor m/2\rfloor} .\quad} \tag{14}
+\]
+The same value optimizes the worst-case \emph{signed} response of a single fixed norm-one Hermitian test over all phases.
+
+\subh{Proof}
+Set $d_m=2^m$. Distinct signal populations force an encoding to be block diagonal, $\diag(U_0,U_1)$ in the signal basis. Up to the tangent coefficient the upper off-diagonal block becomes $W/d_m$ with $W=U_0 U_1^*$ unitary. Let $P_k$ denote reference occupation $k$ of dimension $d_k'=\binom{m}{k}$. Averaging retains only
+\[
+      B=\sum_{k=1}^{m}P_k W P_{k-1}.
+\]
+The retained fraction is $\|B\|_1/d_m$. The blocks have orthogonal domains and ranges and each singular value is at most one. Thus
+\[
+     \|B\|_1\le\sum_{k=1}^m\min(d_k',d_{k-1}')
+           =2^m-\max_k d_k' ,
+\]
+by unimodality. Match basis vectors between each adjacent pair to the smaller size. All assigned rows and columns are distinct. Complete the unused rows and columns to a permutation. This attains the bound using a real encoding.
+
+The sign observable of the averaged tangent commutes with total occupation. Its signed response is constant over phases. Conversely the minimum signed response of any fixed test is at most its uniform average. This proves both claims. The binary case already reaches one with $m=1$ because only occupation modulo two must agree.
+
+\pg{17}{Local information and the price of availability}{TWO DIFFERENT LIMITS}
+The same permutation maximizes the fraction of symmetric logarithmic derivative information and of relative entropy curvature in the model of (14). At the diagonal baseline the former metric on a tangent $D$ is
+\[
+       \sum_{ij}\frac{2|D_{ij}|^2}{p_i+p_j},
+\]
+and the latter uses $(\log p_i-\log p_j)/(p_i-p_j)$ instead of $2/(p_i+p_j)$, with continuous values on the diagonal. These follow by solving $(\rho L+L\rho)/2=D$ and differentiating $\log\rho$ by its resolvent integral. Every surviving entry connects the same two populations, $1/(3d_m)$ and $2/(3d_m)$. Thus the retained fraction for either metric is $\|B\|_{\rm HS}^2/d_m$. The rank argument works again, with all matched singular values one.
+
+\subh{How often a usable label exists}
+The previous page conditions on the availability of $m$ complete tracial labels. For a binary sign one is enough. Given $n$ independent extra triples, choose the first with $T_R=1$. Equation (4) gives
+\[
+       a_n=1-(1-\kappa)^n\ \ge\ 1-(1-\kappa_{\rm lo})^n,\qquad
+       \kappa_{\rm lo}=\frac{m_0}{4V\zeta(2)}.                       \tag{15}
+\]
+All triples may receive the same externally calibrated pulse independently. Projecting on availability does not measure the selected level. A test that stays idle on failure uses $a_n$ in place of $\kappa$ in (10) or (12). The signal's own activation probability $3\delta$ remains separate.
+
+\boxx[alert]{\warn{Resource accounting}A fixed positive slope needs only a fixed number of trials per cell in the construction. Making availability arbitrarily close to one this way consumes more records. Equation (14) excludes retaining side information about the initial levels or selecting one of many flagged inputs. It bounds a specified common-phase channel, with no claim of optimality across all arithmetic preparations.}
+
 \end{document}
