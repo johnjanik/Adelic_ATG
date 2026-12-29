@@ -491,4 +491,70 @@ High momenta contribute arbitrarily little uniformly because momentum is preserv
 
 Their projectors span a trace-norm dense linear space. Indeed a bounded operator vanishing on all coherent diagonal expectations has every matrix element zero by the exponential-vector power series. Approximation and contractivity finish the proof.
 
+\pg{19}{A surviving probability at speed one}{FIXED SPACING AND THE ORIGINAL READOUT}
+Use $\mathcal S$ of (2), the same two number vectors and a single preparation on the first arm. At separation $vT$ and $T=n\tau_0$, the long-time contrast on that arm is
+\[
+       \lim_{n\to\infty}\Delta(n\tau_0,vn\tau_0)=
+        \begin{cases}
+           \mathcal S(r_v), & p_1(v)p_2(v)>0,\\
+           0, & p_1(v)p_2(v)=0 .
+        \end{cases}                                                   \tag{16}
+\]
+Indeed p.~18 reduces the experiment locally to the free propagation of $P$, with independent vacuum on $I-P$. The active compression of $PE_v$ is $r_v$ by (14). All other velocities move out of alignment and give zero weak overlap. As on p.~4 this leaves the thermal noise and amplitude $r_v$. In particular the claim concerns the probability of an original arithmetic cell, with no readout of the fresh records.
+
+\boxx{\tagline{Unit ray}Since $p_1(1)=p_2(1)=w>0.95$, $r_1=w/2$. The limiting probability difference is
+\[
+                  \mathcal S(w/2)>\mathcal S(0.475)>1.74\times10^{-5}.
+\]
+This is a lower bound at fixed rate and large distance. No postselection or increase of detector size is used.}
+
+\subh{Uniform suppression if no faster speed is shared}
+Suppose the preserved subspace has velocities at most one. At $R\ge(1+\varepsilon)T$ every part of a fixed-length receiver on those directions lies outside the initial interval for all sufficiently large $T$. A deterministic local preparation therefore leaves the limiting comparison experiment unchanged there. Replacing $I-P$ by vacuum also leaves these outside statistics unchanged. By p.~18 the actual contrasts tend uniformly to zero in this region for any fixed local inputs.
+
+Conversely any shared faster speed gives a nonzero limiting difference by (16). This establishes the exact criterion in the comparison model. Fixed intermediate offsets in time after a layer introduce only a bounded free displacement. Aligned tests here are made at the layers.
+
+\pg{20}{When do the two arms agree only at one?}{RATE DEPENDENCE AND COUNTEREXAMPLES}
+Let $\mathcal E$ be the countable set of occupied eigenvalues of $\pi(G)$ in the active law. It includes zero. The two sets of velocities are $1+\alpha\mathcal E$ and $1+\beta\mathcal E$. Thus
+\[
+ \text{a faster speed survives}\quad\Longleftrightarrow\quad
+    \frac{\alpha}{\beta}\in
+                  \{y/x:x,y\in\mathcal E,\ x>0,\ y>0\}.               \tag{17}
+\]
+Requiring $x,y$ of the same nonzero sign tests for any additional shared speed. Outside that countable set only one survives. The conclusion holds at any fixed step duration since momentum is continuous. Discrete sampling identifies extra phases only on a null set of momenta.
+
+\subh{Two tests of the exception}
+\tagline{Identical clocks}At $\alpha=\beta$ every velocity is shared. The symmetric current passes through untouched at every step. Each occupied speed gives amplitude $w_\alpha(v)/2$. Interactions and fresh records are present throughout. Faster signals persist arbitrarily near $c_*$ if both coefficients are one.
+
+\tagline{Unequal, resonant clocks}The two-site blocks in the \bhi{sectors}{sector study}, pp.~12--13, give positive active mass at $1+\lambda_2$ and $1+\lambda_{3/2}$ for coefficient one. Choose $\beta=1$ and $\alpha=\lambda_2/\lambda_{3/2}\in(0,1)$. Then $1+\lambda_2$ survives. Merely making the clocks different does not suffice.
+
+\boxx[alert]{\warn{No probabilistic selection}A countable exceptional set has Lebesgue measure zero. The arithmetic geometry supplies no sampling law for the two clocks. In particular a symmetry might favor exactly equal coefficients. The faster exceptional ratios are dense in the positive line because positive occupied excesses are dense in an interval down to zero.}
+
+At any finite number of steps the probabilities for fixed preparations and readouts depend continuously on the two coefficients by strong continuity of the free multipliers. Close resonances can therefore remain unresolved for long times. The limiting selection has no uniform time scale over rate ratios.
+
+\pg{21}{Can one use just a single clock?}{A SECOND SUFFICIENT COUPLING}
+Let $C=C_\alpha$ on one cyclic multiplicity space. The common labelling translation and the propagation define the normalized real direction
+\[
+           \eta_0=\frac{(C-I)\xi}{\sigma_\alpha},
+    \qquad \sigma_\alpha^2=\alpha^2\rho(G^2)>0 .
+\]
+It is independent of the positive coefficient $\alpha$. On one arm use (11) with $R$ now the field reflection of $I-2\bket{\eta_0}\Br{\eta_0}$. This changes the field observable coupled to the fresh records. Use the same $U$ on each fresh triple as before.
+
+\subh{How the direction arises locally}
+On the one-particle current smear $\zeta_g\otimes\xi$, differentiating the motion in the frame of the common translation gives
+\[
+ \left.\frac{\dd}{\dd t}\right|_0
+           e^{\ii kt(C-I)}(\zeta_g\otimes\xi)
+            =-\zeta_{g'}\otimes(C-I)\xi .
+\]
+For smooth compact $g$ the convergence is in one-particle norm. A Weyl displacement in this direction is a strong limit of products of the two nearby displacements with opposite amplitudes scaled by $1/t$, correcting the scalar Weyl phase. The derivative has the original support. This constructs the direction on derivative smears, without evaluating individual velocities. It does not construct the full reflection with a bounded pulse budget.
+
+\boxx{\tagline{Selective response}At every occupied $v\ne1$ the projection of $\eta_0$ is $(v-1)E_v\xi/\sigma_\alpha\ne0$. It vanishes at one. With simple cyclic multiplicity the only preserved space in (13) is therefore the unit component. The proof on pp.~16--19 applies unchanged, and now
+\[
+                  \lim_{n\to\infty}\Delta(n\tau_0,n\tau_0)
+                      =\mathcal S(w)>1.47\times10^{-4}.
+\]
+All faster contrasts vanish under the same locality conditions.}
+
+\warn{Control}Reflecting the original $\xi$ instead leaves no preserved component. The same record state and the same probability (12) then suppress even the unit signal. A law coupling specifically to the difference of motions would be substantive additional physics.
+
 \end{document}
