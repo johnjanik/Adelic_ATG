@@ -1,0 +1,745 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Does continuous arithmetic interaction keep matter localized?},
+pdfsubject={Localization, spectral speeds and the meaning of a causal front},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CONTINUOUS INTERACTION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Localization and causal fronts\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{85b5d31}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/85b5d317942919f1c4eb52c2ed2b7bef73f215d4/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\lie}{\mathcal L}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\De}{D_{\mathrm{ret}}}
+\newcommand{\Gf}{G_{\mathrm{far}}}
+\newcommand{\Ward}{\mathcal W}
+\newcommand{\sym}{\mathrm{Sym}}
+\newcommand{\Hess}{\mathsf K}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\la}{\Lambda}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lh}{\mathscr L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\Linf}{L^\infty}
+\begin{document}
+\color{ink}
+
+\pg{01}{Does continuous arithmetic interaction keep matter localized?}{THE SPEED OF A FRONT AND THE WIDTH OF A SIGNAL}
+The previous experiment found equal travel times per unit distance for two probes when the same modular cut advances on all three arms. Has this derived the speed of light? We have a common translation on a selected null line. A physical light cone still needs a reason why different matter sectors use it and an independent identification of spatial and temporal directions.
+
+\boxx{\tagline{Main result}Leaving the arithmetic interaction on at all times does not by itself force sublinear localization width. In an autonomous model with a fixed contact, distinct transport rates force linear growth for every finite interaction strength. A second, homogeneous model starts with one common speed and develops a spread through the arithmetic coupling itself.}
+
+\subh{A distinction that changes the interpretation}
+In the homogeneous example two independent current probes have the same earliest possible front. Yet the interaction observable broadens linearly. For the choice of coefficient $I+G$ in the propagation law, the asymptotic width per unit time is between $0.03797$ and $0.03819$. This is a dimensionless spread in a model whose uncoupled rate was set to one.
+
+The original arithmetic state assigns more than $95\%$ of its spectral probability to that uncoupled rate. Faster and slower components carry less weight. A detector sensitive to five percent of a normalized pulse measures speed one at long distances. The mathematical front moves faster. We find that a finite test of arithmetic position can change that front while barely changing the measured pulse.
+
+\subh{Where the assumptions enter}
+The first construction uses the exact local operator $G$ as a bounded term in the Hamiltonian. The second uses a representation of the same operator on the current channels as a coefficient of translation. Both prescriptions are tested choices. ATG has yet to select the physical dynamics or prove a uniform implementation cost.
+
+{\small\color{teal}
+\slink{02}{The geometry and question, pp.~2--3}\quad$\cdot$\quad
+\slink{04}{One contact operating continuously, pp.~4--8}\\
+\slink{09}{Uniform transport, pp.~9--11}\quad$\cdot$\quad
+\slink{12}{The arithmetic spectrum, pp.~12--18}\\
+\slink{19}{Measuring a front, pp.~19--21}\quad$\cdot$\quad
+\slink{22}{Conditioning on position, pp.~22--25}\\
+\slink{26}{Implications, limits and checks, pp.~26--28}}
+
+\pg{02}{What would count as deriving light speed?}{THREE INDEPENDENT TESTS}
+On the selected chiral line let $M_a$ denote a right half-line algebra with vacuum $\Om$. Write $\A((a,b))=M_a\cap M_b'$ for interval observables and $T(u)=e^{\ii uP}$ for the common positive translation. The observed half-lines generated by the placed arithmetic interaction and its marked arms obey the same relation as the ambient current theory,
+\[
+ V_{0,s}V_{d,s}^*=T((e^s-1)d),\qquad
+ V_{a,s}=\Delta_{M_a,\Om}^{-\ii s/(2\pi)} .
+\]
+For the observed half-lines take the modular groups on their cyclic subspace. This follows by the modular restriction argument in the propagation study, p.~11.
+
+\subh{Clock selection}
+Comparing these two common cuts gives a single translation rate. Using this translation both to advance the receiver and to label its separation fixes its numerical rate to one. A nontrivial result from the previous study is that the two independent arithmetic probes both work at a fixed sensitivity. The state and the chosen cut algebra specify a unique modular group. Several pairs of cut algebras are available.
+
+\subh{Localization of an observable}
+For a bounded observable $X$ and evolution $\alpha_t$ put
+\[
+ w_\delta(t;X)=\inf\{|I|:\exists Y\in\A(I),\
+                         \|\alpha_t(X)-Y\|\le\delta\}.
+\]
+Intervals are bounded, and self-adjoint approximants suffice for self-adjoint $X$. Sublinearity means $w_\delta(t;X)/t\to0$. We distinguish a fixed positive tolerance from exact support at $\delta=0$.
+
+\subh{Causal influence}
+An outer front asks how far any signal can reach. A width asks how far apart different detectable parts of one observable can get. Even a conventional relativistic theory permits matter with several group velocities inside one causal cone. A common limiting speed does not require every localized excitation to remain narrow.
+
+\boxx{\tagline{Physical target}The important prediction would be an invariant common cone and dimensionless comparisons with rods and clocks. The numerical value of $c$ in metres per second is fixed by the definition of those units.}
+
+\pg{03}{The arithmetic input in both constructions}{THE SAME EXCHANGE AND REFERENCE LAW}
+Let $x=x_\infty$, $y\in\shl$, $L_j=\lcm(1,\ldots,j)$ and use the window and probability measures
+\[
+ \U=\{0<x\le1:y\in L_{\lfloor1/x\rfloor}\shl\},\quad
+ \dd\tau=\frac{\dd x\dd y}{V},\qquad
+ \dd\psi=\frac{\dd x\dd y}{Zx}.
+\]
+Here $\dd y$ is normalized Haar measure, $V\simeq0.602409$ and $Z\simeq0.968574$. In the finite crossed product corner take the identity coefficient first. Write $w_q$ for multiplication of both coordinates by $q$ compressed to this window. Put $P_q=w_q^*w_q$, $h_q=\tau(P_q)$ and $\mu_q=\psi(P_q)$.
+
+Use three arms in the faithful product state $\rho=\psi\otimes\tau\otimes\psi$. For all positive rational $q>1$ set
+\[
+ J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad
+ \lambda_q=h_q^2h_{q^2},\qquad
+ G=\sum_{q>1}\lambda_q(J_q+J_q^*).                                    \tag{1}
+\]
+The coefficients are the joint source trace weights. Pages 12--16 prove
+\[
+           \|G\|<M=0.0224,\qquad
+           \lambda_{3/2}>b=0.00561 .
+\]
+For the fixed contact write $G$ also for its faithful local image in $(0,L)$ on three independent groups of currents as in the detector study, p.~20. The vacuum restricts to $\rho$ there.
+
+\subh{Three local tests already in the interaction}
+The first-arm arithmetic modular frequency $\log q$ isolates $\lambda_q J_q$ by averaging. Normal slices give the three partial shifts up to scalar. The first-arm supports reconstruct $x$ by $x^{-1}=\sup(\{1\}\cup\{q>1:P_q=1\})$ almost surely. On the respective arms take $Q_1=P_2$, $Q_2=P_2$, $Q_3=P_4$. Each obeys
+\[
+                       \|[G,Q_j]\|\ge\lambda_{3/2}.                    \tag{2}
+\]
+The arithmetic modular action fixes each test. Thus contractive frequency extraction on the commutator gives $\lambda_{3/2}[J_{3/2},Q_j]$. The partial shift crosses each threshold on a positive-measure set, hence its commutator has norm one.
+
+\pg{04}{Leave the local exchange on at every time}{AN AUTONOMOUS HAMILTONIAN}
+Let $\Pi_j$ translate arm $j$. For $v_j>0$ the previously available comparison of cuts displaced by $v_jd$ gives the positive generator $H_0=\sum_j v_j \Pi_j$. Write $\alpha_t^0=\Ad e^{\ii tH_0}$. Now include the local matter interaction continuously,
+\[
+           H=H_0+\kappa G,\qquad
+           \alpha_t=\Ad e^{\ii tH},\qquad -\infty<\kappa<\infty.          \tag{3}
+\]
+This is self-adjoint on the domain of $H_0$ and bounded below by $-|\kappa|M$. A scalar shift leaves the dynamics unchanged. The contact stays at a fixed location in the Hamiltonian. We track how the \emph{observable} initially equal to that contact spreads in the Heisenberg picture.
+
+Let $v_-=\min v_j$, $v_+=\max v_j$, $\Delta v=v_+-v_-$ and define
+\[
+                       T_*=\frac{L}{v_-},\qquad r=2|\kappa|MT_* .
+\]
+The dimensionless $r$ bounds accumulation of the interaction over a passage. We do not identify $\kappa$ with a previously used pulse angle.
+
+\boxx{\tagline{Theorem}For every finite strength and $0\le\delta<b/(1+r)$,
+\[
+              w_\delta(t;G)\ge \max(0,t\Delta v-2L),\qquad t\ge T_* .
+\]
+If $r<1$ and $\delta>0$, choose any integer $n\ge0$ with $Mr^{n+1}\le\delta$. Then
+\[
+              w_\delta(t;G)\le t\Delta v+(n+1)L .
+\]
+In the common range of these bounds the asymptotic slope is exactly $\Delta v$.}
+
+At unequal rates even exact support cannot grow sublinearly. At equal rates and $r<1$ the width stays bounded at every fixed positive accuracy. The upper estimate leaves open whether exact support stays narrow and what happens at strong coupling with equal rates.
+
+\tagline{Scope}This is a localized interaction in a translation medium. The generator in (3) is a proposed perturbation of a modular comparison. It changes the vacuum dynamics. Page 8 treats the state explicitly.
+
+\pg{05}{Why strong coupling cannot remove both edges}{PROOF OF THE LOWER BOUND}
+Let $Q=Q_j$ be a projection in (2), and let $T_j=L/v_j$. Define
+\[
+                     \beta_t=\alpha_{-t}\alpha_t^0 .
+\]
+For a local bounded $X$, bounded perturbation theory gives
+\[
+ \beta_t(X)=X-\ii\kappa\int_0^t
+                    \alpha_{-u}([G,\alpha_u^0(X)])\dd u .             \tag{3a}
+\]
+This follows by differentiating the relative unitary groups, using strong integrals. Sharp projections need no norm derivative.
+
+\subh{A test that has passed the contact}
+The free projection $\alpha_u^0(Q)$ has support in $(v_j u,v_j u+L)$ on this arm. Thus $\beta_t(Q)$ is constant for $t\ge T_j$. Let $Y=\beta_{T_j}(Q)$ and set
+\[
+               D_j=\sup_{0\le s\le T_j}\|[G,\alpha_s(Y)]\| .
+\]
+The reverse comparison $\gamma_s=\alpha^0_{-s}\alpha_s$ obeys the integral equation with derivative $\ii\kappa\alpha_{-s}^0([G,\alpha_s(Y)])$ on $Y$. Since $\gamma_{T_j}(Y)=Q$, this gives $\|Y-Q\|\le|\kappa|T_jD_j$. In particular,
+\[
+      b<\|[G,Q]\|\le (1+2|\kappa|MT_j)D_j .                           \tag{4}
+\]
+This step prevents an accidental cancellation at strong coupling. The test may need a displacement of up to one extra interval.
+
+\subh{Bring each local test back to the moving observable}
+For $t\ge T_j$ and $0\le s\le T_j$, the stabilization just proved gives
+\[
+ \|[\alpha_t(G),\alpha_{t+s}^0(Q)]\|
+                     =\|[G,\alpha_s(Y)]\| .
+\]
+For a projection $Q'$ and any bounded $B$, $\|[B,Q']\|\le\|B\|$ by the two off-diagonal blocks. An approximating observable missing the entire interval $(v_jt,v_jt+2L)$ would give $D_j\le\delta$ by locality. This contradicts (4). The approximating interval must therefore meet both extreme intervals. Their separation gives the lower bound on p.~4. \hfill$\square$
+
+\pg{06}{A finite passage bounds the accumulated error}{PROOF OF THE UPPER BOUND}
+In the freely translating frame, $X_t=\gamma_t(G)$ satisfies
+\[
+ X_t=G+\int_0^t \mathcal L_s(X_s)\dd s,\quad
+ \mathcal L_s(X)=\ii\kappa[\alpha^0_{-s}(G),X].
+\]
+Each generator has norm at most $2|\kappa|M$. The propagator from one time to another is unitary conjugation, hence isometric. The full time interval can be arbitrarily long.
+
+\subh{Only short gaps can contribute}
+Expand using the time-ordered series in $\mathcal L_s$. In the $k$th term the nested commutator is $\mathcal L_{s_k}\cdots\mathcal L_{s_1}(G)$ with $0=s_0\le s_1\le\cdots\le s_k\le t$. If a gap $s_i-s_{i-1}$ exceeds $T_*$, the new translated contact is disjoint from every preceding one on each arm separately. It commutes with the entire earlier expression.
+
+The surviving region has volume at most $T_*^k$ in the gap variables. Truncation at order $n$ leaves a remainder of norm at most
+\[
+                             M r^{n+1}.                               \tag{5}
+\]
+To see the last bound, keep the first $n+1$ ordered commutators in the integral for the remainder and use the exact isometric propagator from $s_{n+1}$ to $t$ on their result. Equivalently iterate the variation formula from the earliest time. This avoids summing a geometric series for the tail.
+
+\subh{Return to the laboratory frame}
+Apply $\alpha_t^0$ to the first $n$ orders. Each remaining contact lies on arm $j$ in an interval with left endpoint $v_j(t-s_i)$, with $0\le s_i\le\min(t,nT_*)$. The hull of all these intervals lies in
+\[
+                     (v_- t-nL,\ v_+ t+L).
+\]
+The strong integrals belong to its von Neumann algebra. Equation (5) proves the upper bound. \hfill$\square$
+
+\boxx{\tagline{Interpretation}The switch stays on indefinitely. A disturbance reaching the moving observable late must pass through a chain of overlapping contacts. At $r<1$ the influence of long chains is uniformly small.}
+
+\pg{07}{How large is the separation?}{A NUMERICAL EXAMPLE AND A PROBABILITY TEST}
+Take $L=1$ and $(v_1,v_2,v_3)=(1,1/2,3/4)$. These rates obey $v_1+v_2=2v_3$, the extra arithmetic phase conservation test of the previous study. It is the unperturbed comparison that sets these rates. The local term in (3) is present at every time.
+
+For $\kappa=8$ we have $r=0.7168$, $b/(1+r)>0.00326$. At error $\delta=0.0028$ the choice $n=6$ in (5) suffices. For $t\ge2$,
+\[
+                \max(0,t/2-2)\le w_\delta(t;G)\le t/2+7 .
+\]
+\begin{center}\includegraphics[width=.98\linewidth]{contact.pdf}\end{center}
+{\small The region between the curves contains every admissible minimum width at that time. The dashed line gives the asymptotic slope. At equal rates one, the same strength and accuracy give an upper bound of three at all times.}
+
+\subh{Are unequal speeds also visible in the original probabilities?}
+For a separate weak-coupling check retain the fixed receiver effect $B=e^{8\ii G}Q_1e^{-8\ii G}$. Prepare either matter arm at $R$ by the translated channel with two operators $w_s,1-P_s$ at $s=3/2$ or $9/4$, as on p.~5 of the propagation study. Compare the expectation of $\alpha_t(B)$ with the same trial omitting the preparation. The initial background is the original vacuum.
+
+The free contrast vanishes before $(R-1)/v_j$ and exceeds $9\times10^{-6}$ in magnitude at $R/v_j$. Using (3a) and the projection commutator bound, $\|\alpha_t(B)-\alpha_t^0(B)\|\le|\kappa|MT_*$. Thus at $\kappa=5\times10^{-5}$ the probability contrast changes by at most $4.48\times10^{-6}$ uniformly in time. At sensitivity $4.5\times10^{-6}$ the same time brackets hold. This argument makes no claim of that sensitivity at strength eight.
+
+\pg{08}{Which state supplies time?}{THE STATIONARITY CONDITION}
+A nonzero local term in (3) cannot leave the original vacuum vector invariant up to phase. Indeed $H_0\Om=0$, so invariance requires $G\Om$ proportional to $\Om$. Separation for its interval would make $G$ scalar, contrary to (2). Adding a bounded contact while holding the original vacuum and all of its modular groups fixed would be inconsistent with this realization.
+
+\subh{A stationary construction for $r<1$}
+Let $\mathfrak A$ be the norm closure of the union of bounded interval algebras in the product current theory. For finite times both evolutions preserve it. This follows for (3) by using the bounded relative unitary, contained in the hull of the translated contacts over that finite time range.
+
+For any bounded local $X$, (3a) stabilizes after its free support has passed $(0,L)$. Thus $\beta=\lim_{t\to\infty}\beta_t$ exists pointwise in norm. For $\gamma_t$ repeat p.~6 starting from $X$ localized in $(a,c)$. The first gap is bounded by $T_X=\max(0,L-a)/v_-$. All later gaps are at most $T_*$. Each fixed order stabilizes and the remainder after order $n$ is at most
+\[
+                    2|\kappa|M T_X\|X\| r^n .
+\]
+Hence $\gamma=\lim_{t\to\infty}\gamma_t$ exists too. Isometry gives both limits on $\mathfrak A$. Since the finite maps are mutual inverses, their pointwise limits are inverses. The group property yields
+\[
+                 \alpha_s\beta=\beta\alpha_s^0 .
+\]
+
+\boxx{\tagline{What is recovered}The state $\omega\circ\gamma$ is stationary and has positive energy in its own cyclic representation, with generator represented by $H_0$. For the algebras transported together by $\beta$, the modular comparisons of the original theory are recovered by unitary equivalence of the cyclic representations.}
+
+Indeed $X$ is represented by $\gamma(X)$ with vector $\Om$. Use the weak closures of the transported local algebras for the cuts. This statement changes the identification of local records. The original contact and $\beta(G)$ need not coincide. There is no assertion of stationarity of the old vacuum in (3), nor of a unitary implementing $\beta$ in that vacuum.
+
+\pg{09}{A uniform interaction with one bare rate}{SECOND CONSTRUCTION}
+Could the previous failure come just from assigning different rates to the three arms in advance? We now start them all alike and use the arithmetic coupling to mix current channels at every location.
+
+Let $\mathcal K_\rho$ be the cyclic Hilbert space of the triple arithmetic algebra with faithful state $\rho$. Write $\xi$ for its state vector and $\pi$ for the representation. Complex conjugation of the arithmetic coefficients preserves the real state and defines a real structure fixing $\xi$ and commuting with $\pi(G)$. Define
+\[
+                  C=I+\pi(G),\qquad
+                  H_C=\mathrm d\Gamma(p C).                           \tag{6}
+\]
+Here $p>0$ multiplies null momentum on $L^2(\R_+,\dd p/p)$, and $\mathrm d\Gamma$ sums the one-particle generator on bosonic Fock space. Use identical independent copies of this multiplicity for the real current directions needed on the three arms. The real separable residue space of the selected net has room for these copies.
+
+\subh{Two roles of the exchange}
+The generator in (6) uses $G$ acting on the internal multiplicity of a travelling current. At momentum $p$ the internal evolution includes $e^{\ii tp\pi(G)}$. In the arithmetic description this mixes triples by the rational steps in (1). It is a spatially homogeneous first-order propagation law. It preserves the vacuum, commutes with common translations and has positive energy since $C\ge(1-M)I$.
+
+In each copy call the real direction $\xi$ active. Use just these directions for the original local representation of the arithmetic records. This is possible because the placement of the detector study requires independent real currents, which these are. Write $G_{\rm loc}$ for the local observable representing (1) on this apparatus. Initially its arithmetic state is exactly $\rho$.
+
+\boxx[alert]{\warn{Choice of dynamics}Equation (6) is a representation of the exchange in the transport coefficient. It differs from a spatial integral of translates of $G_{\rm loc}$. The identification of the multiplicities and the choice $I+\pi(G)$ are model choices. The velocity spread below arises with a common identity term for every arm.}
+
+\pg{10}{A comparison of modular cuts realizes this law}{POSITIVITY, LOCALITY AND THE ORIGINAL VACUUM}
+Let $\mu$ denote the probability law of $G$ under $\rho$, and let $\nu$ be its translate by one, the law of $C$ in $\xi$. Since $\rho$ is faithful, every open interval meeting the spectrum of $C$ has positive $\nu$-mass. Put $c_-=\min\sigma(C)$ and $c_+=\max\sigma(C)$. We have $0<c_-\le c_+<\infty$.
+
+\subh{Diagonalize only the mark coordinate}
+The real spectral theorem writes the one-particle evolution as translation by $tc$ in the component of speed $c$. In the cyclic mark space generated by $\xi$ under $C$, identify $\xi$ with the constant one in $L^2(\nu)$. The orthogonal complement can be treated by the same spectral theorem. All changes of mark basis are real, so they preserve the original constant half-lines and vacuum.
+
+Write $U_C(t)=e^{\ii t H_C}$. For $d>0$ move the right half-line $M_0$ to $M_C(d)=\Ad U_C(d)(M_0)$. Positivity of the speeds gives $M_C(d)\subseteq M_0$ by the one-particle right-shift property, first for simple mark functions and then by strong convergence of Weyl operators. The vacuum modular dilation $V_s$ of $M_0$ obeys $V_s U_C(t)V_s^*=U_C(e^st)$. The modular group for $M_C(d)$ is its conjugate by $U_C(d)$. Thus the comparison is exactly
+\[
+        V_s\big(U_C(d)V_s U_C(d)^*\big)^*=U_C((e^s-1)d).
+\]
+The parameter is calibrated by the cut displacement $d$, just as for the original pair of common cuts.
+
+\subh{A finite outer cone}
+For $t\ge0$ a current in $(a,b')$ evolves into $(a+c_-t,b'+c_+t)$. For general interval observables the same follows by inclusion for the right half-line and the opposite inclusion for its translated commutant. This gives finite propagation even though no individual velocity has yet been read off.
+
+\tagline{Distinction}The state and every original modular group are unchanged. The cut being compared to $M_0$ is different from the original constant cut $M_d$. Choosing between them is the physical question.
+
+\pg{11}{The local exchange spreads at the spectral rate}{AN EXACT WIDTH THEOREM}
+For $X=G_{\rm loc}$ and $0\le\delta<b/2$ we have
+\[
+             \boxed{\ \lim_{t\to\infty}\frac{w_\delta(t;X)}t
+                     =c_+-c_-=\operatorname{diam}\sigma(G)\ } .      \tag{7}
+\]
+The same proof applies to a nonscalar self-adjoint operator on the active currents, with $2\delta$ below its distance from the scalars. The upper bound follows from p.~10.
+
+\subh{An active probe that does not commute}
+Write $W(f)$ for Weyl operators of smooth compact real smears in the active current directions. Their adjoint actions commute by the Weyl relations. The weakly closed convex hull of the conjugates of $X$ contains a scalar. Indeed it is compact in the weak operator topology on its bounded ball. The commuting affine actions admit a common fixed point there by the Markov--Kakutani theorem. The active Weyl representation is irreducible on its own Fock factor and the hull stays in that factor.
+
+Consequently $\sup_f\|[X,W(f)]\|\ge\operatorname{dist}(X,\C I)$. Contractive arithmetic frequency extraction at $3/2$ gives distance at least $\lambda_{3/2}$. Fix an $f$ with commutator norm greater than $2\delta$. It can use finitely many copies, by strong density and lower semicontinuity of the norm.
+
+\subh{Place that test at either edge}
+For a spectral band $B$ of positive mass, replace the active direction $\xi$ in each component of $f$ by
+\[
+                      \xi_B=\one_B(C)\xi/\nu(B).
+\]
+Its projection on the active direction is precisely $\xi$. The remaining orthogonal displacement commutes with $X$. Hence the new Weyl test has exactly the same commutator norm.
+
+At time $t$ the two tests from bands within $\epsilon$ of the two ends are localized in the initial test interval shifted by those respective bands times $t$. An approximant missing either interval would bound its commutator by $2\delta$, a contradiction. Its width is at least $(c_+-c_--2\epsilon)t$ minus the initial test width. Let $t$ grow and then $\epsilon$ decrease. \hfill$\square$
+
+\pg{12}{The spectrum is an entire interval}{WHY THE ARITHMETIC COMPRESSION RETAINS BOTH EXTREMES}
+Let $\Gamma=\Q_{>0}^\times$ with the discrete group law. A character $\chi$ assigns a unit complex number independently to each prime and extends multiplicatively. On the compact product of these circles set
+\[
+              f(\chi)=\sum_{q>1}2\lambda_q\Re\chi(q).
+\]
+The series is uniformly convergent since $\lambda_{a/b'}\le V^{-3}a^{-4}$ for reduced $a>b'$ by the source restrictions $x\le b'/a$ and $y\in b'\shl$.
+
+\boxx{\tagline{Spectrum theorem}
+\[
+        \sigma(G)=f(\widehat\Gamma)
+             =\left[\min_\chi f(\chi),\,2\sum_{q>1}\lambda_q\right].
+\]
+The maximum occurs at the trivial character. The minimum has a constraint, since phases at composite ratios must respect multiplication.}
+
+\tagline{Upper inclusion}Before compression, the shifts act by the subgroup $q\mapsto(q,q,q^{-2})$ of the product crossed product. Their self-adjoint sum has the scalar symbol $f$ by the joint functional calculus for group unitaries. Compression lies between the extreme quadratic form bounds. The image of $f$ is an interval by connectedness.
+
+\tagline{Every character survives}First keep finitely many terms. On their finitely generated free abelian subgroup use a large box of prime exponents, with the phases of a character on its sites and coefficients normalized in $\ell^2$. Translation by any fixed step returns the vector up to its character phase with an error tending to zero, since the boundary fraction tends to zero.
+
+Any prescribed finite box and its one-step neighbors fit simultaneously in the compressed window over a positive-measure base. Choose all three real coordinates small enough and bounded away from zero. Take finite coordinates divisible by the finitely many denominators and required shell multiples, increasing the common multiple as necessary. In the regular crossed product representation the distinct group labels are orthogonal. Translating a unit vector on this base realizes the box calculation with the compressed shifts. Finally remove the finite truncation in operator norm. We obtain approximate eigenvectors at every $f(\chi)$. \hfill$\square$
+
+\pg{13}{Almost every record has a finite orbit}{A PURE POINT LAW WITH DENSE SUPPORT}
+For one triple of records $z$, consider the joint arrow labels that remain in the window,
+\[
+ \mathcal R_z=\{q\in\Gamma:(qz_1,qz_2,z_3/q^2)\in\U^3\}.
+\]
+Here $z_i=(x_i,y_i)$, and the notation means simultaneous scaling at all places. The identity label is always included.
+
+\boxx{\tagline{Finiteness}For $\rho$-almost every record, $\mathcal R_z$ is finite. The reference law $\mu$ of the operator (1) is purely atomic, with atoms dense in the interval of p.~12. Neither endpoint is an atom.}
+
+\tagline{Proof}For $q=a/b'$ in lowest terms, $b'$ must divide both $y_1$ and $y_2$. Conditional on the real coordinates, at all sufficiently large primes $\ell$ this simultaneous divisibility has probability $1/\ell^2$. The sum converges. By Borel--Cantelli only finitely many primes can divide both, and each valuation is finite almost surely. Thus there are only finitely many denominators. Also $a\le b'/\max(x_1,x_2)$, proving the claim.
+
+The diagonal coefficient of each power of $G$ is the return weight of a walk on $\mathcal R_z$ starting at $1$. Between distinct labels $r,s$ the matrix entry is $\lambda_{\max(r/s,s/r)}$ and the diagonal is zero. This follows by multiplying the compressed shifts, first for finite sums. The diagonal state therefore averages the spectral measures of these finite matrices at the identity site. Polynomial approximation extends the statement to continuous functions.
+
+Only countably many finite subsets of $\Gamma$ occur. Faithfulness gives full support. No finite matrix can attain an endpoint, since extending a corresponding vector by zero to $\ell^2(\Gamma)$ would attain the extremal quadratic form of the full convolution. Its Fourier transform would be a nonzero trigonometric polynomial supported on an extremal level set. Such a polynomial is nonzero almost everywhere by finite-dimensional Fourier analysis, whereas $f$ is continuous and nonconstant. \hfill$\square$
+
+\tagline{Why reconstruction still works}One target record often admits infinitely many denominators. A joint step has to work on two independent forward records at once. Slicing the operator and selecting a single joint orbit are different operations.
+
+\pg{14}{Bounding the arithmetic coefficients}{TRACE WEIGHTS AND THE LARGE-HEIGHT TAIL}
+Write $q=a/b'$ in lowest terms, $a>b'$, and put $w=1/x$. Subdivide at changes of $j=\lfloor w\rfloor$ and $k=\lfloor b'w/a\rfloor$. Keep $j,k\ge1$. On a subinterval $[l,h]$ the finite-coordinate index is
+\[
+       N=\lcm(L_j,b'L_k/\gcd(a,L_k)).
+\]
+This enforces both $y\in L_j\shl$ and $ay/b'\in L_k\shl$. The unnormalized volume and arithmetic probability there are
+\[
+              (1/l-1/h)/N,\qquad \log(h/l)/N.
+\]
+Taking $q=1$ gives $V,Z$. Dividing the other masses by these constants gives $h_q,\mu_q$. Repeating for $q^2$ gives the coefficients in (1).
+
+\subh{Outward rounding}
+For trace volume use $j\le48$ and bound the omitted mass by $1/(49L_{49})$. For the arithmetic law use an unnormalized remainder of $2^{-47}$ since $L_j\ge2^j/(j+1)$. All volumes are enclosed in integer multiples of $10^{-20}$. For logarithms use $z=(h-l)/(h+l)\le1/3$ and the first 24 terms of $2\sum_{i\ge0}z^{2i+1}/(2i+1)$. The remaining tail is less than $10^{-20}$. Round each term down and add 25 last-place units to the upper endpoint before division by $N$.
+
+Enclose $w_q^{\rm num}=2\lambda_q$ in ticks of size $10^{-14}$. At numerator cutoff $H$ the absolute tail in the symbol is at most
+\[
+   2 V^{-3}\sum_{a>H}a^{-3}\le V^{-3}/H^2 ,
+\]
+by the bound on p.~12 and the number of possible denominators.
+
+\boxx{\tagline{Maximum}At $H=256$ there are 19,947 ratios and the omitted tail is below $0.00006980$. The sum at the trivial character is enclosed by
+\[
+                     0.02230358<\max f<0.02237339 .
+\]
+The triangle inequality gives $\|G\|=\max f$, justifying $M$ on p.~3.}
+
+\pg{15}{A certificate for the slowest component}{THE CONSTRAINT ON MULTIPLICATIVE PHASES}
+Assign a sign of $-1$ to the primes $3,5,13,17,19,29,31,37,43,53,59,71$ and $+1$ to all others. Extend multiplicatively to a character $\chi_0$. At each negative ratio the contribution to $\max f-f(\chi_0)$ is $4\lambda_q$. All omitted contributions are nonnegative. The lower endpoints through height 256 already give
+\[
+                    \operatorname{diam}\sigma(G)>0.03797842 .         \tag{8}
+\]
+
+\subh{A bound valid for every character}
+Let $D=10^{14}$. For ratios through height 48 let $l_q$ be the integer lower tick of $2\lambda_q$. Start a symmetric $48$ by $48$ matrix with off-diagonal entries $l_q$ at the pair $a,b'$ for $q=a/b'$. Redistribute any signed integer amount from that pair to $ka,kb'$ within the matrix. The sum over all pairs of the same ratio is unchanged.
+
+For $z_n=\chi(n)$, the real part of $\overline z_{ka}z_{kb'}$ is exactly $\Re\chi(q)$. Thus if the redistributed matrix with diagonal $d_i$ is positive semidefinite,
+\[
+         \sum_{\operatorname{ht}(q)\le48}(l_q/D)\Re\chi(q)
+                            \ge -\frac{\sum_i d_i}{2D}.
+\]
+The supplied integer matrix specification gives a right side greater than $-0.01568253$. The checker verifies the sums and all 48 positive leading determinants by fraction-free elimination. Numerical optimization was used to find the matrix. The inequality only requires integer checks.
+
+\boxx{\tagline{Result}Subtracting the rounding allowances and the remaining terms up to 256 and beyond gives
+\[
+ -0.01581438<\min f<-0.01560504,\qquad
+ 0.03797<\operatorname{diam}\sigma(G)<0.03819 .
+\]
+The upper bound on the minimum uses the maximum and the full lower estimate underlying (8).}
+
+A different search could tighten the bounds. The signs and the matrix represent certificates for an optimization over a known spectrum. They are not physical parameters.
+
+\pg{16}{Two independent checks on the calculation}{FINITE BOXES AND THE REFERENCE SECOND MOMENT}
+At height three the forward ratios are $2,3,3/2$. Use the labels $2^i3^j$, $0\le i,j<n$, in the construction on p.~12. A shift with exponent increments $(a,b')$ has overlap fraction $(1-|a|/n)(1-|b'|/n)$ with the box for these steps. This determines the constant-vector expectation and a signed expectation with phase $(-1)^j$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{boxes.pdf}\end{center}
+{\small All vertical values are multiplied by 1,000. Left, the largest box eigenvalue in teal and the constant-vector expectation in blue approach the infinite maximum in rust. Right, the multiplicative sign bound on the full spectral diameter increases as more ratios are included. The height axis on the right is logarithmic.}
+
+\subh{The reference state sees much less than the full spread}
+The first moment $\rho(G)$ is zero. For the second, only opposite shifts at the same ratio give identity coefficients. Trace weights do not change under a shift and arithmetic state weights acquire the reciprocal ratio. Hence
+\[
+ E=\rho(G^2)=\sum_{q>1}\lambda_q^2
+        \mu_q h_q\mu_{q^2}(q^{-1}+q^{-2}).                            \tag{9}
+\]
+In particular $E$ is the variance of the speeds in (6). Using the shell intervals of p.~14 through numerator 64 and bounding the tail by $2/(7V^7 64^7)$ gives
+\[
+  5.106\times10^{-7}<E<5.107\times10^{-7},\qquad
+                  0.0007145<\sqrt E<0.0007147 .
+\]
+For the tail, retain $h_q\le1/(Va)$ and bound both remaining probability factors by one. This agrees with the earlier probability calculation.
+
+The full spectral diameter is more than fifty times the standard deviation. To understand the difference, we next isolate three individual spectral masses.
+
+\pg{17}{Why most of the weight stays at speed one}{BOUNDING THE PROBABILITY OF ANY JOINT STEP}
+If there is no other accessible site on p.~13, the reference vector on that orbit has eigenvalue zero for $G$. Therefore $\nu(\{1\})$ is at least the probability that no step is possible.
+
+For $q>1$ the sum of probabilities of the two domains of $J_q$ and $J_q^*$ is
+\[
+                  \mu_q h_q\mu_{q^2}(q^{-1}+q^{-2}).
+\]
+The union bound through height 64 is less than $0.0302$ by the same computation as (9) without the squared coefficient. The remaining sum requires its own estimate.
+
+\subh{Large numerators}
+First discard the event that $1/x_1$ or $1/x_3$ exceeds eight. Its probability is less than $0.00047$ by the arithmetic shell tail starting at eight. For all other records a forward step requires $q\le8$ by the target and a reverse step requires $q^2\le8$ by arm 3. Thus $b'\ge a/8$ in both cases.
+
+For $a>64$ and $q=a/b'$, forward divisibility on the first and third arms requires multiples of $b'$ and $a^2$. The reverse requires multiples of $a$ and $(b')^2$. On either restricted state arm the probability of a multiple of $d$ with $1/x\le8$ is at most $\log(8)/(Zd)$. The middle trace arm has weight $h_q$ in either direction. This bounds the total for each pair by
+\[
+       \frac{\log^2(8)}{VZ^2}\left(\frac1{a^3b'}+
+                                      \frac1{a^2(b')^2}\right).
+\]
+The prefactor is less than $7.7$. Over $a/8\le b'<a$ the reciprocal sum is at most eight and the sum of squared reciprocals is at most $1/(a/8-1)\le64/(7a)$, by an integral bound.
+
+\boxx{\tagline{Central mass}Summing over all remaining numerators gives
+\[
+ \nu(\{1\})\ge 1-0.0302-0.00047
+                    -\frac{7.7(8+64/7)}{2\cdot64^2}>0.95 .
+\]
+This uses only the isolated sites. Other orbits can also contribute to the center.}
+
+\pg{18}{Two isolated arithmetic satellites}{EXACT COMPONENTS FASTER AND SLOWER THAN ONE}
+Put $q_0=3/2$. Consider triples satisfying
+\[
+ \begin{gathered}
+  1/3<x_1,x_2\le2/3,\qquad\max(x_1,x_2)>1/2,\qquad 3/4<x_3\le1,\\
+  \gcd(y_1,y_2)=2,\qquad 9\mid y_3 .
+ \end{gathered}
+\]
+The greatest common divisor means the product of primes with the minimum of their two valuations as exponent. It is finite almost surely. Exactly the labels $1$ and $3/2$ are possible. The denominator divides two and $\sqrt{x_3}\le q\le1/\max(x_1,x_2)<2$. The candidate $3/2$ takes both forward coordinates to the top shell and the third to $(1/3,4/9]$ with even integral finite coordinate.
+
+The event has mass
+\[
+ p=\frac{[\log(2)/3-\log(3/2)/6]\log(4/3)}
+                       {36\,V Z^2\zeta(2)}>0.001405.
+\]
+Indeed the common divisor condition has Haar probability $1/(4\zeta(2))$ and already gives the needed divisibility on both first coordinates. The third condition contributes $1/9$. The translated event is disjoint and has mass $q_0p$ since the two arithmetic densities acquire factors $1/q_0$ and $q_0^2$.
+
+On each such orbit $G$ is the two by two off-diagonal matrix of weight $\lambda_{q_0}$. Each site has equal spectral probabilities at its two eigenvalues. Thus each speed $1\pm\lambda_{q_0}$ has mass at least $5p/4>0.00175$.
+
+\begin{center}\includegraphics[width=.98\linewidth]{packets.pdf}\end{center}
+{\small Selected contributions at time 600 for the measurement on p.~19. The central term uses just the isolated event $x_i>1/2$ with $\gcd(y_1,y_2)=1$ of mass $\log^2(2)/(2VZ^2\zeta(2))$. The other terms use the pair calculated above. Right, a magnification of the faster component. This displays a subset of the law.}
+
+\pg{19}{Independent probes, one exact outer front}{MEASUREMENT IN THE UNIFORM MODEL}
+The edge tests on p.~11 may cost energy proportional to $1/\nu(B)$ as the bands narrow. We now keep the pulse energy and its initial width fixed. Use the local currents of the selected representation. These tests probe the same transport law as $G_{\rm loc}$, with a current receiver in place of a sharp arithmetic projection.
+
+Use identical real smears $f$ on the active direction of two independent arms, and a single receiving smear on the sum of those directions. Test one arm at a time. The current symplectic form is proportional to $\int f(y)g'(y)\dd y$. It gives the signed phase response of Weyl probes. An overall small amplitude avoids phase wrapping. Since the receiver contains equal components on both arms, their responses agree.
+
+Choose $f(y)=\sin(\pi y)$ for $0\le y\le1$ and zero elsewhere. This compact $H^1$ smear has finite translation energy. For $0\le s\le1$ its autocorrelation is
+\[
+            \frac12(1-s)\cos(\pi s)+\frac{\sin(\pi s)}{2\pi}.
+\]
+Extend evenly and by zero outside $[-1,1]$. The negative derivative, normalized to unit peak, gives the response kernel
+\[
+ K(s)=\frac{(1-|s|)_+\sin(\pi s)}{\max_{0\le z\le1}(1-z)\sin(\pi z)} .
+\]
+With separation $R>1$ and time $t\ge0$, the marks give the response
+\[
+                         S(t,R)=\int K(R-ct)\dd\nu(c).                \tag{10}
+\]
+
+\boxx{\tagline{Exact support}For either probe the first possible signal time, defined as an infimum, is $(R-1)/c_+$.}
+
+Before that time all terms vanish. Just after it and before $R/c_+$ there is positive weight with $0<R-ct<1$ by full spectral support up to $c_+$. All terms are nonnegative and those inside the interval are positive. Hence the claim. The same speed is visible to both probes even though (7) gives positive width growth.
+
+This is an exact, noiseless one-direction test. It requires no atom at the endpoint. Indeed the endpoint has zero mass by p.~13.
+
+\pg{20}{What a detector with finite sensitivity reports}{FASTEST DETECTABLE COMPONENT}
+Write $\nu=\sum_i p_i\,\delta_{c_i}$ with distinct speeds. For $0<\eta<1$, let $t_\eta(R)$ be the first time in the infimum sense at which $|S(t,R)|>\eta$. The normalization is the peak of the single-component kernel of p.~19. The threshold is a fraction of that phase response.
+
+\boxx{\tagline{Theorem}If $\eta$ differs from every $p_i$ and some $p_i>\eta$, then
+\[
+                  \lim_{R\to\infty}\frac{R}{t_\eta(R)}
+                                =\max\{c_i:p_i>\eta\}.               \tag{11}
+\]
+If every weight is strictly below $\eta$, there is no detection for all sufficiently large separations.}
+
+\tagline{Proof}Only finitely many masses exceed any positive threshold. There is a strictly positive gap between $\eta$ and the largest mass below it, taking zero if necessary. Keep a finite list containing every mass above $\eta$ and with omitted total smaller than this gap and than $\eta$.
+
+At large $t$ the retained packets of width two in $R$ are disjoint since their speeds are distinct. By p.~19 all relevant times grow with $R$. A threshold crossing then requires a retained packet of mass above $\eta$, and so cannot precede $(R-1)/c_*$ where $c_*$ is the largest such speed. At $t=(R-s_*)/c_*$, with $K(s_*)=1$, its contribution is its full mass. Each other fixed packet eventually contributes zero and the remainder tends to zero by dominated convergence. This proves (11) and the no-detection case. \hfill$\square$
+
+\subh{Three consequences for exactly the same preparation}
+\tagline{Five percent}At $\eta=0.05$ only the central atom can qualify by p.~17. The limiting reported speed is exactly one.
+
+\tagline{One tenth of one percent}At $\eta=0.001$ the faster component on p.~18 gives a lower limit at least $1+\lambda_{3/2}>1.00561$. This lower bound works even in case of a threshold tie at another speed.
+
+\tagline{Ideal front}As sensitivity improves to zero through untied levels, the speeds in (11) increase to $c_+>1.02230$. No positive threshold in (11) attains that endpoint.
+
+\pg{21}{How far does the energy spread?}{A THIRD MEASUREMENT OF THE SAME PULSE}
+A current with unit-interval smear $f$ in a real direction has null translation energy density proportional to $|f'|^2$. We use the original common translation as this energy calibration throughout. Weighting by the new Hamiltonian $H_C$ instead would insert a further factor $c$ in the mark distribution.
+
+For the sine pulse, normalized energy along the line at time $t$ is the probability density
+\[
+         e_t(y)=\int 2\cos^2(\pi(y-ct))\one_{\{0<y-ct<1\}}\dd\nu(c).
+\]
+Orthogonality of the spectral components eliminates interference in the sum of the energies. Thus the location of a random unit of this energy has the law of $Y_0+t C_{\rm rand}$, with independent initial location and speed. Its mean and variance are
+\[
+  \E Y_t=\tfrac12+t,\qquad
+  \Var Y_t=\frac1{12}+\frac1{2\pi^2}+t^2\rho(G^2).
+\]
+The initial variance follows by direct integration. The mean speed equals one because every nontrivial joint arrow has zero diagonal coefficient.
+
+\begin{center}\includegraphics[width=.99\linewidth]{energy.pdf}\end{center}
+{\small Left, $t(c_+-c_-)$ using the upper enclosure, before adding the pulse width. Right, the standard deviation of the energy position using the upper enclosure of the second moment. The two plots use different vertical scales.}
+
+\boxx{\tagline{Operational distinction}The center of this pulse moves at one. Its standard deviation grows at about $0.000715$ per time unit. Its leading edge moves at about $1.0223$. The three numbers answer different experimental questions, even with a common state and a common modular comparison.}
+
+The calculations of (10) and of energy use finite-energy currents. The original sharp $G_{\rm loc}$ is a bounded observable, with no finite preparation energy asserted for all its spectral projections.
+
+\pg{22}{Can a position test remove the fastest signals?}{ONE FIXED RECEIVER AND A CONDITIONED SOURCE}
+Keep (6), the sine pulse and the same receiving current. In the multiplicity space of the source use a direction specified by three integer arrows. For $m\ge2$ set
+\[
+ \begin{split}
+ E_m&=(1-P_m)\otimes(1-P_m)\otimes(1-P_{m^2}),\\
+ p_m&=\rho(E_m),\qquad \xi_m=\pi(E_m)\xi/\sqrt{p_m}.
+ \end{split}
+\]
+Here $m$ is an integer. The three projections are available from the factors of $J_m$ and their adjoints. By the integer source test, $E_m$ keeps exactly
+\[
+             x_1>1/m,\quad x_2>1/m,\quad x_3>1/m^2.
+\]
+It has positive probability. The real unit vector $\xi_m$ leaves the initial energy for common translation unchanged.
+
+\subh{A positive response measure}
+Let $\nu_m$ be the probability law of $C$ in $\xi_m$. Since $E_m$ is diagonal it belongs to the centralizer of $\rho$. Hence for any bounded Borel function $F$,
+\[
+ \langle\xi,F(C)\xi_m\rangle
+    =\sqrt{p_m}\int F(c)\dd\nu_m(c).
+\]
+Indeed the cross term with $1-E_m$ vanishes by cycling $E_m$ through the state. The receiver of p.~19 therefore reads
+\[
+      S_m(t,R)=\sqrt{p_m}\int K(R-ct)\dd\nu_m(c).                     \tag{12}
+\]
+The same positivity argument gives first possible time $(R-1)/c_m$, with $c_m=\max\supp\nu_m$.
+
+\boxx{\tagline{Result}Every finite $m$ gives $c_m<c_+$. As $m$ tends to infinity this difference tends to zero proportionally to $1/(\log m)^2$. Pages 23--24 give the exact coefficient. No spectral filter or change in the receiving apparatus enters (12).}
+
+\warn{Preparation assumption}This comparison permits the source to address real current directions in the arithmetic representation on p.~9. The projection specifies a direction there. Implementing that pulse by the original local arithmetic operations alone would need a further construction. The two sender channels on p.~7 are separate tests.
+
+\pg{23}{The exact speed for a finite position test}{RESTRICTING THE JOINT ARITHMETIC ORBIT}
+Let $A$ be the convolution on $\ell^2(\Gamma)$ with the coefficients of p.~12. Write $A_m$ for its compression to
+\[
+                D_m=\{r\in\Gamma:1/m<r<m\}.
+\]
+Both are bounded symmetric matrices with nonnegative entries, so their norms equal the suprema of their quadratic forms on unit vectors.
+
+\boxx{\tagline{Exact formula}The fixed receiver sees the upper edge $c_m=1+\|A_m\|$.}
+
+\tagline{Upper bound}Under $E_m$ every label $r\in\mathcal R_z$ satisfies $\sqrt{x_3}\le r\le1/\max(x_1,x_2)$, hence belongs to $D_m$. Page 13 gives the conditional law by averaging the spectral measures at site one of these smaller matrices.
+
+\tagline{Lower bound}Any finite $F\subset D_m$ containing $1$ occurs as part of $\mathcal R_z$ on a positive-measure subset of $E_m$. Choose $x_1,x_2$ just above $1/m$ and $x_3$ just above $1/m^2$. Strict inequalities allow all of $F$ at once. The finite coordinates can be required to lie in common integer multiples meeting every divisibility condition.
+
+Some finite orbit containing $F$ thus occurs with positive probability. Every off-diagonal coefficient is positive. Its top eigenvector is strictly positive by Perron--Frobenius, so the top eigenvalue has positive weight at site one. It dominates the top eigenvalue on $F$. Taking the supremum over finite $F$ proves the formula. \hfill$\square$
+
+\subh{A gap from each rational step}
+Put $R_m=\log m$ and $N_q=\lceil 2R_m/\log q\rceil$. In $D_m$ the edges from a single ratio $q>1$ form disjoint paths of at most $N_q$ vertices, since successive log coordinates differ by $\log q$. A path on $n$ vertices has largest adjacency eigenvalue $2\cos(\pi/(n+1))$, by the sine eigenvectors. Summing the upper bounds on quadratic forms gives
+\[
+  c_+-c_m\ \ge\ \sum_{q>1}2\lambda_q
+                  \left(1-\cos\frac{\pi}{N_q+1}\right)>0 .           \tag{13}
+\]
+Already $q=3/2$ has paths of length at most four vertices for $m=2$ and gives a speed difference greater than $0.00214$.
+
+\pg{24}{How quickly does the full front return?}{THE SHARP LARGE-THRESHOLD LIMIT}
+Use natural logarithms. The coefficient depends only on the trace weights in (1) for the specified transport law.
+\boxx{\[
+ \lim_{m\to\infty}(\log m)^2(c_+-c_m)=
+ B,\qquad B=\frac{\pi^2}{4}\sum_{q>1}\lambda_q\log^2 q .
+\]
+The bound $(\log m)^2(c_+-c_m)\le B$ holds for every integer $m\ge2$.}
+
+The sum is finite by p.~12. For each fixed $q$, the summand in (13) times $R_m^2$ converges to $\pi^2\lambda_q\log^2 q/4$. Fatou's lemma gives the lower limit.
+
+\subh{Trial vectors in the dense rational group}
+Put $R=R_m$ here. Take $h(u)=\cos(\pi u/(2R))$ for $|u|<R$ and zero elsewhere. For a finite box $F$ of prime exponents, and $s\in\R$, use the vector
+\[
+                v_s(r)=|F|^{-1/2}\one_F(r)h(\log r-s).
+\]
+Each nonzero vector has a finite support strictly inside a log interval of length $2R$. Multiply that support by a rational sufficiently close to $e^{-s}$ to fit it into $D_m$. Translation preserves the convolution form. Thus
+$\langle v_s,A v_s\rangle\le\|A_m\|\|v_s\|^2$ for every $s$.
+
+Integrate in $s$. The squared norm integrates to $\|h\|_2^2$. Each pair of shifts $q,q^{-1}$ contributes
+\[
+  2\lambda_q\frac{|F\cap qF|}{|F|}
+           \langle h,h(\cdot+\log q)\rangle .
+\]
+Use successively more primes with all exponent ranges tending to infinity. Each overlap fraction tends to one. Absolute summability allows passage through the sum. Subtracting from $2\sum\lambda_q$ yields
+\[
+ c_+-c_m\le \sum_{q>1}\lambda_q
+       \frac{\|h(\cdot+\log q)-h\|_2^2}{\|h\|_2^2}
+    \le \sum_{q>1}\lambda_q\log^2q\,\frac{\|h'\|_2^2}{\|h\|_2^2}
+    =\frac B{R^2}.
+\]
+The second inequality is the translation estimate for an $H^1$ function. This proves both claims. \hfill$\square$
+
+\pg{25}{A fast front with very little weight}{WHAT THE SAME RECEIVER COULD RESOLVE}
+Conditional probability gives $\nu=p_m\nu_m+(1-p_m)\nu_m^\perp$, where $\nu_m^\perp$ is the law on the complementary event. Hence
+\[
+ \nu((c_m,c_+])\le 1-p_m,\qquad
+ \sup_{t,R}|S(t,R)-S_m(t,R)|\le 2(1-p_m).
+\]
+The response bound uses $|K|\le1$ and $\sqrt{p_m}-p_m\le1-p_m$.
+
+For the first arm sum the $\psi$-shells from $m$ through $2m-1$ using $L_j\ge L_m$. Then use the geometric estimate of p.~14 starting at $2m$. For the second arm integrate the trace volume up to $1/m$. The third arm starts at shell $m^2$. Thus
+\[
+ 1-p_m\le
+ \frac{\log(2)/L_m+2^{2-2m}}{Z}
+     +\frac1{mVL_m}+\frac{2^{2-m^2}}{Z}.
+\]
+
+\subh{Numerical enclosures}
+{\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & Lower gap & Upper gap & Excluded mass at most\\
+\midrule
+  2 & 0.003491 & 0.007705 & $1$\\
+  8 & 0.000605 & 0.000857 & $0.00117$\\
+ 16 & 0.000379 & 0.000482 & $1.14\times10^{-6}$\\
+ 32 & 0.000241 & 0.000309 & $5.32\times10^{-15}$\\
+ 64 & 0.000178 & 0.000215 & $6.28\times10^{-28}$\\
+\bottomrule
+\end{tabular}\par}
+{\small The gap is $c_+-c_m$. Use (13) through height 256 and $1-\cos z\ge z^2/2-z^4/24$ for $0\le z\le\pi/2$. For $B$, the logarithms use p.~14 after removing powers of two. The tail of $\sum\lambda_q\log^2q$ is at most $V^{-3}/256^2$ since $\sum_{b'=1}^{a-1}\log^2(a/b')\le\int_0^a\log^2(a/u)\dd u=2a$. This gives $0.003529<B<0.003702$.}
+
+\boxx{\tagline{Example}At $m=32$ the two normalized phase readings differ by less than $1.1\times10^{-14}$ at \emph{every} time and distance, yet their ideal front speeds differ by more than $0.00024$.}
+
+In fact put $F(\epsilon)=\nu((c_+-\epsilon,c_+])$. For any $0<d<\sqrt B$ choose $m=\lfloor\exp(d/\sqrt\epsilon)\rfloor$. Page 24 gives $c_+-c_m>\epsilon$ eventually. Then $F(\epsilon)\le1-p_m=O(2^{-m})$ by $L_m\ge2^m/(m+1)$. Thus the last part of the front carries at most doubly exponentially small weight in $1/\sqrt\epsilon$.
+
+\pg{26}{Can the comparison principle prohibit spreading?}{WHAT THE ARITHMETIC TESTS SEE}
+The input state, the trace coefficients, the rational arrows, their multiplication, the transverse measurements and all local records at one time can be kept identical when using the common comparison $P$ or the uniform comparison $H_C$. The two dynamics also commute with common translations and scale in the same way under modular dilation. In particular a cost test of the unchanged arithmetic maps at a single setting cannot distinguish the two evolutions.
+
+\subh{How close is the mixed comparison to ordinary residue cuts?}
+On the active cyclic multiplicity the speed operator is multiplication by a real variable of law $\nu$. One may realize this variable on the diffuse primitive residue space. For example, in a two-adic primitive pair, the digits of the first coordinate above its parity are independent fair bits even after conditioning on primitivity. Use them for a uniform number $u$ and assign $c(u)$ by the quantile of $\nu$. Independent active directions can use orthogonal functions of the other coordinates. This embeds the cyclic space for (10). It need not identify all the other directions of (6).
+
+Because the support of $\nu$ is a full compact interval, its quantile is continuous after defining the endpoint values. A jump would skip an open interval of positive measure. Atoms give constant segments. Dyadic step approximations therefore converge uniformly. For each approximation one can use a finite cylinder cut, with rational approximations to its positive values.
+
+\subh{A comparison at finite precision}
+If $C_n$ approximates the speed multiplier within $\epsilon_n$ in norm, then on one-particle vectors $h$ with finite $\|ph\|$,
+\[
+          \|(e^{\ii tp C_n}-e^{\ii tp C})h\|
+                        \le |t|\epsilon_n\|ph\|.
+\]
+In this realization both operators are multiplication operators. The bound follows from the scalar phase estimate. This gives convergence at fixed time. Even a finite positive step function with two distinct values of positive mass already gives linear width by p.~11, with its own speed spread.
+
+\boxx[alert]{\warn{Limit of the inference}This supplies the comparison in the selected current geometry. It does not price constructing all these cuts from finite arithmetic tensor maps. ATG has no demonstrated rule here for charging the full dynamical evolution or for selecting which pair of modular algebras defines physical time. A theorem about that stronger resource problem remains open.}
+
+\pg{27}{Have we derived the speed of light?}{PHYSICAL INTERPRETATION AND NEXT TEST}
+The two-probe test of the propagation study remains meaningful. It measures a dimensionless ratio of travel-time increments, with no need to adjust the positions of the detectors. Identifying the measured rate with the limiting speed of all physical matter requires additional results.
+
+\subh{What changed in the analysis}
+\tagline{At one continuously operating contact}The separation argument survives the full autonomous dynamics. Unequal incoming rates imply a positive lower bound on width growth at sufficiently fine accuracy, even at strong coupling. The interaction cannot keep all measurements together merely by operating for a long time.
+
+\tagline{In a uniform medium}One speed before coupling can give a common front, a range of group velocities and a linearly increasing width after coupling. The implication from equal front speeds to sublinear width fails beyond the class of rigid arm translations. The explicit spectrum and pulse law depend on (6).
+
+\tagline{In a physical theory}A light cone requires an independently meaningful separation of time and space. A longitudinal completion would need an opposite translation with the appropriate modular scaling. A realistic theory would also require transverse propagation, common transformations between observers and a link to physical massless excitations. A dimensionless speed of one on a chosen line cannot establish these facts.
+
+\boxx{\tagline{Next test}Can the arithmetic preparation and modular inclusions determine the same \emph{outer support} for every physically accessible independent sector? In a representation of the form (6), test whether the spectral measure of every such sector reaches the same upper endpoint. Then look for a second translation that turns that endpoint into an invariant cone.}
+
+One slow preparation would not refute a universal cone. The question concerns the fastest response available to an entire sector. Pages 22--25 show why a detector at fixed sensitivity may have difficulty deciding even which of two preparations reaches the full front.
+
+The two constructions are counterexamples to inferring narrow transport from continuous operation and the stated modular geometry alone. Neither resolves a translation-invariant interacting field theory defined by a renormalized integral of the original local contacts.
+
+\pg{28}{Inputs and independent checks}{RESEARCH STATUS}
+The baseline is Adelic ATG revision \texttt{85b5d31}. Repository links use that revision and require it to be available on the hosting service. The proof and computation assume the arithmetic corner and the selected local current realization developed in the program.
+
+\subh{Arithmetic and modular geometry}
+{\small \Fnd{modular}{19}, pp.~2--7, defines the window, trace, state and modular frequencies. \Fnd{emergence}{38}, pp.~10--17, supplies the positive null translation, the current subspaces, interval localization, modular comparison and multiplicities. \Fnd{dilation}{28} distinguishes static comparison from requiring an extra condition along dilations.
+
+\bhi{detectors}{The detector study}, pp.~10--15 and 20--22, gives the exchange, position reconstruction and a faithful local representation. \bhi{fronts}{The propagation study}, pp.~5--16, proves the probability contrasts, modular restriction and the width formula for uncoupled transport. \bhi{modular-response}{Modular response}, pp.~2--3 and 9, gives the cylinder cuts, null energy and a possible second translation.}
+
+\subh{Analytic tools}
+{\small For the standard pair and the positive shift on the current line see \source{1004.0616}{Longo and Witten}, \S2. For null current smearing and the energy convention compare \source{2107.00039}{Morinelli, Tanimoto and Wegener}. The local proof uses bounded perturbations and the time-ordered expansion, as in Bratteli and Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics I}. The averaging on p.~11 uses the Markov--Kakutani fixed point theorem. The group calculation uses Fourier analysis of a discrete abelian group, as in Rudin, \emph{Fourier Analysis on Groups}.}
+
+\subh{Reproduction}
+{\small Run \texttt{python3 -B check\_continuous.py} with the supplied matrix specification. Add \texttt{--plot} to regenerate the four vector figures. The guide explains the eleven tables and the optional numerical search. No optimizer is needed for the certificate. Integer and rational inequalities control the bounds. The finite exponent boxes, waveforms and diagrams are numerical checks of separate parts of the analysis.
+
+These are model calculations and proofs, subject to independent review. The reference state is used for spectral weight and the choice of probes. No experimental value of a physical velocity enters the calculation.}
+
+\end{document}

@@ -16,13 +16,15 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the thirteen gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/fronts/fronts.pdf) · [Reproduce the signal and travel-time calculations](Black_Hole_Information/fronts/README.md)
+[Read the fourteen gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/continuous/continuous.pdf) · [Reproduce the width and front calculations](Black_Hole_Information/continuous/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
 The [detector study](Black_Hole_Information/detectors/detectors.pdf#page=13) recovers the real coordinate of the arithmetic window from one coupling containing sufficiently many rational exchanges. Finite prime divisibility determines which real dilations are available. Once placed in a local interval, this coupling determines a moving family of real measurements. Its physical placement and a common causal metric remain open.
 
-The [propagation study](Black_Hole_Information/fronts/fronts.pdf#page=12) uses that coupling to detect two independent matter probes. Comparing the modular clocks at two common cuts gives equal travel-time slopes. Other choices of cuts change the slopes. The width of the moving interaction [measures the speed difference](Black_Hole_Information/fronts/fronts.pdf#page=15) in this class of models.
+The [propagation study](Black_Hole_Information/fronts/fronts.pdf#page=12) uses that coupling to detect two independent matter probes. Comparing the modular clocks at two common cuts gives equal travel-time slopes. Other choices of cuts change the slopes. For rigid translations of the arms, the width of the moving interaction [measures the speed difference](Black_Hole_Information/fronts/fronts.pdf#page=15).
+
+The [continuous interaction study](Black_Hole_Information/continuous/continuous.pdf#page=4) finds that a fixed contact left on indefinitely can still spread linearly. In a second model the same arithmetic exchange mixes current channels. Two probes share a leading front while the observable broadens. A [finite position test](Black_Hole_Information/continuous/continuous.pdf#page=22) can change the ideal front with almost no change in the measured signal. Identifying a universal light cone remains open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
