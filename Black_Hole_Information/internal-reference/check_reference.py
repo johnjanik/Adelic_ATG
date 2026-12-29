@@ -250,7 +250,17 @@ def matrices():
         phase=cos(t)*X+sin(t)*Y
         check(odd@kron(phase,phase),odd@kron(X,X))
         trial=paired(contact(kron(phase,I),R))
-        check(trial@kron(I,first1),contact(kron(X,I),R)@kron(I,first1))
+        target=contact(kron(X,I),R)
+        check(trial@kron(I,first1),target@kron(I,first1))
+        # Field, signal, reference and clean protected flag, in that order.
+        def perm(changed):
+            return np.eye(16)[:,[changed(i) for i in range(16)]]
+        copy=perm(lambda i: i^((i>>1)&1))
+        flip=perm(lambda i: i if i&1 else i^4)
+        encode=flip@kron(C8,I)@copy
+        A=contact(kron(phase,I),R)
+        protected=encode.T@kron(second(A)@A,I)@encode
+        check(protected[:,::2],kron(target,I)[:,::2])
         P=cos(.27)*I+1j*sin(.27)*phase
         state=P@sigma@P.conj().T
         input_pair=kron(state,I/2)
@@ -275,7 +285,7 @@ def matrices():
         check([passive,common,reset],[0,mean,0])
         rows.append((j,*[f'{u:.13g}' for u in (mean,passive,common,reset)]))
     save('labels','angle_pi_over_16 original passive shared reset',rows)
-    print('33 pulse phases, 66 binary reflection pairs and 33 continuous phase restrictions passed')
+    print('33 pulse phases, 66 binary reflection pairs and 33 continuous phases with and without a flag passed')
 
 
 def modular():
