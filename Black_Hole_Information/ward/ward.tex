@@ -1,0 +1,657 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic symmetry select the gravitational Ward identity?},
+pdfsubject={Modular cuts, linear gauge symmetry and a sharp limit on transverse boosts},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}WARD IDENTITIES\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Null cuts and gravitational response\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{c70e727}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/c70e7274f52e37ad0c80c3f85ba5018a2deedf36/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\lie}{\mathcal L}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\De}{D_{\mathrm{ret}}}
+\newcommand{\Gf}{G_{\mathrm{far}}}
+\newcommand{\Ward}{\mathcal W}
+\newcommand{\sym}{\mathrm{Sym}}
+\newcommand{\Hess}{\mathsf K}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\M}{\mathsf M}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can arithmetic symmetry select the gravitational Ward identity?}{RESULTS AND SCOPE}
+A Ward identity is an equation that follows from a symmetry. For gravity we want more than conservation of a prescribed source. In a metric description, the operator taking a field perturbation to its source should vanish on pure changes of coordinates. Can the arithmetic modular clocks force that equation?
+
+\boxx{\tagline{Finding}The presently constructed clocks leave a specific ambiguity. Two transformations act identically on a null surface. One expands the tangent coordinate and contracts the normal coordinate. The other expands only the tangent coordinate. They impose different identities on a bulk metric.}
+
+\subh{A finite criterion for the desired response}
+Consider a single symmetric field in four dimensions with a local, homogeneous two-derivative quadratic action. Five rational null directions suffice to test the linear gauge identity, even with anisotropic coefficients. With two indicated global boost symmetries, just one additional test of a volume-changing dilation separates the Einstein kinetic term from the alternatives.
+
+The Einstein term gives a constrained density and exactly two massless shears. With one stress calibration and a physical area readout, the static measurement then fixes $\lambda=8\pi g^2$. A model passing all the volume-preserving tests can instead give $\lambda=4\pi g^2$ with the same static and longitudinal responses.
+
+\subh{Can the original arithmetic cuts supply the directions?}
+In the marked-prime dynamics a cut acts by a phase. A transverse null rotation would have to move a low-momentum packet to a prescribed nonzero momentum. The greatest probability a phase can put in the relevant prime band goes to zero. We calculate the sharp bound and the least redistribution of arithmetic probabilities that could overcome it.
+
+\tagline{Verdict}The existing inputs do not force the gravitational identity. A different route would give the trace a positive energy cost even at very long wavelength. Arithmetic relative entropy supplies such a cost for a directly observed density. It remains to identify that density with the metric trace.
+
+{\small\color{teal}
+\slink{02}{Clock and bulk extensions, pp.~2--3}\quad$\cdot$\quad
+\slink{04}{Ward tests and uniqueness, pp.~4--8}\\
+\slink{09}{Density, shear and coupling, pp.~9--12}\quad$\cdot$\quad
+\slink{13}{Arithmetic boosts, pp.~13--18}\\
+\slink{19}{Other routes and decisive experiments, pp.~19--24}}
+
+\pg{02}{What does the arithmetic clock require?}{TWO LEVELS OF DESCRIPTION}
+In the finite Haar corner, compress a marked rational arrow $q>1$ to the two-level block with populations $q/(q+1),1/(q+1)$. Write $\beta=\log q$. For two identical copies use $A=\ket{11}\bra{00}$ and the occupation count $n$. Define
+\[
+ C_+=A+A^*,\qquad C_\times=\ii(A-A^*),\qquad Z=1-n .
+\]
+These are three Pauli matrices on the even sector and vanish on the odd sector. The reference $\sigma$ is proportional to $e^{\beta Z}$. Modular flow multiplies $A$ by $e^{-2\ii\beta t}$ and fixes $Z$.
+
+\subh{An exact phase Ward identity}
+Add real sources $b,J_+,J_\times$ to the log density. The log partition function, up to a constant, and its symmetry equation are
+\[
+\begin{split}
+ W&=\log(2+2\cosh r),\qquad r^2=(\beta+b)^2+J_+^2+J_\times^2,\\
+                (J_+\partial_{J_\times}-J_\times\partial_{J_+})W&=0 .
+\end{split}                                                       \tag{1}
+\]
+The expectation vector for $(C_+,C_\times,Z)$, given by the gradient in $(J_+,J_\times,b)$, is $(J_+,J_\times,\beta+b)\tanh(r/2)/r$. At $q=2$ a mean coherence $|\ip A|=0.1$ is possible with mean occupations $0.762$ and $0.473$ by taking $b=-0.2$ and $0.5$ and adjusting the source magnitude. These are Gibbs probes. They need not preserve the initial spectrum. The sharp reversible cost of the shear study is a different assertion.
+
+\subh{The stronger symmetry in the selected continuous limit}
+The finite arithmetic clock has pure point spectrum. We use the previously selected continuous current limit, with primitive residue labels $z\in X$. A real cylinder $a(z)$ sets a cut in an affine null coordinate $v$. On one-particle vectors of null momentum $p>0$, the full modular generators obey
+\[
+       K_a-K_b=2\pi p\,\M_{b-a},
+\]
+where $\M_f$ multiplies by $f(z)$. Modular motion about zero dilates $v$. Disjoint channel factors also allow separate affine motions. Thus the tangent fields available on a cut have the form $(f(z)+v g(z))\partial_v$.
+
+\boxx{\tagline{Missing step}A unitary moving one algebra into another is a physical action on observables. To obtain a gauge identity one must show why the corresponding change of bulk fields is a redundancy of the response.}
+
+\pg{03}{The clock cannot see the normal derivative}{TWO EXTENSIONS OF ONE CUT MOTION}
+For a conditional spacetime test take signature $(-,+,+,+)$, future null vectors $\ell,n$ with $\ell\cdot n<0$ and write $x=v\ell+w n+y$. The screen variable $y$ is orthogonal to both. Grant that the arithmetic channels can represent functions of $y$. On the sheet $w=0$ consider an affine generator with translation $f(y)$ and local rate $g(y)$.
+
+\subh{Two bulk vector fields with the same restriction}
+\[
+\begin{aligned}
+ \xi_{\rm bal}&=f(y)\ell+g(y)(v\ell-w n),&
+                   \partial\cdot\xi_{\rm bal}&=0,\\
+ \xi_{\rm tan}&=f(y)\ell+g(y)v\ell,&
+                   \partial\cdot\xi_{\rm tan}&=g(y).
+\end{aligned}                                                       \tag{2}
+\]
+Each prescription preserves the Lie brackets of the affine fields on this sheet. For example the bracket of the rate field with a translation is $-gf\ell$ in both. Global boosts favor the first extension. A varying rate in the second extension tests the trace of the metric.
+
+\begin{center}\includegraphics[width=.97\linewidth]{lifts.pdf}\end{center}
+{\small At one screen point take zero translation and double the affine coordinate. The initial square has dashed edges. Both maps double the blue segment on the null sheet. Their actions in the normal direction differ.}
+
+\subh{Which identity can close under brackets?}
+The divergence of a bracket is $\xi\cdot\partial(\partial\cdot\zeta)-\zeta\cdot\partial(\partial\cdot\xi)$. Even with many sheet directions, brackets of divergence-free extensions stay divergence free. Closure of that algebra cannot generate the missing volume variation.
+
+\tagline{Scope}The second extension is a proposed local gauge test. The global modular boost already rescales an oppositely moving momentum inversely. Nothing here replaces that global boost by a one-sided global dilation.
+
+\pg{04}{A finite test of a local metric response}{THE HYPOTHESES OF THE POSITIVE RESULT}
+Consider a translation-invariant quadratic action on a single real symmetric tensor $h_{\mu\nu}$ in four dimensions. Its symbol $\Hess(q)$ is a symmetric bilinear form on the ten components, polynomial and homogeneous of degree two in a Fourier covector $q$. This section uses $q$ for momentum. There are $55\cdot 10=550$ real coefficients. No spacetime rotation invariance is assumed at first.
+
+\subh{Test the field equation off shell}
+With the factor $\ii$ suppressed, define
+\[
+ R(q)\xi=q\otimes \xi^\flat+\xi^\flat\otimes q,\qquad
+ \Ward(q)\xi=\Hess(q)R(q)\xi .
+\]
+Here $\flat$ lowers indices with $\eta=\diag(-1,1,1,1)$. A gauge symmetry requires $\Ward(q)\xi=0$ for every $q,\xi$. This identity is cubic in $q$. A conserved source by itself says only that it annihilates $R(q)\xi$.
+
+\subh{Five rational null rays}
+Use the following generators, in the order time and three spatial components,
+\[
+ \begin{gathered}
+ \ell_1=(1,1,0,0),\qquad \ell_2=(1,-1,0,0),\\
+ \ell_3=(1,0,1,0),\quad \ell_4=(1,0,0,1),\quad
+ \ell_5=(5,0,-3,-4).
+ \end{gathered}
+\]
+Any four are independent. Their rational entries make the tests exact. Their realization by ATG has to be demonstrated separately.
+
+Write $x_i=q(\ell_i)$, $P_i(q)=\Ward(q)\ell_i$. On the screen $x_i=x_j=0$ take a covector $r_i$ with $r_i(\ell_i)=1$, $r_i(\ell_j)=0$ annihilating the screen vectors. It is $\ell_j^\flat/(\ell_i\cdot\ell_j)$. Use $D_i=r_i\cdot\partial_q$ for this pair.
+
+\boxx{\tagline{Screen tests}Translation in direction $i$ requires $P_i=0$. A tangent dilation requires $D_iP_i=0$. A balanced dilation requires $D_iP_i-D_jP_j=0$. All evaluations are on that pair's screen.}
+
+Indeed a translation profile is a superposition of screen plane waves. Multiplication by $v$ differentiates such a wave in the $r_i$ direction. Applying the field equation gives a term times $v$ already killed by translation, and the displayed derivative. This proves the rule also for local polynomial testing.
+
+\pg{05}{Five directions force the full identity}{THE TANGENT DILATION TEST}
+\boxx{\tagline{Theorem}Assume the translation and tangent dilation tests of p.~4 for every ordered pair of the five rays. Then $\Hess(q)R(q)=0$ for every covector $q$. Four independent rays do not suffice in this class.}
+
+\subh{Recover one repeated factor per ray}
+Work with a single output component of each $P_i$. Inside the hyperplane $x_i=0$ the cubic vanishes on four distinct planes $x_j=0$ by translation. A nonzero polynomial of degree three cannot have four distinct linear factors. Therefore $P_i=x_i F_i$ for a quadratic $F_i$.
+
+On each pair screen the derivative $D_iP_i$ is $F_i$. The same argument, now for a quadratic, proves $P_i=x_i^2 L_i$ with $L_i$ linear.
+
+\subh{The fifth direction removes every remaining term}
+Use $x_1,\ldots,x_4$ as coordinates. Write $\ell_5=\sum_{i=1}^4 c_i\ell_i$ with all $c_i\ne0$. Linearity in the gauge parameter gives
+\[
+      \sum_{i=1}^4 c_i x_i^2 L_i
+          =\left(\sum_{i=1}^4 c_i x_i\right)^2 L_5 .
+\]
+If $L_5=\sum b_i x_i$, comparing coefficients of $x_i x_j x_k$ at distinct indices gives
+\[
+        b_i/c_i+b_j/c_j+b_k/c_k=0.
+\]
+Subtracting the four equations makes all four ratios equal, hence zero. The monomials $x_i^2 x_j$ on the left then force every $L_i=0$. The identity follows for every output. \hfill$\square$
+
+\subh{Sharpness for arbitrary anisotropic coefficients}
+With only rays 1 through 4 choose $d$ dual to the first vector, so $d\cdot\ell_j=\delta_{1j}$. The quadratic form
+\[
+                 x_1^2\,h(d,d)^2
+\]
+is invisible to all these screen tests. Its gauge variation in direction one is proportional to $x_1^2 q(d)$, which is nonzero for generic $q$.
+
+\tagline{Finite sampling}For each screen, four distinct slopes determine a homogeneous cubic in two variables and three determine a quadratic. Exact tests require only finitely many Fourier coefficients.
+
+\pg{06}{What opposite rescalings actually force}{THE VOLUME-PRESERVING IDENTITY}
+\boxx{\tagline{Theorem}Use translations and balanced dilations on the same pairs. These tests are equivalent to
+\[
+             \Ward(q)\xi=q(\xi)F(q)                                  \tag{3}
+\]
+for a single tensor-valued quadratic $F$. Thus every divergence-free change of coordinates is a null direction. The unknown $F$ measures the missing identity.}
+
+\subh{Proof by matching the quadratic polynomials}
+As on p.~5, translations give $P_i=x_i F_i$. Balanced dilations say $F_i=F_j$ wherever $x_i=x_j=0$. A common quadratic $F$ on the first four coordinate hyperplanes can be constructed coefficient by coefficient. For each monomial $x_r x_s$, choose an index $i$ different from both and use its coefficient in $F_i|_{x_i=0}$. The matching condition makes this independent of the choice.
+
+On the fifth hyperplane $F_5-F$ vanishes on each of its four intersections with the others. Its degree is only two, so the restriction vanishes there as well. It follows that
+\[
+                       P_i-x_i F=x_i^2 L_i
+\]
+for all five. The fifth-ray calculation on p.~5 applies to the left side because it is linear in $\ell_i$. This proves (3). Conversely (3) satisfies each balanced test directly. \hfill$\square$
+
+\subh{An obstruction that survives closure}
+The scalar trace $h_{\rm tr}=\eta^{\mu\nu}h_{\mu\nu}$ changes by $2q(\xi)$. The linearized scalar curvature
+\[
+          R^{(1)}(h)=q^2 h_{\rm tr}-q^\mu q^\nu h_{\mu\nu}
+\]
+is gauge invariant. Write $q^2=q^t\eta q$. Two examples of extra quadratic terms allowed by (3) are
+\[
+                  h_{\rm tr} R^{(1)}(h),\qquad
+                  q^2 h_{\rm tr}^2 .
+\]
+Both are Lorentz invariant. They survive even if the screen tests are repeated in every Lorentz frame. The example on p.~11 gives the trace a positive kinetic energy and a measurable force.
+
+\tagline{Meaning}The difference between the two theorems is a first derivative normal to a single sheet. All the tangential affine displacements can agree.
+
+\pg{07}{What survives the full Ward identity?}{CLASSIFYING ALL TWO-DERIVATIVE SYMBOLS}
+Even the full identity leaves ten coefficients before a cone is calibrated. Here is a short proof without assuming Lorentz symmetry.
+
+\boxx{\tagline{Classification}For covectors $a,b,q$, evaluate the bilinear form on $a\otimes a$ and $b\otimes b$. Every solution, and only a solution, has the form
+\[
+ \Hess(q)[aa,bb]=C_{\mu\nu}w^\mu w^\nu,\qquad
+ w^\mu=\epsilon^{\mu\alpha\beta\gamma}q_\alpha a_\beta b_\gamma ,       \tag{4}
+\]
+with a constant real symmetric $C$. Use $\epsilon^{0123}=1$ in the chosen coordinates.}
+
+\subh{Proof}
+Let $P(q,a,b)$ denote the value on the left. It is quadratic in each vector. Gauge invariance gives $EP=0$ for $E=q\cdot\partial_a$. On polynomials with mutually orthogonal monomials of squared norm $\alpha!$ for multi-index $\alpha$, its adjoint is $E^*=a\cdot\partial_q$. Thus
+\[
+ \|E^*P\|^2-\|EP\|^2
+   =\ip{P,(q\cdot\partial_q-a\cdot\partial_a)P}=0 ,
+\]
+where the bracket here is the polynomial inner product. Hence $E^*P=0$ too. Repeat with $b$. Elementary column additions between $q$ and each of $a,b$ generate $\mathrm{SL}_3$ on the three columns, so $P$ is invariant.
+
+Full rank matrices of columns with identical signed maximal minors differ by such a column transformation. These four minors are $w$. On a chart where one minor is nonzero, prescribe its three rows as a diagonal block with two entries one and the last equal to the signed minor. The remaining row is obtained by division by at most that minor. Thus $P$ is a rational function of $w$ with this single possible denominator. Repeating with another minor removes the denominator by coprimality.
+
+Scaling one column shows the resulting polynomial is quadratic in $w$. Every $w$ occurs and rank-one squares span the symmetric tensors. This proves (4) and uniqueness by polarization. Conversely, adding a multiple of $q$ to either $a$ or $b$ leaves $w$ fixed, giving the Ward identity. \hfill$\square$
+
+\tagline{Mass term}A momentum-independent term obeying the full identity must vanish since $q\otimes\xi^\flat+\xi^\flat\otimes q$ span all symmetric tensors as $q,\xi$ vary.
+
+\pg{08}{Two boosts and one extra local test}{FIXING THE CONE AND THE TRACE}
+Require ordinary global covariance under boosts in the planes $(\ell_1,\ell_2)$ and $(\ell_3,\ell_4)$ of p.~4. Each rescales the two rays inversely and fixes its orthogonal screen. This is an extra property of the hypothetical bulk action.
+
+\subh{Why these two boost groups suffice}
+Write $B_i$ for the usual boost generators and $J_i$ for spatial rotations. The first generator is proportional to $B_x$. The second is a nonzero multiple of $B_y-B_z$ plus a nonzero multiple of $J_x$, as follows from $\ell_3\wedge\ell_4$. Commuting twice with $B_x$ isolates the boost combination, since $\operatorname{ad}_{B_x}^2$ is the identity on $B_y,B_z$ and kills $J_x$. This gives $J_x$ separately. Its bracket rotates the boost combination to an independent one. All three boosts and their rotation brackets follow.
+
+In (4) the determinant-one transformations act on $w$ as a vector. The only invariant symmetric $C$ is proportional to $\eta$. This also follows because $C\ell_i$ as a covector must be proportional to $\ell_i^\flat$ on the first four rays. Symmetry and the nonzero mutual products force the same constant.
+
+\subh{Start from the balanced tests instead}
+With this Lorentz group, the quadratic tensor $F$ in (3) must have the form
+\[
+                 F^{\mu\nu}(q)=A q^\mu q^\nu+B q^2\eta^{\mu\nu}.
+\]
+In the rest frame of any timelike $q$ this follows from spatial rotations and homogeneity. Polynomial continuation handles all other $q$. The two trace terms on p.~6 span these variations. Thus there are exactly three free kinetic coefficients, including the fully invariant one.
+
+\boxx{\tagline{One decisive local test}Use the first screen with $q=(0,0,Q,0)$, $Q\ne0$, and test $v\ell_1$ times its plane wave, without the compensating normal rescaling. The residual is $F(q)$, up to a common Fourier factor. Its $00$ and $yy$ components are $-B Q^2$ and $(A+B)Q^2$. Vanishing of both forces the full identity.}
+
+This is an off-shell test of the inverse response. A conserved detector annihilates the term proportional to $q^\mu q^\nu$.
+
+\pg{09}{How a density and two waves separate}{CONSTRAINT AND PHYSICAL KERNEL}
+Normalize the surviving nonzero term by writing the linear equation as $G_{\mu\nu}^{(1)}(h)=\kappa T_{\mu\nu}$ for a symmetric conserved source. This requires a common coupling to $h$, with its sign chosen for attraction. To see the operator explicitly set $u_\nu=q^\alpha h_{\alpha\nu}$ and $H=h_{\rm tr}$. Then
+\[
+ 2G_{\mu\nu}^{(1)}
+ =q^2 h_{\mu\nu}+q_\mu q_\nu H-q_\mu u_\nu-q_\nu u_\mu
+               +\eta_{\mu\nu}(q^\alpha u_\alpha-q^2H).                \tag{5}
+\]
+Contracting $2G^{(1)}(bb)$ with $a^\mu a^\nu$ gives $w^t\eta w$ from (4) by the Gram determinant identity. Thus (5) follows from the coefficient classification. The divergence vanishes identically.
+
+\subh{The spatial scalar has no independent wave data}
+At $q=(-\omega,\mathbf k)$, $\mathbf k\ne0$, write $\hat k=\mathbf k/|\mathbf k|$. The density equation is
+\[
+ \boxed{|\mathbf k|^2\Psi=\kappa T_{00},\qquad
+          \Psi=\tfrac12(\delta_{ij}-\hat k_i\hat k_j)h_{ij}.}          \tag{6}
+\]
+Every time derivative cancels. This scalar is invariant under the linearized gauge changes. The zero spatial mode needs a boundary condition. Equation (6) does not identify $\Psi$ with either arithmetic occupation or mutual information.
+
+\subh{Count the independent waves}
+For $q^2\ne0$, a gauge change can set $a_\nu=u_\nu-q_\nu H/2$ to zero since it shifts by $q^2\xi_\nu$. The vacuum equation then sets the trace-reversed field to zero. At nonzero null $q$, (5) becomes
+\[
+              2G^{(1)}_{\mu\nu}=-q_\mu a_\nu-q_\nu a_\mu+
+                                      \eta_{\mu\nu}q\cdot a .
+\]
+Taking the trace and then the equation gives $a=0$. These four conditions are independent since contraction of a trace-reversed symmetric field by nonzero $q$ is onto. The four independent gauge directions remain, leaving $10-4-4=2$. Representatives are the two traceless screen matrices, with diagonal difference and off-diagonal components. Their complex combinations transform with weights $\pm2$.
+
+\boxx{\tagline{Wave equation}Projection onto either transverse traceless tensor $e_s$ gives $(|\mathbf k|^2-\omega^2)h_s=2\kappa T_s$, with $h_s=e_s:h$ and $T_s=e_s:T$. The same $\kappa$ occurs in (6). Extra gapless fields or nonlocal inverse responses fall outside this count.}
+
+\pg{10}{Matching the force and the focusing}{WHAT FIXES EIGHT PI}
+Assume the same perturbation $h$ governs clocks, forces and geometric area. The stress in the static experiment and in the null experiment must be calibrated in the same units. Use $c=\hbar=1$ and the retarded prescription $\De=|\mathbf k|^2-(\omega+\ii0)^2$.
+
+\subh{One inverse response}
+For a conserved source a representative of (5) is
+\[
+     h_{\mu\nu}=\frac{2\kappa}{\De}
+        \left(T_{\mu\nu}-\tfrac12\eta_{\mu\nu}T\right),\qquad
+               T=\eta^{\mu\nu}T_{\mu\nu} .                          \tag{7}
+\]
+For $T_{00}=m\delta^3(\mathbf x)$ and other entries zero, the three-dimensional Green function gives $h_{00}=\kappa m/(4\pi R)$. Reading the weak static metric as $h_{00}=2\Gf m/R$ fixes $\kappa=8\pi\Gf$.
+
+For a null tangent $\ell$, the trace term in the Einstein tensor drops out, so $R_{\ell\ell}^{(1)}=\kappa T_{\ell\ell}$. Linearize the null focusing equation about a twist-free stationary congruence with vanishing expansion and shear. Impose final stationarity. The fractional area still to be gained after a cut $a$ along each generator is
+\[
+                 \frac{\Delta A_a}{A_0}
+                 =\kappa\int_a^\infty (v-a)T_{\ell\ell}(v)\dd v .
+\]
+This is a linear matter test. Vacuum shear contributes at second order.
+
+\subh{The arithmetic convention}
+In the marked-prime comparison model the far potential measures $\Gf=g^2/\Lambda^2$ with inverse length scale $\Lambda$. Let the coefficient of this same focusing experiment in area units $\Lambda^{-2}$ be $\lambda=\Lambda^2\kappa$. Then
+\[
+                     \boxed{\lambda=8\pi g^2.}                       \tag{8}
+\]
+The Ward identity fixes the relative tensor structure. The factor $4\pi$ comes from the spatial Green function and the factor two comes from the half-trace in the static channel. The absolute Newton constant still needs a force measurement or another calculation.
+
+\boxx[alert]{\warn{Limit}Identifying the area here with the heat observable of the self-dual Dirac geometry requires an independent argument. No entropy law follows from (8) alone.}
+
+\pg{11}{A scalar invisible to the balanced tests}{A LOCAL COUNTEREXAMPLE}
+Keep one symmetric tensor $h$ and split it as $h=t+\eta\phi$ with $\tr_\eta t=0$. Use the usual linear Einstein quadratic action restricted to $t$, a scalar with positive kinetic energy and the common matter interaction $h:T/2$. More explicitly, for $\kappa,s>0$ use the quadratic density up to integrations by parts
+\[
+ -\frac{t:G^{(1)}(t)}{4\kappa}
+ -\frac{\partial_\mu\phi\,\partial^\mu\phi}{8s}
+ +\tfrac12(t:T+\phi T).
+\]
+Indices are contracted with $\eta$. Under $\partial\cdot\xi=0$ the scalar is unchanged and $t$ has the ordinary gauge shift. Every balanced test passes, as does global Lorentz covariance.
+
+\subh{Field equations and response}
+The trace-free part of $G^{(1)}(t)-\kappa T_{\mu\nu}$ vanishes. Its divergence is zero, so its residual trace is constant. Set it to zero by the vacuum boundary condition. This gives the usual Einstein exchange in trace-free gauge. A gauge change to such a representative is possible locally by solving for its divergence. The independent scalar obeys $-\Box\phi=2sT$. Between conserved sources the response is therefore represented by
+\[
+ h_{\mu\nu}\ \sim\ \frac{2}{\De}
+     \left[\kappa(T_{\mu\nu}-\tfrac12\eta_{\mu\nu}T)+s\eta_{\mu\nu}T\right].
+\]
+The discarded gradient terms also give zero linear Ricci curvature. For traceless radiation with no incoming scalar the focusing coefficient is $\kappa$.
+
+\subh{Two theories with the same static force}
+Static exchange fixes $4\pi\Gf=\kappa/2+s$. For the earlier longitudinal pulses both stresses are multiples of the same rank-one tensor $(k,\omega,0,0)^{\otimes2}$ in contravariant components. Thus $T:S=(\tr_\eta T)(\tr_\eta S)$, so their entire exchange also depends only on this combination. But
+\[
+             \frac{\lambda}{8\pi g^2}
+              =\frac{\kappa}{\kappa+2s}.
+\]
+Taking $s=\kappa/2$ gives half the Einstein focusing at fixed force. Orthogonal unit screen stresses have mixed numerator $s-\kappa/2$, zero in this example and negative for pure tensor exchange.
+
+\tagline{Scope}The scalar is an actual trace degree of freedom. This is a counterexample to sufficiency of the weaker identities, without claiming a microscopic ATG realization.
+
+\pg{12}{How stable is the finite Ward test?}{INDEPENDENT LINEAR ALGEBRA}
+Represent the symbol by the upper triangle of a symmetric ten by ten matrix on $h_{00},h_{01},\ldots,h_{33}$. Each entry has ten quadratic monomials in $q$. Each row of a test matrix $M$ is one linear equation in the resulting 550 coefficients. The screen checks use interpolation as on p.~5. Global covariance differentiates the simultaneous boost on both field arguments and the momentum.
+
+\subh{Independent counts}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test on the symbol & Rank & Free & $1/\sigma_{\min}^+$\\
+\midrule
+Translations on all ten screens & 450 & 100 & 413.25\\
+Add balanced dilations & 510 & 40 & 104.50\\
+Also impose the two global boosts & 547 & 3 & 3.57\\
+Also test one tangent dilation & 549 & 1 & 12.72\\
+\midrule
+Four rays with tangent dilations & 520 & 30 & 416.85\\
+Five rays with tangent dilations & 540 & 10 & 18.45\\
+All gauge directions, direct & 540 & 10 & 2.25\\
+All gauge directions and two boosts & 549 & 1 & 3.50\\
+\bottomrule
+\end{tabular}
+\end{center}
+Elimination modulo 1009 and 1013 gives the same ranks. Nonzero minors give rigorous lower bounds over the rationals. Free counts in this table are the modular nullities, also found by numerical singular value decomposition. The analytic arguments establish the main uniqueness claims independently of numerical tolerances.
+
+\subh{An approximate criterion}
+Divide every nonzero row by its Euclidean norm. For the resulting matrix and the coefficient vector $c$, the singular value decomposition gives
+\[
+                 \operatorname{dist}(c,\ker M)
+                   \le \frac{\|Mc\|_2}{\sigma_{\min}^+(M)} .
+\]
+The fourth row thus gives an estimated factor $12.72$ in the supplied coordinates for distance to the Einstein line. The constant changes with conventions and test locations. The accompanying code generates the matrices and the unrounded estimates.
+
+\boxx{\tagline{Caution}Small coefficient error need not control the inverse near a pole. A small mass term can remove a zero-mass pole. These bounds concern leading quadratic symbols.}
+
+\pg{13}{A necessary test for transverse motion}{RETURN TO THE ARITHMETIC MODEL}
+The preceding criterion needs several null directions in one physical space. Here is a test of a specific construction of the transformations between directions. We allow even functions of the height record in the cut. This grants a larger class of phases than the original cuts.
+
+\subh{An experimentally testable boost law}
+Write $P_\pm=(E\pm k_{\parallel})/2$ for the two null momenta and $\mathbf k$ for the transverse momentum. Set $p=P_+>0$ and $A=4P_+P_-$. On a massless representation $A=|\mathbf k|^2$. A null rotation preserving $p$ with parameter $\mathbf a$ sends
+\[
+ \mathbf k\mapsto\mathbf k+p\mathbf a,\qquad
+ P_-\mapsto P_-+\tfrac12\mathbf a\cdot\mathbf k+\tfrac14 p|\mathbf a|^2 .
+\]
+This preserves $4pP_--|\mathbf k|^2$. In transverse position it acts on a scalar packet by a phase $\exp(\ii p\mathbf a\cdot y)$, the shift of a linear cut. Internal helicity rotations can be unitary on each fiber. A packet starting near $\mathbf k=0$, $p=p_0>0$ must end with $A$ near $p_0^2|\mathbf a|^2$.
+
+\subh{The comparison dynamics to test}
+Use the marked-prime model of the force and constraint studies. In units where $\Lambda=N$ grows, its positive operator is
+\[
+    A_N=N^2(u^2+B),\qquad
+    \ip{f,Bf}=\sum_{r\ {\rm prime}}\alpha_r
+        \sum_{\pm}\|f\circ T_r^{\pm1}-f\|_2^2 .                         \tag{9}
+\]
+Here $0<u\le1$ has law $2u\dd u$. On $X=\prod_r(\Z_r^2\setminus r\Z_r^2)$ use normalized primitive Haar law $\nu$. The shift $T_r$ multiplies the numerator by $r$ if the denominator is an $r$-unit and otherwise divides the denominator by $r$. The measured rates are on p.~14. The symbol $r$ labels a prime, and $p$ remains a momentum.
+
+\boxx{\tagline{Precisely what is assumed}We test the identification of $A_N$ with transverse momentum squared on the low-energy sector containing uniform mark packets. The second translation and the fixed-height action in (9) are choices. The arithmetic modular group by itself gives only one null translation.}
+
+\pg{14}{Only one prime can reach a fixed band}{THE SPECTRAL INPUT}
+We record the band argument of the constraints study, p.~18, to specify exactly which rates enter. Put $L_j=\operatorname{lcm}(1,\ldots,j)$,
+\[
+  \alpha_r=\frac1{Z_0}\sum_{j\ge r}\frac{\log(1+1/j)}{L_j},
+  \qquad Z_0=\sum_{j\ge1}\frac{\log(1+1/j)}{L_j},
+  \qquad d_r=(r+1)\alpha_r .
+\]
+The summands $B_r$ of $B$ commute. Multiplication of positive rational fractions commutes and each shift preserves the Jacobian of every other shift. The formulas extend from primitive integer pairs to the residue space by continuity. The positive series converges in norm since the composition norms are $\sqrt r$ and the rates decay exponentially.
+
+\subh{One valuation with a large central atom}
+For a fixed prime $r$, follow the difference $j$ of numerator and denominator valuations. Its law and displacement are
+\[
+   w_j=\frac{r-1}{r+1}r^{-|j|},\qquad T_r:j\mapsto j+1.
+\]
+Identify level $j$ with level zero using $T_r^{-j}$. The conditional measures agree because each step has constant Jacobian on its level. In these coordinates $B_r$ acts on the chain alone. The remaining labels are independent of $j$.
+
+The edge weight from $j$ to $j+1$ is $\alpha_r(w_j+w_{j+1})$. Conjugating by $\sqrt{w_j}$ gives $B_r/d_r$ with neighboring entries $-1/\sqrt r$, diagonal $1+1/r$ off zero and $2/r$ at zero. The constants give the kernel in the weighted space. Deleting level zero and using the variational principle puts the nonzero spectrum between $(1\pm1/\sqrt r)^2$ in these units.
+
+\subh{Separation of scales}
+For consecutive primes $r,s,t$, summing over consecutive prime intervals gives $d_r\ge c/L_r$ and $d_s\le C(t-s+1)/L_s$. Indeed the first interval costs at most $(t-s)/(sL_s)$ before multiplying by $(s+1)/Z_0$. Each later interval costs $O(1/L_j)$ for its initial prime $j$, and the least common multiple grows by at least that prime. Thus $d_s/d_r\to0$ by the prime number theorem.
+
+In joint spectral variables the first excited prime gives total energy $d_r(1+o(1))$ since the entire later tail is $o(d_r)$. Hence for $0<c<C$, $N^2 B$ can meet $[c,C]$ at only one first prime for large $N$. That prime tends to infinity when present.
+
+\pg{15}{A sharp limit on what cut phases can move}{THE BOOST OBSTRUCTION}
+For each $r$ let $E_r$ average over $j$ in the coordinates of p.~14. This is the kernel projection of $B_r$. The probability off the central level is $h=2/(r+1)$. We use $r\ge5$.
+
+\boxx{\tagline{Theorem}For a unit-modulus function $V$ on the marks,
+\[
+       \|(1-E_r)V\|^2\le 4h(1-h)=\frac{8(r-1)}{(r+1)^2}.               \tag{10}
+\]
+This is exact. It also holds for vector-valued functions of pointwise norm one.}
+
+\tagline{Proof}In each fiber the central vector has length $1-h$ after weighting, and all others contribute at most $h$. Therefore $\|E_r V\|\ge1-2h$. The choice of opposite signs on the central level and its complement attains equality. It depends only on $j$, so every other prime term annihilates it. \hfill$\square$
+
+\subh{Apply the test to a moving sequence of cuts}
+Take normalized packets $\psi_N$ constant on marks, supported where $Nu\le\eps_N\to0$ and $p\to p_0>0$ in shrinking intervals. Their initial $A_N$ tends to zero. Allow $V_N$ to be \emph{any} multiplication by phases depending on marks, $u$ and $p$, even with no smoothness or price constraint. For each fixed $[c,C]\subset(0,\infty)$,
+\[
+ \boxed{ \big\|\one_{[c,C]}(A_N)V_N\psi_N\big\|^2\longrightarrow0 .}       \tag{11}
+\]
+Indeed $N^2 B$ must then lie in $[c/2,C]$ for large $N$. Its spectral projection is dominated by $1-E_{r_N}$ for the single possible prime on p.~14, or zero. Apply (10) at each $u,p$ and integrate. For a band containing the whole $r$ cluster, taking $N=d_r^{-1/2}$ and flipping the sign realizes (10) near energy one.
+
+\subh{Compare with the required null rotation}
+For $c<p_0^2|\mathbf a|^2<C$ a true shifted packet would have band probability tending to one. Its overlap with the cut output tends to zero by Cauchy--Schwarz on the band and its complement. The norm distance tends to $\sqrt2$. This excludes even approximate implementation on these packets by the original kind of cut.
+
+\tagline{Qualification}A singular plane wave was unnecessary. Each test uses an ordinary normalized packet, and assumes its inclusion in the proposed physical sector.
+
+\pg{16}{How much probability must move?}{THE EXACT ENTROPY PRICE}
+Allow a normalized wave function $\psi$ with changed mark probabilities. Write $R=\|(1-E_r)\psi\|^2$, $m=\int_{j\ne0}\|\psi\|^2\dd\nu$ and $h=2/(r+1)$. Measure the cost by classical relative entropy $D(\|\psi\|^2\nu\Vert\nu)$ in nats. Let $d(m\Vert h)$ be its binary version and $R_0=4h(1-h)$.
+
+\boxx{\tagline{Theorem}The minimum cost for transfer at least $R$ is zero through $R_0$. Above $R_0$ it equals
+\[
+ d(m_*\Vert h),\qquad m_*=
+       \big(\sqrt{(1-h)R}-\sqrt{h(1-R)}\big)^2.                         \tag{12}
+\]}
+
+\tagline{Proof}The binary partition gives cost at least $d(m\Vert h)$. The central contribution to $E_r\psi$ has norm $\sqrt{(1-h)(1-m)}$ over the remaining labels. The rest has norm at most $\sqrt{hm}$ by Cauchy--Schwarz. Thus
+\[
+       \sqrt{1-R}\ \ge\ \sqrt{(1-h)(1-m)}-\sqrt{hm}.
+\]
+Solving gives $m\ge m_*>h$ above $R_0$, where the binary cost is increasing. Constant amplitudes $\sqrt{(1-m_*)/(1-h)}$ and $-\sqrt{m_*/h}$ on the two parts attain equality in both bounds. Below $R_0$ vary just their relative phase at $m=h$. \hfill$\square$
+
+\begin{center}\includegraphics[width=.98\linewidth]{cost.pdf}\end{center}
+{\small Right-hand labels give the primes. At full transfer the minimum is $(1-2h)\log((1-h)/h)$, asymptotic to $\log(r/2)$. For fixed positive $R$ the leading cost is $R\log r$.}
+
+\tagline{Interpretation}A bounded information cost cannot populate a fixed positive band by redistributing marks at vanishing height. This price is for changing the observed law. It has no automatic conversion into implementation height or thermodynamic energy.
+
+\pg{17}{A correct mean can hide a failed boost}{WHY A DOUBLE COMMUTATOR IS INSUFFICIENT}
+Choose a fixed prime $r$ and let $f=\one_{\{j\ne0\}}$ on its chain. Write $h=2/(r+1)$, $e=\ip{f,Bf}=2(1-h)(1+1/r)\alpha_r$ and $X=f/\sqrt e$. The two edges meeting zero give the formula for $e$. At $p=1$ use the cut phase
+\[
+                 V_N(s)=\exp(\ii s X/N),\qquad L_N=N^2 B .
+\]
+Because $B\one=0$ and $f$ is a projection,
+\[
+ \ip{V_N(s)\one,L_N V_N(s)\one}
+   =4N^2 e\sin^2\left(\frac{s}{2N\sqrt e}\right)
+     \ \longrightarrow\ s^2 .
+\]
+The second derivative at zero is exactly two at every scale, as a null rotation would require in the uniform packet. Two different primes even give the identity matrix for half the Hessian because their gradients have disjoint edge labels.
+
+\subh{The spectral response}
+The excited probability is $4h(1-h)\sin^2(s/(2N\sqrt e))$. It goes to zero. The second moment of $L_N$ is $4N^4\|Bf\|^2\sin^2(s/(2N\sqrt e))$, diverging for fixed $s\ne0$. A vanishing probability at high energy supplies the finite mean. In norm $V_N(s)\one\to\one$.
+
+\begin{center}\includegraphics[width=.97\linewidth]{moments.pdf}\end{center}
+{\small The horizontal variable is the scale $N$ on a logarithmic axis. Both series use $r=2$, $s=1$ and the same normalized packet.}
+
+\boxx[alert]{\warn{Diagnostic}A double commutator in one reference state can reproduce the desired momentum sum rule. A transformation law for the full spectral measure is stronger. One bounded spectral window already distinguishes the two here.}
+
+\pg{18}{Where a successful boost must act}{A NECESSARY CHANGE OF ARITHMETIC HEIGHT}
+\boxx{\tagline{Corollary}Suppose normalized output packets have uniformly bounded relative entropy of their marginal mark probabilities against $\nu$. If their measured $A_N$ tends in probability to a constant $a>0$, then
+\[
+                  N^2B\to0,\qquad Nu\to\sqrt a
+                     \qquad\text{in probability}.                    \tag{13}
+\]
+In particular, a successful nonzero boost at bounded mark cost must change the height distribution of the incoming packets of p.~15.}
+
+\tagline{Proof}Regard all labels other than marks as vector multiplicities in (12). In any fixed positive band for $N^2B$, the probability is bounded by the excitation of one prime $r_N\to\infty$ when the band is present. A positive lower bound along any subsequence would violate (12). Since $0\le N^2B\le A_N$ in a joint spectral representation, tightness excludes escape to infinity. Subtract to obtain $N^2u^2\to a$. \hfill$\square$
+
+\subh{A conditional way to realize the motion}
+In the earlier angular limit one can adjoin a Haar angle $\theta$ by changing prime-unit characters. On the constant mark channel, after that limit, set
+\[
+     \mathbf k=Nu(\cos\theta,\sin\theta),\qquad
+     2u\dd u\,\frac{\dd\theta}{2\pi}
+                   =\frac{\dd^2\mathbf k}{\pi N^2}
+                  \quad (|\mathbf k|\le N).
+\]
+Take the angular limit first at fixed $N$, so mark transport is zero on this component. Multiply compact momentum profiles by $\sqrt\pi N$ for the isometric embedding from Lebesgue measure. On packets of bounded $p$ and compact momentum support the shifts
+\[
+           F(p,\mathbf k)\longmapsto F(p,\mathbf k-p\mathbf a)
+\]
+are norm preserving for all sufficiently large $N$. They satisfy the required boost law on this domain and change $u$.
+
+\tagline{What had to change}In this realization the position cut is diagonal after a transverse Fourier transform. This transform mixes radial momentum levels. The stabilized additive Fourier symmetry of the calibrated geometry can exchange rational slots $q$ and $1/q$, which have identical height. A new transformation mixing heights and an interpretation of its conjugate positions are still needed.
+
+\pg{19}{Can a local change of scale remove the scalar?}{A SECOND POSSIBLE GAUGE SYMMETRY}
+There is an alternative to the extra dilation of p.~8. Combine the volume-preserving identity with the local symmetry
+\[
+                    h_{\mu\nu}\mapsto h_{\mu\nu}+\eta_{\mu\nu}\chi(x).
+\]
+This is the linear Weyl transformation. It makes the trace redundant. In the notation of p.~11, $t=h-\eta\,\tr_\eta h/4$ is unchanged.
+
+\subh{A trace-free route to the same force}
+For the boosted balanced theory of p.~8, only the restriction to $t$ remains under this symmetry. Both additional terms on p.~6 vanish when evaluated on $t$. The surviving action is proportional to $t:G^{(1)}(t)$, with interaction $t:T/2$ for a conserved $T_{\mu\nu}$. Coupling $h:T/2$ directly would break this symmetry for massive matter.
+
+As on p.~11 the trace-free equation and the divergence identity reconstruct the full Einstein equation up to a constant. Set the constant by a flat vacuum. Trace-free representatives exist locally in each gauge class, and the residual coordinate changes preserve the trace. Thus the two shear modes and the static normalization are the same. In these variables the measured metric is represented by $t$.
+
+\subh{Does normalizing the arithmetic state give local Weyl symmetry?}
+A global multiple of an unnormalized density is invisible after normalization. In a factor with trace, two normalized faithful densities with identical modular automorphisms must agree. Indeed the relative products $D_2^{\ii t}D_1^{-\ii t}$ commute with the entire algebra and so are scalar phases. Strong continuity and the group law make these phases $e^{\ii ct}$. Hence $D_2=e^cD_1$ and normalization gives $c=0$.
+
+Conditioning separately on each cell can hide its relative weight. The original arithmetic experiment also compares the probabilities of the cells. A nonconstant rescaling changes them. The next pages quantify the information that remains.
+
+\boxx{\tagline{Scope}This excludes a direct identification of local Weyl symmetry with the normalization of the full arithmetic state. It leaves open a gauge redundancy in a new field representation.}
+
+\pg{20}{A massive trace also leaves two long-range modes}{THE GENERAL BALANCED MODEL WITH A TRACE POTENTIAL}
+In the Lorentz-covariant class of p.~8 assume a positive tensor kinetic energy. Write $h=t+\eta\phi$, $U=t+b\eta\phi$. Up to boundary terms, the three derivative coefficients and a trace potential can be written
+\[
+ -\frac{U:G^{(1)}(U)}{4\kappa}
+ -\tfrac12 Z_\phi\,\partial_\mu\phi\,\partial^\mu\phi
+ -\tfrac12 m_0^2\phi^2+\tfrac12 h:T .                               \tag{14}
+\]
+In Fourier variables $U:G^{(1)}(U)=t:G^{(1)}(t)-2b\phi R^{(1)}(t)-3b^2q^2\phi^2$. Thus $b$ fits any cross term, leaving the scalar kinetic term adjustable. A mass term for $t$ would violate the divergence-free gauge identity. Take $\kappa,Z_\phi>0$ and $m_0^2\ge0$.
+
+\subh{Separate the scalar pole}
+The $t$ equation again gives $G^{(1)}(U)=\kappa T_{\mu\nu}$ after the vacuum constant is fixed. Substitution in the $\phi$ equation gives
+\[
+    (Z_\phi\De+m_0^2)\phi=(1-b)T/2 .
+\]
+Since $h=U+(1-b)\eta\phi$, the retarded exchange with a second source $S$ is
+\[
+ \boxed{\frac{\kappa}{\De}\left(T:S-\tfrac12 T S\right)
+       +\frac{(1-b)^2}{4(Z_\phi\De+m_0^2)}\,T S .}                    \tag{15}
+\]
+Here $T S$ denotes the product of traces. The model of p.~11 has $b=0$, $Z_\phi=1/(4s)$ and $m_0^2=0$.
+
+\subh{A test at separated distances}
+For static masses define $G(R)$ by $V=-G(R)m_1m_2/R$. Then
+\[
+           4\pi G(R)=\frac{\kappa}{2}+
+               \frac{(1-b)^2}{4Z_\phi}e^{-m_0 R/\sqrt{Z_\phi}} .
+\]
+A positive $m_0^2$ gives two massless modes and (8) in the far limit with the same area identification. There is also a massive scalar. With $m_0=0$, $b=1$ hides the scalar from conserved sources but leaves it in the spectrum. Counting visible poles alone cannot exclude it.
+
+\tagline{Distinction}A trace gap can recover the long-range prediction while the exact gauge identity stays volume preserving.
+
+\pg{21}{An arithmetic lower bound on the cost of density}{WHAT SURVIVES HIDDEN VARIABLES}
+Let $P_i$ be a finite partition of the identity by original position cells in the centralizer of the faithful arithmetic state $\omega$, with probabilities $w_i>0$. In the finite corner the reference density commutes with all $P_i$. Specify new probabilities $w_i(1+\epsilon f_i)>0$ with $\sum w_i f_i=0$.
+
+\boxx{\tagline{Exact minimum}Even optimizing over all hidden variables of the same experiment,
+\[
+ \inf_\rho D(\rho\Vert\omega)
+       =\sum_i w_i(1+\epsilon f_i)\log(1+\epsilon f_i)
+       =\tfrac12\epsilon^2\sum_i w_i f_i^2+O(\epsilon^3).             \tag{16}
+\]
+The infimum fixes only the stated probabilities. The expansion is at fixed bounded $f$.}
+
+\tagline{Proof}Measurement gives the lower bound by data processing. Multiply the reference density in each block by $1+\epsilon f_i$. It stays normalized, and the log density difference on block $i$ is the scalar $\log(1+\epsilon f_i)$. This attains the bound. The second derivative follows by differentiation. \hfill$\square$
+
+\subh{The comparison survives arbitrary correlations}
+On $n$ copies with product reference, prescribe the average of the $n$ marginal outcome laws. Measuring the cells and applying the classical chain rule bounds the divergence below by the sum of marginal divergences. Convexity then gives at least $n$ times the right-hand minimum in (16). Identical independent reweightings attain equality. This result holds at each fixed resolution. If $\epsilon=\tau/\sqrt n$, the total least cost tends to $\tau^2\|f\|_2^2/2$.
+
+\subh{When would this exclude a massless trace?}
+Suppose the reduced static energy for a physical scalar profile $\phi$, after solving the constraints and minimizing over any other physical variables, bounds a fixed positive multiple of this entropy curvature. Suppose also the measured probability variation $f=L\phi$ obeys $\|L\phi\|_2\ge c\|\phi\|_2$ uniformly at small nonzero momenta with $c>0$. Then the static inverse scalar response has a positive lower bound. In (14) this forces $m_0^2>0$.
+
+\tagline{The open identification}Neither a bulk static energy nor a transfer from metric trace to probabilities was used in (16). Both comparisons in the last paragraph still require derivation.
+
+\pg{22}{Which arithmetic record measures the trace?}{TWO RESPONSES ON THE SAME PROBABILITY SPACE}
+Use the height and mark experiment of (9). For an explicit comparison add an independent fair sign $s\in\{-1,1\}$ and a selector $j$ with weights $1$ at $0$ and $\alpha_r$ at each $(r,\pm)$, normalized by $W=1+2\sum_r\alpha_r$. These auxiliary records are common to both examples. They are a test choice, with no claim of canonical selection or bounded implementation cost.
+
+For a bounded field profile $\phi(u,z)$ change the joint law by the density ratio $1+\epsilon f$. The following are two arithmetic prescriptions for its derivative,
+\[
+\begin{split}
+      f_{\rm dir}&=s\,\phi(u,z),\\
+      f_{\rm diff}&=s\sqrt W
+         \begin{cases}
+         u\phi(u,z) & j=0,\\
+         \phi(u,T_r^{\pm1}z)-\phi(u,z)&j=(r,\pm).
+         \end{cases}
+\end{split}
+\]
+The sign makes both derivatives centered, even conditional on all the other labels. The perturbation is visible in the complete record. Forgetting the sign erases it. The construction uses ordinary probability laws and extends (16) by integration.
+
+\subh{One comparison, two small-momentum limits}
+The second derivatives of relative entropy on the joint record are exactly
+\[
+    \|f_{\rm dir}\|_2^2=\|\phi\|_2^2,\qquad
+    \|f_{\rm diff}\|_2^2=\ip{\phi,(u^2+B)\phi}.                        \tag{17}
+\]
+Both prescriptions use the same reference measure and commute with numerator-denominator exchange when the two selector orientations are exchanged. Both have a uniform upper norm bound because $B$ is bounded. Independent replication adds the costs.
+
+Take norm-one profiles constant on marks and supported at $0<u\le\delta$. The second cost is at most $\delta^2$ while the first stays one. Each profile can be taken bounded at its own resolution. Differentiate first and only then take $\delta\to0$.
+
+\boxx[alert]{\warn{Conclusion}An entropy comparison fixes the cost of a named observation. The lower bound needed on p.~21 also concerns how the physical source reaches that observation. Equation (17) exhibits exactly where this inference can fail.}
+
+\pg{23}{Which experiment should come next?}{A TESTABLE RESEARCH PROGRAM}
+The strongest lead is to look for a physical trace response before assigning a particle interpretation to the arithmetic shear. Three tests separate the possibilities.
+
+\subh{1\quad Move the same packet between directions}
+Construct a family of operators from the arithmetic representation that changes the height of a uniform incoming packet. Test bounded functions of $4P_+P_-$ before and after the proposed null rotation. For finite mark information cost, the height has to concentrate as on p.~18. Also test composition, the action on the original observables and compatibility with the proposed transverse position transform.
+
+\subh{2\quad Vary the normal extension without moving the cut}
+After deriving common spatial directions, construct the inverse response of the same matter-coupled field. Measure the two entries on p.~8 for a single transverse wave number. They distinguish the two otherwise free local coefficients. The experiment must vary the field off shell. Merely observing a transformation of a cut, or a Ward identity for an external conserved source, leaves this test undone.
+
+\subh{3\quad Measure the response to traceful matter}
+If the full coordinate identity fails, test whether there is a Weyl redundancy or a gap. In the balanced model an independent calculation of $G(R)$ and null focusing distinguishes a constant extra force from an exponentially decaying one. The arithmetic version of the gap test is the smallest singular value of the map from a normalized scalar perturbation to the relative changes of the original cell probabilities. It must be controlled on a whole low-momentum sector.
+
+\boxx{\tagline{A concrete falsifier}If the two arithmetic measurements are shown to be a physical static force and the area response to traceless radiation, a persistent ratio $\lambda/(8\pi g^2)$ different from one rules out the intended universal linearized Einstein limit. It cannot be repaired by rescaling only one of the two already calibrated sources.}
+
+\tagline{Remaining scope}No part of this argument constructs a microscopic bulk stress tensor, a nonlinear constraint algebra, or a causal event horizon. A successful linearized limit would still need those results and an independent check of black-hole entropy.
+
+\pg{24}{Sources and verification}{RESEARCH RECORD}
+The arithmetic baseline is Adelic ATG revision \texttt{c70e727}. The links below identify the inputs and related results. The finite-direction criterion and the probability estimates are derived here.
+
+\subh{Arithmetic inputs}
+\tagline{Clocks and arrows}\Fnd{modular}{19} gives the finite factor and modular action. \Fnd{emergence}{38}, pp.~2--17, constructs the selected continuous limit. \Fnd{marking}{40}, pp.~3 and 11, gives marked steps and rates. See the \bhi{modular-response}{modular response study}, pp.~2--5, for cylinder cuts and the \bhi{shear}{shear study}, pp.~2--10 and 19--21, for pair observables and freedom in the second translation.
+
+\tagline{Force and propagation}The \bhi{dirac-mixing}{force study}, pp.~2--8, separates the calibrated operator from the marked dynamics. The \bhi{spin-two}{spin study}, pp.~2--4 and 9--14, gives the stress obstruction, arithmetic angles and tensor test. The \bhi{constraints}{constraints study}, pp.~3, 9--15 and 18--20, gives the static units, longitudinal degeneracy, positive spectral bands and transverse interpretation. The rate estimate on p.~14 uses the prime number theorem.
+
+\subh{Physical and mathematical context}
+\tagline{Linearized gravity}For the scalar in theories with transverse diffeomorphisms and the two symmetry enhancements see \source{hep-th/0606019}{\'Alvarez, Blas, Garriga and Verdaguer, Transverse Fierz--Pauli symmetry}. For the broader classification of linearized operators see \source{1712.10268}{Kosteleck\'y and Mewes}. For constrained and radiative components see \source{gr-qc/0501041}{Flanagan and Hughes}, Sec.~II. For null focusing see \source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(6), using final stationarity here.
+
+\tagline{Modular theory}See \source{2107.00039}{Morinelli, Tanimoto and Wegener} for null-plane algebras of free fields. The entropy calculation uses data processing and the classical chain rule. See M.~Ohya and D.~Petz, \emph{Quantum Entropy and Its Use}.
+
+\subh{Reproduction}
+Run \texttt{python3 -B check\_ward.py} with NumPy and SciPy. Add \texttt{-{}-plot} with ReportLab to rebuild the three vector figures. The guide lists the nine tables and conventions. Numerical checks illustrate the formulas. They do not establish the existence of a bulk realization or prove the scaling limits.
+
+\end{document}
