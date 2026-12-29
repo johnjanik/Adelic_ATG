@@ -1,0 +1,252 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Must the local response to modular motion be linear?},
+pdfsubject={Five hypotheses, independent arithmetic records and the chiral current},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}LOCAL RESPONSE\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Local modular response\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{fb59c1b}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/fb59c1b1a0bdc0b6c0bdfba6ce28b828e4defb45/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\ddg}{\mathrm{d}\Gamma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\iso}{P_{\rm iso}}
+\newcommand{\ar}{\mathcal J}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\vct}[1]{\lvert #1\rangle}
+\newcommand{\diagop}{\mathop{\rm diag}}
+\newcommand{\state}{\varphi}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bprev}[1]{\bhi{conserved}{conservation study}, p.~#1}
+\begin{document}
+\color{ink}
+
+\pg{01}{Must the local response to modular motion be linear?}{THE QUESTION AND THE ANSWER}
+The arithmetic state moves each marked arrow through a phase. Why would a reversible interaction use the difference between forward and backward phases at first order? And can the interaction work with a different, independently prepared record in each spatial interval?
+
+\boxx{\tagline{Answer}There is a natural nonzero linear term in the comparison of two perturbed modular clocks. Locality, reversibility and spatial independence leave the response law open. We construct two interval interactions using the same records. Both can register every moving internal direction. Only one has a linear term.}
+
+\subh{Five reasons to take linear response seriously}
+Pages 3--7 test a relative modular clock, the real form of a reversible current, equilibrium susceptibility, composition of independent matter systems and the scaling of many weak observations. Each gives a checkable prediction under an explicit hypothesis. The evidence here is mathematical. There is no experimental identification of these currents with physical matter.
+
+\subh{Where the earlier construction changes}
+The \bhi{conserved}{conservation study} used one random rotation across a whole spatial layer. Giving adjacent points independent rotations violates the local current commutator in general. A strictly confined interaction that keeps the global field vacuum exactly unchanged has an even stronger restriction.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.37\linewidth}X@{}}
+\toprule
+\textbf{Assumptions} & \textbf{Consequence}\\ \midrule
+Independent disjoint contacts, exact vacuum &
+With faithful finite-algebra records, each unitary separates into field and record factors.\\[3pt]
+Independent bounded intervals, energy supplied &
+Reversible local oscillators allow both linear and higher-order interactions.\\[3pt]
+Shrinking disjoint intervals, bounded total energy &
+For the controlled unitaries studied here, even joint record readout loses every fixed input distinction.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The positive construction preserves the isolated speed-one current. Registering faster directions in one encounter does not yet prove long-distance decay for this spatial model.
+\pg{02}{Three meanings of a linear response}{DATA AND NOTATION}
+For $q\in\Q_{>0}$ let $w_q$ be rational dilation compressed to the arithmetic window. Its trace is evaluated with Haar volume, and the state $\psi$ weights the real position $x$ by $1/x$ before normalization. The field multiplicity and the record both use the arithmetic triple at $\rho=\psi\otimes\tau\otimes\psi$. Put
+\[
+ J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad h_q=\tau(w_q^*w_q),
+ \quad \lambda_q=h_q^2h_{q^2},\quad
+ G=\sum_{q>1}\lambda_q(J_q+J_q^*).
+\]
+Here $\sum 2\lambda_q<0.0224$. On the triple $\sigma_t^\rho(J_q)=q^{\ii t}J_q$. The two opposite times define
+\[
+ K(t)=\frac{\sigma_t^\rho(G)-\sigma_{-t}^\rho(G)}{2\ii}
+     =\sum_{q>1}\lambda_q\sin(t\log q)(J_q-J_q^*).                      \tag{1}
+\]
+$K(t)$ is real skew-adjoint in the position basis. Its exponential rotates current directions. The transport between contacts uses the previously chosen velocity $C=I+G$ and null momentum $k>0$. This velocity stays fixed when a contact is varied.
+
+\subh{Separate three experiments}
+\tagline{Linear in the input}A fixed real-linear map of the odd part of the modular orbit gives the infinitesimal rotation. The simplest case multiplies (1) by a real scalar. Scaling the contact data by $g$ then gives a generator proportional to $g$.
+
+\tagline{Linear near zero time}For a given generator its derivative in modular time $t$ at zero is nonzero. For (1) the weights become $\lambda_q\log q$. Absolute convergence follows from $\lambda_{a/b}\le V^{-3}a^{-4}$ for reduced $a>b$, where $V$ is the trace volume. This derivative alone would not determine (1) at finite time.
+
+\tagline{A linear measurement}The expectation of a specified observable has nonzero derivative in $g$. This depends on the state and readout. A population can change quadratically even when a signed field quadrature changes linearly.
+
+$t$ denotes internal modular time. Spatial cells have width $\ell$ and their interactions need no synchronization by a common value of $t$.
+\pg{03}{Compare two perturbed modular clocks}{HYPOTHESIS 1 OF 5  /  RELATIVE MODULAR FLOW}
+\boxx{\tagline{Hypothesis}Matter compares the relative modular evolution produced by the same small inner perturbation at opposite modular times. The response is the tangent of this comparison.}
+
+\subh{Reasoning}
+The state already supplies modular evolution. Given the perturbed state as well, relative modular theory supplies an operator comparing the two flows. Reversing the sampling time is a direct way to test the part that changes orientation.
+
+\subh{Evidence from the exact cocycle}
+Let $v_g=e^{\ii gG}$, $\rho_g(X)=\rho(v_g^* X v_g)$. The Connes cocycle for this inner perturbation is
+\[
+   u_g(t)=[D\rho_g:D\rho]_t=v_g\sigma_t^\rho(v_g^*).
+\]
+In the finite arithmetic algebra with density $h$ this follows by multiplying $(v_ghv_g^*)^{\ii t}h^{-\ii t}$. Form the unitary comparison
+\[
+ \begin{aligned}
+     E_g(t)&=u_g(-t)^*u_g(t)\\
+            &=e^{\ii g\sigma_{-t}^\rho(G)}e^{-\ii g\sigma_t^\rho(G)}
+              = I+2gK(t)+O(g^2\|G\|^2).
+ \end{aligned}                                                        \tag{2}
+\]
+The norm remainder is uniform in $t$ near $g=0$. In particular $E_g(-t)=E_g(t)^*$. Since $J_{3/2}$ occurs with nonzero weight, the derivative is nonzero whenever $\sin(t\log(3/2))\ne0$.
+
+\subh{What the calculation settles}
+Equation (2) fixes the sign and factor two for the stated order and normalization. Its derivative is an allowed real current generator even though the full comparison at finite $g$ need not be real. Exponentiating the tangent is one prescription for a real rotation.
+
+\warn{Missing input}Tomita--Takesaki theory determines the flows for given states. It does not require matter to perform this comparison or require a first-order perturbation generated by $G$. The same construction with $v_g=e^{\ii g^3G}$ starts at third order. A physical calibration of $g$ matters.
+\pg{04}{Use one forward and one backward amplitude}{HYPOTHESIS 2 OF 5  /  REAL REVERSIBLE RESPONSE}
+\boxx{\tagline{Hypothesis}The elementary contact has a nonzero contribution with one insertion of the arithmetic interaction. Only the two opposite modular samples enter, with scalar coefficients common to the marks.}
+
+\subh{Reasoning}
+A current with real smearing functions admits rotations of its species by real orthogonal matrices. The generator must be real and skew-adjoint. The sign of a response that reverses with orientation is especially constrained if the two samples exhaust the available first-order data.
+
+\subh{Evidence from one insertion}
+Write $H_\pm=\sigma_{\pm t}^\rho(G)$. For constants $a,b\in\C$ consider $L=aH_++bH_-$. Skew-adjointness forces both coefficients to be imaginary, since $H_+,H_-$ are independent for generic $t$. Reality exchanges $H_+$ and $H_-$ under entrywise conjugation, so $b=\overline a=-a$. Hence
+\[
+                           L=cK(t),\qquad c\in\R .                      \tag{3}
+\]
+The statement applies at first order even if higher orders contain products of many marks. Equivalently, differentiating a product of short bounded pulses at zero amplitude keeps the sum of single insertions. If there are only these two, the same argument applies.
+
+In the $3/2$ pair the real skew matrices form a one-dimensional space. A turning angle $c g\lambda_{3/2}\sin(t\log(3/2))$ transfers a signed quadrature between the two velocity lines. Its derivative reverses when $t$ changes sign.
+
+\subh{How it can fail}
+Orientation reversal alone only requires oddness. $K(t)^3$ and the response constructed on p.~9 are real, skew and odd with zero derivative at zero time. A pulse sequence can also cancel the sum of its first-order insertions.
+
+\warn{Distinguishing test}With $g$ calibrated independently, compare signed amplitudes on several marked pairs and both signs of $t$. A universal $c$ predicts the same ratio to $\lambda_q\sin(t\log q)$ on every pair away from its zeros. A separate gain for each mark would weaken the hypothesis.
+\pg{05}{Use the imbalance of opposite transitions}{HYPOTHESIS 3 OF 5  /  EQUILIBRIUM SUSCEPTIBILITY}
+\boxx{\tagline{Hypothesis}The contact senses the order of the two possible arithmetic transitions, and an available signed probe retains their equilibrium susceptibility.}
+
+\subh{Reasoning}
+In linear response, the expectation of a commutator measures the effect of a weak applied generator. The modular equilibrium identity relates the two orders of the arrow. An imbalance provides an arithmetic reason for a susceptibility to be nonzero.
+
+\subh{Evidence with the actual state}
+Put $B_q=J_q+J_q^*$ and $m_q=\rho(J_q^*J_q)>0$. The density change from source to range on the three arms is $q^{-1}\cdot 1\cdot q^2=q$. Thus
+\[
+             \rho(J_qJ_q^*)=q\,m_q .
+\]
+For the signed probe $B_q$, direct differentiation gives
+\[
+ \begin{aligned}
+ \chi_q(t)&=\left.\frac{\partial}{\partial g}\right|_0
+       \rho(e^{-gK(t)}B_q e^{gK(t)})=\rho([B_q,K(t)])\\
+          &=2\lambda_q(1-q)m_q\sin(t\log q).
+ \end{aligned}                                                        \tag{4}
+\]
+Only the opposite labels at the same $q$ contribute to the identity coefficient. The sign for positive small $t$ is fixed. A tracial state on all three arms would give zero.
+
+The same calculation yields a nonzero order-sensitive correlation before a response law is chosen. Namely $\rho([B_q,\sigma_t^\rho(G)])=\ii\chi_q(t)$, since the cosine term has zero commutator expectation. This is the equilibrium input to the susceptibility. It is the elementary instantaneous version of the commutator calculation in Kubo response theory.
+
+\subh{Which measurement can see it?}
+For any diagonal position effect $P$, $\rho([P,K(t)])=0$. Its first variation vanishes because the state is diagonal. Measuring only populations can therefore miss (4). The state supplies an asymmetry, but the apparatus must couple to it and preserve a signed readout. Later we compute both a signed field mean and an outgoing cell probability.
+\pg{06}{Demand consistency under composition}{HYPOTHESIS 4 OF 5  /  TENSOR COMPARISON}
+\boxx{\tagline{Hypothesis}An apparatus responds only to the total odd operator, uses the same continuous scalar function of that operator on every system, and gives the same action if independent systems are combined before or after the response.}
+
+\subh{Reasoning}
+An independent experiment should not create a coupling just because its tensor factors are written together. If the apparatus cannot use the factor labels, it must be able to evaluate its rule after they have been forgotten.
+
+\subh{Evidence from a functional equation}
+Let $K$ have imaginary eigenvalues $\ii x$ and let the generator $F(K)$ act on that line as $\ii f(x)$, with $f$ real, continuous and odd. Write $A\boxplus B=A\otimes I+I\otimes B$. Ask for
+\[
+                F(K_1\boxplus K_2)=F(K_1)\boxplus F(K_2).             \tag{5}
+\]
+Tensoring two eigenvectors yields $f(x+y)=f(x)+f(y)$. The arithmetic $3/2$ pair supplies an interval around zero by varying the modular control continuously. Independent controls allow both arguments to vary. Rational subdivision and continuity give $f(x)=cx$ on the interval and then on its finite sums. A nontrivial response there requires $c\ne0$.
+
+The same conclusion follows locally for rotation phases by taking a continuous logarithm near the identity. The group law removes any integer ambiguity there. For comparison, the scalar cubic fails (5) by the cross term $3xy(x+y)$, up to the sign convention on imaginary eigenvalues.
+
+\subh{The gap in the inference}
+The independent records in distinct intervals do imply that operations on disjoint intervals commute. They do not identify all apparatuses having the same total $K$. The marked input retains the individual frequency components and the symmetric as well as the antisymmetric parts of the exchange.
+
+\warn{Test against a stronger counterexample}On pp.~8--10 we keep tensor additivity of the generator, even on overlapping frequency lists. Allowing it to use the marked components separately then admits a response whose first derivative vanishes.
+\pg{07}{Require a signal in the weak fluctuation limit}{HYPOTHESIS 5 OF 5  /  FINITE INFORMATION PER EXPERIMENT}
+\boxx{\tagline{Hypothesis}When the calibrated perturbation is divided over $n$ independent trials with strength $g_n=u/\sqrt n$, the trials retain a nonzero amount of information in the limit.}
+
+\subh{Reasoning}
+This is the scale of the replicated fluctuation construction in \Fnd{emergence}{38}. If a local detector is intended to read those fluctuations, losing the response at this scale would separate the apparatus from the continuum signal it is meant to measure.
+
+\subh{Evidence from a regular binary probe}
+Let $0<p<1$ and $p(g)=p+a g^r+o(g^r)$ with $a\ne0$ and $r\ge1$. The classical relative entropy between the joint perturbed and reference outcomes is
+\[
+ n\,D_{\rm KL}(\mathrm{Bern}(p(g_n))\Vert\mathrm{Bern}(p))
+   =\frac{a^2u^{2r}}{2p(1-p)}\,n^{1-r}(1+o(1))                        \tag{6}
+\]
+for fixed $u\ne0$. Expand both logarithms to second order in $p(g)-p$. For $r>1$ even the best test loses its distinction by Pinsker's inequality. For $r=1$ the centered count divided by $\sqrt n$ has limiting normal distributions with the same variance and a nonzero difference in means.
+
+If the calibrated apparatus is differentiable in $g$, a zero derivative already gives $o(1)$ joint entropy at this scale. Thus a regular probe surviving this experiment must have a nonzero first variation. This argument does not specify the operator to which it responds.
+
+\subh{What is extra?}
+A cubic amplitude can instead be seen at $g_n=u n^{-1/6}$. A population with zero baseline requires a separate analysis. No choice of cost units alone proves that a particular probe must be detectable in the first experiment.
+
+\warn{Independence matters}This computation concerns independently prepared trials. Local field observables in disjoint intervals of the current vacuum remain correlated even when their auxiliary records are independent. Equation (6) cannot be transferred to those intervals by counting cells.
+\end{document}
