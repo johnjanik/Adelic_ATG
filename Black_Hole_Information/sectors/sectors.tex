@@ -371,4 +371,102 @@ Suppose real current directions in a reducing subspace are available and the rec
 
 \boxx{\tagline{Two different preparations}The endpoint may also be observed using the conditional state direction with the same original receiver, as above. The existence of a spectral projection does not by itself make preparation in its range inexpensive.}
 
+\pg{15}{How common is each sector?}{A COUNT WITH RESPECT TO THE ORIGINAL STATE}
+A list of $k$ sites has no prescribed statistical weight. We can compute its probability from the same arithmetic state that normalized the active current. In this section probability means the third-arm law $\psi$.
+
+\subh{Disintegrate the Haar measure}
+Write $\mathbb P_0$ for probability Haar conditioned on $u$ squarefree. The normalizing probability is $\prod_\ell(1-\ell^{-2})=1/\zeta(2)$. Under $\mathbb P_0$ the events $\ell\mid u$ are independent, with probability $1/(\ell+1)$. Haar scaling for $y=d^2u$ contributes $d^{-2}$, and the change $x=d^2/T$ gives $\dd T/T$ with reversed orientation.
+
+\boxx{\tagline{Counting formula}For a nonempty set $K$ and integer $n\ge1$ the probability of $\lfloor T\rfloor=n,\ K_n(u)=K$ is
+\[
+ \frac{\log(1+1/n)}{Z\zeta(2)}
+              \mathbb P_0(K_n(u)=K)\sum_{k\in K} k^{-2}.              \tag{11}
+\]
+Indeed every $k\in K$ is a possible root $d$. The relative weight of that root is proportional to $k^{-2}$. To find the probability of $e_S$, sum over all $n,K$ with $K/\min K=S$.}
+
+\subh{A finite computation for small sectors}
+For a candidate $k$ put $j=\lfloor n/k^2\rfloor$. The required divisor of $u$ is $L_j/\gcd(L_j,k^2)$. If it has a squared prime factor, the site is impossible. The surviving conditions are finite divisibility tests. Enumerate the joint outcomes, keeping common primes shared across sites.
+
+Every integer $\sqrt{n/2}<k\le\sqrt n$ passes automatically. Consequently
+\[
+             |K_n(u)|\ge\lfloor\sqrt n\rfloor-\lfloor\sqrt{n/2}\rfloor.
+\]
+For $n>1024$ this exceeds eight, using $(1-1/\sqrt2)\sqrt n-1>8$. Thus a finite run up to 1024 counts \emph{all} blocks with at most eight sites. This termination concerns probabilities across records. Deciding the list at one unknown $y$ is harder.
+
+\pg{16}{The distribution of small sectors}{EXACT ENUMERATION AND NUMERICAL ENCLOSURES}
+The enumeration gives 85 lists with at most eight sites, carrying between $94.819021\%$ and $94.819022\%$ of the state. The largest speed in this group is below $1.008811$. There is one singleton list. Its probability is between $0.68488354$ and $0.68488355$. In this block the current moves at speed one and $G$ vanishes.
+
+\begin{center}\includegraphics[width=.99\linewidth]{distribution.pdf}\end{center}
+{\small The grey bar includes all larger lists. On the right, blue and rust mark the smallest and largest speed excess for each size. A longer list can have weaker connections.}
+
+\subh{Numerical method}
+To identify the same list across different shell intervals the code divides all site integers by their common greatest divisor. This primitive integer form contains the same information as dividing by the minimum. Only six prime tests at once are needed up to $n=1024$. For a separate check, 3,602 rooted examples with $n<100$ were evaluated directly using the original rational arrows.
+
+Shell volumes use the outward rounding of the continuous interaction study, p.~14. Weight ticks enclose $2\lambda_q$ to integer multiples of $10^{-14}$. For each list put the lower ticks into a symmetric matrix. Bisect in integer ticks, testing whether a scalar times the identity minus this matrix is positive definite by its leading determinants. Add the largest row sum of the rounding errors to the upper bound. The procedure encloses the top eigenvalue even for very small off-diagonal entries.
+
+\boxx{\tagline{Important distinction}The approximately $68.49\%$ singleton probability counts third-arm sectors. The $95\%$ bound at speed one on p.~7 is about the active direction in the three-arm system. A third arm allowing a step can still coincide with two other arms that forbid it.}
+
+\pg{17}{How large are the endpoint signals?}{SIX TWO-SITE SECTORS WITH THE SAME RECEIVER}
+Each two-site list is $\{1,q\}$. By (11) the probabilities of starting at the larger and smaller sites are $1/(1+q^2)$ and $q^2/(1+q^2)$. From the larger site the first two arms must both admit $q$. This has probability $\mu_q h_q$, where $\mu_q=\psi(P_q)$. From the smaller site they must admit $1/q$, with probability $\mu_q h_q/q$ by the arithmetic density and trace invariance.
+
+On a successful step the two-site matrix has eigenvalues $\pm\lambda_q$, with equal spectral weights from either root. Otherwise the starting site is isolated. Consequently the conditional speed law has mass
+\[
+               a_q=\frac{(1+q)\mu_qh_q}{2(1+q^2)}
+\]
+at each of $1\pm\lambda_q$ and mass $1-2a_q$ at one. With the same receiver as on p.~13, divide the phase by the single-component kernel peak. The asymptotic faster pulse then has height $a_q\sqrt{\rho(e_S)}$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{pairs.pdf}\end{center}
+{\small All six ratios are shown. Compare the two quantities on their own scales. A fast component can have little weight in the original receiver.}
+
+\boxx{\tagline{Measured contrast}For $q=2$ the list probability is about $0.0046600$ and the normalized endpoint height lies between $0.000989$ and $0.000991$. For $q=3/2$ the corresponding numbers are $0.0815046$ and a height between $0.01323$ and $0.01324$. A common threshold of $0.0009$ resolves both at long range.}
+
+The thresholds here concern the normalized current phase of p.~14. They do not specify the probability threshold of the projection experiment (3).
+
+\pg{18}{Only finitely many sectors miss a fixed speed band}{A UNIFORM RESULT FOR LARGE LISTS}
+The two small sectors could suggest that even a large collection of different lists might stay uniformly below the full speed. We show this cannot occur for (8).
+
+\boxx{\tagline{Accumulation theorem}For every $\epsilon>0$, only finitely many lists have $c_S\le c_*-\epsilon$. Hence a nonzero reducing sector reaches $c_*$ as a supremum exactly when it meets infinitely many of the central blocks.}
+
+\subh{Every sufficiently large orbit contains the desired ratios}
+Fix any finite family $F\subset\Gamma$. We claim that for all sufficiently large $n$, the list $K_n(u)$ contains a scaled copy of $F$ for \emph{every} squarefree $u$. Multiply by a common denominator so that the family consists of positive integers. Let $b$ denote its maximum.
+
+Choose an integer $J>4b^2$. When $n$ is large, an integer multiple $m$ of $L_J$ lies between $\sqrt n/(2b)$ and $\sqrt n/b$. For every $a$ in the integer family, $k=ma$ then satisfies $k\le\sqrt n$ and $n/k^2\le4b^2$. The shell test holds because $L_J\mid k$. All these sites belong to the orbit. Normalizing by the minimum leaves their ratios unchanged.
+
+\subh{Apply this to the spectral edge}
+Order $F$ in any way and form its matrix as on p.~12. Large boxes in the exponents of finitely many primes give top eigenvalues as close as desired to $c_*-1$. Indeed every fixed shift has overlap fraction tending to one in such boxes, and the total omitted coefficient is arbitrarily small. Use the constant unit vector on the box.
+
+Take one such $F$ within $\epsilon$. The scaled copy just constructed gives a principal submatrix of every sufficiently late orbit, so its Rayleigh quotient bounds all their maxima from below. Only finitely many normalized lists arise from the remaining finitely many $n$. Equation (10) gives strict inequality on each of those lists. This proves the theorem. \hfill$\square$
+
+\tagline{Consequence}The only possible accumulation value of distinct block speeds is the full edge. No single block has that speed.
+
+\pg{19}{Can a finite operation select a slower sector?}{NORM CLOSURE VERSUS MEASURABLE SELECTION}
+Let $\mathcal D$ be the unital norm closure of words in the independent arrows of (8), including adjoints, sums and products. Start with the active vector $\xi$, apply $X\in\mathcal D$ with $X\xi\ne0$ in the representation, and then allow all further words. Suppress $\pi$ in this argument.
+
+\boxx{\tagline{Finite preparation theorem}The closed control orbit $\overline{\mathcal D X\xi}$ reaches the full upper edge for (2). In fact $X\xi$ has nonzero projection on infinitely many central lists. This includes every nonzero finite word and every norm limit of such preparations.}
+
+\tagline{Proof}Some rational triple coefficient of $X$ is a nonzero diagonal function, by uniqueness of crossed product coefficients. Coefficient extraction is contractive. On a positive-measure set the modulus exceeds $3a$ for some $a>0$. Approximate $X$ within $a$ by a finite polynomial in the arrows. The matching coefficient of the polynomial has modulus greater than $2a$ there.
+
+Restrict to real coordinates bounded away from zero while keeping positive measure. The polynomial checks only finitely many intermediate window memberships. On this restricted set each uses finitely many primes, since the intermediate real ratios are fixed. Take the full event that the polynomial coefficient exceeds $2a$ in modulus, with the same real lower bounds.
+
+At any sufficiently large fresh prime $\ell$, requiring $\ell^2\mid y_3$ leaves positive measure in this event. The coefficient of $X$ remains nonzero there, and $n\ge\ell^2$ by p.~10. The automatic sites of p.~15 give unbounded list size. Because $e_S$ is central, this proves $e_S X\ne0$ on infinitely many blocks. Faithfulness gives $e_S X\xi\ne0$ on them. The closed orbit reduces $\mathcal M$ by strong density, so p.~18 applies. \hfill$\square$
+
+\tagline{Scope}The argument also allows finite residue cylinders. For real preparations, real polynomial combinations suffice in the real cyclic subspace. Any desired nonzero weight in an open upper band persists under a sufficiently accurate norm approximation of the vector by finite controls. This does not bound the cost as the band shrinks. A single initial direction can still have a smaller front.
+
+\pg{20}{Almost pure preparations can have different fronts}{THE COST OF FINITE PRECISION}
+For a fixed list $S$, query all $P_{1/q^2}$ at reduced ratios $q=a/b$ with $a,b\le H$. Accept if the answers agree with at least one root of $S$. Call the resulting diagonal projection $E_{S,H}$. It decreases strongly to $e_S$. Once all ratios between sites in $S$ are queried, an incorrect acceptance requires $T>H^2$. Indeed for $T\le H^2$ all actual $d,k$ in (9) are at most $H$.
+
+For an integer $J\ge2$ let $m=\lfloor H/\sqrt J\rfloor\ge1$. Discard $1/x\ge J$ using the shell bound of p.~14 of the continuous study. On the remaining records $T>H^2$ implies $d>m$. Integrate with the squarefree decomposition and drop the window tests. This gives
+\[
+ \|(E_{S,H}-e_S)\xi\|^2\le\psi(T>H^2)
+ \le \frac{2^{2-J}}Z+\frac{\log J}{Z\zeta(2)m}.                       \tag{12}
+\]
+Here $\sum_{d>m}d^{-2}\le1/m$. The vectors in (12) are unnormalized.
+
+\begin{center}\includegraphics[width=.99\linewidth]{precision.pdf}\end{center}
+{\small Vertical values are minus the base-ten logarithm of the upper bound, so higher means more precision. Take $H=2^j$ and $J=2j$. At $H=2^{20}$ the probability error is at most $1.40\times10^{-5}$. There are at most $H^2$ ratio queries with square dilations of height at most $H^2$.}
+
+\boxx{\tagline{Discontinuity}Every finite accepted preparation still generates a sector of speed $c_*$. Its nonzero limit generates a sector of speed $c_S<c_*$. The vector converges in norm, while the control projections remain at operator norm distance one.}
+
+Thus approximation in the reference probability alone cannot certify an exact causal exclusion. The query count gives a direct construction, without establishing optimal ATG cost.
+
 \end{document}
