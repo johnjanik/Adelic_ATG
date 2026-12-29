@@ -192,4 +192,114 @@ Indeed the phase relation gives the difference equation by taking countably many
 \boxx{\tagline{Bounded case}Use $q^m$ in (4). The increments are bounded by $2\|Q_i\|$ for every $m$, hence vanish. The first two charges are scalars, since commuting with all the arrows and the diagonal implies centrality in the ambient factor. The third is an arbitrary bounded scalar on each list $S$.}
 
 For example, on the first two arms opposite multiples of $\log x$ give an unbounded solution with the third charge zero. In all cases the charges are simultaneously diagonal, including across different solutions. This conclusion uses the square-arrow algebra on arm three. It is not a claim about arbitrary extra spectator algebras.
+\pg{06}{Why a conserved population is insufficient}{TWO TESTS OF A CHARGE}
+For a charge of finite variance put $Q^\circ=Q-\rho(Q)I$. On $n$ independent replicas of the triple consider
+\[
+       F_n(Q)=n^{-1/2}\sum_{j=1}^n (Q^\circ)^{(j)} .
+\]
+Independence gives $\rho^{\otimes n}(F_n(Q)F_n(H))=\rho(Q^\circ H^\circ)$. Its imaginary part is the alternating form determining the quantum fluctuation commutator. For the one-arm sums of pp.~3 or 5 this form vanishes within the respective family.
+
+\boxx{\tagline{No current from those charges alone}Even if the charges change with the number of replicas, their Weyl exponentials commute exactly at every stage. Every limit of ordered measurements is symmetric under reordering them. A nonzero chiral current has tests for which the order matters. Variance alone cannot supply that current.}
+
+This statement does not exclude a classical conserved density or the use of a conjugate variable outside the conserved family. If a sum of bounded charges over replicas commutes with the product of identical gates, the one-copy change must vanish. Indeed taking partial traces on all but one copy kills all other changes by traciality. Permitting distinct additive terms per copy does not avoid this test.
+
+\subh{Does a conserved vector travel at one?}
+The condition $[Q,G]=0$ is distinct from $GQ^\circ\xi=0$. For a diagonal conserved $Q$, orthogonality of arrow labels gives
+\[
+ \|GQ^\circ\xi\|^2=\sum_{q>1}\lambda_q^2
+ \rho\big(|Q^\circ|^2(J_q^*J_q+J_qJ_q^*)\big).                       \tag{5}
+\]
+All terms are nonnegative. A diagonal fluctuation travels entirely at one exactly when it vanishes wherever some nontrivial joint step is possible.
+
+Moreover, whenever $GQ^\circ\xi=0$, the centered vector is orthogonal to every polynomial in $G$ applied to $\xi$. The constant term vanishes by centering, the rest by self-adjointness. A protected vector of this kind does not itself guarantee a signal in the original active detector.
+\pg{07}{Can the conserved fluctuations be quantum?}{A LARGER MEANING OF ADDITIVE}
+Now allow an observable $X$ on a whole triple and sum copies of $X$ over independent replicas. Within one triple $X$ can be a product. We distinguish this from the three-term sum on p.~3.
+
+\subh{A template for constructing the current}
+Suppose for every rational $q>1$ there is a nonzero bounded $X_q$ with
+$\sigma_t^\rho(X_q)=q^{-\ii t}X_q$. Put $m_q=\rho(X_q^*X_q)$. Modular invariance and the ratio of source and range densities give
+\[
+ \rho(X_q^* X_r)=\mathbf 1_{q=r}m_q,\qquad
+ \rho(X_q X_r^*)=\mathbf 1_{q=r}q^{-1}m_q,\qquad \rho(X_q X_r)=0 .
+\]
+These identities also follow from the modular equilibrium relation for eigenoperators. We will have $\|X_{a/b}\|\le1$ and $m_{a/b}\ge c/[bL_{4a}]$ with $c>0$ independent of the reduced ratio $a/b$.
+
+\subh{The finite gate already has inactive quantum variables}
+On arm one take $e=P_3$, so $x\le1/3$. It is disjoint from the two selected cells on that arm. The operators
+\[
+                   X_q=(e w_q e)\otimes I\otimes I
+\]
+commute with $U$ on p.~3, since $U$ acts identically on this corner. To obtain the lower bound on $m_q$, take
+\[
+         1/(4a)<x<1/(3a),\qquad y\in b L_{4a}\shl .
+\]
+Both endpoints lie in the corner. The source has probability $\log(4/3)/(Z b L_{4a})$.
+
+\boxx{\tagline{Scope of this example}Page 8 turns these variables into noncommuting fluctuations using the replication and transport prescription of \Fnd{emergence}{38}. The construction uses the part of the arm missed by a particular finite gate. We next impose conservation by \emph{all} the marked joint arrows.}
+\pg{08}{Continuous modular frequencies from conserved tests}{THE REPLICA LIMIT}
+Let $\mathcal Q_L$ consist of reduced $q=a/b$ with $b<a\le L$ and $M_L=|\mathcal Q_L|$. Set $s_q=\log q/(2\pi)$. For compactly supported continuous complex tests on $[0,\infty)$ define
+\[
+ B_L(f)=\sum_{q\in\mathcal Q_L}
+   \sqrt{\frac{q}{2\pi M_L m_q}}
+           \big(f(s_q)X_q+\overline{f(s_q)}X_q^*\big).
+\]
+The mean is zero. Under the actual modular group the test becomes $e^{-2\pi\ii st}f(s)$. If the $X_q$ commute with the marks, every finite $B_L(f)$ does too.
+
+\subh{Ordered covariance}
+Primitive pairs divided by $L$ are asymptotically uniform in $0<y<x<1$ by M\"obius inversion. Integrating $g(\log(x/y)/(2\pi))\,x/(2\pi y)$ against twice the area measure gives $\int_0^\infty g(s)\dd s$. Here $g$ has compact support, so the integrand is bounded. With p.~7 this gives
+\[
+ \rho(B_L(f) B_L(g))\longrightarrow
+ H(f,g)=\int_0^\infty
+   (\overline f g+e^{-2\pi s}f\overline g)\dd s .                      \tag{6}
+\]
+In particular $\Im H(f,\ii f)>0$ for any nonzero $f$.
+
+\subh{The limit gives an order-sensitive field}
+Take $L=\max(2,\lfloor\sqrt{\log n}\rfloor)$. The norm bound of p.~7 and $L_{4L}\le(4L)!$ give $\|B_L(f)\|\le\exp(O_f(L\log L))=n^{o(1)}$. For a fixed list of tests the expectation of the ordered product of $e^{\ii F_n(B_L(f_j))}$ tends to
+\[
+       \exp\left(-\tfrac12\sum_j H(f_j,f_j)-\sum_{j<l}H(f_j,f_l)\right).
+\]
+Expand the single-copy product to second order and take the $n$th power. The discarded one-copy terms are $O(n^{-3/2+o(1)})$.
+
+This is the real graph $(f(s),e^{-\pi s}\overline{f(s)})$ of \Fnd{emergence}{38}, pp.~6--11. With the same choice of transport it supplies the same current construction. The covariance calculation alone does not choose spatial transport.
+\pg{09}{An exactly protected current sector}{CONSERVATION BY EVERY JOINT ARROW}
+In the square-arrow algebra $B$ on arm three let $e_0$ select a singleton square orbit. It is the intersection of the complements of all nonidentity square source projections. This event has positive probability. For example $x>1/2$ with squarefree $y$ admits neither a denominator square nor a nontrivial integer square.
+
+\subh{Use the other arm on that event}
+For $q>1$ take
+\[
+                 X_q=w_q\otimes I\otimes e_0 .
+\]
+Every nontrivial $J_r$ annihilates $X_q$ on both sides, and similarly for the adjoint. Thus these operators commute with $\ar$. They also commute with the finite $U$ since both exchanged configurations require the third arm to admit a square step. The bound on $m_q$ follows from the smaller window on p.~7 multiplied by $\psi(e_0)>0$. Their modular frequency comes from the first arm.
+
+\boxx{\tagline{Two exact statements}The replicated tests on p.~8 have nonzero quantum commutator in the limit. Already at each cutoff
+\[
+                    G B_L(f)\xi=0,\qquad C B_L(f)\xi=B_L(f)\xi .
+\]
+In the chosen current representation any real direction in this kernel translates at speed one. Every encounter built from joint arrows that acts as the identity on isolated sites fixes these directions.}
+
+\subh{What follows for the local field?}
+For example, take a nonzero real vector proportional to $(X_q+X_q^*)\xi$. The current with this multiplicity and any real compact test $g$ has one-particle smear $\ii k\widehat g(k)$ times this vector. Its Weyl commutator with a second such field is nontrivial for suitable tests, and propagation is exactly by common translation. The modular replica limit and this explicit use of a multiplicity are two compatible constructions. No canonical identification between their Hilbert spaces is assumed.
+
+The isolated square test $e_0$ uses countably many marks. The centered directions here are orthogonal to the active cyclic space by p.~6. An actual signal for the original receiver will be obtained independently on p.~19.
+\pg{10}{A conserved fluctuation with a faster component}{WHY CONSERVATION DOES NOT FIX VELOCITY}
+Fix $r=3/2$. On the third arm there is a positive-weight square orbit type with precisely the normalized sites $1,r$. Let $e$ select its root $r$, from which the step $J_r$ goes to root $1$. See the \bhi{sectors}{sector study}, pp.~10--13. Concretely, write $y=d^2u$ with $u$ squarefree. When $9\le d^2/x<12$, the only available integers in this square orbit are $2,3$, giving this ratio.
+
+\subh{Copy a first-arm operator to the other end}
+Put $P=P_r\otimes P_r\otimes e$, $V_r=J_rP$ and define
+\[
+ Y_q=(P_r w_q P_r)\otimes P_r\otimes e,\qquad
+                  X_q=Y_q+V_rY_q V_r^*.
+\]
+The corners $P$ and $V_rV_r^*$ are orthogonal. Together they reduce every joint mark. On this sum the only nonidentity steps are $V_r,V_r^*$. In the identification by $V_r$, $X_q$ is the same operator on each copy. Hence $X_q$ commutes with every $J_s$, and it commutes with the finite gate at ratio two.
+
+Both summands have modular eigenvalue $q^{-\ii t}$ since the phases of $V_r,V_r^*$ cancel. Use the interval on p.~7 with $y\in 2bL_{4a}\shl$ to permit the additional $r$ dilation at both ends. Thus $m_q\ge c/(bL_{4a})$ with $c=h_r\psi(e)\log(4/3)/(2Z)$. Page 8 applies again.
+
+\boxx{\tagline{Equal weights on two speeds}For $z=B_L(f)\xi\ne0$,
+\[
+         G^2z=\lambda_r^2 z,\qquad \langle z,Gz\rangle=0.
+\]
+The first identity uses the two-site matrix. The second holds because the diagonal state sees no cross term between the two root projections. Exactly half the squared norm lies at each speed $1\pm\lambda_r$.}
+
+The conserved observable commutes with the arrows. Its field vector need not be fixed by them. In particular $RX=XR$ implies $RX\xi=XR\xi$, which can differ from $X\xi$.
 \end{document}
