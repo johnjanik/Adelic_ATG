@@ -308,7 +308,7 @@ For fixed $q$ the edges $s\mapsto qs$ form finite directed chains. Write $P_q=J_
          4(g\lambda_q)^5\sin^3(t\log q) A'_q,\qquad
  (A'_q)_{rs}=(d_r-d_s)^2(J_q-J_q^*)_{rs}.                             \tag{8}
 \]
-The end sites of a nontrivial chain have $d=1,-1$ and its interior has $d=0$. In particular the first and last edges retain nonzero weight.
+The end sites of a nontrivial chain have $d=1,-1$ and its interior has $d=0$. In particular the first and last edges retain nonzero weight. On a chain of two sites the absolute row sum of $A'_q$ is four. On longer chains it is at most two. The same column bounds give the norm estimate on p.~9.
 
 \subh{Separate the frequencies}
 Fix $0<|g|\le1$. A subspace invariant under $\exp L_5(g,t)$ throughout an open time interval is invariant under the generators by the principal logarithm, since their norms are below $\pi$. It is invariant under each $A'_q$. Indeed the finite family $\sin^3(t\log q)$ is linearly independent. In a supposed relation take the largest frequency $3\log q$ using $4\sin^3 x=3\sin x-\sin(3x)$, then repeat. The same argument uses ordinary sines and $A_q=J_q-J_q^*$ for $L_1$.
@@ -364,7 +364,7 @@ Write $\Omega$ for the vacuum. For each cell the prescription
 \[
                      V_j A\Omega=\Phi_j(A)\Omega
 \]
-extends to a contraction on the whole field Hilbert space. Indeed the Schwarz inequality and preservation of the vacuum give the norm bound. The vacuum is cyclic for each open interval by the Reeh--Schlieder property of the current net.
+extends to a contraction on the whole field Hilbert space. Indeed the Schwarz inequality and preservation of the vacuum give the norm bound. The vacuum is cyclic for each open interval. To see this for the current, a vector orthogonal to local one-particle smears is orthogonal to small translates of any interior smear. The matrix element extends analytically to the upper half-plane by positive momentum. Reflection across its zero interval implies it vanishes for all translates. Fourier uniqueness and the nonvanishing almost everywhere of a nonzero compact smear's Fourier transform give density in each species. Coherent vector expansion gives cyclicity. The complementary interval gives separation.
 
 For two cells, preservation of their correlations gives
 \[
@@ -565,7 +565,7 @@ Make two thermal modes per arm with number weights $(1-z_i)z_i^n$.
  3&01&00&1-4f_0/3&1/4
  \end{array}\qquad z_*(1-z_*)^2=h .
 \]
-Take the smaller positive root. Unlisted numbers are inactive. Matrix units between the two configurations realize the swap $U$ of p.~15. The ground-state marginal on the selected algebra has exactly the probabilities and zero off-diagonal means required there.
+Take the smaller positive root. Unlisted numbers are inactive. Matrix units between the two configurations realize the swap $U$ of p.~15. The vacuum marginal on the selected algebra has exactly the probabilities and zero off-diagonal means required there.
 
 \subh{Existence with finite energy}
 A modulated smooth envelope with sufficiently high fixed frequency gives a seed oscillator with arbitrarily small $N$. Indeed its normalized momentum distribution concentrates relatively about that frequency. Mix two independent equal seeds as $b=\cosh r\,b_1+\sinh r\,b_2^*$ to obtain any larger prescribed occupation $N+(1+2N)\sinh^2r$. These are finite Bogoliubov transformations of smooth modes. The low number matrix units applied to the vacuum have finite translation energy. Their commutators with the underlying annihilators are bounded finite sums of number matrix units.
@@ -734,4 +734,58 @@ For each gate let $\eta'_j$ be its normalized record component after projecting 
 For a normalized field input $X'\Omega$ as in (19), the corresponding probability is at most $\|X'\|^2\sum_j D_j$ by commutation. Density and the distance to a pure state finish the argument as on p.~24.
 
 \warn{Conclusion}Whenever the right side of (22) vanishes, all joint record statistics lose the distinction between any two fixed normal field inputs. This applies in particular at bounded total vacuum field cost. The logarithmic penalty here is an upper estimate from the arithmetic tail. Its optimality is open.
+\pg{28}{A prediction for two different measurements}{NUMERICAL TEST  /  ONE ARITHMETIC PAIR}
+Use the two-site list at $q=3/2$ directly, with no multiplicity attenuation. Take unit width, unit displacement along the faster line and $0.01\le g\le1$. At unit gain the two rules use the same pulse, arithmetic clock, control probability and marked coefficient $\lambda_{3/2}\simeq0.00561346$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{response.pdf}\end{center}
+{\small Teal is the linear generator $L_1$. Rust is the nested commutator $L_5$. Both axes use base-ten logarithmic scaling, with $g$ shown in original units. The plotted vertical numbers are logarithms of magnitudes. The signed means are negative.}
+
+\subh{Computed values at unit gain}
+\[
+\begin{array}{lrr}
+\toprule
+ & L_1 & L_5\\\midrule
+\text{Signed field mean} & -8.582\times10^{-9}&-1.466\times10^{-18}\\
+\text{Outgoing change in }Z &1.462\times10^{-11}&5.721\times10^{-31}\\
+\text{Mean field energy} &6.505\times10^{-11}&2.546\times10^{-30}\\\bottomrule
+\end{array}
+\]
+These are predictions in normalized units. The tiny responses use $1-\cos\phi=2\sin^2(\phi/2)$ and a stable exponential difference. Direct subtraction at machine precision could incorrectly return zero.
+
+\subh{Two independent checks}
+The Fourier integrals on p.~14 give $N\simeq0.05932836$ and $\kappa_f\simeq0.82956675$. We compare two quadrature grids and check $I_1=5\pi^3/8$ and $I_3=4\pi^5$ by Parseval. Clock integration at orders 16 and 32 per variable gives relative agreement within $10^{-11}$ on all 130 rows.
+
+For (13) a separate sum of oscillator number probabilities through occupation 25 agrees within $10^{-13}$ at 15 moderate test settings. That absolute test checks the formula, without certifying the last digits of the smallest plotted responses.
+\pg{29}{What could an experiment distinguish?}{INFORMATION AND ENERGY TESTS}
+Two limits probe different assumptions. Replicating a fixed experiment changes the statistics available to the observer. Subdividing a bounded spatial region changes the cost of the local intervention itself.
+
+\begin{center}\includegraphics[width=.99\linewidth]{scaling.pdf}\end{center}
+{\small All plotted logarithms are base ten. Left, independent trials with signed amplitudes of order one in teal, three in blue and five in rust. Right, the energy of one cell in teal and of a fixed-length array in rust, each relative to its original cost.}
+
+\subh{Independent repetitions}
+The left panel tests (6) using a dimensionless quadrature displacement $g^r$ and $g=1/(2\sqrt n)$. In a thermal oscillator with this mean shift the event $(1+\sin((b_-+b_-^*)/2))/2$ has probability
+\[
+             p(g)=\tfrac12+\tfrac12 e^{-(1+2N)/8}
+                              \sin(g^r).
+\]
+This illustrative comparison isolates the orders of response. It does not use arithmetic transition weights. The calculation uses the full Bernoulli relative entropy, including the complementary outcome.
+
+\subh{Spatial refinement}
+In the right panel keep the rotation distribution and waveform shape fixed. By (16) a cell narrowed by factor $b$ costs $b$ times more. Using $b$ times as many such separated cells at fixed filling fraction costs $b^2$ times more. This is a prediction for this apparatus. Bound (22) permits more efficient schemes but still excludes bounded cost at persistent contrast in the stated one-layer setting.
+
+\boxx{\tagline{A practical discriminator}Use the same incoming pulse at two weak calibrated gains. Halving $g$ reduces the leading signed mean by a factor of two or 32 in the two laws. The corresponding cell changes fall by factors of four or 1,024. Measuring only a zero first derivative of the cell probability cannot distinguish them.}
+\pg{30}{What remains to be derived?}{CONCLUSION AND RESEARCH INPUTS}
+\boxx{\tagline{Finding}The arithmetic state supplies a signed equilibrium susceptibility. Relative modular comparison supplies the generator $2K(t)$ as an exact tangent. The independent local gates demonstrate that even a nonzero response to every moving internal direction can begin at higher order. Tensor additivity alone does not close this gap.}
+
+\subh{The most useful next test}
+Identify the physical perturbation by an independently measurable change of the arithmetic state. Compare the modular flows of that perturbed state and the original one in a local instrument. Does the instrument preserve their first-order distinguishability, including its sign, when the auxiliary records are forgotten? On the $3/2$ pair equations (2), (4) and (12) give concrete tests of this hypothesis.
+
+A long-time study must separately evolve the field between spatial encounters and account for its injected energy. The homogeneous transfer argument in the \bhi{conserved}{conservation study}, pp.~16--19, relies on a shared history at both momenta. In the local model the interval operations mix momenta and change the global vacuum. No long-range suppression theorem or change of the physical speed of light is inferred from the one-cell response.
+
+\subh{Sources and scope of evidence}
+\textbf{Arithmetic inputs.} Adelic ATG revision \texttt{fb59c1b}. See \Fnd{modular}{19} for the finite corner, \Fnd{emergence}{38}, pp.~6--11, for replica fluctuations, and the \bhi{continuous}{continuous study}, pp.~9--18, for the selected transport. The \bhi{matter}{matter study}, pp.~13--18, supplies the oscillator convention. The \bhi{conversion}{conversion study}, pp.~2--3, supplies the gate. Links target the repository revision once published.
+
+\textbf{Established theory.} A.~Connes, \emph{Une classification des facteurs de type III}, Ann. Sci. ENS 6 (1973), for the relative modular cocycle. R.~Kubo, \href{https://doi.org/10.1143/JPSJ.12.570}{\emph{Statistical-Mechanical Theory of Irreversible Processes. I}}, J. Phys. Soc. Japan 12 (1957), for linear response. H.~Araki, \emph{A Lattice of von Neumann Algebras Associated with the Quantum Theory of a Free Bose Field}, J. Math. Phys. 4 (1963), for the Weyl-algebra framework. Experimental validation of the proposed interaction remains open.
+
+\textbf{Reproduction.} Run \texttt{python3 -B check\_response.py}. Add \texttt{--plot} for the two figures. The guide describes five tables. Analytic limits and model choices require independent review.
 \end{document}
