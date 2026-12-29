@@ -378,4 +378,126 @@ The interval construction of the \bhi{local-response}{preceding study}, pp.~14--
 
 \warn{Scope}This realizes the finite signed control statistics. No finite energy realization of every marked preparation unitary on the full adèle algebra is claimed. Neither the entropy comparison nor the replica calculation assumes one.
 
+\pg{12}{When does one local comparison suffice?}{AN EXACT RECOVERY THEOREM}
+Return to the unmodified inner source $\rho_s$ on the full triple. Let $\Phi:N\to M$ be any normal unital completely positive map in the Heisenberg convention. Output states are $\rho_s\circ\Phi$. No modular covariance is imposed. Let $D$ denote relative entropy with natural logarithms. Use
+\[
+   \Loss_{\rm ent}=\lim_{s\to0}\frac{2}{s^2} D(\rho_s\Vert\rho),
+ \qquad
+   \Loss_{\rm out}=\lim_{s\to0}\frac{2}{s^2}
+                      D(\rho_s\circ\Phi\Vert\rho\circ\Phi).           \tag{12}
+\]
+Both are finite. The linear term of relative entropy itself vanishes. These curvatures measure the size of a first-order state variation.
+
+\boxx{\tagline{Theorem}For the arithmetic $G$ of p.~2 the following three conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item The single test in (12) has $\Loss_{\rm out}=\Loss_{\rm ent}$.
+\item All of $\al$ can be read back exactly. There is a normal unital completely positive $\iota:\al\to N$ with $\Phi\iota(A)=A$ for $A\in\al$.
+\item One fixed channel recovers every state $\rho_v$ of (11) after observation, for all unitaries $v\in\al$.
+\end{enumerate}}
+
+\subh{Two implications}
+From 2 take $\iota E_\rho:M\to N$ as the Heisenberg recovery. Equation (11) proves 3. Data processing in both directions for $v=I,e^{\ii sG}$ proves 1. The substance of the theorem is that 1 forces 2.
+
+The proof uses the family of quadratic forms behind relative entropy. Distinct modular frequencies let one separate the individual marks from a single perturbation. We give the argument also for infinite-dimensional output algebras.
+
+\warn{Support convention}Compress $N$ to the support of $\rho\circ\Phi$. Faithfulness of $\rho$ makes the discarded projection map to zero. Schwarz then kills its rows and columns. A recovered unital map on the support extends by any fixed state on the complement.
+
+\pg{13}{Relative entropy tests a whole family of forms}{A VARIATIONAL PROOF OF THE CURVATURE FORMULA}
+Let $\beta$ be a faithful normal state and $l$ a self-adjoint normal functional. For $0<u<1$ put
+\[
+ \begin{split}
+  \|A\|_{\beta,u}^2&=(1-u)\beta(AA^*)+u\beta(A^*A),\\
+  Q_u(\beta,l)&=\sup_A\{2\Re l(A^*)-\|A\|_{\beta,u}^2\}.
+ \end{split}
+\]
+Operators $A$ need not be self-adjoint. Completing the square on each complex ray identifies $Q_u$ as the squared dual norm. Hence $Q_u=Q_{1-u}$ by taking adjoints. Schwarz gives contraction under every observation.
+
+\subh{Derive the weight in the integral}
+For faithful states $\alpha,\beta$ replace $l$ by $\alpha-\beta$ and the first quadratic term by $(1-u)\alpha(AA^*)$. Denote this supremum by $R_u$. In standard form, $A\xi_\beta$ is a form core for the relative modular operator $\Delta_{\alpha|\beta}$, and its form at that vector is $\alpha(AA^*)$. Polarization against $\xi_\beta$ gives the linear term from $\Delta_{\alpha|\beta}-I$.
+Completing the square by spectral calculus therefore gives
+\[
+ R_u=\int_0^\infty\frac{(x-1)^2}{(1-u)x+u}\,\dd\mu(x),\qquad
+        D(\alpha\Vert\beta)=\int_0^1 u R_u\,\dd u .                  \tag{13}
+\]
+Here $\mu$ is the spectral law in $\xi_\beta$. Indeed the weighted scalar integral is $x\log x-x+1$. Its expectation equals the Araki entropy by the relative modular formula, since $\int x\dd\mu=1$. One can take bounded spectral intervals first and pass by the form core and positivity.
+
+\subh{Take a controlled derivative}
+For $\alpha_s=\beta+sl+O(s^2)$ with the remainder bounded in order by $\pm Cs^2\beta$ and $-C\beta\le l\le C\beta$, the penalty changes by a relative $O(|s|)$. A functional between $\pm c\beta$ has dual norm at most $2c$ uniformly in $u$, by splitting into two positive functionals dominated by $c\beta$ and applying Schwarz in both orders. Thus $R_u/s^2=Q_u+O(|s|)$ uniformly. Equation (10) supplies these bounds before and after $\Phi$. Symmetry in $u$ gives $\Loss=\int_0^1 Q_u\,\dd u$.
+
+\pg{14}{One perturbation contains every marked frequency}{THE EXACT OPTIMIZERS}
+Write $l=\dot\rho_0$, $p_q=\rho(J_q^*J_q)$, $\eta_q=(q-1)/(q+1)$ and $z=2u-1$. The unique input optimizer for $Q_u(\rho,l)$ is
+\[
+       A_u=-2\ii\sum_{q>1}\lambda_q\eta_q
+           \left(\frac{J_q}{1-z\eta_q}
+                        -\frac{J_q^*}{1+z\eta_q}\right).              \tag{14}
+\]
+In fact it solves $(1-u)hA_u+uA_u h=\ii[G,h]$ in trace class by $hJ_q=qJ_qh$. The sum converges in operator norm even at the endpoints since $\sum q\lambda_q<\infty$. Completing the square gives the deficit of any trial $A$ as $\|A-A_u\|_{\rho,u}^2$.
+
+\subh{Two information measures}
+Orthogonality of distinct labels and $\rho(J_qJ_q^*)=q p_q$ give
+\[
+ Q_u=\sum_{q>1}\lambda_q^2 p_q(q-1)^2
+ \left(\frac{1}{u+(1-u)q}+\frac{1}{1-u+uq}\right).
+\]
+Consequently the symmetric logarithmic derivative information and the entropy curvature are respectively
+\[
+ \boxed{\begin{aligned}
+  \Loss_{\rm SLD}=Q_{1/2}&=4\sum_{q>1}\lambda_q^2 p_q
+                                      \frac{(q-1)^2}{q+1},\\
+  \Loss_{\rm ent}=\int_0^1 Q_u\dd u&=2\sum_{q>1}\lambda_q^2p_q(q-1)\log q .
+ \end{aligned}}                                                     \tag{15}
+\]
+All terms are positive. The second is strictly larger since $\log q>2\eta_q$.
+
+\subh{A separation lemma}
+The norm-closed complex span of the $A_u$ for any full-measure set of $u$ contains every $J_q,J_q^*$. Indeed apply a bounded annihilating functional to (14). The result is analytic for $|z|<1$ and vanishes identically. Its coefficients are all moments of a finite complex measure with distinct atoms at $\eta_q,-\eta_q$ and weights given by the corresponding signed coefficients. Polynomial density on $[-1,1]$ makes every atom zero. Since all $\lambda_q\eta_q$ are nonzero, Hahn--Banach proves the claim.
+
+\pg{15}{From an equality of numbers to operator recovery}{PROOF OF THE NONTRIVIAL IMPLICATION}
+Assume condition 1 on p.~12. By (13) and contraction, $Q_u$ agrees before and after $\Phi$ for almost every $u$. Represent $M$ on the state space with cyclic separating vector $\xi$ for $\rho$. Use a normal Stinespring representation $\Phi(B)=V^*\pi(B)V$ with isometry $V$.
+
+\subh{A difference of squared norms}
+For each such $u$, let $B_n\in N$ approach the output supremum. The input supremum minus the output trial value is exactly
+\[
+ \begin{aligned}
+   &\|\Phi(B_n)-A_u\|_{\rho,u}^2\\
+   &\quad+ u\,\rho\big(\Phi(B_n^*B_n)-\Phi(B_n)^*\Phi(B_n)\big)\\
+   &\quad+(1-u)\,\rho\big(\Phi(B_nB_n^*)-\Phi(B_n)\Phi(B_n)^*\big).
+ \end{aligned}
+\]
+Every term tends to zero. Equivalently, for $A=A_u$,
+\[
+     (\pi(B_n)V-VA)\xi\to0,\qquad
+     (\pi(B_n^*)V-VA^*)\xi\to0 .                                    \tag{16}
+\]
+This follows by splitting off the range of $V$. The same limits hold on $M'\xi$. Indeed the square of each error operator, in the sense $T^*T$, belongs to $M$ by expansion. Its quadratic form on $C'\xi$ is bounded by $\|C'\|^2$ times its value on $\xi$ for $C'\in M'$.
+
+\subh{Obtain bounded lifts without assuming a bounded optimizer}
+Take either self-adjoint part $A$ of $A_u$ and the corresponding self-adjoint part of $B_n$. For $R_n=(B_n-\ii I)^{-1}$,
+\[
+             \pi(R_n)V(A-\ii I)\zeta\longrightarrow V\zeta
+                              \qquad(\zeta\in M'\xi)
+\]
+by (16) and $\|R_n\|\le1$. The input set $(A-\ii I)M'\xi$ is dense. Thus $\pi(R_n)V\to V(A-\ii I)^{-1}$ strongly. The same holds for the adjoint resolvents.
+
+Take an ultraweakly convergent subnet in the unit ball of $N$. Normality gives a lift of $(A-\ii I)^{-1}$ intertwining $V$ exactly in both adjoint directions.
+
+\pg{16}{Recovering a whole algebra from one direction}{FINISH THE PROOF AND IDENTIFY THE CLOCK TEST}
+The elements of $N$ whose representations commute with $VV^*$ form a von Neumann algebra $\mathcal B$. The map $\Phi$ on $\mathcal B$ is a normal $*$-homomorphism. After the support reduction it is injective since $\rho\circ\Phi$ is faithful. Its range is a von Neumann algebra, with a normal inverse there.
+
+The two intertwining identities on p.~15 put each limiting resolvent lift in $\mathcal B$. Inverting the resolvents in the range gives both self-adjoint parts and hence $A_u$ for almost every $u$. The separation lemma puts $\al$ in the range. Restricting the inverse to $\al$ proves condition 2. \hfill$\square$
+
+\subh{Apply the theorem to the antisymmetric comparison}
+For the curve $E_s(t)h E_s(t)^*$ on p.~3 the effective self-adjoint generator is $G_{-t}-G_t$. Each forward mark has coefficient $-2\ii\lambda_q\sin(t\log q)$ and the reverse has its conjugate. The proof on pp.~13--15 uses only the first derivative and the order estimate (10), which holds also for a product of the two pulses.
+
+\boxx{\tagline{One generic time suffices}At any time outside
+\[
+                \bigcup_{q>1}\frac{\pi}{\log q}\Z
+\]
+every coefficient is nonzero. Exact preservation of the entropy curvature of this one comparison again forces recovery of all joint marks. Exceptional times can remove terms from the proof. At $t=0$ the test is empty.}
+
+For a single shifted $G_t$ all coefficients are nonzero for every $t$. For the internally timed $G_{D_0}$ they are operator-valued, but $G_{D_0}=U G U^*$ with $U=\exp(\ii D_0\log x_1)$. Indeed $D_0$ is unchanged on the arrow and $\log x_1$ increases by $\log q$. Thus the same theorem detects $U\al U^*$ for this pulse. It need not reconstruct $D_0$ separately.
+
+\warn{Interpretation}The equality is a strong requirement on the observed channel. The preceding proof does not impose it on any field instrument.
+
 \end{document}
