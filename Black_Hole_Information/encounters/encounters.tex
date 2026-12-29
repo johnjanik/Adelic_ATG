@@ -426,4 +426,69 @@ Its squared overlap with either active direction is
 
 The unit speed is always shared. To conclude that only these directions transmit to a local detector, it is insufficient to average amplitudes. A random sign could have zero mean and still carry a perfectly visible occupation. We next control the second moment.
 
+\pg{16}{A contraction lemma for discrete spectra}{NO UNIFORM GAP IS NEEDED}
+Let $D$ be a unitary with pure point spectrum on a separable Hilbert space, $V$ a self-adjoint unitary and $0<\theta<1$. Define
+\[
+ B=((1-\theta)I+\theta V)D,\qquad
+ L=\bigoplus_\lambda \big(\ker(D-\lambda I)\cap\ker(V-I)\big).
+\]
+The direct sum is over the eigenvalues of $D$. No separation between eigenvalues is assumed.
+
+\boxx{\tagline{Lemma}The space $L$ reduces both operators. On it $B=D$. On its orthogonal complement $B^n$ tends weakly to zero.}
+
+\subh{Proof}
+Every vector in the indicated intersection is an eigenvector for both unitaries. The norm loss in one step is
+\[
+       \|x\|^2-\|Bx\|^2
+          =4\theta(1-\theta)\big\|\tfrac12(I-V)Dx\big\|^2 .
+\]
+For $x\perp L$ take any weak subsequential limit $y$ of $B^n x$. The losses are summable. Testing the same formula after any fixed number $j\ge0$ of further steps gives $(I-V)D B^j y=0$. Induction yields $B^j y=D^j y$, so $D^r y$ is fixed by $V$ for every $r\ge1$.
+
+Take the Cesàro means of $\lambda^{-r} D^r y$, $1\le r\le M$. They converge in norm to the $\lambda$ component of $y$, by finite spectral truncation and geometric summation. Hence every component is fixed by $V$. Thus $y\in L$, while reduction puts $y$ in $L^\perp$. Every weak cluster point is zero, proving the lemma. \hfill$\square$
+
+\subh{Why a second application is needed}
+Applying this to $D=U_k$ and $V=S$ controls the mean one-particle motion. In each actual history the one-particle operator is unitary. Its norm never decays. The quantity needed for a local receiver is the size of the overlap with a wave packet involving a continuum of momenta.
+
+\pg{17}{The same record acts on both copies}{A SECOND-MOMENT THEOREM}
+Let $f,g$ be any one-particle wave functions. Set $T=n\tau_0$. For the random product on p.~15,
+\[
+ \lim_{n\to\infty}\ \sup_{x\in\R}
+ \E\left|\int_0^\infty e^{-\ii kx}
+       \langle g(k), W_n(k)(I-P) f(k)\rangle\,\frac{\dd k}{k}\right|^2=0 .       \tag{15}
+\]
+The supremum is outside the expectation. The receiver position is fixed before the history is drawn.
+
+\subh{Proof}
+Expand the square at momenta $k,l$. The two factors see the same Bernoulli outcome in each layer, so the expected product is the $n$th power of
+\[
+ \big[(1-\theta)I+\theta(S\otimes\overline S)\big]
+                          (U_k\otimes\overline{U_l}).
+\]
+For almost every pair $k,l$ the free eigenspaces are precisely $E_v\otimes\overline{E_u}$, using projections to denote their ranges. Equality of the phases $\tau_0(kv-lu)$ modulo $2\pi$ for distinct ordered pairs occurs only on countably many lines of measure zero.
+
+Inside each such eigenspace the fixed space of $S\otimes\overline S$ is $L_v\otimes\overline{L_u}$. Indeed a fixed vector also belongs to $S E_v\otimes\overline{S E_u}$. The intersection of the two product spaces is the tensor product of their intersections, by slicing each leg. Since $\eta$ has a component outside every individual velocity, $E_v\cap S E_v=E_v\cap\eta^\perp$. Conversely both legs of the displayed fixed space are fixed by $S$.
+
+Apply p.~16 to obtain pointwise decay of the matrix element on the input in (15). Its absolute value is bounded by the product of $\|f\|\|g\|$ evaluated pointwise at $k$ and $l$, integrable by Cauchy--Schwarz. Take absolute values before integrating to remove $x$. Dominated convergence proves (15). \hfill$\square$
+
+The proof extends to finitely many real current species using the same interchange on each. Degeneracy from the species then tensors each eigenspace with the species space.
+
+\pg{18}{What every fixed-size local receiver can see}{UPGRADE THE WAVE PACKET ESTIMATE}
+Take any fixed normal Fock input. The receiver can use every bounded effect in a translated fixed-length interval of finitely many active current species. In the comparison experiment keep the reduced input on $P$, replace the orthogonal modes by vacuum and propagate freely.
+
+\boxx{\tagline{Local convergence}The expected supremum of the probability error over those effects tends to zero, uniformly in the prescribed interval position. The receiver may know the classical interchange history in this estimate. It has no access to the coherent purification in the discarded records.}
+
+\subh{A compactness fact for local currents}
+Use the real Hilbert inner product $\Re\langle\cdot,\cdot\rangle$. Write $K(I)$ for the closed real span of the localized one-particle current smears $\ii k\widehat g(k)$ with $g$ real, supported in $I$. Let $Q$ project onto $\ii K(I)$ in the active directions. The operator $Q\one_{k\le M}$ is compact for finite $M$.
+
+Indeed $\|g\|_2$ is bounded by an interval-dependent constant times $\|\zeta_g\|$. Split Parseval at a small positive $a$. The part below $|k|\le a$ is bounded by $2a|I|\|g\|_2^2$ before dividing by $2\pi$ and can be absorbed. Above $a$ use the current norm and reality. From $L^2(I)$ the restricted Fourier map with kernel $\sqrt k e^{\ii kx}$ for $0<k\le M$ is Hilbert--Schmidt. This proves compactness first for the adjoint and then for the asserted operator.
+
+\subh{From packets to local states}
+On coherent states with displacement $h$, local expectations depend only on $Qh$, by the Weyl commutator and normality. The trace distance of two coherent projectors is at most the norm of the displacement difference. For input $f$ the local difference is therefore bounded by
+\[
+              \|Qe^{-\ii kx}W_n(I-P)f\|.
+\]
+High momenta contribute arbitrarily little uniformly because momentum is preserved. At bounded momentum approximate the compact operator by finite rank and use (15). This proves the claim for coherent inputs.
+
+Their projectors span a trace-norm dense linear space. Indeed a bounded operator vanishing on all coherent diagonal expectations has every matrix element zero by the exponential-vector power series. Approximation and contractivity finish the proof.
+
 \end{document}
