@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the sixteen gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/conversion/conversion.pdf) · [Reproduce the local conversion calculations](Black_Hole_Information/conversion/README.md)
+[Read the seventeen gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/encounters/encounters.pdf) · [Reproduce the repeated interaction calculations](Black_Hole_Information/encounters/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -29,6 +29,8 @@ The [continuous interaction study](Black_Hole_Information/continuous/continuous.
 The [matter sector study](Black_Hole_Information/sectors/sectors.pdf#page=5) shows that every nontrivial original position event can detect the same limiting speed under the common homogeneous evolution. [Finite sensitivity](Black_Hole_Information/sectors/sectors.pdf#page=28) lowers the speed a detector can measure. Exact control of internal directions can isolate slower sectors, and [other modular comparisons](Black_Hole_Information/sectors/sectors.pdf#page=29) give different maximum speeds to independent arms with the same initial measurements.
 
 The [local conversion study](Black_Hole_Information/conversion/conversion.pdf#page=4) constructs a finite arithmetic gate that lets a laboratory send and read a bit on one arm while another carries it. A positive contrast survives at each occupied speed, with [vanishing contrast at the upper endpoint](Black_Hole_Information/conversion/conversion.pdf#page=14). A separate [measurement model](Black_Hole_Information/conversion/conversion.pdf#page=24) concentrates almost all the velocity weight near one while finite digit measurements leave the maximum unchanged. The dynamics connecting the two experiments remains open.
+
+The [fresh record study](Black_Hole_Information/encounters/encounters.pdf#page=5) shows that even repeated local encounters on finitely many paths leave some faster signals visible. A [different interaction](Black_Hole_Information/encounters/encounters.pdf#page=14) compares two currents with one fresh record shared across space at each step. Only their shared speeds remain visible at long range. Speed one can be the only such speed, even though the [outer limit of influence](Black_Hole_Information/encounters/encounters.pdf#page=23) remains faster. The arithmetic data leave the choice of interaction open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
