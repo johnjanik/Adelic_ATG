@@ -1,0 +1,508 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Does one arithmetic action fix the gravitational coupling?},
+pdfsubject={A variational test of marked prime transport and the null area response},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}VARIATIONAL TEST\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}One field, two measurements of gravity\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{8a1a38a}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8a1a38a3b4674dc0210cb537c2d02ca506607885/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ae}{\mathcal A}
+\newcommand{\GF}{G_{\rm far}}
+\newcommand{\GA}{G_{\rm area}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\Lambda}
+\newcommand{\Dir}{D_{\rm cal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\zer}{\mathbf 0}
+\newcommand{\pih}{P_h}
+\newcommand{\comp}{\mathcal K}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\meas}{\mathcal E}
+\begin{document}
+\color{ink}
+
+\newcommand{\U}{\mathcal U}
+\newcommand{\K}{\mathsf K}
+\newcommand{\Hess}{\mathsf H}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Rho}{\varrho}
+\newcommand{\ph}{\varphi}
+\newcommand{\Tflux}{\mathcal T}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\He}{\mathcal H}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Hh}{\mathsf H}
+\newcommand{\pa}{\partial}
+\newcommand{\grad}{\nabla}
+\newcommand{\KL}{d_{\rm P}}
+\newcommand{\me}{\mathrm e}
+\newcommand{\pbox}[1]{\boxed{\displaystyle #1}}
+
+\pg{01}{Does one arithmetic action fix the gravitational coupling?}{THE TEST IN ONE PAGE}
+A localized pulse should change the transverse area with the same Newton constant that governs attraction at large separation. Can a single action enforce that equality when the field measures a change of the calibrated, self-dual Dirac operator?
+
+\boxx[alert]{\warn{Result}A single action does not suffice. We construct a family with one real field, a common matter coupling, the same prime rates and the same vacuum force. Every member gives local focusing. Its strength depends on a measurable third derivative left free by these data. The result concerns the stated class of models.}
+
+\subh{A more specific target than the number $8\pi$}
+Keep the transverse heat measurement from the preceding study. Write $H_\ph(u)$ for the dimensionless transverse Hessian of the action at background $\ph$, at normalized height $u$. The symbol $\one$ denotes a uniform shift of the geometric Dirac levels by one primitive unit. In the normalization of this study the missing test is
+\[
+   \boxed{\left.\frac{\dd}{\dd s} H_{s\one}(u)\right|_{s=0}
+                        =-8H_0(u).}
+\]
+The left side measures how the transport energy of a weak probe changes when a second, uniform perturbation is applied. It can be tested without measuring horizon entropy. Page \slink{11}{11} proves when this identity is equivalent to the desired local response.
+
+\subh{What the calculation actually predicts}
+If the measured number in place of eight is $\beta$, the scalar comparison gives
+\[
+  \GF=\frac{g^2}{\la^2},\qquad
+  \lambda=\pi\beta g^2,\qquad
+  \frac{\GA}{\GF}=\frac{\beta}{8}.
+\]
+We fix the matter vertex and use the derivative of the modular energy as a null source. Even granting that source convention, $\beta$ varies. The eight symmetry copies do not fix it. With exact locality we can derive the form of the height cost, yet its slope still remains free (p.~\slink{13}{13}).
+
+{\small\color{teal}\slink{02}{The Dirac change and prime transport, pp.~2--3}\quad$\cdot$\quad
+\slink{04}{The variational construction, pp.~4--6}\\
+\slink{07}{The force and pulse experiments, pp.~7--10}\quad$\cdot$\quad
+\slink{11}{Rigidity and physical interpretation, pp.~11--15}\\
+\slink{16}{Sources and numerical checks, p.~16}}
+
+\pg{02}{Vary a level of the actual Dirac operator}{WHAT THE MICROSCOPIC GEOMETRY PERMITS}
+Use units $c=\hbar=k_{\rm B}=1$. Fix $\Dir$ of \Fnd{diagonal}{6}. On the unrotated geometric copy the positive rational label $q$ reduces the operator. One spin component at $i=1$, $w=(1,0)$ reads
+\[
+    1+\lceil\log_2 H(q)\rceil+2^{-12}T_{\mathbb A},\qquad
+    H(a/b)=\max(a,b)
+\]
+in lowest terms. The resolution $T_{\mathbb A}$ acts on the physical ad\`ele. See \Fnd{variation}{41}, pp.~2--4. We normalize a real field $\ph$ as an additive change of this reading, in the unit in which the primitive index crossing costs one.
+
+\subh{An admissible family of variations}
+For height cutoff $L$, put $z_q=(a,b)$, $u_q=H(q)/L$. On the unrotated geometric sum add the scalar multiplier
+\[
+        V_L(q)=\one_{\{1<q,\ H(q)\le L\}}\ph(u_q,z_q) I .
+\]
+Use real continuous height and cylinder tests with $\|\ph\|_\infty<1/4$. In each other geometric copy use $(-1)^c J^\ell R^c V_L R^{-c}J^{-\ell}$ for the four Fourier powers and two reflection powers of the original construction. Leave the index summand unchanged. Here $J$ and $R$ act before copy permutation. The number of varied rational labels is finite at fixed $L$. We take the counting limit first on fixed test profiles. The action below is an effective model for these changes. Deriving it from a microscopic action remains open.
+
+\tagline{Checks}The bounded perturbation preserves the domain and local compactness. The copy rule preserves stabilized Fourier self-duality and odd real reflection. The geometric levels stay above $1/2$ in magnitude, so the gap, primitive crossing and index phase survive. All added terms are slot scalars and commute with position. The position cones and the lower bound from compression to one slot in Foundations 6, p.~12, are unchanged. Thus the original expectation-state metric stays fixed. Dilation commutators change by at most $2\|\ph\|_\infty$.
+
+\boxx{\tagline{Distinction}These are genuine changes of the calibrated family with the vacuum fixed at $\ph=0$. The proposed transverse area will be a measurement of the action's response to these changes. It remains to identify such a response with a physical metric. The original point metric alone has zero variation here.}
+
+\tagline{Why include the marked arrows?}A linear trace of a spectral function of this slot-diagonal operator splits by slot whenever defined, also with a fixed trace-class weight. Its mixed derivative on disjoint slot variations vanishes. The transport on p.~3 has nonzero mixed terms. It requires more than this trace ansatz.
+
+\pg{03}{The fixed arithmetic inputs}{WHAT IS KEPT FROM THE PREVIOUS CALCULATION}
+Let $X=\prod_p(\Z_p^2\setminus p\Z_p^2)$ with Haar probability conditioned on primitivity, denoted by $\nu$. Write $\av f=\int_X f\dd\nu$. At $q=a/b>1$ the normalized height is $u=a/L$ and $k=\log(q)/(2\pi)$. In the weighted primitive-pair limit of \Fnd{emergence}{38} and the preceding study, the three measurements have joint measure on compact $k$ intervals
+\[
+       \dd k\dd\nu(z)\,2u\dd u,\qquad 0<u\le1 .
+\]
+Indeed the triangle coordinates $(a/L,b/L)=(u,ue^{-2\pi k})$ have Jacobian $2\pi u e^{-2\pi k}$, canceled in part by the weight $q/(2\pi)$. The primitive density and its residue refinements give the normalized factors. Fixed test profiles on $X$ lift to $Jf(u,z)=f(z)$, with $J$ now denoting this embedding. Set $\comp=L^2(2u\dd u\dd\nu)$.
+
+\subh{The measured prime moves}
+On primitive pairs $z=(x,y)$ the marked shift $q\mapsto pq$ gives
+\[
+ T_p(x,y)=
+  \begin{cases}
+    (px,y),&p\nmid y,\\
+    (x,y/p),&p\mid y .
+  \end{cases}
+\]
+The energy form of the previous scalar comparison is
+\[
+ \ip{f,Bf}=\sum_{p,\,\sigma=\pm1}\alpha_p\int_X
+      |f(T_p^\sigma z)-f(z)|^2\dd\nu(z).
+\]
+Here $\alpha_p$ is the measured source probability of \Fnd{marking}{40}, p.~11. Its exponential decay and the composition norm $\sqrt p$ imply norm convergence. The common invariant functions are constants by the ergodicity proof in the previous study. In particular $B\ge0$, $B\one=0$ and $\ker B=\C\one$. There is no positive spectral gap above this mode.
+
+\boxx[alert]{\warn{Assumptions carried forward}The original shift changes $k$ and $u$ too. Using its extracted residue map at fixed height, treating $\la u$ as a transverse mass, and introducing a longitudinal spacetime $(t,x)$ are choices of the comparison model. We grant them to give the matching proposal a direct test. Here $\la>0$ has units of inverse length.}
+
+The vacuum transverse operator in physical units is $\la^2 H_0(u)$ with $H_0(u)=B+u^2I$. We will hold it fixed across all the proposed actions.
+
+\pg{04}{Can the previous operator be a Hessian?}{A NECESSARY SYMMETRY TEST}
+An operator may be positive and yield the right local area while failing to be the second variation of a single scalar potential. For a $C^3$ functional with Hessian $H_\ph$, the trilinear form
+\[
+        (f,g,k)\longmapsto\ip{k,H'_0[f]g}
+\]
+is symmetric in all three entries. Here and below the prime on $H$ means a background derivative. We work on bounded real tests and use their $L^2$ pairing. We apply this test at each height for actions local in $u$.
+
+\subh{The earlier weighted-conjugation prescription}
+Let $\M_f$ denote multiplication by $f$ on $X$. Take a positive local profile $h$ with $h(0)=1$ and $h'_0[f]=\beta f$. The earlier local area model uses
+\[
+        \widetilde H_\ph(u)=\M_{1/h} B \M_{1/h}+u^2\M_{1/h} .
+\]
+Its first derivative is
+\[
+   \widetilde H'_0[f]=-\beta\big(\M_f B+B\M_f+u^2\M_f\big).
+\]
+Since $B\one=0$, exchanging a uniform variation with an arbitrary $f$ gives
+\[
+ \boxed{\ip{f,\widetilde H'_0[f]\one-\widetilde H'_0[\one]f}
+            =\beta\ip{f,Bf}.}                                     \tag{1}
+\]
+Thus any nonzero $\beta$ contradicts the Hessian requirement for nonconstant $f$. Adjusting only the local radial term cannot repair the defect. This leaves the previous spectral calculation intact as a comparison of prescribed operators.
+
+\subh{A finite arithmetic witness}
+For $n_p=v_p(x_p)-v_p(y_p)$, the probabilities are $w_k=(p-1)p^{-|k|}/(p+1)$. The prime step increments $n_p$. For $f=\one_{\{n_p>0\}}$ only the edge from zero to one contributes, so $\ip{f,Bf}=\alpha_p(w_0+w_1)=\alpha_p(p-1)/p$. At two the defect is $0.1421817534\,\beta$. At three it is $0.0500355003\,\beta$.
+
+\boxx{\tagline{What this excludes}The test fixes a flat field coordinate given by the measured level shift, a single scalar potential and its ordinary Hessian. Auxiliary fields, a field-dependent kinetic metric or a different measurement of fluctuations change this question.}
+
+\pg{05}{A convex potential for the same field}{AN INTEGRABLE REPLACEMENT}
+Use the relative entropy of two Poisson intensities,
+\[
+       \KL(a,b)=a\log(a/b)-a+b,\qquad a,b>0 .
+\]
+It is jointly convex and homogeneous of degree one. We use it as a scalar variational cost. This choice is separate from the modular relative entropy of a quantum state. In particular we assume no Poisson law for black-hole microstates.
+
+\subh{One cost for both transport and height}
+For $\beta>0$ let $h=1+\beta\ph>0$ pointwise, with $\ph$ in a small ball about zero. Here $h$ is an intensity relative to its vacuum value. It need not integrate to one. Define
+\[
+ \begin{aligned}
+  \U_{\beta,u}(\ph)=\frac1{\beta^2}\int_X\bigg[
+   \sum_{p,\sigma}\alpha_p\,\KL\big(h(T_p^\sigma z),h(z)\big)
+                     +u^2\KL(h(z),1)\bigg]\dd\nu(z).
+ \end{aligned}\tag{2}
+\]
+The two signs give inversion symmetry at the residue level. On any bounded positive range away from zero the costs and their first three derivatives converge uniformly on bounded tests. The derivatives defining the $L^2$ Hessian are bounded there by the rate sum on p.~3. The prefactor in (2) fixes the quadratic cost independently of the intensity slope.
+
+\tagline{Second variation}The scalar second differential is $a(\delta a/a-\delta b/b)^2$. At a background independent of $u$, write the dimensionless Hessian as
+\[
+ H_\ph(u)=K_h+u^2\M_{1/h},\qquad
+ \ip{f,K_h f}=\sum_{p,\sigma}\alpha_p\int_X
+  h(T_p^\sigma z)
+  \left|\frac{f(T_p^\sigma z)}{h(T_p^\sigma z)}-\frac{f(z)}{h(z)}\right|^2\dd\nu .
+\]
+The edge weight $h(T_p^\sigma z)$ is precisely the term missing in (1). The kernel consists of multiples of $h$, since $f/h$ must be invariant under every move. At the vacuum $\U'_{\beta,u}(0)=0$ and $H_0(u)=B+u^2I$ for every $\beta$.
+
+\boxx{\tagline{A measurable distinction}For a uniform shift $s$, both terms of the Hessian acquire the factor $(1+\beta s)^{-1}$. Hence $H'_0[\one]=-\beta H_0$. Changing $\beta$ changes the response of a probe in a fixed Dirac coordinate. Rescaling the field would also change its independently fixed coupling to matter.}
+
+\pg{06}{Read the area from the second variation}{THE LOW-MASS MEASUREMENT}
+The intensity in (2) can be compared with area without equating them in advance. Freeze a small height-independent background $\ph(z)$ at the section of interest. Apply the preceding heat measurement to the resulting transverse Hessian. For an arithmetic cell $E$ and heat parameter $\tau$ define
+\[
+ Q_\tau=J^*e^{-\tau\la^2H_\ph}J,\qquad
+ \Ae_\ph(E)=\lim_{\tau\to\infty}\tau\ip{\one_E,Q_\tau\one}.
+\]
+The exponential acts separately at each $u$. The heat parameter has dimensions of length squared. This measurement uses a matrix element with fixed source profiles. It is distinct from modular time and from a heat trace of $\Dir$.
+
+\boxx{\tagline{Heat limit}Let $H_\ph(u)=K_\ph+u^2\M_v$, where $K_\ph\ge0$ has kernel $\C h$ for bounded positive $h$, and $v$ is bounded and bounded away from zero. Then
+\[
+ \lim_{\tau\to\infty}\tau Q_\tau f =
+        \frac{h\,\av{hf}}{\la^2\av{v h^2}} ,
+ \qquad
+ a_\ph:=\la^2\frac{\dd\Ae_\ph}{\dd\nu}
+       =\frac{h\,\av h}{\av{v h^2}} .                            \tag{3}
+\]
+The first limit is strong. It does not require a gap above the kernel.}
+
+\subh{Why the formula survives prime mixing}
+Change variables to $s=\tau\la^2 u^2$. The rescaled operator is
+\[
+       \tau Q_\tau=\frac{1}{\la^2}\int_0^{\tau\la^2}
+        \exp(-\tau\la^2 K_\ph-s\M_v)\dd s .
+\]
+For fixed $s$, expand the exponential by bounded perturbation in $-s\M_v$. In an order-$n$ term the $n+1$ heat intervals have positive lengths almost everywhere in the integration simplex. Their operators converge strongly to the projection $P_h$ onto $h$. The term is bounded in norm by $(s\|v\|_\infty)^n/n!$. Summing gives the strong limit $e^{-s\av{v h^2}/\av{h^2}}P_h$. The original integrand is bounded by $e^{-s\inf v}$, so dominated convergence gives (3).
+
+\tagline{For the action (2)}The kernel vector is $h$ and $v=1/h$, so the independent readout gives $a_\ph=h=1+\beta\ph$ exactly. This candidate has dimensions of area after division by $\la^2$. Its physical identification as a horizon area remains open.
+
+\pg{07}{One action, one source vertex}{THE STATIC EXPERIMENT}
+Use a real dimensionless field $\ph(t,x;u,z)$, with $x$ now denoting longitudinal position. Let $\rho(t,x;z)$ be an external source and $g>0$. Use the following single Lorentzian action for both measurements,
+\[
+ \begin{aligned}
+ \calS_\beta[\ph;\rho]=\int\dd t\dd x\,\bigg\{&
+ \frac{\|\partial_t\ph\|^2_{\comp}-\|\partial_x\ph\|^2_{\comp}}{2g^2}\\
+ &-\frac{\la^2}{g^2}\int_0^1\U_{\beta,u}(\ph(u))\,2u\dd u
+                 -\ip{J\rho,\ph}_{\comp}\bigg\}.
+ \end{aligned}\tag{4}
+\]
+Varying compactly supported fields gives
+\[
+  (\partial_t^2-\partial_x^2)\ph+\la^2\grad\U_{\beta,u}(\ph)
+                   =-g^2J\rho .
+\]
+The gradient is with respect to $L^2(X,\nu)$. The kinetic normalization, the physical meaning of $x,t$, and the assignment of a source to a matter experiment are choices. We fix them before comparing $\beta$.
+
+\subh{What a distant static probe measures}
+Put $\rho=M_1 f_1\delta(x)+M_2 f_2\delta(x-R)$, with $\av{f_i}=1$. The leading interaction is the mixed quadratic term of the minimized static energy at zero source. Completing the square gives
+\[
+     V^{(2)}(R)=-g^2M_1M_2\ip{f_1,G_R f_2},\qquad
+     G_R=\frac{e^{-\la R\sqrt B}-e^{-\la R\sqrt{I+B}}}{\la^2 R}.
+\]
+Indeed for spectral value $b$ of $B$ the line Green kernel is $e^{-Rm}/(2m)$, $m=\la\sqrt{b+u^2}$. The integral with $2u\dd u$ gives the stated difference. One may insert a positive mass regulator, calculate the quadratic coefficient, then remove it in these finite source forms. No uniform nonlinear solution at finite point-source strength is assumed.
+
+\boxx{\tagline{Far coupling}The first exponential tends strongly to the projection onto constants and the second tends to zero. Thus for every fixed pair of normalized profiles,
+\[
+         V^{(2)}(R)\sim-\frac{\GF M_1M_2}{R},
+               \qquad \GF=\frac{g^2}{\la^2}.
+\]
+All values of $\beta$ have the same vacuum force, even before taking $R$ large.}
+
+\pg{08}{How the modular pulse drives the field}{THE NULL EXPERIMENT}
+Take null coordinates $v=t+x$, $r=t-x$. Let $\Tflux(v,z)$ be a bounded nonnegative compactly supported flux per unit $\nu$, with finite residue dependence. Write
+\[
+     j_v(z)=\int_v^\infty(w-v)\Tflux(w,z)\dd w,\qquad
+     s(v,z)=-\pa_v(2\pi j_v)=2\pi\int_v^\infty\Tflux(w,z)\dd w .
+\]
+The previous modular calculation gives the factor $2\pi$ for weighted energy. For a coherent pulse this is also the relative entropy density integrated over the residues. Use mean energy for mixtures, for which relative entropy alone may miss the leading term.
+
+\boxx[alert]{\warn{Source prescription}We grant that the derivative of this modular cost drives the field on the null sheet. With flux amplitude $\eps$, take $\rho=2\eps\,s(v,z)\delta(r)$. Since $\dd t\dd x=\dd v\dd r/2$, the matter term of (4) becomes $-\eps\int\ip{Js,\ph(v,0)}\dd v$ for smooth fields. Arithmetic modular theory fixes the energy normalization. It does not prescribe the coupling to a sheet.}
+
+\subh{The factor of two in the response}
+Impose future stationarity with zero data on the far side of the sheet and after the pulse. This horizon test uses final conditions. It makes no claim about retarded signaling. The operator $\pa_t^2-\pa_x^2=4\pa_v\pa_r$. Integrating the equation through the sheet, with $\ph(v,0^+)=0$, gives the one-sided value
+\[
+    4\pa_v\ph(v,0^-)=2g^2\eps Js(v),\qquad
+    \boxed{\ph(a,0^-)=-\pi g^2\eps J j_a .}                        \tag{5}
+\]
+The sign follows by integrating backwards from the unperturbed future. The solution at the sheet is independent of height. Page 9 justifies this limit using bounded sources of shrinking width, avoiding products of distributions.
+
+\tagline{Local deficit}Insert the resulting background at a constant cut $a$ in the frozen measurement (3). For every cell $E$,
+\[
+       \Ae_0(E)-\Ae_\ph(E)=
+          \frac{\pi\beta g^2}{\la^2}\eps\int_E j_a\dd\nu .
+\]
+This also gives zero change on cells outside the pulse. The calculation freezes the transverse Hessian at the cut. It does not identify this measurement with the area of a global event horizon.
+
+\pg{09}{A finite-width test of the pulse}{CONTROL OF THE LIMIT IN THE NONLINEAR EQUATION}
+On a finite cut interval $a\le v\le V$ ending after the pulse, place the source in $0\le r\le\eta$ with density $2\eps s/\eta$. Put zero data at $r=\eta$ and $v=V$. The integral equation inside the strip is
+\[
+\begin{aligned}
+ \ph(v,r)={}&-\frac{g^2\eps}2 (1-r/\eta)J\int_v^V s(w)\dd w\\
+ &-\frac{\la^2}4\int_v^V\int_r^\eta
+             \grad\U_{\beta,u}(\ph(w,r'))\dd r'\dd w.
+\end{aligned}
+\]
+One may cut off the earlier source below $a$ without affecting this rectangle. At $r=0$ the first term is precisely (5).
+
+\tagline{Uniform estimate}On a sufficiently small field ball the gradient is bounded and Lipschitz in the supremum norm, uniformly in height. Each composition has norm one there, and the adjoint cost on bounded functions is at most $p$ from the Jacobian. The derivatives of $\KL$ are bounded on the allowed positive intensity range. Thus $\sum_p(1+p)\alpha_p<\infty$ suffices. For small $\eps$ the first term lies inside the ball. The second has Lipschitz constant at most $\la^2(V-a)\eta\,\mathrm{Lip}(\grad\U)/4$. For small $\eta$ this gives a contraction into the ball and an $O(\eta)$ error in (5). We take the strip limit before freezing the heat experiment.
+
+\begin{center}\includegraphics[width=.98\linewidth]{strip.pdf}\end{center}
+{\small The computation uses $\Tflux=2f$ for $0<v<1$ with $f=3\one_{\{2\mid x\}}$ on the numerator residue. Here $\la=1$, $g=1/4$, $\eps=0.02$, $\beta=8$, $u=0.6$. We solve the nonlinear integral equation in the two-adic valuation coordinate.}
+
+\tagline{Result}Reducing $\eta$ from $1/2$ to $1/128$ lowers the maximum error at the initial cut from $2.99\times10^{-4}$ to $4.76\times10^{-6}$. The largest change from doubling the mesh resolution is below $9\times10^{-8}$. The proof covers all heights and the full prime system.
+
+\pg{10}{The two measurements disagree in general}{WHAT REMAINS FREE}
+Use the linearized Einstein focusing benchmark $\Delta\Ae(E)=8\pi\GA\eps\int_E j_a\dd\nu$. In the notation of the previous study, $\lambda$ is the coefficient of $\eps j_a$ in the dimensionless area deficit. Equations (3)--(5) give
+\[
+    \lambda=\pi\beta g^2,\qquad
+    \GA=\frac{\beta g^2}{8\la^2},\qquad
+    \GF=\frac{g^2}{\la^2}.
+\]
+Fix the action's kinetic convention, matter vertex, prime rates, vacuum operator, heat readout and source protocol. The action with $\beta=1$ uses the primitive crossing as its intensity unit. The action with $\beta=2$ uses the half-gap from zero to the first positive index level. Both are admissible, and both fail the equality.
+
+\begin{center}\includegraphics[width=.98\linewidth]{couplings.pdf}\end{center}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$\beta$ & $\GF$ & $\GA$ & Computed ratio & Limiting ratio\\
+\midrule
+1 & 0.0625 & 0.0078125 & 0.125003 & $1/8$\\
+2 & 0.0625 & 0.0156250 & 0.250006 & $1/4$\\
+4 & 0.0625 & 0.0312500 & 0.500013 & $1/2$\\
+8 & 0.0625 & 0.0625000 & 1.000024 & $1$\\
+16 & 0.0625 & 0.1250000 & 2.000045 & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The couplings are analytic at $\la=1$, $g=1/4$. The numerical ratio uses the heat area on the excited cell at $\tau=10^5$ and the static interaction between disjoint cells at $R=64$. Both are computed from the Hessian. There is no fit to a gravitational constant.}
+
+\boxx[alert]{\warn{Status of the factor eight}Within (4) equality requires $\beta=8$. Multiplying the sheet source by a further constant $b$ would instead require $b\beta=8$. The exact number refers to the level, kinetic and source normalizations fixed here.}
+
+\pg{11}{A test using one uniform perturbation}{A NECESSARY AND SUFFICIENT CUBIC IDENTITY}
+Keep (4), its source and the heat rule. Replace (2) by any $C^3$ potential with
+\[
+  H_\ph(u)=K_\ph+u^2\M_{v_\ph},\qquad K_0=B,\quad v_0=1 .
+\]
+Assume the hypotheses of (3) near zero, differentiability of the operator data and of the positive area density $a_\ph$, and a fixed field coordinate. Use continuous real tests on $X$ with the supremum norm and bounded $L^2$ Hessians. Smooth variation of the kernel vector needs proof in the absence of a spectral gap.
+
+\boxx{\tagline{Theorem}A local first variation $a'_0[f]=\beta f$ for every test is equivalent to
+\[
+       H'_0[\one](u)=-\beta H_0(u)\quad\text{at all heights}.         \tag{6}
+\]
+Equivalently, $\U'''_{0,u}[\one,f,k]=-\beta\U''_{0,u}[f,k]$, with subscript zero here denoting evaluation at the vacuum.}
+
+\subh{Proof in both directions}
+Formula (3) gives $K_\ph a_\ph=0$ and $\av{v_\ph a_\ph^2}=\av{a_\ph}$. At zero, $a_0=1$, hence
+\[
+      K'_0[f]\one=-B a'_0[f],\qquad
+      \av{v'_0[f]}=-\av{a'_0[f]}.
+\]
+By symmetry of third derivatives, $H'_0[f]\one=H'_0[\one]f$. Separating the constant and $u^2$ terms yields $K'_0[\one]f=-B a'_0[f]$ and $v'_0[f]=f v'_0[\one]$.
+
+If $a'_0[f]=\beta f$, the mean equation now forces $v'_0[\one]=-\beta$ almost everywhere by testing all cylinders. The operator equation gives $K'_0[\one]=-\beta B$. Conversely, (6) implies $B(a'_0[f]-\beta f)=0$, so the difference is constant. The mean equation makes that constant zero. \hfill$\square$
+
+In (5) any nonnegative cylinder direction is available up to sign and amplitude by varying the flux. By linearity and density this tests all continuous directions. With the source fixed as on p.~8, (6) at $\beta=8$ is therefore necessary and sufficient for local linearized matching. For the coherent experiment on the full section,
+\[
+     \frac{\Ae_0(X)-\Ae_\ph(X)}{4\GF}
+       =\frac{\beta}{8}\,\underbrace{2\pi\eps\,\av{j_a}}_{\text{modular energy change}}
+         +o(\eps).
+\]
+This comparison of variations leaves the absolute entropy undetermined.
+
+\subh{How to try to falsify matching}
+For every $u$ and probe $f$ of positive energy the negative logarithmic derivative of $\ip{f,H_{s\one}(u) f}$ at $s=0$ must equal eight. One failure rejects matching under these hypotheses. A finite list of successes cannot verify all modes.
+
+\pg{12}{Can the eight copies supply the eight?}{AN EXACT LOCALITY RESTRICTION}
+The calibrated construction contains four Fourier powers and two reflection powers. Counting them gives the right integer. Two distinct ways of bringing this count into the action can be tested.
+
+\subh{Sum or normalize the copies}
+The field on p.~2 is measured in the orientations of the unrotated copy, pulling the others back by symmetry. Each identical copy contributes the same second and third variations of a common potential. Taking a sum of eight copies multiplies both sides of (6) by eight. Taking a normalized trace divides them both by eight. With the far coupling fixed, neither operation selects a value for their ratio. A signed sum that cancels the quadratic form would also lose the vacuum propagation.
+
+\subh{Multiply the local factors}
+Suppose that for all small, height-independent backgrounds the normalized area is a pointwise function $a_\ph(z)=F(\ph(z))$, with $F>0$, $F(0)=1$, and $F$ continuously differentiable. Under the hypotheses of p.~11 throughout the neighborhood,
+\[
+                  \boxed{F(s)=1+\beta s .}                          \tag{7}
+\]
+\tagline{Proof}Differentiate $K_\ph F(\ph)=0$ in direction $f$. The constant-in-height term of the Hessian has symmetric derivative, so
+\[
+           K_\ph \M_{F'(\ph)}f=-K'_\ph[F(\ph)]f .
+\]
+The right side is a self-adjoint operator on $f$. The two bounded self-adjoint factors on the left must therefore commute. Hence multiplication by $F'(\ph)$ preserves the one-dimensional kernel spanned by $F(\ph)$. Positivity implies $F'(\ph)$ is constant almost everywhere. Choose $\ph$ taking any two small values on a cylinder and its complement. Their derivatives coincide, which proves (7). \hfill$\square$
+
+In particular the product $(1+s)^8$ has slope eight but is incompatible with this exact local law. More generally, imposing $F(s+t)=F(s)F(t)$ on additive level shifts would force $\beta=0$ in (7). This multiplicativity is an extra hypothesis, distinct from the ATG comparison of tensors.
+
+\boxx{\tagline{Scope}The result uses an ordinary Hessian in the measured level coordinate and a simple positive kernel. Nonlinear field coordinates with a different kinetic metric, multiple polarizations or a different area observable may change the conclusion.}
+
+\pg{13}{How much of the action can we derive?}{CLASSIFICATION UNDER EXACT LOCALITY}
+Exact locality has a stronger consequence than (7). For $\beta\ne0$ write $h=\one+\beta\ph$. Retain the regularity and kernel assumptions on pp.~11--12. Remove the value and linear term of each potential at the vacuum. Then
+\[
+ \boxed{\U_u(\ph)=\frac{1}{\beta^2}\left\{
+        C(h)+u^2\int_X\KL(h(z),1)\dd\nu(z)\right\}.}
+\]
+Here $C''(\one)=B$ and $C(th)=tC(h)$ for nearby positive rescalings. Thus locality fixes the height cost to the Poisson form used on p.~5. It also fixes the degree of homogeneity of the transport cost.
+
+\subh{Recover the height cost}
+At every small background, the symmetry argument of p.~11 gives
+$v'_\ph[f]=f\,v'_\ph[\one]$. If two fields agree on a cell, interpolate along the line joining them. The derivative of $v$ vanishes there, so their $v$ values agree on that cell. Take $\ph=s\one_E$ for an arbitrary cylinder $E$. On $E$ this gives $v_{s\one}$, and off $E$ it gives one. The mean identity on p.~11 reduces to
+\[
+       \int_E \big[v_{s\one}(1+\beta s)^2-(1+\beta s)\big]\dd\nu=0 .
+\]
+All cylinders are available, so $v_{s\one}=1/(1+\beta s)$. Pasting on finite partitions and taking uniform limits gives $v_\ph=1/h$. Integrating twice in the level coordinate gives exactly the displayed height term.
+
+\subh{Recover the scaling of transport}
+Subtract this term. The remaining Hessian $K_\ph$ is independent of $u$, so the remaining normalized potential is common to all heights. Write it as $\beta^{-2} C(h)$. Since $K_\ph h=0$, the derivative of $C'(h)[h]-C(h)$ vanishes in every direction. Its value at $\one$ is zero. Euler's identity gives the stated homogeneity and
+\[
+                   H_{s\one}(u)=H_0(u)/(1+\beta s) .
+\]
+Conversely, such a cost with positive semidefinite transport Hessian and simple kernel gives $a_\ph=h$ by (3). For instance, replacing each edge divergence in (2) by $2(\sqrt a-\sqrt b)^2$ changes the weight $a$ in the edge second differential to $\sqrt{ab}$. The kernel and vacuum Hessian are unchanged.
+
+\boxx{\tagline{What is free}For either edge cost, every positive slope is allowed on a sufficiently small neighborhood. The resulting actions predict different uniform responses even with identical quadratic energy at zero.}
+
+\pg{14}{A stronger test on perturbed backgrounds}{CAN A LOCAL SOURCE ADJUSTMENT SAVE UNIVERSALITY?}
+The comparison so far measures both responses at the vacuum. Ask in addition for the same force between equally normalized test sources on every nearby, frozen background. Hold the background externally fixed, subtract its linear term and measure the response to two new infinitesimal sources. This is a test of the frozen Hessian.
+
+\subh{The two source factors}
+For $h=1+\beta\ph$ and $N=\nu(h)$, (3) gives the large-distance Green coefficient
+\[
+     \lim_{R\to\infty}R\ip{Jf,
+      \frac{e^{-R\la\sqrt{H_\ph}}}{2\la\sqrt{H_\ph}}Jk}
+             =\frac{\nu(h f)\nu(h k)}{\la^2 N} .                    \tag{8}
+\]
+To see this, use the heat representation of the line kernel and substitute $s=R^2/(4\tau)$. The scaled form averages $\tau Q_\tau$ against $e^{-s}\dd s/\sqrt{\pi s}$, a probability measure. The norm bound on p.~6 gives dominated convergence.
+
+Replace the field at the matter vertex by a local function $Y(\ph)$ with $Y(0)=0$, $Y'(0)=1$. Each source factor in (8) then gains $Y'(\ph)$. For the coefficient to stay $1/\la^2$ for every fixed pair of unit profiles one must have
+\[
+                   h(z)Y'(\ph(z))=\sqrt N .
+\]
+The positive sign is fixed by continuity. This is impossible for a universal pointwise $Y$ if $\beta\ne0$. One can change $N$ while leaving a test cell untouched. Even the unique correction on constant backgrounds, $Y'=h^{-1/2}$, fails for nonuniform ones.
+
+\subh{What it would cost to evade the obstruction}
+A global normalization can compensate. At each height take
+\[
+  Y(\ph)=\frac{2(\sqrt N-1)}{\beta}\one+
+                     \frac1\beta\left(\frac hN-\one\right).
+\]
+Here $DY_0=I$. Along variation $h$, the ratio $h/N$ is stationary and $DY_\ph[h]=\sqrt N\,\one$. The actual source for $f$ becomes $DY_\ph^* f$, giving the required constant in (8). This works for every $\beta>0$. It uses a mean over all residues and leaves the first-order vacuum pulse response unchanged.
+
+\boxx[alert]{\warn{Implication}In this family exact universality on changing backgrounds conflicts with pointwise source normalization. Allowing a nonlocal adjustment can restore the force test while leaving the coefficient in (6) undetermined.}
+
+\pg{15}{Where general relativity gets the factor}{A CONDITIONAL FOUR-DIMENSIONAL BENCHMARK}
+There is a useful way to recover the coefficient without using black-hole entropy. It requires physical structure that has yet to be derived in the arithmetic construction.
+
+\subh{Test a conserved symmetric tensor source}
+Suppose a four-dimensional weak metric perturbation $\gamma_{\mu\nu}$ on Minkowski space with signature $(-,+,+,+)$ has the response, in a fixed gauge,
+\[
+ -\Box\gamma_{\mu\nu}
+ =2\kappa\left(T_{\mu\nu}-b\eta_{\mu\nu}T\right),\qquad
+ T=\eta^{\mu\nu}T_{\mu\nu},\qquad \partial^\mu T_{\mu\nu}=0 .
+\]
+Here $\kappa$ is an unknown strength and $b$ an independent trace coefficient until a field equation fixes it. This ansatz is a benchmark for the residue of the massless propagator. The scalar force measurement leaves this tensor structure open.
+
+\tagline{Static mass}For $T_{00}=M\delta^3(\mathbf x)$ and negligible spatial stresses, $T=-T_{00}$. Since $-\nabla^2(1/(4\pi R))=\delta^3$, the coefficient in $\gamma_{00}=2\GF M/R$ is $\GF=\kappa(1-b)/(4\pi)$.
+
+\tagline{Null pulse}For conserved traceless radiation and no added homogeneous field, the trace and divergence of $\gamma$ vanish. Linearized Ricci curvature then gives $R_{vv}=-\Box\gamma_{vv}/2=\kappa T_{vv}$. Integrating linearized Raychaudhuri about a nonexpanding, shear-free horizon with final stationarity gives $\GA=\kappa/(8\pi)$. Consequently
+\[
+            \frac{\GA}{\GF}=\frac{1}{2(1-b)} .
+\]
+
+\subh{What fixes the trace coefficient?}
+With the linearized Einstein kinetic operator, harmonic gauge imposes
+$\partial^\mu(\gamma_{\mu\nu}-\eta_{\mu\nu}\gamma/2)=0$. The trace-reversed equation has source $2\kappa T_{\mu\nu}$ for $-\Box$. In four dimensions inverting trace reversal gives $b=1/2$. Equivalently, imposing that gauge on the displayed response for arbitrary sources with nonconstant trace requires $\partial_\nu[(b-1/2)T]=0$. Thus $\kappa=8\pi\GF$ follows for any overall strength.
+
+\boxx{\tagline{Arithmetic target}Seek an independently normalized coupling to conserved stress and a symmetry identity fixing the tensor response, including its trace part. In the scalar variational test, the corresponding numerical demand is (6) with $\beta=8$. The scalar calculation does not supply the tensor identity, a three-dimensional spatial Green function, a global horizon or a state count.}
+
+\pg{16}{Sources and reproducibility}{RESEARCH RECORD}
+\subh{Starting data}
+The checkout is \href{https://github.com/johnjanik/Adelic_ATG/tree/8a1a38a3b4674dc0210cb537c2d02ca506607885}{Adelic\_ATG at \texttt{8a1a38a}}. The links below are pinned to that revision.
+
+\tagline{Dirac normalization}\Fnd{diagonal}{6}, pp.~9--13, fixes the Fourier and reflection copies, primitive crossing and geometric metric test. \Fnd{variation}{41}, pp.~2--6, gives reduction by positive rational slots, the measured arithmetic vectors and the selected spin component. The restriction to a scalar geometric shift is a working choice here.
+
+\tagline{Counting and arrows}\Fnd{emergence}{38}, pp.~5--7 and 17, and \Fnd{marking}{40}, pp.~3, 7 and 11, give the weighted primitive lattice limit, polar shift and measured rates. The rates used in (2) are
+\[
+ \alpha_p=\frac{\sum_{j\ge p}\log(1+1/j)/\operatorname{lcm}(1,\ldots,j)}
+                  {\sum_{j\ge1}\log(1+1/j)/\operatorname{lcm}(1,\ldots,j)} .
+\]
+The earlier standalone study \emph{Can the calibrated Dirac operator give a universal force?}, pp.~4--14, supplies the height variable, prime ergodicity and heat-area proposal. \emph{Does modular energy change the area?}, pp.~3--6 and 12--13, distinguishes weighted energy from relative entropy and states the focusing test. For the normalization of the null comparison see also \source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(6), and \source{gr-qc/9912119}{Wald}, Eqs.~(5), (9)--(10). The horizon boundary condition here uses a stationary future.
+
+\subh{Five finite tests}
+Run \texttt{python3 -B check\_action.py} with NumPy and SciPy. Add \texttt{-{}-plot} with ReportLab to rebuild the figures. The package contains the LaTeX source and all numerical outputs.
+
+\tagline{Derivatives}The code differentiates the cost, checks the gradient and Hessian, compares the orders of variation in (1), recovers $\beta$ from a uniform shift and tests both homogeneous costs on p.~13. In the prime-two and prime-three experiments the largest new symmetry defect was below $10^{-9}$.
+
+\tagline{Propagation and area}All calculations group the two extreme valuation tails with their exact probabilities and retain the edge weights at the boundaries. The five tables give the derivatives, vacuum force, nonlinear pulse, heat response and normalization on perturbed backgrounds. The last heat-time area errors are below $2\times10^{-6}$ in the tested cells. These computations check examples. The continuum conclusions rely on the analytic arguments.
+
+\end{document}

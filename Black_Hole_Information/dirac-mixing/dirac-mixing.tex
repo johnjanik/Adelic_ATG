@@ -1,0 +1,446 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the calibrated Dirac operator give a universal force?},
+pdfsubject={Arithmetic mixing, the height distribution and the local area response},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}DIRAC GEOMETRY\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Prime shifts, the force law and transverse area\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{8a1a38a}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8a1a38a3b4674dc0210cb537c2d02ca506607885/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ae}{\mathcal A}
+\newcommand{\GF}{G_{\rm far}}
+\newcommand{\GA}{G_{\rm area}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\Lambda}
+\newcommand{\Dir}{D_{\rm cal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\zer}{\mathbf 0}
+\newcommand{\pih}{P_h}
+\newcommand{\comp}{\mathcal K}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\meas}{\mathcal E}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can the calibrated Dirac operator give a universal force?}{THE RESULT AND ITS LIMITS}
+A black hole test for Adelic ATG asks for two independent predictions. A localized source should change the area of the affected horizon generators. The coupling in that response should agree with the strength of attraction measured far from the source.
+
+\boxx[alert]{\warn{Verdict}The calibrated operator preserves each rational-arrow label. Its direct propagation fails the force test. With marked prime shifts and one more variable already present in the counting experiment, we can construct a scalar model with an exact universal leading $1/R$ term. Its local area response still has an undetermined strength.}
+
+\subh{What the arithmetic supplies}
+\tagline{A radial variable}For reduced $q=a/b>1$ of height at most $L$, keep $u=a/L$. At fixed real log frequency and fixed primitive residues its limiting distribution is $2u\dd u$. This is exactly the radial power needed by a continuum of masses in a one-dimensional static Green function. The mass identification is a separate choice.
+
+\tagline{Mixing}Multiplication by a prime sometimes cancels a denominator digit. The induced residue maps connect arbitrarily fine levels. We prove that a function invariant under all of them is constant. A symmetric quadratic form built from these maps gives a common leading potential for all \emph{fixed} sources of total weight one. The convergence is not uniform over arithmetic resolutions.
+
+\subh{Where the gravitational argument stops}
+For the trial dynamics the same large-time heat coefficient controls the static tail and a candidate transverse area. In units $c_{\rm light}=\hbar=k_{\rm B}=1$, a simple family of local responses gives
+\[
+       \GF=\frac{g^2}{\la^2},\qquad
+       \GA=\frac{\lambda}{8\pi\la^2}.
+\]
+Here $\la$ is the trial mass scale, $g$ the source coupling and $\lambda$ the strength of the geometric response. Locality constrains \emph{how} the kinetic terms must change. It leaves $\lambda$ free even after $\la$ and $g$ are fixed.
+
+{\small\color{teal}\slink{02}{The direct test, pp.~2--3}\quad$\cdot$\quad
+\slink{04}{The arithmetic construction, pp.~4--7}\quad$\cdot$\quad
+\slink{08}{The force, pp.~8--10}\\
+\slink{11}{The area calculation and matching test, pp.~11--14}\quad$\cdot$\quad
+\slink{15}{Sources and reproducibility, p.~15}}
+
+\pg{02}{What can actually move a residue label?}{THE CALIBRATED OPERATOR}
+Take the signed self-dual operator $\Dir$ of \Fnd{diagonal}{6}, pp.~11--13. It acts on a sum of geometric and index representations. The unrotated first spin component at $i=1$ and translation label $(1,0)$ has
+\[
+  \Dir|_{q}=1+\ell(q)+2^{-12}T_{\mathbb A},\qquad
+  \ell(q)=\lceil\log_2 H(q)\rceil,\qquad H(a/b)=\max(a,b)
+\]
+for coprime $a,b>0$. Here $T_{\mathbb A}$ measures resolution of the \emph{physical ad\`ele}. The rational label $q$ is a different coordinate. The index levels have magnitudes $1/2+2^{-20}(\sqrt m-1)$ for $m=1,2,\ldots$. All geometric magnitudes exceed one.
+
+\subh{Exact separation in the arrow representation}
+Let $P_q$ select the positive rational slot, and $\zeta_q$ be the normalized corner arrow applied to the arithmetic state vector. As in \Fnd{variation}{41}, pp.~2--4, $\zeta_q\in P_q\HH$ and $P_q$ reduces the full signed operator. Indeed the geometric spin coupling translates the ad\`ele at fixed $q$. The Clifford flips, embeddings and resolution terms keep their seed rational. Fourier copies invert the splitting, and reflection preserves it. Consequently for any bounded spectral function $F$,
+\[
+ \boxed{\ip{\zeta_r,F(\Dir)\zeta_q}=0\quad (r\ne q).}                \tag{1}
+\]
+A commutator alone also respects the label shift. If $X$ sends $P_q\HH$ into $P_{rq}\HH$ for fixed $r$, then $[\Dir,X]$ has the same property wherever defined. Cross terms of such commutators applied to a single-slot reference vanish for distinct $r$. This includes the diagonal quadratic cost on marked arrows whenever the commutators exist.
+
+The same separation as in (1) holds for resolvents and any sequence of spectral rescalings. Disjoint residue supports have zero matrix element at every cutoff and hence in the marked limit. A diagonal multiplier can depend on fine digits and take a coarse function outside a coarse subspace. It cannot transfer a signal between disjoint supports. Even adjoining stabilized additive Fourier symmetry only joins $q$ and $1/q$. For instance it cannot join the odd--odd cell modulo two to its complement.
+
+\subh{A second obstruction from the gap}
+For the static test on p.~3, using $\Lop=\Dir^2$ gives $\|\G_R\|\le e^{-R/2}$ in calibrated units. Subtracting $1/4$ produces a zero eigenspace. The next positive squared mass is at least $(1/2+2^{-20}(\sqrt2-1))^2-1/4>0$. Retaining the zero mode prevents a decaying line solution for coupled sources. Removing it leaves exponential decay.
+
+\boxx{\tagline{Scope}The result concerns direct spectral propagation on the marked arrows. It does not address every operator constructed using multiplication, changes of representation or growing energy windows.}
+
+\pg{03}{A restriction on the original residue space}{WHY MIXING ALONE IS INSUFFICIENT}
+Write $X=\prod_p(\Z_p^2\setminus p\Z_p^2)$ with probability $\nu$ given by Haar measure conditioned on primitive pairs. A cylinder tests a finite modulus. Use real profiles and $\av f=\int_X f\dd\nu$. For a nonnegative self-adjoint transverse operator $\Lop$, test the static scalar equation $(-\partial_x^2+\Lop)\Phi=\mathrm{source}$ on a line. For $R>0$ its Green form is
+\[
+ \G_R(f,g)=\ip{f,\frac{e^{-R\sqrt{\Lop}}}{2\sqrt{\Lop}}g}
+ =\int_0^\infty \frac{e^{-R^2/(4t)}}{\sqrt{4\pi t}}\,
+                    \ip{f,e^{-t\Lop}g}\dd t .                       \tag{2}
+\]
+The first kernel follows from a unit derivative jump at the source. The second follows by integrating the line heat kernel at each mass. A coupled zero eigenvalue makes the positive form infinite. The test is the same scalar comparison as in the previous study.
+
+\subh{An impossibility theorem for regular positive propagation}
+Suppose $\Lop$ acts on $L^2(X,\nu)$ alone. Assume its heat operators preserve positivity, $e^{-s\Lop}\one$ is continuous for some $s>0$, and the Green form on $\one$ is finite. Then for any $C>0$ it is impossible that
+\[
+              R\G_R(f,g)\longrightarrow C\av f\av g                \tag{3}
+\]
+for every pair of cylinders. A positive universal limit on all unit-total nonnegative cylinder profiles would imply (3) by linearity.
+
+\tagline{Proof}By positivity, $|R\G_R(f,\one)|\le\|f\|_\infty R\G_R(\one,\one)$. Approximation by cylinders therefore extends the assumed limit to continuous $f$. Take $f=e^{-s\Lop}\one$. In the spectral variable $m=\sqrt{\Lop}$ the difference from using $\one$ has multiplier
+\[
+     0\le R(1-e^{-sm^2})\frac{e^{-Rm}}{2m}
+        \le \frac{s}{2}(Rm)e^{-Rm}.
+\]
+It tends to zero pointwise and is bounded uniformly. Hence $\ip{\one,e^{-s\Lop}\one}=1$. The unit vector $\one$ would be a zero mode, contradicting finiteness. \hfill$\square$
+
+\boxx{\tagline{Consequence}This goes beyond the earlier finite-resolution obstruction. The new model enlarges the measured space. Equation (3) will concern a specified family of sources inside it. Singular or sign-changing constructions may also evade the hypotheses.}
+
+\tagline{Another obstruction}Even without positivity, a transverse operator commuting spectrally with the unitary for a single prime bijection $T_p$ on p.~5 fails (3). For the unitary transporting amplitudes by the square root of the measure change, the image of $\one$ is $\sqrt p$ on $p\mid x$ and $1/\sqrt p$ elsewhere. Its mean is $2\sqrt p/(p+1)<1$. Commutation would keep the Green form on that vector equal to the form on $\one$ for every $R$, contradicting (3).
+
+\pg{04}{Keep the height inside the counting limit}{A VARIABLE AVAILABLE FROM THE EXISTING EXPERIMENT}
+In the geometric block on p.~2, choosing a common lowest-resolution vector gives $1+\ell(q)+2^{-12}$. With the marked multiplication of arrow labels, the integer height itself can be recovered from
+\[
+   \log_2 H(q)=\lim_{n\to\infty}\frac{\ell(q^n)}n .
+\]
+Indeed $H(q^n)=H(q)^n$ and the rounding error before division is less than one. This uses separate readings at the labels $q^n$. It is not a spectral function of the single reading at $q$. The rational marking also gives $H$ directly.
+
+\subh{Joint limiting law}
+Take $\mathcal Q_L=\{q=a/b:1\le b<a\le L,\ \gcd(a,b)=1\}$, $m_L=|\mathcal Q_L|$, and the weights of \Fnd{emergence}{38}, pp.~5--7. Retain the three records
+\[
+ k_q=\frac{\log q}{2\pi},\qquad z_q=(a,b)\in X,\qquad u_q=\frac{a}{L}.
+\]
+For a continuous compactly supported log-frequency test with continuous height dependence and finite cylinder dependence,
+\[
+ \boxed{\sum_{q\in\mathcal Q_L}\frac{q}{2\pi m_L} F(k_q,z_q,u_q)
+  \ \longrightarrow\ \int_0^\infty\!\int_X\!\int_0^1
+    F(k,z,u)\,2u\dd u\dd\nu(z)\dd k .}                               \tag{4}
+\]
+\tagline{Proof}The primitive lattice count gives $m_L\sim L^2/(2\zeta(2))$. For any fixed primitive residue modulo $d$, M\"obius inversion keeps only divisors prime to $d$, giving density $d^{-2}\prod_{p\nmid d}(1-p^{-2})$. The tail above divisor $N$ costs $O(\sum_{n>N} n^{-2})$ after scaling. Dividing by the primitive density gives $\nu$ on that cell. The two real coordinates $(a/L,b/L)=(u,ue^{-2\pi k})$ have Jacobian $2\pi u e^{-2\pi k}$. The triangle has area $1/2$ and the weight $q/(2\pi)$ cancels the exponential, giving (4). Bounded tests with null discontinuity sets follow as well.
+
+\boxx{\tagline{What the limit means}A bounded extra factor in the height test preserves the fluctuation estimates and the original modular frequency. The old tests are constant in $u$. The power $2u\dd u$ is arithmetic. Calling $\la u$ a transverse mass assumes a dispersion law. At any fixed $u>0$ the original heights go to infinity.}
+
+\tagline{Order of limits}We first take $L\to\infty$ for fixed tests, then the distance $R\to\infty$. At any fixed $L$, even the trial masses $\la H/L$ are bounded away from zero. Any positive mixing term added to their squares preserves this lower bound. Taking $R\to\infty$ first in such a finite model gives exponential suppression. No simultaneous limit in $L,R$ is assumed.
+
+\pg{05}{How a marked prime changes a digit}{TRANSPORT THAT IS ABSENT FROM SPECTRAL CALCULUS}
+The polar part of compressed multiplication by the marked prime is the shift $S_pe_q=e_{pq}$ on normalized arrow coefficients, by \Fnd{marking}{40}, p.~3. Reducing a fraction to lowest terms induces the homeomorphism
+\[
+ T_p(x,y)=\begin{cases}
+     (p x,y),&y_p\in\Z_p^\times,\\
+     (x,y/p),&y_p\in p\Z_p .
+     \end{cases}                                                     \tag{5}
+\]
+Products and divisions are in every coordinate. The second branch is integral since $p$ is a unit away from $p$. The inverse swaps the roles of numerator and denominator. The maps commute, as seen on the dense set of primitive positive integer pairs by rational multiplication. For density, every primitive cylinder contains such pairs by the counting argument on p.~4.
+
+\subh{What the Dirac height detects}
+For a positive-frequency label $q>1$, $H(pq)$ is $pH(q)$ on the first branch and $H(q)$ on the second. Thus $S_p^*\ell S_p-\ell$ detects which branch is taken. At two its value is exactly $1$ or $0$. The branch choice changes resolution. For $n\ge1$,
+\[
+          \one_{\{p^n\mid y\}}\circ T_p=\one_{\{p^{n+1}\mid y\}}.
+\]
+The same shift acts on the other two records. It adds $\delta_p=\log p/(2\pi)$ to $k$ and sends $u$ to $pu$ or $u$, with the cutoff discarding overshoots.
+
+\subh{Extracting the residue action}
+For old tests independent of $u$ put $(J_L f)_q=\sqrt{q/(2\pi m_L)}\, f(k_q,z_q)$ on $\mathcal Q_L$ and zero elsewhere. Substitution of the \emph{output} label $r=pq$ gives
+\[
+ \lim_{L\to\infty}\ip{J_L g,S_p J_L f}
+   =\frac1{\sqrt p}\int_{k>\delta_p}\!\int_X
+       \overline{g(k,z)}f(k-\delta_p,T_p^{-1}z)\dd\nu\dd k .
+\]
+Indeed every $r>p$ in the window has $H(r/p)\le H(r)$ and the input weight contributes $1/\sqrt p$ relative to the output. Then use (4).
+
+\boxx[alert]{\warn{Important choice}This identifies the composition map on residue profiles after removing the real shift and a scalar. Acting by this map at fixed $u,k$ is a new prescription. The original prime shift changes both records.}
+
+\pg{06}{A quadratic form mixing the resolutions}{AN EXPLICIT COMPARISON DYNAMICS}
+Let $C_p f=f\circ T_p$ on $L^2(X,\nu)$. The measure Jacobian on the two branches of (5) is $1/p$ and $p$, respectively. Only the local coordinate at $p$ changes Haar volume. Thus $\|C_p^{\pm1}\|=\sqrt p$. These composition maps preserve the constant function. Inserting a square root of a Jacobian instead gives the unitaries tested on p.~3.
+
+Use the measured positive source rates of \Fnd{marking}{40}, p.~11,
+\[
+ \alpha_p=\frac{1}{Z}\sum_{j\ge p}\frac{\log(1+1/j)}{\operatorname{lcm}(1,\ldots,j)},
+ \qquad Z=\sum_{j\ge1}\frac{\log(1+1/j)}{\operatorname{lcm}(1,\ldots,j)} .
+\]
+Consider the bounded symmetric form
+\[
+ \boxed{\ip{f,Bf}=\sum_p\alpha_p\left(
+   \|C_pf-f\|^2+\|C_p^{-1}f-f\|^2\right).}                          \tag{6}
+\]
+Exponential decay gives norm convergence since $\sum_p\alpha_p(1+\sqrt p)^2<\infty$. Any strictly positive rates satisfying that bound give the same kernel. The form is invariant under exchange of the two coordinates, the residue action of rational inversion. We make no assertion of full additive Fourier covariance for a new spacetime dynamics.
+
+\subh{The operator itself mixes levels}
+Define $n_p=v_p(x_p)-v_p(y_p)$, finite almost surely. Its distribution is
+\[
+       w_j=\frac{p-1}{p+1}p^{-|j|},\qquad j\in\Z .
+\]
+This follows by conditioning two independent geometric valuations on minimum zero. On functions of $n_p$, only $T_p$ contributes and acts by $j\mapsto j+1$. Each edge $(j,j+1)$ in (6) therefore has weight $\alpha_p(w_j+w_{j+1})$. For $f=\one_{\{p\mid y\}}$,
+\[
+       (Bf)(-1)=(1+p)\alpha_p,\qquad (Bf)(-2)=0 .
+\]
+These levels occur within the same modulus-$p$ cells. Thus even a single application of $B$ can require finer arithmetic information.
+
+\tagline{Positivity}Each term connects a point to its two neighbors with nonnegative jump rates. The adjoints use the same branches with locally constant Jacobians. The total rate is bounded by $2\sum_p(1+p)\alpha_p$. For a larger constant $b$, $bI-B$ is positivity preserving. Exponentiating shows that $e^{-tB}$ preserves positivity and fixes $\one$.
+
+\pg{07}{Only the constant mode survives}{ERGODICITY OF THE REDUCED PRIME ACTION}
+\tagline{Theorem}For (6), $\ker B=\C\one$. Thus $e^{-tB}$ and $e^{-t\sqrt B}$ both converge strongly as $t\to\infty$ to $P f=\av f\,\one$. There is no spectral gap above this mode.
+
+\subh{Why the unit digits also mix}
+Zero energy means $f\circ T_p=f$ almost surely for each $p$. Write
+\[
+  x_p=p^{n_p^+}a_p,\qquad y_p=p^{n_p^-}b_p,\qquad
+  n_p^\pm=\max(\pm n_p,0).
+\]
+The $n_p$ are independent with the laws on p.~6. The $a_p,b_p$ are independent Haar units, also independent of the valuations. Expand $f$ in the characters $\chi(a)\psi(b)$ of the two compact unit groups. Each character factors through a finite modulus. Let $F(n)$ be the coefficient of one such character.
+
+Except at finitely many primes dividing its modulus, $T_p$ shifts $n_p$ up by one. If $n_p\ge0$ it also multiplies the numerator units away from $p$ by $p$. If $n_p<0$ it divides the denominator units away from $p$ by $p$. Thus, for almost every choice of the other coordinates, invariance implies
+\[
+  F(n)=F(n\text{ with } n_p=0)\,
+           \underbrace{\chi(p)^{-n_p^+}\psi(p)^{-n_p^-}}_{\rho_p(n_p)} .
+\]
+Iterating over any finite set $S$ of these primes factors out $\prod_{p\in S}\rho_p$ times a function of the remaining coordinates of norm $\|F\|_2$.
+
+\tagline{Eliminating nontrivial characters}Suppose $\chi$ is nontrivial. Then $\sum_{\chi(p)\ne1}1/p=\infty$ away from the modulus. Indeed the periodic character has mean zero, so its Dirichlet series is bounded for real $s\downarrow1$ by summation by parts. Absolute convergence of the exceptional reciprocal sum would make its Euler product divided by $\zeta(s)$ tend to a nonzero limit, a contradiction.
+
+For such $p$, the masses at $0$ and $1$ and the finite range of the character give $1-|\E\rho_p|\ge c_\chi/p$ by expanding $1-|\E\rho_p|^2$. For nontrivial $\psi$ use $-1$. Pair $F$ with a valuation cylinder, and take $S$ outside its support. The factor $\prod_{p\in S}|\E\rho_p|$ tends to zero along an exhaustion. Thus $F=0$. The trivial coefficient is invariant under every finite coordinate change, hence constant by independence. This proves the kernel claim and the spectral theorem gives the limits.
+
+\tagline{No gap}A centered unit vector depending only on $n_p$ has energy at most $2\alpha_p(1+\sqrt p)^2$, tending to zero as $p$ grows. \hfill$\square$
+
+\pg{08}{A universal potential for fixed sources}{THE POSITIVE CONSTRUCTION}
+Retain the height record from (4) and use the transverse space and isometry
+\[
+    \comp=L^2([0,1],2u\dd u)\otimes L^2(X,\nu),\qquad (J f)(u,z)=f(z).
+\]
+The old preparations are exactly constant in $u$. For a mass scale $\la>0$ test the operator
+\[
+          \Lop_0=\la^2(u^2 I+B) .                                    \tag{7}
+\]
+This choice promotes height to mass and applies the extracted residue differences at each height. These steps go beyond the original Dirac evolution. The operator is real and nonnegative, as required in the second null translation construction of the previous study. The comparison keeps the original null cuts and uses an additional motion away from them.
+
+\subh{Integrate the radial variable exactly}
+In the spectral variable $b\ge0$ of $B$, change variables to $m=\la\sqrt{u^2+b}$ in (2). The factor $2u\dd u$ cancels the denominator $2m$ up to $\la^{-2}$. Writing $K_R$ for the compressed line Green operator gives
+\[
+ \begin{aligned}
+  \ip{f,K_R g}&=\G_R(Jf,Jg),\\
+  K_R&=\frac{e^{-R\la\sqrt B}-e^{-R\la\sqrt{I+B}}}{\la^2 R}.
+ \end{aligned}                                                       \tag{8}
+\]
+These bounded forms follow first by integration on equal inputs, then by polarization. Even the $b=0$ contribution is finite at $R>0$. There is no atom at $u=0$.
+
+\boxx{\tagline{Result}For every fixed $f,g\in L^2(X,\nu)$, real,
+\[
+      \lim_{R\to\infty}R\ip{f,K_R g}=\frac{\av f\av g}{\la^2}.
+\]
+Indeed $\la^2 R K_R\to P$ strongly by p.~7. In particular every fixed pair of unit-total sources, even on disjoint residue cells, has the same leading strength.}
+
+\subh{Two indispensable ingredients in this example}
+With $B=0$ the coefficient would be $\ip{f,g}/\la^2$, vanishing for disjoint profiles. With $B$ alone the constant channel would have a zero eigenvalue. Together they give a threshold with the right density and one surviving transverse mode. This also explains precisely how p.~3 is avoided. For $s>0$, $e^{-s\Lop_0}J\one=e^{-s\la^2u^2}$ lies outside the old source space.
+
+\pg{09}{How far is far enough?}{FIXED SOURCES AND GROWING RESOLUTION}
+The strength in (8) converges for every fixed source. Its approach can depend strongly on the prime. Put $\la=1$ and compare the two disjoint unit-total profiles
+\[
+      f_p=(p+1)\one_{\{p\mid x\}},\qquad g_p=(p+1)\one_{\{p\mid y\}} .
+\]
+The single valuation $n_p$ is a reducing coordinate for this experiment. The other edges give zero and the adjoint weights for the $p$-edges depend only on $n_p$. Group the tails $n_p\ge40$ and $n_p\le-40$ into two endpoint cells, retaining the exact weights at the two boundaries. The graph uses the measured $\alpha_p$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{tail.pdf}\end{center}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+$R\ip{f_p,K_R g_p}$ & $R=1$ & $R=16$ & $R=64$ & $R=1024$\\
+\midrule
+$p=2$ & 0.305713 & 0.997509 & 1.000000 & 1.000000\\
+$p=13$ & 0.001523 & 0.024351 & 0.096860 & 0.882125\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subh{Even bounded source densities need not converge uniformly}
+Choose a finite set of primes $S$ beyond a large threshold so that the event $E$ that no $p\in S$ divides the numerator has mass between $1/3$ and $2/3$. This is possible since $\nu(E)=\prod_{p\in S}p/(p+1)$ and $\sum_p1/p$ diverges. Use $f=\one_E/\nu(E)$ and $g=\one_{E^c}/\nu(E^c)$. Both are bounded by three.
+
+Only edges in $S$ affect $g$. Its energy is bounded by $2\|g\|^2\sum_{p\in S}\alpha_p(1+\sqrt p)^2$. For each large $R$ choose the threshold so this is $o(R^{-2})$. Then
+\[
+    \|(I-e^{-R\sqrt B})g\|\le R\ip{g,Bg}^{1/2}=o(1).
+\]
+Since $\ip{f,g}=0$, the scaled cross response tends to zero along these moving tests. The universal coefficient for fixed unit sources is one. This is a real limitation if the physical resolution can grow with distance.
+
+\pg{10}{Is the mass law fixed by calibration?}{THREE TESTS OF THE RADIAL VARIABLE}
+In the constant residue channel, choose a mass $m=\la \phi(u)$. All the examples below have the same endpoints $\phi(0)=0$ and $\phi(1)=1$ and keep the calibrated arithmetic operator unchanged. The mean response is $\int_0^1 2u e^{-Rm}/(2m)\dd u$.
+
+\tagline{Power laws}For $\phi(u)=u^a$, $0<a<2$, substitution gives the leading term
+\[
+         \frac{\Gamma(2/a-1)}{a\la^{2/a}R^{2/a-1}} .
+\]
+Thus $a=1$ gives the desired exponent. Even among smooth increasing maps with the same high endpoint and derivative there, $\phi(u)=u[1+\delta(1-u)^2]$ for $0\le\delta\le1$ gives coefficient $1/[\la^2(1+\delta)^2]$ by the behavior at zero.
+
+\tagline{A single Dirac reading}At $L=2^N$, use $2^{\ell(q)}/L$ in place of $H(q)/L$. The shell $2^{-j-1}<u\le2^{-j}$ has probability $3\cdot4^{-j}/4$ and gets mass $\la 2^{-j}$. Thus with $x=R\la$ the scaled coefficient is
+\[
+  \la^2 R\ip{\one,K_R\one}=\frac38\sum_{j\ge0} x\,2^{-j}e^{-x2^{-j}}.
+\]
+Extending to $j\in\Z$ adds an exponentially small error at large $x$. The resulting function is periodic in $\log_2 x$. Unfolding over one period gives Fourier coefficient $\frac{3}{8\log2}\Gamma(1-2\pi\ii n/\log2)$ at integer $n$. The first harmonic is nonzero. The graph uses $\la=1$.
+\begin{center}\includegraphics[width=.955\linewidth]{dyadic.pdf}\end{center}
+
+\tagline{Source preparation}Even with linear mass, changing $Jf$ to $\sqrt2 u f$ preserves its norm while changing the constant-channel tail to $4/(\la^4 R^3)$. The original tests specify $J$. Universal behavior for arbitrary enlarged preparations would be a stronger requirement.
+
+\pg{11}{Measure area and the force independently}{A COMMON SPECTRAL TEST}
+The original transverse metric and Haar fractions remain fixed under a change of state. To test a more favorable proposal, extract a positive measure of dimension length squared from the low masses of the trial operator. Use the \emph{same} source embedding $J$ throughout. For an arithmetic cell $E$ set
+\[
+  Q_t=J^* e^{-t\Lop}J,\qquad
+  \Ae(E)=\lim_{t\to\infty} t\ip{\one_E,Q_t\one}.                    \tag{9}
+\]
+This is a smeared heat matrix element. Its interpretation as a horizon area requires justification. We test whether it can supply a local geometric response. The variable $t$ has units of length squared and is independent of modular time.
+
+\subh{From the heat measurement to the force coefficient}
+If $t Q_t\to A$ strongly with $\sup_{t>0}\|t Q_t\|<\infty$, the line heat kernel in (2) gives, by setting $s=R^2/(4t)$,
+\[
+ R K_R =\int_0^\infty
+      \frac{e^{-s}}{\sqrt{\pi s}}\,
+      \left.t Q_t\right|_{t=R^2/(4s)}\dd s
+       \ \longrightarrow\ A\qquad\text{strongly}.                  \tag{10}
+\]
+The probability weight integrates to one, so dominated convergence applies to each vector. In vacuum,
+\[
+    tQ_t=\frac{1-e^{-t\la^2}}{\la^2} e^{-t\la^2 B},
+    \qquad A_0=\frac{P}{\la^2},\qquad
+    \Ae_0(E)=\frac{\nu(E)}{\la^2}.
+\]
+The total area in this test equals the coefficient of the scalar Green function between two unit sources. The strength with which matter sources that field still enters separately.
+
+\boxx[alert]{\warn{A constraint across states}Under (9)--(10), if every perturbed background gives the \emph{same} universal coefficient on the same unit-total profiles, its measured area cannot change. Even allowing a state-dependent common coefficient $C$ gives only $\Ae(E)=C\nu(E)$. A localized area change on a proper subset is impossible with those requirements.}
+
+\subh{Which universality does linearized gravity need?}
+The weaker comparison below fixes the far field generated by a weak source to first order about \emph{one} background. A first-order change of its propagator acting on that same first-order source contributes only at second order. A theory for arbitrary backgrounds would need a separate account of how physical sources and area are normalized.
+
+\pg{12}{Perturb the propagation law}{AN EXACT HEAT LIMIT WITHOUT A SPECTRAL GAP}
+For positive $h,v$ on $X$ bounded above and away from zero, vary the equilibrium vector and radial coefficient independently. With $M$ denoting multiplication, set
+\[
+   B_h=M_{1/h}B M_{1/h},\qquad
+   \Lop_{h,v}=\la^2(B_h+u^2 M_v).
+\]
+The case $h=v=1$ is (7). The heat operators preserve positivity by the jump argument of p.~6 with bounded rescaled rates. The kernel of $B_h$ is $\C h$. Write $\pih$ for the orthogonal projection onto this line.
+
+\boxx{\tagline{Theorem}The limits in (9)--(10) give the operator and candidate area density
+\[
+   A_{h,v} f=\frac{h\,\av{(hf)}}{\la^2\av{(v h^2)}},\qquad
+   \frac{\dd\Ae_{h,v}}{\dd\nu}=
+         \frac{h\,\av h}{\la^2\av{(v h^2)}} .                      \tag{11}
+\]}
+
+\subh{Proof}
+Substitute $s=t\la^2 u^2$ in the radial integral to obtain
+\[
+ t Q_t=\frac1{\la^2}\int_0^{t\la^2}
+               \exp[-t\la^2 B_h-s M_v]\dd s .
+\]
+The integrand has norm at most $e^{-s\inf v}$, giving the required uniform bound. For each fixed $s$, expand the exponential in the bounded perturbation $-sM_v$. The term of order $n$ integrates over the simplex $r_i\ge0$, $\sum_{i=0}^n r_i=1$ the products
+\[
+   (-s)^n e^{-r_0 t\la^2 B_h}M_v e^{-r_1 t\la^2 B_h}
+                  \cdots M_v e^{-r_n t\la^2 B_h}.
+\]
+The simplex has volume $1/n!$, so the sum is dominated for fixed $s$. Almost everywhere all $r_i>0$. Each exponential then tends strongly to $\pih$ by the spectral theorem. The product limit and the sum give
+\[
+   \exp\!\left[-s\,\frac{\av{(v h^2)}}{\av{(h^2)}}\right]\pih.
+\]
+Integrate by dominated convergence and use $\pih f=h\av{(hf)}/\av{(h^2)}$. This proves (11). In particular the proof uses no commutation between $B_h$ and $M_v$ and requires no uniform relaxation time over the primes. \hfill$\square$
+
+\tagline{Changing the source measure}Normalize the area to probability $\omega_{h,v}=\Ae_{h,v}/\Ae_{h,v}(X)$. Then (11) gives $\ip{f,A_{h,v}g}=\Ae_{h,v}(X)\omega_{h,v}(f)\omega_{h,v}(g)$ for real profiles. Unit weights in this new measure restore spatial universality. The strength still varies with total area at fixed matter coupling.
+
+\pg{13}{What does locality actually fix?}{A PULSE ON ONE REGION}
+Let $j(z)$ be a bounded nonnegative cylinder profile of weighted energy, and let $\eps$ scale the flux. Take the family
+\[
+           h=e^{-\eps c j},\qquad v=e^{\eps d j}
+\]
+with $c,d\ge0$. These deformations have identical vacuum operators. Define the area deficit as the unperturbed final area minus the area at the chosen cut. Differentiating (11) gives the first-order density
+\[
+ \boxed{\left.\frac{\dd}{\dd\eps}\frac{\dd(\Ae_0-\Ae_{h,v})}{\dd\nu}
+          \right|_{\eps=0}
+        =\frac1{\la^2}\left[c j+(d-c)\av j\right].}                 \tag{12}
+\]
+Changing the radial term alone distributes the response everywhere. Changing the zero mode alone redistributes area with zero total first variation. A local response for every pulse forces $c=d$ within this family. For $c=d=\lambda$ one even has $v=1/h$, so (11) gives exactly $\dd\Ae_{h,v}=\la^{-2}e^{-\eps\lambda j}\dd\nu$. Every value of $\lambda$ gives a local response.
+\begin{center}\includegraphics[width=.975\linewidth]{area.pdf}\end{center}
+{\small The example uses $j=3\one_{\{2\mid x\}}$, $\eps=0.02$ and $\la=1$. The three choices are $(c,d)=(0,1),(1,1),(2,2)$. The first changes the complementary area from $2/3$ to $0.653203$. The other two leave it unchanged. The on-pulse areas in the local cases are $0.313922$ and $0.295640$.}
+
+\subh{The locality test is stronger than a total-area test}
+Integrating (12) leaves only $d\av j/\la^2$. A comparison based solely on total area can agree exactly with the integrated flux even while the cells outside the pulse respond. Testing those cells with the same fixed cut is essential. One seemingly economical variation, multiplying $\Lop_0$ on both sides by $e^{\eps c j}$, forces $d=2c$. Thus even this single change of the propagation law gives a nonlocal response unless $c=0$.
+
+\pg{14}{The equality still to be derived}{COMPARISON WITH LINEARIZED GRAVITY}
+For an affine cut $a(z)$ and flux per unit arithmetic measure $\varepsilon_{\rm flux}(w,z)$ define a dimensionless profile, assuming integrability and bounded cylinder dependence,
+\[
+ j_a(z)=\int (w-a(z))_+\,\varepsilon_{\rm flux}(w,z)\dd w .
+\]
+This uses the measured translation energy as a candidate physical null stress. In the coherent experiment the right relative entropy is $2\pi\av{j_a}$ at unit flux amplitude. For mixtures the mean energy must be used, as shown in the previous study.
+
+\tagline{Near the cut}The physical comparison assumes a stationary, twist-free null horizon with vanishing background expansion and shear, and final stationarity. Integrating the linearized Raychaudhuri equation with the Einstein normalization gives the target first-order deficit $8\pi G\int_E j_a\dd\nu$. Equivalently, moving a cut by $s>0$ on $E$ before the pulse reduces this deficit by $8\pi Gs$ times the energy on $E$. This is a benchmark from gravity. No field equation is assumed in (11)--(12).
+
+\tagline{Far away}With unit-total profiles $f_1,f_2$, define the comparison potential of two masses by $V(R)=-g^2 M_1 M_2\ip{f_1,K_R f_2}$. The attractive sign and the normalization of the sources are inputs. From (8) and the local case of (12) the two inferred couplings satisfy
+\[
+     \GF=\frac{g^2}{\la^2},\qquad \GA=\frac{\lambda}{8\pi\la^2},
+     \qquad \boxed{\GA=\GF\ \Longleftrightarrow\ \lambda=8\pi g^2 .}
+\]
+If this identity were independently derived, the linearized coherent deficit divided by $4\GF$ would equal the modular relative entropy. Setting $\lambda$ to enforce the identity would assume the missing relation.
+
+\subh{Can the area measure be realized by a metric?}
+Yes, with an additional choice. Use the earlier inverse-index distance $d_*(x,y)=1/\operatorname{lcm}(1,\ldots,n-1)$ at the first differing modulus $n$, of squared Hausdorff measure $\nu/\zeta(2)$. For positive cylinder density $a_*$ multiply $d_*$ by $\sqrt{\zeta(2)\max_C a_*}$ on each pair, using its smallest common cell $C$ in the nested least-common-multiple partitions. The radii decrease along branches. On each cell of constancy distances scale by a constant, so squared Hausdorff measure becomes $a_*\dd\nu$. The original logarithmic ATG distance has infinite two-dimensional measure on positive-mass sets. Keeping its geometry fixed provides no such response.
+
+\boxx[alert]{\warn{Remaining problem}A successful theory must derive both source and geometry variations from one independently normalized dynamics. The scalar model has no derived spin-two field, asymptotic three-space or black-hole event horizon.}
+
+\pg{15}{Sources and finite checks}{RESEARCH RECORD}
+\subh{What was held fixed}
+The reference checkout is \href{https://github.com/johnjanik/Adelic_ATG/tree/8a1a38a3b4674dc0210cb537c2d02ca506607885}{Adelic\_ATG at \texttt{8a1a38a}}. The following links point to that revision. Two earlier standalone studies supply the physical benchmark.
+
+\tagline{Calibration and arrows}\Fnd{diagonal}{6}, pp.~11--13, gives the primitive crossing, geometric block, and signed energy levels. \Fnd{variation}{41}, pp.~2--5 and 12--13, gives the representation of the arithmetic state, reduction by slots and escape of spectral mass. A fixed low-energy window cannot retain the growing packets used here.
+
+\tagline{Counting and multiplication}\Fnd{emergence}{38}, pp.~5--7 and 17, gives the triangle weights, replicated fluctuations and cylinder refinement. \Fnd{marking}{40}, pp.~3 and 11, gives the polar shift and the measured rates. Its random walk on rational labels differs from the composition form (6). The present calculation does not assume continuity of the marked shifts in the ordinary real logarithm.
+
+\tagline{Physical comparison}\emph{What can Adelic ATG derive about a horizon?}, pp.~3--5 and 12, establishes the available transverse fractions, alternative metric and the independent-coupling test. \emph{Does modular energy change the area?}, pp.~2--6 and 8--13, supplies the pulse formulas and the scalar line comparison. The gravitational benchmark uses the null focusing normalization in \source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(6), with final stationarity here, and \source{gr-qc/9912119}{Wald}, Eqs.~(5), (9)--(10).
+
+\subh{Reproducing the experiment}
+Run \texttt{python3 -B check\_mixing.py} with NumPy and SciPy. Use \texttt{-{}-plot} with ReportLab to regenerate the vector figures. The package contains five CSV tables.
+
+\tagline{Counting}For $1<q\le3$, compare all primitive cells modulo six and four equal height intervals to (4). At $L=128,512,2048,4096$ their total variation errors are $0.04607,0.01020,0.00305,0.00127$. The uniform shift by two gives $0.707109$ at the last cutoff, versus $1/\sqrt2$. Forms on four residue partitions independently check the change from modulus two to four.
+
+\tagline{Propagation}The computed prime-two responses change by less than $10^{-8}$ on the sampled grid when the valuation cutoff grows from 24 to 40. The area check uses the two valuation tails at $\pm16$, heat times up to $10^4$, and two quadrature orders. Its largest final cell error against (11) is below $10^{-5}$. These comparisons check examples. The infinite-prime and large-distance conclusions use the proofs on pp.~7--12.
+
+\end{document}

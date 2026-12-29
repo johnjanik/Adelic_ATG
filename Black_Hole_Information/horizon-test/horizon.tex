@@ -1,0 +1,382 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={What can Adelic ATG derive about a horizon?},
+pdfsubject={Modular cuts, primitive residues, gravitational response and Kerr entropy},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}HORIZON TEST\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Modular cuts, area and the Kerr test\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{8a1a38a}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8a1a38a3b4674dc0210cb537c2d02ca506607885/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\wald}{\source{gr-qc/9912119}{Wald}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cc}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\vol}{\mathcal A}
+\newcommand{\dc}{d_{\rm c}}
+\newcommand{\dpres}{d_{\rm ATG}}
+\newcommand{\Sg}{s_\gamma}
+\newcommand{\Aphys}{A_{\rm phys}}
+\newcommand{\GN}{G_{\rm N}}
+\newcommand{\sfmt}[1]{\textsf{\small\color{grey}#1}}
+\begin{document}
+\color{ink}
+
+\pg{01}{What can Adelic ATG derive about a horizon?}{THE PHYSICAL TEST}
+For a large, stationary black hole in four-dimensional Einstein gravity we need a causal boundary, its geometric area and a count of physical states. The test is whether the same independently measured Newton coupling gives
+\[
+   s_{\rm BH}=\frac{S_{\rm BH}}{k_{\rm B}}
+   =\frac{A_{\rm phys}}{4\ell_{\rm P}^2}+o(A_{\rm phys}/\ell_{\rm P}^2),
+   \qquad \ell_{\rm P}^2=\hbar\GN/c^3 .
+\]
+\boxx[alert]{\warn{Verdict}The current construction does not establish this law. A selected limit of the arithmetic theory does give a family of ordered cuts and a measurable transverse fraction. The conserved occupation of the existing probe gives the wrong entropy dependence on rotation. The results below delimit particular constructions. They leave open a different emergent theory.}
+
+\subh{Three separate calculations}
+\tagline{1\quad Modular geometry}Keep the primitive residue labels of the rational arrows in the continuous fluctuation limit. A coherent excitation measures the relative size of any union of residue cells. Moving a cut on the even-numerator cells produces exactly one third of the relative entropy change of moving it everywhere. The measurement is independent of the common pulse shape. See \slink{03}{pp.~3--5}.
+
+\tagline{2\quad Gravity}Causality and the boost normalization leave a concrete ambiguity. A stationary conformal change can preserve all null cones, asymptotic charges, surface gravity and angular velocity while changing the area. A physical response to added energy would distinguish these metrics. See \slink{06}{pp.~6--7}.
+
+\tagline{3\quad Rotation}For spin $j=0.8$, the required entropy ratio is $0.8$. The arithmetic probe gives $0.468753$ if spin is identified with occupation imbalance. The very same two-level algebra contains a probability with exactly the Kerr shape. Its maximizing state has zero entropy. See \slink{08}{pp.~8--11}.
+
+\subh{What counts as intrinsic}
+We retain the marked arithmetic data, the two reference states, comparisons and the calibrated operator. We distinguish constructions available from these data, properties forced by them and identifications requiring a physical input. Throughout, logarithms are natural, $s$ is dimensionless entropy and $c=\hbar=k_{\rm B}=1$ below. Estimates are for fixed subextremal spin before any near-extremal limit.
+
+{\small\color{grey}The \slink{12}{response test} and \slink{13}{sources and checks} conclude the study. This is a mathematical investigation for review.}
+
+\pg{02}{When does a cut become causal?}{THE ARITHMETIC CLOCK}
+\tagline{The original system}In the finite Haar corner, the state $\psi$ has density proportional to the inverse real coordinate. For a positive rational $r$, the compressed dilation $w_r$ obeys $\sigma_t^\psi(w_r)=r^{-\ii t}w_r$. Position functions are fixed. Their multiples of the arrows generate a dense set of modular eigenvectors. The same pure point property holds for ordinary product copies.
+
+If $\sigma_t^\psi(N)\subset N$ for $t\le0$, simultaneous recurrence gives $t_i\to-\infty$ with $\Delta^{\ii t_i}\to1$ strongly. Apply the inclusion at $t_i+s$ for fixed $s$. Strong closure gives invariance for both signs. The state-preserving expectation then forces $N=M$ when the common vector is cyclic for $N$ and separating for $M$. Thus this particular route to a proper half-sided modular inclusion fails in the original representation. See \emerge, pp.~2--4.
+
+\subh{What the selected continuous sector supplies}
+Normalize each $w_r$ by its source norm. With $r=a/b>1$ reduced, $a\le L$, write $m_L$ for the number of labels, $k_r=\log r/(2\pi)$ and use weights $r/(2\pi m_L)$ in the covariance. Primitive lattice counting gives Lebesgue measure in $k>0$. The reverse order has an extra $r^{-1}$. Fluctuations on independent copies give a bosonic field with real graph $(f(k),e^{-\pi k}\overline{f(k)})$. The marked log translations yield on $L^2(\R_+,\dd p/p)$
+\[
+ P\xi(p)=p\xi(p),\quad T(a)=e^{\ii aP},\quad
+ \delta^{\ii t}\xi(p)=\xi(e^{-2\pi t}p).
+\]
+On Fock space the right half-lines $M_a$ satisfy
+\[
+ a<b\ \Longrightarrow\ M_b\subsetneq M_a,\qquad
+ \Delta_{M_0}^{\ii t}M_a\Delta_{M_0}^{-\ii t}=M_{e^{-2\pi t}a}.
+\]
+These are the results of \emerge, pp.~5--16. Retaining only individual arrows instead yields another recurrent limit. The marked polar shifts give a constructive route to continuous packets in \prev{atg/marking/atg-marking.pdf}{Foundations 40}, pp.~16--22.
+
+\boxx{\tagline{Causal interpretation}One right half-line and a second, independent left half-line give opposite dilations. Assigning them to $u=t+x$ and $v=t-x$ produces a wedge $u>0,\ v<0$ with null boundaries. This is an observer horizon in that realization. Flat spacetime already realizes it with an empty black-hole region. The event horizon needs a specified future exterior.}
+
+\tagline{Why the future matters}In ingoing null coordinates let a spherical light shell fall in at $v=0$, with flat interior and Schwarzschild mass $M$ outside. The event horizon continues back from $r=2\GN M$ along $\dd r/\dd v=1/2$ in the flat region. Thus $r=2\GN M+v/2$ for $-4\GN M<v<0$. The same early region continued as empty flat space has no event horizon. This comparison isolates what can be inferred from local data. It does not provide dynamics for ATG.
+
+\pg{03}{A transverse measure from rational arrows}{KEEPING ALL FINITE RESOLUTIONS}
+At each modulus $d$, record the two residues of the same primitive pair $(a,b)$. The possible labels, their count and the space of all compatible labels are
+\[
+ R_d=\{(u,v)\bmod d:\gcd(u,v,d)=1\},\quad
+ N_d=d^2\prod_{p\mid d}(1-p^{-2}),
+\]
+\[
+ X=\varprojlim_d R_d=\prod_p(\Z_p^2\setminus p\Z_p^2).
+\]
+Here $X$ is a space of marks on rational arrows. It is distinct from the ad\`ele class space on which the arrows act.
+
+\tagline{Claim}With the height weights of p.~2, the joint limiting measure for a compact log-frequency band and any fixed residue resolution is $\dd k\dd\nu$, where $\nu$ gives each cylinder at $d$ mass $1/N_d$.
+
+\tagline{Proof}In the primitive lattice count at a given allowed pair modulo $d$, inclusion-exclusion on the common divisors of $(a,b)$ leaves only divisors prime to $d$. The triangle Riemann sum has density $d^{-2}\prod_{p\nmid d}(1-p^{-2})$. The same sum without a residue condition has density $1/\zeta(2)$. The ratio is $1/N_d$. A bounded compact frequency test keeps $a/b$ bounded and the tail of inclusion-exclusion is bounded by a constant times $\sum_{n>D}n^{-2}$. This gives the weighted assertion of \emerge, p.~17.
+
+For $d\mid e$ each admitted pair has exactly $N_e/N_d$ lifts. This follows prime by prime. A higher digit at an existing prime is unrestricted and a newly recorded prime excludes the zero pair modulo that prime. Thus the measures are consistent. Equivalently, $\nu$ is ambient Haar probability on $\widehat{\Z}^2$ conditioned on $X$, a set of mass $1/\zeta(2)$.
+
+\subh{A single system of cuts}
+Real cylinder tests are dense in $L^2(X,\nu;\R)$. Keeping these tests together gives the one-particle space
+\[
+       L^2(X,\nu)\otimes L^2(\R_+,\dd p/p).
+\]
+Indeed every finite list factors through one common modulus, where distinct cells have zero mixed covariance. Under refinement a normalized cell vector goes to the normalized sum of the child vectors. The real graph and the positive translations act fibre by fibre and commute with these embeddings.
+
+\boxx{\tagline{Scope}First take the fluctuation limit for fixed tests, then complete the cylinder spaces. This uses no uniform assertion for a growing number of measurements at finite replica count. Keeping this family is a specified choice of experiment.}
+
+\pg{04}{An operational measurement of relative size}{MODULAR INCLUSIONS WITH RESIDUE LABELS}
+For a real cylinder function $a(z)$ on $X$, translate each right half-line by $a(z)$ on its residue cell. Write $M[a]$ for the von Neumann algebra generated by these Weyl operators, $K_a=-\log\Delta_{M[a]}$ for its full modular generator and $\mathcal P(h)=\mathrm d\Gamma(h(z)p)$ for the sum of the indicated one-particle operator over particles.
+
+\tagline{Order and modular identities}Up to null sets,
+\[
+\begin{split}
+ M[b]\subseteq M[a]&\ \Longleftrightarrow\ b\ge a,\\
+ K_a-K_b&=2\pi\mathcal P(b-a),\\
+ K_{\min(a,b)}+K_{\max(a,b)}&=K_a+K_b.
+\end{split}
+\]
+For order, refine to common cells. Each cell contains its constant channel and orthogonal residual channels. Both are translated by the same amount. A reversed inequality on a cell contradicts strict nesting on its constant channel, by tensor factorization. For the identities, conjugate $K_0$ on one particle by $\exp(\ii a(z)p)$. Since $K_0=-2\pi\ii p\partial_p$ there, one obtains $K_a=K_0-2\pi a(z)p$ on that space. Second quantization gives the equations on finite-particle vectors smooth with compact momentum support and cylinder dependence, a shared core. No bounded-operator subtraction is assumed.
+
+\subh{Use one fixed pulse for the entire comparison}
+Take a nonzero real smooth bump $f$ supported strictly to the right of both cuts on every cell. Let $\xi(z,p)=\ii p\widehat f(p)$, with $\widehat f(p)=\int e^{\ii px}f(x)\dd x$. By the interval construction on p.~12 of \emerge, $W=W(\xi)$ belongs to both algebras. Let $D_a$ be the Araki relative entropy of $W\Omega$ against the vacuum $\Omega$ on $M[a]$. Then
+\[
+  \boxed{D_a-D_b=2\pi E_f\int_X (b-a)\dd\nu,\qquad
+       E_f=\int_0^\infty p^2|\widehat f(p)|^2\dd p .}
+\]
+Indeed the relative Tomita operator on $xW\Omega$ sends it to $x^*\Omega$, hence equals $W S_\Omega$ by putting $y=xW$. Thus $D_a=\ip{W\Omega,K_aW\Omega}$. In the Weyl convention of \emerge, p.~7, the coherent expectation of $\mathrm d\Gamma(B)$ is $\ip{\xi,B\xi}$. Smoothness, decay and the zero at $p=0$ justify the quadratic forms.
+
+\boxx{\tagline{Readout}For $b=a+h\one_B$, $h>0$, divide the entropy decrease by the decrease for $b=a+h$ everywhere. The ratio is exactly $\nu(B)$. Both shifts must stay below the pulse. This measures a relative entropy difference in a prescribed state.}
+
+\tagline{Dependence on the observer}A cylinder amplitude $g(z)$ multiplies the integrand by $|g(z)|^2$ for real $g$. The uniform pulse is essential to recover $\nu$ directly. Rescaling $f$ by $c$ multiplies the entropy difference by $c^2$ without changing the cuts. The relative result cancels this dependence.
+
+\pg{05}{Two ways to assign area to the same cells}{THE PRECISION METRIC AND ANOTHER LENGTH RULE}
+Let $n$ be the first modulus at which two distinct points of $X$ differ. It is a prime power. Put $L_m=\operatorname{lcm}(1,\ldots,m)$. Compare two ultrametrics with zero diagonal,
+\[
+ \dpres(x,y)=\frac1{1+\log n},\qquad
+ \dc(x,y)=\frac1{L_{n-1}} .
+\]
+The first is the maximum of the finite-place ATG distances on the two coordinates, by \prev{atg/transverse/atg-transverse.pdf}{Foundations 2}, p.~2. The second uses the inverse index of the common one-coordinate congruence subgroup. It is an alternative rule derived from the same filtration. Testing through $m$ gives the same $L_m$-cylinders for both.
+
+\tagline{Area theorem}Write $\HH^s_d$ for Hausdorff measure with cost $(\operatorname{diam}_d U)^s$ and no ball prefactor. Then, for Borel $B\subset X$,
+\[
+ \boxed{\HH^2_{\dc}(B)=\nu(B)/\zeta(2).}
+ \qquad
+ \nu(B)>0\ \Longrightarrow\ \HH^s_{\dpres}(B)=\infty
+ \quad (0<s<\infty).
+\]
+\tagline{Proof}Any positive-diameter set has a first distinguishing modulus $n$ and fits inside one cylinder at $L=L_{n-1}$. Its outer probability is at most $1/N_L\le\zeta(2)/L^2$. Points have zero mass. This proves the lower bound for $\dc$. Cover $X$ by its $N_{L_m}$ cylinders, of diameter at most $1/L_m$. The total squared cost tends to $1/\zeta(2)$. Equality for all Borel subsets follows by applying the lower bound also to their complements.
+
+For $\dpres$, the ratio of outer probability to the $s$-th power of diameter is at most $\zeta(2)(1+\log n)^s/L_{n-1}^2$. This tends to zero uniformly at small diameters since $L_{n-1}\ge n-1$. Summing over covers proves the divergence.
+
+\subh{The measured fraction}
+The event $B=\{a\equiv0\bmod 2\}$ has one of the three primitive pairs, so $\nu(B)=1/3$ and $\HH^2_{\dc}(B)=2/\pi^2$. Thus p.~4 measures its area fraction for $\dc$. Each power $\dc^\alpha$ with $\alpha>0$ is still an ultrametric with the same cylinders and dimension $2/\alpha$.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & $L_m$ & $N_{L_m}$ & $N_{L_m}/L_m^2$ & Fraction in $B$\\
+\midrule
+2 & 2 & 3 & 0.750000 & $1/3$\\
+7 & 420 & 110{,}592 & 0.626939 & $1/3$\\
+13 & 360{,}360 & 80{,}263{,}249{,}920 & 0.618078 & $1/3$\\
+\bottomrule
+\end{tabular}\end{center}
+\boxx[alert]{\warn{Limitation}The finite result uses a changed length rule. $X$ is totally disconnected. A continuous circle action on its points is trivial because each orbit is connected. A smooth rotating horizon would require a different emergence mechanism, even if its area fractions were supplied by these cells.}
+
+\pg{06}{What causal data leave undetermined}{AN EXPLICIT FAMILY WITH DIFFERENT AREAS}
+For asymptotically flat spacetime the future event horizon is the boundary of the past of future null infinity, $\partial I^-(\mathscr I^+)$, where $\mathscr I^+$ specifies the asymptotic exterior. See \wald, Eq.~(1). The modular line has no such specified boundary. Grant considerably more information for the following test.
+
+\subh{Keep the entire causal order and the exterior charges}
+Start with a subextremal Kerr solution $g$, including the Schwarzschild case. Write $j=J/(\GN M^2)$ and $z=\sqrt{1-j^2}$. Its outer horizon data are
+\[
+ A=8\pi\GN^2M^2(1+z),\qquad
+ \kappa=\frac{z}{2\GN M(1+z)},\qquad
+ \Omega_H=\frac{j}{2\GN M(1+z)} .
+\]
+Here $M$ is the physical mass, $\kappa$ is normalized using time at infinity and $\Omega_H$ is the angular velocity with respect to a nonrotating frame at infinity. For example, put $r_\pm=\GN M(1\pm z)$ and $a=J/M$. Then $A=4\pi(r_+^2+a^2)$, $\kappa=(r_+-r_-)/(2(r_+^2+a^2))$ and $\Omega_H=a/(r_+^2+a^2)$.
+
+Choose a smooth stationary, axisymmetric function $\phi$ constant near the horizon and zero outside a larger radius. Put $\widetilde g=e^{2\phi}g$. The horizon is unchanged as a set because the cones and infinity agree. The charges and time normalization agree because the metrics coincide near infinity. The same $\chi=\partial_t+\Omega_H\partial_\varphi$ is Killing and null on the horizon. The connection there is unchanged by locally constant rescaling, so $\nabla_\chi\chi=\kappa\chi$ has the same coefficient. Nevertheless,
+\[
+                \widetilde A=e^{2\phi_H}A .
+\]
+The normalized measure of every patch on the cross-section is identical. This includes every relative measurement on p.~4 if cells are identified with such patches.
+
+\boxx[alert]{\warn{A spin-dependent counterexample}Take $e^{2\phi_H}=1+j^2/4$. Every Schwarzschild area is unchanged. At $j=0.8$ the fraction of the nonrotating area changes from $0.800$ to $0.928$. A calibration at zero spin cannot detect this freedom.}
+
+\tagline{Scope}The rescaled metric need not solve the vacuum Einstein equation. This is a counterexample to recovery from causal order, the specified horizon data and normalized patch measures. A derived field equation or an absolute area functional could remove it. No invariance of arbitrary matter correlators under rescaling is claimed.
+
+\tagline{An angular test on the marks}Even before geometry, suppose a periodic action on marked shifts $S_r$ assigns phases $e^{\ii n(r)\theta}$ with $n(r)\in\Z$ and respects $S_rS_s=S_{rs}$. Then $n$ is additive under multiplication. If it is continuous in the real log topology, it vanishes near $1$. The subgroup of $\log\Q_{>0}$ generated by any interval about zero in it is the whole group, by density and subdivision. Hence $n=0$. Nonzero valuation charges exist on discrete labels. A continuous angular degree of freedom must go beyond this scalar assignment.
+
+\pg{07}{Where Newton's constant must enter}{INDEPENDENT NORMALIZATION AND GRAVITATIONAL RESPONSE}
+\tagline{A dimensionless test}Let $U$ denote the physical energy of one spectral unit. Even in natural units, $\GN U^2$ must be fixed. The one-flip information rate at the reference slope $t=2^{-20}$ is $2/t^2$ bits per squared spectral unit. Identifying that rate with Schwarzschild entropy would set
+\[
+      \GN U^2=\frac{\log 2}{2\pi t^2}
+\]
+by using the answer. \prev{atg/bekenstein/atg-bekenstein.pdf}{Foundations 15}, pp.~1--2, explicitly makes this conditional. The gap, Fourier pairing and dimensionless energy spacings supply no gravitational field measurement. The full index heat trace diverges even on a single band, so an ordinary global heat expansion cannot supply an Einstein action coefficient here. See \prev{atg/growth/atg-growth.pdf}{Foundations 14}, p.~17 and the discussion of level multiplicity on p.~1.
+
+\subh{Two experiments that could fix and check the coupling}
+First derive physical lengths, asymptotic time and a conserved energy $M$. In a weak, static exterior measure $g_{tt}=-1+2G_{\rm far}M/r+o(r^{-1})$ in an asymptotic rest frame. This determines a coupling independently of the entropy. Equivalently one could derive it from long-distance force measurements. The present arithmetic model supplies no such force law.
+
+Next, on a stationary nonextremal family, compare geometric area changes to energy and angular momentum changes. A single coupling must obey, for both independent variations,
+\[
+      \kappa\dd A=8\pi G_{\rm far}(\dd M-\Omega_H\dd J).           \tag{1}
+\]
+For the external Kerr benchmark of p.~6, $\partial_M A|_J=8\pi\GN/\kappa$ and $\partial_J A|_M=-8\pi\GN\Omega_H/\kappa$ follow by differentiation. Setting $G_{\rm far}=\GN$ checks (1) for every $|j|<1$.
+
+\boxx{\tagline{The conditional implication}If the physical state count also obeys the Hawking-temperature first law
+\[
+       \dd s=\frac{2\pi}{\kappa}(\dd M-\Omega_H\dd J),             \tag{2}
+\]
+then $\dd s=\dd A/(4G_{\rm far})$. On a connected family this fixes the leading entropy up to an additive constant. The same constant cannot repair a wrong spin dependence of order $M^2$.}
+
+The arithmetic $2\pi$ on p.~4 comes from modular translations. Equation (2) needs a physical horizon generator and the gravitational state count. The $8\pi G$ in (1) needs dynamics. Identifying modular time with the asymptotic thermal state of the entire Kerr exterior would also overlook superradiance and the vacuum issue discussed by \wald, pp.~14--15.
+
+\pg{08}{Where the exact Kerr curve appears}{A PROBABILITY IN THE MARKED DOUBLING BLOCK}
+Fix mass, impose zero electric charge and put $j=J/(\GN M^2)$. The dimensionless shape required by the horizon area is
+\[
+ F(j)=\frac{A(M,J)}{A(M,0)}=\frac{1+\sqrt{1-j^2}}2 .
+\]
+The following arithmetic optimization returns this expression independently of any energy calibration. Its parameter is initially a binary imbalance $u$, with no identification with physical angular momentum.
+
+\subh{What the marked arrow actually measures}
+Use the marked second shell in \prev{Black_Hole_Information/codes/bhi-02.pdf}{BHI-02}, p.~2. On the compressed two-level block the doubling arrow is $v=|1\rangle\langle 0|$. The normalized trace gives $I/2$ and the arithmetic state gives $\diag(2/3,1/3)$. Define
+\[
+ X_0=v+v^*,\qquad Z=v^*v-vv^*,\qquad
+ P_+=\tfrac12(I+X_0).
+\]
+For every $u\in[-1,1]$, fixing $\Tr(\rho Z)=u$ gives the sharp identity
+\[
+ \boxed{\max_\rho\Tr(\rho P_+)=\frac{1+\sqrt{1-u^2}}2=F(u).}
+\]
+Indeed a density satisfying the constraint has diagonal $(1+u)/2,(1-u)/2$ and off-diagonal $c$. Positivity requires $|c|\le\sqrt{1-u^2}/2$. The objective is $1/2+\operatorname{Re}c$. The optimal $c$ is real and nonnegative, with equality in the determinant bound. The maximizing state is pure and has zero von Neumann entropy, even at $u=0$.
+
+\boxx{\tagline{A clock-preserving version}On the two-copy subspace spanned by $|01\rangle,|10\rangle$, replace $v$ by $v\otimes v^*$. The modular phases cancel. Both reference states restrict after normalization to $I/2$. The same identity holds for relative imbalance. Total occupation is fixed, so this gives no total angular momentum.}
+
+\subh{The distinction survives replication}
+For an arbitrary $q$-site state with given mean imbalance, apply the bound to each marginal and use concavity of $F$. The maximum mean positive-outcome probability is $F(u)$, attained by identical pure factors. In a sharp total occupation sector every one-site $X_0$ changes the sector, so its expectation vanishes and the probability is $1/2$. Neither an optimization nor a conversion of this probability to a count of states follows from the arithmetic state.
+
+\pg{09}{The entropy of every occupation sector}{A UNIFORM BOUND FOR THE ARITHMETIC PROBE}
+The experiment in \prev{Black_Hole_Information/sufficiency/bhi-07.pdf}{BHI-07}, pp.~5, 10 and 27, supplies a specific coherent product preparation. Let $\gamma=1/(24V^2)\simeq0.114816953$ for the arithmetic window volume $V=\sum_{m\ge1}1/(m(m+1)L_m)$. The one-site density is
+\[
+  B(I+\gamma X_0)B,\qquad B=\diag(\sqrt{2/3},\sqrt{1/3}).
+\]
+Conditioning this same preparation on $k$ ones among $q$ records cancels the diagonal weights. Even away from the central slice its density is
+\[
+ (\omega_{q,k})_{xy}=\binom qk^{-1}\gamma^{d_H(x,y)},\qquad |x|=|y|=k .
+\]
+This varies the conditioning experiment. It does not assert the existence of sign codes on every slice. The entropy studied here is $s(\rho)=-\Tr(\rho\log\rho)$, as distinct from a change in entropy under a channel.
+
+\tagline{Uniform estimate}Put $t=k/q,\ u=1-2t$, $h(t)=-t\log t-(1-t)\log(1-t)$ with $0\log0=0$ and
+\[
+     \Sg(u)=h\left(\frac{1-\sqrt{\gamma^2+(1-\gamma^2)u^2}}{2}\right).
+\]
+Then at every $q,k$,
+\[
+ \boxed{0\le q\Sg(u)-s(\omega_{q,k})
+          \le qh(t)-\log\binom qk\le\log(q+1).}                   \tag{3}
+\]
+\tagline{Proof}Choose two unit vectors $v_0,v_1$ with real overlap $\gamma$. The uniform mixture $\sigma_k$ of product vectors $v_x$ over the slice has the same nonzero spectrum as its weighted Gram matrix $\omega_{q,k}$. Every marginal is
+$\rho_t=(1-t)|v_0\rangle\langle v_0|+t|v_1\rangle\langle v_1|$. Its determinant is $t(1-t)(1-\gamma^2)$ on their span, hence its entropy is $\Sg(u)$.
+
+The product $\rho_t^{\otimes q}$ contains $\sigma_k$ as a mixture component of weight $w=\binom qk t^k(1-t)^{q-k}$. By the marginal identity and operator monotonicity of logarithm,
+\[
+ q\Sg(u)-s(\omega_{q,k})=D(\sigma_k\Vert\rho_t^{\otimes q})
+       \le-\log w .
+\]
+One may regularize by adding $\epsilon I$ before taking logarithms. The value $k$ is a binomial mode, so $w\ge1/(q+1)$. The endpoints are immediate.
+
+\boxx{\tagline{Why the estimate matters}This proof does not extrapolate from a near-balanced sector or require the full incidence spectrum. Its error per site vanishes uniformly up to complete polarization. The central rate is $\Sg(0)=0.686541154855\ldots$ nats.}
+
+\pg{10}{Rotation falsifies the simplest identification}{THE SAME MASS AND THE SAME NUMBER OF RECORDS}
+Grant the Schwarzschild entropy match at $j=0$. Keep the record count at fixed mass and identify $u=j$. These are hypotheses under test. The ratio predicted by (3) is $\Sg(j)/\Sg(0)$, whereas the Kerr benchmark requires $F(j)$.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{spin.pdf}
+\end{center}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Spin $j$ & Kerr ratio & Probe ratio & Probe nats/site & Required nats/site\\
+\midrule
+0 & 1.000000 & 1.000000 & 0.686541 & 0.686541\\
+0.50 & 0.933013 & 0.811157 & 0.556893 & 0.640552\\
+0.80 & 0.800000 & 0.468753 & 0.321818 & 0.549233\\
+0.96 & 0.640000 & 0.141273 & 0.096990 & 0.439386\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tagline{An upper bound for every binary state}Even if correlations and coherences are arbitrary, subadditivity, dephasing each marginal and concavity give
+\[
+        s(\rho_q)\le\sum_i h(t_i)\le q\,h\left(\frac{1-u}2\right)
+\]
+for site occupations $t_i$ of mean $(1-u)/2$. At $j=u=0.8$ this permits at most $0.325083$ nats per record. Keeping the central calibration requires $0.549233$. The deficit is at least $0.224150$ nats per record to the displayed precision. No change confined to these binary states closes it.
+
+\boxx[alert]{\warn{Scope}This last bound assumes the calibrated central entropy per site and the proposed spin mapping. It allows any state on the binary registers, including entangled states. Additional degrees of freedom, an independently varying record count or a different angular observable change the problem.}
+
+\pg{11}{Can a larger finite block fix the curve?}{FIXED PRODUCT PREPARATIONS AND ADDITIVE CHARGE}
+\tagline{Theorem}Take $q$ independent identical finite blocks in a fixed density $\rho$. Project onto an attainable value $m$ of an additive integer charge, normalize and take $q\to\infty$ at fixed charge density $a=m/q$ in the interior of the occupied range. The entropy per block has a limit $s(a)$, real analytic there. Near either endpoint $a_*$ its change is $O(\epsilon|\log\epsilon|)$ for $\epsilon=|a-a_*|$. This includes noncommuting $\rho$ and charge, and arbitrary finite charge degeneracies.
+
+\tagline{Proof}Use an eigenbasis of the charge with labels $d_i$. Write $\rho$ as a Gram matrix of vectors $\sqrt{p_i}v_i$ with $\|v_i\|=1$, dropping zero weights. Tilt the weights to $p_i(t)=p_i e^{td_i}/Z(t)$ so their mean is $a$. For at least two occupied charges the mean has positive derivative equal to the variance. A single charge gives a constant rate. The tilt cancels exactly on the chosen sector. As on p.~9 its spectrum, apart from zeros, equals that of a mixture $\sigma$ of product vectors conditioned on total charge. Put $R_t=\sum_i p_i(t)|v_i\rangle\langle v_i|$.
+
+The probability $w$ of the selected sum in the tilted law costs only $O(\log q)$ nats. To see this, round $q p_i(t)$ to counts summing to $q$. The bounded charge error is a multiple of the gcd of the label differences by attainability. Integer combinations of those differences correct it with bounded transfers. Counts remain positive for large $q$. Stirling's formula gives a polynomial lower bound for that one type. This argument is uniform on compact interior intervals.
+\[
+ qD(\sigma_1\Vert R_t)\le D(\sigma\Vert R_t^{\otimes q})\le-\log w=O(\log q).
+\]
+The first inequality is subadditivity and symmetry. By Pinsker's inequality, $\sigma_1\to R_t$ in trace norm at fixed $a$. Expanding the middle divergence gives $s(\sigma)/q=-\Tr(\sigma_1\log R_t)+o(1)$. Thus $s(a)=s(R_t)$, analytic on its constant support by the inverse function theorem and matrix functional calculus. The same conclusion follows for attainable densities converging to an interior $a$.
+
+Within $\epsilon$ of a charge endpoint, total tilted mass off its eigenspace is at most $\epsilon$ divided by the first charge gap. The remaining conditional mixture is fixed. Finite-dimensional entropy continuity gives the asserted estimate, also directly by the eigenvalue bound and continuity modulus of $-x\log x$.
+
+\boxx{\tagline{Consequence}At fixed block count per $M^2$ and affine density $a(j)$ admissible for all $|j|<1$, the limiting entropy per $M^2$ cannot be a positive multiple of $F(j)$ even on an open interval. Analyticity would extend the equality to the interior. As $j\uparrow1$, Kerr has a square-root change, larger than either an analytic change or $O((1-j)|\log(1-j)|)$. The argument compares limits from below. It makes no assumption at exact extremality.}
+
+\pg{12}{A test for gravity in the arithmetic theory}{WHAT A NEW CONSTRUCTION MUST PREDICT}
+The modular readout on p.~4 suggests a way to test gravity without defining area by entropy. Here is the test at first order about a stationary horizon. The spacetime objects in this calculation are target observables. They have yet to be derived in Adelic ATG.
+
+\subh{Which two quantities have to agree?}
+Assume a twist-free null congruence with affine parameter $v$, transverse area element $\dd A_0$ and zero background expansion and shear. For a small perturbation settling down in the future, linearized Raychaudhuri gives
+\[
+ \partial_v\delta\theta=-\delta R_{vv},\qquad
+ \delta\theta(+\infty)=0,\qquad
+ \mathcal D_a=\int\dd A_0\int_{a(z)}^\infty (v-a(z))\delta R_{vv}(v,z)\dd v .
+\]
+Here $\mathcal D_a$ is the first-order difference between final area and area at cut $a$. The last expression follows by integrating the expansion twice, assuming integrable flux with finite first moment. For $b=a+h\one_B$, both cuts below the pulse, this gives
+\[
+ \mathcal D_a-\mathcal D_b=h\int_B\dd A_0\int\delta R_{vv}\dd v .
+\]
+For an arithmetic pulse $g(z)\xi_f$ define the independently calculated translation energy measure $\mathcal E(B)=E_f\int_B |g|^2\dd\nu$. The modular result is $D_a-D_b=2\pi h\,\mathcal E(B)$. To compare them one must derive a map of the cells to the horizon and identify the translation energy with physical integrated null stress. One must also compare the same perturbative order, quadratic in coherent amplitude for the entropy difference.
+
+\boxx{\tagline{Falsifiable response test}For every such pulse and cylinder with nonzero flux, require the independent prediction
+\[
+ \frac{\mathcal D_a-\mathcal D_b}{4(D_a-D_b)}
+    =\frac{\displaystyle\int_B\dd A_0\int\delta R_{vv}\dd v}
+            {8\pi\,\mathcal E(B)}
+    =G_{\rm far}.
+\]
+For zero flux the area response must vanish. Since cylinders generate the Borel sets, the test on them is equivalent to equality of the two integrated finite measures after the factor $8\pi G_{\rm far}$. It is a necessary linearized test, weaker than full gravitational dynamics.}
+
+\tagline{What happens now}The residue area on p.~5 is independent of the exciting state. Used literally, its response is zero while $D_a-D_b$ can be positive. Inserting Einstein focusing by hand gives exactly the desired factor, but would supply the missing gravitational equation. Even a successful response test would leave the absolute entropy and the global exterior to be constructed.
+
+\pg{13}{Sources, scope and numerical checks}{REPRODUCIBILITY}
+\subh{Arithmetic inputs}
+The reference version is \href{https://github.com/johnjanik/Adelic_ATG/tree/8a1a38a3b4674dc0210cb537c2d02ca506607885}{\texttt{johnjanik/Adelic\_ATG} at \texttt{8a1a38a}}. Internal links point to this version. These manuscripts supply definitions and earlier arguments for review.
+
+\tagline{Modular cuts}\emerge, pp.~2--17, supplies recurrence, the fluctuation graph, half-lines and fixed-modulus counting. The compatible residue space, its two metrics and the readout here refine that construction. We use the marked profiles as an available experiment. Neither the physical survival of this sector nor a common implementation cost for all its measurements has been proved.
+
+\tagline{Tensor comparison}The preorder permits more maps than unitary dynamics. For example, the unnormalized tensors $|01\rangle+|10\rangle$ and $|01\rangle+2|10\rangle$ interconvert by one-site $\diag(1,2)$ and its inverse, with dyadic height at most $n$ on $n$ copies. Both have total occupation one. Their normalized marginal entropies are $\log2$ and $h(1/5)$. Thus the preorder alone cannot identify physical entropy. See \prev{Black_Hole_Information/bhi-01.pdf}{BHI-01}, pp.~1 and 12. The tests on pp.~8--11 retain more structure.
+
+\subh{Physical benchmarks and related theorems}
+\href{https://doi.org/10.1007/BF02757029}{Bekenstein, \emph{Black Holes and the Second Law}} (1972), p.~738, Eq.~(1) and footnote 4, states the area ansatz with coefficient still open. \href{https://doi.org/10.1007/BF02345020}{Hawking (1975)} supplies the temperature. See \wald, Eqs.~(1), (5), (9), (10) and \S3, for the event horizon, first law, Einstein entropy and distinction between Hawking and Unruh effects. \source{0706.0622}{Visser}, Eqs.~(112) and (118), gives Kerr angular velocity and area.
+
+For comparison with the modular identities, see \source{math/0412061}{Araki and Zsid\'o}, Thms.~2.1--2.2, \source{1703.10656}{Casini, Test\'e and Torroba}, \S7, and \source{2107.00039}{Morinelli, Tanimoto and Wegener}, Thm.~4.3 and Prop.~5.3. Our calculation uses their type of null-cut geometry on arithmetic channels. It makes no assertion of a bulk quantum field theory. The Weyl normalization is the one on p.~7 of \emerge.
+
+\source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(6) and p.~6, shows how a local entropy density and focusing determine a coupling given a Clausius hypothesis. Our test on p.~12 uses final stationarity and asks for a coupling measured separately. Taking the area density from the desired law would make that check circular.
+\subh{Reproduce the finite calculations}
+Run \texttt{python3 -B check\_horizon.py} with NumPy. The script tests primitive lifts, a Fourier pulse, all binary weights through $q=10$, larger incidence spectra through $q=400$, 24 three-charge cases and 36 Kerr derivatives. It writes \texttt{slices.csv}. Use \texttt{-{}-plot} with ReportLab to redraw the figure. Run pdfLaTeX twice on \texttt{horizon.tex}. The script checks finite identities. The arguments supply the limiting results.
+
+\end{document}

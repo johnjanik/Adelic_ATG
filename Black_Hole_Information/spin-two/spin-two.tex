@@ -1,0 +1,511 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic stress generate a massless spin-two response?},
+pdfsubject={A low-energy test of translation symmetry and the coupling to area},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}STRESS AND SPIN\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Stress, translations and gravitational response\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{8a1a38a}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8a1a38a3b4674dc0210cb537c2d02ca506607885/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ae}{\mathcal A}
+\newcommand{\GF}{G_{\rm far}}
+\newcommand{\GA}{G_{\rm area}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\Lambda}
+\newcommand{\Dir}{D_{\rm cal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\zer}{\mathbf 0}
+\newcommand{\pih}{P_h}
+\newcommand{\comp}{\mathcal K}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\meas}{\mathcal E}
+\begin{document}
+\color{ink}
+
+\newcommand{\U}{\mathcal U}
+\newcommand{\K}{\mathsf K}
+\newcommand{\Hess}{\mathsf H}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Rho}{\varrho}
+\newcommand{\ph}{\varphi}
+\newcommand{\Tflux}{\mathcal T}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\He}{\mathcal H}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Hh}{\mathsf H}
+\newcommand{\pa}{\partial}
+\newcommand{\grad}{\nabla}
+\newcommand{\KL}{d_{\rm P}}
+\newcommand{\me}{\mathrm e}
+\newcommand{\pbox}[1]{\boxed{\displaystyle #1}}
+
+
+\newcommand{\W}{\mathcal W}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathscr K}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ddG}{\mathrm d\Gamma}
+\newcommand{\idty}{\mathrm{id}}
+\newcommand{\weak}{\rightharpoonup}
+\newcommand{\mass}{\mathsf M^2}
+\newcommand{\Uc}{\mathsf U}
+\newcommand{\ee}{e_\delta}
+\newcommand{\GG}{G_2}
+\newcommand{\Rd}{\mathscr R}
+\newcommand{\RR}{\mathsf R}
+
+
+\pg{01}{Can arithmetic stress generate a massless spin-two response?}{THE CONCLUSION}
+The test is whether the same arithmetic dynamics predicts attraction between stationary masses and focusing by a light pulse. In the normalization of the preceding study this requires $\lambda=8\pi g^2$.
+
+\boxx[alert]{\warn{Answer for the present construction}There is a conserved null momentum in the selected fluctuation theory. The scalar action also has a conserved stress tensor in one space and one time dimension in the absence of sources. Neither result selects a four-dimensional graviton. In fact the proposed cubic response conflicts with a direct massless interpretation of the modes carrying the force.}
+
+\subh{Why the conflict persists at low energy}
+The area test singles out a uniform arithmetic change of the Dirac levels. In the scalar model that change can be recognized from two derivatives of the potential, its quadratic form and its cubic form. Every linear symmetry of both forms must fix the change. The same argument works in arbitrarily low energy bands.
+
+A transverse translation would have to move the uniform source if its force were carried by ordinary propagating massless modes with nonzero transverse momentum. The two requirements are incompatible. With a fully massless interpretation, averaging over translations of length $1/(\la\delta)$ for a mass cutoff $\la\delta$ gives a relative discrepancy of
+\[
+       1-4\int_0^1 r^3 J_0(r)\dd r=0.1590255365\ldots
+\]
+in the translation test of the cubic vertex. Here $J_0$ is the Bessel function of order zero. The discrepancy survives as the band shrinks.
+
+\tagline{Scope}The argument concerns the direct identification of the scalar modes with physical particles. A constrained metric response, additional fields, or a different emergence map may evade it. The arithmetic framework as a whole remains open.
+
+{\small\color{teal}\slink{02}{The two stress calculations, pp.~2--5}\quad$\cdot$\quad
+\slink{06}{The low-energy test, pp.~6--8}\\
+\slink{09}{Rotations and arithmetic angles, pp.~9--11}\quad$\cdot$\quad
+\slink{12}{The spin-two benchmark, pp.~12--14}\\
+\slink{15}{Research tests and sources, pp.~15--16}}
+
+\pg{02}{What is available before assuming gravity?}{THE ARITHMETIC DATA}
+Use $c=\hbar=k_{\rm B}=1$. The finite arithmetic corner has a recurrent modular clock. The continuous null direction below uses the specific fluctuation limit of \Fnd{emergence}{38}, with primitive numerator and denominator residues retained. Selection of that limit is a separate problem.
+
+\subh{A global null translation}
+Let $X=\prod_p(\Z_p^2\setminus p\Z_p^2)$ with primitive Haar probability $\nu$. Write $\av{f}=\int_X f\dd\nu$. On the symmetric Fock space over $L^2(X,\nu)\otimes L^2(\R_+,\dd k/k)$, a displacement of the cut by a real cylinder $b(z)$ obeys
+\[
+       K_a-K_{a+b}=2\pi\PP(b),\qquad \PP(b)=\ddG(b(z)k) .
+\]
+Here $K_a=-\log\Delta_a$ is the full vacuum modular generator of the right cut algebra. This equality holds on the smooth finite-particle core. The operators $\PP(b)$ commute with $\PP(\one)$ and are positive for $b\ge0$. This supplies an integrated flux with fixed normalization.
+
+\subh{A second construction to be tested}
+Retaining normalized height $u$ in the counting limit gives the real transverse space and quadratic form
+\[
+ \comp=L^2((0,1]\times X,2u\dd u\dd\nu),\qquad
+ H=u^2I+B,\qquad (Jf)(u,z)=f(z).
+\]
+The previous model uses $\la^2 H$ as longitudinal mass squared, $\la>0$ an inverse length. On the marks the measured prime shifts give
+\[
+   \ip{f,Bf}=\sum_{p,\sigma=\pm 1}\alpha_p
+           \|f\circ T_p^\sigma-f\|_2^2,\qquad
+    \ker B=\R\one,\quad 0\le B\le\|B\|I .
+\]
+Rates and maps are specified on pp.~9 and 16. The tested field is a bounded scalar change of the geometric levels of $\Dir$ in primitive units, copied with the prescribed Fourier and reflection symmetries. Its original point metric stays fixed.
+
+\boxx{\tagline{Physical choice}The additional motion uses $P_-=\la^2 H/(4k)$, $P_+=k$. Boost covariance alone admits many other mass operators. This choice, and the area extracted from a transverse heat measurement, are hypotheses under scrutiny.}
+
+\pg{03}{From a conserved charge to local stress}{A VACUUM FLUCTUATION TEST}
+At modulus $d$ there are $N_d=d^2\prod_{p\mid d}(1-p^{-2})$ orthonormal constant cell modes. Each normalized mode has unit current strength, regardless of the probability of its cell. In the equivalent momentum measure $\dd k$, put
+\[
+ j_i(v)=\frac1{\sqrt{4\pi}}\int_0^\infty\sqrt k\,
+       [a_i(k)e^{-\ii kv}+a_i^\dagger(k)e^{\ii kv}]\dd k ,
+ \qquad [a_i(k),a_j^\dagger(l)]=\delta_{ij}\delta(k-l).
+\]
+Normal ordering puts annihilators on the right. With $\widehat h(k)=\int e^{\ii kv}h(v)\dd v$, define
+\[
+ T_N(h)=\sum_{i=1}^N\int h(v):j_i(v)^2:\dd v .
+\]
+Integration over the full line gives $\sum_i\int k a_i^\dagger(k)a_i(k)\dd k$ on this subsystem. A coherent displacement $\ii\sqrt{k}\widehat f(k)$ in one mode gives the mean density $\pi|f'(v)|^2$, in agreement with the modular energy experiment.
+
+\subh{Smearing along a bounded part of the ray}
+For real smooth compactly supported $h$, the two-creation part alone acts on the vacuum. The squared norm per channel is
+\[
+ c_h=\frac{2}{(4\pi)^2}\int_0^\infty\int_0^\infty
+       k l\,|\widehat h(k+l)|^2\dd k\dd l
+    =\frac1{48\pi^2}\int_0^\infty s^3|\widehat h(s)|^2\dd s .
+\]
+The factor two counts the two contractions. The second equality integrates $k(s-k)$ from zero to $s$. Different channels create orthogonal pairs. Therefore
+\[
+               \boxed{\|T_{N_d}(h)\Omega\|^2=N_d c_h .}            \tag{1}
+\]
+For every nonzero such $h$, $c_h>0$. The same computation for the Schwartz example $h(v)=e^{-v^2/2}$ gives $c_h=1/(48\pi)$. At modulus 256 the 49,152 channels already give variance $325.9493$ in this example. The pair term in the integrated translation vanishes, since strictly positive momenta cannot sum to zero.
+
+\boxx{\tagline{Why Haar weights do not cancel this}An unnormalized cell pulse has amplitude proportional to the square root of its mass. The generator of translation has to move a \emph{normalized} pulse at unit speed in every cell. Weighting each stress by its cell probability would change that speed.}
+
+\pg{04}{Does another stress operator avoid this?}{THE LOCAL WARD IDENTITY}
+A Ward identity specifies how the proposed generator acts on measured fields. Here the current commutator is $[j_i(v),j_i(w)]=\ii\delta'(v-w)/2$. Thus the finite stress implements
+\[
+             [T(h),j_i(f)]=\ii j_i(h f') .                         \tag{2}
+\]
+Use Schwartz smearing, allowing complex $f$ by linearity. Assume (2) holds weakly between the vacuum and finite packets for every normalized real cylinder channel, with $T(h)\Omega$ a Hilbert vector.
+
+\boxx[alert]{\warn{Obstruction}For nonzero real compactly supported $h$ these requirements are inconsistent at infinite resolution. This excludes any implementation with that domain and that current action.}
+
+\tagline{Proof}Subtract the finite $T_N(h)$ for any $N$ orthonormal channels. The difference commutes weakly with the annihilation packets in those channels. Indeed a test with negative-frequency Fourier support isolates an annihilator and arbitrary smooth momentum packets away from zero are available. Between the vacuum and a one-particle bra, the commutator determines the projection of $T(h)\Omega$ on each same-channel two-particle space. It must equal the finite answer. Bessel's inequality now requires $\|T(h)\Omega\|^2\ge N c_h$ for every $N$. \hfill$\square$
+
+\subh{Also smear the second null coordinate}
+In the canonical free extension of p.~2, translate the pair by $P_-$ and smear that displacement with a smooth compactly supported $b$, where $\widehat b(0)=1$. In a real internal basis the diagonal pair kernel, formerly the identity, becomes the operator
+\[
+   \widehat b\!\left(\tfrac{\la^2}{4}(1/k+1/l)H\right).
+\]
+A finite pair norm would require its Hilbert--Schmidt norm squared inside the integral on p.~3. Since $H$ is bounded, at sufficiently large $k,l$ this operator is within $1/2$ of the identity in norm. Its Hilbert--Schmidt norm is infinite. A nonzero compactly supported smooth $h$ has an entire transform, so a positive-measure set of these packets contributes.
+
+\tagline{Limit}This last argument tests the canonical free lift with all internal channels. Integrated charges, quadratic forms on smaller domains and other bulk theories have different requirements. Failure of a null restriction by itself would not exclude a bulk stress tensor.
+
+\pg{05}{The stress tensor the action does supply}{LONGITUDINAL TRANSLATIONS}
+A second route works classically. Take $\eta_{ab}=\operatorname{diag}(-1,1)$ in coordinates $(t,x)$ and use the real $\comp$ inner product from p.~2. The previous action has density
+\[
+ L=-\frac{\ip{\partial^a\ph,\partial_a\ph}}{2g^2}
+     -\frac{\la^2}{g^2}V(\ph)-\ip{J\rho,\ph},\qquad
+             V(\ph)=\int_0^1\U_u(\ph(u))\,2u\dd u .
+\]
+For example, set $h=1+\beta\ph>0$, $d(a,b)=a\log(a/b)-a+b$ and use
+\[
+ \U_u=\frac1{\beta^2}\int_X\left[
+       \sum_{p,\sigma}\alpha_p d(h\circ T_p^\sigma,h)
+              +u^2d(h,1)\right]\dd\nu .
+\]
+At zero, $V'=0$ and $V''=H$ for every positive $\beta$. This is an effective scalar action for level shifts. The construction of the original spectral triple does not mandate this action.
+
+\subh{A symmetric tensor and its divergence}
+Varying the field gives $\Box\ph-\la^2\nabla V=g^2J\rho$. For smooth fields in the positive range the field stress satisfies
+\[
+\begin{aligned}
+ \Theta_{ab}&=\frac1{g^2}\left[\ip{\partial_a\ph,\partial_b\ph}
+  -\eta_{ab}\left(\tfrac12\ip{\partial^c\ph,\partial_c\ph}
+                      +\la^2V(\ph)\right)\right],\\
+ \partial^a\Theta_{ab}
+  &=g^{-2}\ip{\Box\ph-\la^2\nabla V,\partial_b\ph}
+        =\ip{J\rho,\partial_b\ph}.
+\end{aligned}
+\]
+The mixed derivatives cancel by the product rule. At zero source the tensor is conserved and the energy is nonnegative. An external source exchanges energy and momentum with the field. Conservation of a combined system requires dynamical matter with the compensating divergence.
+
+\subh{Which channel charges survive the second motion?}
+On one-particle wave packets away from $k=0$ the proposed second translation gives
+\[
+        [P_-,k\M_b]=\frac{\la^2}{4}[B,\M_b] .
+\]
+Acting on the constant residue profile, the last commutator gives $Bb$. Hence only constant cylinder weights commute with this motion. This explains how total null momentum survives even while the marked cells exchange momentum.
+
+\boxx{\tagline{What is still missing}The indices take two values. The integral over marks cancels the exchange terms. Longitudinal conservation holds for every $\beta$ and imposes no four-dimensional stress identity.}
+
+\pg{06}{The uniform shift is detectable by the action}{A LOW-ENERGY SYMMETRY TEST}
+Let $\T=V'''(0)$ be the real symmetric cubic form. In the model on p.~5 the Hessian at a uniform shift $s\one$ is $H/(1+\beta s)$. Consequently
+\[
+         \T(\one,f,k)=-\beta\ip{f,Hk}.                              \tag{3}
+\]
+For the more general class on p.~14, (3) with $\beta=8$ is precisely the desired local response test. Here we only need $\beta\ne0$ and locality in the height variable.
+
+\subh{Restrict the proposed symmetry to low energies}
+For $0<\delta\le1$ take the spectral projection $Q_\delta=\one_{[0,\delta^2]}(H)$ and set
+\[
+ e=\ee=Q_\delta J\one=\one_{\{u\le\delta\}},\qquad
+     E_\delta=\|e\|_H^2=\ip{e,He}=\frac{\delta^4}{2}.
+\]
+Every vector in this spectral band vanishes at $u>\delta$ because $H(u)\ge u^2 I$. By height locality, (3) therefore holds on the band with $\one$ replaced by $e$. Pairings with this one fixed slot extend to the energy norm. We do not assert general boundedness of the trilinear form on $L^2$.
+
+\boxx{\tagline{Theorem}Suppose a real orthogonal transformation $U$ commutes with $H$ and preserves the cubic vertex on the indicated tests in the band. Then $Ue=e$. No hypothesis about preservation of residue cells or height by $U$ is needed.}
+
+\tagline{Proof}Compare the trilinear form before and after applying $U$ to the triple $(e,e,U^{-1}e)$. Both expressions have a slot equal to $e$. By (3),
+\[
+ \begin{aligned}
+ D_\delta(U)&=\T(Ue,Ue,e)-\T(e,e,U^{-1}e)\\
+   &=-\beta\left(E_\delta-\ip{e,HUe}\right)
+    =-\frac{\beta}{2}\|Ue-e\|_H^2 .
+ \end{aligned}\tag{4}
+\]
+The energy norm is definite since $u=0$ has zero measure. Invariance forces the result. \hfill$\square$
+
+The theorem tests a linear action on the measured field that preserves the quadratic and cubic terms separately. It allows arbitrary mixing of the marks. More general symmetries can relate variations of different orders.
+
+\tagline{Point transformations}Even a nonlinear, vacuum-preserving change $F(\ph)$ at each $(t,x)$ must be linear if it is a smooth invertible isometry of the flat kinetic metric. Differentiating $\ip{DF f,DF k}=\ip{f,k}$ shows $\ip{D^2 F[h,f],DF k}$ is antisymmetric in $f,k$ and symmetric in $h,f$. Cycling gives zero. Surjectivity of $DF$ forces $D^2 F=0$. This argument excludes neither derivative-dependent transformations nor gauge constraints.
+
+\pg{07}{How large is the violation for massless modes?}{A QUANTITATIVE BOUND}
+Suppose transverse translations are represented by real orthogonal $U(a)$ on the fields, strongly continuous with $a\in\R^2$, commuting with $H$. On complexifying, denote their joint momentum by $\bk$. The longitudinal evolution in the test gives
+\[
+      P_0^2-P_1^2=\la^2 H,\qquad 0\le|\bk|^2\le\la^2H.
+\]
+The inequality is the positive-mass condition for a four-dimensional interpretation. A massless mode requires equality on the right, independently of its helicity.
+
+\subh{Average over the direction of displacement}
+In the normalized vector $H^{1/2}e/\sqrt{E_\delta}$ take the joint spectral law of
+\[
+     r=\sqrt H/\delta,\qquad z=|\bk|/(\la\delta),\quad 0\le z\le r\le 1.
+\]
+The marginal of $r$ is exactly $4r^3\dd r$ by the height measure. Average $|D_\delta(U(a))|/(|\beta| E_\delta)$ over the circle $|a|=s/(\la\delta)$. By (4) the result is
+\[
+    \overline D_\delta(s)=\E[1-J_0(sz)],\qquad
+ J_0(t)=\int_0^{2\pi}\cos(t\cos\theta)\frac{\dd\theta}{2\pi} .      \tag{5}
+\]
+This averages the experiment. It assumes no rotation symmetry of the theory.
+
+\boxx{\tagline{Stability}Let $F$ be the energy-weighted fraction with $z\ge\chi r$, $0<\chi\le1$. Even if (3) in the band has bilinear error at most $\eta|\beta|\|f\|_H\|k\|_H$, the measured violation satisfies
+\[
+          \overline D_\delta(1)+2\eta
+                    \ \ge\ \frac5{32}\chi^2 F^{3/2}.                 \tag{6}
+\]}
+
+\tagline{Proof}For $0\le t\le1$, Taylor's inequality for cosine gives $1-J_0(t)\ge t^2/4-t^4/64\ge15t^2/64$. The smallest integral of $r^2$ over a fraction $F$ places it at $r\le F^{1/4}$, giving $2F^{3/2}/3$. Each use of (3) in (4) costs at most $\eta|\beta|E_\delta$. These estimates give (6). \hfill$\square$
+
+\tagline{Reading the estimate}At $\chi=1$ the fraction counts genuinely massless modes. For $\chi$ slightly below one it also counts modes with small invariant mass relative to the longitudinal mass. Thus an asymptotic interpretation requires checking symmetry at distances of order $1/(\la\delta)$. A fixed displacement can have vanishing discrepancy merely because all momenta in the band go to zero.
+
+\pg{08}{Which modes actually carry the force?}{THE STATIC CONSEQUENCE}
+The preceding result uses energy weights. The static force gives greater weight to the softest modes. The distinction matters when passing to large distances.
+
+\subh{Change the weights explicitly}
+Let $\Pi$ be the joint spectral projection onto $|\bk|^2=\la^2 H$. In the uniform source $J\one$, its spectral measure in $\sqrt H$ has the form $w(u)\,2u\dd u$ with $0\le w\le1$, by domination by the full measure. This uses commutation with $H$ and does not require $\Pi$ to be diagonal in the original height. The massless fraction in (6) at $\chi=1$ is
+\[
+ F_\delta=\frac4{\delta^4}\int_0^\delta u^3w(u)\dd u,\qquad
+ \frac1\delta\int_0^\delta w(u)\dd u\le F_\delta^{1/4}.
+\]
+Indeed moving a fixed integral of $w$ to the left end minimizes the weighted integral.
+
+For a line separation $R$, set $t=\la R$. The line Green kernel of mass $\la u$ is $e^{-tu}/(2\la u)$. After multiplying by $\la^2 R$, the total and massless responses in the uniform source are
+\[
+         1-e^{-t},\qquad t\int_0^1 e^{-tu}w(u)\dd u .               \tag{7}
+\]
+If the relative symmetry and calibration errors vanish as $\delta\to0$, then $F_\delta\to0$. The second expression tends to zero. To see this, split at $A/t$, use the mean bound above on the first part for fixed $A$ and bound the tail by $e^{-A}$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{defect.pdf}\end{center}
+{\small For a fully massless channel, (5) gives $0.159026$ at $s=1$ for every band. The right panel compares the two weights when $w(u)=u^2$. The total force persists even though the projected contribution vanishes.}
+
+\pg{09}{Which rotations respect the measured marks?}{AN EXACT ARITHMETIC RESULT}
+Write $z=(x,y)$ and $n_p=v_p(x_p)-v_p(y_p)$, finite almost surely. Multiplication of the rational label by $p$ gives
+\[
+ T_p(x,y)=
+ \begin{cases}(px,y)&p\nmid y,\\(x,y/p)&p\mid y.\end{cases}
+\]
+This shifts $n_p$ by one and leaves the other valuations fixed. The measure Jacobian $j_p$ is $1/p$ or $p$ in the two branches. The inverse step exchanges the two coordinates in this formula.
+
+\boxx{\tagline{Theorem}On the residue space, every continuous circle action by measure-preserving relabelings commuting with $B$ is trivial. No preservation of particular finite partitions or individual arrows is assumed.}
+
+\subh{Recover the primes from the transition rates}
+At $z$, the jump to $w=T_p^\sigma z$ has rate
+$c(z,w)=\alpha_p(1+j_{p,\sigma}(z))$. This follows by changing variables in the inverse term of the quadratic form. For an edge and its reverse,
+\[
+                \frac{c(z,w)}{c(w,z)}=j_{p,\sigma}(z)\in\{p,1/p\}.
+\]
+Thus the two rates determine $p$ and the direction towards $n_p=0$ (ratio $p$). These graphs are disjoint almost everywhere by the valuations. Commutation with $B$ preserves the weighted neighbor measures. Indeed the operator at each point is the difference between the diagonal mass and the jump measure, determined on a countable generating algebra of cylinders. Nonsingularity lets us discard null sets along all finite paths.
+
+\subh{Use the remaining symmetries}
+Each $p$-line is a copy of $\Z$ with a distinguished origin where both edges point outwards. A relabeling $S$ must obey $S T_p=T_p^{\epsilon_p}S$, with a sign constant along the line. A $q$-edge for $q\ne p$ preserves $n_p$ before and after $S$, so the sign is constant across those edges too (move off zero first). Ergodicity makes the sign global. The circle has no homomorphism to $\{\pm1\}$ other than the trivial one since every element is a square.
+
+Now $S$ preserves each valuation. The two coordinatewise ratios $S_x(z)/x$ and $S_y(z)/y$ are units invariant under every step, hence constant by ergodicity. A continuous circle cannot rotate these profinite unit groups. More explicitly, each finite unit quotient has trivial image by divisibility of the circle. \hfill$\square$
+
+\pg{10}{A circle can nevertheless appear in a limit}{A CONSTRUCTION FROM PRIME UNITS}
+Exact rigidity need not persist for measurements that change with the resolution. Here is a supply of angular variables with vanishing transport energy. They use the same primitive-pair measure.
+
+\subh{Form a phase at a large odd prime}
+Let $\omega_p(z)$ be the value of a chosen multiplicative character $\chi_p$ of order $p-1$ applied to the unit part of $x_p/y_p$ reduced modulo $p$. This is uniform on the $(p-1)$st roots of unity. Distinct primes are independent. For each prime $\ell$,
+\[
+ \omega_p(T_\ell z)=d_p(\ell)\omega_p(z),\qquad
+ d_p(\ell)=\begin{cases}\chi_p(\ell)&\ell\ne p,\\1&\ell=p.\end{cases}
+\]
+Both branches of the arrow multiply the ratio by $\ell$. Inversion exchanges the coordinates and conjugates the phase.
+
+Take a subsequence of odd primes along which the vectors $(d_p(\ell))_\ell$ converge coordinatewise. This exists by compactness of the countable product of circles. Pair consecutive members $p_j,q_j$ of that subsequence, without reuse, and put
+\[
+                 Z_j=\omega_{p_j}\overline{\omega_{q_j}}.
+\]
+Its law is uniform on roots of order $\operatorname{lcm}(p_j-1,q_j-1)\to\infty$. Its step phases $d_j(\ell)=d_{p_j}(\ell)/d_{q_j}(\ell)$ tend to one at every fixed prime.
+
+\subh{What survives the limit}
+For fixed nonzero integer $m$, $Z_j^m$ is eventually orthogonal to any fixed cylinder test, and hence tends weakly to zero. Yet
+\[
+ \ip{Z_j^m,BZ_j^m}=2\sum_\ell\alpha_\ell|d_j(\ell)^m-1|^2\to0.
+\]
+In fact $\|BZ_j^m\|_\infty\to0$ by the rate formula of p.~9 and $\sum_\ell(1+\ell)\alpha_\ell<\infty$. The complex pairing here is sesquilinear.
+
+\boxx{\tagline{A real angular degree of freedom}Each finite list of trigonometric moments converges to the uniform circle law independently of fixed residue measurements. Disjoint pairs supply a second independent circle. This construction requires choices of characters and subsequence. It does not give a preferred rotation of the original space.}
+
+\pg{11}{Test the most favorable momentum assignment}{WHAT ANGULAR MODES CAN AND CANNOT DO}
+Keep a radial window $u\le\delta$, set $r=u/\delta$, and normalize its measure to $2r\dd r$. Use $Z_j=e^{\ii\theta_j}$ from p.~10. Choose $j$ large enough as $\delta\downarrow0$ that $\|BZ_j^m\|_\infty=o(\delta^2)$ for every fixed Fourier mode by diagonal selection.
+
+\subh{A disk of transverse momentum at quadratic order}
+For bounded radial profiles with finitely many angular modes the rescaled mass operator $H/\delta^2$ acts in the limit as $r^2$. The limiting probability measure can be written
+\[
+     2r\dd r\,\frac{\dd\theta}{2\pi}
+       =\frac{\dd^2 k}{\pi},\qquad
+      \bk=r(\cos\theta,\sin\theta),\quad |\bk|\le1 .
+\]
+This gives a realization of the free transverse dispersion. On complex one-particle functions translations can multiply by $e^{\ii a\cdot\bk}$. If real orthogonal transformations are desired, identify real angular functions with functions satisfying $F(-\bk)=\overline{F(\bk)}$ by multiplying the odd part under $\bk\mapsto-\bk$ by $\ii$. This is a real isometry and preserves the uniform radial source.
+
+\subh{Why an angular harmonic is insufficient}
+An orbital rotation shifts $\theta$. A second independent circle $\gamma$ could transform by $\gamma\mapsto\gamma+n\alpha$ for a rotation through $\alpha$, for any integer $n$. Its first harmonics then carry opposite weights $\pm n$. The norm, free mass and fixed cylinder measurements distinguish no preferred $n$. Both angles can be shifted in the limit by multiplying numerator units at the chosen primes, with root-of-unity phases approaching the requested shifts. A graviton would require the correct little-group action, gauge constraints and stress coupling.
+
+\boxx[alert]{\warn{A check at cubic order}The radial term of the scaled vertex on these limiting profiles is $-\beta\int r^2 f g k$. The edge contribution vanishes on fixed angular polynomials because the expansion of each edge divergence starts at second order in the difference, with bounded background factors. The energy estimate on p.~10 controls those differences after scaling. The uniform vector is still detected by (3). Thus the disk translations violate cubic invariance by the massless amount in (5).}
+
+This is a limit of selected matrix elements and moments. It supplies neither a four-dimensional local net nor a proof of a physical scaling limit of the full interacting theory.
+
+\pg{12}{What would count as spin two?}{A FOUR-DIMENSIONAL BENCHMARK}
+A static potential alone cannot identify the spin. In the source $J\one$ the longitudinal Euclidean resolvent for $s>0$ is
+\[
+     \ip{J\one,(s+\la^2H)^{-1}J\one}
+         =\frac1{\la^2}\log(1+\la^2/s).
+\]
+There is a continuum threshold. The same logarithm comes from integrating a four-dimensional massless propagator over a transverse momentum disk. The presence of the logarithm settles neither the dimension nor the helicity.
+
+\subh{Resolve a pole before integrating over transverse variables}
+Assume a Lorentz-covariant four-dimensional simple pole coupled to symmetric conserved sources in signature $(-,+,+,+)$. With a parity-even numerator built from the metric and momentum, contraction with conserved sources removes explicit momenta. Up to an overall residue, the remaining form is
+\[
+       \mathscr P_b(T,S)=T^{\mu\nu}S_{\mu\nu}
+                 - b\,(\tr T)(\tr S),\qquad q^\mu T_{\mu\nu}=0 .
+\]
+Both tensor structures respect source conservation. Conservation alone leaves $b$ undetermined.
+
+\tagline{Null direction}Take $q=(1,0,0,1)$. Then $T_{0\nu}=-T_{3\nu}$ and similarly for $S$. Contributions with longitudinal indices cancel. Write $A=(T_{ij})_{1\le i,j\le2}$ and $D=(S_{ij})_{1\le i,j\le2}$, and take the two-dimensional traceless parts $A_0,D_0$. This gives
+\[
+   \boxed{\mathscr P_b(T,S)=\tr(A_0D_0)
+                +(\tfrac12-b)\tr A\tr D .}                         \tag{8}
+\]
+For $A_0=\left(\begin{smallmatrix}a&c\\c&-a\end{smallmatrix}\right)$ the two components rotate by twice the transverse rotation angle. Their complex combinations have weights $\pm2$. A transverse trace has weight zero.
+
+\boxx{\tagline{Physical discriminator}A positive residue with only these two tensor polarizations forces $b=1/2$. A positive scalar can coexist with the same conservation identity and gives $b<1/2$. With $A=D=I_2$ the response is $2-4b$. This tests the extra scalar directly. Null energy alone misses it.}
+
+\pg{13}{When the factor really is eight pi}{MATCH THE TWO PHYSICAL EXPERIMENTS}
+Grant one universally coupled metric perturbation $\gamma_{\mu\nu}$, an independently normalized stress tensor and the same simple pole in the static and radiative limits. Use the representative
+\[
+     -\Box\gamma_{\mu\nu}
+          =2\kappa\big(T_{\mu\nu}-b\eta_{\mu\nu}\tr T\big).
+\]
+Longitudinal gauge terms are immaterial to conserved exchange. For example start at $b=1/2$ and add a scalar $\sigma$ with positive kinetic energy, action density $-\partial_\mu\sigma\partial^\mu\sigma/2+d\sigma\,\tr T/2$, and metric contribution $d\eta_{\mu\nu}\sigma$. Then $-\Box\sigma=d\,\tr T/2$, so $d^2=4\kappa(1/2-b)$ realizes every $b<1/2$. This is a conditional four-dimensional model.
+
+\subh{Two normalizations with the same source}
+For a static mass $T_{00}=M\delta^3(\mathbf x)$ and negligible stresses, use $-\nabla^2(1/(4\pi R))=\delta^3$. Reading $\gamma_{00}=2\GF M/R$ gives
+\[
+                    \GF=\kappa(1-b)/(4\pi).
+\]
+For conserved traceless radiation with no incoming homogeneous field, $\gamma$ is traceless and divergence free. Thus $R_{vv}^{(1)}=-\Box\gamma_{vv}/2=\kappa T_{vv}$. Linearize Raychaudhuri about a stationary twist-free null section with vanishing expansion and shear, and impose final stationarity. For affine cut $a$ the area deficit is
+\[
+   \Delta A=\kappa\int\!\!\int_a^\infty
+                (v-a)T_{vv}\dd v\dd A_0,\qquad 8\pi\GA=\kappa .
+\]
+Both factors refer to the same metric and stress. Consequently
+\[
+            \frac{\GA}{\GF}=\frac{1}{2(1-b)} .                      \tag{9}
+\]
+
+\boxx{\tagline{Conditional implication}If the only long-range pole is the universal helicity-two pole, (8) gives $b=1/2$. The three-dimensional Green function supplies $4\pi$ and trace reversal supplies a factor of two. Then $\kappa=8\pi\GF$. If the ATG measurements really are $\GF=g^2/\la^2$ and $\lambda=8\pi\la^2\GA$, one obtains $\lambda=8\pi g^2$.}
+
+\tagline{Countertest}Keep $\GF$ fixed, set $b=1/4$ and take $\kappa=16\pi\GF/3$. Both sources remain conserved and the tensor pole survives. The area ratio is $2/3$. Even the existence of a massless tensor does not exclude a second long-range force.
+
+\pg{14}{Does this enforce the Dirac response?}{THE IDENTIFICATIONS THAT NEED PROOF}
+The normalization of the proposed area can be checked independently. Recall the assumptions of the previous variational study. For a small height-independent field $\ph$, the dimensionless Hessian has the separated form
+\[
+    H_\ph(u)=K_\ph+u^2\M_{v_\ph},\qquad K_0=B,\quad v_0=1 ,
+\]
+where $\M$ denotes multiplication, $K_\ph\ge0$ has a simple positive kernel vector, and $v_\ph$ is positive, bounded above and away from zero. For a kernel vector $h>0$ the candidate dimensionless area density is $a_\ph=h\av h/\av{v_\ph h^2}$, from $\lim_{\tau\to\infty}\la^2\tau J^*e^{-\tau\la^2 H_\ph}J\one$. It satisfies
+\[
+           K_\ph a_\ph=0,\qquad \av{v_\ph a_\ph^2}=\av{a_\ph}.
+\]
+Assume differentiability of this density and of the Hessian in the measured coordinate. The density has no automatic differentiability guarantee from a gapped spectrum of the original Dirac operator.
+
+\subh{How the third derivative enters}
+At the vacuum $a_0=1$. Symmetry of the third variation gives $H'_0[f]\one=H'_0[\one]f$. Separating the two powers of $u$ and differentiating the displayed identities gives
+\[
+ K'_0[\one]f=-B a'_0[f],\qquad
+ v'_0[f]=f v'_0[\one],\qquad
+ \av{v'_0[f]}=-\av{a'_0[f]} .
+\]
+Since $\ker B$ consists of constants, $a'_0[f]=\beta f$ for all tests is equivalent to $H'_0[\one]=-\beta H_0$, or (3). The mean fixes the constant ambiguity.
+
+\subh{The source convention matters just as much}
+Write $j_a=\int_a^\infty(v-a)\mathcal T(v,z)\dd v$ for weighted null energy per unit $\nu$. In $v=t+x$, $r=t-x$, the scalar calculation uses $\rho=2\eps[-\partial_v(2\pi j_v)]\delta(r)$ as the sheet source ($\dd t\dd x=\dd v\dd r/2$). Its final-value solution has $\ph=-\pi g^2\eps j_a$ at the cut. Thus the deficit in $a$ has coefficient $\lambda=\pi\beta g^2$. Multiplying that source by $c$ instead changes the matching condition to $c\beta=8$.
+
+\boxx[alert]{\warn{Logical boundary}A tensor Ward identity constrains the metric response in (8). It cannot by itself identify a heat measurement with metric area or a modular source with physical stress. The number eight in (3) is conditional on both identifications.}
+
+\pg{15}{A test for the next arithmetic model}{FROM AN OBSTRUCTION TO A CALCULATION}
+\subh{Separate the propagating field from the constraint}
+A static metric can be sourced through constraints. In linearized gravity a stationary mass has $T_{00}$ but no transverse traceless spatial stress in its rest frame. Inferring that the static field must itself be a physical radiative oscillator would discard this distinction. The obstruction on pp.~6--8 applies to the direct particle interpretation of the measured scalar field.
+
+A useful next calculation is a response matrix before any angular integration. On a candidate transverse plane use three normalized source polarizations
+\[
+ E_+=\frac1{\sqrt2}\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \quad E_\times=\frac1{\sqrt2}\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \quad E_0=\frac{I_2}{\sqrt2}.
+\]
+At a null pole (8) predicts the residue matrix $\operatorname{diag}(1,1,1-2b)$ after one common normalization. The pure tensor target has eigenvalues $(1,1,0)$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{channels.pdf}\end{center}
+
+\tagline{First test}Construct two shear variations of the measured geometry and a trace variation. Derive their transformations and couplings to dynamical matter. Verify four translation identities and a conserved total source. A shear chosen by hand leaves the normalization question open.
+
+\tagline{Second test}Compute the pole matrix and the static constraint response from those same variables. A surviving scalar residue or independently adjustable source normalization invalidates the simple matching argument. A successful pole test must still be related to the area observable of p.~14 and to a causal horizon.
+
+\boxx{\tagline{Status}The calculations establish neither an event horizon nor the Bekenstein--Hawking state count. They give necessary diagnostics for a mechanism that could explain their shared gravitational coefficient.}
+
+\pg{16}{Sources and independent checks}{RESEARCH RECORD}
+\subh{Arithmetic inputs and preceding studies}
+The baseline is \href{https://github.com/johnjanik/Adelic_ATG/tree/8a1a38a3b4674dc0210cb537c2d02ca506607885}{Adelic\_ATG at \texttt{8a1a38a}}. See \Fnd{diagonal}{6}, pp.~9--13, for the calibrated operator, \Fnd{emergence}{38}, pp.~2--17, for recurrence and the chosen continuous representation, and \Fnd{marking}{40}, pp.~3 and 11, for marked steps and source rates. In the residue form,
+\[
+       \alpha_p=\frac{\sum_{j\ge p}\log(1+1/j)/\operatorname{lcm}(1,\dots,j)}
+                         {\sum_{j\ge1}\log(1+1/j)/\operatorname{lcm}(1,\dots,j)} .
+\]
+The rates decay exponentially. The arguments use positivity and $\sum_p(1+p)\alpha_p<\infty$.
+
+\tagline{Null measurements}\emph{What can Adelic ATG derive about a horizon?}, pp.~2--4, gives the primitive cells and cut identities. \emph{Does modular energy change the area?}, pp.~2--5 and 9, gives the coherent energy and the second null translation.
+
+\tagline{Force and cubic response}\emph{Can the calibrated Dirac operator give a universal force?}, pp.~4--9, derives the height law, the kernel of $B$ and the line Green function. \emph{Does one arithmetic action fix the gravitational coupling?}, pp.~5--13, gives the scalar action, heat limit, source prescription and differentiated area identities. The new test uses them as conditional input.
+
+\subh{Physical benchmarks}
+The null focusing comparison uses the linearized Raychaudhuri equation, as in \source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(6), with final stationarity here. See \source{gr-qc/9912119}{Wald}, Eqs.~(5), (9)--(10), for the black-hole normalization. For the additional scattering hypotheses behind soft-graviton universality see \href{https://doi.org/10.1103/PhysRev.135.B1049}{Weinberg (1964)}. The pole calculation on pp.~12--13 is direct and assumes no arithmetic scattering matrix.
+
+\tagline{A further consistency test}The \href{https://doi.org/10.1016/0370-2693(80)90138-2}{Weinberg--Witten theorem} restricts a Lorentz-covariant conserved stress tensor whose charge supplies the four-momentum of massless particles of spin greater than one. A proposal with a covariant matter source and gauge-dependent gravitational energy must distinguish the two. We do not assume the theorem's hypotheses for ATG.
+
+\subh{Reproduction}
+Run \texttt{python3 -B check\_spin.py} with NumPy and SciPy. Add \texttt{-{}-plot} with ReportLab for the figures. The checks compare vacuum pair norms, an arithmetic Hessian, the translated cubic vertex, angular and static quadratures, and conserved-source residues. They test examples of the proofs. No physical coupling is fitted.
+
+\end{document}

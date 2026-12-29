@@ -2,6 +2,23 @@
 
 [Adelic ATG](../README.md) · [Foundations](../Foundations/README.md) · [Original notes 1–54](../atg/README.md)
 
+## Gravity and the area law
+
+Can one dynamics predict both a long-range force and the focusing of a horizon by a light pulse? These studies follow BHI-14. The comparison with four-dimensional gravity is a test of the arithmetic constructions. A physical event horizon, a common Newton constant and a count of black-hole states still need a derivation.
+
+| Study | Result | Reproduction |
+| --- | --- | --- |
+| [Area-law audit](area-law-audit/area-law-audit.pdf) | A numerical calibration of the Schwarzschild slope leaves the physical area and Kerr dependence unexplained. | [Guide](area-law-audit/README.md) |
+| [What can Adelic ATG derive about a horizon?](horizon-test/horizon.pdf) | Modular cuts measure relative cell weights. Causal order and exterior charges leave the horizon area undetermined. | [Guide](horizon-test/README.md) |
+| [Does modular energy change the area?](modular-response/modular-response.pdf) | Coherent perturbations give a normalized null energy. The matter source and gravitational response remain separate choices. | [Guide](modular-response/README.md) |
+| [Can the calibrated Dirac operator give a universal force?](dirac-mixing/dirac-mixing.pdf) | Marked prime mixing with a chosen radial mass law gives a common leading potential for fixed unit profiles. | [Guide](dirac-mixing/README.md) |
+| [Does one arithmetic action fix the gravitational coupling?](one-action/one-action.pdf) | The proposed local area test becomes a cubic identity in a scalar model. Its slope is free even with the vacuum force fixed. | [Guide](one-action/README.md) |
+| [Can arithmetic stress generate a massless spin-two response?](spin-two/spin-two.pdf) | The uniform cubic identity obstructs interpreting the force-carrying scalar modes as freely translating massless modes. A pure tensor pole would give the required normalization under additional physical identifications. | [Guide](spin-two/README.md) |
+
+**Next test** · Construct two shear responses and a trace response, check the total stress conservation law, and derive the static constraint and the radiative pole from the same variables. The [pole calculation](spin-two/pole.csv) gives a benchmark for distinguishing the two shear modes from an additional scalar.
+
+## Reconstruction and information
+
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
 ## BHI-14 · What the physical probe sees

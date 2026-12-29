@@ -1,0 +1,418 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic modular inclusions produce gravitational focusing?},
+pdfsubject={Localized energy, area response and an independent force test},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MODULAR RESPONSE\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Energy, area and the long-range coupling\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{8a1a38a}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8a1a38a3b4674dc0210cb537c2d02ca506607885/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\wald}{\source{gr-qc/9912119}{Wald}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cc}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\vol}{\mathcal A}
+\newcommand{\dc}{d_{\rm c}}
+\newcommand{\dpres}{d_{\rm ATG}}
+\newcommand{\Sg}{s_\gamma}
+\newcommand{\Aphys}{A_{\rm phys}}
+\newcommand{\GN}{G_{\rm N}}
+\newcommand{\sfmt}[1]{\textsf{\small\color{grey}#1}}
+\begin{document}
+\color{ink}
+
+\newcommand{\vac}{\omega_0}
+\newcommand{\zi}{\zeta(2)}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Qf}{\mathcal Q}
+\newcommand{\Drel}{D}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\mub}{\overline b}
+\newcommand{\Mod}{\mathcal P}
+\newcommand{\Gf}{G_{\rm far}}
+\newcommand{\Gc}{G_{\rm cut}}
+\newcommand{\be}{\varepsilon}
+\newcommand{\ms}{\mathsf L}
+\newcommand{\Nop}{\mathcal N}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\GF}{\mathcal G}
+\newcommand{\qh}{\widehat{\Z}}
+\newcommand{\vv}{\mathrm{d}\Gamma}
+\newcommand{\Fou}{\widehat}
+
+\pg{01}{Does modular energy change the area?}{A TEST OF ARITHMETIC BACKREACTION}
+The earlier horizon study obtained transverse fractions from a selected continuous limit of Adelic ATG. Does adding a localized pulse change the geometry, with the same coupling that a distant observer would measure from gravitational attraction?
+
+\boxx[alert]{\warn{Result}The modular inclusions by themselves do not give this response. In the existing limit a coherent pulse can carry positive energy while leaving the cut geometry unitarily equivalent to the vacuum geometry. Comparing the pulse with the vacuum gives a precise energy profile. Converting that profile to area leaves a free coefficient. The same horizon data admit inequivalent long-range responses.}
+
+\subh{Three ways to distinguish energy from gravity}
+\tagline{Change the state and repeat the measurement}The perturbed modular clocks move the cuts exactly as before. A second pulse measured against that perturbed background reads the same area fractions. The reference-dependent relative entropy has a different behavior. Its second cut derivative measures the localized energy density of a coherent pulse. See \slink{02}{pp.~2--3}.
+
+\tagline{Forget just one sign}Keeping a coherent displacement and averaging its two signs give identical energy statistics. In the weak-pulse limit their relative entropies against the vacuum are of orders $\lambda^2$ and $o(\lambda^2)$, respectively. This separates the two proposed sources of area change even at fixed transverse support. See \slink{04}{pp.~4--5}.
+
+\tagline{Test the force independently}The known modular dynamics preserve the independent residue channels. With an additional direction of motion one can obtain a static kernel proportional to $1/R$ with different coefficients on the same horizon, or lose the tail altogether. This is a test of inference from the null data, using scalar propagation. It does not claim a gravitational theory. See \slink{08}{pp.~8--11}.
+
+\subh{The missing equality}
+In units $c=\hbar=k_{\rm B}=1$, geometric focusing would have to yield
+\[
+ \underbrace{\mathcal D_a-\mathcal D_b}_{\text{independent area response}}
+       =8\pi\,\underbrace{\Gf}_{\text{independent coupling}}\,
+                \underbrace{(b-a)\En}_{\text{null energy times displacement}}
+\]
+for constant cuts $a<b$ before the pulse. Here $\mathcal D_a$ is the area still to be gained after cut $a$. Pages \slink{06}{6--7} and \slink{12}{12} give the general version and identify the precise missing input. This study concerns the existing construction and the extensions tested here. It does not exclude a different emergent dynamics.
+
+\pg{02}{The inclusion seen by the perturbed clock}{A STATEMENT ABOUT ONE STATE AT A TIME}
+Keep the continuous fluctuations of \emerge, pp.~5--17. This is a selected representation. The recurrent arithmetic clock on the original finite corner has no proper standard half-sided modular inclusion. We retain all primitive numerator and denominator residues in the fluctuation experiment. The mark space and one-particle Hilbert space are
+\[
+ X=\prod_p(\Z_p^2\setminus p\Z_p^2),\qquad
+ \K=L^2(X,\nu)\otimes L^2(\R_+,\dd p/p).
+\]
+Here $\nu$ is normalized Haar measure conditioned on $X$ inside $\qh^2$. A cylinder is an event defined by residues at a finite modulus. The variable $p>0$ in the second factor denotes null momentum, distinct from a prime in the product.
+
+\tagline{Cuts}Use the bosonic Fock space $\F$ with vacuum $\Omega$. A real cylinder function $a(z)$ chooses the right half-line on each residue channel. Write $M[a]$ for the von Neumann algebra of the corresponding Weyl operators. The full modular generators in the vacuum satisfy
+\[
+ K_a^0=-\log\Delta_{M[a],\Omega},\qquad
+ K_a^0-K_b^0=2\pi\Mod(b-a),\qquad \Mod(h)=\vv(h(z)p).
+\]
+This is the summed one-particle identity on the common smooth finite-particle core. For $a\le b$, $M[b]\subseteq M[a]$. Modular time $t$ of the first algebra takes the second cut to $a+e^{-2\pi t}(b-a)$.
+
+\subh{A coherent change of state}
+Let $W_\lambda=W(\lambda\xi)$, $\Psi_\lambda=W_\lambda\Omega$ and $\omega_\lambda$ its state. The Weyl relations give
+\[
+ W_\lambda W(\eta) W_\lambda^*
+       =e^{-2\ii\lambda\,\operatorname{Im}\ip{\xi,\eta}}W(\eta).
+\]
+Thus $W_\lambda$ normalizes \emph{every} cut algebra, including cuts through the pulse. Tomita's defining relation, applied to $x\Psi_\lambda$ with $W_\lambda^*xW_\lambda\in M[a]$, gives
+\[
+ \boxed{\Delta_{M[a],\Psi_\lambda}^{\ii t}
+        =W_\lambda\Delta_{M[a],\Omega}^{\ii t}W_\lambda^*.}
+\]
+Consequently the perturbed clocks have the very same action on the cuts. This simultaneous equivalence preserves the residue subalgebras as sets. It changes the phases of individual marked Weyl operators.
+
+For a single inclusion $M[b]\subset M[a]$ the same equivalence holds with any unitary $U\in M[b]$ in place of $W_\lambda$, since $U$ normalizes both algebras. The Weyl case is stronger because it works simultaneously for all cuts.
+
+\boxx{\tagline{Scope}Any area invariant under isomorphism of this single-state family is unchanged. A prescription that also uses the fixed vacuum, fixed phases, or an additional operator can distinguish states. We test the vacuum comparison next.}
+
+\pg{03}{Move the cut through a pulse}{TWO STATES AND A LOCAL ENERGY MEASUREMENT}
+Take a real smooth compactly supported profile $f(v,z)$ with finite cylinder dependence and set $\xi(z,p)=\ii p\int e^{\ii pv}f(v,z)\dd v$. In the Weyl normalization $\vac(W(\eta))=\exp(-\|\eta\|^2/2)$, define
+\[
+ \be_f(v,z)=\pi|\partial_v f(v,z)|^2,\qquad
+ J_a(f)=\int_X\int_{\R}(v-a(z))_+\,\be_f(v,z)\dd v\dd\nu .
+\]
+Parseval gives $\ip{\Psi_\lambda,\Mod(h)\Psi_\lambda}=\lambda^2\int h\,\be_f\dd v\dd\nu$. For all cylinder cuts the right-algebra relative entropy is
+\[
+ \boxed{D_a(\omega_\lambda\Vert\vac)=2\pi\lambda^2 J_a(f).} \tag{1}
+\]
+\tagline{Justification}Refine to common cells. Only their constant normalized modes are displaced, each by the profile times the square root of the cell mass. Apply the chiral current half-line formula and add relative entropies. The current representation and normalization are checked on \slink{13}{p.~13}. When the cut precedes the entire pulse, $W_\lambda\in M[a]$ and (1) also follows from the vacuum modular energy.
+
+\begin{center}\includegraphics[width=.96\linewidth]{pulse.pdf}\end{center}
+{\small The normalized example uses $f(v)=\sqrt{8/(5\pi^3)}\sin^4(\pi v)$ on $[0,1]$, zero outside, with $\lambda=1$. It has finite smoothness. Smooth approximations give the same plotted integrals in the limit. The vacuum full generator has the signed mean $2\pi(1/2-a)$.}
+
+\tagline{Two consequences}For a constant cut, $D_a''=2\pi\lambda^2\int_X\be_f(a,z)\dd\nu$. Moving just the cells of $B$ gives the corresponding integral over $B$. If a test displacement $\eta$ is added to an arbitrary coherent background $\xi_0$, invariance under $\operatorname{Ad}W(-\xi_0)$ gives
+\[
+ D_a(\omega_{\xi_0+\eta}\Vert\omega_{\xi_0})
+    =D_a(\omega_\eta\Vert\vac),
+\]
+where the subscripts now denote displacement vectors. The area fractions from the additional test are exactly independent of the background pulse.
+
+\pg{04}{The same energy with the sign forgotten}{A TEST OF RELATIVE ENTROPY AS THE SOURCE}
+Use a finite classical distribution $p_i$ of real coefficients $c_i$ on one fixed pulse. The observer forgets the outcome. Set
+\[
+  \rho_\lambda=\sum_i p_i\omega_{c_i\lambda},\qquad
+  m=\sum_i p_i c_i,\qquad r=\sum_i p_i c_i^2,\qquad d_a=2\pi J_a(f).
+\]
+For a fixed cut $a$, all relative entropies and states in the next calculation are restricted to $M[a]$.
+
+\tagline{Weak-pulse theorem}As $\lambda\to0$,
+\[
+ \boxed{\begin{aligned}
+  D_a(\rho_\lambda\Vert\vac)&=m^2\lambda^2d_a+o(\lambda^2),\\
+  \chi_a:=\sum_i p_iD_a(\omega_{c_i\lambda}\Vert\rho_\lambda)
+       &=(r-m^2)\lambda^2 d_a+o(\lambda^2).
+ \end{aligned}}                                                     \tag{2}
+\]
+In fact $D_a(\rho_\lambda\Vert\vac)+\chi_a=r\lambda^2d_a$ exactly. The quantity $\chi_a$ measures information about the classical preparation available on this algebra. The translation energy is proportional to $r$, while the leading relative entropy is proportional to $m^2$. Page 5 proves (2) without taking an entropy of a type III density matrix.
+
+\subh{A universal source must pass the fair-sign test}
+Take $c=1$ for the first experiment and an equal mixture of $c=1,-1$ for the second. Fock parity interchanges the two coherent states and commutes with all the $\Mod(h)$. Hence \emph{all} their joint energy statistics agree. The classical mixture has the same statistics too. This equality includes energy resolved by transverse residue cell.
+
+For $a<b$ before the support and a unit-energy profile at $\lambda=1$, the respective differences of right relative entropy across the two cuts are
+\[
+    2\pi(b-a)\lambda^2\qquad\text{and}\qquad o(\lambda^2).
+\]
+Thus no nonzero constant multiple of this relative entropy difference gives the same leading focusing for the two preparations. The test assumes a response to mean null energy as in linearized semiclassical gravity.
+
+\boxx{\tagline{What does survive?}For this family $D_a+\chi_a$ recovers the full weighted mean flux exactly. Among linear combinations $xD_a+y\chi_a$ the two preparations force $x=y$ for a universal leading response. The common coefficient remains arbitrary. The value of $\chi_a$ refers to an ensemble. It is not a new intrinsic area operator.}
+
+\pg{05}{Proof of the weak-pulse theorem}{FINITELY MANY OSCILLATORS AND A CONTROLLED LIMIT}
+\tagline{Step 1}Exhaust the cut algebra by increasing finite-mode Weyl algebras $N_n$. Indeed its standard real space has nondegenerate symplectic form, since a radical vector would give a central Weyl operator in the half-line factor. Equivalently the graph on positive modular frequencies has symplectic weight $1-e^{-2\pi k}>0$ almost everywhere. Starting with a countable dense set, adjoin each missing vector and a symplectic partner after removing components in the previous finite space. Strong continuity of Weyl operators gives the exhaustion.
+
+On $N_n$ the vacuum restricts to a faithful Gaussian state. By the finite-mode canonical commutation relations and Williamson reduction it is unitarily equivalent to a tensor product of thermal oscillators with strictly positive mean occupations. The pulses change only the mean. Since the reference log density is quadratic and displacements preserve entropy, $D_n(\omega_{c\lambda}\Vert\vac)=c^2\lambda^2 d_n$, where $d_n\uparrow d_a$ by continuity of relative entropy from below.
+
+\tagline{Step 2}Subtract the common mean displacement $m\lambda$ from the mixture to form $\rho'_\lambda$. Expanding the reference quadratic form gives
+\[
+    D_n(\rho_\lambda\Vert\vac)=m^2\lambda^2 d_n+D_n(\rho'_\lambda\Vert\vac).
+\]
+Each thermal factor with mean occupation $u>0$ is an average of coherent projectors with complex Gaussian density $e^{-|\alpha|^2/u}/(\pi u)$, by expansion in the number basis. The centered mixture comes from translating a nonsingular real Gaussian of covariance $\Sigma$ by $\lambda b_i$, with $\sum p_i b_i=0$. Data processing and $\log x\le x-1$ bound the last entropy by the classical chi-squared divergence
+\[
+   \sum_{i,j}p_i p_j\,\exp(\lambda^2 b_i^T\Sigma^{-1} b_j)-1=O_n(\lambda^4).
+\]
+The equality before expansion follows by Gaussian integration. The quadratic term vanishes by centering. There is no uniform fourth-order estimate in this argument.
+
+\tagline{Step 3}At finite $n$, expansion of the logarithms gives the exact identity $D_n(\rho_\lambda\Vert\vac)+\chi_n=r\lambda^2d_n$. Each term increases to its full value for fixed $\lambda$. In particular
+\[
+ 0\le D_a(\rho_\lambda\Vert\vac)-D_n(\rho_\lambda\Vert\vac)
+       \le r\lambda^2(d_a-d_n).
+\]
+Divide by $\lambda^2$, take $\lambda\to0$ at fixed $n$ and then $n\to\infty$. This proves both assertions of (2), with no interchange of uncontrolled derivatives.
+
+\pg{06}{How much of focusing is forced?}{CLASSIFYING A LINEAR RESPONSE}
+Even granting that the measured translation energy represents physical integrated null stress, an area response is still missing. To see precisely how much is missing, give the proposed response several favorable properties. We use them as hypotheses. The tensor comparison has yet to imply them.
+
+\subh{A conditional uniqueness result}
+Consider a change from the area of a cut to the final stationary area. Suppose it is linear at first order in a positive flux measure $\mu(\dd v,\dd z)$, is continuous on compactly supported sources, acts separately on generators by the same rule and vanishes if all the flux is before the cut. Assume a continuous kernel on each generator, so narrow pulses have a well-defined limit. For the coherent experiment take $\mu=\lambda^2\be_f\dd v\dd\nu$. For the mixture take $r$ times this measure.
+
+A translation of both the pulse and cut leaves only $s=v-a(z)$ in the kernel $k$. Under dilation $v\mapsto tv$ with $t>0$, null translation energy transforms by $1/t$. This inverse weight follows from the affine commutation relation on the existing net. If area is invariant under this change of affine coordinate, a point pulse of energy $e$ must give
+\[
+                 e\,k(s)=(e/t)\,k(ts).
+\]
+Therefore $k(s)=\eta s$ for $s>0$. The final condition gives zero for $s<0$, and continuity gives $k(0)=0$. Nonnegative focusing requires $\eta\ge0$. Integration yields
+\[
+ \boxed{\mathcal D_a(B)=\eta\int_{z\in B}(v-a(z))_+\mu(\dd v,\dd z).} \tag{3}
+\]
+With nonuniform rules even $\eta$ could depend on $z$. Thus the strongest uniform version fixes the functional dependence while leaving the coefficient free.
+
+\subh{What the modular calculation contributes}
+For coherent pulses the integral in (3) is $D_a/(2\pi)$ when $B=X$. For mixtures it is $(D_a+\chi_a)/(2\pi)$. For two cuts preceding the pulse with $b=a+h\one_B$,
+\[
+ \mathcal D_a(X)-\mathcal D_b(X)=\eta h\,\En(B),\qquad
+ \En(B)=\mu(\R\times B).
+\]
+\boxx{\tagline{Units do not resolve the freedom}With $c=\hbar=1$, $h\En$ is dimensionless. Fix a physical area unit $A_0$ in advance. The ratio $\eta/A_0$ can still vary. The Einstein value would be $\eta=8\pi\Gf$. Page 7 realizes the freedom by actual metrics on the same residue space.}
+
+\pg{07}{Different areas for the same modular data}{AN EXPLICIT FAMILY OF TRANSVERSE METRICS}
+For $x\ne y$ in $X$, let $n$ be their first differing modulus, $L_k=\operatorname{lcm}(1,\ldots,k)$ and $\dc(x,y)=1/L_{n-1}$. This is the alternative metric tested in the earlier horizon study. The original logarithmic precision metric has infinite two-dimensional measure on sets of positive $\nu$-mass. Grant $\dc$ to give the finite-area proposal its strongest test.
+
+There are $N_d=d^2\prod_{p\mid d}(1-p^{-2})$ primitive cells at modulus $d$. Using diameter-squared cost, $\HH^2_{\dc}=\nu/\zi$. Indeed a set with first distinguishing modulus $n$ lies in a cell of mass $1/N_{L_{n-1}}\le\zi/L_{n-1}^2$. Conversely the uniform cylinder covers have total cost tending to $1/\zi$. The lower bound on both a Borel set and its complement then gives equality.
+
+\subh{Keep the same vacuum geometry and all cuts}
+On a bounded cut range let $j_a(z)=\int (v-a(z))_+\be(v,z)\dd v$ with $\mu=\be\,\dd v\dd\nu$ as on p.~6. This is constant on cells at some finite level. For fixed $A_0>0$ and any $\eta\ge0$, take a pulse small enough that
+\[
+              w_a(z)=1-\eta j_a(z)/A_0>0.
+\]
+Let $C(x,y)$ be the smallest common cell of the nested $L_k$ partitions. Use the metric
+\[
+ d_{a,\eta}(x,y)=\sqrt{\zi A_0}\,\dc(x,y)
+               \sqrt{\max_{z\in C(x,y)}w_a(z)},\qquad d_{a,\eta}(x,x)=0 .
+\]
+The pair distance is a decreasing radius along each branch of the cell tree, so the strong triangle inequality holds. Inside any cell of constancy it is a constant rescaling of $\dc$. The finite clopen partition and quadratic scaling of Hausdorff measure give
+\[
+             \HH^2_{d_{a,\eta}}(B)=A_0\nu(B)-\eta\int_B j_a\dd\nu .
+\]
+This is exactly (3) as a deficit from the vacuum area. Every choice has the same calibration at zero flux. The topology, nested partitions, arithmetic operators and measured state comparisons remain fixed.
+
+\tagline{Finite check}Take $A_0=6/\pi^2$, the pulse on p.~3 multiplied by $0.05\sqrt3$ on the even-numerator cylinder and zero elsewhere. Between $a=-1$ and $a=0$ all five tested moduli give the same increase $0.0025\eta$. For $\eta=0, 2\pi, 4\pi$ the inferred couplings are $0,1/4,1/2$ by construction.
+\boxx[alert]{\warn{What was varied}These are candidate geometric assignments to a fixed experiment. They change the lengths by hand. If the original transverse geometry is kept literally fixed, its area response is zero. The construction shows why a state-dependent metric needs a selection law. It does not produce such a law.}
+
+\pg{08}{Can one residue channel affect another?}{LOCALITY OF THE ACTUAL MODULAR MOTIONS}
+Separate a nontrivial cylinder $B$ and its complement $C$. Orthogonal one-particle summands give the Fock tensor product
+\[
+ \F=\F_B\otimes\F_C,\qquad
+ M[a]=M_B[a|_B]\ \overline\otimes\ M_C[a|_C] .
+\]
+The vacuum and every coherent state factorize across this partition. Thus every associated modular group factorizes too. A pulse confined to $B$ leaves the $C$ factor of every clock untouched. The same holds for finite products of these groups and the cuts reconstructed from them. A mixture prepared on $B$ alone also gives the same reduced state on $C$.
+
+\subh{A stronger obstruction if all cuts must be preserved}
+Suppose one tries to add a common evolution $V$ such that
+\[
+                  V M[a] V^*\subseteq M[a]
+                   \quad\text{for every cylinder cut }a .            \tag{4}
+\]
+This is an extra diagnostic condition. A physical transverse interaction might violate it. Even for an arbitrary unitary, with no assumption of free particles or Gaussianity, (4) forces $V=V_B\otimes V_C$ for each such partition.
+
+\tagline{Proof}Use cuts constant at $s$ on $B$ and $t$ on $C$. A fixed $x\in M_B[s]\otimes1$ belongs to all these algebras as $t$ varies. Hence
+\[
+ VxV^*\in\bigcap_t(M_B[s]\ \overline\otimes\ M_C[t])
+             =M_B[s]\otimes1 .
+\]
+The tail $\cap_t M_C[t]$ is scalar. A tail element commutes with all bounded-interval Weyl operators by locality. These generate the full Fock algebra on $C$. Indeed compact test functions on the whole line give a dense real one-particle span by Fourier transformation, and the Fock Weyl representation is irreducible. The intersection identity follows by normal slice maps.
+
+Taking all $s$ thus gives $V\mathcal B_B V^*\subseteq\mathcal B_B$ where $\mathcal B_B=B(\F_B)\otimes1$. Swapping $B,C$ gives the same inclusion for its commutant. Taking commutants yields the reverse inclusion for $\mathcal B_B$. Every automorphism of a type I factor is spatial, so division by a unitary on $B$ leaves a unitary on $C$.
+
+\boxx{\tagline{Physical meaning}There is no transmission between distinct cells by these motions. The locality of the focusing equation in gravity makes this fact alone inconclusive about a horizon. A separate long-range test needs additional dynamics away from it.}
+
+\pg{09}{What can propagate off the horizon?}{A SECOND NULL TRANSLATION}
+The present net supplies one null direction, with no independently identified static distance $R$ in three spatial dimensions. To isolate what the null data determine, try a standard extension at the one-particle level. Keep every cut, state, marked channel and original modular group. Require the additional translation to act half-sidedly on constant cuts only. This assumption is weaker than (4).
+
+\tagline{Classification under boost covariance}Let $P_+=p$. Seek a positive self-adjoint $P_-$ that strongly commutes with $P_+$ and satisfies
+\[
+ \delta^{\ii t}P_-\delta^{-\ii t}=e^{2\pi t}P_-,
+ \qquad \delta^{\ii t}\xi(z,p)=\xi(z,e^{-2\pi t}p).
+\]
+In the convention $x^\pm=t\pm x$ one necessarily has
+\[
+       P_-=\frac{\ms}{4p},\qquad
+       H=P_++P_-,\quad P_x=P_+-P_-,\quad H^2-P_x^2=\ms,
+\]
+for a positive self-adjoint operator $\ms$ on $L^2(X,\nu)$. Indeed $4P_+P_-$ defined by joint functional calculus is decomposable in $p$ and invariant under translations of $\log p$. Apply this to its bounded resolvent. Every scalar matrix element on a countable dense set is essentially constant by translation invariance. Hence the resolvent is constant in $p$, proving the claim.
+
+\subh{Many choices respect the original flat cuts}
+Take any such $\ms$ commuting with complex conjugation. For $s\ge0$ use the second quantization of $\exp(-\ii s\ms/(4p))$. In a real spectral representation of $\ms$, its scalar factors at eigenvalue or spectral parameter $\ell$ are
+\[
+                     \exp(-\ii s\ell/(4p)).
+\]
+As functions of complex $p$ in the upper half-plane these are bounded by one, with conjugate boundary values at $p$ and $-p$. They preserve the right standard subspace by the strip criterion or \source{1004.0616}{Longo and Witten}, Cor.~2.5 and its example. They commute with constant-cut translations. The vacuum and every original modular inclusion remain those of the given null net.
+
+\boxx{\tagline{What's learned}$H$ is positive and $H\ge|P_x|$. This gives translation kinematics in one time and one longitudinal space direction. The operator $\ms$ is still free. It need not preserve nonconstant cuts, and has not been identified with any part of the arithmetic Dirac operator.}
+
+\pg{10}{Can the potential have a universal tail?}{AN INDEPENDENT STATIC TEST}
+Test an auxiliary scalar equation $(-\partial_x^2+\ms)\Phi=\text{source}$ on the added line. A mass $m>0$ gives $e^{-mR}/(2m)$ at separation $R>0$, by the unit jump of the negative derivative. For real cylinder profiles $f,g$ the static kernel is the spectral form
+\[
+      \GF_{fg}(R)=\ip{g,\frac{e^{-R\sqrt{\ms}}}{2\sqrt{\ms}}f}.
+\]
+The examples have finite forms even for spectra accumulating at zero.
+
+\tagline{If finite resolutions stay invariant}Suppose every finite congruence space reduces $\ms$. Fixed cylinder sources then see a common finite matrix. Positive masses give decaying exponentials. A coupled zero mode has line kernel $-R/2$ up to homogeneous terms and no decaying solution. Neither case yields a nonzero inverse-distance tail.
+
+This restriction follows, for example, if $\ms$ commutes with the residue relabelings by $\mathrm{SL}_2(\qh)$. The subgroup equal to the identity modulo $d$ has precisely the $d$-cells as orbits. Indeed extend two congruent primitive columns to determinant-one matrices. At each prime dividing $d$, reuse the first complementary column and divide by the new determinant, a unit congruent to one. The matrices then agree modulo $d$. Averaging over this subgroup projects onto the finite space and commutes with the resolvent. This symmetry of the residue measure and partitions is an extra hypothesis on the dynamics.
+
+\subh{An explicit continuum with a tunable coefficient}
+Choose a real unitary identification $U$ of the channel space with $L^2([0,1],\dd y)$ such that, for every fixed cylinder function $f$,
+\[
+       (Uf)(y)=\bar f:=\int_X f\dd\nu
+       \quad\text{near }0.
+\]
+To construct it, keep the constant vector. On $X$ use a real orthonormal basis of the mean-zero part adapted to the successive $L_n$ partitions, so each cylinder function has finite expansion. On the interval use Gram--Schmidt on a countable dense sequence of mean-zero step functions vanishing near zero. Such functions are dense by truncation and correction of the integral on $[1/2,1]$. Match the bases and complexify.
+
+For $\Lambda>0$ choose $\ms=U^*(\Lambda^2 y)U$. Write $m=\Lambda\sqrt y$. The kernel becomes
+\[
+ \GF_{fg}(R)=\frac{1}{\Lambda^2}\int_0^\Lambda e^{-mR}
+          (Uf)(m^2/\Lambda^2)(Ug)(m^2/\Lambda^2)\dd m .
+\]
+For each fixed pair the product is $\bar f\bar g$ on some interval $[0,m_*)$. Consequently
+\[
+      \boxed{\GF_{fg}(R)=\frac{\bar f\bar g}{\Lambda^2 R}
+                    +O_{f,g,\Lambda}(e^{-m_* R}/R).}                 \tag{5}
+\]
+This universal leading term has a free scale. The construction mixes finite resolutions.
+
+\pg{11}{Identical cuts, unequal coefficients}{THREE REPRODUCIBLE EXTENSIONS}
+Take the three primitive cells modulo two with profiles $f_i=3\one_i$ of total weight one. For the continuum in (5) use three successive disjoint intervals $I_i$ of length $1/4$ covering $[1/4,1]$ up to endpoints. Prescribe
+\[
+   Uf_i=1+\frac{2}{\sqrt3}
+       \big(3\one_{I_i}-\one_{[1/4,1]}\big).
+\]
+Their Gram matrix is $3I$ as required and their sum is $3$. Start the construction on p.~10 with these mean-zero differences. The rest of the basis may again be chosen to vanish near zero.
+
+For comparison choose $\ms=\Pi+4(1-\Pi)$ with $\Pi$ projection onto the constant channel. For distinct cells the kernel is $e^{-R}/2-e^{-2R}/4$. Both mass scales are strictly positive. All three extensions retain the original horizon measurements, including the coherent energy and sign tests.
+
+\begin{center}\includegraphics[width=.985\linewidth]{response.pdf}\end{center}
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$R$ & $R\GF_{12}$, $\Lambda=1$ & $R\GF_{12}$, $\Lambda=2$ & $R\GF_{12}$, masses $1,2$\\
+\midrule
+1 & 0.299552 & 0.133838 & 0.150106\\
+4 & 0.811714 & 0.243206 & 0.036296\\
+16 & 0.999493 & 0.250000 & $9.00\times10^{-7}$\\
+64 & 1.000000 & 0.250000 & $5.13\times10^{-27}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\boxx[alert]{\warn{Scope of the comparison}In a scalar test potential $-g_s^2 M_1 M_2\GF_{12}$ with fixed units and source strength, the coefficient is $g_s^2/\Lambda^2$ in (5). A scalar kernel supplies no spin-two field, no universal coupling to stress and no derivation of a three-dimensional space. A numerical $1/4$ here is freely tunable.}
+
+\pg{12}{Which equality would count as gravity?}{AN INDEPENDENT COUPLING ON EACH SIDE}
+Consider an actual stationary, twist-free null horizon in four dimensions. Suppose it has affine coordinate $v$ and physical unperturbed area element $\dd A_0$ on a space of generators identified with the residue cells. These are physical hypotheses for the test. The background expansion and shear vanish. For a perturbation settling down in the future, linearized Raychaudhuri gives
+\[
+       \partial_v\delta\theta=-\delta R_{vv},\qquad
+       \delta\theta(+\infty)=0 .
+\]
+Here $\delta R_{vv}$ denotes the perturbation of the null Ricci contraction along the chosen generators. Integration of the expansion gives the deficit relative to the final section,
+\[
+ \mathcal D_a(B)=\int_B\dd A_0\int_{a(z)}^\infty
+              (v-a(z))\,\delta R_{vv}(v,z)\dd v .
+\]
+Assume finite first moments. For a shift $h$ of $B$ before the curvature pulse, the difference of deficits is $h\int_B\dd A_0\int\delta R_{vv}\dd v$.
+
+\subh{What has to be derived in Adelic ATG}
+\tagline{Near the horizon}Independently predict a change of geometric area. Identify the measured generator of translations with physical integrated null stress. Then infer, for $\En(B)>0$,
+\[
+   \Gc(B)=\frac{\mathcal D_a(X)-\mathcal D_{a+h\one_B}(X)}
+                     {8\pi h\,\En(B)}.
+\]
+This equals $\eta/(8\pi)$ for (3). The cut readout must also vanish on zero-flux cells at this order. The weak coherent pulse and its fair-sign mixture must yield the same leading answer.
+
+\tagline{Far from the source}Derive a long-distance gravitational field in the same physical units, with a separately normalized mass. For example, measure $g_{tt}=-1+2\Gf M/R+o(R^{-1})$ in an asymptotic rest frame. No such measured coefficient is currently defined by this net.
+
+\boxx{\tagline{The decisive test}Show $\Gc(B)=\Gf>0$ for every cell and localized source. Equality on all cylinders implies equality of the associated integrated finite measures. This tests the integrated null equation. Under (3), or if the local Einstein relation $\delta R_{vv}\dd A_0\dd v=8\pi\Gf\mu$ is derived, it yields $\mathcal D_a/(4\Gf)=D_a$ for coherent pulses. For mixtures use the weighted energy on p.~6.}
+
+This test concerns linearized backreaction. Passing it would still leave the global event horizon, the Schwarzschild and Kerr ensembles and the absolute state count to be explained.
+
+\pg{13}{Proof conventions and reproducibility}{SOURCES AND FINITE CHECKS}
+\subh{Where the calculation starts}
+The base is \href{https://github.com/johnjanik/Adelic_ATG/tree/8a1a38a3b4674dc0210cb537c2d02ca506607885}{Adelic\_ATG at \texttt{8a1a38a}}, especially \emerge, pp.~7--17, and the standalone study \emph{What can Adelic ATG derive about a horizon?}, pp.~3--5 and 12. We retain that study's selected fluctuation representation. Equations (1)--(5) here do not change the microscopic arithmetic state or establish an implementation cost for a chosen preparation. The operator $\ms$ and metrics on p.~7 are comparison families introduced explicitly in this study.
+
+\tagline{Right half-line formula}For each real channel the standard space is the half-line of the chiral current. The right-supported derivative tests are included by the strip argument of \emerge, p.~12. Their Weyl algebra is invariant under the larger half-line modular group by dilation, and cyclic by interval density. The vacuum-preserving expectation therefore identifies it with the half-line algebra. This justifies applying \source{2107.00039}{Morinelli, Tanimoto and Wegener}, \S2.4 and Prop.~5.3. Since $\ii p\widehat f$ is the transform of $-f'$, the cut dependence is a constant times $\int_a^\infty(v-a)|f'|^2\dd v$. To fix all Fourier and Weyl factors, compare two cuts before the pulse. For $W_\lambda$ inside both algebras the relative Tomita map is $W_\lambda S_\Omega$, so the difference is $2\pi(b-a)\lambda^2\int_0^\infty p^2|\widehat f|^2\dd p$. Parseval gives the coefficient $2\pi^2$ for $\lambda=1$, as in (1).
+
+\tagline{Gaussian and operator facts}\source{2012.14401}{Bostelmann, Cadamuro and Del Vecchio}, Prop.~4.3 and Lemma~A.1, give the reflected current formula and continuity from below. \source{1110.3234}{Weedbrook et al.}, Eqs.~(48)--(49), give the finite Gaussian thermal decomposition. For the opposite translation see \source{1004.0616}{Longo and Witten}, p.~6. The focusing comparison uses \source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(6), with final stationarity here. See \wald, Eqs.~(5), (9)--(10), for the gravitational normalization.
+
+\subh{Independent numerical checks}
+{\small
+Run \texttt{python3 -B check\_response.py} with NumPy and SciPy. The sign example uses a thermal oscillator with occupation probabilities proportional to $3^{-n}$ and truncations of 40 and 72 states. For real displacement $\lambda$, the added energy is $E=\lambda^2$ and the untruncated coherent entropy ratio is $\log3$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\lambda$ & $E$ & $D_{\rm coh}/E$ & $D_{\mix}/E$ & $D_{\mix}/E^2$\\
+\midrule
+0.16 & 0.0256 & 1.098612 & 0.030020 & 1.172650\\
+0.04 & 0.0016 & 1.098612 & 0.001941 & 1.213092\\
+0.01 & 0.0001 & 1.098612 & 0.000122 & 1.215792\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script checks the pulse by Fourier quadrature, five residue partitions, four area assignments and two independent evaluations of the static kernels. The oscillator illustrates the limit and supplies no uniform fourth-order bound on the field. Use \texttt{-{}-plot} with ReportLab to regenerate the figures.}
+
+\end{document}
