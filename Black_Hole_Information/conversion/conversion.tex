@@ -87,8 +87,8 @@ The arithmetic records supply the finite matrix units and an exact price for the
 
 {\small\color{teal}
 The gate and its price, pp.~2--5\qquad The local experiment, pp.~6--11\\
-Limits and sensitivity, pp.~12--14\qquad Quantitative checks, pp.~15--16\\
-Access and interpretation, pp.~17--22}
+Limits and sensitivity, pp.~12--16\qquad Quantitative checks, pp.~17--18\\
+Access and interpretation, pp.~19--24}
 
 \pg{02}{Two marked ratios suffice for the cells}{ARITHMETIC INPUT}
 Use the window of \Fnd{modular}{19}. With $L_j=\lcm(1,\ldots,j)$ it is
@@ -401,5 +401,53 @@ An arbitrarily small positive difference defines a binary channel that performs 
                \mathcal N\ \ge\ \eta^2/(16\, b((R-L)/T)).
 \]
 The required occupation diverges along every sequence approaching the upper endpoint. We compute its leading dependence on the speed gap below.
+
+\pg{15}{The speed visible at finite sensitivity}{CARRY THE EARLIER EDGE LAW THROUGH TWO CONVERSIONS}
+Let $\alpha=\max_j\alpha_j$. For the fixed experiment on p.~4 put
+\[
+ T_{s,\eta}(R)=\inf\{T\ge0:|\Delta_s(T,R)|>\eta\}.
+\]
+Use infinity if the set is empty. Denote the upper and lower limits of $R/T_{s,\eta}(R)$ as $R\to\infty$ by $v_{s,\eta}^\pm$.
+
+\boxx{\tagline{Sensitivity theorem}With natural logarithms, for every input arm,
+\[
+ \lim_{\eta\downarrow0}(\log\log(1/\eta))^2
+                (c_{\max}-v_{s,\eta}^\pm)=16\alpha B_0,\qquad
+ B_0=\frac{\pi^2}4\sum_{q>1}\lambda_q\log^2 q .                        \tag{11}
+\]
+For $\alpha=1$ the coefficient lies between $0.05647$ and $0.05923$. A fixed positive sensitivity gives a strict gap.}
+
+\subh{The two inputs to the proof}
+For the fastest arm, let $F(x)$ be its total mass in $(c_{\max}-x,c_{\max}]$ and $M(x)$ the largest single mass there. The \bhi{sectors}{sector study}, pp.~23--27, proves, after scaling each velocity difference by $\alpha$,
+\[
+ \sqrt x\log\log(1/F(x)),\quad
+ \sqrt x\log\log(1/M(x))\ \longrightarrow\ 4\sqrt{\alpha B_0}=:K .
+\]
+Including the left endpoint gives the same result by squeezing. For small $x$ the slower arms have no support in that interval.
+
+\subh{Proof of (11)}
+Put $L_\eta=\log\log(1/\eta)$ and $x=b^2/L_\eta^2$. For $b<K$, choose $b'$ between $b$ and $K$. At large $R$, speeds $R/T\ge c_{\max}-x$ in (9) sample at most the mass with gap $(b'/L_\eta)^2$. That mass is below every positive power of $\eta$ eventually. This excludes such detections. For $b>K$, $M(x)$ exceeds every positive power of $\eta$ eventually. Equation (8) supplies a detection faster than $c_{\max}-x$ for all large $R$. Let $b$ approach $K$ from either side. \hfill$\square$
+
+\pg{16}{How many repetitions make a reliable bit?}{A RESOURCE LAW FOR A GAP IN SPEED}
+Fix $0<\eta_0<1$ and $x>0$. Require contrast at least $\eta_0$ by time $R/(c_{\max}-x)$ for every sufficiently large $R$. For equal binary priors a contrast of $0.8$ gives at most $10\%$ error with the appropriate assignment of the two outcomes.
+
+Let $n_s(x)$ be the least number of independent parallel copies of the p.~4 experiment sufficient, with classical processing of all the results. Let $\mathcal N_{\min}(x)$ be the infimum of uniform mean particle budgets for the same task using arbitrary deterministic local active preparations, any number of parallel copies, and any joint effect in the receiving interval. Use fixed interval length in both definitions. Preparation and readout occur at the two ends. No intermediate stations or prearranged nonvacuum communication resources are supplied.
+
+\boxx{\tagline{Repetition and occupation}Both quantities have the same leading dependence on the requested speed,
+\[
+ \lim_{x\downarrow0}\sqrt x\log\log n_s(x)
+ =\lim_{x\downarrow0}\sqrt x\log\log\mathcal N_{\min}(x)
+ =4\sqrt{\alpha B_0}.                                                  \tag{12}
+\]}
+
+\subh{Proof}
+For any fixed $e>0$ and sufficiently small $x$, the band in (9) has mass at most $F((1+e)x)$ for all large $R$ through the deadline. Each copy uses bounded mean occupation, say at most $N_s$. Thus
+\[
+ \frac{\eta_0^2}{16 F((1+e)x)}
+         \le\mathcal N_{\min}(x)\le N_s n_s(x).
+\]
+Choose an atom of mass $M(x)$ on a fastest arm $j$. For all sufficiently large $R$, (8) gives contrast at least $H_{sj}M(x)^2/2$. Classify the empirical mean at the midpoint of the two known probabilities. The variance per copy is at most $1/4$, so Chebyshev's inequality gives $n_s(x)\le C_s M(x)^{-4}$ with $C_s$ depending on the requested reliability. Apply p.~15 and then take $e\downarrow0$. \hfill$\square$
+
+\warn{Price distinction}This is a lower bound on particle budget and on repetitions in the stated family. The ATG preorder does not identify one shared tensor bit with one particle. Equation (12) gives no general lower bound on shared tensor price.
 
 \end{document}
