@@ -199,4 +199,161 @@ def fields(m0,kl):
     save('response','order gain original pair_per_reference finite_pair witness_pair witness_reflections',rows)
 
 
-fields(*reference())
+def check(a,b):
+    np.testing.assert_allclose(a,b,atol=3.e-13,rtol=0)
+
+
+def matrices():
+    """Use field first, then signal and reference in ordinary binary order."""
+    kron=np.kron
+    I=np.eye(2)
+    X=I[::-1]
+    Y=np.array([[0,-1j],[1j,0]])
+    Z=np.diag([1.,-1.])
+    C=np.eye(4)[[0,1,3,2]]
+    swap=np.eye(4)[[0,2,1,3]]
+    C8=kron(I,C)
+    S8=kron(I,swap)
+    eye=np.eye(4)
+    sigma=(I-Z/3)/2
+    base=kron(sigma,I/2)
+    check(C@base@C,base)
+    assert np.max(abs(swap@base@swap-base))>0.15
+    check(C@kron(X,X)@C,kron(X,I))
+    check(C@kron(Y,X)@C,kron(Y,I))
+
+    def contact(obs,V):
+        return kron(I,(eye+obs)/2)+kron(V,(eye-obs)/2)
+
+    def second(A):
+        return S8@A@S8
+
+    def paired(A):
+        return C8@second(A)@A@C8
+
+    def reflection(t):
+        return cos(t)*Z+sin(t)*X
+
+    def redS(A):
+        return np.einsum('ajbj->ab',A.reshape(2,2,2,2))
+
+    def redR(A):
+        return np.einsum('iaib->ab',A.reshape(2,2,2,2))
+
+    rows=[]
+    odd=np.diag([0.,1.,1.,0.])
+    first1=kron(I,(I-Z)/2)
+    for j in range(-16,17):
+        t=pi*j/16
+        R=reflection(t)
+        rot=R@Z
+        phase=cos(t)*X+sin(t)*Y
+        check(odd@kron(phase,phase),odd@kron(X,X))
+        trial=paired(contact(kron(phase,I),R))
+        check(trial@kron(I,first1),contact(kron(X,I),R)@kron(I,first1))
+        P=cos(.27)*I+1j*sin(.27)*phase
+        state=P@sigma@P.conj().T
+        input_pair=kron(state,I/2)
+        enc=C@input_pair@C
+        check(redS(enc),np.diag(np.diag(state)))
+        check(redR(enc),I/2)
+        mean=np.trace(state@X).real
+        passive=common=reset=0.
+        for h in (-1,1):
+            A=contact(kron(h*X,I),R)
+            check(second(A),contact(kron(I,h*X),R))
+            check(paired(A),contact(kron(X,I),R))
+            check(paired(A)@paired(contact(kron(h*X,I),Z)),contact(kron(X,I),rot))
+            for a in (-1,1):
+                for b in (-1,1):
+                    Pab=kron(I+a*h*X,I+b*h*X)/4
+                    check(np.trace(enc@Pab),(1+a*b*mean)/4)
+            passive+=np.trace(input_pair@kron(h*X,I)).real/2
+            common+=np.trace(enc@kron(h*X,h*X)).real/2
+            for k in (-1,1):
+                reset+=np.trace(enc@kron(h*X,k*X)).real/4
+        check([passive,common,reset],[0,mean,0])
+        rows.append((j,*[f'{u:.13g}' for u in (mean,passive,common,reset)]))
+    save('labels','angle_pi_over_16 original passive shared reset',rows)
+    print('33 pulse phases, 66 binary reflection pairs and 33 continuous phase restrictions passed')
+
+
+def modular():
+    """Check modular cancellation and stability in noncommuting finite circuits."""
+    rng=np.random.default_rng(8847)
+    I=np.eye(2)
+    X=I[::-1]
+    Z=np.diag([1.,-1.])
+    A=np.kron(X,I)
+    M=np.kron(Z,I)
+    D=np.kron(np.diag([1.,0.]),A/2)
+    SW=np.eye(4)[[0,2,1,3]]
+    vals=[]
+
+    def unitary():
+        return np.linalg.qr(rng.normal(size=(2,2))+1j*rng.normal(size=(2,2)))[0]
+
+    for trial in range(24):
+        controls=[]
+        for i in range(4):
+            L=np.zeros((4,4),complex)
+            L[:2,:2]=unitary()
+            L[2:,2:]=unitary()
+            controls.append((L,unitary()))
+        for eps in (0.,.001,.1,1.):
+            step=cos(eps)*np.eye(4)+1j*sin(eps)*SW
+            plus=np.eye(8)
+            minus=np.eye(8)
+            bound=np.linalg.norm(M@step-step@M,2)
+            for i,(L,F) in enumerate(controls):
+                gate=np.kron(I,(step@L if i==1 else L))
+                plus=(np.kron(I,(np.eye(4)+A)/2)+np.kron(F,(np.eye(4)-A)/2))@gate@plus
+                minus=(np.kron(I,(np.eye(4)-A)/2)+np.kron(F,(np.eye(4)+A)/2))@gate@minus
+            field=(plus@D@plus.conj().T+minus@D@minus.conj().T)/2
+            avg=np.einsum('ajbj->ab',field.reshape(2,4,2,4))
+            ratio=np.linalg.norm(avg,'nuc')/np.linalg.norm(D,'nuc')
+            assert ratio<=bound+1.e-13
+            vals.append((trial,eps,f'{ratio:.9g}' if eps else 0,f'{bound:.9g}'))
+    assert max(float(v[2]) for v in vals)>.01
+    save('modular','circuit swap_angle retained_norm_ratio commutator_bound',vals)
+    print('24 modular circuits cancel, 72 perturbed circuits satisfy the norm estimate')
+
+
+def ranks():
+    rows=[]
+    for m in range(1,257):
+        d=2**m
+        sizes=[comb(m,k) for k in range(m+1)]
+        matched=sum(min(a,b) for a,b in zip(sizes,sizes[1:]))
+        assert matched==d-comb(m,m//2)
+        if m<=8:
+            # Build a saturating permutation, then actually average the phase.
+            q=np.asarray([i.bit_count() for i in range(d)])
+            groups=[np.flatnonzero(q==k) for k in range(m+1)]
+            W=np.zeros((d,d))
+            for left,right in zip(groups[1:],groups):
+                k=min(len(left),len(right))
+                W[left[:k],right[:k]]=1.
+            W[np.flatnonzero(W.sum(1)==0),np.flatnonzero(W.sum(0)==0)]=1.
+            assert np.array_equal(W@W.T,np.eye(d))
+            freq=q[:,None]-q[None,:]-1
+            B=sum(np.exp(2j*pi*t*freq/(m+2))*W for t in range(m+2))/(m+2)
+            check(B,W*(freq==0))
+            assert abs(np.linalg.norm(B,'nuc')-matched)<1.e-10
+            assert abs(np.linalg.norm(B,'fro')**2-matched)<1.e-10
+        rows.append((m,d,matched,f'{matched/d:.12g}'))
+    save('ranks','labels dimension matched fraction',rows)
+    print('256 binomial rank identities, explicit permutations and phase averages for m = 1 to 8')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plot',action='store_true')
+    args=parser.parse_args()
+    fields(*reference())
+    matrices()
+    modular()
+    ranks()
+    if args.plot:
+        from figures import draw
+        draw()
