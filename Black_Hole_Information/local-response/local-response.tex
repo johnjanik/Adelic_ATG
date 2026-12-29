@@ -668,4 +668,70 @@ Here the variance definition extends to unnormalized vectors. Its square root is
 \boxx{\tagline{Conclusion}If $\ell\mathcal E\to0$, every two fixed normal field inputs give asymptotically indistinguishable joint records. Apply (19) by density, the trace distance triangle inequality and trace-class approximation. In particular bounded total field energy cannot retain a fixed signal in shrinking cells.}
 
 For any fixed pair with contrast bounded below one must have $\liminf\ell\mathcal E>0$. This is a one-layer theorem for independent controlled unitaries. It does not exclude coherent deterministic motion of the field or the accumulation of weak information over many layers.
+\pg{25}{General reversible gates with a finite record}{BEYOND CLASSICAL CONTROL BRANCHES}
+The preceding argument used a conditional field unitary at each record value. We now allow any $W\in M(I)\overline\otimes N$ unitary, with $N$ a finite von Neumann algebra of normalized trace $\tau_N$. Write the incoming density as $h\ge cI$ relative to $\tau_N$, $c>0$. Use its purification $\sqrt h\in L^2(N,\tau_N)$. Let $D_h$ and $E_h$ be respectively the probability of positive field momentum and the mean field momentum after $W$ on the incoming vacuum. Both are linear in the density, including unnormalized densities.
+
+\subh{Cut off the high density part}
+Put $h_b=h\one_{\{h\le b\}}$, $\epsilon_b=\tau_N(h-h_b)$. For an orthonormal basis $e_i$ of the trace space take the local slices
+\[
+          A_i=(I\otimes\langle e_i|)\,W\,(I\otimes|\sqrt{h_b}\rangle).
+\]
+The sum of the positive momentum masses of $A_i\Omega$ is $D_{h_b}$. Denote the analogous sum for $A_i^*\Omega$ by $D'_{h_b}$. We claim
+\[
+                    D'_{h_b}\le bD_1\le (b/c)D_h .                     \tag{20}
+\]
+
+\subh{The tracial calculation}
+At density $1$ the forward slices have record functionals $X\mapsto\tau_N(e_i^*X)$. Their adjoints are slices of $W^*$ at the orthonormal basis $e_i^*$ by traciality. If $Y=(\omega\otimes\mathrm{id})(W)$, the two total positive masses are $1-\tau_N(Y^*Y)$ and $1-\tau_N(YY^*)$. They agree.
+
+For $h_b$ right multiplication by $\sqrt{h_b}$ on the trace space has norm at most $\sqrt b$. Since it commutes with left multiplication, the forward slice column is this bounded matrix applied to the tracial column. The adjoint column uses the entrywise conjugate matrix, of the same norm. Project the resulting field vectors off $\Omega$ to get the first inequality in (20). The last follows by positivity and $h\ge cI$.
+
+These estimates keep the reverse masses finite without assuming an upper bound for the physical density $h$.
+\pg{26}{How much can the density tail contribute?}{LOCALIZATION OF THE SLICED CHANNEL}
+Apply the argument of p.~22 to the sum of the commutator functions $\sum_i\omega([A_i^*,\alpha_s(A_i)])$. Each zero-energy atom cancels with its reverse. The remaining series converges absolutely and uniformly by (20), has support in $[-\ell,\ell]$ and has absolute value bounded by $(1+b/c)D_h$.
+
+Thus the positive momentum law for $h_b$ has density bounded by $\ell(1+b/c)D_h/\pi$. Packing its mass $D_{h_b}\ge D_h-\epsilon_b$ next to zero gives, when $D_h>0$,
+\[
+             E_h\ge E_{h_b}
+                  \ge\frac{\pi(D_h-\epsilon_b)_+^2}
+                                {2\ell(1+b/c)D_h}.
+\]
+If $D_h\ge2\epsilon_b$ use $D_h-\epsilon_b\ge D_h/2$. Otherwise use the trivial bound from $\epsilon_b$. Hence
+\[
+            \boxed{D_h\le2\epsilon_b+
+                      \frac{8\ell}{\pi}(1+b/c)E_h .}                 \tag{21}
+\]
+For a tracial record there is no truncation and the sharper (17) holds with $D_1,E_1$ in place of the two field quantities.
+
+\subh{The arithmetic state gives the tail}
+On the three arithmetic arms the actual density relative to the product trace is
+\[
+                h=\frac{c}{x_1 x_3},\qquad c=(V/Z_{\rm ar})^2 .
+\]
+For integer $m\ge2$ take $b=cm^2$. If $h>b$, one of $1/x_1,1/x_3$ exceeds $m$. For the arithmetic state on either arm the tail is
+\[
+ \frac1{Z_{\rm ar}}\sum_{j\ge m}\frac{\log(1+1/j)}{L_j}
+                        \le \frac{4}{Z_{\rm ar}}2^{-m}.
+\]
+Here $L_j\ge 2^j/(j+1)$ follows, for example, because every binomial coefficient in row $j$ divides $L_j$ and the row sums to $2^j$. For the divisibility, each prime power up to $j$ contributes at most one in the factorial valuation difference. A union bound gives $\epsilon_b\le8\cdot 2^{-m}/Z_{\rm ar}$.
+\pg{27}{A continuum restriction for arithmetic records}{ONE SPATIAL LAYER, ARBITRARY CELL UNITARIES}
+Let $\Lambda$ have length $L$, let $\ell_j\le\ell$ be the cell lengths, and take $\ell<L/2$. Use one independent arithmetic triple per cell. For each set
+\[
+       m_j=\lceil2\log_2(L/\ell_j)\rceil,\qquad b_j=c m_j^2 .
+\]
+The tail sum is bounded by $8\sum_j(\ell_j/L)^2/Z_{\rm ar}\le 8\ell/(L Z_{\rm ar})$. The energy addition proof of p.~23 holds with the translation acting only on the field since records are assigned to distinct factors. Write $\mathcal E$ for the sum of these vacuum field costs.
+
+\boxx{\tagline{General bound}With $D_j$ the one-cell vacuum excitation probability, (21) gives
+\[
+ \sum_j D_j\le\frac{16\ell}{L Z_{\rm ar}}+
+             C\ell\big(1+\log^2(L/\ell)\big)\mathcal E .               \tag{22}
+\]
+Here $C$ is an absolute constant. Bound $s(1+\lceil2\log_2(L/s)\rceil^2)$ on $0<s\le\ell$ by writing $s=\ell y$ and using boundedness of $y\log^2 y$ on $(0,1]$.}
+
+\subh{Pass to arbitrary joint readout}
+For each gate let $\eta'_j$ be its normalized record component after projecting the output field onto vacuum on a vacuum trial. If this component is zero choose any unit vector. The probability of missing the record line $\eta'_j$ is at most $D_j$. Other gates commute with its backwards test and therefore do not affect that probability. The probability of missing the joint product line is at most $\sum_jD_j$ by the union bound.
+
+For a normalized field input $X'\Omega$ as in (19), the corresponding probability is at most $\|X'\|^2\sum_j D_j$ by commutation. Density and the distance to a pure state finish the argument as on p.~24.
+
+\warn{Conclusion}Whenever the right side of (22) vanishes, all joint record statistics lose the distinction between any two fixed normal field inputs. This applies in particular at bounded total vacuum field cost. The logarithmic penalty here is an upper estimate from the arithmetic tail. Its optimality is open.
 \end{document}
