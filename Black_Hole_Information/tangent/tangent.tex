@@ -122,7 +122,7 @@ The full relative entropy curvature & Equality for one specified perturbation fo
 \subh{Why the distinction matters}
 The \bhi{local-response}{local response study} varied the gain of a contact. Here a contact whose response starts at fifth order in that gain can still respond at first order to a change of state. These are independent experiments.
 
-Pages 2--5 specify the source. Pages 6--11 give the local test and its cancellation. Pages 12--18 prove an exact recovery criterion and discuss its stability. The final pages quantify what is at stake.
+Pages 2--5 specify the source. Pages 6--11 give the local test and its cancellation. Pages 12--18 prove an exact recovery criterion and discuss its stability. Pages 19--25 construct a finite detector that retains over $97\%$ of the entropy curvature and over $91\%$ of the optimal probability slope for the specified source.
 
 \warn{Scope}This is a result about a specified arithmetic preparation and a class of local interactions. No identification of the field with physical matter, universal speed, or gravitational dynamics is assumed.
 
@@ -261,7 +261,7 @@ where $\eta$ is any field state in density notation. The same expression holds w
  m_{s,t}(\dd r)=
  \big(3\delta/2-s\delta\lambda_2\sin(t\log2)\big)\nu(\dd r)+O(s^2). \tag{6}
 \]
-The whole continuous control is included. One may replace $t$ by a bounded measurable $t(r)$ since $D_0$ commutes with the marks.}
+This holds for the entire control law. One may replace $t$ by a bounded measurable $t(r)$ since $D_0$ commutes with the marks.}
 
 At $t=0$ the gate already loses the sign of $s$ exactly for (1). Each control projection is real, so $m_{s,0}=m_{-s,0}$.
 
@@ -331,7 +331,7 @@ The derivative of the idle part vanishes. Since $SB'=(ST-X)/2$, its derivative o
 Exponentiate the two by two matrix using $X_\alpha^2=T$. Adding the two signs makes the reduced field channel independent of $s$ at every strength. For the full $G$ we use only the derivative cancellation.}
 
 \subh{What the phase costs}
-On the resolved cells $D$ is a one-arm sign with entries $\pm1$ and inverse itself. Its tensor powers have entry height zero in this basis. The digit is at fixed precision, with no shared resource between spatial cells. The simultaneous marked clock stays fixed. The phase does change individual arrow amplitudes. Requiring an apparatus to intertwine each phase-labeled arrow would be a further restriction.
+On the resolved cells $D$ is a one-arm sign with entries $\pm1$ and inverse itself. Its tensor powers have entry height zero in this basis. The digit is at fixed precision, with no shared resource between spatial cells. The simultaneous marked clock stays fixed. This cost concerns the added sign only, with resolved digits available. The phase does change individual arrow amplitudes. Requiring an apparatus to intertwine each phase-labeled arrow would be a further restriction.
 
 \pg{10}{What survives many independent trials?}{AN INFORMATION BOUND EVEN FOR JOINT FIELD MEASUREMENTS}
 For $W'$ the entire classical control law $p_s$ consists of the idle outcome and the active measure on $r$. A field experiment can be simulated by drawing this control, applying the associated unitary and then forgetting the draw. This remains true with entangled field inputs and arbitrary processing independent of the source parameter.
@@ -414,7 +414,7 @@ Let $\beta$ be a faithful normal state and $l$ a self-adjoint normal functional.
 Operators $A$ need not be self-adjoint. Completing the square on each complex ray identifies $Q_u$ as the squared dual norm. Hence $Q_u=Q_{1-u}$ by taking adjoints. Schwarz gives contraction under every observation.
 
 \subh{Derive the weight in the integral}
-For faithful states $\alpha,\beta$ replace $l$ by $\alpha-\beta$ and the first quadratic term by $(1-u)\alpha(AA^*)$. Denote this supremum by $R_u$. In standard form, $A\xi_\beta$ is a form core for the relative modular operator $\Delta_{\alpha|\beta}$, and its form at that vector is $\alpha(AA^*)$. Polarization against $\xi_\beta$ gives the linear term from $\Delta_{\alpha|\beta}-I$.
+For faithful states $\alpha,\beta$ replace $l$ by $\alpha-\beta$ and the first quadratic term by $(1-u)\alpha(AA^*)$. Denote this supremum by $R_u$. In standard form, the vectors $A\xi_\beta$ form a core for the quadratic form of the relative modular operator $\Delta_{\alpha|\beta}$, and its form at that vector is $\alpha(AA^*)$. Polarization against $\xi_\beta$ gives the linear term from $\Delta_{\alpha|\beta}-I$.
 Completing the square by spectral calculus therefore gives
 \[
  R_u=\int_0^\infty\frac{(x-1)^2}{(1-u)x+u}\,\dd\mu(x),\qquad
@@ -492,7 +492,7 @@ For the curve $E_s(t)h E_s(t)^*$ on p.~3 the effective self-adjoint generator is
 
 \boxx{\tagline{One generic time suffices}At any time outside
 \[
-                \bigcup_{q>1}\frac{\pi}{\log q}\Z
+                \bigcup_{q\in\Q,\ q>1}\frac{\pi}{\log q}\Z
 \]
 every coefficient is nonzero. Exact preservation of the entropy curvature of this one comparison again forces recovery of all joint marks. Exceptional times can remove terms from the proof. At $t=0$ the test is empty.}
 
@@ -526,7 +526,7 @@ tends to zero on every fixed vector, and likewise for $+\ii I$. The dense-set ar
 Continuous functions vanishing at infinity are uniformly approximable by polynomials without constant term in the two resolvents. Choose such a function equal to the identity on $[-1,1]$, of norm one. Applying it gives self-adjoint contraction lifts for the two parts of a mark. Combining gives lifts of norm at most two, and then lifts for fixed words. This is a statement about approximating observables on fixed vectors. It does not construct one channel inverse in uniform norm.
 
 \subh{A family that loses an entire high mark}
-Choose integers $m>1$, $t_m=\pi/\log m$ and take the reversible implementation of a fair switch between identity and modular time $t_m$, and discard the switch.
+Choose integers $m>1$, $t_m=\pi/\log m$ and use a reversible, fair switch between identity and modular time $t_m$. Forget the switch.
 \[
        \Phi_m(A)=\tfrac12(A+\sigma^\rho_{t_m}(A)).
 \]
@@ -558,7 +558,7 @@ We enclose the two sums in (15) using the first $19{,}947$ reduced ratios $q=a/b
 \bottomrule
 \end{array}
 \]
-Thus a classical observation loses at least $1.3378\%$ of the entropy curvature. A different calculation, the share carried by one frequency, puts more than $98.43\%$ of that curvature at $3/2$.
+Thus a classical observation loses at least $1.3378\%$ of the entropy curvature. The share carried by one frequency puts more than $98.43\%$ of that curvature at $3/2$.
 
 \subh{Reproduce the enclosures}
 In $w=1/x$, partition at the jumps of $j=\lfloor w\rfloor$ and $k=\lfloor bw/a\rfloor$, retaining $j,k\ge1$. On $[l,h']$ the divisibility index is $N=\lcm(L_j,b L_k/\gcd(a,L_k))$. The two unnormalized masses are $(1/l-1/h')/N$ and $\log(h'/l)/N$. Use also $q=1$ for normalization. This is the shell calculation of the \bhi{continuous}{continuous study}, p.~14.
@@ -610,7 +610,7 @@ Let $\mathcal V_+,\mathcal V_-$ be passive rotations by opposite quarter turns o
        W_*=\mathcal V_+\otimes B_+
                  +\mathcal V_-\otimes B_-+I\otimes B_0 .
 \]
-The record controls commute with its conserved $D_0$ and the simultaneous marked clock. They need not commute with its actual modular flow. Field energy at fixed width is finite for these smooth modes and finite displacement. There is no uniform energy claim under shrinking the interval.
+The gate belongs to the tensor product of the local field algebra and the arithmetic record algebra. The record controls commute with its conserved $D_0$ and the simultaneous marked clock. They need not commute with its actual modular flow. Field energy at fixed width is finite for these smooth modes and finite displacement. There is no uniform energy claim under shrinking the interval.
 
 After discarding the record, measure the real quadrature of mode two. Report $+$ above $4$, $-$ below $-4$ and $0$ otherwise. Conditionally the quadrature is normal with mean $+8,-8,0$ and common variance $\sigma^2=(1+2N)/4\le3/8$. Put $e=\Pr(Z>4/\sigma)$, $f=\Pr(Z>12/\sigma)$ for a standard normal $Z$. Then $f\le e\le\exp(-64/3)<10^{-9}$.
 
@@ -664,5 +664,60 @@ Each summand is at most $1/(4V^4a^5)$ at numerator $a$. Thus a common tail estim
 Thus this interval contact also preserves over $91\%$ of the best probability slope. This is a lower bound, since (21) can overestimate the optimum.}
 
 The probability slope is linear in amplitude. The entropy difference is quadratic. An optimal binary sign test, a measurement of the symmetric logarithmic derivative and a sufficient quantum observation answer distinct questions. None of their optimality conditions is implied by the presence of a nonzero signal alone.
+
+\pg{24}{How the two measurements behave}{FINITE CHECKS AND FIELD PREDICTIONS}
+\includegraphics[width=\linewidth]{readout.pdf}
+
+\tagline{A \enspace A normalized pair}In the finite matrix test use conditional weights $(1/3,2/3)$, a fair digit and a two-level field. The incoming field has populations $(0.61,0.39)$ and upper off-diagonal $0.17\ii$. The active real rotation has first column $(0.8,0.6)$. Plot the slope of the first population against the input phase $\alpha/\pi$. With the digit, the plotted statistic is the population projector weighted by its sign.
+
+Tracing out both arithmetic variables gives the zero line for the modified gate. All 17 computed signed values with the bit retained lie on the original sinusoid. This test is conditional on the active pair. It does not multiply by its small ambient mass.
+
+\tagline{B \enspace A bounded interval}For p.~21 vary the incoming displacement and use thresholds at half its magnitude. The curve uses the lower bound for $p_*$ from (19) and variance $3/8$. At two units it gives about $11.8\%$ of the full curvature, at four units $90.8\%$ and at eight units $97.06\%$ after rounding. The analytic guarantee (20) is for eight units.
+
+The plots describe distinct experiments. The first isolates a loss of phase. The second shows the cost in probe amplitude of reading an uncommon event above thermal noise.
+
+\pg{25}{What the calculations verify}{CHECKS AND INTERPRETATION}
+The finite tests use the accompanying \texttt{check\_tangent.py}. No fitted parameter or empirical speed enters them.
+
+\subh{The same two contact laws}
+For (7) take the unit-width $\sin^4(\pi x)$ envelope on $[0,1]$ from the \bhi{local-response}{local response study}, pp.~14 and 28, with $N\simeq0.05932836$. The source uses the internal sampling times $\pm D_0$, and the field uses the isolated $3/2$ pair with unit displacement and unit gain. The two numerical slopes in (8) are
+\[
+\begin{array}{lrr}
+\toprule
+ &\text{Original contact}&\text{With sign discarded}\\
+\midrule
+\phi_1&-3.43246\cdot10^{-12}&0\\
+\phi_5&-5.86557\cdot10^{-22}&0\\
+\bottomrule
+\end{array}
+\]
+The zeros are exact. The small nonzero numbers come from direct integration of the derivatives, avoiding subtraction of probabilities. The Gaussian quadrature orders 16 and 32 agree to relative error below $10^{-10}$ in this check. Their strict signs follow from (8).
+
+\subh{Independent numerical checks}
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item The finite gate check constructs both unitaries and verifies the partial traces on 68 finite pulses. It also compares the joint field and position outputs at the reference state.
+\item On all 57 nonsingleton subsets of $\{1,\ldots,6\}$ it uses weights proportional to the site labels. It diagonalizes the symmetric logarithmic derivative, integrates the quadratic forms and computes the entropy second derivative independently by a double commutator.
+\item The shell calculation uses integer bounds on all ratios through numerator 256. The values in the plots are floating-point illustrations. The inequalities on pp.~19--23 use outward rounding and analytic tails.
+\end{itemize}
+
+\boxx{\tagline{Two small parameters}A nonzero derivative in $s$ at fixed $g$ does not imply a nonzero derivative in $g$ at zero gain. The fifth-order law passes the first test. A requirement of signed detection by itself therefore cannot select the earlier linear law.}
+
+\pg{26}{What would select the measurement?}{CONCLUSION AND RESEARCH INPUTS}
+\boxx{\tagline{Finding}A sufficient observation is present in the arithmetic preparation. After local transfer and disposal, an existing sign at two can cancel the signal. If the full entropy curvature is required, even one calibrated test demands exact recovery of the joint marks. The preparation alone imposes no such demand on an arbitrary field contact.}
+
+\subh{The next question}
+Can the preparation itself supply an accessible phase reference that undergoes the same sign action as the disturbed transition? An operational test is to couple a second, unchanged record without externally labeling the two-adic bit. It must allow a bounded measurement recovering the signed slope uniformly over the allowed position phases. Simply measuring the bit of p.~9 assumes that this particular phase rule is known.
+
+The comparison with \Fnd{reference}{54} matters here. An unchanged reference can resolve some shared phases. Independently resampled signs need a reference inside the same trial. A bound for one selected phase or a common sign reused over many trials would not establish the required uniform result.
+
+\subh{Sources and scope}
+{\small
+\textbf{Arithmetic inputs.} Adelic ATG revision \texttt{2bcbcf3}. The linked \Fnd{modular}{19}, \bhi{continuous}{continuous interaction}, \bhi{conversion}{conversion}, \bhi{conserved}{conservation} and \bhi{local-response}{local response} studies specify the corner, weights, contacts and mode convention.
+
+\textbf{Mathematical background.} A.~Connes, \emph{Une classification des facteurs de type III} (1973), for the cocycle. M.~Takesaki, \emph{Conditional expectations in von Neumann algebras} (1972). H.~Araki, \emph{Relative entropy of states of von Neumann algebras} (1976). D.~Petz, \emph{Sufficient subalgebras and the relative entropy of states of a von Neumann algebra} (1986). L.~Gao, H.~Li, I.~Marvian and C.~Rouz\'e, \emph{Sufficient Statistic and Recoverability via Quantum Fisher Information Metrics}, for the broader recovery question. Pages 12--16 give the argument used here for the arithmetic family.
+
+\textbf{Limits.} The figures are model predictions. A hypothesis of independent access to field measurements is explicit. No long-time propagation law, energy budget for the entire source, physical speed calibration or experimental validation has been established. The general proofs are open to independent review.
+}
 
 \end{document}
