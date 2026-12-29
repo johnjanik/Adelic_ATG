@@ -319,4 +319,83 @@ Let $a,b$ be the smallest and largest sites of a nonsingleton list. At $q=b/a$ t
 For any other site $j$, the $a$ coordinate after the skew step at $q=j/a$ is a nonzero multiple of the $j$ coordinate, since the edge starts a chain. Thus the entire space vanishes.
 
 \boxx{\tagline{Consequence}Neither law has an invariant definite-velocity subspace on a nonsingleton list. Even without requiring definite velocity, their common fixed vectors over the clock interval are zero there, by the same endpoint argument. This is an internal statement. Spatial localization is a separate problem.}
+\pg{11}{Why independent point rotations fail}{THE CHIRAL CURRENT COMMUTATOR}
+In the current representation real compact smears have one-particle vectors $\xi_f(k)=\ii k\widehat f(k)$ with measure $\dd k/k$ on $k>0$. In the convention of the \bhi{matter}{matter study}, p.~13, the symplectic form is
+\[
+ \omega_{\rm s}(f,h)=2\Im\langle\xi_f,\xi_h\rangle
+                      =2\pi\int f(x)^T h'(x)\dd x .                    \tag{9}
+\]
+The Weyl multiplication phase is determined by this form.
+
+\subh{A spatially varying orthogonal matrix}
+Suppose a realized record history were to implement the map $f(x)\mapsto R(x)f(x)$ on the field alone, with $R(x)$ real orthogonal and continuously differentiable. Then
+\[
+ \omega_{\rm s}(Rf,Rh)-\omega_{\rm s}(f,h)
+              =2\pi\int f(x)^T R(x)^T R'(x)h(x)\dd x .
+\]
+For a reversible Weyl transformation this must vanish for all $f,h$. Scaling the tests removes any phase ambiguity. Taking one test constant on the other's support gives $R^T R'=0$ as a distribution, hence $R$ is constant on the line.
+
+\boxx{\tagline{A concrete violation}For a plane rotation through $\phi(x)$ use $f=e_1 u$, $h=e_2 u$. Their original commutator vanishes. The new symplectic form is $-2\pi\int \phi'(x)u(x)^2\dd x$. Even smooth interpolation between independently chosen angles requires a correction.}
+
+\subh{Sharp boundaries make matters worse}
+A jump at an interval boundary generally takes a smooth input outside the one-particle space. The current norm of a real smear is proportional in square to
+\[
+               \int\!\!\int \frac{\|f(x)-f(y)\|^2}{(x-y)^2}\dd x\dd y ,
+\]
+by integrating the squared Fourier translation difference. Across a nonzero jump the integral diverges logarithmically. Thus piecewise constant rotations with different neighboring values cannot define this map on all tests.
+
+This argument is specific to pointwise multiplication on the chiral current. A finite interval gate can change a canonical pair of smeared modes while leaving its symplectic complement untouched.
+\pg{12}{A stronger restriction at exact vacuum}{INDEPENDENT RECORDS IN DISJOINT INTERVALS}
+Let $M(I)$ be a local current factor. At disjoint bounded intervals $I_j$ place separate record algebras $N_j$ with faithful normal product state $\bigotimes_j\varphi_j$, independent of the field. Use commuting gates
+\[
+                 W_j\in M(I_j)\ \overline\otimes\ N_j .
+\]
+Assume the intervals are locally finite for an infinite layer. The reduced Heisenberg channel on cell $j$ is
+\[
+ \Phi_j(A)=(\mathrm{id}\otimes\varphi_j)
+                    \big(W_j^*(A\otimes I)W_j\big).
+\]
+It has range in the same cell. Independence implies $\Phi(A^*B)=\Phi_i(A)^*\Phi_j(B)$ for $A,B$ in different cells even though the field vacuum is entangled.
+
+\boxx{\tagline{Vacuum theorem}Suppose the layer leaves the full field vacuum state unchanged, including correlations across cells. If each $N_j$ is a finite von Neumann algebra, then each $W_j$ is a product of a field unitary and a record unitary. No input information reaches the records. This includes finite factors of type $\mathrm{II}_1$.}
+
+\subh{Proof, first step}
+Write $\Omega$ for the vacuum. For each cell the prescription
+\[
+                     V_j A\Omega=\Phi_j(A)\Omega
+\]
+extends to a contraction on the whole field Hilbert space. Indeed the Schwarz inequality and preservation of the vacuum give the norm bound. The vacuum is cyclic for each open interval by the Reeh--Schlieder property of the current net.
+
+For two cells, preservation of their correlations gives
+\[
+       \langle V_i A\Omega,V_j B\Omega\rangle
+                       =\langle A\Omega,B\Omega\rangle .
+\]
+Both sets of test vectors are dense. Hence $V_i^*V_j=I$. The contractions are isometries since the norm cannot drop in this identity. In the one-cell case use an untouched open interval as the second cell.
+
+The positive difference $\Phi_j(A^*A)-\Phi_j(A)^*\Phi_j(A)$ has zero vacuum expectation. Separation of $\Omega$ for $M(I_j)$ makes it zero. This holds also for $A^*$.
+\pg{13}{Why finite arithmetic records must decouple}{FINISH THE VACUUM THEOREM}
+Suppress the cell index. Put $E=\mathrm{id}\otimes\varphi$ and $Y=W^*(A\otimes I)W$. The preceding equality gives
+\[
+ E\big((Y-\Phi(A)\otimes I)^*(Y-\Phi(A)\otimes I)\big)=0 .
+\]
+The expectation is faithful because the record state is faithful. Thus
+\[
+                    W^*(A\otimes I)W=\Phi(A)\otimes I               \tag{10}
+\]
+for every $A\in M$. In particular $\Phi$ is a homomorphism.
+
+\subh{One slice of the unitary suffices}
+Choose a normal slice $v=(\mathrm{id}\otimes f)(W^*)\ne0$. Equation (10) gives $vA=\Phi(A)v$, so $v^*v$ is central in $M$. Since $M$ is a factor, rescale $v$ to an isometry. Then $(v^*\otimes I)W^*$ commutes with $M\otimes I$ and belongs to $M\overline\otimes N$. Consequently
+\[
+       (v^*\otimes I)W^*=I\otimes b,\qquad bb^*=I .
+\]
+Finiteness of $N$ makes $b$ unitary. Taking the other product now gives $W(vv^*\otimes I)W^*=I$, so $v$ too is unitary. This proves $W^*=v\otimes b$. \hfill$\square$
+
+\boxx{\tagline{Role of the arithmetic corner}A finite algebra is one in which every isometry is unitary. The record need not have finite dimension or a tracial input state. Faithfulness of the product preparation and finiteness of its algebra play different roles in the proof.}
+
+\subh{Scope}
+In a layer of the controlled gates used in the \bhi{conserved}{conservation study}, (10) already forbids any dependence of the field action on a classical record branch of positive weight. Requiring only the same thermal state on selected modes is weaker than requiring the same vacuum on the full net. The construction below exploits exactly that distinction.
+
+The proof concerns disjoint cell unitaries. It does not treat networks with overlapping causal neighborhoods, initially correlated records or preparation of a different stationary field state.
 \end{document}
