@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-13 · Inside the shrinking margin
+
+[Study](margins/bhi-13.pdf) · [Guide and reproduction](margins/README.md) · [Offline experiments](margins/margins.html) · [Mask bounds](margins/masks.csv) · [Prime scans](margins/scan.csv) · [Storage budgets](margins/storage.csv)
+
+**Computation** · A shrinking margin $\delta_q$ below the swap threshold costs order $1+\log(1+q\delta_q)+\delta_q\log q\,(\log\log q)^2$ shared amplitude bits on the single calibrated pointer with an independent rational realization. Bounded price is possible up to margins of order $1/q$. Adding vanishing entropy gain at that scale remains open.
+
+**Computation** · A clean first-divisor address for $L$ primes costs exactly $\log_2(L+1)$ shared bits. A streaming prefix controller with one charge bit and unrestricted neutral gates uses linear visits and $O_\xi(n^\xi)$ live neutral bits for any fixed $\xi>0$.
+
 ## BHI-12 · The sharp swap threshold
 
 [Study](tolerance/bhi-12.pdf) · [Guide and reproduction](tolerance/README.md) · [Offline experiments](tolerance/tolerance.html) · [Swap ratios](tolerance/swaps.csv) · [Prime menus](tolerance/menus.csv) · [Memory budgets](tolerance/memory.csv)

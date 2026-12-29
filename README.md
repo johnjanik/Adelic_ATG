@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-13 · Inside the shrinking margin](Black_Hole_Information/margins/bhi-13.pdf) determines the resource order as the swap tolerance approaches one half, prices the reversible first-divisor selector and gives linear visits with fewer than square-root live bits.
+
+[Explore the margin, scan and prefix transfers](Black_Hole_Information/margins/margins.html) · [Read the guide and reproduce the checks](Black_Hole_Information/margins/README.md)
+
 **Computation** · [BHI-12 · The sharp swap threshold](Black_Hole_Information/tolerance/bhi-12.pdf) closes the symmetry gap at $1/2$, computes the sample cost of selecting among high-prime arrows and constructs a linear-visit controller with sublinear live memory.
 
 [Explore the threshold, prime menus and memory](Black_Hole_Information/tolerance/tolerance.html) · [Read the guide and reproduce the checks](Black_Hole_Information/tolerance/README.md)
