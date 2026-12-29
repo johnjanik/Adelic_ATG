@@ -492,4 +492,47 @@ At $n=0$ the respective one-photon probabilities are zero and $\kappa$. These ex
 
 \warn{Precision}Small differences on p.~17 are bounded by positive products in (13). The code uses rational bounds on the shell sums through 80, the omitted tail, logarithms and the root $z_B$ before decimal conversion. The floating beam-splitter test provides a separate diagnostic. Its tolerance could not on its own resolve the smaller contrasts.
 
+\pg{19}{Is access to the converter intrinsic?}{WHAT THE MARKED EXCHANGE DETERMINES}
+\tagline{As an operator}Given independent marked factors of $J_2,J_3$, their adjoints and the phase of $J_2$, equation (1) is a finite expression using the original data. The sign of its nontrivial permutation is a convenient choice. No fitted conversion coefficient or new shared state is required. Inside the local finite algebra it is a unitary. It can also be implemented by a pulse of the projection $(I-U)/2$ through angle $\pi$.
+
+\subh{If only the aggregate exchange is specified}
+Even the bounded $G$ on p.~6, its distinguished arms and their states identify the joint steps algebraically. Use the internal modular action of $A$ on its slice algebra, as in the \bhi{detectors}{detector study}, p.~11. For $m=2,3$ form
+\[
+ Y_m(S)=\frac1{2S}\int_{-S}^S e^{\ii t\log m}
+                 (\sigma_t^{\psi|_A}\otimes\mathrm{id})(G)\dd t .
+\]
+The $q$ term has frequency $-\log q$, so $Y_m(S)$ tends in norm to $\lambda_m J_m$. In fact
+\[
+ \|Y_m(S)-\lambda_m J_m\|
+ \le \frac{V^{-3}}S\sum_{a=2}^\infty
+              \left(\frac{m}{a^2}+\frac{1}{a^3\log m}\right).
+\]
+For reduced $q=a/b\ne m$ the detuning $|\log(q/m)|$ is at least $1/(ma)$. Use the sinc bound, $\lambda_q\le V^{-3}a^{-4}$ and fewer than $a$ denominators. Adjoint terms have detuning at least $\log m$. Normalization and supports of the slices recover the cell projections. This computation concerns the internal state clock.
+
+\boxx[alert]{\warn{Experimental limitation}Algebraic recovery does not supply a bounded-price pulse sequence from a single physical switch for $G$. The integral is an operator average. It is not a circuit of unitaries. Across an arm cut $G$ itself has infinitely many independent arrow coefficients, by orthogonality of distinct arithmetic shifts. We charge (1) directly in its finite label basis.}
+
+
+\pg{20}{Which meanings of conversion survive?}{TWO OBSTRUCTIONS AND A POSITIVE RESULT}
+\subh{Communication between the original arms}
+With local access to the finite marked control algebra and reference replicas, equations (1)--(8) answer the existence question. Both the preparation and the final readout are on the designated arm. In between, the signal may travel entirely on another arm. This answers a question about a classical bit. The measurement gives no fidelity guarantee for an unknown quantum state entangled with a reference.
+
+\subh{What if the controls are separate?}
+Keep the same free evolution between laboratories, arithmetic measurements, product state and modular dilation. Allow only products of independent local channels and input-independent shared randomness at the ends. Tracing out the sender arm after any such channel leaves all other marginals independent of its bit. For a mixture, condition on the shared randomness and apply the same argument. With the direct route removed there is zero contrast.
+
+This restriction excludes (1) as an available joint action. It illustrates what the kinematic data leave undetermined. When the laboratory is explicitly given all unitary controls of the finite joint algebra, (1) is already among them.
+
+\subh{Moving between exact internal sectors}
+There is a different question in the \bhi{sectors}{sector study}, pp.~9--13. On the space of current directions the independent controls generate
+\[
+       \mathcal M=N\ \overline\otimes\ N\ \overline\otimes\ B_{\rm sq},
+       \qquad B_{\rm sq}=W^*(w_{1/q^2}:q\in\Q_{>0}).
+\]
+The square-arrow algebra has central projections $e_S$ onto distinct normalized orbit lists, including singletons. For every $X\in\mathcal M$ and distinct lists $S,S'$,
+\[
+                     e_{S'}X e_S=0 .
+\]
+This persists with separate auxiliary registers if every control commutes with $e_S\otimes I$. Such operations cannot move population out of the singleton block or into it from another block.
+
+\boxx{\tagline{Conclusion}An exchange on local apparatus cells can transfer a probability between arms. That achievement leaves the central labels of the internal representation intact. The calculation does not classify physical superselection sectors.}
+
 \end{document}
