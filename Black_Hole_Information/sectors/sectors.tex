@@ -610,4 +610,49 @@ almost surely. The joint change of variables has $\dd\rho(r\cdot z)=r\,\dd\rho(z
 \]
 Consequently $\limsup\sqrt\epsilon\log\log(1/F)\le b$. Decrease $b$ to $4\sqrt{B_0}$ and use $F\le W$ and p.~24. This proves (14). \hfill$\square$
 
+\pg{27}{One atom can carry enough of that weight}{FROM A WHOLE BAND TO AN INDIVIDUAL SPEED}
+The upper estimate (7) refers to individual velocity masses. Define
+\[
+         M(\epsilon)=\max_{i:\ c_i>c_*-\epsilon}p_i.
+\]
+This maximum exists by summability. We show that (14) holds also for $M$. The bound $M\le F$ gives one direction. For the other we make the entire finite joint orbit constant on a sufficiently large part of the event on p.~26.
+
+\subh{Freeze the finite coordinates}
+Set $N=L_{2H}M_H^2$ and write $y_j=N u_j$ on $E$. Require all three $u_j$ to be units at primes up to $8H$. Above $8H$ require that $u_1,u_2$ have no common prime divisor and that $u_3$ be squarefree. The resulting conditional probability is at least
+\[
+      \prod_{\ell\le8H,\ \ell\ {\rm prime}}(1-1/\ell)^3
+                \prod_{\ell>8H,\ \ell\ {\rm prime}}(1-1/\ell^2)^2
+              \ \ge\ (8H)^{-3}/\zeta(2)^2.
+\]
+Here the first product dominates the telescoping product over all integers from 2 through $8H$. All primes of $N$ lie below this cutoff for large $H$.
+
+For an admissible joint label $r=a/b'$ in lowest terms, integrality implies $b'\mid N$ and $a^2\mid N$. Thus there are at most $N^2$ candidates. Their real restrictions give $1/\sqrt2<r\le2\sqrt H$. Consequently every transformed shell index is at most $8H$. Once its index is known, each divisibility test has a fixed answer.
+
+\subh{Freeze the real coordinates}
+Partition each real interval at the shell boundaries of all candidate transforms, including the boundary of the window. This gives $O(HN^2)$ pieces on each axis. Keep a product cell of largest measure. It has probability at least $e^{-O(H\log H)}$ since $\log N=O(H\log H)$. Now the joint matrix is fixed. Its largest speed lies in the upper band by p.~26. Some diagonal entry of that eigenspace projection is at least $1/N^2$. Re-root the cell at that label. Its Jacobian is at least $1/\sqrt2$. Thus one atom has mass at least $e^{-O(H\log H)}$, giving the required bound as on p.~26. \hfill$\square$
+
+\pg{28}{The speed seen at improving sensitivity}{A SHARP LAW FOR THE ORIGINAL POSITION PROBABILITIES}
+Return to the opposite phase experiment (3) with $\theta=\pi/2$. Define $v_\eta^+$ and $v_\eta^-$ by the upper and lower limits of $R/t_{X,\eta}(R)$ as $R\to\infty$. The apparatus is the same at every distance and threshold.
+
+\boxx{\tagline{Sensitivity theorem}For every nontrivial local active projection $X$,
+\[
+ \lim_{\eta\downarrow0}\big(\log\log(1/\eta)\big)^2
+                       (c_*-v_\eta^\pm)
+ =16B_0=4\pi^2\sum_{q>1}\lambda_q\log^2q .                           \tag{16}
+\]
+The coefficient lies between $0.05647$ and $0.05923$. This statement does not require existence of a distance limit at a threshold tie.}
+
+\tagline{Proof}Put $L=\log\log(1/\eta)$ and $\epsilon=b^2/L^2$ for a fixed $b>0$. Equation (14) for the largest atom gives
+\[
+         \log\log(1/M(\epsilon))=(4\sqrt{B_0}/b+o(1))L .
+\]
+If $b<4\sqrt{B_0}$, then $M(\epsilon)<\eta$ eventually. Equation (7) gives $v_\eta^+\le c_*-\epsilon$.
+
+If $b>4\sqrt{B_0}$, then $M(\epsilon)$ exceeds every fixed positive power of $\eta$ for sufficiently small $\eta$. Also $M(\epsilon)\to0$. At the speed carrying that atom, p.~7 gives a limiting absolute probability difference at least $k M(\epsilon)^{n_0}$ with one fixed $k>0$. This exceeds $\eta$ eventually. Hence $v_\eta^-\ge c_*-\epsilon$. Let $b$ approach $4\sqrt{B_0}$ from either side. \hfill$\square$
+
+\subh{What is universal in this statement?}
+Both the ideal edge and the leading sensitivity correction are independent of which original active projection is used, under (2). The first excited particle number and its overlap affect lower-order terms. The double logarithm explains why the correction can decay very slowly.
+
+\warn{Order of limits}Distance goes to infinity at each fixed sensitivity first. This theorem supplies no error bar for a finite experiment. The coefficient depends on the velocity law (2), and the proof concerns the sharp phase experiment.
+
 \end{document}
