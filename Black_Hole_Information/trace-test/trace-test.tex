@@ -1,0 +1,712 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic probabilities detect a long-wavelength metric trace?},
+pdfsubject={Detection, modular energy and low-momentum response in Adelic ATG},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}TRACE RESPONSE\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Arithmetic detection and energy\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{ba6b511}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/ba6b511797fda961144741bf0e8bcd9a1ab0448c/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\lie}{\mathcal L}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\De}{D_{\mathrm{ret}}}
+\newcommand{\Gf}{G_{\mathrm{far}}}
+\newcommand{\Ward}{\mathcal W}
+\newcommand{\sym}{\mathrm{Sym}}
+\newcommand{\Hess}{\mathsf K}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\la}{\Lambda}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lh}{\mathscr L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can arithmetic probabilities detect a long-wavelength metric trace?}{RESULTS AND SCOPE}
+A scalar change of volume could mediate an extra force. If the arithmetic probabilities always detected that change, and a change of probabilities carried enough physical energy, the scalar could be excluded at long distances. We test both steps.
+
+\boxx{\tagline{Result}Neither uniform bound follows from the arithmetic data constructed so far. In the existing replicated experiment, even the joint distribution of all original positions can become indistinguishable from the reference. The quantum state still has a positive modular cost. In a compatible model of propagation the physical energy of the same family decreases as the inverse wavelength.}
+
+\subh{A positive result with a length scale}
+Two cuts separated by length $L$ give a physical energy bound with coefficient $1/(2\pi L)$. This is enough to test a massless trace. For a unit field profile of wavelength $R$, its energy would fall as $1/R^2$. If the state equals the vacuum past a cut at distance $O(R)$, even an optimal measurement near the first cut can retain only $O(1/R)$ Fisher information. Uniform sensitivity would contradict this dispersion law.
+
+\subh{Why the original clock matters}
+Original position events are stationary. In the selected half-line theory every stationary local observable is scalar. Keeping the same modular clock therefore obstructs a direct identification of the two experiments.
+
+\subh{A fixed residue has an unusual response}
+Measuring whether a numerator is $1$ or $2$ modulo three gives an unbounded static susceptibility in the marked-prime model. The responsible modes are present even after removing the constant function. We compute the growth law and its consequence for the far potential. A test of divisibility alone at a fixed prime can miss the entire low-energy sector.
+
+\tagline{Physical scope}The construction supplies no independently identified map from the trace of a spacetime metric to a state of the arithmetic algebra. We distinguish results on the original preparations from tests in which a scalar is interpreted as the trace. The earlier ambiguity in $\lambda/(8\pi g^2)$ remains.
+
+{\small\color{teal}
+\slink{02}{Probabilities and preparation, pp.~2--6}\quad$\cdot$\quad
+\slink{07}{Physical energy, pp.~7--12}\\
+\slink{13}{Static response, pp.~13--19}\quad$\cdot$\quad
+\slink{20}{Geometric measurement, pp.~20--21}\\
+\slink{22}{The modular clock and a sufficient criterion, pp.~22--24}}
+
+\pg{02}{Which trace and which probabilities?}{DEFINITIONS}
+Use signature $(-,+,+,+)$. The proposed scalar is $\phi=\eta^{\mu\nu}h_{\mu\nu}/4$ for a metric variation $h$. Its direct fractional volume response is $2\phi$. It is invariant under infinitesimal volume-preserving coordinate changes. With full coordinate gauge symmetry the trace alone is gauge dependent. Our test concerns the additional physical scalar allowed by the weaker symmetry.
+
+\subh{Three different records}
+\tagline{Original position}The finite adelic factor $\F$ has trace $\tau$ and arithmetic state $\psi$. Its diagonal $\A$ records the real coordinate and the finite adèle. We allow the entire joint diagonal on all replicas. This includes all original position partitions and classical postprocessing.
+
+\tagline{Arrow labels}The selected counting limit retains the primitive residue pair $z$ of a rational arrow, and optionally a normalized height $u$. Observing $z$ is a different experiment from measuring the original position. We test the map that forgets height explicitly on p.~14.
+
+\tagline{Heat measurement}The earlier candidate area uses the response of a transverse operator. Any probabilities formed by normalizing those areas require an identification with the physical observations. We test this prescription on pp.~20--21.
+
+\subh{Uniformity is a quantitative requirement}
+Suppose the measured distribution changes from $P$ to $P_\epsilon$ under a perturbation $\epsilon\phi$. For a differentiable dominated family define
+\[
+    L\phi=\left.\partial_\epsilon\frac{\dd P_\epsilon}{\dd P}\right|_0,
+    \qquad \I(\phi)=\|L\phi\|_{L^2(P)}^2 .
+\]
+Relative entropy has quadratic term $\epsilon^2\I/2$ under the usual integrability conditions, automatic for bounded smooth scores. We ask for $\I(\phi)\ge c\|\phi\|^2$ with $c>0$ independent of resolution and wavelength. The norm is specified for each experiment. Common normalization erases a uniform rescaling.
+
+\boxx{\tagline{Energy conventions}The modular generator is dimensionless. A lower bound $E_{\rm phys}\ge c\,\Delta K$ needs an inverse length $c$. We test a fixed $c$, then the weaker comparison supplied by two cuts. Relative entropy and a change of modular energy can differ by an entropy change.}
+
+\tagline{The earlier lower bound}For cell laws $w_i$ and $p_i$, data processing gives $D(\rho\Vert\psi)\ge\sum p_i\log(p_i/w_i)$. For original cells $P_i$ of weights $w_i>0$ equality is attained by the density $\sum_i(p_i/w_i)dP_i$, where $d$ represents $\psi$. This is the minimum relative entropy at fixed probabilities. No physical Hamiltonian enters.
+
+\pg{03}{Return to the original arithmetic experiment}{THE FINITE CORNER}
+Write the real coordinate as $x$ and the finite coordinate as $y$. Use the window
+\[
+ \mathcal U=\{0<x\le1,\ y\in\widehat{\Z},\
+       -\log x\le\inf_r(1+v_r(y_r))\log r\}
+\]
+with $r$ running over primes. Compress the Haar crossed product by its projection $e$. The finite factor has normalized trace $\tau$, diagonal $\A=L^\infty(\mathcal U)$ and faithful state $\psi$ with density $d$ proportional to $1/x$. Coefficient extraction gives a trace-preserving conditional expectation $E$ onto $\A$. The modular clock is $\sigma_t=\operatorname{Ad}d^{\ii t}$.
+
+\subh{Use the marked arrows themselves}
+Let $w_q=eU_q e$ for rational $q>1$. Define $\mu_q=\psi(w_q^*w_q)>0$. The product formula and the real coordinate give
+\[
+  \sigma_t(w_q)=q^{-\ii t}w_q,\qquad
+  \psi(w_qw_q^*)=\mu_q/q,\qquad E(w_q)=0 .
+\]
+Different labels are orthogonal under $\psi$. The diagonal is the centralizer. Its observables have zero first variation under every bounded inner rotation of this state, since $\psi([A,B])=0$ for $A\in\A$.
+
+\tagline{Moving the detector}Even a norm-differentiable family of projections starting at an original cell $P$ has $\psi(\dot P)=0$. Differentiating $P^2=P$ kills both diagonal blocks of $\dot P$ and $d$ commutes with $P$. Thus simultaneous smooth motion of the projection cannot restore the missing linear term. Moving a sharp boundary in a continuous coordinate need not be norm differentiable.
+
+\subh{A replicated signal of fixed quantum size}
+Allow a finite set of labels and complex coefficients changing with $n$. Use
+\[
+ B_n=\sum_{q>1}(c_qw_q+\overline{c_q}w_q^*),\quad
+ U_n=\exp(\ii\epsilon B_n/\sqrt n),\qquad
+ \rho_n=(U_ndU_n^*)^{\otimes n}.
+\]
+Here $\rho_n$ denotes a density relative to $\tau^{\otimes n}$. The reference is $d^{\otimes n}$. Put
+\[
+ S_n=1+\sum_{q>1}|c_q|(2+q+q^{-1})(1+\log q).
+\]
+This controls the generator, its imaginary modular translate and its commutator with $\log d$. The fluctuation schedule on p.~7 gives $S_n=n^{o(1)}$.
+
+\tagline{Scope}This is the coherent implementation from Foundations 38. Arbitrary size-dependent collective unitaries and changes of the reference probabilities need not obey this schedule.
+
+\pg{04}{Every position measurement can lose the signal}{A UNIFORM PROBABILITY BOUND}
+Let $P_n$ be the law of all positions on $\A^{\overline\otimes n}$ for the preparation on p.~3 and $P_n^0$ its reference. The positions may be read jointly and with arbitrary finite precision depending on $n$.
+
+\boxx{\tagline{Theorem}With $t=\epsilon/\sqrt n$,
+\[
+ D(P_n\Vert P_n^0)\le
+          \frac{4\epsilon^4 S_n^4}{n}\exp(4|t|S_n).                    \tag{1}
+\]
+Thus $S_n=o(n^{1/4})$ suffices for vanishing total variation at every bounded amplitude. At every fixed $n$ the classical Fisher information at zero is exactly zero.}
+
+\subh{Proof by an imaginary modular translation}
+The likelihood ratio of one position is
+\[
+ g=\frac{E(U_ndU_n^*)}{d}
+   =E\!\left(e^{\ii t B_n}e^{-\ii t\sigma_{-\ii}(B_n)}\right).
+\]
+Indeed $d w_q d^{-1}=q^{-1}w_q$ and $d w_q^* d^{-1}=q w_q^*$. Thus the conjugated generator is bounded. The formula follows by summing the exponential series with $d$ in trace $L^1$ and using the bimodule property of $E$. This also handles the unbounded density without differentiating it in norm.
+
+The constant term is one and the linear term vanishes by diagonal extraction. The tail in supremum norm is bounded by
+\[
+   e^{2|t|S_n}-1-2|t|S_n\le 2t^2 S_n^2 e^{2|t|S_n}.
+\]
+Using $\int g=1$ against the reference and $\log g\le g-1$ gives $D\le\int(g-1)^2$ for one copy. Independence multiplies the entropy by $n$. This proves (1). Pinsker's inequality bounds total variation by $\sqrt{D/2}$. \hfill$\square$
+
+\subh{What this covers}
+Even the best decision rule on the complete position list has vanishing advantage. Highly conditioned observations can gain sensitivity at the cost of small selection probability. Coherent operations before measurement, or measurements of arrows, can give a different result.
+
+\tagline{The converse separation}On $x>1/2$ all finite coordinates are admitted. Let $s$ equal $+1$ or $-1$ there according to the parity of $y_2$, and zero elsewhere. The density $d(1+\epsilon s)$ has position Fisher information $\psi(s^2)>0$ but the expectation of $-\log d$ is unchanged since $s$ has zero conditional mean given $x$. Here the entropy change supplies the relative entropy.
+
+\pg{05}{The modular cost stays in the full state}{QUANTUM INFORMATION}
+The finite-factor modular energy of a preparation is its change of expectation of $-\log d$, summed over replicas. Unitary conjugation fixes entropy, so this change equals the full relative entropy. Write $\beta_q=\log q$ and $\eta_q=\mu_q|c_q|^2$.
+
+\boxx{\tagline{Full cost}For bounded $\epsilon$,
+\[
+ D(\rho_n\Vert d^{\otimes n})=\epsilon^2\sum_{q>1}
+     \eta_q\,\beta_q(1-q^{-1})+
+    O\!\left(|\epsilon|^3 S_n^3/\sqrt n\right).                      \tag{2}
+\]}
+
+\tagline{Proof}Set $K=-\log d$. Use $[K,w_q]=\beta_q w_q$ in the expansion of $\psi(U_n^* K U_n-K)$. The first commutator has zero mean. The quadratic coefficient is $\psi([B_n,[K,B_n]])/2$. Only matching labels survive, giving (2). The first commutator is bounded and the third is bounded by $4S_n^3$. Taylor's formula for the unitary orbit gives the stated error after summing. \hfill$\square$
+
+\subh{A measurement that sees the signal}
+For the single-copy parameter $t$ the symmetric logarithmic derivative at zero solves $(dL+Ld)/2=\ii[B_n,d]$. A bounded solution is
+\[
+       L=2\ii\sum_{q>1}\tanh(\beta_q/2)
+                      (c_q w_q-\overline{c_q}w_q^*).
+\]
+This follows from the same density ratios. The spectral measurement of $L$ has score equal to its measured eigenvalue in the spectral sense. Measuring it on each replica gives Fisher information for $\epsilon$
+\[
+           \I_{\rm opt}=\psi(L^2)=
+             4\sum_{q>1}\eta_q\,\frac{(1-q^{-1})^2}{1+q^{-1}} .       \tag{3}
+\]
+For the product, the logarithmic derivative is the sum of the copies of $L$ divided by $\sqrt n$. Cauchy--Schwarz applied to each measurement effect bounds any classical information by its second moment. This proves optimality at zero.
+
+\tagline{Where the cost went}Pinching onto the diagonal splits full relative entropy into position entropy relative to the reference and the divergence from the pinched state. This follows by subtracting the logarithms of the two diagonal densities. Under (1) any nonzero limiting cost is in the latter term.
+
+\pg{06}{A single arrow shows the loss of precision}{A TWO-LEVEL EXAMPLE}
+Take a nonzero two-level block for a marked arrow, as in the shear study. Condition on that block so its populations are $a=q/(q+1)$ and $b=1/(q+1)$. Put $\delta=a-b$. Rotate by $t$ in the two-dimensional plane. The new populations are $a-x,b+x$ with $x=\delta\sin^2t$.
+
+\subh{Same state, two entropy calculations}
+For $n$ copies the full cost and the position cost are
+\[
+\begin{split}
+ D_{\rm full}&=n(\log q)x,\\
+ D_{\rm pos}&=n\big[(a-x)\log(1-x/a)+(b+x)\log(1+x/b)\big].
+\end{split}
+\]
+At $t=\epsilon/\sqrt n$ and fixed $\epsilon$,
+\[
+ D_{\rm full}\longrightarrow\delta(\log q)\epsilon^2,\qquad
+ D_{\rm pos}=\frac{\delta^2\epsilon^4}{2ab\,n}+O(n^{-2}).
+\]
+At $q=2$ the two leading coefficients are $(\log2)/3$ and $1/4$. The optimal local Fisher information from (3) is $4/9$ in this normalization.
+
+\begin{center}\includegraphics[width=.97\linewidth]{visibility.pdf}\end{center}
+{\small Here $\epsilon=1$ and the horizontal axis is logarithmic. Position means the entire product of the two-outcome measurements.}
+
+\subh{What happens if we turn up the rotation?}
+At $t=c n^{-1/4}$ the limiting position entropy is $\delta^2 c^4/(2ab)$, but the full cost grows as $\delta(\log q)c^2\sqrt n$ for $c\ne0$. This explains the power in (1). It also shows why a uniform lower bound cannot be obtained by simply counting more position samples at fixed total modular cost.
+
+\pg{07}{Do the actual replicated arrows satisfy the bound?}{THE PRIMITIVE LATTICE LIMIT}
+Let $L$ be a height cutoff and $m_L$ count the reduced fractions $q=a/b$ with $1\le b<a\le L$. Write $u=a/L$ and $k=\log q/(2\pi)$. In this section $L$ is a cutoff, distinct from the operator on p.~5. Use
+\[
+ c_q=\sqrt{\frac{q}{2\pi m_L\mu_q}}\,F_R(k,u),\qquad
+ F_R(k,u)=R\,\one_{\{u\le1/R\}}R^{\ii k}F(k),\qquad R\ge1 .
+\]
+The height profile has norm one for the limiting measure $2u\dd u$. It selects small transverse momenta in the comparison tested below. The phase is a translation in $\log p$, with $p$ the positive null momentum.
+
+\subh{Uniform bounds on the microscopic operations}
+Foundations 38 gives $\mu_q\ge(\log2)/(Z b L_{2a})$ with $L_j=\lcm(1,\ldots,j)$ and $Z$ the window normalization. For bounded $F$, $R\le L$ and $L=\max(2,\lfloor\sqrt{\log n}\rfloor)$ this gives $S_n\le\exp(O(L\log L))=n^{o(1)}$. Hence the position entropy is $O(n^{-1+o(1)})$ and the remainder of (2) tends to zero.
+
+\subh{The full limiting cost}
+The weighted primitive counting law gives, for each fixed $R$,
+\[
+        D_{\rm full}\longrightarrow
+         \epsilon^2\int_0^\infty 2\pi k(1-e^{-2\pi k})|F(k)|^2\dd k .    \tag{4}
+\]
+Indeed the active triangle has cutoff $J=\lfloor L/R\rfloor$. The sum differs from the unscaled sum at $J$ only by $R^2m_J/m_L\to1$ since $m_L\sim L^2/(2\zeta(2))$. This also proves (4) along any $R=R_n$ with $L/R_n\to\infty$.
+
+For rapidly decreasing $F$ the compact counting rule suffices. In a unit $k$ interval starting at $j$, each numerator $a$ contributes at most $C a$ to the sum of $q$, by the harmonic sum over possible denominators. The normalized tail is bounded by a summable series of the interval suprema of $(1+k)|F(k)|^2$. The same argument applies to (3).
+
+\tagline{Norm check}The tangent of the product vector is $\ii$ times the sum of the centered one-site generators acting on the reference vector, divided by $\sqrt n$. Its squared norm is $\sum\eta_q(1+q^{-1})$. By the same counting this tends to $\int_0^\infty(1+e^{-2\pi k})|F(k)|^2\dd k$, independent of $R$.
+
+\tagline{Order}The energy interpretation uses the continuum limit first for fixed $R$. Equation (4) alone makes no claim of microscopic spacetime propagation.
+
+\pg{08}{A packet on a null line with exactly that cost}{MATCHING THE TWO FREQUENCY CONVENTIONS}
+The selected limit has one-particle space $L^2(\R_+,\dd p/p)$ in each channel. The arithmetic variable $k$ is Fourier conjugate to $\log p$. For a real smooth $f$ supported in the positive half-line away from zero, take
+\[
+  \xi(p)=\ii p\widehat f(p),\quad
+  \widehat f(p)=\int e^{\ii pv} f(v)\dd v,\quad
+  F(k)=\frac1{\sqrt{2\pi}}\int_0^\infty p^{-\ii k}\xi(p)\frac{\dd p}{p}.
+\]
+The substitution $p\mapsto Rp$ in $\xi$ gives the phase $R^{\ii k}$ on p.~7. In the line variable the same substitution replaces $f(v)$ by $f(v/R)$.
+
+\subh{Compute the Mellin transform}
+Insert a damping factor $e^{-\eta p}$ and let $\eta\downarrow0$. The gamma integral, with $v$ bounded away from zero, gives
+\[
+    F(k)=-\frac{e^{\pi k/2}\Gamma(1-\ii k)}{\sqrt{2\pi}}\,G(k),
+    \qquad G(k)=\int_{\R} e^{\ii k y}f(e^y)\dd y .
+\]
+Thus $F(-k)=e^{-\pi k}\overline{F(k)}$, precisely the graph of the selected real subspace. The identity $|\Gamma(1-\ii k)|^2=\pi k/\sinh(\pi k)$ gives
+\[
+              (1-e^{-2\pi k})|F(k)|^2=k|G(k)|^2 .
+\]
+Using reality and Parseval in (4) yields the full answer
+\[
+ \boxed{D_{\rm full}\ \longrightarrow\
+             2\pi^2\epsilon^2\int_0^\infty v|f'(v)|^2\dd v.}           \tag{5}
+\]
+The limiting state is the coherent displacement of the vacuum, with Weyl convention $\ip{\Omega,W(\xi)\Omega}=e^{-\|\xi\|^2/2}$. The Weyl operator is localized to the right of cut zero. This agrees with the right half-line relative entropy computed in the modular response study. The equality here comes from evaluating both expressions, without a general assumption of continuity of relative entropy under a scaling limit.
+
+\tagline{Nonzero information}In the same limit (3) is the integral in (4) at unit amplitude with its integrand multiplied by $2\tanh(\pi k)/(\pi k)$. This is strictly positive for a nonzero packet and independent of $R$.
+
+\pg{09}{The physical energy can tend to zero}{A SINGLE FAMILY OF LONG WAVES}
+Keep the same packets. Use the comparison dynamics with inverse length $\Lambda$ and
+\[
+  P_+=p,\qquad P_-=\frac{\Lambda^2(u^2+B)}{4p},\qquad
+  H_{\rm phys}=P_++P_- .
+\]
+The marked-prime operator $B$ is defined on p.~13. The packets are uniform on marks, so $B$ vanishes on them. In the angular realization of the prior study $|\mathbf k_\perp|=\Lambda u$. These are extra choices of propagation consistent with the flat-cut modular kinematics.
+
+Take $\xi_R(p,u)=R\one_{\{u\le1/R\}}\xi(Rp)$. The norm is unchanged. In the corresponding coherent state, the vacuum-subtracted energies are
+\[
+\begin{aligned}
+ E_+(R)&=\frac{\epsilon^2}{R}\,\pi\int|f'(v)|^2\dd v,\\
+ E_-(R)&=\frac{\epsilon^2}{R}\,\frac{\Lambda^2\pi}{8}\int|f(v)|^2\dd v.
+\end{aligned}                                                      \tag{6}
+\]
+Indeed the mean of $u^2$ is $1/(2R^2)$. The inverse momentum moment gains a factor $R$ and equals $\pi\int|f|^2$ at scale one. These are quadratic-form expectations of the second-quantized translations. A finite second moment of $P_-$ is unnecessary.
+
+\boxx[alert]{\warn{Counterexample to a fixed lower bound}For nonzero $f,\epsilon$, the fixed-cut cost (5) is positive and independent of $R$, while $E_{\rm phys}(R)/D_0$ tends to zero as $1/R$. Both null momenta become soft. This is a broadening packet, so a mere change of the origin is unnecessary.}
+
+\subh{What this says about the metric trace}
+In the balanced metric model of the Ward study, p.~11, the variable $\phi$ is an independent canonically rescalable massless scalar in vacuum. One can realize its null data by these scalar packets, using the radially symmetric sector of the transverse momentum plane. The free scalar mode expansion uses $\dd p/p$ and the transverse Lebesgue measure, proportional to $2u\dd u$ after angular averaging. A constant field rescaling does not change the failure.
+
+\tagline{Boundary}This tests a possible physical assignment. It does not assert that the microscopic arrows have already been identified with a spacetime metric.
+
+\pg{10}{Check the scale and the calibration}{A NUMERICAL EXAMPLE AND A GENERAL OBSTRUCTION}
+Take $\Lambda=1$, $\epsilon=1$ and $f(v)=\sqrt{8/(5\pi^3)}\sin^4(\pi(v-1))$ on $[1,2]$, zero elsewhere. The finite smoothness suffices for the integrals, or one can use smooth approximations. Equations (5) and (6) give
+\[
+        D_0=3\pi,\qquad E_{\rm phys}(R)
+         =\frac{1+7/(128\pi^2)}{R}.
+\]
+The Mellin integral gives $9.424777959$ and the limiting Fisher information (3) is about $0.67616$. At $R=1024$ physical energy is about $0.000982$ in these units.
+
+\begin{center}\includegraphics[width=.98\linewidth]{packet.pdf}\end{center}
+
+\subh{A separate check directly on rational labels}
+To achieve useful spectral coverage at finite height take $f(e^y)=2\sqrt{w/5}\sin^4(\pi y/w)/\pi^2$ on $[0,w]$ with $w=24$. Its predicted cost is one. At height $4096$, the sum in (2) over $5{,}100{,}019$ reduced labels gives $1.00000162$ at $R=1$ and $1.00074160$ at $R=4$. These sums check the coefficient, without simulating the much larger replica schedule.
+
+\subh{Even a mass gap would not bound one fixed clock globally}
+For a fixed localized packet translate its support by $b>0$ along the line. This leaves the physical energy unchanged for any commuting second translation. But at fixed cut zero
+\[
+                        D_0(f(\cdot-b))=D_0(f)+2\pi b E_+(f).
+\]
+This follows from the first moment in (5). Thus an unrestricted fixed-cut bound would even fail for these massive dynamics. A comparison at fixed localization length is a separate question.
+
+\pg{11}{A bound the modular inclusions do supply}{USE TWO CUTS}
+In the selected null theory take constant cuts $a<b$ with $M_b\subset M_a$ and vacuum $\Omega$. Let $K_c=-\log\Delta_{\Omega,M_c}$. On the common core,
+\[
+                K_a-K_b=2\pi(b-a)P_+ .
+\]
+Here $P_+$ denotes the total null energy. This identity is independent of the second translation. For a positive $P_-$, $H_{\rm phys}\ge P_+$.
+
+\subh{An information version}
+For a unit vector $\Psi$ write $D_c$ for its relative entropy against the vacuum on $M_c$, and $D'_c$ on the commutant. Use vectors cyclic and separating for both cuts with finite entropies and in the domains of the logarithms used below. The explicit coherent examples can also be checked by the half-line formulas.
+\[
+ \boxed{0\le D_a-D_b\le
+        (D_a-D_b)+(D'_b-D'_a)=2\pi(b-a)E_+
+                         \le 2\pi(b-a)E_{\rm phys}.}                 \tag{7}
+\]
+
+\tagline{Proof}For one algebra $M$, the full modular expectation is $D_M-D_{M'}$. To see it use the relative Tomita convention $S_{\Omega|\Psi}x\Psi=x^*\Omega$. The Connes cocycle identity gives
+\[
+ \Delta_\Omega^{\ii t}
+ =\Delta_{\Omega|\Psi,M}^{\ii t}\Delta_{\Psi,M}^{-\ii t}
+                      \Delta_{\Psi|\Omega,M}^{\ii t}.
+\]
+The final factor is $\Delta_{\Omega|\Psi,M'}^{-\ii t}$. Differentiate the expectation at $\Psi$ at zero. The middle generator kills $\Psi$, and the other terms give the difference of the two relative entropies with the sign of $K$. Subtract between cuts. The two entropy differences in (7) are nonnegative by data processing. \hfill$\square$
+
+\subh{A sharp localized case}
+For a coherent pulse confined between the cuts, $D_b=0$ and $D_a=2\pi\int_a^b(v-a)\dd E_+(v)$. It follows that $E_{\rm phys}\ge D_a/[2\pi(b-a)]$. The coefficient is sharp on the massless line by concentrating a pulse near $b$ from below. More generally the opposite momentum can be made negligible on the short packets in this sharpness test.
+
+\tagline{Limit}A large entropy already present in the later algebra cannot be charged a second time. Dropping $D_b$ without control would reverse the useful implication.
+
+\pg{12}{How much signal can a long wave carry?}{WHY THE FIELD NORM MATTERS}
+Let the metric trace candidate be a scalar null profile in $L^2(\dd v\,2u\dd u\,\dd\nu)$. For a free canonically normalized scalar the real null data of the coherent packet on p.~9 are proportional to $f(v/R)$ times the height profile. Indeed its positive momentum amplitude is proportional to $p\widehat f$, and the null expansion divides by $p$. We absorb the fixed field normalization in $f$.
+
+\subh{Fix field size instead of particle norm}
+The squared norm of $f(v/R)$ is $R\|f\|_2^2$. Use a unit field profile
+\[
+        \phi_R(v,u)=\frac{f(v/R)}{\sqrt R\|f\|_2}\,
+                       R\one_{\{u\le1/R\}},\qquad\supp f\subset[1,2].
+\]
+Vary the amplitude $\epsilon$ of this profile. Its physical energy is $O(\epsilon^2/R^2)$, and $D_0$ is $O(\epsilon^2/R)$. The ratio on p.~9 is unchanged. In particular the fixed modular cost in (5) used fixed one-particle norm.
+
+\boxx{\tagline{Information bound}For any measurement in $M_0$ on these unit profiles, with a regular quadratic expansion of its relative entropy, the classical Fisher information obeys
+\[
+    \I_R \le 2\lim_{\epsilon\to0}\frac{D_0}{\epsilon^2}
+            \le 8\pi R \lim_{\epsilon\to0}\frac{E_{\rm phys}}{\epsilon^2}
+            =O(1/R).                                               \tag{8}
+\]
+The first inequality is data processing. The second uses $b=2R$ and $D_b=0$.}
+
+The exponent is attained in the coherent theory. A smeared current with nonzero symplectic pairing with the reference profile has a displaced Gaussian law. Its shape can be dilated together with the wave without changing the variance or unscaled pairing. The amplitude normalization then divides the Fisher information by $R$. A nonzero pairing exists already on the interval by the current form proportional to $\int f g'$.
+
+\subh{Even access to the whole pure state has a limit}
+For a fixed measurement with effects $E_j$ and normalized vector family $\Psi_\epsilon$, $\dot p_j^2\le4p_j\ip{\dot\Psi,E_j\dot\Psi}$ by Cauchy--Schwarz. Hence every regular measurement has $\I\le4\|\dot\Psi\|^2$. For the unit profiles above, $\|\dot\Psi\|^2=\|\xi\|^2/(R\|f\|_2^2)$. This proves the same order globally without a cut. The value of (8) is that it uses a physical energy and can apply without an explicit coherent preparation.
+
+\tagline{Two algebras}Equation (8) concerns measurements in the limiting half-line. Equation (1) is stronger for the microscopic position experiment and uses no assumption that these positions survive as local fields.
+
+\pg{13}{A static version of the question}{COMPARISON IN THE MARKED-PRIME MODEL}
+Now use the energy of a static variation from the one-action study. The scalar field is a candidate geometry variable. Its identification with the four-dimensional metric trace remains conditional. Define
+\[
+ X=\prod_r(\Z_r^2\setminus r\Z_r^2),\qquad
+ \HH=L^2((0,1]\times X,2u\dd u\dd\nu).
+\]
+The measure $\nu$ is normalized primitive Haar measure. The marked prime $r$ sends a pair $(a,b)$ to $(ra,b)$ when $b_r$ is a unit and to $(a,b/r)$ otherwise. Denote this map by $T_r$. Keep the measured rates
+\[
+ \begin{split}
+ \alpha_r&=\frac1Z\sum_{j\ge r}\frac{\log(1+1/j)}{L_j},\qquad
+ Z=\sum_{j\ge1}\frac{\log(1+1/j)}{L_j},\\
+ \ip{f,B f}&=\sum_{r,\pm}\alpha_r
+                    \|f\circ T_r^{\pm1}-f\|_2^2,\qquad H=u^2+B .
+ \end{split}
+\]
+The maps $T_r$ act at fixed $u$ in this comparison. The force study proves $B$ bounded, positive, with kernel the constants and no gap.
+
+\subh{Use the same normalization for all wavelengths}
+Let $t=k_x^2/\Lambda^2$ for a longitudinal spatial wave number $k_x$. The quadratic static energy per mode in units $\Lambda^2/(2g^2)$ is
+\[
+                       \En_t(\phi)=\ip{\phi,(H+t)\phi}.
+\]
+The unit of energy is fixed throughout. A soft transverse band means $\Pi_\delta=\one_{[0,\delta^2]}(H)$ with $\delta\downarrow0$. We consider $t$ decreasing to zero as well.
+
+\boxx{\tagline{A necessary compatibility condition}If a linear score $L\phi$ obeys $c\|L\phi\|^2\le\En_t(\phi)$ for all profiles with one constant $c>0$, then
+\[
+                \|L\Pi_\delta\|^2\le(\delta^2+t)/c .
+\]
+Thus the two desired bounds cannot hold together on a nonzero arbitrarily soft sector. A proof of both from independent data would exclude that sector.}
+
+We use this static form to test the proposed comparison. It cannot establish that the physical metric trace has gapless dynamics.
+
+\pg{14}{What is lost by forgetting height?}{AN EXACT OBSERVATION OPERATOR}
+Let $Jg(u,z)=g(z)$ embed the original residue profiles and let $P_0$ project off the constants in $L^2(X,\nu)$. For a bounded real perturbation of the joint density proportional to $1+\epsilon\phi$, the relative probability change seen on the marks alone is
+\[
+             L\phi=P_0J^*\phi=P_0\int_0^1\phi(u,\cdot)\,2u\dd u .
+\]
+This prescription gives the full mark record before any further coarse graining. For a partition only the conditional expectation of $L\phi$ is retained. The indication of a numerator and denominator is not an original adèle position measurement.
+
+\subh{Operator norm and an exact kernel}
+Integrate the cutoff over height at fixed spectral value $b$ of $B$. For $0<\delta\le1$,
+\[
+     J^*\Pi_\delta J=(\delta^2-B)_+,\qquad
+                \boxed{\|L\Pi_\delta\|=\delta.}                       \tag{9}
+\]
+The norm persists after centering because the spectrum on the centered subspace reaches zero. In particular even the \emph{largest} possible Fisher information on a unit vector in the band is only $\delta^2$.
+
+There are invisible nonconstant profiles as well. Take a unit centered $g$ supported spectrally in $B\le\delta^2/2$. Put $d=\delta/\sqrt2$. Multiply $g$ by
+\[
+ \frac1d\left(\one_{\{0<u^2\le d^2/2\}}-
+                         \one_{\{d^2/2<u^2\le d^2\}}\right).
+\]
+The resulting field belongs to the band, has norm one and has zero height average. One can take $g$ to be a bounded centered valuation test at a sufficiently large single prime by p.~16. Replacing the minus by a plus instead gives information $d^2$ at the very same energy.
+
+\subh{A more general loss}
+For any fixed bounded weight $w(u,z)$ used before averaging, the output norm on this band is at most $\delta\|w\|_\infty$ by Cauchy--Schwarz. A readout with a fixed finite number of such averages also loses sensitivity. Recovering it would require a different observation or a change of normalization with scale.
+
+\pg{15}{A sharp test for energy control}{THE ROLE OF THE HEIGHT WEIGHT}
+Small measured changes can still be too large relative to the energy. Take $L_w\phi=P_0J^*(w\phi)$ with $w=w(u)$ bounded. The optimal constant for a fixed $t>0$ is
+\[
+ \boxed{\ \sup_{\phi\ne0}\frac{\|L_w\phi\|^2}{\En_t(\phi)}
+       =\int_0^1\frac{|w(u)|^2}{t+u^2}\,2u\dd u .\ }                  \tag{10}
+\]
+Indeed the left side is $\|L_w(H+t)^{-1/2}\|^2$. Multiply by the adjoint in the opposite order. The spectral multiplier on centered marks is the same integral with $t$ replaced by $t+b$. Its supremum is at the spectral boundary $b=0$, even after removing the uniform vector.
+
+\subh{Which readouts admit the bound?}
+Let $t\downarrow0$. A uniform constant exists precisely when
+\[
+                         \int_0^1 |w(u)|^2\frac{2\dd u}{u}<\infty .
+\]
+The unweighted cost is $\log(1+1/t)$ and diverges. For $w=u^\alpha$ with $\alpha>0$ the limiting constant is $1/\alpha$. The gain in energy control is paid for by an even smaller response in the soft band. Its squared norm is $\delta^{2+2\alpha}/(1+\alpha)$ by the same spectral argument.
+
+\subh{Does this require changing the detector?}
+For a fixed unit centered test $g$, let $\sigma_g$ be its spectral measure under $B$. Its susceptibility, the largest squared output per unit energy, is
+\[
+ \begin{split}
+     \chi_g(t)&=\sup_{\phi\ne0}
+                 \frac{|\ip{g,L\phi}|^2}{\En_t(\phi)}
+        =\ip{Jg,(H+t)^{-1}Jg}\\
+        &=\int\log\left(1+\frac1{b+t}\right)\dd\sigma_g(b).
+ \end{split}                                                       \tag{11}
+\]
+The minimum energy at output one is $1/\chi_g(t)$, attained by $(H+t)^{-1}Jg/\chi_g(t)$.
+
+\boxx{\tagline{The arithmetic question}A fixed test has finite limiting susceptibility if and only if its spectral measure has an integrable logarithm at zero. The answer depends on which residue is measured.}
+
+\pg{16}{One fixed residue can see arbitrarily small energies}{PRIME DECOMPOSITION}
+We use the low spectral bands established in the constraints study, p.~18. For clarity, let $n_r$ denote the numerator valuation minus the denominator valuation at prime $r$. Write
+\[
+    a_r=r^{n_r^+}A_r,\quad b_r=r^{n_r^-}C_r,\qquad
+    \nu(n_r=j)=w_j=\frac{r-1}{r+1}r^{-|j|}.
+\]
+Here $n^\pm=\max(\pm n,0)$. The unit parts $A_r,C_r$ are independent Haar units, independent also of the valuations. A step $T_r$ increments $n_r$ and leaves the other valuations fixed. It can change their unit parts.
+
+\subh{The kernel at one prime}
+The operators $B_r$ in the sum defining $B$ commute. The shifts commute and each preserves the Jacobians of the others. Identify level $j$ with level zero by $T_r^{-j}$, which transports the conditional laws since the Jacobian is constant on each level. The kernel projection $E_r$ of $B_r$ averages over $j$ in this identification. Conjugation by $\sqrt{w_j}$ on the chain gives diagonal $1+1/r$ away from zero, $2/r$ at zero and neighboring entries $-1/\sqrt r$, in units $d_r=(r+1)\alpha_r$.
+
+Removing level zero and using the variational principle gives
+\[
+            \sigma(B_r)\setminus\{0\}\subset
+               d_r[(1-1/\sqrt r)^2,(1+1/\sqrt r)^2].
+\]
+In particular any centered function of the valuations at a fixed finite set of primes has a spectral gap on its cyclic subspace. The other prime operators vanish there. Such a detector eventually sees no soft signal at all.
+
+\subh{Resolve the first excited prime}
+In joint spectral coordinates let $r$ be the first prime with positive contribution. Its total energy $b$ satisfies
+\[
+ d_r(1-1/\sqrt r)^2\le b\le\sum_{\ell\ge r}d_\ell(1+1/\sqrt\ell)^2 .
+\]
+The rate law gives $-\log d_r\sim r$ since $\log L_r\sim r$ by the prime number theorem. For the lower estimate retain just $j=r$ in the rate sum. For the upper estimate sum its exponentially decreasing envelope. Thus $-\log b\sim r$ uniformly as this first prime grows.
+
+The weight of vectors with no excitation through $P$ is $\|\prod_{r\le P}E_r g\|^2$. This quantity can be evaluated directly on a fixed residue.
+
+\pg{17}{The numerator modulo three}{AN EXACT PRODUCT FOR A FIXED DETECTOR}
+Use the following unit, centered test on the primitive residue pairs,
+\[
+     g=\frac2{\sqrt3}
+         \left(\one_{\{a=1\bmod3\}}-\one_{\{a=2\bmod3\}}\right).
+\]
+Each indicated event has mass $3/8$ among the eight primitive pairs. The test is zero for the other two pairs. No detector is changed as the wavelength increases.
+
+\subh{An exact product}
+Let $\chi$ be the nontrivial character of units modulo three. Then $g=(2/\sqrt3)\chi(A_3)\one_{\{n_3\le0\}}$. At three, averaging the indicator gives probability $3/4$. Its contribution to the squared norm after projection is $3/4$.
+
+For $r\ne3$ the value of $\chi(A_3)$ at level $j$, transported from level zero, is multiplied by $\chi(r)^{j^+}$. Positive steps above zero multiply the numerator by $r$, and steps below zero affect the denominator. Hence the projection contributes the square of
+\[
+   \sum_j w_j\chi(r)^{j^+}
+   =\begin{cases}
+       1,&r\equiv1\bmod3,\\
+       1-2r/(r+1)^2,&r\equiv2\bmod3 .
+     \end{cases}
+\]
+The factors multiply because the valuation variables are independent and previously introduced corrections depend only on their own valuations. For $P\ge3$ this proves
+\[
+ S_g(P)=\left\|\prod_{r\le P}E_r g\right\|^2
+   =\frac34\prod_{\substack{r\le P\\r\equiv2\bmod3}}
+                    \left(1-\frac{2r}{(r+1)^2}\right)^2 .            \tag{12}
+\]
+
+\subh{From primes to arbitrarily low energy}
+The log of each nontrivial factor is $-4/r+O(r^{-2})$. Mertens' theorem for fixed arithmetic progressions gives $\sum_{r\le P,\ r\equiv2(3)}1/r=\tfrac12\log\log P+c+o(1)$. Thus $S_g(P)\sim C_g/(\log P)^2$ for a strictly positive constant. By p.~16 the event $b\le e^{-L}$ is squeezed between survival to $(1+\epsilon)L$ and to $(1-\epsilon)L$ for large $L$. Consequently
+\[
+             F_g(x):=\sigma_g([0,x])\sim
+                      \frac{C_g}{(\log\log(1/x))^2}
+                          \qquad(x\downarrow0).                      \tag{13}
+\]
+
+\pg{18}{Even the soft sector has divergent susceptibility}{A VARIATIONAL CONSEQUENCE}
+Let $0<\alpha<1$. Keep only $H\le t^\alpha$ as $t\downarrow0$, and set $L=\log(1/t)$. The longitudinal and transverse momenta now both shrink. For the fixed detector of p.~17,
+\[
+ \boxed{\ \chi_g^{\rm soft}(t)\sim
+         (1-\alpha)C_g\frac{L}{(\log L)^2}\longrightarrow\infty .\ }    \tag{14}
+\]
+To prove this, restrict the variational problem (11) to the band. Changing variable to $x=u^2+b$ and exchanging the two positive integrations gives
+\[
+     \chi_g^{\rm soft}(t)=
+       \int\left[\log\frac{t+t^\alpha}{t+b}\right]_+\dd\sigma_g(b)
+       =\int_0^{t^\alpha}\frac{F_g(x)}{t+x}\dd x .
+\]
+The contribution below $t$ is bounded by $F_g(t)\log2$. Between $t$ and $t^\alpha$, (13) is uniformly asymptotic to $C_g/(\log L)^2$. This proves (14). The full susceptibility has the same equivalent without $1-\alpha$, by integrating first up to each fixed small upper cutoff, or using $x=e^{-s}$ and $\int^L(\log s)^{-2}\dd s\sim L/(\log L)^2$.
+
+\subh{What a unit output costs}
+The minimizing profile is $\Pi_{t^{\alpha/2}}(H+t)^{-1}Jg/\chi_g^{\rm soft}(t)$. Its energy tends to zero while its response is one. But by (9) its norm grows at least as $t^{-\alpha/2}$. Normalizing the field sends its signal to zero. There is no contradiction between (9) and (14).
+
+These are linear-response ratios. A small overall amplitude can be taken separately for each profile. Continuous filters with a slightly wider passband approximate the sharp cutoff in the form norm since the height integral removes atoms. Bounded continuous height and cylinder approximations can have arbitrarily small leakage outside that band.
+
+\subh{A consequence for the previously measured force}
+Write $K_R$ for the compressed static Green operator of the force study. Then
+\[
+ \Lambda^2 R\ip{g,K_R g}=
+      \int(e^{-\Lambda R\sqrt b}-e^{-\Lambda R\sqrt{1+b}})\dd\sigma_g
+      \sim\frac{C_g}{(\log\log(\Lambda R))^2}.
+\]
+Indeed split at $b=(\Lambda R)^{-2\pm\epsilon}$ and apply (13) on both sides. The centered signal is subleading to $1/R$, with an exceptionally slow decay of the ratio.
+
+\pg{19}{Which other fixed cells have this behavior?}{UNIT CHARACTERS AND FINITE CHECKS}
+Expand a centered function of finitely many residues in the finitely many pairs of unit characters $\chi(A)\psi(C)$ that it uses. Each coefficient is a valuation function at finitely many primes. These sectors stay orthogonal and invariant under the prime operators since the steps act on units by multiplication determined by valuations.
+
+Project first through a cutoff containing all those primes and the character moduli. Discard sectors killed by this projection. A purely valuation-dependent centered component is always killed. For every later prime the squared multiplier of a surviving component is
+\[
+ \left|\sum_j w_j\chi(r)^{j^+}\psi(r)^{j^-}\right|^2
+ =1-\frac{2(2-\Re\chi(r)-\Re\psi(r))}{r}+O(r^{-2}).
+\]
+These factors are strictly positive for $r>3$ by the large atom at zero. Character orthogonality and Mertens' theorem give a survival law $C/(\log P)^{2d}$ where $d$ counts the nontrivial characters in the pair. For several survivors the smallest $d$ dominates. Thus a fixed centered cylinder either has a gap or satisfies (13)--(14) with exponent $2$ or $4$. No cancellation between distinct character sectors is possible.
+
+\begin{center}\includegraphics[width=.99\linewidth]{prime.pdf}\end{center}
+{\small Left, $(\log P)^2 S_g(P)$ for the numerator test in (12). Right, the upper estimate of $1/\chi_g^{\rm soft}$ with $\alpha=1/2$ on logarithmic axes.}
+
+\subh{A computation without resolving a tiny eigenvalue}
+The finite product through $1{,}999{,}993$ gives a rescaled weight $0.681032$. The difference between consecutive survival weights is exactly the mass whose first excitation is that prime. Apply the decreasing function of $b$ on p.~18 to each endpoint of its interval on p.~16, bounding the remaining tail collectively. At $L=10^5$ both numerical estimates of $\chi_g^{\rm soft}$ round to $271.3951$. These are floating-point diagnostics. The proof of divergence does not extrapolate the plot.
+
+\pg{20}{Can the candidate area supply the missing signal?}{DIRAC LEVELS AND THE HEAT MEASUREMENT}
+On the calibrated geometric copy one of the Dirac readings is
+\[
+       1+\lceil\log_2 H(q)\rceil+2^{-12}T_{\mathbb A},
+       \qquad H(a/b)=\max(a,b).
+\]
+The one-action study adds $\phi(u_q,z_q)I$ on selected slots, with $\|\phi\|_\infty<1/4$. It copies the perturbation by Fourier conjugation with a sign under reflection and keeps the index summand. This preserves the calibration checks and commutators with position. Both the original expectation-state metric and the position law with the same arithmetic state are unchanged. An independent rule for matter or measurement is needed to turn this variation into a probability change.
+
+\subh{Grant the area proposal}
+Use dimensionless heat time $\tau$. For each $u$ put $h=1+\beta\phi>0$, bounded above and away from zero. The transverse Hessian is $H_\phi=K_h+u^2 M_{1/h}$ with multiplication operator $M$ and, writing $T=T_r^{\pm1}$,
+\[
+ \ip{f,K_h f}=\sum_{r,\pm}\alpha_r
+ \int h(Tz)\left|\frac{f(Tz)}{h(Tz)}-\frac{f(z)}{h(z)}\right|^2\dd\nu .
+\]
+Then $K_1=B$ and $\ker K_h=\C h$ by ergodicity. If $h=h_0(z)$ at sufficiently small heights, the candidate density on marks satisfies
+\[
+    \A_\tau=\tau J^* e^{-\tau H_\phi}J\one,\qquad
+    \lim_{\tau\to\infty}\A_\tau=h_0 .                              \tag{15}
+\]
+Indeed, set $s=\tau u^2$. For fixed $s$ the exponential converges strongly to $e^{-s\nu(h_0)/\nu(h_0^2)}P_{h_0}$, where $P_{h_0}$ projects onto $h_0$. Expand in the bounded term $-sM_{1/h_0}$. Each positive heat interval converges to $P_{h_0}$, and the series is dominated by the exponential series. Integrate using the bound $e^{-s/\|h\|_\infty}$ and apply to $\one$.
+
+\subh{Two failures of uniformity}
+Normalize (15) by its total integral. For $\phi=\epsilon\one_{u\le d}g$ with bounded centered unit $g$ the Fisher information is $\beta^2$ for every $d>0$. Yet
+\[
+     \En_0(\one_{u\le d}g)=d^2\ip{g,Bg}+d^4/2\longrightarrow0 .
+\]
+One may even choose valuation tests at growing primes with spectrum below $d^2$, differentiating first. Conversely all changes confined to $d/2<u<d$ are invisible in (15). Smooth cutoffs give the same behavior. Boundary evaluation is unbounded on the bulk $L^2$ space.
+
+\pg{21}{Taking the heat limit at a fixed wavelength}{EXACT FINITE-TIME RESPONSE}
+The heat density is nonnegative. The form on p.~20 decreases under taking absolute values, so its resolvent at negative energy preserves positivity by minimization, and so does the semigroup. For a displacement $f$, the identity $K_h h=0$ and differentiation of $1/h$ give, at each height,
+\[
+                    H'_0[f]\one=-\beta(B+u^2)f .
+\]
+For $f=\one_{u\le d}g$ the derivative of $\A_\tau$ in (15) is $\beta$ times a spectral multiplier on $g$. Write $z=\tau b$ and $y=\tau d^2$, where $b$ is the spectral value of $B$. Duhamel's formula gives the multiplier
+\[
+\begin{aligned}
+  m(z,y)&=\int_0^{d^2}\tau e^{-\tau x}(b+x)
+                                  \int_0^\tau e^{-s b}\dd s\dd x\\
+        &=(1-e^{-z})(1-e^{-y})+
+                  \frac{1-e^{-z}}{z}\left[1-(1+y)e^{-y}\right].
+\end{aligned}                                                       \tag{16}
+\]
+Use the continuous value one for the quotient at $z=0$. Since $\A_\tau$ at the vacuum is $1-e^{-\tau}$, for centered $g$ the normalized score is $\beta m(\tau B,y)g/(1-e^{-\tau})$.
+
+\begin{center}\includegraphics[width=.98\linewidth]{heat.pdf}\end{center}
+{\small The unnormalized multiplier agrees with derivatives of two-dimensional matrix exponentials at 225 parameter pairs.}
+
+\subh{Which experiment sees the change?}
+For fixed $b$ and fixed $d>0$, $m\to1$ as $\tau\to\infty$, including $b=0$. The bound $0\le m\le2$ gives strong convergence for a fixed $g$. This independently recovers the derivative of (15).
+
+Also $m\le y+y^2/2$ uniformly in $b$. If $\tau d^2\to0$ as $\tau\to\infty$, the response vanishes. If $z$ stays near one while $y$ grows, the multiplier can even exceed one. The sensitivity claimed for a boundary measurement depends on the order of limits and on the family of probes.
+
+\tagline{Interpretation}Heat time sets the resolution here. It is separate from the modular time of a position record.
+
+\pg{22}{Can the original positions survive with their clock?}{EXACT AND APPROXIMATE MODULAR INVARIANCE}
+Original positions are fixed by modular time, also on replicas. In the selected vacuum half-line algebra $M_0$, with no added stationary system, every fixed operator is scalar. Indeed $K=-\log\Delta$ acts on the $j$-particle sector as $2\pi\sum_{a=1}^j k_a$ in Mellin coordinates. Its zero set is null for $j\ge1$. Hence a fixed $A$ satisfies $A\Omega\in\C\Omega$, and $\Omega$ is separating.
+
+No map intertwining the clocks can retain a nontrivial position event as a projection with its original probability. Even a vacuum-preserving normal conditional expectation onto a nontrivial abelian subalgebra is impossible. By Takesaki's theorem the modular action there would be its own, hence trivial.
+
+\subh{How much must a detector change under the clock?}
+Now use any cyclic separating reference $\Omega$. For a centered self-adjoint $A$ of unit variance set $a=A\Omega$ and let $d_A^2$ be the average of $\|(\Delta^{\ii t}-1)a\|^2$ over standard Gaussian $t$. For a unitary signal with vector tangent $\ii\xi$ and $S\xi=\xi$ under the Tomita operator $S$, let $\dot\omega(A)$ denote the derivative at zero. This includes $\xi=B\Omega$ for bounded self-adjoint $B$ in the algebra, and the corresponding localized Weyl generators by spectral truncation. Then
+\[
+ \boxed{\quad |\dot\omega(A)|^2
+       \ \le\ 4\|\xi\|^2\|\tanh(K/2)a\|^2
+       \ \le\ 2\|\xi\|^2 d_A^2 .\quad}
+\]
+\tagline{Proof}Both $a$ and $\xi$ satisfy $Sv=v$. For $S=J_{\rm mod} e^{-K/2}$ the negative spectral part of each is $J_{\rm mod}e^{-K/2}$ applied to the positive part. The inner product on the kernel is real. Pairing frequencies $x$ and $-x$ gives
+\[
+  \Im\ip{a,\xi}=\Im\ip{\tanh(K/2)a,\xi}
+\]
+because $(1+e^{-x})\tanh(x/2)=1-e^{-x}$. The derivative has magnitude $2|\Im\ip{a,\xi}|$. Use Cauchy--Schwarz, $d_A^2=2\ip{a,(1-e^{-K^2/2})a}$ and $\tanh^2(x/2)\le1-e^{-x^2/2}$ from $\log\cosh y\le y^2/2$. \hfill$\square$
+
+\tagline{For a partition}The largest squared derivative over unit-variance centered real combinations of its projections equals the Fisher information, by optimizing against the score. If $d_A$ tends to zero uniformly on these combinations, information vanishes for bounded $\|\xi\|$, including the fixed-norm packets of p.~9. Invariance of individual rare events without variance normalization would be insufficient. This estimate also applies before the limit on the arithmetic replicas.
+
+\tagline{Sharp constant}For the two-level example on p.~6 use the normalized optimal observable. It has frequencies $\pm\log q$, so $d_A^2=2(1-e^{-(\log q)^2/2})$. The generator has $\|\xi\|=1$, and the squared response is $4[(q-1)/(q+1)]^2$. As $q\to\infty$ the ratio to $2d_A^2$ tends to one.
+
+\pg{23}{What would suffice to exclude a massless trace?}{A WEAKER TEST WITH A LOCALIZATION SCALE}
+Even in an ordinary metric theory a probability law needs a sampling rule. If probabilities are proportional to proper four-volumes on a fixed domain, then $\delta\log\sqrt{|\det g|}=2\phi$ at the flat metric. For the complete record,
+\[
+                 L\phi=2(\phi-\bar\phi),\qquad
+                 \I(\phi)=4\|\phi-\bar\phi\|_2^2 .
+\]
+A partition keeps the conditional mean of this score. This would give the desired sensitivity on resolved, centered fields. Neither the sampling rule nor the identification of spacetime events with arithmetic cells has been derived.
+
+\subh{Use a difference of entropies}
+For unit $L^2$ null field profiles at scale $R$ let $e_R$ be the coefficient of $\epsilon^2$ in their physical energy above vacuum. Suppose a regular measurement belongs to $M_a$ and the entropy beyond $b=a+L_R$ obeys $D_b\le\kappa D_a+o(\epsilon^2)$ with a fixed $0\le\kappa<1$. Assume the hypotheses of (7). Data processing gives $D_a\ge\epsilon^2\I_R/2+o(\epsilon^2)$. Hence
+\[
+ \boxed{\quad e_R\ \ge\ \frac{(1-\kappa)\I_R}{4\pi L_R} .\quad}       \tag{17}
+\]
+Taking the amplitude limit at each fixed $R$ suffices. Uniform sensitivity and $L_R=o(R^2)$ in fixed units would already contradict $e_R=O(R^{-2})$. More generally it suffices that $R^2\I_R/L_R$ be unbounded. At $L_R\propto R$ the $1/R$ information on p.~12 is exactly the borderline order.
+
+\subh{Back to the gravitational question}
+In the local two-derivative model of the Ward study, p.~20, a propagating trace with finite $Z_\phi>0$ and $m_0^2\ge0$ has the massless packets if $m_0=0$. Verifying the stronger sensitivity on all these candidates would rule out that value, assuming this realization and localization. For $m_0>0$ the scalar contribution to $4\pi G(R)$ is
+\[
+           \frac{(1-b_{\rm mix})^2}{4 Z_\phi}
+                        e^{-m_0 R/\sqrt{Z_\phi}},
+\]
+where $b_{\rm mix}$ is the tensor--scalar mixing coefficient. It disappears at long range. A decoupled scalar at $b_{\rm mix}=1$ is invisible to this force test even with zero mass.
+
+\tagline{Scope}The argument does not establish a gap for general nonlocal dynamics. Identifying the remaining tensor, its area and the physical source is still necessary for $\lambda=8\pi g^2$.
+
+\pg{24}{Which calculation should come next?}{TESTS, SOURCES AND REPRODUCTION}
+\subh{A measurement to specify before fitting a force}
+Choose one physical source in the original representation. Compute the derivatives of the probabilities of fixed adèle cells under that source, including the change of state and any change of the measured projections. Determine whether there is a change of density beyond an inner rotation or motion of a boundary outside the smooth case on p.~3. Check whether the observations can be realized in a cut algebra, and calculate the entropy remaining after the pulse. Use the same normalization to measure the static interaction of two traceful sources.
+
+\boxx{\tagline{Decision test}On a low-momentum subspace of unit profiles evaluate the smallest Fisher information, allowing cancellations between modes. If the localization hypotheses hold, compare this number to $L_R/R^2$ by (17). A largest response such as (11), or a nonzero response on one field, cannot supply that lower bound.}
+
+\subh{Arithmetic inputs}
+{\small The baseline is Adelic ATG revision \texttt{ba6b511}. The PDF links point to that revision. The same paths are available in the local repository.
+
+\Fnd{modular}{19}, pp.~2--7, gives the finite window and its clock. \Fnd{emergence}{38}, pp.~4--12 and 17, and \Fnd{marking}{40}, pp.~3--11, give the replicated arrows, primitive counting and measured rates. See \bhi{modular-response}{Modular response}, pp.~2--5, 8--9 and 13, for the coherent normalization and translation choices.
+
+\bhi{dirac-mixing}{Dirac mixing}, pp.~4--8, \bhi{constraints}{Constraints}, p.~18, and \bhi{one-action}{One action}, pp.~2--7, supply the static comparison, prime bands and area proposal. \bhi{ward}{Ward identity}, pp.~11 and 20--22, sets the metric model and the original two questions.}
+
+\subh{Mathematical references}
+{\small For modular operators, cocycles and conditional expectations see Takesaki, \emph{Theory of Operator Algebras II}. For coherent relative entropy see \source{2012.14401}{Bostelmann, Cadamuro and Del Vecchio} and \source{2107.00039}{Morinelli, Tanimoto and Wegener}. For null modular Hamiltonians see \source{1703.10656}{Casini, Teste and Torroba}. For the metric symmetry classes see \source{hep-th/0606019}{\'Alvarez, Blas, Garriga and Verdaguer}. The reciprocal-prime sums on pp.~17--19 follow by partial summation from the fixed-modulus prime number theorem with classical error, as in Davenport, \emph{Multiplicative Number Theory}.}
+
+\subh{Reproduce the checks}
+{\small Run \texttt{python3 -B check\_trace.py} in the source directory, adding \texttt{--plot} to redraw the four vector figures. The guide describes the nine data tables, finite cutoffs, dependencies and PDF build. The computations check examples and normalizations. The limiting arguments and the conditional identification of a metric must be evaluated separately.}
+
+\end{document}
