@@ -450,4 +450,46 @@ Choose an atom of mass $M(x)$ on a fastest arm $j$. For all sufficiently large $
 
 \warn{Price distinction}This is a lower bound on particle budget and on repetitions in the stated family. The ATG preorder does not identify one shared tensor bit with one particle. Equation (12) gives no general lower bound on shared tensor price.
 
+\pg{17}{Can we see a signal ahead of its own arm?}{A RAY WITH NO DIRECT CONTRIBUTION}
+Give one carrier $j$ coefficient $\alpha_j=1$ and both other arms $1/5$. Each slower arm has maximum speed below $1.004476$. On the fast arm use the atom from the \bhi{continuous}{continuous study}, p.~18,
+\[
+          v=1+\lambda_{3/2}\simeq1.00561346,\qquad w_j(v)>0.00175.
+\]
+At $T=R/v$ the slower arms cannot reach the receiving interval for large $R$. No replacement of records at reception is needed.
+
+\subh{Closed forms for an isolated carrier}
+Let $Q=\delta d_B d_C\simeq3.199524\times10^{-8}$ and $\kappa=w_j(v)^2$. If only the carrier is resonant, the two possible experiments have limiting absolute contrasts
+\[
+ \begin{array}{c|c|c}
+  \text{read and send} & \text{carry} & |\lim\Delta|\\\hline
+  B&C & Q\kappa(4-D_{C2})/(3D_{C1}D_{C2}^3)\\[2pt]
+  C&B & Q\kappa/D_{B1}^4 .
+ \end{array}                                                         \tag{13}
+\]
+Indeed (7) reduces to $\delta d_s(a_j\gamma_{j0}+b'_j\gamma_{j1})$. Use $a_C=2b'_C$ and the equal differences for $B$. Both contrasts increase with the mass.
+
+\begin{center}\includegraphics[width=.99\linewidth]{routes.pdf}\end{center}
+{\small Vertical values are $\log_{10}$ of the probability difference in magnitude. The horizontal axes use logarithmic spacing. The curves vary the mass in (13), without asserting that every mass occurs.}
+
+\boxx{\tagline{Numerical lower bounds}At the specified speed the contrast exceeds $1.247\times10^{-15}$ for $B$ via $C$ and $3.292\times10^{-14}$ for $C$ via $B$. These are two choices of which arm is fast. At speed one, (7) and $w_s(1)>0.95$ give over $5.0\times10^{-5}$ for $B$ and $2.8\times10^{-6}$ for $C$ in either experiment.}
+
+
+\pg{18}{Check the calculation in two independent ways}{THE OCCUPATION PROBABILITIES AND THE FINITE GATE}
+\subh{1. Keep the full inactive population}
+The direct calculation uses the $3^3$ labels $0,1,*$. For each arm extend the two columns of $K_j$ by the remaining probability. The column for input $*$ is then determined by the stationary relation $K_j m_j=m_j$. This works because the incoming conditional law on the remainder is always the original conditional thermal law. No gate in (1) acts on that part of the arm.
+
+Compute the preparation by permuting the reference triple and summing out its two auxiliary records. Insert that marginal into a fresh pair, swap the two listed configurations, apply all three transition matrices and swap once more. Sum over the read event and compare with (7).
+
+\boxx{\tagline{Check}For a rational test with $p=0.21,\ z_B=1/4,\ f=0.03$ every identity agrees exactly on all $5^3$ triples of masses from $\{0,1/7,1/2,9/10,1\}$ and all three ports. A separate floating calculation on arithmetic probabilities checks another 375 cases.}
+
+\subh{2. Expand the optical mixing directly}
+An independent check of (5) uses a beam splitter with environmental occupation $n$. For input zero the probabilities of zero and one photons are $\kappa^n$ and $n(1-\kappa)\kappa^{n-1}$. For input one the corresponding probabilities are
+\[
+  (n+1)(1-\kappa)\kappa^n,\qquad
+              \kappa^{n-1}\big(\kappa-n(1-\kappa)\big)^2.
+\]
+At $n=0$ the respective one-photon probabilities are zero and $\kappa$. These expressions follow by expanding the transformed creation operators. Weight by $(1-z)z^n$ and sum through $n=1599$. The 48 comparisons with (5) agree within $5\times10^{-14}$ in absolute value.
+
+\warn{Precision}Small differences on p.~17 are bounded by positive products in (13). The code uses rational bounds on the shell sums through 80, the omitted tail, logarithms and the root $z_B$ before decimal conversion. The floating beam-splitter test provides a separate diagnostic. Its tolerance could not on its own resolve the smaller contrasts.
+
 \end{document}
