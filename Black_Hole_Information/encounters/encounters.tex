@@ -174,4 +174,72 @@ It is strictly positive for $r\ne0$. The determinant compares the probabilities 
 
 For free motion on $R=vT$ we have $r=w_\alpha(v)$ in the limit. The one-particle shift on all other velocity components tends weakly to zero by the Riemann--Lebesgue lemma. The vacuum Gaussian law supplies the remaining noise. The amplitude is the spectral mass because both input and output use the same active direction.
 
+\pg{05}{Can a line of local encounters stop every faster signal?}{A FINITE-RATE OBSTRUCTION FOR THE ORIGINAL GATE}
+Between preparation and readout use the same finite gate $U$ on the travelling arm $B$ and a fresh pair on every call. The gate uses a fixed pair of localized oscillator modes, translated to the location of each encounter. A finite menu of such gates is allowed. They can have different contact strengths or be omitted.
+
+\subh{Geometry of the encounters}
+Use finitely many paths of slopes $s_i$. A contact at time $t$ assigned to path $i$ has spatial separation within a fixed distance of $s_i t$. There are at most $D_i(1+\ell)$ calls on that path in any time interval of length $\ell$. Interval sizes and offsets are bounded independently of the final separation. This includes regular pulses at rest and contacts following the unit ray. It does not describe a homogeneous medium filling the entire line.
+
+\boxx{\tagline{Theorem}For each occupied speed $v$ different from all the $s_i$, there is a fixed finite-energy realization of the same input bit and output cell on $B$ such that
+\[
+                \liminf_{T\to\infty}|\Delta(T,vT)|
+                         \ \ge\ \tfrac12\mathcal S(w_\alpha(v))>0 .   \tag{3}
+\]
+It uses only the original active current directions. The finitely many path slopes cannot exhaust the infinitely many speeds above one.}
+
+\subh{What can be varied?}
+Keep the gate modes fixed. Choose a higher carrier frequency for the sender and receiver, with the same interval size, thermal occupation probabilities, arithmetic labels and preparation. No new velocity direction is selected. The frequency is fixed before sending and can depend on the chosen speed and on the encounter family. The required energy need not be small or uniformly bounded as $v$ approaches the edge.
+
+If a theory fixes one particular oscillator realization and excludes all other pulses, (3) is a test of the larger family. It does not assert transmission by every pulse. The proof uses an operator norm estimate, so it also applies when the discarded records are kept but never used again.
+
+\pg{06}{Change the frequency while keeping the cells}{THE UNIFORM COMMUTATOR ESTIMATE}
+Work in a unit interval, with
+\[
+ f_m(x)=\sin^4(\pi x)\cos(2\pi m x)\one_{[0,1]}(x),\qquad m\ge 3 .
+\]
+Write $\zeta_g(k)=\ii k\int e^{\ii kx}g(x)\dd x$, $I_j=\int k^j|\zeta_{f_m}|^2\dd k/k$ and $a_m=\sqrt{I_0/I_2}$. The oscillator in the \bhi{matter}{matter study}, pp.~16--17, uses real current smears $f_m,-a_m f_m'$ normalized by $2\sqrt{a_m I_1}$. Its seed occupation is $(\sqrt{I_0 I_2}/I_1-1)/2$.
+
+The Fourier transform is the sum of two translates of the envelope transform, which decays as $O((1+|k|)^{-5})$. Changing variables at the positive peak gives $I_j\sim c(2\pi m)^{j+1}$ for $0\le j\le3$ with the same $c>0$. Thus the seed occupation tends to zero. Mixing two independent seeds as $b=\cosh r\,b_1+\sinh r\,b_2^*$ gives the required $N$ with bounded $r$. Each fixed $m$ has finite translation energy.
+
+\subh{Uniformity in the displacement}
+The normalized real quadrature vectors $g_m$ have bounded norm and vanishing norm below every fixed momentum cutoff. For the finite list of these vectors and the fixed contact quadrature vectors $h$, put
+\[
+     e_m=\max_{g_m,h}\ \sup_{y\in\R}
+             |\Im\langle g_m,e^{\ii ky}h\rangle| .
+\]
+Split the integral at a fixed cutoff, use Cauchy--Schwarz on both sides and then raise the cutoff. This gives $e_m\to0$. Moreover, the imaginary part is exactly zero for disjoint intervals, by the current commutation relations.
+
+\boxx{\tagline{For the full gate}Conjugating $U$ by a receiver Weyl displacement shifts the contacted oscillator quadratures by these commutators. Each contact matrix unit has bounded commutators with its own annihilation and creation operators. Integrating the displacement derivative bounds the gate change in norm by a fixed constant times the sum of the absolute shifts.}
+
+The same bound passes to the receiver number projections. Their Weyl inversion kernels are polynomials times Gaussians with integrable first moments in the normalized quadrature coordinates.
+
+\pg{07}{Why a small error does not accumulate}{COUNT INTERSECTIONS FOR EACH VELOCITY}
+Let $Y_m(T,R)$ be the freely evolved receiving effect and $U_t$ a gate written in the interaction picture. For a contact on path $i$, the shift between a receiver quadrature and a contact quadrature on speed $u$ is
+\[
+                     u(T-t)-vT+s_i t
+\]
+up to a bounded offset. All intervals and offsets can be absorbed into one constant $L_0$. By the spectral decomposition and p.~6,
+\[
+ \|[U_t,Y_m(T,vT)]\|
+ \le C e_m\sum_u w_\alpha(u)
+        \one_{\{|u(T-t)-vT+s_i t|\le L_0\}} .                        \tag{4}
+\]
+Only the retained arm contributes. The indicator reflects exact locality of the symplectic form, with no assumption that vacuum correlations have finite range.
+
+\subh{Sum over time after resolving the speeds}
+Set $g_i=|v-s_i|>0$. If $T>2L_0/g_i$, a contributing speed has $|u-s_i|\ge g_i/2$, since
+\[
+             |v-s_i|T\le |u-s_i|(T-t)+L_0 .
+\]
+For each such $u$ the contributing times lie in an interval of length at most $4L_0/g_i$. Thus the sum of (4) over every contact is bounded by
+\[
+                   C e_m\sum_i D_i(1+4L_0/g_i) .
+\]
+This estimate uses $\sum_u w_\alpha(u)=1$. It is uniform in the travel time even if the total number of encounters grows linearly.
+
+\subh{Compare two probabilities}
+For the product $W$ of all the interaction-picture gates, telescope $[W,Y_m]$ using unitarity. The deviation from the free probability in either trial is at most the last displayed bound. Choose $m$ so that twice this bound is below $\mathcal S(w_\alpha(v))/2$. Equation (2) now proves (3). \hfill$\square$
+
+\boxx{\tagline{Consequence}Even a line of fresh encounters that exactly tracks one velocity need not suppress any other occupied speed across all accessible probes. The case of a contact tracking the tested speed itself requires a different calculation.}
+
 \end{document}
