@@ -319,6 +319,43 @@ def modular():
     print('24 modular circuits cancel, 72 perturbed circuits satisfy the norm estimate')
 
 
+def replicas():
+    """Check the mixed symmetry sector and its probability from joint marks."""
+    def mass(a,b):
+        z0,z1=psi_raw(1,1)
+        return [Q(psi_raw(a,b)[i]*volume(a,b)[i]*psi_raw(a*a,b*b)[i]*b*b,
+                  Z*Z*V*a*a) for i,(V,Z) in enumerate(((V1,z1),(V0,z0)))]
+    assert mass(3,2)[0]>Q('0.00626382')
+    assert mass(9,4)[1]<Q('0.000002336')
+    p=Q('0.00626382')-Q(3,2)*Q('0.000002336')
+    assert Q(15,2)*p**3>Q('0.00000184')
+    I=np.eye(8)
+    A12=I.reshape(2,2,2,8).swapaxes(0,1).reshape(8,8)
+    A23=I.reshape(2,2,2,8).swapaxes(1,2).reshape(8,8)
+    E=I-(I+A12+A23+A12@A23+A23@A12+A12@A23@A12)/6
+    Z=E@A12
+    X=2*(E@A23+.5*Z)/sqrt(3)
+    Y=1j*X@Z
+    check(E@E,E)
+    check(E.trace(),4)
+    check(X@Z+Z@X,0)
+    for Pauli in (X,Y,Z):
+        check(Pauli@Pauli,E)
+    rng=np.random.default_rng(1236)
+    for j in range(100):
+        B=rng.normal(size=(2,2))+1j*rng.normal(size=(2,2))
+        if j%10==0:
+            B[:,1]=0
+        A=B@B.conj().T
+        A*=rng.random()/A.trace().real
+        H=E@np.kron(A,np.kron(A,A))@E
+        check(H.trace(),2*np.linalg.det(A)*A.trace())
+        for Pauli in (X,Y,Z):
+            check(H@Pauli,Pauli@H)
+            check(np.trace(Pauli@H),0)
+    print('100 identical product inputs give the permutation weight and commute with all three label axes')
+
+
 def ranks():
     rows=[]
     for m in range(1,257):
@@ -353,6 +390,7 @@ if __name__=='__main__':
     fields(*reference())
     matrices()
     modular()
+    replicas()
     ranks()
     if args.plot:
         from figures import draw

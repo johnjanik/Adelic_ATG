@@ -515,4 +515,48 @@ All triples may receive the same externally calibrated pulse independently. Proj
 
 \boxx[alert]{\warn{Resource accounting}A fixed positive slope needs only a fixed number of trials per cell in the construction. Making availability arbitrarily close to one this way consumes more records. Equation (14) excludes retaining side information about the initial levels or selecting one of many flagged inputs. It bounds a specified common-phase channel, with no claim of optimality across all arithmetic preparations.}
 
+\pg{18}{A second route using only joint marks on the spares}{THREE IDENTICALLY PREPARED COPIES}
+There is a finite alternative to the isolated sector. It needs three spare triples. Its \emph{conditional} reference label is exactly unchanged even for large pulses, although the probability of obtaining it can change. The mechanism is permutation symmetry.
+
+Choose $q=3/2$ and the first edge on each $q$-chain as in the \bhi{tangent}{preceding study}, p.~20. Define
+\[
+   P_*=J_q^*J_q(I-J_qJ_q^*),\qquad V_*=J_q P_*,\qquad Q_*=V_*V_*^* .
+\]
+These are matrix units together with $V_*^*$. The endpoints are disjoint since a target has a predecessor. Select $P_*+Q_*$ without reading which level was occupied. The unnormalized label density of a spare is a positive two by two matrix $A_s$, with the pulse orientation understood. At zero $A_0=p_*\diag(1,q)$, where $p_*=\rho(P_*)>0.00626382-1.5(0.000002336)$ from the cited arithmetic bounds.
+
+\subh{Permutation symmetry forces a trace state}
+Three successes give $A_s^{\otimes3}$. In $(\C^2)^{\otimes3}$ project away the symmetric subspace using
+\[
+             E_3=I-\tfrac16\sum_{\pi\in S_3} U_\pi .
+\]
+There is no alternating tensor of degree three on $\C^2$. In each of occupations one and two, permutations act on the plane perpendicular to $(1,1,1)$ by the same irreducible two-dimensional representation. Identify the basis by the position of the unique one or the unique zero respectively. Occupations zero and three are entirely symmetric.
+
+Hence on $E_3$ the permutations act as a two-dimensional representation times the identity on a second two-level space. Since $A_s^{\otimes3}$ commutes with all permutations, its compression is $I_2\otimes B_s$ by Schur's lemma. After normalization the first label is exactly tracial and uncorrelated with the second.
+
+\boxx{\tagline{What is intrinsic here}Identical preparation forces the trace on this representation once the sector is chosen. No knowledge of the incoming eigenbasis, pulse amplitude, clock orientation or hidden phase is needed to define it.}
+
+\pg{19}{Access and probability of the permutation reference}{A FINITE ALTERNATIVE}
+Let $S_{ij}$ exchange just the selected endpoint labels of copies $i,j$. It is a sum of products of their matrix units, as on p.~9. Within $E_3$ one can take
+\[
+      Z_R=S_{12},\qquad
+      X_R=\tfrac{2}{\sqrt3}(S_{23}+\tfrac12 S_{12}).
+\]
+In each plane $S_{12}S_{23}$ is a rotation by $120$ degrees, so the anticommutator of the transpositions is $-I$. This proves $X_R^2=Z_R^2=I$ and $\{X_R,Z_R\}=0$. The two matrices generate the required label algebra. Its choice of axes uses the order of the copies. These operators belong to the replicated joint mark algebra, with a fixed algebraic coefficient. They commute with the baseline product density since each label exchange preserves total occupation.
+
+\subh{The weight of this branch}
+If $a,b$ are the eigenvalues of $A_s$, diagonalize identically on all copies. This commutes with $E_3$, which has rank two in each middle occupation. Thus
+\[
+    p_{\rm rep}(s)=2ab(a+b)=2\det(A_s)\tr A_s,\qquad
+    p_{\rm rep}(0)=2q(1+q)p_*^3>1.84\cdot10^{-6}.                       \tag{16}
+\]
+Since $\dot A_0$ has zero diagonal, $p_{\rm rep}'(0)=0$. One may use $p_{\rm rep}(0)$ for $\kappa$ in (10) and (12) at first order. The spares are independent of the signal. All may experience the same full arithmetic pulse.
+
+With $n$ spares one can take the first three successful labels. At zero the weight becomes
+\[
+ \frac{2q}{(1+q)^2}\Pr\{\mathrm{Binomial}(n,(1+q)p_*)\ge3\}.
+\]
+This tends to $0.48$. More groups can be tried independently.
+
+\boxx[alert]{\warn{Boundary}The permutation construction resolves how to obtain an unchanged label using finite operations on the spares. It does not force the label to share the signal's contact. Equation (9) still requires local routing. The actual modular obstruction on p.~14 still applies.}
+
 \end{document}
