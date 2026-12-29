@@ -540,4 +540,89 @@ where $I_q=2\lambda_q^2p_q(q-1)\log q$. The last sum converges by the height bou
 
 \warn{Consequence}There is no uniform lower fraction of signed information over all marks from small loss on the one calibrated source. This example uses the von Neumann modular evolution. No finite gate price for an exact real time is assumed.
 
+\pg{19}{How large is the purely classical loss?}{ARITHMETIC COEFFICIENTS WITH TAIL BOUNDS}
+Let $\mu_q=\psi(w_q^*w_q)$. The source of the third arrow is the range of $w_{q^2}$. The arithmetic weight of that range is $\mu_{q^2}/q^2$, so
+\[
+                         p_q=\mu_q h_q\mu_{q^2}/q^2 .
+\]
+We enclose the two sums in (15) using the first $19{,}947$ reduced ratios $q=a/b>1$ with $a\le256$. Results below refer to the untimed source $G$, with natural logarithms.
+\[
+\begin{array}{rcc}
+\toprule
+ & \text{Lower bound}&\text{Upper bound}\\
+\midrule
+ 10^8\Loss_{\rm SLD}&8.02135627&8.02135631\\
+ 10^8\Loss_{\rm ent}&8.13012702&8.13012706\\
+ \Loss_{\rm SLD}/\Loss_{\rm ent}&0.98662127&0.98662128\\
+ I_{3/2}/\Loss_{\rm ent}&0.98436716&0.98436717\\
+\bottomrule
+\end{array}
+\]
+Thus a classical observation loses at least $1.3378\%$ of the entropy curvature. A different calculation, the share carried by one frequency, puts more than $98.43\%$ of that curvature at $3/2$.
+
+\subh{Reproduce the enclosures}
+In $w=1/x$, partition at the jumps of $j=\lfloor w\rfloor$ and $k=\lfloor bw/a\rfloor$, retaining $j,k\ge1$. On $[l,h']$ the divisibility index is $N=\lcm(L_j,b L_k/\gcd(a,L_k))$. The two unnormalized masses are $(1/l-1/h')/N$ and $\log(h'/l)/N$. Use also $q=1$ for normalization. This is the shell calculation of the \bhi{continuous}{continuous study}, p.~14.
+
+Sum through $j=48$ with omitted masses at most $1/(49L_{49})$ and $2^{-47}$, using $L_j\ge2^j/(j+1)$. Logarithms use the first 24 terms of $2\operatorname{arctanh} z$ with $0\le z\le1/3$ after extracting powers of two. Round outward at $10^{-20}$ and enclose each information term in units of $10^{-30}$.
+
+Since $(q-1)/q^2\le1/4$ and $h_q\le1/(Va)$, the common tail bound above numerator $H$ is
+\[
+        \frac{1}{2V^7}\int_H^\infty x^{-8}\log x\,\dd x
+              =\frac{\log H+1/7}{14V^7H^7}<1.959\,10^{-16}
+                \quad(H=256).
+\]
+
+\pg{20}{Detect the dominant frequency with a finite test}{A THREE-OUTCOME ARITHMETIC MEASUREMENT}
+Set $q=3/2$. We want a detector for $\rho_s$ with \emph{all} ratios still in the incoming pulse. On each directed $q$-chain choose only its first edge. Put
+\[
+ H_q=J_q^*J_q,\qquad
+ P_* = H_q(I-J_qJ_q^*),\quad V_*=J_qP_*,\quad Q_*=V_*V_*^* .
+\]
+The supports are disjoint because a target has a predecessor. The selection uses two domain tests. It requires no search through a list. With $p_*=\rho(P_*)$,
+\[
+                   p_q-q\,p_{q^2}\ \le\ p_*\ \le\ p_q .              \tag{19}
+\]
+Indeed a site with both neighbors is the image under $J_q$ of a source where the direct $q^2$ step exists. Its image has weight $q$ times the source weight. The direct step alone need not guarantee an intermediate site.
+
+\subh{Read the signed component}
+Put $T_*=P_*+Q_*$, $Y_*=\ii(V_*-V_*^*)$. The three spectral outcomes of $Y_*$ have projections $B_\pm=(T_*\pm Y_*)/2$ and $B_0=I-T_*$. Equation (2) with the new ratio gives
+\[
+  \rho(B_\pm)=b_*=\tfrac{1+q}{2}p_*,
+ \quad\dot\rho_0(B_\pm)=\mp a_*,\quad a_*=\lambda_q(q-1)p_* ,
+ \qquad\dot\rho_0(B_0)=0 .
+\]
+No other derivative coefficient contributes. Use the fixed rational analyzer of p.~4 on these pairs and then measure positions. Discarding the null outcome or conditioning on success is unnecessary.
+
+\boxx{\tagline{Information retained}The ordinary Fisher information of this three-outcome experiment is
+\[
+        F_*=\frac{2a_*^2}{b_*}=4\lambda_q^2 p_*\frac{(q-1)^2}{q+1}.
+\]
+The enclosure on p.~19 gives $p_q>0.00626382$, $p_{q^2}<0.000002336$ and $b_*>0.0078$. Using the unrounded endpoints in (19) gives $F_*/\Loss_{\rm ent}>0.9705562$.}
+
+The same test with $V_*+V_*^*$ instead of $Y_*$ reads the clock-odd direction at $t=\pi/(2\log q)$. The percentages here use the unshifted input and its own curvature.
+
+\pg{21}{Transfer the result to a local field measurement}{DISCARD THE ENTIRE ARITHMETIC RECORD}
+Take two orthogonal current species in a bounded interval. Use the local oscillator construction of the \bhi{local-response}{preceding study}, pp.~14 and 20. Two equal thermal modes of occupation $N\le1/4$ suffice. A smooth envelope modulated at a sufficiently high finite frequency realizes this since the relative momentum width tends to zero. Use a real displacement of eight in mode one and zero in mode two.
+
+\subh{One fixed contact}
+Let $\mathcal V_+,\mathcal V_-$ be passive rotations by opposite quarter turns of the two modes, with signs chosen to send the displacement to $\pm8$ in mode two. Use the reversible gate
+\[
+       W_*=\mathcal V_+\otimes B_+
+                 +\mathcal V_-\otimes B_-+I\otimes B_0 .
+\]
+The record controls commute with its conserved $D_0$ and the simultaneous marked clock. They need not commute with its actual modular flow. Field energy at fixed width is finite for these smooth modes and finite displacement. There is no uniform energy claim under shrinking the interval.
+
+After discarding the record, measure the real quadrature of mode two. Report $+$ above $4$, $-$ below $-4$ and $0$ otherwise. Conditionally the quadrature is normal with mean $+8,-8,0$ and common variance $\sigma^2=(1+2N)/4\le3/8$. Put $e=\Pr(Z>4/\sigma)$, $f=\Pr(Z>12/\sigma)$ for a standard normal $Z$. Then $f\le e\le\exp(-64/3)<10^{-9}$.
+
+\boxx{\tagline{A field-only bound}Each outer bin has mass $b'=b_*(1-e+f)+(1-2b_*)e$ and slope of magnitude $a_*(1-e-f)$. Thus
+\[
+   \frac{F_{\rm field}}{F_*}=\frac{b_*}{b'}(1-e-f)^2
+           \ge\frac{b_*}{b_*+10^{-9}}(1-2\cdot10^{-9})^2,
+ \qquad
+   \frac{F_{\rm field}}{\Loss_{\rm ent}}>0.970556 .                    \tag{20}
+\]
+All three bins enter. This is a lower bound for one finite-gain receiver in the specified current model.}
+
+The design chooses the coupling and a phase reference. Conjugating the contact by $I\otimes (I-Q_*+\ii Q_*)$ turns its signed control into a real one. The same reference statistics then coexist with zero slope for $\rho_s$.
+
 \end{document}
