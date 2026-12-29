@@ -16,9 +16,11 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the eleven gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/matter/matter.pdf) · [Reproduce the matter exchange and localization tests](Black_Hole_Information/matter/README.md)
+[Read the twelve gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/detectors/detectors.pdf) · [Reproduce the position and detector calculations](Black_Hole_Information/detectors/README.md)
 
-The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. An exchange using $2\cdot 2=4$ changes those probabilities beyond what a unitary on the target alone can achieve. The local realization requires a detector that moves under the surrounding modular clock. How physical matter would select such a detector remains open.
+The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
+
+The [detector study](Black_Hole_Information/detectors/detectors.pdf#page=13) recovers the real coordinate of the arithmetic window from one coupling containing sufficiently many rational exchanges. Finite prime divisibility determines which real dilations are available. Once placed in a local interval, this coupling determines a moving family of real measurements. Its physical placement and a common causal metric remain open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 

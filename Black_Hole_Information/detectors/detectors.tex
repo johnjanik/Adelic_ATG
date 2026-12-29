@@ -1,0 +1,635 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can an arithmetic interaction select a moving real position measurement?},
+pdfsubject={Archimedean position, arithmetic matter and modular geometry},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}REAL POSITION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Real position and modular motion\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{9fce510}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/9fce510852f7144027d40d8925b81f5c77606c12/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\lie}{\mathcal L}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\De}{D_{\mathrm{ret}}}
+\newcommand{\Gf}{G_{\mathrm{far}}}
+\newcommand{\Ward}{\mathcal W}
+\newcommand{\sym}{\mathrm{Sym}}
+\newcommand{\Hess}{\mathsf K}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\la}{\Lambda}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lh}{\mathscr L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\spc}{\operatorname{supp}}
+\newcommand{\Linf}{L^\infty}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can an arithmetic interaction select a moving real position measurement?}{THE ARCHIMEDEAN PLACE AND THE DETECTOR}
+The real place is a plausible setting for an observed smooth metric. There is a precise test of this idea. Give the observer the matter coupling and the reference states. Can the observer recover a real position from them, and does its motion under the modular clock follow?
+
+\boxx{\tagline{For the previous exchange}The coupling identifies the two active cells. A finer real measurement inside a cell can have the same nonzero probability response, the same interaction operator and the same translation energy in two local realizations, yet move differently under modular dilation. Even the curvature of the resulting metric on detector settings can change.}
+
+\subh{A positive reconstruction}
+One interaction containing a sufficiently rich set of rational exchanges does recover the Archimedean coordinate. It is the reciprocal of the supremum of the allowed dilations. The observer can extract the allowed dilations by resolving the coupling into modular frequencies on one arm. For exchanges generated by a set of primes $\mathcal P$, the exact threshold is
+\[
+                         \sum_{p\in\mathcal P}1/p=\infty .
+\]
+This uses the full interaction operator, distinguishable arms and the reference states. It needs no initial list of position projectors. For a given local placement of this coupling, its affine orbit determines a covariant family of real position measurements. The motion of that family depends on the placement.
+
+\subh{What the reconstruction leaves open}
+The arithmetic comparison has yet to select that interaction or its embedding in a physical net. The ambient clock cannot act on these measurements as their original stationary clock. A probability law on the real coordinate and a positive information metric on detector settings do not give a four-dimensional Lorentzian metric.
+
+{\small\color{teal}
+\slink{02}{Real scales and clocks, pp.~2--3}\quad$\cdot$\quad
+\slink{04}{One exchange and its ambiguity, pp.~4--9}\\
+\slink{10}{A resolving interaction, pp.~10--15}\quad$\cdot$\quad
+\slink{16}{Finite resolution, pp.~16--18}\\
+\slink{19}{Local realization and motion, pp.~19--22}\quad$\cdot$\quad
+\slink{23}{Physical test and sources, pp.~23--24}}
+
+\pg{02}{What could emerge at the real place?}{A COORDINATE, A LENGTH AND A CAUSAL METRIC}
+The arithmetic window uses $x=x_\infty>0$ and a finite adèle $y$. An arrow acts by $(x,y)\mapsto(qx,qy)$. At the real place there is a natural smooth variable
+\[
+            r=-\log x,\qquad r(qx)-r(x)=-\log q .
+\]
+The arithmetic state calibrates this difference in dimensionless modular units. It is an additive record of scale. At a finite place the corresponding valuations change in integer steps.
+
+\subh{A rigidity statement in one dimension}
+Suppose a smooth positive line element $a(x)|\dd x|$ depends only on the real coordinate, and every allowed rational rescaling is an isometry on its domain. Then $a(qx)q=a(x)$ whenever $x,qx$ are in the interior of the window. Thus $x a(x)$ is constant by density of the positive rationals and continuity. The only candidate is
+\[
+                    \dd s^2=C^2\frac{\dd x^2}{x^2}=C^2\dd r^2 .
+\]
+To see that the finite restrictions do not invalidate the argument, fix a rational $q=a/b$ in lowest terms. On any small real interval with $x,qx$ bounded away from zero, both finite divisibility conditions are met on a common nonzero multiple of $\shl$. They have positive Haar measure there.
+
+\tagline{Limitation}This is conditional on isometry, stronger than the observed modular frequency identity. The constant $C$ has no physical calibration here. The same density argument shows that a continuous scalar of $x$ alone invariant under all these arrows is constant. In particular $x$ is a coordinate of the chosen representative in the window. It does not descend as a scalar to the orbit space.
+
+\subh{Three real variables must be distinguished}
+The representative coordinate $x$, the Mellin frequency $\log q/(2\pi)$ and the null-line position $v$ of the current limit are distinct variables in the construction. On the current line the cut modular group dilates the distance from a cut. The original $x$ commutes with the original state density. Identifying those actions directly would forbid the localized response we want to describe.
+
+\boxx{\tagline{Physical proposal}Look for smooth propagation and calibrated lengths at the real place. Test whether the prime data determine the local measuring operations. Only then compare forces and causal intervals using those same operations.}
+
+\pg{03}{What counts as determined by the interaction?}{THE DATA IN THE QUESTION}
+Use the window of Foundations 19. Put $L_j=\lcm(1,\ldots,j)$, let $\dd y$ be probability Haar measure on $\shl$, and ignore null endpoints. Then
+\[
+ \U=\{(x,y):0<x\le1,\ y\in L_{\lfloor 1/x\rfloor}\shl\},\quad
+ \dd\tau=\frac{\dd x\dd y}{V},\qquad \dd\psi=\frac{\dd x\dd y}{Z x}
+\]
+on this window. Here $V\simeq0.60240889$ and $Z\simeq0.96857439$ normalize the measures. On the crossed-product corner $\F$ first take the diagonal coefficient. With $d=V/(Zx)$ the arithmetic state is $\psi(A)=\tau(dA)$. Write $\psi_u$ for the state with density proportional to $d^u$. The trace is $\psi_0$.
+
+For $q>0$ rational let $w_q$ be the compressed arrow and $P_q=w_q^*w_q$. This is the event that $(qx,qy)$ lies in $\U$. Also $w_qw_q^*=P_{1/q}$ and $\sigma_s^\psi(w_q)=q^{-\ii s}w_q$.
+
+\subh{Two levels of data}
+\tagline{Arithmetic}Give the target and two matter arms as distinguishable tensor factors with their product reference state. Give the interaction as an operator, so that slicing on specified arms is meaningful. To call a measurement determined, require it to be recovered from these data in a way that respects state-preserving isomorphisms. Require the readout to belong to the target algebra generated by slices of the interaction, using only its restricted state. Scalar expectation values alone give less information.
+
+\tagline{Local}In the selected null net let $M_a$ be a right half-line, with translation $T(a)=e^{\ii aP}$ and vacuum $\Om$. Write
+\[
+ V_s=\Delta_{M_0,\Om}^{-\ii s/(2\pi)}=e^{\ii sD},\quad
+ V_sT(a)V_s^*=T(e^s a),\qquad W(a,L)=T(a)V_{\log L}.
+\]
+A seed observable $A$ in $M_0\cap M_1'$ gives $A_{a,L}=\Ad W(a,L)(A)$ in $M_a\cap M_{a+L}'$. This is an affine-covariant family for any seed. The issue is which seed follows from the actual coupling, and whether the coupling's own placement follows from the arithmetic data.
+
+\tagline{Why restrict the data?}If a copy of the entire factor with both states were already identified locally, $x=V/(Zd)$ would be given. The question is whether the coupling itself identifies a sufficient target algebra. Its internal modular clock reads frequencies. The surrounding vacuum clock moves the instrument.
+
+\pg{04}{What one exchange really selects}{RECOVER THE TWO ARITHMETIC CELLS}
+For $q=2,4$ let $C_q$ be the real shell $1/(q+1)<x\le1/q$ in $\U$, $D_q=qC_q$ its image and $v_q=w_q\one_{C_q}$. The two cells are disjoint. Use the interaction from the matter study
+\[
+      J=v_2\otimes v_2\otimes v_4^*,\qquad
+      U_\theta=\exp(\theta(J-J^*)),\quad
+      \rho_u=\psi\otimes\tau\otimes\psi_u .
+\]
+Write $p=\psi(C_2)$, $t=\tau(C_2)$ and $c_u=\psi_u(C_4)$. The two active joint projections $E=J^*J$ and $F=JJ^*$ are the incoming and outgoing configurations. Both have positive mass.
+
+\boxx{\tagline{Two distinguished projections}For $\theta\notin2\pi\Z$ the support $S$ of $(U_\theta-I)^*(U_\theta-I)$ is $E+F$. Taking the matter expectation gives a target operator
+\[
+ (\mathrm{id}\otimes\tau\otimes\psi_u)(S)=
+              t c_u(4^{-u}\one_{C_2}+\one_{D_2}).                     \tag{1}
+\]
+For $u>0$ its lower and upper positive spectral values recover the two active target cells separately. This works even at the balanced exponent $u=1/2$.}
+
+Indeed $(U_\theta-I)^*(U_\theta-I)=2(1-\cos\theta)S$. The trace assigns the same weight to each of its two cells. On the third arm the high-to-low weight ratio is $4^{-u}$, which proves (1).
+
+\subh{The interaction selects a change even without its baseline}
+For any projection $A$ on the joint system with $AE=E$ and $AF=0$,
+\[
+ U_\theta^*AU_\theta-A
+       =\sin^2\theta (F-E)-\sin\theta\cos\theta(J+J^*).
+\]
+This follows by the two by two rotation on $S$ and the identity off $S$. The target threshold $x\le1/2$ has these properties. Once the orientation of $J$ is known the change is fixed even if the threshold on the unused sector is unspecified.
+
+\tagline{Boundary}For $\sin\theta\ne0$, taking all matter slices of $U_\theta$ gives both matrix units $v_2,v_2^*$ up to scalar factors. The generated target algebra acts as a two by two matrix algebra on the pair and scalars on its complement. At $\theta=\pi$ only the diagonal remains. Neither case resolves positions within an active cell.
+
+\pg{05}{A finer cell with a nonzero signal}{THE SAME FIXED INTERACTION}
+To test finer position, choose a proper part of the active low shell,
+\[
+        B=\{1/3<x\le2/5\},\qquad
+        r_B=\frac{\psi(B)}{\psi(C_2)}
+               =\frac{\log(6/5)}{\log(3/2)}\simeq0.4496603 .
+\]
+The contact transports the normalized law of $C_2$ to that of $D_2$. It changes the high probability by
+\[
+          \delta=p\,t\,c_u(4^{-u}-1/2)\sin^2\theta.
+\]
+This is the incoming mass difference times the transfer probability. Thus the gain of $B$ is $-r_B\delta$, nonzero in the full exchange at $u=1$. The probability rises from $0.09411851$ to $0.09418100$. At $u=1/2,\theta=\pi/2$ its derivative with respect to $u$ is about $0.0001054923$.
+
+\subh{Hold the local interaction fixed}
+Use the same six local modes for the exchange as in the matter study, pp.~15--20. Denote the local projection of the target low cell by $A_0$. In independent current channels use a projection $Q_c$ with vacuum weight $r_B$, supported in the interval of length $1/2$ centered at $c$ for $1/4\le c\le3/4$. Take the same shape translated in these channels only. Measure
+\[
+                           A_c=A_0\otimes Q_c .                        \tag{2}
+\]
+Use the same $Q_c$ for the transported part of the high shell. This represents the original position event, with the arrow mapping its two versions correctly.
+
+\tagline{Full position law}Complete the coordinates using independent uniform variables from Gaussian currents. On $Q_c$ use the conditional law in $B$, on $1-Q_c$ that in $C_2\setminus B$, and multiply by two for their high partners. Use the original conditional law on the remainder. Nonatomicity gives the required measure isomorphisms. This preserves every single-setting position probability and every word of the represented contact algebra with its state.
+
+The interaction and prepared matter states have no dependence on $c$. Both $A_c$ and the gate are local in $(0,1)$. Apply $W(a,L)$ to both to obtain covariant families. The active gate is identical for all $c$ at each setting.
+
+\pg{06}{The detector motion changes}{FINITE-ENERGY POSITION PROJECTIONS}
+For the reference vacuum conditioned on the detector event before the exchange, write
+\[
+ \chi_c=\frac{A_c\Om}{\|A_c\Om\|}=\chi_T\otimes T_Q(c-1/2)\chi_Q .
+\]
+Here the two original factors are centered in the unit interval, and $T_Q$ acts on the independent resolving channels. The other channels are in the vacuum. On the product the translation and dilation generators are sums. For any real shift $b$ the affine relation gives
+\[
+                T_Q(b)^*D_QT_Q(b)=D_Q+bP_Q .
+\]
+In particular all translation statistics of $\chi_c$ are independent of $c$, including its mean energy. The same is true of measurements related only by common translations of the apparatus.
+
+\boxx{\tagline{A measurable difference}The vacuum norm of the derivative of the event under logarithmic dilation satisfies
+\[
+ \left\|\left.\frac{\dd}{\dd s}\Ad V_s(A_c)\Om\right|_{s=0}\right\|^2
+  =p r_B\|(D_T+D_Q+(c-1/2)P_Q)\chi_{1/2}\|^2.                        \tag{3}
+\]
+The right side is a quadratic in $c$ with strictly positive leading coefficient. No vacuum equivalence intertwining the given dilations can identify the entire family of examples.}
+
+Indeed $\Om$ is fixed by dilation. The coefficient is $p r_B\|P_Q\chi_Q\|^2>0$ because the vacuum is the only zero-momentum vector in the resolving Fock space and $0<r_B<1$. The derivative is in the vector norm. Norm differentiability of sharp projections as operators is unnecessary.
+
+\subh{Why the choice affects the observed cell}
+The projection distinguishes two portions of the same pair of exchanged cells. For nontrivial transfer it fails to commute with $U_\theta$. Its gain and signed first derivative from p.~5 are unchanged. The ambiguity therefore survives a response test, knowledge of the interaction itself and calibration of null translation energy.
+
+Pages 8--9 supply smooth enough modes for both $P$ and $D$ on these vectors. The change is made within the available residue multiplicity of the current theory. It needs a freely chosen identification of intra-cell positions, precisely the information missing from the single contact.
+
+\pg{07}{Does this change a metric or just an origin?}{THE GEOMETRY OF DETECTOR SETTINGS}
+Consider the rays of the event vectors $W(a,L)\chi_c$. Use the Fubini--Study convention in which the infinitesimal squared length is $1-|\ip{\chi,\chi'}|^2$ to second order. Set $A=\Var P$, $B=\Cov(P,D)$ using the real covariance, and $C=\Var D$ at the seed. Differentiation of the affine orbit gives
+\[
+     \dd s^2=\frac{A\dd a^2+2B\dd a\dd L+C\dd L^2}{L^2}.                \tag{4}
+\]
+The commutator $[P,D]=\ii P$ gives $AC-B^2\ge\ip{P}^2/4$ here by the weak commutator identity. With $a'=a+(B/A)L$ and rescaling $a'$, the metric becomes the hyperbolic half-plane metric times $H=C-B^2/A$. Its Gaussian curvature is $-1/H$.
+
+\subh{A change of relative placement survives the coordinate shift}
+For real symmetric seed modes of center $1/2$ there is zero covariance between $P$ and $D-P/2$. In momentum coordinates remove the phase $e^{\ii k/2}$. The resulting mode envelopes have constant complex phase, $P$ multiplies by $k$, and $D-P/2$ differentiates the envelope with factor $-\ii$. The same argument applies to the conditional number-state vectors on p.~8, in each total-number sector.
+
+Let $A_T,A_Q$ be the respective momentum variances and $G_T,G_Q$ the dilation variances about each factor's own center. Independence gives
+\[
+\begin{split}
+ A&=A_T+A_Q,\qquad B=A_T/2+c A_Q,\\
+ C&=G_T+G_Q+A_T/4+c^2 A_Q,\\
+ H&=G_T+G_Q+\frac{A_T A_Q}{A_T+A_Q}(c-1/2)^2 .
+\end{split}\tag{5}
+\]
+Both momentum variances are positive. The curvature changes with the relative displacement, even after removing the arbitrary common origin.
+
+\boxx[alert]{\warn{Physical interpretation}This is a positive metric on interval settings labelled by origin and length. Its curvature measures distinguishability in the chosen state family. It has neither Lorentzian signature nor an identification with gravitational curvature.}
+
+\pg{08}{A concrete sharp projection with finite moments}{THE LOCAL OSCILLATOR CALCULATION}
+Use a real current smear $f(v)=\sin^4(\pi v)\cos(16\pi v)$ on $[0,1]$, zero outside. Its one-particle vector is $\xi(k)=\ii k\int e^{\ii kv}f(v)\dd v$ in $L^2(\R_+,\dd k/k)$. Put $I_j=\int k^j|\xi(k)|^2\dd k/k$ and $b=\sqrt{I_0/I_2}$. The quadratures of $f,-f'$ give a local annihilation mode $a(u_*)+a^*(v_*)$ with
+\[
+       (u_*,v_*)=\frac{((1+bk)\xi,(1-bk)\xi)}{2\sqrt{b I_1}} .
+\]
+These are orthogonal, with squared norms $1+n_*,n_*$, where $n_*=(\sqrt{I_0I_2}/I_1-1)/2$. This is the seed of the matter study, p.~16. Its finite endpoint regularity suffices for the momentum and dilation derivatives used here.
+
+For a geometric ratio $n_*/(1+n_*)\le z<1$, put $n=z/(1-z)$ and $s=(n-n_*)/(1+2n_*)$. In two independent channels take
+\[
+ u=(\sqrt{1+s}\,u_*,\sqrt{s}\,v_*),\qquad
+ v=(\sqrt{1+s}\,v_*,\sqrt{s}\,u_*) .
+\]
+This uses a linear canonical transformation of local modes. Its number-zero projection is local by the regular oscillator calculus. Write $e=u/\sqrt{1+n}$ and $g=v/\sqrt n$. They are orthonormal. The projection has vacuum probability $1-z$ and gives normalized vector
+\[
+          \chi_z=\sqrt{1-z}\sum_{j=0}^\infty(-\sqrt z)^j\ket{j,j}_{e,g}.
+\]
+Indeed it preserves the occupation difference. In the zero-difference sector the annihilation equation determines these coefficients, and the overlap with vacuum fixes the probability.
+
+\subh{A variance formula}
+For a one-particle generator $H$ let $h_l=\ip{l,Hl}$ and $v_l=\|Hl\|^2-h_l^2$. Then
+\[
+ \Var_{\chi_z}\mathrm d\Gamma(H)=
+     n(v_e+v_g)+2n(1+2n)|\ip{e,Hg}|^2+n(1+n)(h_e+h_g)^2 .
+\]
+Here $\mathrm d\Gamma$ denotes differential second quantization. At fixed $j$ the mean is $j(h_e+h_g)$, and applying the ladder operators gives variance $j(v_e+v_g)+2j^2|\ip{e,Hg}|^2$. Average over the geometric law and add the variance of the means. Distinct total numbers are orthogonal.
+
+\pg{09}{Compare three placements of one detector}{FINITE CHECK AND AN INDEPENDENT OVERLAP}
+The target low projection uses two number-zero modes with ratios $1-2p,1/2$ and width one. Their joint probability is $p$. The resolving mode has ratio $1-r_B$ and width $1/2$. Apply p.~8 to multiplication by momentum and to logarithmic differentiation. The centered dilation variance is unchanged by width scaling. Momentum variance scales with inverse squared width.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Factor & Mean momentum & Variance & Centered dilation variance\\
+\midrule
+Target & $244.3769$ & $55{,}761.17$ & $147.6760$\\
+Resolver & $250.4131$ & $114{,}167.42$ & $75.6553$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mean energy of the conditional event state is $494.78996$ throughout. This differs from the energy delivered by the gate. The projective speed for logarithmic dilation is $\sqrt C$ in (4), and the modular parameter multiplies it by $2\pi$ in absolute value.
+
+\begin{center}\includegraphics[width=.99\linewidth]{motion.pdf}\end{center}
+{\small As $c$ goes from $1/4$ to $1/2$ to $3/4$ the speeds are $145.94$, $206.65$ and $279.97$. The two outside settings have equal curvature. At the center the curvature magnitude is about $11.48$ times larger.}
+
+\subh{Check using finite displacements}
+For a one-particle affine displacement take the two by two overlap matrix $S$ of the original modes $e,g$ with their images. Set $a=S_{11}S_{22}$ and $b=S_{12}S_{21}$. The squared overlap of the projected vectors is
+\[
+          (1-z)^2\big/|(1-z(a+b))^2-4z^2ab|.
+\]
+The $j$-pair amplitude is $\sum_l\binom{j}{l}^2a^{j-l}b^l$ by symmetrization. Sum its generating function using the constant term of $[1-z(1+t)(a+b/t)]^{-1}$. Multiply overlaps for the three factors. Finite differences of the fidelities recover the three entries of (4) within $0.002\%$ at the smallest tested step.
+
+\pg{10}{One interaction that can recover much more}{KEEP THE RATIONAL DILATIONS}
+Now make a different choice of interaction. For a set of primes $\mathcal P$ let $\Gamma_\mathcal P$ be the positive rational group they generate. Retain all $q>1$ in that group. Use the full compressed arrows, including overlapping sources and ranges. On the same three arithmetic arms put
+\[
+  J_q=w_q\otimes w_q\otimes w_{1/q^2},\qquad
+  G=\sum_{q>1}(\lambda_q J_q+\overline{\lambda_q}J_q^*).
+\]
+The coefficient family is absolutely summable with every listed entry nonzero. Each term conserves the simultaneous marked clock since $2\log q-\log q^2=0$. We use the full bounded interaction generator. A known short-time unitary determines it by the principal logarithm if the evolution parameter times $\|G\|$ is less than $\pi$.
+
+\subh{An explicit arithmetic prescription}
+Use the trace weight of the joint source. Write $h_q=\tau(P_q)$ and $\mu_q=\psi(P_q)$. Then
+\[
+               \lambda_q=\tau^{\otimes3}(J_q^*J_q)=h_q^2 h_{q^2}.      \tag{6}
+\]
+The trace gives equal initial and final weights. All domains have positive measure by the window argument on p.~2. For $q=a/b$ reduced and $a>b$, every source has $x\le b/a$ and $y\in b\shl$. Thus
+\[
+           h_q\le (Va)^{-1},\qquad
+           |\lambda_q|\le V^{-3}a^{-4}.
+\]
+There are at most $a$ labels of this height, so (6) converges in operator norm when substituted into the series. For the full set, truncation at $a\le B$ changes $G$ by at most $V^{-3}B^{-2}$.
+
+\boxx{\tagline{Choice and consequence}The trace supplies a coefficient for each allowed term without a fitted scale. The decision to sum all these terms using (6) is a model choice. The exact recovery result does not depend on the particular nonzero coefficients. The strength and conditioning of the response do.}
+
+This operator uses the same resonance rule as p.~4. It is not the isolated two-sector rotation of that page. Products along a single rational arrow can now be nonzero.
+
+\pg{11}{Separate the labels without a position detector}{READ THE COUPLING THROUGH ITS OWN TARGET ALGEBRA}
+Take the von Neumann algebra $N$ generated on the target by all normal slices $(\mathrm{id}\otimes f)(G)$ on the other two arms. This definition uses only the given operator and tensor decomposition. The observer need not know $w_q$ beforehand.
+
+\boxx{\tagline{Recovery of the supports}The pair consisting of $G$ and its target state on $N$ identifies every active $q$ and every $P_q$ for $q>1$. The other arm states may be used to take faithful slices. The answer respects product isomorphisms preserving these data.}
+
+\tagline{Proof}First, $N$ equals the algebra generated by the listed $w_q$. One inclusion follows from the norm-convergent series. For the other, the other-arm elements $w_q\otimes w_{1/q^2}$ and their adjoints are mutually orthogonal for the product reference state by coefficient extraction. Each has nonzero norm. Slicing against one of these elements isolates a nonzero multiple of the corresponding target arrow. This proves the equality without assuming a position measurement.
+
+Thus $N$ is invariant under the target modular group. By Takesaki's restriction theorem the modular group of $\psi|_N$ acts there as the original one. Define
+\[
+ Y(\omega)=\lim_{R\to\infty}\frac1{2R}
+      \int_{-R}^R e^{\ii s\omega}
+             (\sigma_s^{\psi|_N}\otimes\mathrm{id})(G)\dd s .         \tag{7}
+\]
+Each term has a single frequency. Absolute summability allows passage to the limit in norm even for dense frequencies, by first taking a finite truncation. For $\omega>0$ the nonzero values are exactly $Y(\log q)=\lambda_q J_q$. Finally
+\[
+ \spc\big[(\mathrm{id}\otimes\tau\otimes\psi)
+            (Y(\log q)^*Y(\log q))\big]=P_q .
+\]
+The operator inside the support is $|\lambda_q|^2 h_q q^{-2}\mu_{q^2}P_q$. Its scale and the phase of the coupling are irrelevant. \hfill$\square$
+
+The projection recovered this way is in the algebra selected by the interaction itself. The test uses a modular group internal to this algebra. It does not require access to the full arithmetic density outside it.
+
+\pg{12}{The same interaction moves the weights}{A DYNAMICAL CHECK BEFORE USING THE DETECTOR}
+Use the product input $\rho_u$ from p.~4 and the unitary $e^{-\ii\epsilon G}$. For a bounded real target position function $f$, write $\delta_f$ for the change in its expectation. The linear term vanishes. With $\mu^{(u)}_q=\psi_u(P_q)$, the quadratic term is
+\[
+\begin{aligned}
+ \delta_f&=\epsilon^2\sum_{q>1}|\lambda_q|^2 h_q\,\mu^{(u)}_{q^2}
+               (q^{-2u}-q^{-1})\,I_q(f)+O(|\epsilon|^3),\\
+ I_q(f)&=\int_{P_q}[f(qx,qy)-f(x,y)]\,\dd\psi .
+\end{aligned}                                                       \tag{8}
+\]
+Indeed the quadratic operator is $G f G-\{G^2,f\}/2$. Only opposite arrows with the same label survive the diagonal input. On the initial domain the other two masses are $h_q$ and $q^{-2u}\mu^{(u)}_{q^2}$. Pull the reverse term back to that domain. The target measure contributes $q^{-1}$, with other masses $h_q$ and $\mu^{(u)}_{q^2}$. The bounded generator controls the Taylor remainder.
+
+At $u=1/2$ the entire interaction preserves the product state. At $u=1$, for $f=\one_{x\le1/2}$ every term is nonnegative and $q=2$ gives a strict increase. The passivity argument of the matter study excludes any randomized target rotation.
+
+\begin{center}\includegraphics[width=.97\linewidth]{resonance.pdf}\end{center}
+{\small With (6) and all primes, the gain coefficient through height 128 is $5.12767837\,10^{-8}$. The remaining height sum is at most $1/(7V^7 128^7)$ by p.~10 and $|I_q(f)|\le1$. At this precision $3/2$ gives $99.07\%$ of the sum. These numbers depend on the coefficient prescription.}
+
+\tagline{Consequence}The operator encoding the real measurement is also a source of a measurable change. Measuring the single threshold response alone would not suffice to reconstruct the operator.
+
+\pg{13}{Read the Archimedean coordinate from the primes}{THE SUPREMUM OF ALLOWED DILATIONS}
+For each point in the original window set
+\[
+       R=\sup\big(\{1\}\cup\{q\in\Gamma_\mathcal P:q>1,\ P_q=1\}\big).
+\]
+This is measurable by the countable family of commuting supports from (7). Equivalently, $\one_{R>s}=\bigvee_{q>s}P_q$ for $s\ge1$ with the listed labels.
+
+\boxx{\tagline{Theorem}If $\sum_{\ell\in\mathcal P}1/\ell$ diverges, then
+\[
+                          R=1/x\quad\text{almost surely}.             \tag{9}
+\]
+Thus every bounded Borel measurement of the real coordinate belongs to the target algebra generated by the interaction.}
+
+\tagline{Proof}Always $q\le1/x$ on $P_q$. For the reverse bound condition on $x$. The finite coordinate is uniform in $L_{\lfloor1/x\rfloor}\shl$. At all larger primes its coordinates are independent Haar variables. The event $\ell\mid y$ has probability $1/\ell$. Borel--Cantelli gives infinitely many such primes in $\mathcal P$ for almost every record.
+
+For the full rational family take $a=\lfloor\ell/x\rfloor$, $q=a/\ell$. Then $qy$ is integral, $qx\le1$ and $qx>1-x/\ell\ge1/2$. In this upper shell there are no further finite restrictions. As $\ell$ grows the allowed ratios approach $1/x$ from below, ignoring $q=1$ if necessary.
+
+For a restricted prime family choose two fixed distinct primes $b,c$ in it. The positive products $b^i c^j$, $i,j\ge0$, approximate every sufficiently large real $Y$ from below to any prescribed relative precision. Indeed a finite initial segment of $j\log c$ modulo $\log b$ forms an arbitrarily fine circular mesh by irrationality. Use the preceding point in the mesh, then an integer multiple of $\log b$ to reach just below $\log Y$. For large $Y$ that multiple is nonnegative.
+
+Use $Y=\ell/x$ and those products for the numerator. Their relative error can tend to zero along the available primes. Eventually $qx>1/2$ and $q>1$ for $x<1$. This proves (9). \hfill$\square$
+
+The limiting projection $\one_{x<s}$ is a join of supports. It is defined independently of the varying numerator choices in this proof.
+
+\pg{14}{Why the prime criterion is necessary}{A POSITIVE SET WITH NO AVAILABLE EXCHANGE}
+Suppose $\sum_{\ell\in\mathcal P}1/\ell<\infty$. In the top real shell consider
+\[
+     B_*=\{1/2<x\le1,\ y_\ell\in\Z_\ell^\times
+                              \text{ for every }\ell\in\mathcal P\}.
+\]
+Its reference probability is $(\log2/Z)\prod_{\ell\in\mathcal P}(1-1/\ell)>0$. For any reduced $q=a/b>1$ generated by the chosen primes, $b>1$ prevents $qy$ from being integral. If $b=1$, $qx>1$. In the reverse direction $a>1$ prevents $y/q$ from being integral. All these arrows and their adjoints vanish on $B_*$.
+
+Every element of the minimal target algebra therefore restricts to a scalar there. This follows first for words, then by strong closure since $B_*$ reduces the generators. But $x$ varies continuously there. No operation in this algebra recovers $x$, even if all products of available arrows are retained.
+
+\begin{center}\includegraphics[width=.98\linewidth]{prime-sets.pdf}\end{center}
+{\small The curves give the fraction of the top shell on which every tested prime is a unit. The first two prime families have divergent reciprocal sums. The primes of square index have a convergent sum since the $j^2$-th prime exceeds $j^2$. The graph is finite. The criterion follows from the proof.}
+
+\subh{Real density is insufficient}
+Two fixed primes already generate rational ratios dense in the positive real line. The event $B_*$ has positive probability for any finite prime family. What matters is the availability of a ratio on the same record, including the finite-coordinate divisibility needed to execute it.
+
+\tagline{Scope of the threshold}The equivalence concerns a coupling containing every $q>1$ in the multiplicative group of the chosen primes. It is not a test just of the primes mentioned somewhere in an arbitrary list of contacts. For instance, all integer multipliers alone can miss an entire part of the top shell.
+
+\pg{15}{Which finite information comes with the real coordinate?}{A LIMIT TO RECONSTRUCTION}
+For a prime $p\in\mathcal P$ let $b(q)$ denote the reduced denominator. Under the divergence hypothesis of p.~13,
+\[
+       v_p(y_p)=\sup\big(\{0\}\cup
+              \{v_p(b(q)):q>1,\ P_q=1\}\big)
+                       \quad\text{almost surely}.                    \tag{10}
+\]
+The upper bound is integrality. For $p^j\mid y$ choose arbitrarily large other divisors $\ell\in\mathcal P$ by the same argument as before. Take denominator $p^j\ell$ and a numerator approximating $p^j\ell/x$ from below using two fixed primes in $\mathcal P$ other than $p$. Reduction cannot cancel the power of $p$. The top-shell test again gives an allowed arrow. Countability allows all primes and exponents at once.
+
+\subh{For all primes this exhausts the recovered positions}
+Let $\mathcal A$ be the complete position algebra. For the full family,
+\[
+              N\cap\mathcal A=
+       W^*\big(x,\{v_p(y_p)\}_{p\ {\rm prime}}\big),                  \tag{11}
+\]
+where unbounded variables denote their spectral projections. Equations (9)--(10) give inclusion from right to left. Conversely, multiplication of $y$ by arbitrary finite units preserves the window and the states, fixes every rational arrow under the induced automorphism, and fixes $N$ pointwise. Averaging over $\shl^\times$ forgets exactly the unit parts within each valuation class. Thus any position function in $N$ is measurable in the displayed data.
+
+For example the unit residues 1 and 2 modulo three at a unit coordinate cannot be distinguished by this coupling alone. Real thresholds can be distinguished. Localizing every finite residue field would require further input.
+
+\subh{All primes with only integer arrows}
+For $x>1/2$ and odd $y_2$, no positive integer multiplier above one stays in the window. Division by an even integer fails integrality. Division by an odd integer greater than one would require even finite coordinate in the resulting lower real shell, also impossible. Thus adding every prime as a separate integer contact would still leave a positive-measure region unresolved.
+
+\boxx{\tagline{Lesson}The real position comes from testing mixed rational ratios on the given finite records. A smooth real limit and retention of the finite unit coordinates are distinct requirements.}
+
+\pg{16}{How much can finite height resolve?}{A SHARP ORDER FOR THE MEAN ERROR}
+Keep the full prime family but restrict the reduced numerator to $a\le B$, $B\ge2$. For $q>1$ this bounds the usual multiplicative height. Define
+\[
+ R_B=\max\big(\{1\}\cup\{q>1:\ a\le B,\ P_q=1\}\big),
+ \quad r_B^{\rm est}=\log R_B,\qquad
+ M_B=\prod_{p\le B}(1-1/p).
+\]
+Here $r=-\log x$ is the true log position. For $s=1,2$ we find
+\[
+ \boxed{\quad \E_\psi |r-r_B^{\rm est}|^s\sim M_B\,C_s
+       \sim \frac{e^{-\gamma} C_s}{\log B} ,\quad}                    \tag{12}
+\]
+where $\gamma$ is Euler's constant. The last step uses Mertens' product theorem. Write $J(n)=\min\{j\ge2:j\nmid n\}$. On pp.~16--18, $M_B$ is a scalar product over primes. The error constants $C_s$ are
+\[
+            C_s=\frac{1}{(s+1)Z}\sum_{n\ge1}\frac1n
+                  \sum_{j=n}^{nJ(n)-1}\log^{s+1}(1+1/j).             \tag{13}
+\]
+The coefficient in front of $1/\log B$ is about $0.25326$ for absolute error and $0.0806361$ for squared error. This is a statement about moments, so the root mean squared error decreases as $1/\sqrt{\log B}$.
+
+\subh{Even the best estimator cannot improve the order}
+Let $N_B$ be generated by all the target arrows at this cutoff. The argument of p.~14 shows that on the top shell with every prime up to $B$ a unit, any self-adjoint estimator affiliated with $N_B$ is scalar. The true $r$ there is uniform in $[0,\log2]$. Hence even using arbitrary words,
+\[
+       \inf_{Y}\psi(|Y-r|^s)
+           \ \ge\ \frac{M_B(\log 2)^{s+1}}{2^s(s+1)Z}.
+\]
+The bound follows by using the midpoint on that sector. One may restrict the infimum to bounded self-adjoint estimators, or take the corresponding moment when defined. The sector reduces both observables.
+
+The order is optimal. We have not shown that (13) is the smallest possible coefficient.
+
+\pg{17}{Compute the error constant}{PROOF OF THE FINITE-HEIGHT LIMIT}
+For $H\ge2$ let $D_H=\prod_{p\le H}p^{v_p(y_p)}$. Under unconditioned Haar measure this equals $n$ with mass $M_H/n$ when all prime factors of $n$ are at most $H$. Use $M_H=M_{\lfloor H\rfloor}$ for real $H$. When $1/x\le H$, the window condition on this record is exactly $x>1/J(n)$ up to endpoints. Put
+\[
+                  e_n(x)=\log\frac{n/x}{\lfloor n/x\rfloor}.
+\]
+On $D_B=n$ every allowed denominator divides $n$. Thus $r-r_B^{\rm est}\ge e_n(x)$, whether or not the numerator cutoff admits the best grid point. For each fixed $n$, restricting to $x>1/J(n)$ and sufficiently large $B$ supplies a contribution after division by $M_B$ of at least
+\[
+                      \frac1{Zn}\int_{1/J(n)}^1 e_n(x)^s\frac{\dd x}{x}.
+\]
+Take finite sums and then increase the bound. Substitution $y=n/x$ and splitting at integers gives precisely the lower limit (13).
+
+\subh{A matching upper limit}
+The tail $x<B^{-1/2}$ contributes $o(M_B)$ even using error $r$. This follows by summing $\log^s(j+1)\log(1+1/j)/L_j$ and using $L_j\ge2^j/(j+1)$. Else put $H=Bx\ge\sqrt B$, so $1/x\le H$.
+
+If $D_H=n\le H$, the ratio $\lfloor n/x\rfloor/n$ is available, allowing the identity. The numerator is at most $B$, the finite coordinate stays integral and the output lies in the top shell since $\lfloor y\rfloor/y>1/2$ for $y\ge1$. Thus error is at most $e_n(x)$. The resulting upper sum divided by $M_B$ is bounded termwise by the preceding integrals with the factor $M_{Bx}/M_B$ inside. This ratio is uniformly bounded here and tends to one at each fixed $x$. Dominated convergence applies since the inner sum in (13) is $O(n^{-s})$ by comparison with $\sum_{j\ge n} j^{-s-1}$.
+
+If $D_H>H$, it has a divisor $d\in[\sqrt H,H]$. Use a large prime factor directly, or multiply the smaller factors until reaching $\sqrt H$. The same grid argument gives error at most $1/d\le B^{-1/4}$, negligible in (12). This completes the proof.
+
+\pg{18}{Enumerate the finite arithmetic windows}{A CHECK WITHOUT RANDOM SAMPLING}
+For cutoff $B$ split the finite coordinate by $d=\gcd(y,L_B)$, understood using residues modulo $L_B$. Its Haar mass is $\varphi(L_B/d)/L_B$ for every $d\mid L_B$, with $\varphi$ Euler's function. Use $w=1/x$. On $1\le w<B$ the record belongs to the window exactly when $w<J(d)$.
+
+For a fixed $d$, list the reduced fractions $a/b$ with $b\mid d$, $1<a/b<\min(B,J(d))$ and $a\le B$. Adjoin both endpoints and sort. Between consecutive values $l,h$, the observation is $\log l$. Indeed the integer $\lfloor w\rfloor$ is always available, so the largest listed ratio below $w$ sends the point into the top shell. The integrated error on that interval is
+\[
+             \int_l^h\log^s(w/l)\frac{\dd w}{w}
+                     =\frac{\log^{s+1}(h/l)}{s+1}.
+\]
+For $w\ge B$ the integer ratio $B$ is maximal and always valid. Multiplication by $B$ improves divisibility and decreases the required depth. Add the remaining shells separately.
+
+\begin{center}\includegraphics[width=.98\linewidth]{errors.pdf}\end{center}
+{\small Left, the mean squared log-position error. Right, the same error divided by $M_B$, with the asymptotic constant $C_2$ in rust. The plot only uses finite cutoffs.}
+
+\subh{Numerical scale}
+At $B=32$, the 18,432 divisor classes give 2,410,362 intervals before the shell tail. Mean absolute error is $0.0806762$ and mean squared error is $0.0236387$. The latter divided by $M_B$ gives $0.154651$, compared with $C_2\simeq0.143619$.
+
+For (13) the script sums through $n=250{,}000$. For $s=1,2$ the bound $\sum_{j=n}^\infty j^{-s-1}\le n^{-s-1}+n^{-s}/s$ gives a tail after $N$ of at most $N^{-s}/(sZ)$. The tail bound is analytic. The reported sums use floating-point arithmetic.
+
+\pg{19}{Finite observation time and measurement error}{WHAT THE SUPPORT FORMULA COSTS}
+The join in (9) uses exact projections. A weak coupling at a large denominator may be hard to resolve even though its support is decisive. We give a stability estimate conditional on the specified tensor arms and a known internal clock. It does not assume stability of the operation that extracts a minimal algebra from a noisy operator.
+
+\subh{Isolate one label}
+At averaging time $R$ in (7), each wrong frequency with difference $h$ contributes at most its coefficient times $\min(1,1/(R|h|))$. Add these bounds over both signs and all wrong labels. Add also the norm error of the observed generator, using the same clock. Call the result $\epsilon_q$. For fixed $q$ the frequency error tends to zero by dominated convergence.
+
+Write $\Phi$ for the faithful slice on p.~11, $Y=Y(\log q)$, $\beta_q^2=\|\Phi(Y^*Y)\|$ and $A=\Phi(\widetilde Y^*\widetilde Y)$. Positivity of the two by two matrix of sliced products gives
+\[
+        \|A-\beta_q^2 P_q\|
+                     \le 2\beta_q\epsilon_q+\epsilon_q^2 .
+\]
+If the right side is below $\beta_q^2$, then $A\ne0$ and the normalized positive contraction satisfies
+\[
+      \left\|\frac{A}{\|A\|}-P_q\right\|
+            \le 4\epsilon_q/\beta_q+2(\epsilon_q/\beta_q)^2 .
+\]
+Here $\beta_q^2=|\lambda_q|^2 h_q q^{-2}\mu_{q^2}$. A uniform absolute precision is not guaranteed to suffice across all heights.
+
+\subh{Combine the labels}
+Sort the finite labels $1=q_0<q_1<\dots<q_m$. Write
+\[
+   \log R_B=\sum_{j=1}^m\log(q_j/q_{j-1})
+                    \left[I-\prod_{i=j}^m(I-P_{q_i})\right].
+\]
+This formula follows by testing the largest available label on each record. Replace the projections by the estimated contractions in that order and take the self-adjoint part. Telescoping each product bounds the additional operator error by $\log B$ times the sum of the individual errors. Estimated effects need not commute.
+
+\tagline{Interpretation}Height controls the arithmetic resolution. Frequency separation and signal strength control the experimental precision. The estimates here do not price the entire readout in ATG tensor resources.
+
+\pg{20}{Can all the rational contacts coexist locally?}{EXACT REALIZATION AS A VON NEUMANN ALGEBRA}
+The preceding recovery is useful only if one can place the entire family in one representation. In the selected current net each interval contains independent oscillator algebras and a continuous classical label, by p.~8 and a further Gaussian current. The following construction uses one thermal oscillator of ratio $1/2$ and one independent label per arm.
+
+\boxx{\tagline{Embedding}There is a faithful normal unital embedding of the entire arithmetic product into a single interval, with the vacuum restricting to $\psi\otimes\tau\otimes\psi$. This establishes algebraic locality. The construction supplies no uniform energy or arithmetic height estimate.}
+
+\tagline{Step 1}Let $F$ be the hyperfinite finite factor with trace $\tau$. For a projection $e$ of trace $1/n$, choose matrix units with first diagonal entry $e$, identifying $F$ with $M_n\overline\otimes eFe$. In $L^2(F,\tau)$ use the orthonormal basis of $\sqrt n$ times the matrix units tensored with a trace-orthonormal unitary basis of the corner. Such a basis is given by finite Pauli strings in the hyperfinite tensor model with normalized corner trace. Each basis vector in row $i$ gives the state $n\tau(e_{ii}\,\cdot)$ for left multiplication.
+
+\tagline{Step 2}Identify the oscillator number basis with this basis, assigning level zero to the first row. Group the remaining levels in blocks of $n$, one from each row. Every row has infinitely many vectors left. Cyclically rotate those row assignments by a uniformly random offset, keeping level zero fixed. Each offset gives a normal faithful representation. Using the independent classical label to implement their direct sum, the geometric weights $2^{-k-1}$ give the state
+\[
+                        \tfrac12 n\tau(e\,\cdot)+\tfrac12\tau .
+\]
+
+\tagline{Step 3}Here $d\ge V/Z>1/2$. Write $2d-1$ as a countable convex combination of densities $n e$ as above. Indeed approximate it increasingly by nonnegative simple functions and split each projection in the increments into pieces of dyadic trace by diffuseness. The coefficients sum to one by taking the trace. A further countable partition of the uniform label implements this mixture. The resulting state is $\psi$. Taking $n=1$ gives $\tau$. Use independent channels on the three arms. \hfill$\square$
+
+The images have correct products and states on all labels. The proof makes no identification with the stationary microscopic replicas of the previous experiment.
+
+\pg{21}{When the placed interaction fixes the motion}{A COVARIANCE THEOREM}
+Let $G_0$ be a local realization as on p.~20, keeping the arm decomposition. Let $G_{a,L}=\Ad W(a,L)(G_0)$ and transport the arms by the same action. Define $X(G)$ as the inverse of the supremum in (9), computed by the slices and internal modular frequencies. Assume the prime criterion.
+
+\boxx{\tagline{Theorem}For every Borel set $B$ of real positions the projectors
+\[
+      A_{a,L}(B)=\one_B(X(G_{a,L}))=
+                   \Ad W(a,L)\big(\one_B(X(G_0))\big)                \tag{14}
+\]
+form a local covariant measurement. Fixing the placed coupling, the tensor arms and the ambient vacuum action leaves no separate choice of real detector within this reconstruction.}
+
+\tagline{Proof}The affine unitaries preserve the vacuum. The slice algebras are therefore mapped onto one another with their restricted states. A state-preserving isomorphism intertwines the corresponding internal modular flows by modular uniqueness. Hence (7), positive supports, joins and spectral projections commute with the transport. Localization holds because all operations stay in the transported interval algebra. \hfill$\square$
+
+In particular $V_s$ sends the measurement at $(a,L)$ to the one at $(e^sa,e^sL)$. The internal modular action on the recovered position is trivial since $x$ commutes with $d$. The ambient action on a nontrivial event cannot be trivial.
+
+\subh{Why the two actions cannot coincide}
+For a half-line event $A$ fixed by a single dilation $V_s$, $s>0$, put $\eta=A\Om$. Then
+\[
+ \|(T(b)-1)\eta\|=\|(T(e^{-ns}b)-1)\eta\|\longrightarrow0 .
+\]
+The selected current theory has no translation-invariant vectors except the vacuum. Hence $A\Om$ is scalar times $\Om$ and separation forces $A$ scalar. Even in representations with additional invariant vectors, the same argument and separation imply $A\in M_b$ for all $b>0$, so an earlier localized process cannot affect it.
+
+The motion in (14) is determined from an interaction already situated in the net. It is not a derivation of that situation from a finite corner in isolation.
+
+\pg{22}{Why arithmetic alone does not fix that placement}{SAME INTERNAL COUPLING, DIFFERENT MODULAR CORRELATIONS}
+Place the full representation inside a proper subinterval of $(0,1)$ and take a nontrivial real event with projection $A$. Translate the entire representation by any small $b$ keeping it inside the unit interval. The translated representation has identical arithmetic words, states, spectra of the internal clocks and affine covariance after extending it from the reference interval. All common-translation correlations agree. The placed interaction itself has moved.
+
+\subh{A difference visible without differentiability}
+Set $\eta=(A-\omega(A))\Om$, where $\omega$ is the vacuum. The centered two-setting vacuum correlation under the ambient dilation of parameter $s$ is
+\[
+                C_b(s)=\ip{\eta,T((e^s-1)b)V_s\eta}.
+\]
+It cannot be independent of $b$ on any open interval for sufficiently small nonzero $s$. Indeed $\ip{\eta,V_s\eta}$ is then nonzero by continuity. The function $z\mapsto\ip{\eta,e^{\ii zP}V_s\eta}$ is bounded and analytic in the upper half-plane, continuous on its boundary. A constant on a real interval would force it to be constant throughout by reflection applied after subtracting the constant. On the positive imaginary axis it tends to zero since $\eta$ is orthogonal to the translation vacuum. This contradicts the value at zero.
+
+\tagline{Two distinct ambiguities}This example moves a whole representation of the complete interaction. The example on pp.~4--9 keeps the actual placed finite contact fixed and moves only the resolution within its active cells. In the complete case the latter freedom is removed for real events by (14).
+
+\subh{Finite-energy approximation}
+For the bounded generator $\pi(G)$ of p.~20 take a slightly smaller interval and form
+\[
+        G_\epsilon=\int f_\epsilon(b)\Ad T(b)(\pi(G))\dd b
+\]
+with smooth real nonnegative approximate identities supported near zero. These operators remain inside $(0,1)$, have bounded commutator with $P$ of norm at most $\|f_\epsilon'\|_1\|G\|$, and converge strongly. The corresponding unitaries have finite vacuum translation energy and converge strongly at fixed evolution parameter. Thus fixed bounded word statistics are approximable.
+
+This argument neither preserves the exact supports at each smoothing scale nor bounds the energy uniformly as $\epsilon\to0$. Strong convergence alone is too weak for the estimates of p.~19.
+
+\pg{23}{Where to look for the physical metric}{CONCLUSIONS FOR THE ADELIC PROGRAM}
+The Archimedean proposal has a useful formulation. The real place supplies a smooth scale. A sufficiently rich set of finite divisibility records lets an observer reconstruct that scale from the interactions. The observer can do this even if the original position projections were omitted from the input data. This is one way in which the real geometry could depend essentially on the finite places.
+
+\subh{Four different questions}
+\tagline{Which observables participate?}One contact determines its active cells by (1). Resolving smaller cells generally requires additional contacts. The criterion on p.~14 gives a precise dividing line for the multiplicative families in this study.
+
+\tagline{Which coordinate is reconstructed?}Equation (9) recovers a representative $x$ in the chosen window, or equivalently its dimensionless depth $-\log x$. The relation of two such readings along an arrow is independent of where the reading begins. An absolute position on an orbit space needs a relational prescription or a specified representative.
+
+\tagline{Which motion is reconstructed?}Specifying the full coupling locally makes (14) a detector determined by the moving interaction. Merely specifying the abstract coupling and all its internal arithmetic statistics leaves the correlations on p.~22 undetermined. Even affine covariance does not by itself fix where the apparatus sits relative to a cut.
+
+\tagline{Which metric is measured?}On the one-dimensional scale the isometry hypothesis leaves a constant multiple of $\dd r^2$. On the space of interval settings a natural distinguishability metric has strictly positive signature. A metric with a physical light cone must instead be checked by propagation and comparison of distinct matter probes. The present construction supplies no such universal cone or Newton coupling.
+
+\boxx{\tagline{Next test}Can the same localized coupling whose modular frequencies recover $x$ also determine a propagation time between two disjoint detectors? Compute the onset and strength of the retarded response for two independent arithmetic probes, with the null translations fixed. Test whether the earliest response is independent of the probe and whether the energy cost of resolving finer cells stays controlled.}
+
+For example one can compare $\ii\omega([A(t),B])$ at several separations. In a theory admitting an additional positive translation, the choice of that translation matters. Establishing that it is fixed by the interaction would be a new result.
+
+\pg{24}{Inputs and verification}{RESEARCH STATUS}
+The baseline is Adelic ATG revision \texttt{9fce510}. The PDF links refer to that revision. The source package can be built independently of those links.
+
+\subh{Arithmetic and physical inputs}
+{\small \Fnd{modular}{19}, pp.~2--7, gives the corner, traces, modular eigenvalues and normalization. \Fnd{emergence}{38}, pp.~5--12 and 17, gives the selected affine net and its independent channels. \Fnd{marking}{40} treats the marked rational multiplication. \Fnd{preparation}{42}, pp.~3--4, distinguishes the simultaneous marked action from the internal clock of a mixed state.
+
+\bhi{matter}{Matter exchange}, pp.~3--6 and 15--22, supplies the single interaction, mode construction and source calibration. \bhi{trace-test}{Trace detection}, pp.~7--12 and 22--23, gives the modular and physical energy comparisons. \bhi{modular-response}{Modular response}, pp.~2--3 and 8--9, gives the dilation and translation conventions. See also \bhi{constraints}{Constraints} and \bhi{ward}{Ward identity} for the propagation and metric questions.}
+
+\subh{Mathematical inputs}
+{\small We use standard modular restriction and uniqueness as in Takesaki, \emph{Theory of Operator Algebras II}. For positive affine representations see \source{1004.0616}{Longo and Witten}. For null currents see \source{2107.00039}{Morinelli, Tanimoto and Wegener}. For finite-mode Gaussian transformations see \source{1110.3234}{Weedbrook et al.} The orbit metric uses the projective Hilbert space convention given explicitly on p.~7. Equations (12)--(13) use Mertens' product theorem in its classical form. The progression example on p.~14 uses the prime number theorem in fixed residue classes. See Davenport, \emph{Multiplicative Number Theory}.}
+
+\subh{Reproduction}
+{\small Run \texttt{python3 -B check\_detectors.py} in the supplied directory. Add \texttt{--plot} to redraw the four vector figures. The guide describes nine tables, the spectral and window computations and the PDF build.
+
+The code tests the recovery of both coarse projections and a finite ratio graph with overlapping arrows. The geometric calculation compares generator variances with finite overlaps. The probability calculation uses exact divisibility classes with floating-point logarithms. The series for the error coefficient is independent of the small finite-window calculation. The figures are numerical diagnostics. The infinite-dimensional results depend on the proofs.
+
+The explicit interaction (6) is one admissible operator in the von Neumann setting. We have not proved that ATG selects it, that it has bounded tensor implementation cost, or that the infinite family gives a finite-energy physical realization.}
+
+\end{document}
