@@ -373,4 +373,57 @@ Finally $F_q=F_0^{\rm ref}+q f_1+O(q^2(1+|m|)^2)$ with
 \]
 Expand the generating functions on p.~9. Their coefficients are geometric powers with ratio $1-q/D$, with at most one extra linear factor times $q$. Taylor's bound gives the stated remainder. Substitute into (6) and use (2) to obtain (8). \hfill$\square$
 
+\pg{14}{A comparison at fixed time intervals}{USE THE EXCHANGE AS A QUANTUM RECORD}
+We now construct a sufficient interaction. Retain two independent current systems with bare velocity one, coefficients $\alpha,\beta>0$ and the same arithmetic input on their active current directions. Use $B$-type detectors on both, in separate copies. Step the free evolution for a fixed $\tau_0>0$, then supply one fresh arithmetic triple. Repeat with no change of spacing.
+
+Let $R$ interchange the two \emph{active} currents, leaving the other directions untouched. Apply this interchange in parallel to each real direction of the local oscillator construction. The same record controls them all. On the field and the fresh triple use
+\[
+  \mathcal V=\frac{I+R}{2}\otimes I+\frac{I-R}{2}\otimes U
+       = I\otimes\frac{I+U}{2}+R\otimes\frac{I-U}{2}.                 \tag{11}
+\]
+This is a self-adjoint unitary. It applies the old arithmetic gate to the fresh record only in the odd subspace of the interchange.
+
+\boxx{\tagline{No measurement postulate for the noise}Set the triple aside. Since $U$ interchanges two configurations of weights $\delta,2\delta$, its mean is $1-3\delta$. The resulting channel on the fields is exactly
+\[
+       \rho\longmapsto(1-\theta)\rho+\theta R\rho R^*,\qquad
+       \theta=3\delta/2\simeq0.00027646 .                             \tag{12}
+\]
+Independence of the triples gives independent interchange histories. This follows by tracing the unitary. No outcomes are read or selected.}
+
+\subh{What has been added?}
+The old gate determines the probability in (12). Equation (11) specifies a new way to couple it. A single repeated use of (1) on one travelling oscillator pair is not (11). We test whether the latter suffices and whether any of the input principles singles it out.
+
+Each realized interchange preserves support at equal time, the vacuum and the total common translation energy. The layer is homogeneous across space. The scope and resources of this locality are discussed below.
+
+\pg{15}{The one-particle problem}{WHICH MOTIONS CAN THE COMPARISON DISTINGUISH?}
+For one real current species restrict each multiplicity space to the cyclic span of its active direction under velocity. There is one basis vector for each occupied speed on each arm. Denote by $E_v$ the velocity projection in the direct sum and use unit vectors $\xi_1,\xi_2$ for the two active directions. The interchange on this space is the reflection
+\[
+       S=I-2\bket{\eta}\Br{\eta},\qquad \eta=(\xi_1-\xi_2)/\sqrt2 .
+\]
+Here and below $\bket{\eta}\Br{\eta}$ denotes the orthogonal projection onto a unit vector. The field interchange $R$ is its bosonic second quantization, repeated over the species. It uses no decomposition by speed.
+
+At momentum $k$ a step is $S^\epsilon U_k$, where $\epsilon$ is Bernoulli of mean $\theta$ and
+\[
+            U_k=\sum_v e^{\ii k\tau_0 v}E_v .
+\]
+Write $W_n(k)$ for the chronological product of $n$ such steps. On
+\[
+      L_v=E_v\K_{\rm pair}\cap\eta^\perp,\qquad
+      P=\bigoplus_v\mathrm{proj}_{L_v},                               \tag{13}
+\]
+every history is exactly free. The orthogonal complement is invariant too. Let $p_i(v)$ be the two masses at $v$.
+
+\boxx{\tagline{Matching criterion}A speed present on only one arm has $L_v=0$. A shared speed has one preserved direction,
+\[
+  \frac{\sqrt{p_2(v)}\,e_{1v}+\sqrt{p_1(v)}\,e_{2v}}
+       {\sqrt{p_1(v)+p_2(v)}},\qquad
+        e_{iv}=E_v\xi_i/\sqrt{p_i(v)} .
+\]
+Its squared overlap with either active direction is
+\[
+                        r_v=\frac{p_1(v)p_2(v)}{p_1(v)+p_2(v)} .       \tag{14}
+\]}
+
+The unit speed is always shared. To conclude that only these directions transmit to a local detector, it is insufficient to average amplitudes. A random sign could have zero mean and still carry a perfectly visible occupation. We next control the second moment.
+
 \end{document}
