@@ -624,4 +624,103 @@ The two exponential expansions have trace norm remainder bounded by a constant t
 
 This is a quantum Zeno limit. It takes monitoring frequency to infinity first, uses growing resources and assumes a choice of record. Its physical occurrence is a hypothesis.
 
+\pg{25}{A limit on what finitely many outcomes can do}{HOW FAR CAN MONITORING REDUCE THE SPECTRAL EDGE?}
+For partitions of the three positions into at most $m$ cells put
+\[
+ B(m)=\inf_{\mathcal P}\big(\max\sigma(C_{\mathcal P})-1\big).
+\]
+These are sharp records. Their cells may be arbitrary measurable sets. We will show that $B(m)$ has order $m^{-3}$. The first step is independent of how the cells are identified.
+
+\subh{An almost invariant family of positions}
+Write $z=(z_A,z_B,z_C)$ for the three records and $T_q z$ for their joint shift by $(q,q,q^{-2})$ on its domain. Suppress $\pi$. Choose unit vectors $\zeta_n$ with $\langle G\rangle_n\to 2\sum_{q>1}\lambda_q$. Since each $J_q$ is a contraction and each weight is positive,
+\[
+             J_q\zeta_n-\zeta_n\to0,\qquad J_q^*\zeta_n-\zeta_n\to0
+\]
+for every fixed $q>1$. This follows by bounding each squared norm by $2-2\Re\langle J_q\rangle_n$. In the position laws $\mu_n$ of these vectors, the domain of any fixed shift thus has probability tending to one. For a bounded position function $b$,
+\[
+   \int_{\mathrm{dom}(T_q)} b(T_q z)\dd\mu_n(z)
+        =\langle J_q^* b J_q\rangle_n
+        =\int b(z)\dd\mu_n(z)+o(1).
+\]
+
+\subh{A surviving step is a pair of equal labels}
+Write $A_q$ for the subset of the domain on which $z$ and $T_q z$ are in the same cell. Then $D_{\mathcal P}(J_q)=J_q\one_{A_q}$. In the same vectors its expectation is $\mu_n(A_q)+o(1)$. Absolute summability lets us add the errors by dominated convergence. Hence
+\[
+  \max\sigma(C_{\mathcal P})-1
+           \ge\limsup_n 2\sum_{q>1}\lambda_q\,\mu_n(A_q).             \tag{14}
+\]
+\boxx{\tagline{Strategy}A partition that tries to separate every allowed pair must assign different labels to many simultaneously accessible points. We count the collisions and keep their arithmetic weights.}
+
+\pg{26}{A collision bound for every partition}{THE LOWER ESTIMATE}
+Consider the $2m$ integers $k$ with $2m\le k<4m$. With $\mu_n$-probability tending to one all the points $T_k z$ exist. Labelling them by at most $m$ outcomes gives at least $m$ unordered pairs with equal labels. Indeed $\sum_i\binom{n_i}{2}\ge m$ whenever $\sum n_i=2m$.
+
+For $k<l$ the arrow $q=l/k$ between these two points is present because both endpoints are allowed. By the approximate invariance on p.~25 the pair contributes at most $\mu_n(A_{l/k})+o(1)$ to the expected count. Group by reduced ratio $q=a/b$, with multiplicity $M_q$. For this fixed finite family,
+\[
+ \sum_q M_q\mu_n(A_q)\ \ge\ m-o(1),\qquad
+           M_q\le 4m/a,\qquad 1<q<2,\quad a<4m .                      \tag{15}
+\]
+The multiplicity bound counts possible multiples of $a$ for $l$.
+
+\subh{Keep the actual trace coefficients}
+For $1<q<2$, take $1/(2q)<x\le1/q$ and $y\in bL_3\shl$. This region lies in the source, and its image has real coordinate above $1/2$. For $q^2$ use the same argument with $b^2 L_7$ and $q^2$ in place of $q$. Therefore
+\[
+ \tau(P_q)\ge\frac{1}{2 V L_3 a},\qquad
+ \tau(P_{q^2})\ge\frac{1}{2 V L_7 a^2},\qquad
+ \lambda_q\ge\frac{c_{\rm ar}}{a^4},\quad c_{\rm ar}=\frac{1}{(2V)^3 L_3^2 L_7}.
+\]
+In particular $\lambda_q/M_q\ge c_{\rm ar}/(4m)^4$ whenever $M_q\ne0$.
+
+\boxx{\tagline{Universal lower bound}Substituting (15) into (14) gives
+\[
+                         B(m)\ge \frac{c_{\rm ar}}{128\,m^3}.                \tag{16}
+\]
+No finite sharp record of positions reduces the entire spectral upper edge to one in the monitored model. A label revealing the exact joint orbit and its root could require infinitely many values.}
+
+\pg{27}{One prime attains the optimal order}{THE UPPER ESTIMATE}
+Use one prime $\ell$ and the first nonzero base-$\ell$ digit of the finite coordinate on $A$. The resulting $\ell-1$ labels are
+\[
+   d_\ell(y)=\ell^{-v_\ell(y_\ell)}y_\ell\bmod\ell
+                     \ \in\ \mathbb F_\ell^\times .
+\]
+The null case $y_\ell=0$ can be assigned arbitrarily. For the shift $q=a/b$, remove all powers of $\ell$ from each integer to obtain $a',b'$. The new digit is $(a'/b')d_\ell(y)$ in the field. Hence a step survives on its entire domain or nowhere. By the vectors on p.~25 the upper edge is exactly
+\[
+    1+B_\ell,\qquad
+    B_\ell=2\sum_{\substack{q=a/b>1\ {\rm reduced}\\
+                       a'\equiv b'\pmod\ell}}\lambda_q .              \tag{17}
+\]
+
+\subh{Count the surviving arrows}
+No numerator $a<\ell$ occurs. If $\ell\nmid a$, then $b$ is either divisible by $\ell$ or congruent to $a$ modulo $\ell$. There are at most $2a/\ell$ choices. If $\ell\mid a$, coprimality gives $b\equiv a'\pmod\ell$, again at most $2a/\ell$. Thus
+\[
+       B_\ell\le \frac{4}{V^3\ell}\sum_{a\ge\ell}a^{-3}
+                \le \frac{2}{V^3\ell(\ell-1)^2}.
+\]
+The same argument bounds the tail after numerator $H\ge\ell$ by $2/(V^3\ell H^2)$. Bertrand's postulate supplies a prime between $(m+1)/2$ and $m+1$, with endpoint choices for small $m$.
+
+\boxx{\tagline{Optimal order}Together with (16), these partitions prove
+\[
+                         B(m)=\Theta(m^{-3}).
+\]
+The optimization is over projective records of diagonal position. In a finite label model, copying $m$ different labels to an independent pointer by controlled cyclic shifts has shared amplitude price $\log_2 m$, by the $m$ independent projections and $m$ independent shifts.}
+
+This calculation assumes access to the full finite-place record. The real-coordinate reconstruction alone does not reveal the unit digit, and a finite alphabet does not imply a bounded read depth.
+
+\pg{28}{Finite precision restores the full upper edge}{A DIFFERENT LIMIT FOR DETECTABLE WEIGHT}
+Consider a partition determined by finitely many positive thresholds of the real positions and finitely many residue classes at bounded depth. All points sufficiently close to zero in every selected coordinate receive the same label. Every such partition leaves the upper edge exactly $c_*$.
+
+\tagline{Proof}Take a large integer $K$ divisible by all selected moduli. Under the laws on p.~25 both $J_K$ and $J_K^*$ are available with probability tending to one. This forces $x_A,x_B\le1/K$, $x_C\le1/K^2$, divisibility of the first two finite records by $K$ and the third by $K^2$. Hence $\zeta_n$ concentrates in a single cell. Its expectation of $G_{\mathcal P}$ differs from that of $G$ by $o(1)$. Pinching cannot increase the upper endpoint. \hfill$\square$
+
+\subh{A finite reader that hides most of the fast weight}
+Read only the first $r$ digits at $\ell$. Report the first nonzero one or one further label if all vanish. Denote that last cell by $E$. The compressed operator off $E$ is a compression of the ideal pinching on p.~27. The pinched operator is block diagonal for $E$ and its complement. Consequently for the active law of this finite reader,
+\[
+ \Pr(v>1+B_\ell)\le\psi(E)
+       \le\frac{2^{2-J}+\ell^{-r}\log J}{Z},
+       \qquad J=2+\lceil r\log_2\ell\rceil .                          \tag{18}
+\]
+Discard $x\le1/J$ by the shell estimate of the continuous study, p.~14. For the rest ignore the window restriction and integrate over a residue cylinder of Haar mass $\ell^{-r}$. The same estimate holds below $1-B_\ell$ and for the union of the two tails.
+
+\boxx{\tagline{What can look like slowing?}For a fixed large prime, the velocity weight outside a narrow band about one becomes arbitrarily small with depth, although the supremum stays $c_*$ at every finite depth. Taking also $\ell\to\infty$ gives weak convergence to a point mass at one. The limiting spectral support is discontinuous.}
+
+The result concerns the measured velocity distribution. A finite-distance photon detection law in a cosmological spacetime would require substantially more input.
+
 \end{document}
