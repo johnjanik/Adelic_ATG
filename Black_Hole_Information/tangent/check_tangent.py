@@ -56,11 +56,18 @@ def weight(a,b):
     return 2*x*x*u*D//V1**3,up(2*y*y*v*D,V0**3)
 
 
-@lru_cache(16384)
 def logbox(l,h):
+    g=gcd(l,h)
+    return short_log(l//g,h//g)
+
+
+@lru_cache(200000)
+def short_log(l,h):
     # log(h/l) = 2 atanh((h-l)/(h+l)), with ratio at most 1/3
     assert 0<l<=h<=2*l
     x,y=h-l,h+l
+    s=gcd(x,y)
+    x,y=x//s,y//s
     a,b=x,y
     t=0
     for k in range(1,48,2):
@@ -130,6 +137,7 @@ def information(H=256):
     scale=10**30
     out=[0]*4
     main=None
+    tv_upper=0
     rows=[]
     freqs=[]
     for a in range(2,H+1):
@@ -152,6 +160,7 @@ def information(H=256):
                     term=up(n,d) if i else n//d
                     out[j*2+i]+=term
                     terms.append(term)
+            tv_upper+=up(scale*v[1]**3*w[1]*x[1]*y[1]*b*(a-b),V0**4*z0**2*a*a)
             if (a,b)==(3,2):
                 main=[Q(n,scale) for n in terms]
             # Low SLD, low entropy, high SLD, high entropy.
@@ -159,9 +168,11 @@ def information(H=256):
                            (terms[1]+terms[3])/(2*scale)])
         if a in (2,3,4,8,16,32,64,128,H):
             tail=(Q(logarithm(a,1)[1],S)+Q(1,7))*Q(S,V0)**7/(14*a**7)
-            rows.append([a,len(freqs),*out,up(scale*tail.numerator,tail.denominator)])
+            tv_tail=Q(S,V0)**4/(12*a**3)
+            rows.append([a,len(freqs),*out,up(scale*tail.numerator,tail.denominator),
+                         tv_upper,up(scale*tv_tail.numerator,tv_tail.denominator)])
     assert len(freqs)==19947
-    save('bounds','height count sld_low sld_high ent_low ent_high common_tail_upper',rows)
+    save('bounds','height count sld_low sld_high ent_low ent_high common_tail_upper tv_upper tv_tail_upper',rows)
     F,Fh,K,Kh=[Q(t,scale) for t in out]
     Fh+=tail
     Kh+=tail
@@ -177,7 +188,7 @@ def information(H=256):
     assert Q('0.98662127')<F/Kh<Fh/K<Q('0.98662128')
     assert Q('0.98436716')<main[1]/Kh<main[3]/K<Q('0.98436717')
     print('Certified single-mark share and classical fraction.')
-    return np.array(freqs),F,Fh,K,Kh,main
+    return np.array(freqs),F,Fh,K,Kh,main,Q(tv_upper,scale)+tv_tail
 
 
 def mass(a,b):
@@ -187,7 +198,7 @@ def mass(a,b):
               Z*Z*V*a*a) for i,(V,Z) in enumerate(((V1,z1),(V0,z0)))]
 
 
-def detector(F,Fh,K,Kh,main):
+def detector(F,Fh,K,Kh,main,tv):
     p,ph=mass(3,2)
     _,p2h=mass(9,4)
     q=Q(3,2)
@@ -204,6 +215,12 @@ def detector(F,Fh,K,Kh,main):
     tail=Q(1,10**9)
     fraction=(1-2*tail)**2*b/(b+tail)
     assert b>Q('.0078') and fraction>Q('.99999986')
+    assert exact/Kh>Q('.9705562')
+    tv_field=Q(weight(3,2)[0],2*D)*(q-1)*selected*(1-2*tail)
+    assert tv_field>Q('1.75710e-5') and tv<Q('1.92909e-5')
+    assert tv_field/tv>Q('.91084')
+    print(f'TV slope at field >= {float(tv_field):.11g}, optimum <= {float(tv):.11g}.')
+    print(f'TV fraction lower bound {float(tv_field/tv):.10f}.')
     assert exact*fraction/Kh>Q('.970556')
     assert Q('.00626382')<p<ph<Q('.00626383')
     assert p2h<Q('.000002336')
@@ -222,7 +239,6 @@ def detector(F,Fh,K,Kh,main):
     assert rows[-1][-1]>.970556
     save('field','amplitude error far_tail fraction_of_selected fraction_of_full',rows)
     return float(exact/Kh)
-
 
 if __name__=='__main__':
     data,*cert=information()
