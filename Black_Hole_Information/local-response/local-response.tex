@@ -249,4 +249,74 @@ If the calibrated apparatus is differentiable in $g$, a zero derivative already 
 A cubic amplitude can instead be seen at $g_n=u n^{-1/6}$. A population with zero baseline requires a separate analysis. No choice of cost units alone proves that a particular probe must be detectable in the first experiment.
 
 \warn{Independence matters}This computation concerns independently prepared trials. Local field observables in disjoint intervals of the current vacuum remain correlated even when their auxiliary records are independent. Equation (6) cannot be transferred to those intervals by counting cells.
+\pg{08}{Which internal motions must be tested?}{THE ARITHMETIC ORBITS}
+The position window is $\U=\{(x,y):0<x\le1,\ y\in L_{\lfloor1/x\rfloor}\widehat{\Z}\}$ with $L_j=\mathrm{lcm}(1,\ldots,j)$. On a triple $z$ the joint sites have labels
+\[
+          S_z=\{s\in\Q_{>0}:(s z_1,s z_2,s^{-2}z_3)\in\U^3\} .
+\]
+A denominator of $s$ divides the two first finite coordinates. Simultaneous divisibility at a large prime has conditional probability $1/p^2$ given the real coordinates. Almost surely only finitely many denominators can occur. The real endpoints bound the numerators.
+
+\subh{A finite problem repeated over countably many lists}
+In the state representation, the action on a rooted list is
+\[
+ J_q e_s=\begin{cases}e_{qs}&qs\in S_z,\\0&\text{otherwise},\end{cases}
+ \qquad
+ G_{s,r}=\begin{cases}\lambda_{\max(s/r,r/s)}&s\ne r,\\0&s=r.\end{cases}
+\]
+The root is $1$. The state takes the average of the matrix elements at this root because only closed paths have identity coefficient. List probabilities supply the weights. The full representation has copies of the same matrices, by the domain test argument of the \bprev{11}. We work with the countable copies needed by the active state.
+
+\boxx{\tagline{The speed-one sector}A singleton has $G=0$ and each nonidentity step vanishes. Its velocity $C=I+G$ is one. The joint singleton probability exceeds $0.95$ by the \bprev{20}. An eigenvector of $G$ with positive eigenvalue necessarily belongs to nonsingleton lists. No equality between the singleton space and the full kernel of $G$ is assumed.}
+
+\subh{The two-site test}
+With $s<r$ and $q=r/s$, put
+\[
+  X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+  A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+On this pair $G=\lambda_q X$, $K(t)=\lambda_q\sin(t\log q)A$. The symmetric and antisymmetric lines have speeds $1\pm\lambda_q$. In particular $q=3/2$ occurs with positive weight.
+\pg{09}{A nonlinear law that composes exactly}{COUNTEREXAMPLE USING THE SAME MARKS}
+Keep the even exchange at time zero and the odd contrast at time $t$, resolved by their existing labels. In the contact scale both by $g$, leaving the free velocity unchanged. Define
+\[
+ \begin{aligned}
+  H_q &=g\lambda_q(J_q+J_q^*),\quad
+  Y_q=g\lambda_q\sin(t\log q)(J_q-J_q^*),\\
+  D_q &=[H_q,Y_q],\qquad
+  L_1(g,t)=\sum_q Y_q=gK(t),\\
+  L_5(g,t)&=\sum_q[D_q,[D_q,Y_q]] .
+ \end{aligned}                                                        \tag{7}
+\]
+All sums here are over $q>1$. Each term of $L_5$ is real skew-adjoint and is bounded in norm by $16|g\lambda_q|^5$. Thus the rule exists in the same joint arrow algebra and preserves every symmetry commuting with the marks. Both rotations invert under $g\mapsto-g$ or $t\mapsto-t$.
+
+\boxx{\tagline{Orders of response}The second law has degree five in the calibrated interaction strength, degree three in the odd input with $H_q$ fixed, and vanishing derivative in modular time at zero. On the two-site list of p.~8 its angle is
+\[
+               16(g\lambda_q)^5\sin^3(t\log q).
+\]
+Thus it gives a genuine interaction at the same nonzero clock values as $L_1$.}
+
+\subh{Independent composition}
+For two independent marked experiments combine their corresponding $H_q$ by $\boxplus$ and do the same for $Y_q$, using zero for a missing label. Their clocks may differ. Since the two tensor factors commute,
+\[
+ [H_q^{(1)}\boxplus H_q^{(2)},Y_q^{(1)}\boxplus Y_q^{(2)}]
+            =D_q^{(1)}\boxplus D_q^{(2)} .
+\]
+Applying this identity twice more gives exact tensor additivity of $L_5$. Exponentiation factors the action. This works even when the frequency labels coincide.
+
+The extra inputs compared with (5) are the separate marked components. The new law is a counterexample to necessity. It is not proposed as the actual dynamics.
+\pg{10}{Does the higher-order law miss some fast line?}{AN EXACT TEST ON ALL FINITE LISTS}
+For fixed $q$ the edges $s\mapsto qs$ form finite directed chains. Write $P_q=J_q^*J_q$ and $Q_q=J_qJ_q^*$. Then $D_q=2(g\lambda_q)^2\sin(t\log q)(P_q-Q_q)$. Put $d_s=(P_q-Q_q)_{ss}$. The $q$ term in $L_5$ is
+\[
+         4(g\lambda_q)^5\sin^3(t\log q) A'_q,\qquad
+ (A'_q)_{rs}=(d_r-d_s)^2(J_q-J_q^*)_{rs}.                             \tag{8}
+\]
+The end sites of a nontrivial chain have $d=1,-1$ and its interior has $d=0$. In particular the first and last edges retain nonzero weight.
+
+\subh{Separate the frequencies}
+Fix $0<|g|\le1$. A subspace invariant under $\exp L_5(g,t)$ throughout an open time interval is invariant under the generators by the principal logarithm, since their norms are below $\pi$. It is invariant under each $A'_q$. Indeed the finite family $\sin^3(t\log q)$ is linearly independent. In a supposed relation take the largest frequency $3\log q$ using $4\sin^3 x=3\sin x-\sin(3x)$, then repeat. The same argument uses ordinary sines and $A_q=J_q-J_q^*$ for $L_1$.
+
+\subh{Use the extreme sites}
+Let $a,b$ be the smallest and largest sites of a nonsingleton list. At $q=b/a$ the skew matrix acts only on their plane. Its square is a negative multiple of the projection there. A definite-velocity invariant space meeting this plane would contain an eigenline of the skew matrix there. The compression of $G$ to the plane is a positive multiple of $X$ from p.~8 and has no such eigenline. All vectors in this space therefore vanish at $a,b$.
+
+For any other site $j$, the $a$ coordinate after the skew step at $q=j/a$ is a nonzero multiple of the $j$ coordinate, since the edge starts a chain. Thus the entire space vanishes.
+
+\boxx{\tagline{Consequence}Neither law has an invariant definite-velocity subspace on a nonsingleton list. Even without requiring definite velocity, their common fixed vectors over the clock interval are zero there, by the same endpoint argument. This is an internal statement. Spatial localization is a separate problem.}
 \end{document}
