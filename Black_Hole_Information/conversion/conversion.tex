@@ -109,7 +109,7 @@ On $A,B$ take the low cell $E=P_2-P_3$ and high cell $2E$. On $C$ take the low c
 The \bhi{matter}{earlier matter contact}, p.~3, used only the first shell of $F$. Widening that cell through shell eight avoids needing the threshold at $1/5$ on an arm that supplies only square arrows. We retain the same resonance $2\cdot 2=4$.
 
 \pg{03}{One exchange with unequal populations}{THE LOCAL GATE}
-Call the two cell labels $0,1$ on each arm. On $C$ reverse their order, so that $J_2$ carries $000$ to $111$. All other positions on an arm have label $*$. Write $m_{jb}$ for the probability of label $b$ on arm $j$.
+Label the low and high cells $0,1$ respectively on $A,B$. Reverse the order on $C$, so that $J_2$ carries $000$ to $111$. All other positions on an arm have label $*$. Write $m_{jb}$ for the probability of label $b$ on arm $j$.
 \[
 \begin{array}{c|cc|l}
  j & m_{j0} & m_{j1} & \text{low-cell probability}\\ \hline
@@ -377,7 +377,7 @@ Choose a fixed smooth compact cutoff $\chi=1$ near $[0,1]$. For almost every $k>
 \[
           -2\pi\ii\,a(k)\Psi=B\big(\chi(x)(e^{\ii kx}-1)\big).
 \]
-Indeed test in $k$ against a smooth compact function on $(0,\infty)$. The positive exponential gives only the annihilation term and the cutoff changes the test by a function constant on the source interval. For $k\le1$ the $H^1$ norm on the right is $O(k)$. Integrate the squared bound against $\dd k/k$ and sum the $d$ directions. Above one the total number is at most $E$. Scaling back proves (10). \hfill$\square$
+Indeed test in $k$ against a smooth compact function on $(0,\infty)$. The positive exponential gives only the annihilation term and the cutoff changes the test by a function constant on the source interval. For $k\le1$ the $H^1$ norm on the right is $O(k)$. Integrate the squared bound against $\dd k/k$ and sum the $d$ directions. Here $\sum_j\int\|a_j(k)\Psi\|^2\dd k=E$, so above one the total number is at most $E$. Scaling back proves (10). \hfill$\square$
 
 \pg{14}{Why the exact endpoint has zero contrast}{UNIFORM AND POINTWISE LIMITS}
 Suppose a sequence of tests has $R\to\infty$ and $R/T\to c_{\max}$. Then $b((R-L)/T)\to0$ for fixed $L$, since none of the arms has an atom at the upper endpoint. Equations (9)--(10) give
@@ -514,7 +514,7 @@ For reduced $q=a/b\ne m$ the detuning $|\log(q/m)|$ is at least $1/(ma)$. Use th
 
 \pg{20}{Which meanings of conversion survive?}{TWO OBSTRUCTIONS AND A POSITIVE RESULT}
 \subh{Communication between the original arms}
-With local access to the finite marked control algebra and reference replicas, equations (1)--(8) answer the existence question. Both the preparation and the final readout are on the designated arm. In between, the signal may travel entirely on another arm. This answers a question about a classical bit. The measurement gives no fidelity guarantee for an unknown quantum state entangled with a reference.
+With local access to the finite marked control algebra and reference replicas, equations (1)--(8) answer the existence question. Both the preparation and the final readout are on the designated arm. In between, the signal may travel entirely on another arm. On diagonal cell inputs this permutation creates classical correlations and is sufficient for a bit. The measurement gives no fidelity guarantee for an unknown quantum state entangled with a reference.
 
 \subh{What if the controls are separate?}
 Keep the same free evolution between laboratories, arithmetic measurements, product state and modular dilation. Allow only products of independent local channels and input-independent shared randomness at the ends. Tracing out the sender arm after any such channel leaves all other marginals independent of its bit. For a mixture, condition on the shared randomness and apply the same argument. With the direct route removed there is zero contrast.
@@ -560,7 +560,7 @@ If the faster regime occupies a fraction $g$ of that conformal time and the rest
 Our model has no derived cosmological proper time, expansion history, redshift or photon sector. There is no conversion to the first seconds of cosmic history and no fit to observational data. Backreaction changing $a(t)$ would require a separate gravitational equation.
 
 \pg{22}{Does entanglement select speed one?}{KEEP THE ARITHMETIC LAW FIXED}
-Two facts already hold in the reference model with $\alpha=1$. More than $95\%$ of the velocity weight lies at one, and the center of common translation energy moves at one. The same packet has supremal speed $c_*>1$. The internal singleton probability of about $68.49\%$ is yet another quantity. Speed one also occurs on joint orbits when one of the other records blocks a step.
+At $\alpha=1$ over $95\%$ of the velocity weight already lies at one, and the center of common translation energy moves at one. The packet still has supremal speed $c_*>1$. The $68.49\%$ singleton probability counts only third-arm orbits. The converter itself permutes diagonal product populations into separable mixtures on the finite cells. Its contrast alone cannot certify entanglement.
 
 \subh{Experiment I. Record the velocity}
 Let $C=\sum_i v_i Q_i$ be the velocity operator and $\nu_i=\langle\xi,Q_i\xi\rangle$. It has mean one and variance $\sigma^2=\rho(G^2)$, between $5.10623\times10^{-7}$ and $5.10626\times10^{-7}$ by the \bhi{continuous}{continuous study}, pp.~14 and 21. An ideal measurement with its record retained acts by
@@ -722,5 +722,40 @@ Discard $x\le1/J$ by the shell estimate of the continuous study, p.~14. For the 
 \boxx{\tagline{What can look like slowing?}For a fixed large prime, the velocity weight outside a narrow band about one becomes arbitrarily small with depth, although the supremum stays $c_*$ at every finite depth. Taking also $\ell\to\infty$ gives weak convergence to a point mass at one. The limiting spectral support is discontinuous.}
 
 The result concerns the measured velocity distribution. A finite-distance photon detection law in a cosmological spacetime would require substantially more input.
+
+\pg{29}{A numerical test at the prime 31}{SMALL PROBABILITY WITH THE FULL SPECTRAL EDGE}
+Take the monitored one-particle model on p.~24. With the first nonzero digit at 31 known exactly, the surviving sum (17) obeys
+\[
+               2.730\times10^{-6}< B_{31}<7.529\times10^{-6}.
+\]
+We use 30 possible digit values, with no depth limit. The sum includes numerators through 248 and the upper estimate covers the tail.
+
+\subh{Stop after six digits}
+Give the apparatus one extra outcome for six zeros. Equation (18) with $J=32$ yields
+\[
+      \Pr\!\left(|v-1|>7.529\times10^{-6}\right)<5\times10^{-9}.
+\]
+Nevertheless the maximum is the original $c_*\in(1.02230,1.02238)$. Almost all the weight lies near one. Rare velocities determine the upper edge.
+
+\begin{center}\includegraphics[width=.99\linewidth]{monitoring.pdf}\end{center}
+{\small Both vertical axes use base-ten logarithms. Left, teal and rust bound $B_\ell$ from below and above at 14 primes, with a logarithmic horizontal scale. Right, (18) bounds the probability outside the ideal band for the finite reader at 31.}
+
+\subh{Numerical checks}
+For each prime the code retains the reduced ratios in (17) through $H=\max(160,8\ell)$. It encloses the trace volumes through shell 48 using integer units of $10^{-22}$, adds the omitted shell volume and the bound on the ratio tail. At 251 this gives $2.31\times10^{-9}<B_{251}<1.136\times10^{-8}$. The code checks the digit filter by a separate direct enumeration through numerator 100.
+
+\boxx[alert]{\warn{What this example costs}Six digits suffice for this single partition. The monitoring limit still uses arbitrarily many measurements. The bound concerns model spectral weight. It places no empirical limit on photon speed.}
+
+\pg{30}{What would connect the two results?}{RESEARCH STATUS AND NEXT TEST}
+\tagline{Established within the stated constructions}A finite arithmetic exchange lets the same arm send and read a signal through another arm with a fixed positive long-distance contrast at each occupied speed. The ideal upper edge has zero limiting contrast. The independent measurement model shows how sharply concentrated propagation and a much faster spectral edge can coexist.
+
+\tagline{Still missing}The first experiment uses a local control in the current algebra. The second acts directly on an internal velocity label. There is no derivation here of the second operation from the first. It would be premature to infer a cosmological change of speed, a local Lorentz symmetry or a gravitational field equation from these results.
+
+\boxx{\tagline{Next test}Take finite-time repetitions of the same marked contact with fresh arithmetic records. Does the induced dynamics on a travelling packet suppress velocity correlations or resolve a finite position partition of the internal representation? Compute this without granting direct control of the internal labels. Bound the response of the original position receivers at fixed total energy and fixed per-unit-time resource supply.}
+
+\subh{Inputs and sources}
+The arithmetic baseline is Adelic ATG revision \texttt{a52c434}. In addition to the links in the text see the \bhi{fronts}{propagation study}, pp.~5--15, for the earlier independent senders, and the \bhi{sectors}{sector study}, pp.~23--30, for the edge laws and comparison of clocks. The proof of the measurement limit on p.~24 is included for this model. For the wider context see \href{https://doi.org/10.1103/PhysRevLett.89.080401}{\textsf{\small Facchi and Pascazio on quantum Zeno subspaces}}. For cosmological recession see \source{astro-ph/0310808}{Davis and Lineweaver}. For the comoving Hubble radius and inflation see \source{0907.5424}{Baumann's lectures on inflation}.
+
+\subh{Reproduction and limitations}
+Run \texttt{python3 -B check\_conversion.py} with assertions on. The option \texttt{--plot} redraws both vector figures. The guide describes the five tables, versions and rebuild. The finite checks do not verify operator limits or theorems by simulation. The arguments in this note are conditional on the models specified here and await independent review. The repository links use the baseline revision and will work online once it is published.
 
 \end{document}

@@ -92,7 +92,7 @@ def sheet(file,title):
 
 
 
-def draw(curves):
+def draw(curves,monitors,depths):
     install()
     g = sheet('routes','Contrast through one carrier')
     for n,(s,j) in enumerate([('B','C'),('C','B')]):
@@ -101,4 +101,14 @@ def draw(curves):
         ticks = [(i,'1' if i==0 else '1e'+str(i)) for i in range(-4,1)]
         panel(g,241*n,'Read '+s+'   /   carry on '+j,'Mass at the chosen speed',
               [(series,(teal,rust)[n])],ticks,[-18,-15,-12,-9,-6])
+    g.finish()
+
+    g = sheet('monitoring','Spectral edge and finite depth')
+    bounds = [([(log2(r[1]),log10(r[i])) for r in monitors],color)
+              for i,color in ((4,teal),(5,rust))]
+    panel(g,0,'Ideal digit   /   speed excess','Number of outcomes',
+          bounds,[(j,str(2**j)) for j in range(0,9,2)],[-9,-7,-5,-3,-1])
+    weight = [(r,log10(v)) for p,r,j,v in depths if p==31]
+    panel(g,241,'Prime 31   /   tail bound','Digits read',
+          [(weight,blue)],[(j,str(j)) for j in [1,3,5,7,9,12]],[-18,-14,-10,-6,-2,0])
     g.finish()

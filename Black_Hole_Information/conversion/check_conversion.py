@@ -85,6 +85,7 @@ def weights():
     hi = [log_step(2)[1]/(2*Z[0]), 1/(12*V), F[1]/Z[0]]
     for x,y,z in zip((p,h,f),lo,hi):
         assert x < y < z < x+Q('1e-8')
+    assert Z[0]>Q("0.96857")
     left,right = Q('0.23864593'),Q('0.23864594')
     assert left*(1-left)**2 < lo[1] < hi[1] < right*(1-right)**2
     # Only downward substitutions in positive products.
@@ -292,7 +293,9 @@ if __name__ == '__main__':
     actual = data(*weights())
     check_finite(actual)
     curves = contrasts(actual)
+    from monitoring import run
+    monitors,depths = run(save,log_step)
     if args.plot:
         from figures import draw
-        draw(curves)
+        draw(curves,monitors,depths)
     print('Passed. The limiting channel and the access assumptions are analytic inputs.')
