@@ -104,7 +104,7 @@ Use the same fresh triple on each step to control a transformation of the field 
 \text{quarter turn}&>1.47\times10^{-4}&0\\ \bottomrule
 \end{array}
 \]
-The quarter turn suppresses the local contrast uniformly ahead of every fixed speed greater than one. No instantaneous velocity measurement is used.
+The quarter turn suppresses contrast uniformly beyond $(1+\varepsilon)T$. On \slink{21}{pp.~21--24} the conserved logarithmic position difference drives a modular rotation with the same selection, without sampling individual arrows. A second modular law spares the faster signal.
 
 \boxx[alert]{\warn{Limits}The construction assumes a current representation, fresh records shared across space within a time step and access to the indicated arithmetic operations. The sign choice remains unexplained. The underlying limit of causal influence stays faster than one.}
 \pg{02}{Which exchange and which current?}{ARITHMETIC AND DYNAMICAL INPUTS}
@@ -508,4 +508,87 @@ Indeed the common divisor condition costs $1/(4\zeta(2))$ and the third divisibi
                  \mathcal S(5p_*/4)>1.9\times10^{-10}.
 \]
 The lower bound is small but independent of distance.
+\pg{21}{Let a conserved charge set the modular time}{A SINGLE RULE USING THE ARITHMETIC STATE}
+We now dispense with the menu of edges. Use just one fresh triple in state $\rho$ at each layer. On the record take the additive observable
+\[
+                      D_0=\log x_1-\log x_2 .
+\]
+It commutes with every joint mark, with $U$ and with the record state. The factor algebras of the first two arms determine the two coordinates. Let $E(dt)$ be its spectral measure.
+
+\subh{The law on the active control branch}
+Since $D_0$ and $B_-$ commute, $\rho(B_- E(dt))=\theta\,\nu(dt)$ for a probability law $\nu$. Only the configurations $000,111$ contribute. They have identical conditional distributions of $D_0$, since the exchange doubles both first coordinates. On $000$ the first coordinate has measure proportional to $\dd x_1/x_1$ and the second to $\dd x_2$ on $(1/3,1/2]$. Thus
+\[
+ t=u-v,\quad d=\log(3/2),\quad
+    u\sim\frac{\dd u}{d},\qquad v\sim\frac{e^v\dd v}{e^d-1},
+                     \quad 0<u,v<d                                   \tag{14}
+\]
+independently. In particular the support contains the entire interval $[-d,d]$.
+
+\subh{The antisymmetric part of modular evolution}
+In the actual state the first factor of $J_q$ acquires $q^{-\ii t}$, the second is tracial and the third acquires $q^{2\ii t}$. Therefore
+\[
+ \begin{aligned}
+ K(t)&=\frac{\sigma_t^\rho(G)-\sigma_{-t}^\rho(G)}{2\ii}\\
+     &=\sum_{q>1}\lambda_q\sin(t\log q)(J_q-J_q^*),\qquad
+             R(t)=\exp K(t) .
+ \end{aligned}\tag{15}
+\]
+This real skew-adjoint operator gives a real orthogonal map, continuous in norm. It uses no spectral projections of velocity. Its norm before exponentiation is at most $2\sum_q\lambda_q<0.0224$.
+
+\boxx{\tagline{Where a choice enters}The charge and the modular orbit are already available. Feeding the charge into the odd part of that orbit as in (15) is a proposed interaction law. Conservation does not specify this operation.}
+\pg{22}{Why the modular rule reaches every faster mode}{AN ORBIT PROOF WITHOUT SELECTING THE ORBIT}
+Write $\mathcal R(t)$ for the field action of $R(t)$. Replace (9) by the unitary
+\[
+           W=I\otimes B_+ +\int \mathcal R(t)\otimes B_- E(\dd t) .   \tag{16}
+\]
+The integral uses mutually orthogonal controls and is defined by the spectral theorem. The reduced action is identity with probability $1-\theta$ and otherwise $R(t)$ on the field directions with $t$ of law (14). On the record, $D_0$ commutes with the charges of p.~5 and $U$ does too, by (3) and the invariance of its defining position tests. On the field, $R(t)$ belongs to $\ar$. These symmetries are preserved separately.
+
+\subh{The only invariant definite velocity is on singletons}
+Suppose a subspace of a single list lies at a definite velocity and is invariant under all $R(t)$ in the support. Since $\|K(t)\|<\pi$, the principal logarithm gives invariance under every $K(t)$. On the list the series is finite. The functions $\sin(t\log q)$ for the distinct $q>1$ there are independent on every open interval, by the exponential Vandermonde identity. Hence the subspace is invariant under each $A_q=J_q-J_q^*$.
+
+On a nonsingleton list put $s=\min\mathcal R_z$, $b=\max\mathcal R_z$. The operator $A_{b/s}$ is the single skew exchange between the extreme sites. Its negative square projects onto their plane. If the subspace touches this plane, it contains a complex eigenline of the skew exchange there. But the compressed $G$ is $\lambda_{b/s}$ times the ordinary swap, which shares no eigenline with that skew exchange. This contradicts definite velocity.
+
+All vectors in the subspace therefore vanish at both extremes. For any other site $j$, the $s$ coordinate after applying $A_{j/s}$ is minus the $j$ coordinate. Invariance forces every coordinate to vanish. \hfill$\square$
+
+\boxx{\tagline{Conclusion}The space in p.~15 is again exactly $\iso$. Pages 16--19 apply unchanged. For every fixed spacing the limiting cell contrast is $\mathcal S(m)$ at one and vanishes uniformly beyond $(1+\varepsilon)T$.}
+\pg{23}{What does the modular record register?}{NONZERO RESPONSE AND ITS SCALE}
+The incoming charge $D_0$ has the same distribution after (16). Its value sets the rotation. The record of a disturbance lies in another observable, the original $Z_0$ on p.~14. Since $Z_0$ commutes with $D_0$, the same calculation now yields
+\[
+ \Delta\langle Z_0\rangle=\frac{\delta}{2}
+               \int\|(\mathcal R(t)-I)\Psi\|^2\,\nu(\dd t) .          \tag{17}
+\]
+Both exchanged cells have the same conditional law (14), so the cross terms use that very law. In fact on the one-particle space the common fixed subspace of the maps $R(t)$ is exactly the singleton part. The argument on p.~22 simplifies further. A vector annihilated by every $A_q$ vanishes first at the extremes and then everywhere else. This holds list by list, also for superpositions of velocities.
+
+\subh{An exact two-site calculation}
+On a pair of ratio $q$ the angle is $\phi_q(t)=\lambda_q\sin(t\log q)$. Write
+\[
+        b_q=\int(1-\cos\phi_q)\dd\nu,\qquad
+        p_q=\theta\int\sin^2\phi_q\,\dd\nu .
+\]
+For a normalized one-particle pulse on the faster line, (17) is $\delta b_q>0$. The probability for a transfer to the slower line in a single encounter is $p_q$.
+
+\subh{The coefficient of the fastest shift}
+Project onto the faster line at input and output. In a history of $n$ layers, the coefficient of translation by $n\tau_0(1+\lambda_q)$ is the product of the cosines at the applied turns. Any path using the slower speed on a flight has strictly smaller displacement. Hence the mean square of this particular coefficient is exactly
+\[
+                     (1-p_q)^n.                                      \tag{18}
+\]
+There are no intermediate measurements in this calculation.
+
+\boxx[alert]{\warn{What (18) measures}This is one coefficient in the translation operator. Other paths can overlap a fixed-width detector. Equation (18) is not the decay curve for (13), nor a universal time scale for the arithmetic model.}
+\pg{24}{Can the same conserved clock spare a faster signal?}{A CONTINUOUS COUNTEREXAMPLE}
+Even if we insist on the very same charge, modular flow, time support, real rotations, fresh state and current representation, a choice remains. Change only the skew generator in (15) to
+\[
+                 \widetilde K(t)=[G^2,[G^2,K(t)]] .                  \tag{19}
+\]
+It is real skew-adjoint, belongs to $\ar$ and obeys $\|\widetilde K(t)\|\le4\|G\|^4\|K(t)\|<\pi$. Thus (16) still defines an encounter preserving the same additive charges. It is analytic in $t$ on each finite orbit. It singles out no arithmetic ratio.
+
+\subh{It acts nontrivially}
+On every list with at least three sites $G^2$ has strictly positive off-diagonal entries. It fails to commute with the skew exchange of the extreme sites, as seen in the diagonal entries of the commutator. On matrices, the kernel of $[G^2,[G^2,\cdot]]$ is precisely the commutant of $G^2$, by diagonalizing $G^2$. Independence of the sine functions now implies $\widetilde K$ is nonzero for some open set of times.
+
+Such lists have positive mass. Take the three joint labels $1,2,3$ on a common domain by choosing the first two real coordinates small enough and all finite coordinates sufficiently divisible.
+
+\subh{It leaves every pair untouched}
+On any two-site list $G^2=\lambda_q^2 I$, so (19) vanishes identically. The faster line remains. To justify the original probability test in the presence of larger lists, observe that every compression of $\widetilde K(t)$ to a single velocity is zero. An invariant space of definite velocity for $\exp\widetilde K(t)$ is invariant for its logarithm, hence fixed pointwise by the exponential. Thus (11)--(13) apply with all the retained velocities deterministic.
+
+\boxx{\tagline{Counterexample}The limiting contrasts of (19) at one and at $1+\lambda_{3/2}$ are at least the two lower bounds on p.~1. Even a nontrivial interaction built from $G$ and its modular orbit need not touch all faster modes. The suppression in (15) depends on how those data enter the law.}
 \end{document}
