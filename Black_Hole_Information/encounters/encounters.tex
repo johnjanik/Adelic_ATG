@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can fresh arithmetic records select speed one?},
+pdfsubject={Local gates, repeated interactions and the velocity seen by position detectors},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}FRESH RECORDS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Repeated local encounters\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{171863a}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/171863adb8d8c67dbb24bd577a40be81b0968420/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\ddg}{\mathrm{d}\Gamma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can fresh arithmetic records select speed one?}{WHAT A DISTANT RECEIVER CAN TEST}
+A record meets a travelling field, interacts locally and is then set aside. Does repeating this process remove faster signals and leave a measurable signal at speed one? In the current geometry the answer depends on which observable the records acquire.
+
+\boxx{\tagline{Original exchange}At finite encounter density along finitely many moving paths, faster signals survive. A fixed, sufficiently high frequency suffices for any chosen occupied speed away from the paths. In a different limit, following a single ray and separating the contacts widely, repeated exchange eventually erases the tested bit even at speed one.}
+
+\subh{A finite-rate construction that does select one}
+Let two travelling arms pass their difference to fresh currents at regular intervals. This passive exchange acts only on the original active directions. It preserves the common translation energy of the system and records together. We prove that precisely the motions shared by both arms can survive in the accessible channels. For almost every ratio of the two rates allowed in the previous study, their only shared velocity is one.
+
+A fixed arithmetic position receiver then sees nonzero limiting contrast at one and vanishing contrast on faster rays. This conclusion uses a homogeneous layer of fresh currents. A single localized gate on three arithmetic cells implements a different operation.
+
+\subh{Why the question of selection remains}
+The comparison works without a measurement of velocity, a choice of individual spectral projections or a limit of infinitely frequent measurements. It still requires a rule specifying the compared currents. For identical propagation laws the same rule preserves faster signals. Other equally local choices can erase all signals.
+
+\boxx[alert]{\warn{Scope}These results concern information carried on one oriented null line, in units where the bare translation rate is one. They concern fixed input tests and local detection. They do not derive a physical photon speed or a cosmological evolution.}
+
+\pg{02}{What would count as success?}{EXPERIMENT AND INPUTS}
+Two preparations differ only by a local setting near the origin. Write $\Delta(T,R)$ for the difference between probabilities of the same position event measured at separation $R$ and elapsed time $T$. The input and output intervals have fixed length. Use the sign convention of the \bhi{conversion}{conversion study}, p.~6, so a contribution of speed $v$ is aligned at $R=vT$.
+
+\boxx{\tagline{Operational test}Retain a bit if $\liminf_{T\to\infty}|\Delta(T,T)|>0$. Suppress the faster rays if $\Delta(T,vT)\to0$ for each fixed $v>1$. We also test the stronger condition of vanishing contrast uniformly on $R\ge(1+\varepsilon)T$ for each $\varepsilon>0$.}
+
+These tests keep the receiver size fixed. A broad distribution with mean velocity one can fail the first test. Erasing contrast on all rays would also fail it. Suppression of contrast need not remove a speed from an operator's spectrum.
+
+\subh{Propagation between encounters}
+Use the arithmetic corner of \Fnd{modular}{19}, with compressed rational shifts $w_q$, source projections $P_q=w_q^*w_q$, trace $\tau$ and state $\psi$. In the cyclic representation $(\pi,\K,\xi)$ of $\psi\otimes\tau\otimes\psi$ write
+\[
+ G=\sum_{q\in\Q,\ q>1}\lambda_q(J_q+J_q^*),\quad
+ J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad
+ \lambda_q=\tau(P_q)^2\tau(P_{q^2}).
+\]
+An arm of rate coefficient $\alpha\in(0,1]$ has velocity $C_\alpha=I+\alpha\pi(G)$. Null momentum is $k>0$ with measure $\dd k/k$. On a time step $t$ a field mode acquires $e^{\ii kt C_\alpha}$. An original current uses the real direction $\xi$ in its own copy of $\K$.
+
+By the \bhi{continuous}{continuous study}, pp.~12--18, the active spectral law is atomic with dense support in an interval. The mass $w$ at one exceeds $0.95$ and is less than one. The upper endpoint $1+\alpha(c_*-1)$ is not an atom, with $1.02230<c_*<1.02238$. Denote the mass at $v$ by $w_\alpha(v)$.
+
+\pg{03}{What one fresh pair actually does}{THE REVERSIBLE ARITHMETIC GATE}
+Retain the tracial arm $B$. Supply fresh independent $A,C$ in state $\psi$ each time. Use the cells from the \bhi{conversion}{conversion study}, pp.~2--4. On $A,B$ take $P_2-P_3$ and its double as labels $0,1$. On $C$ take $P_4-P_9$ and its quadruple as $1,0$. All remaining positions are inactive.
+\[
+\begin{array}{c|ccc}
+ &0&1&\text{inactive}\\\hline
+ A&p&p/2&1-3p/2\\
+ B&h&h&1-2h\\
+ C&f/4&f&1-5f/4
+\end{array}
+\qquad
+\begin{array}{l}
+p\simeq0.20931026\\ h\simeq0.13833351\\ f\simeq0.02546146
+\end{array}
+\]
+The unitary $U$ exchanges $000$ and $111$ by the identification $J_2$ and fixes all other labels. Put $a=pf/4,\ b=pf/2,\ d=a+b$. For the two active occupations on $B$ write $E_i=\bket i\Br i$ and $V=\bket1\Br0$.
+
+\subh{Discard the auxiliary outcomes}
+With $D_i=I-E_i$ the exact state channel on the retained modes is
+\[
+ \begin{aligned}
+ \Phi(\rho)={}&(1-d)\rho
+       +a(D_0\rho D_0+V\rho V^*)\\
+       &+b(D_1\rho D_1+V^*\rho V).
+ \end{aligned}\tag{1}
+\]
+Indeed only the auxiliary pairs $00,11$ allow a transition. In each such branch a changed pair is orthogonal to an unchanged pair. All other branches leave the state alone. This also proves (1) in the presence of a reference.
+
+\boxx{\tagline{The bit}On a fresh $B$, compare one use of $U$ with no use. The state difference on the two retained modes is
+\[
+                 \delta(E_0-E_1),\qquad \delta=h(b-a)=phf/4 .
+\]
+Applying (1) another $n$ times to exactly those modes gives contrast $\delta(1-d)^n$ on $E_0$. The occupation sum survives but this bit disappears.}
+
+The amplitude cost per gate is $\log_2 5$ shared bits for three label sites, by the earlier cut ranks. The recurrence at one location gives no propagation law by itself.
+
+\pg{04}{From a local field to a position probability}{THE SAME DETECTOR THROUGHOUT}
+Use the two thermal oscillators on $B$ in the \bhi{conversion}{conversion study}, pp.~7--11. Each has number law $(1-z)z^n$ with $z$ the smaller positive solution of $z(1-z)^2=h$. Let $N=z/(1-z)$. Label zero is occupation $01$, label one is $10$. The observable is $E_0$ and the input difference is that on p.~3. Other number states remain in the experiment.
+
+\subh{One scalar that suffices for this test}
+Suppose the aligned detector sees amplitude $r$ from the prepared current, the same for each of its real directions, with remaining noise supplied by independent reference currents. Thus on either oscillator
+\[
+ b_{\rm out}=r b_{\rm in}+\sqrt{1-r^2}\,b_{\rm ref},\qquad
+        \kappa=r^2,\quad D=1+(1-\kappa)N .
+\]
+For occupation inputs zero and one, the first two rows of the transition matrix are
+\[
+ M(\kappa)=
+ \begin{pmatrix}
+  1/D&1/D-\kappa/D^2\\
+  (D-1)/D^2 &(D-1)/D^2+\kappa(2-D)/D^3
+ \end{pmatrix}.
+\]
+A thermal input of mean $u$ gives output mean $(1-\kappa)N+\kappa u$. Setting $u=0$ and differentiating the thermal probabilities there gives both columns.
+
+\boxx{\tagline{Readout law}The observed difference is
+\[
+          \Delta=\delta\det M(\kappa)
+             =\frac{\delta r^2}{[1+(1-r^2)N]^4}=:\mathcal S(r).       \tag{2}
+\]
+It is strictly positive for $r\ne0$. The determinant compares the probabilities of output $01$ for inputs $01$ and $10$.}
+
+For free motion on $R=vT$ we have $r=w_\alpha(v)$ in the limit. The one-particle shift on all other velocity components tends weakly to zero by the Riemann--Lebesgue lemma. The vacuum Gaussian law supplies the remaining noise. The amplitude is the spectral mass because both input and output use the same active direction.
+
+\end{document}
