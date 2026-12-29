@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-12 · The sharp swap threshold
+
+[Study](tolerance/bhi-12.pdf) · [Guide and reproduction](tolerance/README.md) · [Offline experiments](tolerance/tolerance.html) · [Swap ratios](tolerance/swaps.csv) · [Prime menus](tolerance/menus.csv) · [Memory budgets](tolerance/memory.csv)
+
+**Computation** · On the single calibrated pointer, $1/2$ is the sharp limiting ratio of mean transposition error to exchange energy for subcritical log rank and energy at least of order $1/q$. A fixed margin $\delta$ below it costs order $\delta\log q\,(\log\log q)^2$ shared amplitude bits in the independent-register model.
+
+**Computation** · A passive binary test with free domain flags achieves order $\epsilon^{-2}$ draws at fixed confidence using order $1/\epsilon$ address bits. A reversible controller with one charge bit and arbitrary neutral gates achieves linear visits with $O_\xi(n^{1/2+\xi})$ live neutral bits for every fixed $\xi>0$.
+
 ## BHI-11 · How much symmetry protects the price?
 
 [Study](covariance/bhi-11.pdf) · [Guide and reproduction](covariance/README.md) · [Offline experiments](covariance/covariance.html) · [Trace ratios](covariance/masks.csv) · [Prime cutoffs](covariance/cutoffs.csv) · [Search counts](covariance/orders.csv)

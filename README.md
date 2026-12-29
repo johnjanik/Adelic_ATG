@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-12 · The sharp swap threshold](Black_Hole_Information/tolerance/bhi-12.pdf) closes the symmetry gap at $1/2$, computes the sample cost of selecting among high-prime arrows and constructs a linear-visit controller with sublinear live memory.
+
+[Explore the threshold, prime menus and memory](Black_Hole_Information/tolerance/tolerance.html) · [Read the guide and reproduce the checks](Black_Hole_Information/tolerance/README.md)
+
 **Computation** · [BHI-11 · How much symmetry protects the price?](Black_Hole_Information/covariance/bhi-11.pdf) gives sharp error scales for approximate permutation covariance, proves a prime cutoff for arbitrarily long lists of rational arrows and establishes the 22-visit minimum at eight sites.
 
 [Explore symmetry, prime cutoffs and controller memory](Black_Hole_Information/covariance/covariance.html) · [Read the guide and reproduce the checks](Black_Hole_Information/covariance/README.md)

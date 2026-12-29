@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHI-12 · The sharp swap threshold</title>
+<style>
+:root{--ink:#142d42;--teal:#086d66;--rust:#9b431f;--rule:#c4d5d5;--muted:#456272;--pale:#edf5f3;--paper:#fcfbf7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:22px 28px 32px}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+header span,.tag{color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+header b{font-size:13px;color:var(--rust)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.018em}
+h1{font-size:clamp(29px,5vw,45px);line-height:1.13;margin:20px 0 18px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.18;margin:4px 0 14px}
+nav{border-bottom:1px solid var(--rule);display:flex;gap:16px;margin-bottom:23px}
+button{border:0;cursor:pointer;font:inherit;font-weight:650;color:var(--muted);padding:10px 4px;background:none;border-bottom:3px solid transparent}
+button:hover{color:var(--teal)}
+button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+select{display:block;color:var(--ink);width:100%;font:inherit;margin:5px 0 16px;border:1px solid var(--rule);background:white;padding:6px 4px}input,button{accent-color:var(--teal)}
+:focus-visible{outline:3px solid #bd6427;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(210px,27%) 1fr;gap:26px;align-items:start}
+form{margin:0;background:var(--pale);padding:18px 16px}
+label{display:block;font-weight:600;font-size:14px}
+label+label{margin-top:15px}
+output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;display:block;margin:10px 0 0;min-height:22px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+form p{font-size:14px;color:var(--muted);margin-top:18px}
+figure{margin:0;min-width:0;background:white;border:1px solid var(--rule);padding:8px 9px 10px}
+svg{display:block;width:100%;height:auto;font:14px system-ui;overflow:visible}
+figcaption{display:flex;flex-wrap:wrap;gap:6px 17px;color:var(--muted);font-size:13px;padding:0 4px}
+.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 14px}
+.measures div{border-top:2px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;padding-top:8px;font-weight:550;color:var(--muted);font-size:14px}
+.measures b{display:block;margin-top:4px;color:var(--ink);font:600 clamp(21px,3vw,30px)/1.15 Georgia,serif;font-variant-numeric:tabular-nums}
+p{overflow-wrap:anywhere;max-width:90ch;margin:9px 0}
+strong{font-size:.91em;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:3px}
+footer{color:var(--muted);font-size:13px;margin-top:20px;border-top:1px solid var(--rule);padding-top:10px}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:14px 14px 25px}nav{font-size:14px;gap:6px;font-size:13px;justify-content:space-between}nav button{padding:8px 0}
+.grid{grid-template-columns:1fr;gap:12px}form{padding:13px 14px}input[type=range]{margin-top:4px}label+label{margin-top:10px}
+form p{margin:10px 0 0}.measures{gap:8px}.measures div{font-size:12px}.measures b{font-size:clamp(14px,4.3vw,22px)}
+header span{font-size:10px}h1{margin:15px 0 13px}svg{font-size:18px}p{font-size:15px}}
+
+  .key{display:flex;gap:8px 18px;flex-wrap:wrap;margin:10px 0 0;color:var(--muted);font-size:14px}
+  .key i{display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:5px}
+  .measures{font-variant-numeric:tabular-nums}
+  .grid>div{min-width:0}
+  .table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td,th{font-size:15px;border-bottom:1px solid var(--rule);padding:.72em;text-align:right}
+  th{color:var(--teal);font-weight:600}
+  td:first-child,th:first-child{text-align:left}
+  .state{font-family:ui-monospace,monospace;font-weight:600}
+  .status{background:var(--pale);padding:8px 12px;margin:14px 0 0}
+  svg text{fill:var(--ink);font-variant-numeric:tabular-nums}
+  .dots{display:flex;gap:5px;justify-content:center;margin:12px}
+  .dots span{display:grid;place-items:center;width:33px;height:33px;background:var(--pale);border:1px solid var(--rule);font-family:monospace}
+  .dots span:nth-child(even){margin-right:10px}
+  .dots .one{background:var(--teal);color:white}
+  .dots .fixed{border-bottom:4px solid var(--rust)}
+  .trace{display:grid;grid-template-columns:100px 1fr;align-items:center}
+  .trace b{color:var(--teal);margin-left:12px}
+  #memoryView{padding:8px}
+  @media(max-width:740px){
+   .trace{grid-template-columns:50px 1fr}.dots span{width:27px;height:29px}.dots{gap:3px}
+   .dots span:nth-child(even){margin-right:5px}.trace b{margin-left:4px;font-size:13px}
+   .key{font-size:12px}td,th{font-size:13px;padding:.55em .27em}
+  }
+
+.figure-row{display:grid;gap:9px;margin:12px}
+.cell{display:inline-block;font:600 16px/1.4 monospace;padding:3px 9px;letter-spacing:.12em;border:1px solid #d3dfdf;background:var(--pale)}
+.cell:nth-child(even){color:var(--rust);background:#fcf3eb}
+.progressbar{background:#edf3f4;height:15px;position:relative;margin:6px 0 7px}
+.progressbar div{height:100%;background:var(--teal)}
+.small{font-size:13px}.digits{font-variant-numeric:tabular-nums}
+#visual{margin-bottom:6px}
+@media (max-width:740px){.cell{font-size:13px;padding:2px 4px}.measures b{font-size:15px}.figure-row{margin:4px}.table td{font-size:12px}.table th{font-size:12px}.measures div{min-width:0}.measures{gap:5px}nav button{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Adelic ATG &nbsp; / &nbsp; Black hole information</span><b>BHI-12</b></header>
+<h1>The sharp swap threshold</h1>
+<nav aria-label="Experiments">
+<button type="button" aria-pressed="true" data-mode="gap">Tolerance</button>
+<button type="button" aria-pressed="false" data-mode="band">Prime bands</button>
+<button type="button" aria-pressed="false" data-mode="replay">Row encoding</button>
+<button type="button" aria-pressed="false" data-mode="space">Live bits</button>
+</nav>
+<div class="grid">
+<form onsubmit="return false">
+<div id="gap">
+<label>Allowed ratio <output id="ratioVal" for="ratio"></output>
+<input type="range" id="ratio" min="0" max="60" step="1" value="35"></label>
+<label>Differential cap C <output id="capVal" for="cap"></output>
+<input type="range" id="cap" min="5" max="25" value="10"></label>
+<label>Scaled energy floor s <output id="signalVal" for="signal"></output>
+<input type="range" id="signal" min="5" max="30" value="10"></label>
+<p>The ratio is mean trace distance under a random transposition divided by exchange energy. The floor is on the lower limit of q times that energy.</p>
+</div>
+<div id="band" hidden>
+<label>Band depth j <output id="jVal" for="j"></output><input id="j" type="range" min="1" max="6" value="5"></label>
+<p>Choose the first prime dividing the sampled point in the band P &lt; p ≤ P², with P = 2ʲ(j + 1)². Count only sources within the common real strip.</p>
+</div>
+<div id="replay" hidden>
+<label>Balanced word index <output id="wordVal" for="word"></output><input id="word" type="range" min="0" max="12869" value="6410"></label>
+<label>Stage<select id="stage">
+<option value="0">Original rows</option>
+<option value="1" selected>Encode and split</option>
+<option value="2">Complement columns</option>
+<option value="3">Decode and clear</option>
+</select></label>
+<p>Two rows of eight sites are split into four-bit cells. Each column must have four ones before it can be complemented independently.</p>
+</div>
+<div id="space" hidden>
+<label>Data sites <output id="sizeVal" for="size"></output>
+<input type="range" id="size" min="0" max="5" value="2"></label>
+<label>Maximum split levels<select id="depth"><option>1</option><option selected>2</option><option>3</option></select></label>
+<p>The counts include the global weight, reusable scratch, and one active chain of row counts and quotients. Large sizes use budget formulas.</p>
+</div>
+</form>
+<div>
+<h2 id="heading"></h2>
+<figure><div id="visual"></div><figcaption id="caption"></figcaption></figure>
+<div class="measures" id="metrics" aria-live="polite"></div>
+<p id="note"></p>
+<p class="status" id="claim"></p>
+</div>
+</div>
+<footer>Adelic ATG &nbsp; / &nbsp; BHI-12 &emsp; <a href="bhi-12.pdf" id="pdf">Study</a> &nbsp;·&nbsp; <a href="README.md">Reproduction guide</a> &nbsp;·&nbsp; Works offline</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),val=id=>+$(id).value;
+const menus=[[1,8,11,14,4,0.424305335655,0.584957814851,0.248200721975,0.0531779831683,0.31451225636,0.467374910473,3.74165738677,3.07037024833],[2,36,37,199,8,0.489503174644,0.815555325792,0.399216921073,0.0220420358322,0.545840517233,0.906188037099,14.1067359797,2.85859242999],[3,128,131,1869,11,0.492347538955,0.896249870758,0.441266418156,0.00684160206686,0.60703179581,1.0170026114,43.2319326424,2.85032321464],[4,400,401,14605,14,0.496717208166,0.933599917285,0.463735144458,0.00232817934485,0.640845422337,1.08040315169,120.851148112,2.83775823558],[5,1152,1153,101763,17,0.497937936701,0.953888831448,0.474977436573,0.000827310348177,0.657208117057,1.10990713708,319.003134781,2.83427762289],[6,3136,3137,653971,20,0.499171317135,0.966122406778,0.482260594305,0.000307976540254,0.668048000393,1.129951206,808.684734615,2.83077391136]];
+const space=[[4096,1,6,696,1,319,696,1028,0.2509765625,305569792],[4096,2,3,462,2,410,462,885,0.216064453125,509280256],[4096,3,2,516,3,383,516,912,0.22265625,712990720],[262144,1,23,11454,1,5125,11454,16598,0.0633163452148,19556466688],[262144,2,6,7296,2,3339,7296,10654,0.040641784668,32593936384],[262144,3,3,9720,3,1971,9720,11710,0.0446701049805,45631406080],[16777216,1,87,193140,1,92451,193140,285616,0.0170240402222,1251613868032],[16777216,2,14,85652,2,41806,85652,127483,0.0075985789299,2086011928576],[16777216,3,6,77688,3,26083,77688,103796,0.00618672370911,2920409989120],[1073741824,1,325,3304600,1,1486233,3304600,4790864,0.00446183979511,80103287554048],[1073741824,2,32,1048640,2,562782,1048640,1611453,0.00150078255683,133504763428864],[1073741824,3,11,806762,3,302882,806762,1109675,0.00103346537799,186906239303680],[68719476736,1,1229,55919500,1,24199748,55919500,80119285,0.00116588904348,5126610403459072],[68719476736,2,71,13632284,2,6655835,13632284,20288156,0.000295231526252,8544304859447296],[68719476736,3,21,7420392,3,4103193,7420392,11523622,0.000167690770468,11961999315435520],[281474976710656,1,17909,15717010036,1,6415284529,15717010036,22132294614,0.0000786297058184,20998596212568360000],[281474976710656,2,356,2220956552,2,1044696278,2220956552,3265652879,0.0000116019296534,34997472704296124000],[281474976710656,3,66,979057200,3,471155893,979057200,1450213142,0.00000515219206676,48996349196023890000]];
+let mode="gap";
+function fmt(x){return typeof x==="string"?x:Number(x.toPrecision(7)).toString()}
+function render(title,graphic,key,values,note,claim,p){
+ $("heading").textContent=title;
+ $("visual").innerHTML=graphic;
+ $("caption").innerHTML=key;
+ $("metrics").innerHTML=values.map(([a,v])=>'<div>'+a+'<b>'+fmt(v)+'</b></div>').join("");
+ $("note").innerHTML="<strong>Computation</strong> · "+note;
+ $("claim").innerHTML="<strong>Computation</strong> · "+claim;
+ $("pdf").href="bhi-12.pdf#page="+p;
+ $("pdf").textContent="Study, page "+p;
+}
+function choose(n,k){if(k<0||k>n)return 0;let b=1;for(let i=1;i<=k;i++)b=b*(n-i+1)/i;return b}
+
+function svg(title,content,h=258){
+ return '<svg viewBox="0 0 560 '+h+'" role="img" aria-label="'+title+'">'+content+'</svg>'
+}
+function line(x1,y1,x2,y2,stroke="#d6e1e1"){
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'"/>'
+}
+function label(x,y,title,anchor="middle"){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+title+'</text>'
+}
+
+function marker(x,y,color="#086d66"){
+ return '<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+color+'" stroke="white" stroke-width="2"/>';
+}
+function showGap(){
+ const r=val('ratio')/100,C=val('cap')/10,s=val('signal')/10,m=Math.max(.5-r,0),price=s*m/(2*C*C);
+ $("ratioVal").textContent=r.toFixed(2);$("capVal").textContent=C.toFixed(1);$("signalVal").textContent=s.toFixed(1);
+ const yMax=s/(4*C*C);
+ const x=v=>82+755*v,y=v=>223-v*185/yMax;
+ let chart='<path d="M82 38 L'+x(.5)+' 223 H82 Z" fill="#ddf0ea"/>';
+ for(let v of [0,.25,.5,.75,1]){
+   chart+=line(82,y(v*yMax),535,y(v*yMax))+label(74,y(v*yMax)+5,Number((v*yMax).toPrecision(3)),"end");
+ }
+ for(let j=0;j<=6;j++)chart+=label(x(.1*j),248,(j/10).toFixed(1));
+ chart+='<polyline fill="none" stroke="#086d66" stroke-width="3.5" points="82,38 '+x(.5)+',223 535,223"/>';
+ chart+=label(82,21,"Lower bound on log R / Bq","start")+label(189,184,"Ruled out");
+ chart+='<path d="M'+x(.5)+' 26 V223" stroke="#9b431f" stroke-width="2" stroke-dasharray="6,5"/>'+label(x(.5)-7,46,"Threshold ½","end");
+ chart+=line(x(r),y(price),x(r),223,"#142d42")+marker(x(r),y(price),"#9b431f");
+ chart+=label(309,281,"Allowed asymptotic ratio");
+ render(m?"A fixed margin forces a growing price":"One mask reaches the threshold",svg("Asymptotic lower bound by error allowance",chart,295),
+ "Natural logarithms. Bq = log q × (log log q)². The line is a lower bound on the price coefficient.",
+ [["Margin below ½",m],["Log rank / Bq ≥",price],["Shared bits / Bq ≥",price/Math.LN2]],
+ "Under a single calibrated pointer and the indicated energy floor, the lower limit of log rank divided by Bq is at least s times the margin divided by 2C². Rank is measured before permutation averaging.",
+ "The threshold is sharp. A single sign mask attains limiting ratio ½ and costs one shared bit. The optimal price coefficient below ½ and the transition for shrinking margins remain open.",11);
+}
+function showBand(){
+ const j=val("j"),row=menus[j-1];
+ $("jVal").textContent=j;
+ let chart="";
+ for(let n=0;n<=5;n++)chart+=line(69,218-36*n,530,218-36*n)+label(59,223-36*n,10*n+"%","end");
+ for(let i=0;i<6;i++)chart+=label(72+91*i,245,i+1);
+ for(let [idx,color] of [[7,"#086d66"],[8,"#9b431f"]]){
+   chart+='<polyline fill="none" stroke="'+color+'" stroke-width="3.4" points="'+menus.map((a,i)=>(72+91*i)+','+(218-360*a[idx])).join(" ")+'"/>';
+   chart+=marker(72+91*(j-1),218-360*row[idx],color);
+ }
+ render("Select an available prime",svg("Hit probabilities by depth",chart),
+ '<div class="key"><span><i style="background:#086d66"></i>Any prime</span><span><i style="background:#9b431f"></i>First prime only</span><span>Horizontal axis · depth j</span></div>',
+ [["Union probability",row[7]],["One domain",row[8]],["Address bits",row[4]]],
+ "At P = "+row[1]+", the menu holds "+row[3].toLocaleString("en-US")+" names. The first denominator is "+row[2]+". First-hit selection has norm one. The column recording all hits has norm "+fmt(row[11])+".",
+ "This measures domain availability. A usable sample need not raise an alarm. The sample bound also requires the differential bias to fit the tolerance, with access to divisibility flags and one binary comparison per draw.",18);
+}
+function word(n,w,r){
+ let x="";for(let j=n-1;j>=0;j--){let z=choose(j,w);if(r>=z){r-=z;w--;x+="1"}else x+="0"}return x
+}
+function count(x){return x.split("1").length-1}
+function rank(x){
+ let r=0,w=count(x);for(let i=0;i<x.length;i++)if(x[i]==="1")r+=choose(x.length-i-1,w--);return r
+}
+function flip(x){return x.split("").map(c=>c==="1"?"0":"1").join("")}
+function showReplay(){
+ const index=val("word"),stage=val("stage"),original=word(16,8,index);
+ $("wordVal").textContent=index;
+ const rows=[original.slice(0,8),original.slice(8)],names=["Start with two rows","Store the quotient","Flip each balanced column","Recover the complement"];
+ let cursor=0;
+ let codes=rows.map(x=>{
+   let w=count(x),t=Math.floor(w/2)+(w%2&&cursor%2===0?1:0);
+   cursor+=w%2;
+   let a=choose(4,t),b=choose(4,w-t),i=rank(x);
+   return {target:t,y:word(4,t,i%a)+word(4,w-t,Math.floor(i/a)%b),L:Math.floor(i/(a*b)),a,b,w};
+ });
+ const actual=codes.map((c,i)=>{
+  if(stage===0)return rows[i];if(stage===1)return c.y;if(stage===2)return flip(c.y);
+  let v=flip(c.y),r=rank(flip(v.slice(0,4)))+c.a*(rank(flip(v.slice(4)))+c.b*c.L);
+  return flip(word(8,c.w,r))
+ });
+ function show(w){return '<span class="cell">'+w.slice(0,4)+'</span><span class="cell">'+w.slice(4)+'</span>'}
+ let table='<table class="table"><thead><tr><th>Input row</th><th>Current row</th><th>Label</th></tr></thead><tbody>';
+ let labels=codes.map(c=>stage===1||stage===2?c.L:0);
+ actual.forEach((x,i)=>table+='<tr><td class="state">'+rows[i]+'</td><td>'+show(x)+'</td><td>'+labels[i]+'</td></tr>');
+ table+='</tbody></table>';
+ let first=actual.map(x=>x.slice(0,4)).join(""),second=actual.map(x=>x.slice(4)).join("");
+ render(names[stage],table,"Each color tracks one column. The four-bit cells stay on their original sites.",
+ [["Column 1 ones",count(first)],["Column 2 ones",count(second)],["Live quotients",labels.join(" / ")]],
+ "The row ranks are "+rows.map(rank).join(" and ")+". Divide by the cell capacity products "+codes.map(c=>c.a*c.b).join(" and ")+". Each remainder specifies the encoded row. The quotient distinguishes inputs with the same encoding.",
+ "Only the middle stages require balanced columns. The final stage uses the saved quotient to undo the encoding on the complemented data, then clears the labels. This small demonstration uses 664 visits for every input.",21)
+}
+function showSpace(){
+ const size=val("size"),dep=val("depth"),rows=space.slice(size*3,size*3+3),r=rows[dep-1],n=r[0];
+ $("sizeVal").textContent="2^"+Math.log2(n);
+ let chart='<div class="figure-row">';
+ for(let row of rows){
+  let width=100*row[7]/Math.max(...rows.map(v=>v[7]));
+  chart+='<div><span class="digits">'+row[1]+(row[1]===1?" level":" levels")+' · '+row[7].toLocaleString("en-US")+' bits</span><div class="progressbar"><div style="width:'+width+'%;background:'+(row===r?'#086d66':'#9db9bb')+'"></div></div></div>'
+ }
+ chart+="</div>";
+ render("Reuse the same scratch register",chart,"Bars share a linear scale at the selected size. The highlighted level budget sets the counts below.",
+ [["Scratch bits",r[6].toLocaleString("en-US")],["Row records",r[5].toLocaleString("en-US")],["Bits per site",fmt(r[8])]],
+ "Fanout "+r[2]+" and a maximum row size of "+r[3].toLocaleString("en-US")+" sites give a budget of "+r[7].toLocaleString("en-US")+" bits including "+(Math.log2(n)+1)+" bits for the global weight.",
+ "For each fixed depth the visit bound is linear. More levels can reduce storage at the cost of extra sweeps. The model allows arbitrary neutral operations and charges every site visit.",23);
+}
+const draw={gap:showGap,band:showBand,replay:showReplay,space:showSpace};
+document.querySelectorAll("nav button").forEach(btn=>btn.onclick=()=>{
+ mode=btn.dataset.mode;
+ for(let name of Object.keys(draw))$(name).hidden=name!==mode;
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+ draw[mode]();
+});
+document.querySelector("form").addEventListener("input",()=>draw[mode]());
+$("word").value=rank("1111000011110000");
+showGap();
+</script>
+</body>
+</html>
