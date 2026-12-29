@@ -240,6 +240,144 @@ def detector(F,Fh,K,Kh,main,tv):
     save('field','amplitude error far_tail fraction_of_selected fraction_of_full',rows)
     return float(exact/Kh)
 
-if __name__=='__main__':
+
+
+def gates():
+    """Check a reversible experiment by partial traces on field x digit x label."""
+    I=np.eye(2)
+    X=I[::-1]
+    Y=np.array([[0,-1j],[1j,0]])
+    Z=np.diag([1.,-1.])
+    R=(1+1j)*(I-1j*X)/2
+    assert np.array_equal(R.conj().T@Z@R,Y)
+    B=np.kron(I,(I-X)/2)
+    bit=np.kron(Z,I)
+    phase=np.diag([1,1,-1,1])
+    state=np.diag([1.,2.])/3
+    probe=np.array([[.61,.17j],[-.17j,.39]])
+    turn=np.array([[.8,-.6],[.6,.8]])
+    def contact(b):
+        return np.kron(I,np.eye(4)-b)+np.kron(turn,b)
+    w=contact(B)
+    wp=contact(phase@B@phase)
+    base=np.kron(probe,np.kron(I/2,state))
+    def joint(A,w):
+        return (w@A@w.conj().T).reshape(2,4,2,4)
+    def reduce(A,S):
+        return np.einsum('aibj,ji->ab',A,S)
+    for pos in range(4):
+        assert np.allclose(joint(base,w)[:,pos,:,pos],joint(base,wp)[:,pos,:,pos])
+    for W in [w,wp]:
+        assert np.allclose(W.conj().T@W,np.eye(8))
+    def active(A):
+        return np.kron(probe,np.kron(I/2,A))
+    trial=reduce(joint(base,wp),np.eye(4))
+    rows=[]
+    for j in range(-8,9):
+        alpha=pi*j/8
+        A=cos(alpha)*X+sin(alpha)*Y
+        hdot=1j*(A@state-state@A)
+        normal=reduce(joint(active(hdot),w),np.eye(4))
+        blind=reduce(joint(active(hdot),wp),np.eye(4))
+        restored=reduce(joint(active(hdot),wp),bit)
+        assert np.max(abs(normal+(turn@probe@turn.T-probe)*sin(alpha)/3))<1.e-15
+        assert np.max(abs(blind))<1.e-15 and np.max(abs(restored-normal))<1.e-15
+        for s in [-.73,-.08,.08,.73]:
+            U=cos(s)*I+1j*sin(s)*A
+            v=U@state@U.conj().T
+            a=reduce(joint(active(v),w),np.eye(4))
+            b=reduce(joint(active(v),wp),np.eye(4))
+            ref=trial-(turn@probe@turn.T-probe)*sin(2*s)*sin(alpha)/6
+            assert np.max(abs(b-trial))<1.e-15
+            assert np.max(abs(a-ref))<1.e-15
+        rows.append([j,normal[0,0].real,blind[0,0].real,restored[0,0].real])
+    save('digit','angle_in_pi_over_8 normal blind restored',rows)
+    print('Two gates verified on 17 phases and 68 finite pulses.')
+
+
+def moments(order,N,lam,lam2,delta):
+    u,w=np.polynomial.legendre.leggauss(order)
+    d=log(1.5)
+    v=d*(1+u)/2
+    r=v[:,None]-v
+    W=w[:,None]*w*np.exp(v)*d/2
+    assert abs(W.sum()-1)<1.e-13
+    a=np.sin(d*r)
+    means=[]
+    for phi in (lam*a,16*lam**5*a**3):
+        f=exp(-(1+2*N)/8)*np.sin(np.sin(phi))
+        value=-2*delta*lam2*np.sum(W*f*np.sin(log(2)*r))
+        assert value<0
+        means.append(value)
+    return np.array(means)
+
+
+def compare_clocks():
+    lam,delta=arithmetic()
+    lam2=sum(weight(2,1))/(4*D)
+    low,high=seed(24,128),seed(48,256)
+    assert np.max(abs(low/high-1))<1.e-9
+    x=moments(16,low[5],lam,lam2,delta)
+    y=moments(32,high[5],lam,lam2,delta)
+    assert np.max(abs(x/y-1))<1.e-10
+    print(f'Signed slopes in (8) at g=1: {y[0]:.9g}, {y[1]:.9g}.')
+
+
+def finite():
+    """Check the two information formulas by finite-density diagonalization."""
+    rows=[]
+    node,weight1=np.polynomial.legendre.leggauss(36)
+    for n in range(2,7):
+        for labels in combinations(range(1,7),n):
+            prob=np.array(labels,dtype=float)/sum(labels)
+            h=np.diag(prob)
+            G=np.zeros((n,n))
+            sld=ent=0.
+            for i,j in combinations(range(n),2):
+                a,b=labels[j],labels[i]
+                a,b=a//gcd(a,b),b//gcd(a,b)
+                q=a/b
+                lam=sum(weight(a,b))/(4*D)
+                G[i,j]=G[j,i]=lam
+                sld+=4*lam**2*prob[i]*(q-1)**2/(q+1)
+                ent+=2*lam**2*prob[i]*(q-1)*log(q)
+            hdot=1j*(G@h-h@G)
+            L=2*hdot/(prob[:,None]+prob)
+            assert np.max(abs(L@h+h@L-2*hdot))<1.e-16
+            basis=np.linalg.eigh(L)[1]
+            pk=np.diag(basis.conj().T@h@basis).real
+            deriv=np.diag(basis.conj().T@hdot@basis).real
+            classical=np.sum(deriv**2/pk)
+            integ=0.
+            for u,wgt in zip((1+node)/2,weight1/2):
+                A=hdot/((1-u)*prob[:,None]+u*prob)
+                integ+=wgt*np.trace(hdot@A.conj().T).real
+            assert abs(classical/sld-1)<1.e-11
+            assert abs(integ/ent-1)<1.e-11
+            # Independent second derivative by double commutator.
+            second=-(G@(G@h-h@G)-(G@h-h@G)@G)
+            cost=-np.dot(np.log(prob),np.diag(second))
+            assert abs(cost/ent-1)<1.e-11
+            assert 0<sld<ent
+            rows.append(['-'.join(map(str,labels)),sld,ent,classical,integ,cost])
+    assert len(rows)==57
+    save('matrices','labels sld entropy measured integrated double_commutator',rows)
+    print('57 finite spectra passed the SLD, integral and commutator checks.')
+
+
+def main(plot):
+    gates()
+    compare_clocks()
+    finite()
     data,*cert=information()
-    detector(*cert)
+    bound=detector(*cert)
+    if plot:
+        from figures import draw
+        draw()
+    print('Finite tests and arithmetic enclosures passed.')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--plot',action='store_true')
+    main(parser.parse_args().plot)
