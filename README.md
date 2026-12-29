@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the eighteen gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/conserved/conserved.pdf) · [Reproduce the conserved current calculations](Black_Hole_Information/conserved/README.md)
+[Read the nineteen gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/local-response/local-response.pdf) · [Reproduce the local response calculations](Black_Hole_Information/local-response/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -32,7 +32,9 @@ The [local conversion study](Black_Hole_Information/conversion/conversion.pdf#pa
 
 The [fresh record study](Black_Hole_Information/encounters/encounters.pdf#page=5) shows that even repeated local encounters on finitely many paths leave some faster signals visible. A [different interaction](Black_Hole_Information/encounters/encounters.pdf#page=14) compares two currents with one fresh record shared across space at each step. Only their shared speeds remain visible at long range. Speed one can be the only such speed, even though the [outer limit of influence](Black_Hole_Information/encounters/encounters.pdf#page=23) remains faster. The arithmetic data leave the choice of interaction open.
 
-The [conservation study](Black_Hole_Information/conserved/conserved.pdf#page=9) constructs noncommuting fluctuations that travel at one and others that also have a faster component. A [conserved difference of logarithmic positions](Black_Hole_Information/conserved/conserved.pdf#page=21) can drive an interaction that preserves the unit-speed signal and makes every faster mode visible to fresh records. A [second interaction](Black_Hole_Information/conserved/conserved.pdf#page=24) conserves the same charges while sparing faster signals. Deriving the response law and its spatial implementation remains open.
+The [conservation study](Black_Hole_Information/conserved/conserved.pdf#page=9) constructs noncommuting fluctuations that travel at one and others that also have a faster component. A [conserved difference of logarithmic positions](Black_Hole_Information/conserved/conserved.pdf#page=21) can drive an interaction that preserves the unit-speed signal and makes every faster mode visible to fresh records. A [second interaction](Black_Hole_Information/conserved/conserved.pdf#page=24) conserves the same charges while sparing faster signals.
+
+The [local response study](Black_Hole_Information/local-response/local-response.pdf#page=3) finds a linear term by comparing two relative modular flows. With an independent arithmetic record in each interval, [two reversible interactions](Black_Hole_Information/local-response/local-response.pdf#page=16) give a signed response at first or fifth order in the same contact strength. In [one layer of shrinking cells](Black_Hole_Information/local-response/local-response.pdf#page=27), bounded total field energy on the vacuum makes even the joint records lose the distinction between fixed input states.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
