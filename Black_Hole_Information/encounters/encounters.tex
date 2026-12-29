@@ -309,4 +309,68 @@ Indeed for an irreducible aperiodic countable chain the probability of any fixed
 
 This argument needs no spectral gap, finite truncation or assertion of thermal equilibrium. It concerns a specific receiver and the order of limits on p.~8.
 
+\pg{11}{Do the rare fast components decay first?}{A SECOND SCALE IN THE ORIGINAL EXPERIMENT}
+Near the upper edge the mass $q$ of any single velocity becomes small. Both the emitted amplitude and the strength of the next encounter depend on that mass. To separate these effects divide the surviving signal by its unimpeded value.
+
+\boxx{\tagline{Small-mass law}In the long-flight model, as $q\downarrow0$ with $nq\to t<\infty$,
+\[
+       \frac{D_n(q)}{\mathcal S(q)}
+               \ \longrightarrow\ N e^{-\gamma_1 t}+(1-N)e^{-\gamma_2 t},       \tag{8}
+\]
+where
+\[
+  \gamma_i=2h\big[(1-z)d+(1/z-z)c_i\big],\qquad (c_1,c_2)=(b,a).
+\]
+Here $N\simeq0.313449$, $\gamma_1\simeq0.00375521$ and $\gamma_2\simeq0.00229857$.}
+
+\subh{Interpretation}
+The initial contrast is of order $q^2$. Yet a component with very small $q$ keeps almost its entire initial contrast through $o(1/q)$ contacts. The scaled count $nq$ for half the original contrast approaches $256.78$. A rare contribution can therefore be hard to see from the beginning and slow to erase once measured relative to itself.
+
+This gives a sharper warning about the order of limits. Fix a finite number of long flights. For sufficiently small occupied masses the response is positive. Consequently no fixed number of these contacts eliminates every occupied speed near the upper endpoint in this ray-by-ray experiment. On each fixed occupied ray (7) still holds.
+
+\subh{Proof plan}
+At small $q$ the interaction is a small rotation of the fresh pair toward the persistent pair, followed by the full-strength cell gate and the inverse rotation. Only single-quantum changes contribute to the first-order drift. It is enough to propagate the first moments of a signed input distribution. The next two pages bound the discarded terms without truncating the countable chain.
+
+\pg{12}{Compute the drift from the four cell operations}{A WEAK OVERLAP EXPANSION}
+Write $m=(m_1,m_2)$ for incoming occupations of the persistent modes. At $q=0$ the active oscillators $b$ in (5) are just the two fresh modes $e$. For a Kraus operator $M$ in (1), including the square root of its coefficient, its rotated form $M_q$ has first variation in $\sqrt q$ given, up to overall sign, by
+\[
+       \sum_i\big(d_i^*[e_i,M]-d_i[e_i^*,M]\big).
+\]
+This follows by differentiating the two-mode rotations at angle $\arcsin\sqrt q$. Thus the coefficients of $q$ in the probabilities for $m_i\mapsto m_i+1$ and $m_i\mapsto m_i-1$ are respectively
+\[
+ (m_i+1)r_i^+,\quad m_i r_i^-,\qquad
+ r_i^+=\sum_M\|[e_i,M]\|_\omega^2,\quad
+ r_i^-=\sum_M\|[e_i^*,M]\|_\omega^2 .
+\]
+Here $\omega$ is the fresh thermal law and $\|X\|_\omega^2=\omega(X^*X)$. No other change has a first-order probability. One may differentiate at each fixed joint total. The rotation generator there has norm at most a constant times one plus the total. Squared difference quotients, even weighted by an occupation change, are dominated by a polynomial in the total, integrable for a thermal pair.
+
+\subh{Evaluate the commutators}
+For a matrix unit $\bket l\Br s$ between the two selected vectors the squared norms are $h[l_i+z(s_i+1)]$ and $h[l_i+1+s_i/z]$. For example the annihilation terms have input columns $s$ and $s+\mathbf e_i$ of weights $h$ and $hz$. They are orthogonal.
+
+For incoming cell $s$ add the term from $I-\bket s\Br s$ and the transition to the opposite cell. The two contributions now give $h[1+2z(s_i+1)]$ and $h[3+2s_i/z]$. Weight $s=01$ by $a$ and $s=10$ by $b$. Consequently $r_i^--r_i^+=\gamma_i$, and for fixed $m$,
+\[
+       \E_m[m'_i-m_i]
+          =q\{r_i^+-\gamma_i m_i+o(1)\}.                             \tag{9}
+\]
+
+\pg{13}{Control the occupation tail before taking the limit}{COMPLETE THE SMALL-MASS PROOF}
+Set $|m|=m_1+m_2$. Uniformly in the input,
+\[
+               \E_m\sum_i(m'_i-m_i)^2\le Cq(1+|m|).                  \tag{10}
+\]
+Indeed the left side sums squared commutators with $d_i^*d_i$ applied to the input. Each $[d_i,M_q]=\sqrt q\,[b_i,M_q]$ is bounded by $C\sqrt q$, also for adjoints. Move $d_i^*$ past the commutator using the bounded second commutator, of order $q$. The remaining $d_i,d_i^*$ cost at most $\sqrt{1+|m|}$ on the input.
+
+Since changes are integers, (10) also bounds the expected absolute change up to a fixed factor. The conditional second moment of $1+|m'|$ is at most $(1+C'q)(1+|m|)^2$. Thus the remainder inside braces in (9) is bounded by $C''(1+|m|)$.
+
+\subh{Start and finish with the actual probability}
+The signed measure $\nu_q/q$ has mass zero, first moments $(-1,1)$ and uniformly bounded absolute second moment as $q\downarrow0$. To check the last assertion use the thermal output probabilities $p_j(u)=u^j/(1+u)^{j+1}$. For inputs zero and one these are $p_j((1-q)N)$ and $p_j((1-q)N)+q p'_j((1-q)N)$ by the derivative argument on p.~4. The derivatives have uniformly summable polynomial moments near $N$.
+
+Propagate this signed law for $nq$ bounded. The moment bound controls the tails uniformly, so the averaged remainder in (9) is $o(1)$ by truncation. The constant drift cancels by zero mass. Iterating the linear recurrence gives limiting first moments $(-e^{-\gamma_1t},e^{-\gamma_2t})$.
+
+Finally $F_q=F_0^{\rm ref}+q f_1+O(q^2(1+|m|)^2)$ with
+\[
+ f_1(m)=\frac{-N(m_1-N)+(1-N)(m_2-N)}{(1+N)^4}.
+\]
+Expand the generating functions on p.~9. Their coefficients are geometric powers with ratio $1-q/D$, with at most one extra linear factor times $q$. Taylor's bound gives the stated remainder. Substitute into (6) and use (2) to obtain (8). \hfill$\square$
+
 \end{document}
