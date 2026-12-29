@@ -1,0 +1,235 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic matter keep a signed modular signal?},
+pdfsubject={Independent calibration, a local cancellation and exact recovery from one entropy curvature},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MODULAR STATES\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}First-order distinguishability\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{2bcbcf3}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/2bcbcf38f98a9512cbe5578a2482dc33731e8afa/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\ddg}{\mathrm{d}\Gamma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\iso}{P_{\rm iso}}
+\newcommand{\ar}{\mathcal J}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\vct}[1]{\lvert #1\rangle}
+\newcommand{\diagop}{\mathop{\rm diag}}
+\newcommand{\state}{\varphi}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bprev}[1]{\bhi{conserved}{conservation study}, p.~#1}
+\newcommand{\al}{\mathcal J}
+\newcommand{\ML}{\mathcal L}
+\newcommand{\Loss}{\mathcal I}
+\newcommand{\MD}{\operatorname{MD}}
+\newcommand{\Ent}{D}
+\newcommand{\et}{\varepsilon}
+\newcommand{\st}{\mathsf S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\fine}{\mathsf F}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can arithmetic matter keep a signed modular signal?}{THE QUESTION AND THE ANSWER}
+A source perturbs the arithmetic state. Its strength is measured on separate reference trials. The local matter contact stays fixed while the source varies. After the arithmetic record is discarded, must the matter field still distinguish the sign or the orientation of the perturbation?
+
+\boxx{\tagline{Answer}The arithmetic data allow a signed signal. They also supply a single digit at two that cancels it. Two reversible local devices have identical joint field and position statistics on the reference preparation for every incoming field. Their first derivatives differ.}
+
+\subh{Three levels of preservation}
+\begin{tabularx}{\linewidth}{@{}p{.345\linewidth} X@{}}
+\toprule
+\textbf{What is kept} & \textbf{What follows in this model}\\
+\midrule
+The marked joint arrows & A state-preserving expectation recovers the whole perturbed experiment from these arrows.\\[3pt]
+The local field alone & A fixed interval contact detects opposite modular times at first order. A reversible position phase on one arm erases the derivative for every time.\\[3pt]
+The full relative entropy curvature & Equality for one specified perturbation forces exact recovery of the entire noncommutative algebra of joint arrows.\\
+\bottomrule
+\end{tabularx}
+
+\subh{Why the distinction matters}
+The \bhi{local-response}{local response study} varied the gain of a contact. Here a contact whose response starts at fifth order in that gain can still respond at first order to a change of state. These are independent experiments.
+
+Pages 2--5 specify the source. Pages 6--11 give the local test and its cancellation. Pages 12--18 prove an exact recovery criterion and discuss its stability. The final pages quantify what is at stake.
+
+\warn{Scope}This is a result about a specified arithmetic preparation and a class of local interactions. No identification of the field with physical matter, universal speed, or gravitational dynamics is assumed.
+
+\pg{02}{Perturb the source and hold the contact fixed}{THE ARITHMETIC STATE}
+Use the finite arithmetic corner of \Fnd{modular}{19}. In the window
+\[
+ \U=\{(x,y):0<x\le1,\ y\in L_{\lfloor1/x\rfloor}\widehat{\Z}\},
+ \qquad L_j=\lcm(1,\ldots,j),
+\]
+the trace $\tau$ uses $\dd x\dd y/V$ and the state $\psi$ uses $\dd x\dd y/(Zx)$ on the identity coefficient. Here $\dd y$ is probability Haar measure and $V,Z$ are the normalizing integrals. On the triple algebra $M$ use the faithful state $\rho=\psi\otimes\tau\otimes\psi$, with density $h=(V/Z)^2/(x_1x_3)$ relative to the product trace.
+
+\subh{What is calibrated}
+For rational $q>1$ let $w_q$ denote compressed dilation. Put
+\[
+ \begin{aligned}
+ J_q&=w_q\otimes w_q\otimes w_{1/q^2},\quad h_q=\tau(w_q^*w_q),
+ &\lambda_q&=h_q^2h_{q^2},\\
+ G&=\sum_{q>1}\lambda_q(J_q+J_q^*),
+ &\al&=W^*(J_q:q>1).
+ \end{aligned}
+\]
+The real coordinates give $hJ_q=qJ_qh$. The clock on three $\psi$ arms instead gives frequency zero. All joint arrows conserve this latter clock. Use the actual $\rho$ clock to define
+\[
+ G_t=\sigma_t^\rho(G),\qquad
+ h_{s,t}=e^{\ii sG_t}h e^{-\ii sG_t},\qquad \rho_{s,t}(A)=\tr(h_{s,t} A).
+                                                                    \tag{1}
+\]
+Here $\tr$ is the normalized product trace. The mark $J_q$ acquires phase $e^{\ii t\log q}$. The sums converge in norm since $\lambda_{a/b}\le V^{-3}a^{-4}$ for reduced $a>b$, by the \bhi{continuous}{continuous study}, pp.~12--14.
+
+\boxx{\tagline{Independent variables}The source amplitude is $s$, the modular sample time is $t$, and the contact gain is $g$. Only $s$ goes to zero in the distinguishability test. Neither the apparatus nor the retained observables may depend on the unknown $s$.}
+
+The preparation (1) is the inner perturbation used for relative modular comparison in the previous study. Allowing such a source is a model choice.
+
+\pg{03}{Which sign must a detector see?}{STATE DERIVATIVES AND RELATIVE MODULAR FLOW}
+Write $\rho_s=\rho_{s,0}$ and $\dot\rho_t=\partial_s\rho_{s,t}|_0$. The density derivative is $\ii[G_t,h]$ in trace norm. For two state curves meeting at $\rho$, call the difference of the derivatives $\Delta$. A fixed apparatus, including any decision to discard a record, is described by a normal unital completely positive map $\Phi$ from output observables to input observables.
+
+\boxx{\tagline{A nonzero first-order signal}The criterion is $\Delta\circ\Phi\ne0$. Indeed the optimal probability difference between the two outputs is
+\[
+        \tfrac12 |s|\,\|\Delta\circ\Phi\|+o(|s|).
+\]
+A fixed bounded effect witnesses any nonzero derivative. The factor $1/2$ uses the predual norm and zero total mass.}
+
+\subh{Two different questions}
+Comparing $s$ to $-s$ at time zero tests $2\dot\rho_0$. Comparing $t$ to $-t$ at the same $s$ tests $\dot\rho_t-\dot\rho_{-t}$. The second is directly tied to the antisymmetric modular evolution
+\[
+       K(t)=\frac{G_t-G_{-t}}{2\ii}.
+\]
+For $v_s=e^{\ii sG}$ the Connes cocycle $u_s(t)=[D\rho_s:D\rho]_t$ equals $v_s\sigma_t^\rho(v_s^*)$. This follows by multiplying the density powers. Hence
+\[
+ E_s(t)=u_s(-t)^*u_s(t)=e^{\ii sG_{-t}}e^{-\ii sG_t}
+                 =I+2sK(t)+O(s^2).
+\]
+The derivative of $E_s(t)hE_s(t)^*$ equals $[2K(t),h]$, the \emph{negative} of the density derivative difference for $t$ versus $-t$. Thus the same cancellation test applies to this relative comparison.
+
+\warn{Distinguish the measurements}A device given the comparison unitary as an external control has extra access. Here it receives a state. Quantitative information preservation is stronger than a nonzero derivative. We analyze that stronger question from p.~12.
+
+\pg{04}{An independent calibration from the original cells}{THE TWO TIMES TWO EQUALS FOUR EXCHANGE}
+Write $P_j=w_j^*w_j$, $E=P_2-P_3$, $F=P_4-P_9$. Use $E,2E$ as positions $0,1$ on each of the first two arms, and $4F,F$ in that order on the third. A dilated cell includes its finite coordinates. Let $P,Q$ select $000,111$ and put
+\[
+  V_2=J_2P,\quad V_2^*V_2=P,\quad V_2V_2^*=Q,\quad T=P+Q.
+\]
+The \bhi{conversion}{conversion study}, pp.~2--3, gives
+\[
+ \rho(P)=\delta,\quad \rho(Q)=2\delta,\quad
+ \delta=\frac14\frac{\log(3/2)}{2Z}\frac{1}{12V}
+            \frac1Z\sum_{j=4}^8\frac{\log(1+1/j)}{L_j}
+          \simeq 0.00018430672 .
+\]
+The factor two is the density ratio across the arrow. On this pair use
+\[
+      X=V_2+V_2^*,\qquad Y=\ii(V_2-V_2^*),\qquad Z_2=P-Q .
+\]
+
+\subh{Calibrate before the contact}
+With $\alpha=t\log 2$ the slopes for the full $G$ are
+\[
+ \boxed{ \dot\rho_t(X)=2\delta\lambda_2\sin\alpha,\qquad
+         \dot\rho_t(Y)=-2\delta\lambda_2\cos\alpha .}                 \tag{2}
+\]
+Only label two can close a path against $V_2^*$ and contribute to the identity coefficient. In basis $P,Q$ the local density is $\delta\diag(1,2)$ after integrating the common spectator coordinates. Its derivative on the pair is $\delta\lambda_2(\sin\alpha\,X-\cos\alpha\,Y)$. This proves both signs.
+
+\boxx{\tagline{A measurable ruler}On independent trials of the same source at $t=0$ read $-\rho_s(Y)/(2\delta\lambda_2)=s+O(s^2)$. At any fixed $t$, read $(\sin\alpha\, X-\cos\alpha\,Y)/(2\delta\lambda_2)$. The calibration uses no response coefficient of the matter apparatus.}
+
+One can read $Y$ using only a fixed analyzer and positions. On $T$ take $R=(1+\ii)(T-\ii X)/2$, extended by identity outside. Then $R^*Z_2 R=Y$. Its entries are Gaussian rational in the resolved matrix units.
+
+\pg{05}{How much calibration do bare positions allow?}{SIGN, MAGNITUDE AND A SECOND SOURCE}
+The analyzer on p.~4 uses a specified relative phase. Can a bare position determine the sign? For (1) every diagonal effect $A$ has $\dot\rho_t(A)=0$ because it commutes with $h$. In fact its law is independent of $t$ by modular invariance of $A$. It is even in $s$ since the arrows at $t=0$ are real and complex conjugation reverses $s$.
+
+\subh{A position that measures the magnitude}
+Let $H=\one_{\{x_1>1/2\}}$. Write $C_q$ for the source part of $J_q$ where $x_1\le1/2<qx_1$. Expansion to second order gives
+\[
+ \rho_{s,t}(H)-\rho(H)
+    =-s^2\sum_{q>1}\lambda_q^2(q-1)\rho(C_q)+O(s^4).                 \tag{3}
+\]
+Only a step and its reverse contribute. Each crossing moves the smaller source weight up and the larger target weight down at equal transition probability to this order. The sign is strict because $C_2$ includes $P$. Norm analyticity of the unitary and evenness justify the remainder.
+
+\subh{If the original probabilities must carry a signed ruler}
+One can test this stronger demand on another explicit source. Start the pulse with
+\[
+           h^{\rm in}_s=h\{I+s(P-Q/2)\},\qquad |s|<1,
+\]
+then apply the same $e^{\ii sG_t}$. This input is positive and normalized. On the resulting state,
+\[
+      \frac{\rho^{\rm new}_{s,t}(P)-\delta}{\delta}=s+O(s^2).
+\]
+There is an actual first-order probability change. The added diagonal derivative cancels on $P+Q$ even conditionally on the conserved difference of logarithms used below. It contributes nothing to (2).
+
+\boxx{\tagline{Why include this variation}The local cancellation on p.~8 holds even with this direct probability calibration. It also holds for the original inner perturbation. The extra diagonal change is optional and will be omitted in the exact recovery theorem.}
+
+\end{document}
