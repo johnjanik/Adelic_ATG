@@ -1,0 +1,240 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Do all arithmetic matter sectors share a maximum signal speed?},
+pdfsubject={Local probabilities, square dilations and the choice of matter sectors},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MATTER SECTORS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Matter and causal propagation\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{a5ea45d}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/a5ea45d4320c85d06659a1431b7c359c7bf19bb9/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\color{ink}
+
+\pg{01}{Do all arithmetic matter sectors share a maximum signal speed?}{A TEST WITH THE ORIGINAL DETECTORS}
+The continuous interaction study found two current pulses with a common front. It also showed how one preparation can lose the fastest part of a pulse. Neither calculation determines the fastest signal available to a whole matter sector.
+
+\boxx{\tagline{Local result}In the homogeneous model, every nontrivial original arithmetic position projection can send and receive at the same limiting speed. One fixed pair of opposite phase pulses suffices. This uses no access to a spectral filter, no change of receiver with distance and no measurement of the hidden channel labels.}
+
+\subh{The key experiment}
+At one location, apply either of two opposite phase rotations to the same position event. At another location, measure a translated copy of the event. Compare their probabilities. The difference is an exact vacuum commutator. The spectral weights of the arithmetic exchange then determine the response along every speed in the discrete velocity distribution.
+
+At long distances some signals can be arbitrarily small. A maximum inferred from exact support differs from a speed inferred at a fixed instrumental precision.
+
+\subh{What must be specified}
+An original arithmetic detector acts on a particular current direction in the local representation. A sector could also mean a collection of internal directions closed under every available arithmetic operation. Whether all such directions are addressable is a separate question. A laboratory limited to one family of measurements and a laboratory controlling all internal directions need not have the same sectors.
+
+The speed throughout this study is a distance on one selected null line divided by a chosen translation parameter. Identifying it with an invariant spacetime speed requires further physical input.
+
+\pg{02}{Which speed is being tested?}{EVENTS, SIGNALS AND SECTORS}
+Write $T(u)=e^{\ii uP}$ for spatial labelling on the selected chiral line. Let $\alpha_t$ be the trial evolution, with vacuum $\Om$ invariant. Both groups commute. With sender near zero and an initially identical receiver near $-R$, write
+\[
+ X(t,R)=\alpha_t\big(T(-R)XT(R)\big).
+\]
+A signal means a difference in the receiver probabilities for two localized, nonselective source operations. For an experiment $e$, let $t_e(R)$ be the infimum of the times $t\ge0$ giving a nonzero difference. Set it to infinity if there is no response.
+
+\boxx{\tagline{Sector speed}For specified source and receiver operations in a sector $\mathcal L$, use
+\[
+ v(\mathcal L)=\sup_{e\in\mathcal L}
+                   \limsup_{R\to\infty}\frac R{t_e(R)}.
+\]
+The apparatus and its initial support stay fixed as $R$ varies. The measurements probe ideal support. Replacing nonzero by a contrast above $\eta>0$ tests a different quantity.}
+
+\subh{Three meanings of access}
+\tagline{A local apparatus}Allow position projections and their phase rotations on any one of the original arms. Translate copies of the apparatus by the same $T$. These are the devices of the detector and propagation studies.
+
+\tagline{Internal directions}In a current model, one may also allow a source to choose real vectors in the space of current species. An arithmetic algebra can act on this space. A sector for that algebra is a closed nonzero subspace invariant under its operators and their adjoints. We use subspaces compatible with the real structure. Their projections commute with the controls.
+
+\tagline{Physical matter}A superselection sector of a relativistic observable net would require a representation, a localization criterion and dynamics. No classification of such representations is assumed. Our two tests above are operational and algebraic, respectively.
+
+All upper speed bounds below follow from commutation at disjoint intervals. All lower bounds require a signal. A spectral norm alone need not be observable by the chosen apparatus.
+
+\pg{03}{The arithmetic input and the proposed clock}{WHAT IS IMPORTED FROM THE PREVIOUS STUDY}
+Write $\Gamma=\Q_{>0}^{\times}$, $L_j=\lcm(1,\ldots,j)$ and
+\[
+ \U=\{(x,y):0<x\le1,\ y\in L_{\lfloor1/x\rfloor}\shl\}.
+\]
+Normalize $\dd x\dd y$ by $V$ and $\dd x\dd y/x$ by $Z$, with $\dd y$ probability Haar on $\shl$. The identity coefficient in the crossed product gives the trace $\tau$ and state $\psi$ respectively. Write $\F$ for the finite factor of \Fnd{modular}{19}. In it $w_q$ multiplies both coordinates by $q$ wherever the two endpoints lie in $\U$. Let $P_q=w_q^*w_q$ and $h_q=\tau(P_q)$.
+
+On three arms take $\rho=\psi\otimes\tau\otimes\psi$ and
+\[
+ J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad
+ \lambda_q=h_q^2h_{q^2},\qquad
+ G=\sum_{q>1}\lambda_q(J_q+J_q^*).                                   \tag{1}
+\]
+All weights are strictly positive. For reduced $q=a/b>1$ the bound $\lambda_q\le V^{-3}a^{-4}$ gives absolute convergence.
+
+\subh{The two uses of the arithmetic data}
+The local apparatus is a state-preserving realization of the three arms on independent real current directions. For each such direction use a separate copy of the cyclic representation $(\K,\pi,\xi)$ of the arithmetic product in $\rho$. The apparatus uses just the direction $\xi$ in that copy. Call these directions active.
+
+On each copy use the same real velocity operator and the corresponding bosonic Hamiltonian
+\[
+       C=I+\pi(G), \qquad H=\dd\Gamma(pC),\qquad p>0 .                  \tag{2}
+\]
+Here $p$ denotes null momentum. Complex conjugation of the arrow coefficients fixes $\xi$ and commutes with $C$. In a component of speed $c$ the evolution translates by $ct$. The local realization of (1) and the action of $\pi(G)$ on current directions are different operations.
+
+\boxx[alert]{\warn{Scope}Equation (2) is a choice of propagation law within the modular geometry. Neither the identification of current directions nor that choice has been deduced from the arithmetic comparison principle.}
+
+\pg{04}{Why individual speeds matter}{AN ATOMIC LAW AND A COMMON UPPER BOUND}
+The \bhi{continuous}{continuous interaction study}, pp.~9--15, proves the following facts used here. The velocity law of the active direction is
+\[
+ \nu(B)=\ip{\xi,\one_B(C)\xi}
+       =\sum_{i:c_i\in B}p_i,\qquad
+ c_*=\max\sigma(C)=1+2\sum_{q>1}\lambda_q\in(1.02230,1.02238).
+\]
+The $p_i>0$ are the masses at distinct speeds. Their support is dense in a compact interval and neither endpoint is an atom. In particular there are $c_i\uparrow c_*$ with $p_i\to0$.
+
+\subh{Reason for the two spectral descriptions}
+The joint orbit of a typical triple in $\U^3$ under $(q,q,q^{-2})$ is finite. A denominator divides both first finite records. The probability of simultaneous divisibility is summable over the large primes. The real coordinates then bound the numerator. The diagonal state averages the spectral measures at the starting sites of these finite matrices.
+
+On the other hand, every prescribed finite box of prime exponents can be realized on positive measure. The coordinates can be chosen small enough and sufficiently divisible. Larger boxes approximate characters of $\Gamma$. The constant character gives the upper endpoint. No finite orbit attains it, because each finite row omits positive terms. Faithfulness of $\rho$ implies that the spectral projections at all the atoms sum to the identity in (2).
+
+\subh{Locality and modular realization}
+Let $M_0$ be the right half-line and $V_s=\Delta_{M_0,\Om}^{-\ii s/(2\pi)}$. Write $U(t)=e^{\ii tH}$. Positivity gives $U(d)M_0U(d)^*\subseteq M_0$ for $d>0$. Dilation covariance gives
+\[
+ V_s\big(U(d)V_sU(d)^*\big)^*=U((e^s-1)d).
+\]
+The new cut supplies this comparison. In the speed basis every current moves by at most $c_*t$ for $t\ge0$. An interval of length $L$ and its receiver therefore give no signal before $(R-L)/c_*$. This bounds the entire apparatus, including arbitrary bounded local operations in it.
+
+\pg{05}{Send and read the same position event}{AN EXACT PROBABILITY DIFFERENCE}
+Let $X$ be any nonscalar projection localized on the active currents in $(0,L)$. For example take the original $P_2$ on either of the first arms or $P_4$ on the third. These are source projections from the factors of $J_2$ or their adjoints. At integer $m$, $P_m$ tests $x\le1/m$.
+
+Apply $U_\pm=e^{\pm\ii\theta X}$ at the source and read the same event $Y=X(t,R)$ at the receiver. The vacuum probabilities have difference
+\[
+ \begin{aligned}
+ D(t,R)&=\ip{\Om,(U_+^*YU_+-U_-^*YU_-)\Om}\\
+       &=2\ii\sin\theta\,\ip{\Om,[Y,X]\Om}\\
+       &=4\sin\theta\,\Im\ip{X\Om,U(t)T(-R)X\Om}.
+ \end{aligned}\tag{3}
+\]
+The convention is linear in the second variable. Expand $U_\pm=1+(e^{\pm\ii\theta}-1)X$. The quadratic terms cancel. Both trials are unitary and use no postselection.
+
+\boxx{\tagline{Theorem}Take $\theta=\pi/2$ and fix $X$ once. The first possible response satisfies
+\[
+                  \lim_{R\to\infty}R/t_X(R)=c_* .                   \tag{4}
+\]
+Thus every original local apparatus admitting any such test has the same maximum speed under (2), including the arm with only square shifts.}
+
+\subh{What makes this test stronger?}
+A calculation with an arbitrary current receiver does not establish detectability by arithmetic probabilities. Here the same sharp arithmetic operation is repeated at two locations. The proof uses its nonzero vacuum fluctuation, without needing its mode expansion in closed form.
+
+This compares the fastest signals in separate arms. Passing a message between two different arms or using one fixed target as a receiver for all arms requires a coupling between their records. Equation (4) alone makes no such assertion.
+
+\pg{06}{What survives on a moving ray?}{THE ONE-PARTICLE LIMIT AND ITS TENSOR POWERS}
+Let $Q_c=\one_{\{c\}}(C)$, with $p_c=\ip{\xi,Q_c\xi}$. Along $R=ct-a$ with fixed $a$, the one-particle operator on each copy has weak limit
+\[
+                e^{\ii tp(C-c)}e^{\ii ap}
+            \ \longrightarrow\ e^{\ii ap}Q_c .                       \tag{5}
+\]
+On an eigenspace of speed $c'\ne c$ the matrix element tends to zero by the Riemann--Lebesgue lemma. Products of the two momentum wave functions are integrable against $\dd p/p$ by Cauchy--Schwarz. Approximate by finite sums of speed components to prove (5).
+
+In the active directions the compression of $Q_c$ is $p_c I$. On $n$ particles, matrix elements on simple tensors multiply, and the operators are contractions. Density and symmetrization give the weak limit on every particle space. A uniform tail estimate by the norms of the vectors then gives the full Fock matrix element.
+
+\subh{A positive measure independent of the velocity}
+Let $v_n$ be the $n$-particle component of $X\Om$. For $n\ge1$ let $\mu_n$ be its unnormalized spectral measure for total momentum $P$. It is supported in $(0,\infty)$ in the measure sense, since every particle has positive momentum. Thus
+\[
+ \lim_{t\to\infty}D(t,ct-a)
+       =4\sin\theta\sum_{n\ge1}p_c^n b_n(a),\qquad
+ b_n(a)=\int_{(0,\infty)}\sin(au)\dd\mu_n(u).                        \tag{6}
+\]
+The vacuum term is real. The series converges absolutely because
+\[
+          \sum_{n\ge1}\|\mu_n\|=\omega(X)(1-\omega(X))\le1/4.
+\]
+This gives an immediate bound $|\lim D|\le p_c$ for (3) at every speed. The weights refer to velocities of individual current directions. No finite-particle truncation is needed.
+
+\pg{07}{The first possible signal reaches the edge}{PROOF AND SENSITIVITY}
+The vacuum is separating for the initial interval. Hence $X\Om$ is not proportional to $\Om$. There is a least $n_0\ge1$ with $v_{n_0}\ne0$. Choose one $a>0$ with $b_{n_0}(a)>0$. Such a choice exists since
+\[
+       \int_0^\infty e^{-a} b_{n_0}(a)\dd a
+                 =\int\frac{u}{1+u^2}\dd\mu_{n_0}(u)>0 .
+\]
+The coefficient of $p_c^{n_0}$ in (6) is therefore nonzero. The remaining sum before the factor $4\sin\theta$ is at most $p_c^{n_0+1}/4$ in absolute value.
+
+For every sufficiently small nonzero atom weight, the response at $t=(R+a)/c$ consequently tends to a nonzero value as $R\to\infty$. Fix one such atom. For every large enough $R$,
+\[
+             \frac{R-L}{c_*}\le t_X(R)\le \frac{R+a}{c}.
+\]
+Take limits first in distance, then along atoms approaching $c_*$. This proves (4) for the same source and receiver at every distance. \hfill$\square$
+
+\subh{A quantitative limit on finite sensitivity}
+For a fixed $\eta>0$ let $t_{X,\eta}$ require $|D|>\eta$. Then
+\[
+ \limsup_{R\to\infty}\frac R{t_{X,\eta}(R)}
+            \le\max\big(\{c_i:p_i\ge\eta\}\cup\{0\}\big)<c_* .        \tag{7}
+\]
+Indeed take any sequence of detections with limiting speed $c>0$. Locality forces $t\to\infty$. Pass to a subsequence where $ct-R$ converges or tends to infinity in absolute value. In the latter case every speed translates off to infinity, so the weak limit on positive particle spaces is zero. In the former, (6) requires $p_c\ge\eta$. Approximate first times by actual detections.
+
+\boxx{\tagline{Example}More than $95\%$ of $\nu$ is at one. At five percent contrast the asymptotic speed in (7) is at most one. The bound makes no promise that the specified projection reaches this threshold.}
+
+\pg{08}{Does finite preparation energy change the result?}{A LOCAL SMOOTHING ARGUMENT}
+Sharp arithmetic gates need not have finite translation energy. If averaging over an arbitrarily small interval of the common translation is allowed, replace $X$ by
+\[
+ A=\int g(u)\,T(u)XT(-u)\dd u ,
+\]
+with $g$ a smooth compactly supported probability density. Take it sufficiently narrow that $A\Om$ still has nonzero variance, by strong convergence. The slightly enlarged interval contains the effect $0\le A\le1$. Since $\|[P,A]\|\le\|g'\|_1$, the vectors $e^{\pm\ii\theta A}\Om$ have finite energy for $P$, hence also for $H\le c_*P$.
+
+\subh{A fixed angle for all the required speeds}
+Use the two phase rotations of $A$ and read $A(t,R)$. The derivative at $\theta=0$ of the probability difference is (3) with $X$ replaced by $A$ and $\sin\theta$ by one. Equations (5)--(6) and the first part of p.~7 give a nonzero limiting derivative on a sequence of rays tending to the edge, all with the same offset $a$.
+
+To pass to a fixed pulse, the operators $A(t,ct-a)$ themselves have a weak operator limit. Test on coherent vectors $W(f)\Om$ with finitely many speeds and smooth compact smears. Bring the displacement back to the initial interval. All nonresonant components eventually commute with $A$ by locality. They commute with the resonant component by orthogonality of speeds. They therefore cancel, leaving only the fixed resonant displacement.
+
+These diagonal expectations determine every bounded operator. Indeed the test vectors are dense among coherent vectors, and expansion of the exponential vectors in finitely many complex parameters recovers every matrix element on symmetric tensors. Real compact smears are dense in the one-particle space as a real space when all intervals are allowed. Boundedness now gives the weak limit.
+
+\boxx{\tagline{Conclusion}At each chosen speed the limiting difference is real analytic in $\theta$, with nonzero derivative at zero. Avoid the countable union of its discrete zero sets. One arbitrarily small fixed angle then gives (4) with finite preparation energy. This argument supplies existence, with no uniform lower bound on contrast or price for implementing the smearing.}
+
+\end{document}
