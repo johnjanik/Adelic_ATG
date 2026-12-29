@@ -1,0 +1,181 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic matter use another sector to send a signal?},
+pdfsubject={Reversible arithmetic gates, propagation on a null line and the meaning of speed},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}LOCAL CONVERSION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Local signal conversion\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{a52c434}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/a52c434f4bdba86cd1b22ef703646e59c512ef86/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can arithmetic matter use another sector to send a signal?}{A LOCAL EXPERIMENT WITH THREE RECORDS}
+A laboratory prepares a bit on one matter arm. A second laboratory reads one position event on that same arm. Suppose the arm between them is too slow to carry the message in time. Can a local arithmetic interaction at each end open a faster route?
+
+\boxx{\tagline{Result}Yes, in the placed current model with control of a finite part of the marked exchange. A single reversible permutation suffices at preparation, transmission and reception. On each occupied velocity ray the limiting probability difference is strictly positive in magnitude, including rays faster than the arm used to send and read.}
+
+\subh{What the receiver will see}
+If the arms have different maximum speeds, this protocol gives every arm the fastest common \emph{supremum} in the model. The apparatus and its shared tensor price are fixed as distance grows. The probability difference can be very small. At the upper endpoint itself it goes to zero. There is no distance-independent positive sensitivity reaching that endpoint.
+
+\subh{What is intrinsic?}
+The arithmetic records supply the finite matrix units and an exact price for the gate. The homogeneous evolution, the local placement and experimental access to individual marked controls are specified in this construction. The comparison principle alone does not impose this laboratory. Exact internal sectors preserved by all the allowed operators give a separate obstruction to conversion.
+
+\boxx[alert]{\warn{Early universe}The fastest signal, the center of a distribution of signals and the expansion rate of space have different definitions. We test a possible role for increasing entanglement by comparing two histories with the same arithmetic velocity distribution.}
+
+{\small\color{teal}
+The gate and its price, pp.~2--5\qquad The local experiment, pp.~6--11\\
+Limits and sensitivity, pp.~12--14\qquad Quantitative checks, pp.~15--16\\
+Access and interpretation, pp.~17--22}
+
+\pg{02}{Two marked ratios suffice for the cells}{ARITHMETIC INPUT}
+Use the window of \Fnd{modular}{19}. With $L_j=\lcm(1,\ldots,j)$ it is
+\[
+ \U=\{(x,y):0<x\le1,\ y\in L_{\lfloor1/x\rfloor}\shl\}.
+\]
+The normalized trace $\tau$ and state $\psi$ integrate the identity coefficient against $\dd x\dd y/V$ and $\dd x\dd y/(Zx)$, respectively. The constants $V,Z$ are the corresponding volumes and $\dd y$ is probability Haar on $\shl$. Write $w_q$ for simultaneous multiplication by $q$ compressed to the window and $P_q=w_q^*w_q$. For integer $m$, $P_m$ tests $x\le1/m$ up to null sets. Indeed multiplying an allowed point by $m$ relaxes the finite divisibility conditions whenever $mx\le1$.
+
+\subh{Keep the original three arms}
+Use $A,B,C$ at $\psi,\tau,\psi$ in this order. The marked joint step is
+\[
+                 J_q=w_q\otimes w_q\otimes w_{1/q^2}.
+\]
+On $A,B$ take the low cell $E=P_2-P_3$ and high cell $2E$. On $C$ take the low cell $F=P_4-P_9$ and high cell $4F$. Here dilation of a cell means its image including the finite coordinate. Low and high are disjoint on each arm. In particular $4F$ has $x>4/9$.
+
+\boxx{\tagline{Control list}The first two cells use initial projections of the first two factors of $J_2,J_3$. The third uses final projections on their third factors. On each arm the high projection is obtained by conjugating the low projection by the indicated forward arrow. This is a finite construction with the individually marked factors.}
+
+The \bhi{matter}{earlier matter contact}, p.~3, used only the first shell of $F$. Widening that cell through shell eight avoids needing the threshold at $1/5$ on an arm that supplies only square arrows. We retain the same resonance $2\cdot 2=4$.
+
+\pg{03}{One exchange with unequal populations}{THE LOCAL GATE}
+Call the two cell labels $0,1$ on each arm. On $C$ reverse their order, so that $J_2$ carries $000$ to $111$. All other positions on an arm have label $*$. Write $m_{jb}$ for the probability of label $b$ on arm $j$.
+\[
+\begin{array}{c|cc|l}
+ j & m_{j0} & m_{j1} & \text{low-cell probability}\\ \hline
+ A & p & p/2 & p=\log(3/2)/(2Z)\\
+ B & h & h   & h=1/(12V)\\
+ C & f/4 & f & f=Z^{-1}\sum_{n=4}^8\log(1+1/n)/L_n
+\end{array}
+\]
+The product formula preserves trace volume, and the density $1/x$ gives the factors $1/2$ and $1/4$. Numerically $(p,h,f)$ is approximately $(0.209310,0.138334,0.0254615)$.
+
+\subh{A reversible permutation}
+Write $P_{jb}$ for the projections, $\Pi_b=\bigotimes_j P_{jb}$ and $V_2=J_2\Pi_0$. Then $V_2^*V_2=\Pi_0$, $V_2 V_2^*=\Pi_1$ and
+\[
+            U=I-\Pi_0-\Pi_1+V_2+V_2^*,\qquad U^*=U,\quad U^2=I.       \tag{1}
+\]
+Thus $U$ interchanges the two cells with their original arrow identifications and fixes everything else. No infinite time average enters (1) if the marks are available separately.
+
+\boxx{\tagline{Preparation resource}The two initial weights are $\delta$ and $2\delta$, where
+\[
+             \delta=phf/4\simeq 0.000184307.
+\]
+The simultaneous marked modular clock fixes $U$. The actual product state does not. Its middle leg is tracial. One use of $U$ on a reference triple increases every label-zero marginal by $\delta$ and decreases every label-one marginal by $\delta$.}
+
+For example, relative to the original full product state the exchanged state has relative entropy $\delta\log 2$. Only two weights are interchanged and the conditional densities agree after transport.
+
+\pg{04}{A bit that enters and leaves on the same arm}{A FIXED EXPERIMENT AT TWO LOCATIONS}
+Choose $s\in\{A,B,C\}$ to be the laboratory's input and output arm. Let $r,k$ be the other two. The only setting that changes between trials is the first step.
+
+\subh{At the sender}
+\tagline{1. Prepare}Bring two independent local reference records of types $r,k$ alongside $s$. To send zero leave the three untouched. To send one apply (1). Set the two local records aside without reading them. No outcome is selected. The other two transmitting arms are untouched so far.
+
+\tagline{2. Convert}On the three transmitting arms apply (1) in both trials. Between the two laboratories each arm evolves independently. There is no active relay along the path.
+
+\subh{At the receiver}
+\tagline{3. Convert back}Apply (1) to the arriving arms and read just the cell $P_{s b_s}$, where $b_A=0,\ b_B=1,\ b_C=1$. This is a binary position measurement including all trials in the denominator. It is chosen once. These labels give simple uniform signs in the estimates.
+
+\subh{What enters the path?}
+For the finite cells let $e_{jb}$ be the unit population at label $b$, and $m_j$ the reference law including the remainder. Use $\Delta$ for trial one minus trial zero. Immediately after step 2 the population difference is exactly
+\[
+ \frac{\Delta_{\rm out}}{\delta}=
+ (e_{s0}-e_{s1})\otimes m_r\otimes m_k
+                     +d_s(e_{111}-e_{000}),                          \tag{2}
+\]
+with the factors in arm order and
+\[
+ a_s=m_{r0}m_{k0},\quad b'_s=m_{r1}m_{k1},\quad d_s=a_s+b'_s .
+\]
+Indeed swapping the two affected entries interchanges $a_s$ and $-b'_s$ in the first term. In particular either other arm acquires a population change of magnitude $\delta d_s$.
+
+\boxx{\tagline{Independence check}If the input arm is disconnected from the travelling pair after step 2, the pair still has the difference $\delta d_s(e_{11}-e_{00})$. No bit setting has been applied directly to either of them.}
+
+\pg{05}{What is the ATG cost?}{A RATIONAL AMPLITUDE WITH ALL BRANCHES RETAINED}
+Use the finite algebra $M_2\oplus\C$ on the two labels and their remainder on each arm. Write the nontrivial matrix unit as $v_j$, carrying label zero to one. In this basis $V_2=\bigotimes_j v_j$. The continuous within-cell labels are spectators in the identified coordinates. This finite matrix faithfully represents the gate and its sector of controls.
+
+\boxx{\tagline{Exact gate price}With each arm one tensor site at unit price the shared amplitude cost of (1) is $\log_2 5$ bits per copy. The projective operator height in the label basis is zero. The reversible density tensor with both indices retained costs $2\log_2 5$.}
+
+\subh{Proof with the inactive cell included}
+The five product terms in (1) give the upper bound. On any one arm the five matrices
+\[
+                    I,\quad P_0,\quad P_1,\quad v,\quad v^*
+\]
+are independent over $\Q$. The inactive cell is needed for the first three. The corresponding products on the other two arms are also independent. Each cut therefore has rank five. Apply \Fnd{comparison}{8}, p.~2, and the cut argument of \prev{Black_Hole_Information/resources/bhi-10.pdf}{BHI--10}, p.~3. Keeping both indices squares the rank and the number of terms. The integer permutation and its inverse have norm one at every place. \hfill$\square$
+
+\subh{End-to-end accounting}
+The three gate calls use at most $3\log_2 5$ shared amplitude bits per experiment at this rate. A coherent binary choice of preparation adds its control projection to each of the four change terms, leaving five terms. A reversible copy of the final event into a separate blank bit uses two product terms, adding at most one bit. The two local reference records are consumed as fresh inputs and may be retained after use. The gate count, rational entries and required marked ratios are independent of distance.
+
+\warn{Boundary of this price}This prices the finite arithmetic operations in the stated sites, with the reference states and propagation supplied. It does not price constructing a current, a time evolution, a laboratory or a blank readout bit from the tensor preorder.
+
+\end{document}
