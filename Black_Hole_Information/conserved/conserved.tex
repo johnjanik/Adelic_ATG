@@ -396,4 +396,116 @@ For ordinary exchanges the entire symmetric line on a two-site list has zero res
 For a coherent displacement $f$ in a real field direction the modulus of the overlap in (10) is $\exp(-\|(R-I)f\|^2/2)$. Thus movement of this displacement also gives a strict response. A compact smooth real smear gives a finite-energy pulse.
 
 A wave of definite velocity in this statement need not be cheaply preparable. The test establishes information transfer in an encounter. Proving that fixed local receivers eventually lose the faster signal requires a separate argument.
+\pg{15}{Which velocities can remain coherent?}{A FINITE LIST CRITERION}
+On one finite list let $L_v$ be the largest complex subspace inside the eigenspace $C=vI$ which is invariant under every field map $R$ in the support of the encounter law. The sum of all such subspaces is well-defined. A finite-dimensional invariant subspace reduces each unitary. Write $P$ for the projection on $\bigoplus_v L_v$, taking the sum over the lists as well.
+
+\subh{Quarter turns}
+For at least three sites, the separation lemma supplies every elementary quarter turn. Its square gives the coordinate pair projection by $(I-T_{ij}^2)/2$. Products of these projections give individual coordinates. Any nonzero invariant subspace then contains one coordinate and hence all, by the turns. The full list cannot have one velocity since $G$ has off-diagonal entries.
+
+On two sites the real symmetric and antisymmetric lines diagonalize $G$, and the turn interchanges them. Neither complex eigenline is invariant. A singleton is fixed.
+
+\boxx{\tagline{Result}For the quarter turns $P=\iso$. For the ordinary exchanges on any nonsingleton list, the only possible $L_v$ at $v\ge1$ is the constant line. It occurs precisely when the row sums of $G$ agree. Its velocity then exceeds one.}
+
+\subh{Ordinary exchanges}
+By p.~12 the maps include every transposition on this list. The permutation average projects onto constants. If a vector in the subspace has unequal entries, subtraction of its transposition gives a nonzero coordinate difference. Permuting that difference generates the full zero-sum space.
+
+The constant line is an eigenspace direction exactly for equal row sums, which are positive on any nonsingleton list. If the whole zero-sum space has a single eigenvalue for $G$, self-adjointness puts the constant line at the other eigenvalue. The zero diagonal and positivity of the off-diagonal entries then force a common off-diagonal weight $c>0$, with eigenvalue $-c$ on the zero-sum space. Its velocity is strictly below one.
+
+In particular every two-site list retains a faster constant line in the ordinary experiment. Only singletons contribute to $L_1$ in either experiment.
+\pg{16}{Averaging amplitudes can miss a signal}{WHY THE SAME HISTORY MUST BE USED TWICE}
+At each step propagate freely for $\tau_0>0$ and then apply an independent real orthogonal $R$, with positive probability of the identity. This includes the idle branch of (9). Assume the maps preserve the finite lists as above. Denote the product after $n$ steps at momentum $k$ by $W_n(k)$. At two momenta $k,l$ the expected tensor product is the $n$th power of
+\[
+   M=\E(R\otimes\overline R)D,\quad
+   D=e^{\ii k\tau_0 C_1}\otimes e^{-\ii l\tau_0\overline C_2} .         \tag{11}
+\]
+The two factors may use different lists. They always see the same record. Averaging them separately would discard correlations that matter for a population.
+
+\subh{Unit-modulus eigenvectors on a pair of lists}
+If $Mh=\omega h$ with $|\omega|=1$, the random vector $(R\otimes\overline R)Dh$ has constant norm and mean of that same norm. Its mean square deviation vanishes. Consequently it equals $\omega h$ for every map in the support, by continuity. In particular $Dh=\omega h$ by the identity branch, and every $R\otimes\overline R$ fixes $h$.
+
+For almost every $k,l$, the eigenspaces of $D$ distinguish all ordered velocity pairs. Equality of phases modulo $2\pi$ for two different pairs removes only countably many lines of measure zero, even taking all the lists together.
+
+\boxx{\tagline{Key step}View $h$ as the matrix of a map from the second list to the first. For the velocity pair $(v,u)$ its range lies in the $v$ eigenspace, and the range of its adjoint in the $u$ eigenspace. Invariance says $R_1 h R_2^*=h$. Both ranges are invariant under every allowed map, so they lie in $L_v,L_u$.}
+
+Thus on inputs with both legs orthogonal to $P$, (11) tends to zero in powers for almost every pair of momenta. This subspace reduces every factor and the restricted finite matrix has spectral radius less than one. There is no assertion of a common gap over momenta or lists.
+\pg{17}{From finite lists to the moving field}{A UNIFORM LOCAL ESTIMATE}
+Use the one-particle space with measure $\dd k/k$, including finitely many real current species and countably many lists. Each species is subject to the same map. For any fixed one-particle functions $f,g$,
+\[
+ \lim_{n\to\infty}\sup_{x\in\R}\E
+ \left|\int_0^\infty e^{-\ii kx}
+     \langle g(k), W_n(k)(I-P)f(k)\rangle\,\frac{\dd k}{k}\right|^2=0 . \tag{12}
+\]
+
+\subh{Proof}
+First restrict to finitely many lists. Expand the square into a double integral. The integrand apart from the scalar phases tends to zero by (11), including terms between different lists. The bound is the product of $\|f(k)\|\|g(k)\|$ and $\|f(l)\|\|g(l)\|$. This is integrable by Cauchy--Schwarz. Taking absolute values \emph{after} the history average removes $x$. Dominated convergence proves (12). Truncating the lists costs arbitrarily little uniformly by unitarity. Repetition across species just adds finite multiplicity. \hfill$\square$
+
+\subh{What a fixed interval can collect}
+Let $K(I)$ be the closed real space of current smears $\zeta_g(k)=\ii k\widehat g(k)$, with $g$ real and supported in the fixed interval $I$, in the finitely many detector directions. Use $\widehat g(k)=\int e^{\ii kx}g(x)\dd x$. Let $Q_I$ be the real orthogonal projection onto $\ii K(I)$. Then $Q_I\one_{\{k\le M\}}$ is compact for finite $M$.
+
+Indeed $\|g\|_2\le c_I\|\zeta_g\|$. In Parseval's formula the integral at $|k|\le a$ is bounded by $2a|I|\|g\|_2^2$ before dividing by $2\pi$, so it can be absorbed. At $|k|>a$ use the current norm and reality. The low momentum restriction now factors through the Hilbert--Schmidt kernel $\sqrt k e^{\ii kx}$ on $(0,M)\times I$. Take the adjoint for the stated compactness.
+
+Approximating this compact operator by finite rank in (12) gives
+\[
+        \sup_x\E\|Q_I e^{-\ii kx}W_n(I-P)f\|^2\ \longrightarrow\ 0 .
+\]
+High momenta cost uniformly little because $W_n$ preserves momentum.
+\pg{18}{What survives in a position receiver?}{FROM ONE PARTICLE TO ALL LOCAL EFFECTS}
+Compare the experiment to one which keeps the input reduced to the $P$ modes, replaces the other modes by independent vacuum and runs the same history. The receiver uses the active currents in a translated fixed interval. All inputs below are fixed normal states on the Fock space of the lists.
+
+\boxx{\tagline{Local convergence}The expected supremum of the probability error over all effects of that receiver tends to zero, uniformly in its prescribed position. The position is chosen before the history. The record purification is unavailable.}
+
+For coherent input of displacement $f$, the comparison input has displacement $Pf$. The expectation on local Weyl operators depends on the outgoing displacement only through its projection by $Q_I$ after translation, by the symplectic pairing. This extends by normality to the local algebra. The trace distance between the two projected coherent states is at most the norm of the displacement difference. Apply p.~17.
+
+Coherent projectors span a trace-norm dense linear space. A bounded operator with all coherent diagonal matrix elements zero has all matrix elements zero by expanding exponential vectors in finitely many complex variables. Approximation and contractivity finish the proof, as in the \bhi{encounters}{fresh record study}, p.~18.
+
+\subh{Separate the speeds that remain}
+For quarter turns $P=\iso$, and the dynamics on it is exactly translation at one. For ordinary exchanges, at $v\ge1$ the retained directions have deterministic motion. The other possible retained spaces have speeds below one and their internal unitaries are independent of momentum.
+
+At distance $v n\tau_0$ all retained speeds different from $v$ have vanishing local displacement in the limit. On each finite list this follows from the Riemann--Lebesgue lemma entry by entry, uniformly in the internal unitaries. Then use the compactness and density arguments above.
+
+For the quarter turns, two deterministic local preparations in a bounded initial interval are indistinguishable in the comparison outside that interval translated by $T=n\tau_0$, for the surviving directions. This follows from locality after decomposing smears into $P$ and $I-P$ at the same spatial support. The discarded vacuum is independent. Thus the original contrast tends uniformly to zero for $R\ge(1+\varepsilon)T$ for every $\varepsilon>0$.
+\pg{19}{A probability difference in the original cells}{THE OPERATIONAL CONSEQUENCE}
+The source on the middle arm is prepared with or without one use of $U$ with fresh first and last arms. Use the two local oscillators of the \bhi{conversion}{conversion study}, pp.~7--11. The two labels correspond to occupations $01,10$. The signed difference of the source states on those modes is $\delta(E_0-E_1)$ for their projections $E_0,E_1$. Read $E_0$ at the receiver. Write $\Delta(T,R)$ for the difference between the two probabilities.
+
+\subh{The response to a surviving amplitude}
+Each oscillator has reference number law $(1-z)z^j$ with $z(1-z)^2=h=1/(12V)$ on the smaller positive branch, and mean $N_0=z/(1-z)$. For $v\ge1$ put
+\[
+                 r_v=\|\mathrm{proj}_{L_v}\xi\|^2
+\]
+with all the list copies included. The aligned input and output use the same active direction, so the transmitted amplitude is $r_v$. By p.~18 all other directions supply reference noise in the local limit.
+
+The reduced oscillator is $r_v b+\sqrt{1-r_v^2}\,b_{\rm ref}$. A thermal input of mean $u$ yields mean $y=(1-r_v^2)N_0+r_v^2u$. Output probabilities for zero and one are $(1+y)^{-1}$ and $y/(1+y)^2$. At $u=0$ they give the first column of the occupation transition matrix. Adding the derivative there gives the second. Its determinant times $\delta$ is the difference for the two input occupations. Thus
+\[
+       \lim_{n\to\infty}\Delta(n\tau_0,v n\tau_0)=
+         \mathcal S(r_v)=\frac{\delta\, r_v^2}
+                         {[1+(1-r_v^2)N_0]^4} .                      \tag{13}
+\]
+
+\boxx{\tagline{At speed one}Both experiments have $r_1=m>0.95$. Hence the limiting contrast exceeds $1.47\times10^{-4}$. The quarter turns have $r_v=0$ for every $v>1$. The ordinary exchanges retain a positive $r_v$ whenever a two-site list produces that faster speed.}
+
+This receiver uses no measurement of the list, velocity, history or fresh records.
+\pg{20}{How large are the two signals?}{BOUNDS FROM THE ARITHMETIC WINDOW}
+Here are the bounds from the \bhi{continuous}{continuous study}, pp.~17--18, used in (13). The accompanying checker repeats the volume estimates independently of the field argument. Write $\mu_q=\psi(P_q)$.
+
+\subh{An isolated site has speed one}
+The union bound for an incident edge of reduced ratio $q=a/b>1$ uses $\mu_q h_q\mu_{q^2}(q^{-1}+q^{-2})$ for its two orientations. The sum up through $a=64$ is below $0.0302$. The event $1/x>8$ on either arithmetic state arm costs less than $0.00047$ in total. On the remaining set $b\ge a/8$ for either orientation.
+
+Use $h_q\le1/(Va)$, and bound the probability of divisibility by $d$ on either restricted state arm by $\log(8)/(Zd)$. The required pairs of divisors are $(b,a^2)$ and $(a,b^2)$. For $a>64$ the sum over eligible $b$ of $1/b$ is at most eight, and of $1/b^2$ at most $64/(7a)$. Hence
+\[
+       m>1-0.0302-0.00047-\frac{7.7(8+64/7)}{2\cdot64^2}>0.95 .
+\]
+
+\subh{A faster two-site orbit}
+Take $1/3<x_1,x_2\le2/3$, $\max(x_1,x_2)>1/2$, $3/4<x_3\le1$, $\gcd(y_1,y_2)=2$ and $9\mid y_3$. The denominator divides two and $\sqrt{x_3}\le q<2$. Direct substitution leaves exactly $1,3/2$. The starting event has mass
+\[
+ p_*=\frac{(\log(2)/3-\log(3/2)/6)\log(4/3)}
+                       {36 VZ^2\zeta(2)}>0.001405 .
+\]
+Indeed the common divisor condition costs $1/(4\zeta(2))$ and the third divisibility $1/9$. The translated event is disjoint with mass $3p_*/2$. Half the combined mass is on the symmetric line. Thus for the ordinary exchange
+\[
+ r_{1+\lambda_{3/2}}\ge5p_*/4,\quad
+  1+\lambda_{3/2}\simeq1.00561346,\quad
+                 \mathcal S(5p_*/4)>1.9\times10^{-10}.
+\]
+The lower bound is small but independent of distance.
 \end{document}
