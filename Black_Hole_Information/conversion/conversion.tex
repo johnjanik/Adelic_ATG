@@ -247,4 +247,90 @@ Density and boundedness give this limit on all active vectors, also after tracin
 
 Every finite number matrix unit is a Weyl integral with integrable polynomial times Gaussian coefficient, by the oscillator inversion formula. Dominated convergence therefore gives (4) for the products of cell effects, including identity factors and complements. This step uses the fixed receiver. It makes no assertion of norm convergence of the full evolution.
 
+\pg{09}{A transfer matrix for each position event}{THE TWO OCCUPATIONS USED BY EACH MODE}
+For one oscillator define $D=1+(1-\kappa)N$. For input occupation $n=0,1$ the output probabilities of 0 and 1 form the two columns of
+\[
+ M(N,\kappa)=
+ \begin{pmatrix}
+   1/D & 1/D-\kappa/D^2\\
+   (D-1)/D^2 &(D-1)/D^2+\kappa(2-D)/D^3
+ \end{pmatrix}.                                                     \tag{5}
+\]
+Other outcomes are retained in the experiment. These columns need not sum to one on the two selected rows.
+
+\subh{Derive the entries}
+A thermal input of mean $u$ gives a thermal output of mean $(1-\kappa)N+\kappa u$ by (4). At $u=0$ this gives the first column. The derivative at zero of the input state is the difference of the one and zero number projections. Differentiating the two output probabilities gives the second column minus the first. A reference input $u=N$ is fixed.
+
+Let $K_j(b|a)$ be the probability of the two-mode occupation labelled $b$ given the occupation labelled $a$ on arm $j$. Multiply the entries of (5) over the two modes of (3), using $\kappa_j$ on both. Set
+\[
+  \gamma_{jb}=K_j(b|b)-K_j(b|1-b),\qquad D_{ji}=1+(1-\kappa_j)N_{ji}.
+\]
+For $A,C$ the first mode stays at input zero on both labels. For $B$ the column difference reduces to the determinant of (5). Thus
+\[
+\begin{array}{c|cc}
+ j & \gamma_{j b_j} & \gamma_{j,1-b_j}\\ \hline
+ A,C & \kappa_j/(D_{j1}D_{j2}^2)&
+       \kappa_j(2-D_{j2})/(D_{j1}D_{j2}^3)\\[2pt]
+ B & \kappa_j/D_{j1}^4 & \kappa_j/D_{j1}^4
+\end{array}                                                        \tag{6}
+\]
+\boxx{\tagline{Sign}Since $1\le D_{j2}\le2$, the chosen event has the larger or equal difference. Both differences are nonnegative. The chosen one is strictly positive exactly when $w_j(v)>0$.}
+
+\pg{10}{The two conversions cannot cancel the signal}{A SIGNED PROBABILITY DIFFERENCE}
+Set
+\[
+ L_b=\prod_{j}K_j(b|b)-\prod_{j}K_j(b|1-b)\ge0,\quad b=0,1.
+\]
+Let $\Delta_s(T,R)$ be the measured probability difference at the last step on p.~4. The following number is nonnegative for either matter arm and also for the reference arm.
+
+\boxx{\tagline{Exact contrast}For the prescribed receiver,
+\[
+\begin{aligned}
+ D_s(v)&=\frac{(-1)^{b_s}}{\delta}\lim_{T\to\infty}\Delta_s(T,vT)\\
+ &=(1-d_s)\gamma_{s b_s}
+      -a_s\gamma_{s0}-b'_s\gamma_{s1}+d_s(L_0+L_1).
+\end{aligned}\tag{7}
+\]
+In particular $D_s(v)\ge (1-2d_s)\gamma_{s b_s}+d_s(L_0+L_1)$.}
+
+\subh{Proof}
+Pull the signed readout back through the last gate to get
+\[
+      (-1)^{b_s} U^*P_{s b_s}U
+        =(-1)^{b_s} P_{s b_s}-\Pi_0+\Pi_1 .
+\]
+Apply the channels (4) to (2). The signed single-arm difference divided by $\delta$ is $(1-d_s)\gamma_{s b_s}$. In the joint terms the first part of (2) leaves the two other thermal states fixed. Thus the differences for $\Pi_0,\Pi_1$ divided by $\delta$ are respectively
+\[
+           a_s\gamma_{s0}-d_s L_0,\qquad
+          -b'_s\gamma_{s1}+d_s L_1.
+\]
+Combining these expressions gives (7). Use (6) and $d_s<1/2$ for the bound. The inactive occupations in the reference state have been included through thermal invariance. \hfill$\square$
+
+\subh{Disconnect the direct route}
+On any ray with $w_s(v)=0$ the direct contribution is zero. The entire difference comes from $d_s(L_0+L_1)$. This is also the formula with an independent reference arm of type $s$ at the receiving gate, which physically removes the direct route. Replacing one more arm by a fresh reference tests the remaining carrier alone.
+
+\pg{11}{Every arm can use the fastest available route}{A LOWER BOUND IN TERMS OF ONE CARRIER}
+The diagonal probabilities satisfy $K_j(b|b)\ge m_{jb}$. To see this, on the full occupation space the thermal channel is reversible with respect to the geometric law. A beam splitter preserves total occupation. On a fixed total the joint thermal probability of its two inputs is constant. The inverse differs by conjugating with a sign on one mode, which does not change the squared transition amplitudes. Summing over the unobserved output gives detailed balance.
+
+Two attenuators of transmissivity $\sqrt{\kappa}$ compose to one of transmissivity $\kappa$, since their two independent noise modes combine into a reference mode. Diagonal inputs stay diagonal by phase covariance. Hence the equilibrium return probability times its initial weight is the squared equilibrium norm of the half-step transition applied to the cell indicator. It is at least the square of its mean by Cauchy--Schwarz. This proves the claim also for a two-mode cell.
+
+\subh{Use a single occupied speed}
+Let $\ell_j$ be the coefficient of $\kappa_j$ in the chosen column of (6) evaluated at $\kappa_j=0$, so $\ell_A=p/2$, $\ell_B=(1-z_B)^4$, $\ell_C=3f/4$. The denominators in (6) can only decrease as $\kappa_j$ grows. For any arm $j$, put $b=b_j$. By (6),
+\[
+ L_b\ge\gamma_{jb}\prod_{i\ne j}K_i(b|b)
+          \ge \ell_j w_j(v)^2\prod_{i\ne j}m_{ib}.
+\]
+\boxx{\tagline{Conversion theorem}For every $s$ and $j$,
+\[
+ \left|\lim_{T\to\infty}\Delta_s(T,vT)\right|
+    \ge \underbrace{\delta d_s\ell_j\prod_{i\ne j}m_{i b_j}}_{\displaystyle H_{sj}>0}
+                         w_j(v)^2.                                  \tag{8}
+\]
+The bound survives replacing any arms other than $j$ at the receiver by fresh independent references, for $j\ne s$.}
+
+Let $T_s(R)$ be the infimum of times with nonzero contrast. For any occupied $v$, (8) gives $T_s(R)\le R/v$ for every sufficiently large $R$. Locality on p.~6 and atoms approaching $c_{\max}$ now give
+\[
+                    \lim_{R\to\infty} R/T_s(R)=c_{\max}.
+\]
+
 \end{document}
