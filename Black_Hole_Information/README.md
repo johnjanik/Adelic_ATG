@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-10 · What does it cost to hide a signal?
+
+[Study](resources/bhi-10.pdf) · [Guide and reproduction](resources/README.md) · [Offline experiments](resources/resources.html) · [Residue packing](resources/packing.csv) · [One-arrow tests](resources/arrows.csv) · [Eight-site gates](resources/gates.csv)
+
+**Computation** · A bounded differential on a single pointer changes the least shared amplitude cost of a symmetric failure at scale $1/q$ to order $\log q\,(\log\log q)^2$ in the model of pages 13–14. One rational arrow suffices to test the pointer, with exponentially amplified absolute error at high precision.
+
+**Computation** · Live control overcomes the obstruction at eight sites. A direct 22-visit circuit is optimal for a sweep followed eventually by its reverse. Arbitrary schedules need at least 20 visits. At general sizes a stored input word enables linear visits. Whether bounded memory can suffice remains open.
+
 ## BHI-09 · Can the Dirac operator protect the pointer?
 
 [Study](stability/bhi-09.pdf) · [Guide and reproduction](stability/README.md) · [Offline experiments](stability/stability.html) · [Spectral bounds](stability/bounds.csv) · [Gates](stability/gates.csv)

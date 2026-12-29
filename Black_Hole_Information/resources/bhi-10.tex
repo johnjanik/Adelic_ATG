@@ -1,0 +1,760 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=22pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{086D66}
+\definecolor{amber}{HTML}{9B431F}
+\definecolor{line}{HTML}{BCD0D4}
+\definecolor{tint}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,pdftitle={What does it cost to hide a signal?},pdfsubject={Spectral projections, rational transport and charge-preserving control}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal}ADELIC ATG}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}BLACK HOLE INFORMATION \quad / \quad AD\`ELE CLASSES}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}BHI--10\hspace{8pt}\textcolor{line}{\textbar}\hspace{8pt}\textcolor{ink}{What does it cost to hide a signal?}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.8pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\linespread{1.10}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\footnotesize\color{amber}#1\hspace{9pt} / \hspace{9pt}#3\par}\vspace{1pt}{\fontsize{21}{25}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\color{ink}
+
+\newcommand{\one}{\mathbf 1}
+
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pgt}[3]{\newpage\heading{#1}{#2}{#3}}
+\newcommand{\tagword}[2]{\textsf{\small\bfseries\textcolor{#1}{#2}}\enspace}
+\newcommand{\co}{\tagword{teal}{Computation}}
+\newcommand{\thm}{\tagword{ink}{Theorem}}
+\newcommand{\an}{\tagword{amber}{Analogy}}
+\newcommand{\ex}{\tagword{amber}{Expectation}}
+\newcommand{\qu}{\tagword{teal}{Question}}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+\newcommand{\fnote}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/atg/#1}{\textsf{\small Foundations #2}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\old}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/Black_Hole_Information/whole/bhi-04.pdf}{\textsf{\small BHI--04, #1}}}
+\newcommand{\arxivATG}{\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\textsf{\small ATG, Def.~5.1 and Lemma~5.2}}}
+\newcommand{\calD}{\mathcal D}
+
+\newcommand{\alg}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Per}{\mathfrak S}
+\newcommand{\ol}[1]{\overline{#1}}
+
+
+\newcommand{\codes}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/Black_Hole_Information/codes/bhi-02.pdf}{\textsf{\small BHI--02, #1}}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\fifth}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/Black_Hole_Information/selection/bhi-05.pdf}{\textsf{\small BHI--05, #1}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\ee}{\mathrm e}
+
+\newcommand{\prev}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/Black_Hole_Information/reference/bhi-06.pdf}{\textsf{\small BHI--06, #1}}}
+\newcommand{\hjpw}[1]{\src{quant-ph/0304007}{Hayden, Jozsa, Petz and Winter, #1}}
+\newcommand{\suff}[1]{\fnote{sufficiency/atg-sufficiency.pdf}{24, #1}}
+\newcommand{\forget}[1]{\fnote{forgetting/atg-forgetting.pdf}{51, #1}}
+\newcommand{\dd}{\mathrm d}
+
+\newcommand{\laststudy}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/Black_Hole_Information/sufficiency/bhi-07.pdf}{\textsf{\small BHI--07, #1}}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Iden}{\mathrm I}
+\newcommand{\vN}{S_{\rm vN}}
+\newcommand{\Hcl}{H_{\rm cl}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Los}{\mathcal L}
+\newcommand{\az}{\operatorname{arctanh}}
+
+\newcommand{\eight}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/Black_Hole_Information/closure/bhi-08.pdf}{\textsf{\small BHI--08, #1}}}
+\newcommand{\meas}[1]{\fnote{measured/atg-measured.pdf}{20, #1}}
+\newcommand{\diagref}[1]{\fnote{diagonal/atg-diagonal.pdf}{6, #1}}
+\newcommand{\symm}[1]{\fnote{symmetry/atg-symmetry.pdf}{37, #1}}
+\newcommand{\calDcal}{D_{\Delta}}
+\newcommand{\normt}[1]{\lVert#1\rVert_2}
+\newcommand{\epsp}{\varepsilon_{\rm ptr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Ent}{S}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+
+\newcommand{\nine}[1]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3d253b70ed0c1e20c88e0177e718703182d5af00/Black_Hole_Information/stability/bhi-09.pdf}{\textsf{\small BHI--09, #1}}}
+\newcommand{\cost}{\mathsf{c}}
+\newcommand{\dist}{\mathsf{d}}
+\newcommand{\Ch}{\mathsf{J}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\ang}{\vartheta}
+\heading{01}{What does it cost to hide a signal?}{BLACK HOLE INFORMATION \quad / \quad TENTH STUDY}
+\qu Can a reversible observer hide opposite arrows cheaply? How precise must an arithmetic transport check be? Can one keep information between successive charge transfers and still return the controller cleanly?
+
+\panel{\co \textbf{A costly channel can have a much cheaper failure mode.} On the central weight of \(q\) sites the channel in \nine{p.~16} needs exponentially many pure environment states. A different channel using only \(q\) choices also defeats the required \(o(1/q)\) test. Even a commutator tending to zero allows failure at that scale if the number of choices can grow.}
+
+\subh{1\quad What the observer has to store}
+\co Pages 2--14 price the spectral channel before and after discarding the auxiliary record. A cut separating the environment from the data gives a linear cost in shared bits. The reduced tensor costs order \(\log q\). A bounded environment is insufficient for \emph{any} permutation-covariant example with sufficiently accurate words. With a bounded common differential, the least shared amplitude cost of such a failure grows as \(\log q\,(\log\log q)^2\) in the model on pp.~13--14.
+
+\subh{2\quad What an arrow measurement has to resolve}
+\co Pages 15--20 replace a long test list by one rational arrow. At fixed positive differential bound, precision \(\epsilon\) needs logarithmic height of order \(1/\epsilon\) for any bounded number of tests. With absolute trace errors the necessary amplification is exponential in \(1/\epsilon\). We also give bounds for growing lists and for errors conditional on the domain of the arrow.
+
+\subh{3\quad What can remain live during a computation}
+\co Pages 21--29 give a four-call construction at eight sites, a separate circuit optimal at 22 visits within a sweep family and a test for coherent memory. A linear number of visits is possible with a stored word. The restricted block method needs quadratically many visits even with live control. Linear visits with bounded memory remain open.
+
+\ex These are working results for specified logical systems. No gravitational interpretation is assumed. Computation includes original derivations. Page 30 distinguishes the checks from the proofs and p.~31 gives the next three questions. References are linked at the points of use. None is cited from memory.
+
+\pgt{02}{The spectral experiment}{1 \quad THREE DIFFERENT NOTIONS OF APPROXIMATION}
+\co Let \(q=2k+1\), \(d=\binom qk\), and \(K\) project onto words with \(k\) zeros. Identify such a word with its zero set. Within \(K\) use \(\tr=\Tr/d\), \(E_x=\ket x\bra x\) and the diagonal map \(\calD\). Let \(P\) project onto the span of the incidence functions \(\one_{S\subset x}\), \(|S|\le l<k\). Put \(Q=K-P\), and set
+\[
+ \omega_{xy}=\gamma^{2(k-|x\cap y|)}/d,\qquad
+ r=\tr P=\binom ql/d,\quad t=\Tr(Q\omega).
+\]
+\co Here \(\gamma=1/(24V^2)\simeq0.114817\) with \(V\) on p.~15. Pages 9, 14 and 16--17 of \nine{the ninth study} show that \(P\) commutes with \(\omega\), and \(r,t\) are exponentially small at \(l=\lfloor q(1/2-\gamma/4)\rfloor\). Take this cut for asymptotic statements unless specified otherwise. The spectral channel is
+\[
+           \Phi(X)=PXP+(1-r)^{-1}Q\calD(QXQ)Q .                 \tag{1}
+\]
+\co It is unital and trace preserving on \(K\). On the full tensor product we add the single Kraus matrix \(I-K\). This convention removes coherence between \(K\) and its complement and preserves every other weight. The extension matters to tensor prices.
+
+\subh{Three inputs to the same apparatus}
+\co Compare outputs in trace distance \(\dist(\rho,\sigma)=\|\rho-\sigma\|_1/2\). For a density \(\rho\) use its normalized purification \(\ket{\sqrt\rho}\), obtained by vectorizing its positive square root. Write
+\[
+   \Ch_\rho(T)=(T\otimes\id)(\ket{\sqrt\rho}\bra{\sqrt\rho}),\qquad
+   \Ch(T)=\Ch_{K/d}(T).
+\]
+\co The unpurified trace state is exactly fixed. The physical probe \(\omega\) is nearly fixed even with its reference. The output on a \emph{purified trace} is close to a mixture of \(d\) orthogonal states. This last experiment detects the missing information.
+
+\panel{\co The cost below concerns a specified tensor with all input legs present. Agreement on a single density matrix can require much less.}
+
+\co For context, (1) obeys the estimates on \nine{p.~16}. Its total entropy increase on \(\omega\) is at most \(t\log d\), and the probability of a wrong word is at most \(3r\). Yet its loss of the opposite-arrow signal, even after trace return, is at least \(1-r-4r/(1-r)\). Page 8 defines these tests. The first question is how much reversible control this separation actually needs.
+
+\pgt{03}{How many labels leave the data?}{1 \quad A CUT THROUGH THE ENVIRONMENT}
+\co On \(K\) a list of Kraus matrices for (1) is
+\[
+        P,\qquad A_x=QE_xQ/\sqrt{1-r}\quad(x\in K).
+\]
+\co The \(A_x\) have ranges orthogonal to \(P\). Their unscaled Hilbert--Schmidt Gram matrix has entries \(|Q_{xy}|^2\). The diagonal is \((1-r)^2\) and the remaining entries in each row sum to \(r(1-r)\), since \(Q^2=Q\). For \(r<1/2\) a largest coordinate of a putative kernel vector gives a contradiction. Thus these \(d+1\) matrices are independent.
+
+\panel{\co The exact minimum pure environment dimension is \(d+1\) on the slice for \(r<1/2\), and \(d+2\) for the specified extension, over complex amplitudes. Indeed \(\Ch(\Phi)\) is the sum of the outer products of the vectorized Kraus matrices divided by \(d\). Its rank is intrinsic, and any pure environment basis gives such a list. The added Kraus matrix has disjoint support.}
+
+\subh{Convert ranks to shared binary labels}
+\co Use one tensor site for each data bit, grouping all its local input and output indices, and one separate site for the whole working register. Write \(\cost\) for asymptotic shared bits per copy, in the limit of many copies at fixed \(q\) as in \old{p.~15}. This choice charges a correlation between the data and any retained register, including a register eventually discarded by the observer.
+
+\thm For a rational tensor a cut of rank \(R\) gives \(\cost\ge\log_2 R\). A rational expansion in \(R\) product tensors gives \(\cost\le\log_2 R\). Use \fnote{comparison/atg-comparison.pdf}{8, p.~2} and \arxivATG. Grouping into two sites preserves a restriction. For the upper bound, clear denominators at fixed size and tensor the expansion.
+
+\co For an isometry the environment cut has rank equal to the dimension of the Kraus span. On density indices with the full environment retained the rank is its square, since both the amplitude and its conjugate are present. A mixed initial register of dimension \(m\) yields at most \(m^2\) Kraus matrices. More generally the cut rank of the \emph{unitary} across this register bounds the Kraus span, by taking matrix entries on that side.
+
+\pgt{04}{A rational reversible implementation}{1 \quad INITIATION, COMPLETION AND CLEANUP}
+\co All incidence spaces have rational bases. For independent columns of a rational basis matrix \(B\), use \(B(B^*B)^{-1}B^*\) for the projection. To avoid the square root in \(A_x\), write \(1/(1-r)=a/b\) in positive integers. Expand \(ab\) in binary. A term \(2^{2j}\) gives one square \((2^j/b)^2\) and a term \(2^{2j+1}\) gives two. This expresses \(a/b=\sum_\nu c_\nu^2\) with \(O(q)\) rational coefficients since \(a,b\le d\).
+
+\co Use \(P,\ c_\nu QE_xQ,\ I-K\) as the amplitude labels of an isometry \(V_1\). Take one more label for the initial embedding \(J\). Their ranges are orthogonal. The matrix
+\[
+         W_1=I-JJ^*-V_1 V_1^*+V_1 J^*+J V_1^*
+\]
+swaps these two ranges by the indicated identifications and fixes their joint orthogonal complement. This is a rational orthogonal involution. It conserves data weight with neutral labels, implements (1) from the prescribed pure input and has an exact inverse. The pure label is a preparation resource.
+
+\panel{\co With one separate environment site the isometry costs \(\log_2 d+O(\log q)\) shared bits and its retained density tensor costs \(2\log_2 d+O(\log q)\). The full reversible amplitude has cost between \(\log_2(d+2)\) and \(2\log_2 d+O(\log q)\) eventually. Here \(\log_2 d=q-O(\log q)\).}
+
+\co For the upper bounds expand \(Q\) in polynomially many products as on p.~5. Word projections are products. There are only \(O(qd)\) labels. Composition multiplies expansion lengths at most, as does the outer product with the conjugate. Restricting the input label of any implementation gives the lower bound on the full unitary.
+
+\subh{What can be erased?}
+\co Reversing \(W_1\) restores the initial data as well. Returning every auxiliary to a fixed pure state while keeping the channel output on every input would leave a single isometry on the data, contradicting the rank. In a larger purification the information must pass to another register. This argument gives no heat or work price.
+
+\pgt{05}{The reduced tensor has a smaller price}{1 \quad A PRODUCT EXPANSION AFTER TRACING THE LABELS}
+\co For the full extension of (1) we obtain the following bounds at the fixed spectral cut, with constants independent of \(q\),
+\[
+             6\log_2 q-O(1)\ \le\ \cost(\Phi_{\rm ext})\
+                      \le\ 9\log_2 q+O(1).                      \tag{2}
+\]
+\co A matrix invariant under all site permutations has entries depending only on the counts of paired symbols \(00,01,10,11\). Three counts determine the fourth. Products with local entries \(1,z_1,z_2,z_3\) encode all these counts as monomials. Interpolate at \(0,1,\ldots,q\) in each variable to obtain a rational product expansion of length at most \((q+1)^3\). This applies to \(P,Q\), extended by zero. For \(I-K\) one weight variable suffices.
+
+\subh{Sum over the unobserved word first}
+\co The second term of (1) has kernel proportional to
+\[
+                \sum_z Q_{u_1 z}Q_{u_2 z}Q_{u_3 z}Q_{u_4 z}.
+\]
+\co Each \(u_i\) is one of the four external words. The entries are real and symmetric. For each \(i\) it suffices to know the weight of \(u_i\) and its overlap with \(z\), and once for all the weight of \(z\). Here counts refer to zeros. Encode the nine counts in a generating function. The factor for a site with zero indicators \(e_i\) is
+\[
+                 \prod_{i=1}^4 a_i^{e_i}
+                 \left(1+b\prod_{i=1}^4 c_i^{e_i}\right).
+\]
+\co Expanding the product over sites sums over all hidden bits. Coefficient extraction followed by the required linear combination costs at most \((q+1)^9\) evaluations. The first term needs only \((q+1)^6\), proving the upper bound.
+
+\co For height control the adjacent distance matrix has distinct integer eigenvalues \(k(k+1)-j(q+1-j)\) by \eight{p.~10}. Interpolating the spectral cutoff there gives rational entries of polynomial logarithmic height, even using the product of all pairwise gaps as common denominator. The grids above also have polynomial logarithmic height by the factorial interpolation denominators. After clearing at fixed \(q\), heights grow at most linearly in the copy number. This argument does not give a uniform height constant in \(q\).
+
+\pgt{06}{A lower bound that survives the trace}{1 \quad TWO INDEPENDENT INCIDENCE MATRICES}
+\co The kernel \(P_{xy}=f(|x\cap y|)\) on the slice has polynomial degree exactly \(l\). Fix \(x\) and average the incidence expansion in \(y\) over the stabilizer of \(x\). Orbit sums are products of two binomial polynomials of total degree at most \(l\). A smaller degree would put every row in the smaller incidence space, whose dimension is \(\binom q{l-1}\) by \eight{p.~10}. This contradicts the rank of \(P\).
+
+\co Subtract from the channel its composition with input transpose. This at most doubles cut rank because transpose factors over sites. The term with \(\calD\) disappears since \(\diag(QX^tQ)=\diag(QXQ)\). The outside Kraus term and its transpose together have rank \(O(q^2)\) by p.~5, so remove them as well. The remaining tensor acts by
+\[
+                         X\longmapsto P(X-X^t)P.
+\]
+\co Cut the sites into nearly equal parts. On a pair of left sites take the antisymmetric vector \((01-10)/\sqrt2\) on the input and output ket, and the symmetric \((01+10)/\sqrt2\) on the bra. These within-side contractions kill the transposed term since \(P\) commutes with the pair swap. They leave a tensor product of two matrices on the residual slice of \(k-1\) zeros. Their kernels are \(f(z+1)-f(z)\) and \(f(z+1)+f(z)\), of degrees \(l-1,l\) respectively, where \(z\) counts remaining common zeros.
+
+\subh{Each contributes order \(q^3\) to the cut rank}
+\co In either matrix, group the left words by the two left zero counts. Right counts are forced, so these blocks add in rank. Take both left counts within \(\delta q\) of one quarter of \(q\), with fixed small \(\delta>0\). Each overlap, left and right, ranges over at least \(m=\lfloor(1/4-3\delta)q\rfloor\) consecutive values by the two-set intersection bounds. Select one representative of each.
+
+\co A block now contains \(g(i+j)\) for two such lists, with \(g\) of degree \(b=l-1\) or \(l\). Its coefficient matrix in powers \(0,\ldots,b\) is invertible by the nonzero anti-diagonal. Multiplication by the two evaluation matrices gives rank at least \(2m-(b+1)\) by subtracting kernel dimensions. For \(6\delta<\gamma/4\) this is linear for large \(q\). The \(\Omega(q^2)\) blocks and multiplication of the two ranks prove (2).
+
+\pgt{07}{Which approximation is cheap?}{1 \quad TWO PURIFICATIONS AND A CLASSICAL WORD TEST}
+\co Match the \(P\) label of \(\Phi\) to the identity label of the identity channel. On the purified probe their joint output vectors have overlap \(1-t\). Match the \(x\) labels to those of word dephasing on the purified trace. The overlap there is
+\[
+   d^{-1}\sum_x\Tr(E_x QE_xQ)/\sqrt{1-r}=(1-r)^{3/2}.
+\]
+\co Trace distance between unit vectors as pure states equals the square root of one minus the squared overlap, by diagonalizing their difference in the span. Partial trace is contractive by the variational formula for trace distance. Consequently
+\[
+ \begin{aligned}
+ \dist(\Ch_\omega(\Phi),\Ch_\omega(\id))&\le\sqrt{2t-t^2},\\
+ \dist(\Ch(\Phi),\Ch(\calD))&\le u:=\sqrt{1-(1-r)^3}.
+ \end{aligned}                                                     \tag{3}
+\]
+\co Both comparison channels are products on the full bit space. The second approximation on the purified trace is good at the level of the \emph{reduced} output. Realizing it with a small single environment is a different matter.
+
+\panel{\co For an approximation of error \(\delta\) on the purified trace, the pure environment needs at least \(d(1-\delta-u)\) states. The support projector of its output has expectation one there and expectation at most its rank divided by \(d\) on \(\Ch(\calD)\). Use (3). The same argument for \(n\) identical experiments can use the product dephasing comparison with error at most \(nu\), which is useful only while \(nu\) is small.}
+
+\co The purified identity is at distance at least \(1-1/d-u\) from \(\Ch(\Phi)\), testing its own rank-one projection. Thus even the best conclusion from the first line of (3) cannot certify this second reference. A uniformly accurate channel simulation must in particular pass the purified trace experiment. By contrast, reading back an individual basis word succeeds with probability at least \(1-3r\) on (1), by \nine{p.~16}.
+
+\co At \(q=8191\) the two right sides in (3) are about \(0.000360\) and \(0.0019805\), respectively. Yet exact implementation requires at least \(8184.17\) shared amplitude bits across the environment cut. The rank lower bound compares real capacities before rounding to whole bits.
+
+\pgt{08}{How small can a counterexample be?}{1 \quad A LOWER BOUND FOR EVERY SYMMETRIC CHANNEL}
+\co Let \(T\) be unital, trace preserving and permutation covariant on \(K\), with Kraus matrices \(A_b\). Use \(L_{ij}=\ket1\bra0_i\ket0\bra1_j\), \(i\ne j\), \(a=k(k+1)\) and \(\|X\|_2^2=\tr(X^*X)\). Put
+\[
+ \eta=1-d^{-1}\sum_x\bra x T(E_x)\ket x,\qquad
+ \Delta(T)=1-a^{-1}\sum_{i\ne j}\operatorname{Re}\tr(L_{ij}^*T(L_{ij})).
+\]
+\co The return deficit means \(\Delta(T^*T)\), where \(T^*\) is the trace adjoint. Set \(F_e=\sum_b|\tr A_b|^2\). The diagonal amplitude vectors \(v_x=((A_b)_{xx})_b\) have Gram matrix \(M\) given by the corresponding input-output entries of \(T\). Its diagonal is \(1-\eta\), and the mean of all entries is \(F_e\).
+
+\co Covariance puts \(M\) in the invariant matrix algebra on the slice, with spectral multiplicities \(\binom qj-\binom q{j-1}\) from \eight{p.~10}. For \(q\ge5\) all nonconstant spaces have dimension at least \(q-1\). Indeed at \(j=1,2\) check directly, and for \(j\ge3\) use \(\binom q3\,2/(q+1)\ge q-1\) for \(q\ge7\). Hence if the Kraus span has dimension \(<q-1\), \(M\) must be constant and \(F_e=1-\eta\).
+
+\panel{\co In this regime
+\[
+                 \Delta(T)\le2\eta,\qquad \Delta(T^*T)\le4\eta.   \tag{4}
+\]
+Thus for \(\eta=o(1/q)\) a failure at the required scale needs at least \(q-1\) independent amplitudes. This excludes a uniformly bounded shared price for a rational reversible implementation with the environment at a distinct site.}
+
+\co To verify (4), expand \(2a\Delta(T)=\sum_{ijb}\|[A_b,L_{ij}]\|_2^2\). Subtract \((\tr A_b)I\) from \(A_b\). Use \(\sum L_{ij}^*L_{ij}=\sum L_{ij}L_{ij}^*=aI\) and the squared triangle bound to obtain \(\Delta(T)\le2(1-F_e)\). Expanding \(\sum\|L_{ij}-T(L_{ij})\|_2^2\ge0\) gives the other bound.
+
+\subh{Why the symmetry hypothesis matters}
+\co A fixed sign at just one site has one Kraus matrix and no word error. It reverses precisely the exchanges meeting that site, giving \(\Delta=4/q\). It is a unitary with perfect trace return. The channel fails permutation covariance, which is what forced the large eigenspaces of \(M\). The next construction restores covariance and causes loss even after recovery.
+
+\pgt{09}{One protected sign per site}{1 \quad LEAVE THE PROBE SECTOR UNTOUCHED}
+\co Choose a mask \(S\) of \(h\) sites uniformly and let \(Z_S\) be the diagonal sign \((-1)^{\sum_{i\in S}x_i}\) on bit strings. On \(K\) put
+\[
+ D_S=(I-Z_S)/2,\quad B_S=\proj(\ran(D_SP)),\quad
+ R_S=D_S-B_S,\qquad U_S=I-2R_S=Z_S+2B_S .
+\]
+\co Here the projection is onto the range of the product \(D_SP\). Since \(B_S\le D_S\), \(R_S\) is an orthogonal projection and \(R_SP=0\). Thus \(U_S\) is a rational involution fixing \(P\) pointwise. Extend it by identity off \(K\). The channel \(\Psi_h=\E_S\Ad U_S\) is unital, self-adjoint and permutation covariant. A neutral uniform tracial register controlling the \(U_S\)'s implements it reversibly, with inverse the same operation.
+
+\co For the unmodified sign average \(T_h=\E_S\Ad Z_S\), an arrow changes sign exactly when the mask separates its two sites. Thus
+\[
+       T_h(L_{ij})=(1-d_h)L_{ij},\qquad d_h=\frac{4h(q-h)}{q(q-1)}.
+\]
+\co The modification satisfies \(\|U_S-Z_S\|_2^2=4\tr B_S\le4r\). Dropping diagonal entries gives \(\eta(\Psi_h)\le4r\). For the tuple \(L=(L_{ij})\) use the norm squared \(\sum_{ij}\|\cdot\|_2^2/a\). Changing the left and right unitaries separately gives \(\|(\Psi_h-T_h)L\|\le4\sqrt r\) by the two sum identities on p.~8. Both output tuples have norm at most one.
+
+\panel{\co The raw deficit differs from \(d_h\) by at most \(4\sqrt r\) and the return deficit from \(2d_h-d_h^2\) by at most \(8\sqrt r\). The entropy increase on \(\omega\) is at most \(t\log d\) since only the \(Q\) block changes. For \(h=1\),
+\[
+           q\Delta(\Psi_1)\longrightarrow4,\qquad
+           q\Delta(\Psi_1^*\Psi_1)\longrightarrow8 .
+\]}
+
+\co There are \(q\) choices. Each matrix is invariant under permutations of the other \(q-1\) sites, so p.~5 gives a polynomial product expansion even including the controlling register. Together with (4) this proves order \(\log q\) shared amplitude cost for this failure mode.
+
+\pgt{10}{A weak phase at the critical precision}{1 \quad CONTINUOUS INTERACTIONS ON ARITHMETIC RECORDS}
+\co An arbitrary number of labels alone does not imply a visible loss. Scale the rotation on \(R_S\) by using \(I+(\ee^{\pm i\theta}-1)R_S\) with equally likely signs. Averaging cancels the sine term. The resulting channel on the data is exactly
+\[
+         T=(1-\beta)\id+\beta\Psi_h,\qquad \beta=\sin^2(\theta/2).
+\]
+\co A finite rational version takes \(\ee^{i\theta}=(m+i)/(m-i)\) with positive integer \(m\), giving \(\beta=1/(m^2+1)\). The reduced tensor is rational. For strictly rational reversible matrices the imaginary part can act by the real two-by-two quarter turn on a tracial neutral bit. Tracing the bit cancels the odd terms and gives the same mixture.
+
+\subh{Use a single adèlic pointer}
+\co Work on the actual coordinates of the calibrated operator. The head \(1/2<\lambda\le1\) of the window on p.~15 has Haar finite coordinate \(y\). There are \(b=2\binom qh\) signed masks. Take the first integer \(B\) such that \(M=\operatorname{lcm}(1,\ldots,B)\ge b\). Give each signed mask \(\lfloor M/b\rfloor\) residues of \(y\bmod M\), and use identity on the rest. The active fraction is \(\alpha=b\lfloor M/b\rfloor/M\in[1/2,1]\).
+
+\co Now \(B=O(\log b)\) and \(M<Bb\). Indeed for each prime \(p\), counting multiples in the three factorials gives
+\[
+       v_p\binom{n}{a}=\sum_{i\ge1}\left(\lfloor n/p^i\rfloor
+             -\lfloor a/p^i\rfloor-\lfloor(n-a)/p^i\rfloor\right)
+                       \le\lfloor\log_p n\rfloor .
+\]
+\co Thus the least common multiple up to \(n\) dominates the central coefficient, at least \(2^n/(n+1)\). By minimality the last step multiplies by at most \(B\). A residue change has metric distance at least \(1/(1+\log B)\) because all needed prime powers are at most \(B\).
+
+\co Let \(f\) be a tent of height one on \([5/8,7/8]\), zero elsewhere. Put \(c^2=V/\int f^2\,\dd\lambda\), \(m=\lfloor\sqrt{\alpha h}\rfloor\), and for large \(h\) take
+\[
+             \theta(\lambda)=2\arcsin(c f(\lambda)/\sqrt{m^2+1}).
+\]
+\co Use identity on surplus cells and off the integral finite coordinates. Trace averaging gives exactly \(\beta=\alpha/(m^2+1)\sim1/h\), the same as the finite tracial implementation with inactive labels. The arithmetic state changes this by a fixed positive factor, since its real density is proportional to \(\dd\lambda/\lambda\).
+
+\pgt{11}{A small differential can still lose the signal}{1 \quad A BOUND UNIFORM IN DATA DIMENSION}
+\co The multiplier \(U\) of p.~10 equals identity off a compact strip. Its deviation and real Lipschitz constant at fixed finite coordinate are \(O(h^{-1/2})\). With the metric on p.~15 its matrix Lipschitz constant is \(O((1+\log B)/\sqrt h)\). Applying a scalar estimate separately to all entries would introduce a spurious dimension factor. The real dependence uses just two scalar functions, each multiplying a fixed operator-valued residue table. Page 12 proves the same order for the full differential, including the additive Fourier copies.
+
+\subh{Choose how many sites each sign can see}
+\co For any \(\beta\), the estimates of pp.~8--9 give
+\[
+ \begin{split}
+ \eta(T)&\le4\beta r,\qquad S(T\omega)-S(\omega)\le t\log d,\\
+ |\Delta(T)-\beta d_h|&\le4\beta\sqrt r,\\
+ |\Delta(T^*T)-(2\beta d_h-\beta^2d_h^2)|&\le8\beta\sqrt r .
+ \end{split}
+\]
+\co The return estimate follows by comparing squared tuple norms, since replacing \(\Psi_h\) changes the tuple by at most \(4\beta\sqrt r\). Choose \(h=\lceil A(\log\log q)^2\rceil\) eventually with fixed \(A\ge1\). Then \(B=O(h\log q)\) and \(\log B\le(1+o(1))\log\log q\).
+
+\panel{\co The full differential is \(O(1/\sqrt A)\) asymptotically, so any fixed positive cap can be met. Meanwhile
+\[
+               q\Delta(T)\longrightarrow4,\qquad
+               q\Delta(T^*T)\longrightarrow8 .
+\]
+Taking \(h=\lceil(\log\log q)^3\rceil\) even makes the commutator tend to zero. The common multiplier uses a continuous real phase. The rational register on p.~10 realizes its trace-averaged data channel exactly.}
+
+\co For the latter implementation each controlled matrix is invariant separately on the \(h\) marked sites and the remaining \(q-h\) sites. The interpolation of p.~5 uses at most \((q+1)^6\) products per label. Including all \(M\) labels and the extra neutral bit costs \(O(h\log q)\) shared amplitude bits. The projection \(B_S\) can be obtained by rational column elimination, so the bound applies within the stated comparison. We do not infer a polynomial gate count.
+
+\pgt{12}{Why the full commutator is small}{1 \quad THE FOURIER AND INDEX COPIES}
+\co Write \(U-I\) as the sum of two terms \(a(t)B_{\rm op}(y)\), with \(a=\cos\theta-1\) or \(i\sin\theta\), \(B_{\rm op}=R_S\) or the signed \(R_S\), zero off \(\widehat\Z\). Each \(B_{\rm op}\) is a contraction. The real functions have sup norm and ordinary Lipschitz constant \(O(h^{-1/2})\). Rescale these two bounds to one for this page. Write \(X'=M_{a\one_{\widehat\Z}}\), \(C_B=M_{B_{\rm op}}\). The multiplier \(X=C_BX'\) has metric Lipschitz constant \(O(1+\log B)\). We show
+\[
+                   \|[D_\Delta,U]\|=O((1+\log B)/\sqrt h).
+\]
+
+\co Use \(T,T_{\rm aux},V_{\rm emb},D_0\) for the two resolutions, the embedding and the seed of \diagref{pp.~5--8}. Set \(J=\min\{j: L_j=2^{4^j}\ge B\}\). At levels \(j\ge J\) the finite cell groups \(M_{2j}^3\widehat\Z\), \(M_j=\operatorname{lcm}(1,\ldots,L_j)\), lie in \(M\widehat\Z\) since \(M\mid M_j\) by p.~10. Hence \(C_B\) commutes with these cutoffs. The finite Fourier transform preserves each cell projection, giving the same conclusion for Fourier conjugation. The contribution below \(J\) costs \(O(\sqrt J)\) by telescoping the jumps of \(\sqrt j\). This controls both Haar resolutions, including the geometric one. For \(X'\) the scalar estimates of \diagref{p.~8} apply. The geometric translation term uses the matrix Lipschitz bound directly.
+
+\co On the seed let \(C_0\) evaluate \(B_{\rm op}\) at the finite centers. It commutes with \(T\) and the real term. For the finite Clifford term the freezing estimate of \diagref{p.~6} holds with matrix norms. Freezing all high-weight bits changes a multiplier of metric constant \(L\) by at most \(L/(1+t_0)\) at threshold \(t_0\). The remaining Clifford sum tensored with identity has unchanged norm. Thus the seed commutator costs \(O(1+\log B)\).
+
+\co In position the additional embedding error, beyond \(C_B Z_{X'}T\) in the notation there, is
+\[
+          (C_B V_{\rm emb}-V_{\rm emb} C_0)\,X'_0 T .
+\]
+\co The parentheses vanish on seed levels \(j\ge J\) since each embedding ball there lies in a single class modulo \(M\), as its radius group is contained in \(M_j\widehat\Z\). Inserting the low projection costs \(O(\sqrt J+1)\) by commuting \(T\) past \(X'_0\). In Fourier the seed test is zero, so the error is just the scalar error times the conjugated contraction on the left. These estimates apply to adjoints. The lift formula on p.~8 of that note and the bounded sign shift now prove the claim after rescaling.
+
+
+\pgt{13}{How compactness limits the Kraus span}{1 \quad A LOWER BOUND FROM THE SAME POINTER}
+\co Suppose a single common pointer implements \(T(X)=\int_W U(z)XU(z)^*\,\dd\tau(z)\) on the slice, with no other source of randomness. Assume permutation covariance and the common differential bound \(C\). We allow any unitary multiplier, even one unrelated to the previous construction. Write \(R\) for the Kraus rank and \(D_z\) for the diagonal part of \(U(z)\) in the word basis.
+
+\co Put \(v(z)=d^{-1/2}(U(z)_{xx})_x\), and \(G=\int v(z)v(z)^*\,\dd\tau(z)\). This is the normalized diagonal Gram matrix of p.~8, with trace \(1-\eta\). Denote the degree projections by \(E_i^{\rm sp}\) and let \(\mu_i=\Tr(G E_i^{\rm sp})\). By covariance, within degree \(i\) the matrix is scalar with eigenvalue \(\mu_i/(\binom qi-\binom q{i-1})\). Set \(s=\sum_{i\ge1}\mu_i\).
+
+\subh{Only a small mass can be nonconstant}
+\co Cover the window by real intervals of length \(1/L\) and finite residues modulo \(\operatorname{lcm}(1,\ldots,L)\). At most \(N=L^{L+1}\) cells suffice, of diameter at most \(1/(1+\log L)\). Pick one representative per nonempty cell. Let \(P_*\) project onto their diagonal vectors and the constant vector. By the matrix Lipschitz estimate and unit normalization,
+\[
+ \Tr((I-P_*)G)\le C^2/(1+\log L)^2 .
+\]
+\co Every eigenvalue off the constant vector is at most \(s/(q-1)\), so the left side is at least \(s(1-N/(q-1))\). Take \(L=\lfloor\sqrt{\log q}\rfloor\), with \(N=q^{o(1)}\). Thus
+\[
+                 s=O\big(C^2/(\log\log q)^2\big).                \tag{5}
+\]
+\co The full purified trace output has the same approximation by a subspace of dimension at most \(N\), using normalized vectorizations of the full unitaries instead of diagonal vectors. Its distance from \(\Ch(\Phi)\) is at least \(1-C^2/(1+\log L)^2-N/d-u\), by p.~7. This tends to one at bounded \(C\), even without covariance. In particular the exact spectral channel cannot be approximated on this reference by such a pointer.
+
+\pgt{14}{The joint price of a failed test}{1 \quad A SHARP ORDER FOR A SINGLE COMMON POINTER}
+\co Let \(J\) be the largest degree with \(\mu_J>0\), or zero if none. The commutator energy on p.~8 splits orthogonally into the diagonal and off-diagonal parts of each Kraus matrix. Indeed \([D_z,L_{ij}]\) is supported on the partial permutation graph of \(L_{ij}\), and the commutator of a zero-diagonal matrix vanishes there. The latter contributes at most \(2\eta\) by the same two sum identities. Pairing the former with the distance-one matrix gives
+\[
+         \Delta(T)\le 2\eta+\sum_{i=1}^J\mu_i\,\frac{i(q+1-i)}{k(k+1)}
+                   \le 2\eta+\frac{5Js}{q}.
+\]
+\co The diagonal energy is precisely the graph Laplacian quadratic form on \(v(z)\) averaged over \(z\), normalized by the vertex degree \(k(k+1)\). The displayed eigenvalues follow from \eight{p.~10}.
+
+\panel{\co With a fixed positive cap, \(\eta=o(1/q)\) and \(q\Delta(T^*T)\) bounded below by a positive constant, the least possible order of \(\log_2 R\) is
+\[
+                            \Theta\big(\log q\,(\log\log q)^2\big).
+\]
+The same order holds for the least shared amplitude price of a rational reversible realization of such a reduced channel, with one separate initially independent register. It also holds with the same lower bound on the raw scaled deficit in place of the return condition.}
+
+\co Indeed \(\Delta(T^*T)\le2\Delta(T)\), so (5) forces \(J=\Omega((\log\log q)^2)\). Since \(\rank G\le R\), a nonzero degree \(J\) requires \(R\ge\binom qJ/(q+1)\). Use monotonicity through \(k\) and \(\binom qi\ge(q/i)^i\) at \(i\) a small fixed multiple of \((\log\log q)^2\). Page 3 transfers this to any such register cut. Pages 10--12 give the matching order and vanishing total entropy loss. If \(C\to0\), the lower bound grows by an unbounded factor.
+
+\co The differential is imposed on a common-coordinate realization. The rational price is for a finite realization of the same channel. There is no assigned ATG entry height here for a continuous real phase. The sharp order concerns failure by some positive constant at scale \(1/q\), with exact covariance and a fixed window. Additional independent hidden registers would invalidate the covering argument.
+
+\pgt{15}{One arrow can test the whole window}{2 \quad THE METRIC ON THE SAME COORDINATES}
+\co The corner of \meas{pp.~2--4} uses probability Haar \(\dd y\) on \(F_0=\widehat\Z\) and
+\[
+ W=\{(\lambda,y): y\in F_0,\ 0<\lambda\le1,\quad
+     -\log\lambda\le(1+v_p(y_p))\log p\ \text{for every }p\}.
+\]
+\co Write \(V=\int_W\dd\lambda\,\dd y\) and \(\dd\tau=\dd\lambda\,\dd y/V\). The calibrated operator on the ambient adèles gives the following metric by \diagref{pp.~4, 12},
+\[
+ \dist_A(x,x')^{-1}=1+\min\left\{[-\log|\lambda-\lambda'|]_+,
+                \inf_p[1+v_p(y_p-y_p')]_+\log p\right\}.
+\]
+\co Use infinity for zero differences within a coordinate. Let \(U(x)\) be a unitary matrix multiplier with \(\|[D_\Delta,U]\|\le C\) in the common representation. By \nine{p.~4}, its operator norm Lipschitz constant is at most \(C\).
+
+\subh{What is measured}
+\co Let \(F\) average rotations \(\alpha_g\) by \(g\in H=\Z_2^\times\), \(J_U=\Ad U\), \(C_g=U^*\alpha_g(U)\). The partial arrow \(w_r\) carries \(x\) to \(rx\) if both are in \(W\). Suppress tensor identities. Use the normalized product trace on the data and the corner. Put \(A_0=W^*(-\log\lambda,w_r:r\in\Q_{>0})\) and
+\[
+  e_r=\|(1-F)J_U w_r\|_2,\quad
+  \zeta^2=\int_H\|C_g-I\|_2^2\,\dd g,\qquad
+  \epsp=\sup_{b\in\U(A_0)}\|(1-F)J_U b\|_2.
+\]
+\co For \(b\) fixed by \(H\), averaging the square gives \(2\|(1-F)J_U b\|_2^2=\int\|[C_g,b]\|_2^2\,\dd g\). Subtract identity inside the commutator to get \(\epsp\le\sqrt2\,\zeta\). For one graph, the product formula gives
+\[
+ \int_H\int_{\{x,rx\in W\}}\|C_g(x)-C_g(rx)\|_{2,\rm mat}^2
+                            \,\dd\tau(x)\,\dd g=2e_r^2 .         \tag{6}
+\]
+\co This is an absolute error on the normalized window. Dividing by the square root of the domain mass changes the operational meaning of a tolerance.
+
+\pgt{16}{Move one coordinate before using the arrow}{2 \quad HOW TO REPLACE A LONG LIST}
+\co Choose \(M=2^j\), an odd prime \(p>M\), \(a=M(1+\lfloor p/M\rfloor)\) and \(r=a/p>1\). It is in lowest terms since \(a<2p\). Write \(E_p x\) for the point obtained by multiplying just \(y_p\) by \(p\). It remains in \(W\) and moves by at most \(1/(1+\log p)\).
+
+\panel{\co A single measurement gives
+\[
+ \boxed{\displaystyle
+ \zeta\le \frac{2C}{1+\log p}+\frac{C}{1+(j+2)\log2}
+          +2\sqrt{\frac{a-p}{aV}}+\sqrt{2p}\,e_{a/p}.}             \tag{7}
+\]
+The map \(E_p\) is used only to compare nearby values of \(U\) in the proof. It is neither a measured rational arrow nor a required physical operation.}
+
+\co Discard \(\lambda>1/r\), of trace at most \((a-p)/(aV)\). Else \(r E_p x\in W\). Its real depth decreases, its coordinate at \(p\) is \(a y_p\), and every other finite valuation is at least its original value. In particular the valuation at two is at least \(j\). Any unit rotation there has displacement at most \(1/(1+(j+2)\log2)\).
+
+\subh{Why the price includes a square root}
+\co Compare \(C_g(x)\) first with \(C_g(E_p x)\), then with \(C_g(r E_p x)\), then with identity. The first change costs at most twice the Lipschitz bound for \(U\), since the edit commutes with the rotation. The last costs the rotation bound for \(U\) at the destination. For the middle term, multiplication by \(p\) on one finite coordinate pushes forward the source measure with density at most \(p\) relative to \(\tau\). Apply (6). Take the triangle inequality in the joint \(L^2\) space and use two on the discarded strip to obtain (7).
+
+\co The earlier estimate \nine{p.~6} paid for points without a prime divisor from the list by discarding their mass. Here most such points are compared with a smaller measured set. A large amplitude variation across that edit would violate the calibrated differential bound.
+
+\pgt{17}{Height, sample mass and error}{2 \quad A QUANTITATIVE CHOICE OF DENOMINATOR}
+\co Set \(B=2^j(j+1)^4\) and take the first prime \(p>B\). Then \(\log p=j\log2+O(\log(j+1))\). To verify existence in this range put \(n=2B\lceil\log_2 B\rceil\). If all prime factors of \(\binom{2n}n\) were at most \(B\), the valuation calculation of p.~10 would bound it by \((2n)^B\). But the central coefficient is at least \(4^n/(2n+1)\), larger for all sufficiently large \(B\). Thus \(p\le2n\) eventually.
+
+\co The logarithmic height is \(\log a\), the strip term is \(O(j^{-2})\) and the two metric terms together are \(O(C/j)\). For a target \(\zeta\le\epsilon\), fixed \(C>0\), choose \(j\) a sufficiently large constant times \(1/\epsilon\) and require \(e_r\le\epsilon/(2\sqrt{2p})\). The number of tests is one. The absolute error is amplified by \(\exp(O(1/\epsilon))\).
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(j\)&Denominator \(p\)&\(\log a\)&Bound at \(e_r=0\)&\(\sqrt{2p}\)\\
+\midrule
+4&10\,007&9.21&0.4670&141.5\\
+8&1\,679\,627&14.33&0.2877&1\,833\\
+16&5\,473\,632\,257&22.42&0.1686&104\,629\\
+24&6\,553\,600\,000\,019&29.51&0.1223&\(3.62\,10^6\)\\
+32&5\,093\,491\,910\,639\,617&36.17&0.0969&\(1.01\,10^8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co Here \(C=1\), with the error-free bound rounded up. The sample mass \(\mu_r=\tau\{x,rx\in W\}\) obeys
+\[
+      (1/r-1/2)/(pV)\ \le\ \mu_r\ \le\ 1/(aV).
+\]
+\co Use the head with \(p\mid y_p\) for the lower bound. For the upper bound require that same divisibility and \(\lambda\le1/r\). Thus the conditional error \(e_r/\sqrt{\mu_r}\) has bounded amplification in (7). Obtaining conditional data by waiting for unconditioned samples has mean waiting time \(1/\mu_r\) under independent sampling.
+
+\pgt{18}{Why composite arrows cannot remove the cost}{2 \quad A PHASE INVISIBLE TO LOW TESTS}
+\co Fix a list of \(L\ge1\) rational arrows and a cutoff \(B\ge16\). For each nonidentity arrow \(a/b\) in lowest terms with \(\max(a,b)\le B\), select a prime divisor of the numerator if it exceeds one and do the same for the denominator. Include 2. Write \(S\) for the selected primes, \(m_S=\prod_{p\in S}(1-1/p)\) and \(E=\{y\in F_0:p\nmid y_p\ \forall p\in S\}\).
+
+\co Choose \(0\le\rho\le1\), zero outside \([5/8,7/8]\), one on \([11/16,13/16]\), piecewise linear with slopes at most 16 in magnitude. On a two-level mark take \(U=\diag(1,u)\), with
+\[
+ u=\exp(i\theta\rho(\lambda)\one_E(y)\one_{\{y_2=1\bmod8\}}),
+       \qquad \theta=\min(1,C/(1+\log B)).
+\]
+\co The perturbation is compactly supported in the unit strip. A change of a finite indicator costs distance at least \(1/(1+\log B)\). For the real factor, \(\min(1,16s)(1+[-\log s]_+)\le1+\log16\). If a finite indicator changes, use the full amplitude bound \(\theta\). Otherwise use the real estimate. By \diagref{p.~12}, \(\|[D_\Delta,U]\|\le C\).
+
+\panel{\co On every selected low graph the defect vanishes exactly. At a point in the support, an outgoing noninteger arrow would require divisibility by a selected prime. An outgoing integer \(>1\) leaves the window. Apply the same argument to the inverse to exclude incoming arrows. Rotations preserve the avoidance condition.}
+
+\co For any higher arrow, its domain has mass at most \(1/(V\max(a,b))\) since \(b\mid y\) and \(\lambda\le\min(1,b/a)\). Subtract the original \(w_r\) before applying \(1-F\) to obtain \(e_r\le 2\theta/\sqrt{VB}\). These arguments allow composite numerators and denominators, repeated tests and either direction. With only low arrows, every composed path also misses the support.
+
+\subh{An example of the excluded region}
+\co For the three arrows \(5/3,9/10,14/15\) one choice is \(S=\{2,3,5\}\). At the head, points avoiding all three divisors have finite Haar probability \(4/15\). At such a point neither orientation of any of these arrows is defined. An unchanged sign on all measured graphs therefore leaves an entire positive-measure region untested. The next argument shows that another pointer observable can detect the deficit.
+
+\pgt{19}{A matching obstruction for short lists}{2 \quad WHAT A UNIFORM ESTIMATE MUST PAY}
+\co On the plateau in \(E\) the exceptional residue has conditional probability \(1/4\) under rotation. For the data flip \(X\), the squared lost norm is at least
+\[
+              \|(1-F)J_U X\|_2^2\ \ge\
+           \frac{m_S}{8V}\frac{3}{16}|1-\ee^{i\theta}|^2 .
+\]
+\co The least retained data amplitude is at least \(1/2\) since each conditional phase mean has modulus at least that large. Apply \eight{p.~6}, which bounds this lost norm by \(\sqrt2(1+\kappa^{-1})\epsp\) at retained amplitude \(\kappa\). Thus \(\epsp\ge c_0\theta\sqrt{m_S}\) for an absolute \(c_0>0\). At fixed \(L\), \(m_S\ge2^{-(2L+1)}\).
+
+\panel{\co Suppose for some fixed \(C>0,L\) a test guarantees
+\[
+          \epsp\le\epsilon+A\Big(\sum_{r}w_r e_r^2\Big)^{1/2},
+          \qquad w_r\ge0,\quad\sum w_r=1 .                       \tag{8}
+\]
+Then both the largest logarithmic height and \(\log A\) are \(\Omega_{C,L}(1/\epsilon)\) as \(\epsilon\downarrow0\). Equation (7) achieves both orders with one arrow.}
+
+\co Take \(B=\exp(c/\epsilon)\) with \(c>0\) sufficiently small depending only on \(C,L\). The example then has \(\epsp>2\epsilon\). If all arrows were low, all measurements would be zero. Regardless of how high the other arrows go, their maximum error is at most \(2\theta/\sqrt{VB}\), so \(A\ge\epsilon\sqrt{VB}/(2\theta)\). The same argument applies to a maximum-error guarantee. Renormalizing a weighted sum changes its reported amplification.
+
+\co The conclusion concerns estimates from these whole-graph errors. It covers a proof using many stages if its final guarantee is (8) on that list. It does not apply unchanged to measurements conditioned on rare sets or to arbitrary additional observables. For a direct path from odd \(y_2\) to valuation \(j\) the sum of the positive logarithmic heights is at least \(j\log2\) by additivity of valuation. The lower bound above makes no assumption that the proof actually follows such a path.
+
+\pgt{20}{How much can many tests help?}{2 \quad LIST LENGTH AND RETURN PRECISION}
+\co For \(z\ge2\) the reciprocal product \(\prod_{p\le z}(1-1/p)^{-1}\) is \(O(1+\log z)\). Here is an elementary estimate. Primes in \((m,2m]\) divide \(\binom{2m}{m}\), so dyadic summation gives \(\sum_{p\le z}(\log p)/p=O(1+\log z)\). For \(s=1+1/\log z\),
+\[
+ \log\prod_{p\le z}\frac{1-p^{-s}}{1-p^{-1}}
+    \le 2(s-1)\sum_{p\le z}\frac{\log p}{p}=O(1).
+\]
+\co The remaining product at \(s\) is at most \(\sum_{n\ge1}n^{-s}\le1+\log z\) by expanding the geometric series. Use \(z=\min(B,4L+4)\). The omitted selected factors above \(z\), if any, have product at least \(1-(2L+1)/z\ge1/2\). Thus
+\[
+              m_S\ \gtrsim\ \frac1{1+\min(\log B,\log(L+1))}.
+\]
+\co Set \(H_0=\log B\) equal to the largest test height, enlarged to \(\log16\) if necessary. At zero test errors the worst defect is at least a constant depending on \(C>0\) times
+\[
+                \frac1{(1+H_0)\sqrt{1+\min(H_0,\log(L+1))}} .    \tag{9}
+\]
+\co Even arbitrarily long lists therefore need \(H_0=\Omega_C(\epsilon^{-2/3})\) to guarantee defect at most \(\epsilon\). Whether this is achievable for growing lists is open.
+
+\subh{Back to opposite arrows}
+\co For a single common pointer the tuple norm bound of \nine{p.~7} gives return deficit at most \(8\zeta^2\). To guarantee \(o(1/q)\) by (7) take \(j/\sqrt q\to\infty\) and \(\sqrt p\, e_r=o(q^{-1/2})\). With boundedly many tests, a uniform certificate of \(\epsp=o(q^{-1/2})\) in (8) needs heights and log amplification growing faster than \(\sqrt q\). This necessity concerns certification of the full pointer. It need not hold for a direct test of one data observable. Neither a calibrated operator on a different tensor leg nor a bare tensor comparison requires anyone to run the test.
+
+\pgt{21}{Keep one decision between blocks}{3 \quad THE THREE-WEIGHT CROSSING PROBLEM}
+\co Take \(N=2k\ge6\). A charge bit and a neutral register visit one bit at a time in a fixed order. Each gate preserves the sum of site occupation and charge. The register starts and ends at the same clean address with charge zero. The unsigned crossing complements weight \(k\) and fixes weights \(k\pm1\). We say explicitly when the circuit fixes all other weights as well.
+
+\co On balance write \(X\) for full complement. For a pair \(e=ij\), make a smaller crossing on the other \(N-2\) sites, then swap \(i,j\). As in \nine{p.~25}, the result is
+\[
+                  H_e x=X^{d_e}x,\qquad d_e=x_i\oplus x_j .
+\]
+\co The smaller block sees its three permitted weights, and every \(d_e\) is invariant under full complement. A static list of these calls and fixed permutations cannot complement every balanced input when \(k\) is even, by \nine{p.~26}.
+
+\panel{\co Use one live neutral bit \(b\). A read \(A\) adds the current first site \(t\) to \(b\) modulo two. A call \(B_j\) performs \(H_{1j}\) only if \(b=1\), leaving \(b\) unchanged. Its internal workspace returns clean. At eight sites start \(b=1\) and for each \(j=2,\ldots,8\) perform \(A,B_j,A,B_j\) in that order.}
+
+\co If \(d_{1j}=0\) this is identity. If \(d_{1j}=1\), the two updates are \(b\gets b+t\) and \(t\gets t+b\). The four steps give
+\[
+               G(t,b)=(t+b,t),\qquad G^3=I.
+\]
+\co There are exactly \(k=4\) mixed pairs in the star, so the net map is \(G^4=G\). The first bit has changed, hence the whole word has been complemented. Clear the live bit by \(b\gets b+t_{\rm final}+1\). Initialization and this last constant can be folded into visits.
+
+\co This works for every \(k\equiv1\bmod3\). For \(k\equiv2\bmod3\) reverse each four-step group to apply \(G^{-1}\). It costs \(2(N-1)\) smaller calls. At \(3\mid k\) this particular program acts trivially before cleanup. One live bit is minimal at eight in this model of individual reads and bit-controlled calls, since a single neutral state leaves only a static list.
+
+\pgt{22}{Four calls suffice at eight sites}{3 \quad USE THE WORKSPACE BEFORE THE CALL}
+\co For \(j=2,\ldots,k+1\) write into the decision bit the predicate that all sites \(1,\ldots,j-1\) agree. Use the bit to control \(H_{1j}\) and erase it by the same predicate. It is unchanged by the call. Among the first \(k+1\) sites there is a first difference from site one. Exactly there the enabled call acts nontrivially. This gives \(k\) calls for all \(k\).
+
+\subh{An eight-site gate budget}
+\co Use a temporary counter modulo four. Compute the sum of the \(j-2\) earlier differences \(d_{1i}\) for \(2\le i<j\). For each difference with current first bit \(t\) perform
+\[
+         b_0\gets (-1)^t(b_0+t),\qquad b_0\gets b_0+x_i,\qquad
+         b_0\gets(-1)^t b_0 .
+\]
+\co These three separate visits add \(t+(-1)^t x_i=d_{1i}\). The count cannot wrap for \(j\le5\). Toggle the decision bit if the result is zero and reverse the counter visits. This leaves the scratch clean before the call. Repeat the whole predicate after the call. Neutral-only gates may be folded into an adjacent visit. Every update is reversible and preserves charge.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Operation on eight sites&Count&Visits\\
+\midrule
+Six-site crossings with eight neutral states&4&60\\
+Omitted pair swaps with the charge bit&4&12\\
+Compute and erase decisions&\(12(0+1+2+3)\)&72\\
+Outer sweeps for the three-weight promise&2&16\\
+\midrule
+Total&&160\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co The outer sweeps compute whether parity equals \(k\bmod2\) and erase that flag afterwards. The promise makes this a balance test. Disable the entire inner program on neighboring weights. The scratch reuses the eight neutral states of the six-site table of \nine{p.~23}. With both flags the construction uses at most 32 neutral states per charge. Only one word-dependent decision remains live on balance at a call. The optional minus sign on balance can be supplied on the first sweep.
+
+\pgt{23}{The call count is sharp even with memory}{3 \quad FIXED PAIRS AND ARBITRARY NEUTRAL DECISIONS}
+\co Allow any neutral computations that leave the data unchanged, fixed permutations and calls to \(H_e\) on a predetermined list of pairs. Enable decisions may depend on the word and on all past decisions. The internal crossing and pair swap of an enabled call act together as in p.~21. A disabled call has the same visit slots. We count a completed smaller invocation each time.
+
+\panel{\co On balance the minimum number of such slots is \(k=N/2\), even with an arbitrarily large live register. This lower bound also allows coherent controlled calls. Hence a linear number of visits is impossible by this specific method.}
+
+\co Move all fixed permutations to the end, relabeling earlier or later pairs as appropriate. Every trajectory from \(x\) then lies in \(\{x,Xx\}\) before the final permutation \(\Pi\), even for coherent controls. To succeed, \(\Pi\) must carry each \(k\)-set to itself or its complement. If \(\Pi i=j\ne i\), choose \(u\notin\{i,j\}\) and a \(k\)-set containing \(i,u,\Pi u\) and omitting \(j\). This is possible for \(k\ge3\). Its image contains \(j\) and intersects it in \(\Pi u\), a contradiction. Thus \(\Pi=I\).
+
+\subh{The graph of possible decisions}
+\co With fewer than \(k\) edges the graph on \(2k\) vertices has at least \(k+1\) components. Their sizes admit a subset summing to \(k\). Indeed if the sorted sizes are \(a_1,\dots,a_m\), the excess \(\sum(a_i-1)\le k-1\). A first gap \(a_i>1+\sum_{j<i}a_j\) would imply \(a_i\ge i+1\), so the excess is at least \(i(m-i+1)\ge m\), impossible. Without a gap, induction gives all subset sums.
+
+\co Choose those components as the ones of a balanced input. Every tested pair is constant. No decision can cause a complement on this input. This proves the lower bound. A separate complete smaller crossing requires at least \(2(N-2)-1\) visits by the last-visit argument of \nine{p.~20}. Thus these slots alone cost at least \(k(2N-5)\) visits. Branch-dependent pair choices or data changes outside the stated calls require separate analysis.
+
+\pgt{24}{An eight-site circuit in 22 visits}{3 \quad A DIRECT SCHEDULE WITH MUTABLE SITES}
+\co Dropping the requirement that the data change only by \(H_e\) makes a large difference. The following order, with site numbers starting at one, implements the unsigned operation on all 256 words with 53 neutral states per charge,
+\[
+        \underbrace{12345678}_{\text{first visits}}\quad
+        \underbrace{547362}_{\text{intermediate visits}}\quad
+        \underbrace{87654321}_{\text{last visits}} .
+\]
+\co The complete table is in \texttt{gates.csv}. A row maps address \(2(53c+b)+x\) to the indicated entry, starting at address zero. Here \(c,b,x\) are charge, neutral state and visited bit. Each row permutes all 212 addresses within the sectors \(c+x\). Start \(c=b=0\). The table fixes every unbalanced word and complements the 70 balanced words, with clean return in both cases.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Visit&Site&Data after visit&Charge&Neutral\\
+\midrule
+0&--&\texttt{01010101}&0&0\\
+2&2&\texttt{00010101}&1&1\\
+7&7&\texttt{00010111}&0&15\\
+8&8&\texttt{00010110}&1&26\\
+9&5&\texttt{00011110}&0&37\\
+10&4&\texttt{00001110}&1&36\\
+12&3&\texttt{00101110}&0&26\\
+13&6&\texttt{00101010}&1&49\\
+21&2&\texttt{00101010}&1&0\\
+22&1&\texttt{10101010}&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co In this run the last occupied carrier crosses eight further visits before returning the charge to site one. The neutral state changes several times while the data stay fixed. The classical permutation also works coherently with any reference. Multiplying by \((-1)^x\) at each first visit and by the constant \(-1\) adds the desired minus sign on balance on the three-weight promise only.
+
+\co To obtain the table, solve the two-way binary wire equations of \nine{pp.~19--22}, retain prefix and suffix labels at the two ends, then merge equal-charge carrier states when the forward and inverse local addresses remain compatible. The table itself is an independently replayable witness. The number 53 is an upper bound.
+
+\pgt{25}{Which shorter routes can be excluded?}{3 \quad THE EXPECTATION TEST AT EIGHT SITES}
+\co On the promise use all 182 words of weights \(3,4,5\). Let \(f\) be the required involution. On a wire leaving step \(i\) and entering step \(j\), write \(A_i\) for all sites visited through \(i\), \(B_j\) for those visited from \(j\) to the end. Use the equivalence relation generated by
+\[
+             x|_{A_i}=x'|_{A_i}\qquad\text{or}\qquad
+             f(x)|_{B_j}=f(x')|_{B_j}.
+\]
+\co The reduced state on that wire is constant on each class. Forward evolution has not seen the remaining input. In the inverse run the memory is clean and the remaining outputs have not been seen. Intervening visits do not act on the wire. This applies both to the carrier between successive visits and to a stored site between visits to it.
+
+\co At one visit write the two incoming occupation expectations as \(a,b\) and the two outgoing ones as \(c,d\). The four entries \(a,b,1-c,1-d\) lie in \([0,1]\) and sum to two, by conservation. Any two zeros or any two ones force the other two entries. Iterate over visits and classes until stable or inconsistent. This is a necessary test even with arbitrarily many coherent neutral states.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Visits&Canonical schedules&Surviving the test\\
+\midrule
+15&2\,636&0\\
+16&123\,746&0\\
+17&3\,319\,568&0\\
+18&64\,710\,968&0\\
+19&1\,026\,384\,072&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co A last visit before the last first visit is impossible. Flipping an unseen bit of a balanced word would change the required final bit of the completed site. Thus at most one singleton is possible. Merge consecutive repeats and quotient by order of first use and reversal as in \nine{p.~21}. The C++ enumeration imposes these restrictions. Reversal is valid for the involutive target with clean return.
+
+\panel{\co The verified interval for the minimum number of visits at eight sites is \(20\le T\le22\). It applies both to the three-weight promise and to the stronger unsigned task. It does not determine the minimum neutral register.}
+
+\pgt{26}{An exact minimum for reversed sweeps}{3 \quad A CERTIFICATE USING SEVERAL INPUTS}
+\co Prescribe a sweep over all eight sites and its reversal at the end. Leave the middle arbitrary. The program of p.~24 uses six middle visits. Here we exclude every shorter middle, with no neutral dimension restriction. Page 25 leaves lengths 20 and 21. Removing consecutive repeats preserves this form or gives a previously excluded shorter route.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Total visits&Middle lists&After single visits&After groups&After certificate\\
+\midrule
+20&2\,100&24&0&0\\
+21&14\,707&582&4&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co For the group test sum the conservation equations over an interval, or over a contiguous segment of the first sweep and its mirror in the last sweep. Cancel internal wires. If \(a\) wires enter, \(a\) leave. The incoming occupations and the complements of the outgoing occupations sum to \(a\). Hence \(a\) known zeros or \(a\) known ones force all remaining values. Iterate these tests over the classes of p.~25.
+
+\subh{The last four middles}
+\co Use zero-based sites and visits here, as in the search. The surviving middle strings are \(25163,26153,35162,36152\), between \(01234567\) and \(76543210\). For each visit \(i\) and word \(w\), write incoming occupation minus outgoing occupation as a linear equation, moving all prescribed boundary values to the right. Subtract the equation for \(w_-\) from the one for \(w_+\) in each column and sum. Encode \(w\) as an integer with site zero the least significant bit.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\(i\)&2&3&4&7&8&12&13&16&17&18\\
+\(w_+\)&26&50&98&114&114&114&114&61&13&13\\
+\(w_-\)&14&14&30&142&142&142&142&30&30&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{\co In all four cases the right side is 8. After collecting each internal wire by its two-way class, the sum of the positive coefficients on the left is 6. Each variable lies in \([0,1]\), so the left side is at most 6. The contradiction holds for coherent gates.}
+
+\co A numerical linear program suggested the multipliers. The function \texttt{dual} checks just integer sums on the original equations. Thus 22 visits are optimal for this sweep family. The restriction is on the order of the two sweeps.
+
+\pgt{27}{A test using reduced carrier states}{3 \quad COHERENCE ACROSS A BOUNDARY}
+\co The equality of reduced states on p.~25 retains more information than the expectation of charge. Form a graph for each carrier wire, with one vertex for each two-way class. Join two classes if their reduced carriers must have orthogonal supports. Initialize with opposite definite charges. For site wires we only use opposite definite occupations. Purity of a definite site bit follows from its one-dimensional eigenspace.
+
+\panel{\co At a visit, suppose two runs enter with the same definite site bit. If either the outgoing carrier supports are orthogonal or the outgoing site bits are definitely different, the incoming carriers must have orthogonal supports. Run the same rule backwards, using equal definite outgoing bits.}
+
+\co Indeed orthogonality of either marginal support implies orthogonality of the joint supports. The local unitary preserves this relation. At the common pure endpoint the joint density is the product of the carrier density with that fixed site state, so orthogonality transfers to the carriers. No independence from the other sites is required. With an indefinite incoming site this last inference can fail because of entanglement.
+
+\subh{A concrete lower bound}
+\co Propagate edges to all representatives of their classes. A loop excludes the route. A clique of \(s\) carriers needs total dimension at least \(s\). Within a definite charge it needs that many neutral states. A greedy search in \texttt{carrier.py} gives the following witnesses for the route on p.~24. Input integers use site one as the least significant bit.
+
+\begin{center}\small
+\begin{tabular}{@{}lrlrr@{}}
+\toprule
+Inputs&After step&Words in clique&Charge&Neutral bound\\
+\midrule
+Three weights&10&15, 112, 120&unrestricted&2\\
+All words&13&3, 7, 15&0&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\co The second clique lies entirely in the empty-charge sector. Scalar charge alone gives the same value on all three states. Its failure to resolve them illustrates the extra information in the support test. The bounds here concern this particular schedule. The cliques need not be largest, and the absence of a loop does not synthesize a unitary.
+
+\pgt{28}{Linear visits with a stored word}{3 \quad ROUTING THROUGH A SMALLER SET OF SITES}
+\qu How much of the quadratic cost on p.~23 comes from the choice of blocks?
+
+\panel{\co For arbitrary \(n\) there is a fixed list of \(O(n)\) optional pair swaps that can take any binary word \(x\) to any \(y\) of the same weight. The switch settings may depend on both entire words. This gives a linear-visit reversible crossing with one charge bit and \(n\) neutral bits.}
+
+\co Here is a construction. For \(n<64\), use a fixed adjacent sorting sequence followed by its reverse, choosing the swaps to sort \(x\) and unsort to \(y\). For larger \(n\) put \(m=\lfloor n/8\rfloor\). Reserve two sets \(V_1,V_2\) of size \(m\) each, \(V=V_1\cup V_2\), and write \(U\) for the other sites. Use two sparse graphs proved to exist on p.~29.
+
+\subh{1\quad Match most differences directly}
+\co Scan a fixed list of at most \(2048n\) edges. Swap when the two sites have opposite mismatches relative to \(y\), meaning \(10\) and \(01\) in the pair of rows \((x,y)\). This fixes both sites. Mismatch sets only shrink. The first graph ensures any two disjoint sets of size at least \(n/32\) have an edge. Hence each of the two remaining sets has size less than \(n/32\), since their sizes agree.
+
+\subh{2\quad Make room, then move all differences into it}
+\co The two weights in \(V\) differ by at most \(n/32\le m\). Rearrange each word inside \(V\) so the two agree on \(V_1\). If the larger weight is \(w\), prescribe the same \(\max(0,w-m)\) occupied positions there. Both residual weights fit in \(V_2\). This takes one recursive list on each of the two words.
+
+\co Fewer than \(n/16\) sites of \(U\) still disagree. The second graph matches them into distinct positions of \(V_1\). Scan its edges on each word, choosing the same matched swaps. Now the two agree everywhere outside \(V\). One further recursive list aligns the contents of \(V\). Reverse all moves made on the target word. This is a fixed list because the two target-side lists were fixed before choosing the switches. Only the settings of individual swaps vary.
+
+\pgt{29}{Why the sparse lists exist}{3 \quad COUNTING THE CONTROLS}
+\co For the first graph choose \(2048n\) independent ordered pairs uniformly, allowing loops. The probability of missing a given pair of disjoint sets of size at least \(n/32\) in the prescribed direction is at most \(\exp(-2n)\). There are at most \(3^n\) pairs of disjoint sets. The union bound proves existence. Remove loops and repetitions.
+
+\co For the second graph choose twelve independent uniform neighbors in \(V_1\) for each site of \(U\). For \(2\le s\le n/16\) the probability that some \(s\) sites have fewer than \(s\) neighbors is at most
+\[
+ \binom ns\binom m{s-1}((s-1)/m)^{12s}
+ \ \le\ \left[\ee^2(n/m)(s/m)^{10}\right]^s .
+\]
+\co Use \(\binom ab\le(\ee a/b)^b\), bounding the second exponent by \(s\) before combining factors. Since \(n/m\le9\) and \(s/m\le9/16\), the bracket is at most \(9\ee^2(9/16)^{10}<0.22\). The sum over \(s\ge2\) is less than one and singletons always have a neighbor.
+
+\co The resulting expansion implies the matching assertion. Take a largest matching of the desired set. If a site remains unmatched, follow alternating paths from it. All reached neighbors are matched or one could augment. Their partners are reached as well. The reached left set would have fewer neighbors than its size, impossible.
+
+\subh{Count only actual visits}
+\co The length satisfies \(T(n)\le(2048+24)n+3T(2\lfloor n/8\rfloor)\), hence \(O(n)\) since the total recursive length in sites shrinks by a factor at most \(3/4\) per level. Graphs can be fixed by finite search. No efficient preprocessing claim is needed.
+
+\co Copy the basis word into \(n\) neutral bits in one sweep by controlled XOR. Use the prescribed involution to choose the swap settings from that word. A controlled pair swap takes three visits with a clean charge bit, including the same slots when disabled. Apply the involution to the stored word by a neutral permutation and erase it against the data in a final sweep. This works on superpositions by linearity. The neutral truth tables can be enormous. These are linear visits with extensive storage.
+
+\co At \(n=96\) the checker takes the complete graph minus two disjoint edges for the first list and all twelve neighbors in \(V_1\) for the second. The same itinerary routes eight pairs of words, including one whose only two mismatches lie on a missing edge. Here the two smaller regions have twelve sites each. This checks that the temporary rearrangements and their inverses are included.
+
+\pgt{30}{What has been checked?}{REPRODUCTION \quad / \quad SCOPE OF THE CLAIMS}
+\co The companion directory contains the source of this note, an offline experiment, the gate table, four numerical tables and the checks. The numbers in the large spectral examples use the logarithmic recurrence of \nine{p.~18}. The finite checks construct independent incidence projectors at small sizes. For the finite tent examples in \texttt{packing.csv} use \(m\ge3\) to keep the arcsine real. The last two columns are for the unmodified signs. The arrows in \texttt{arrows.csv} use trial division, with exact integer numerators and denominators.
+
+\subh{What the tables establish}
+\co \texttt{check\_resources.py} tests finite channel identities, the two reference comparisons, both sign averages, the finite precision of signed labels, the graph arithmetic and the controller programs. It verifies every address of every eight-site gate and all 256 outputs. The support tests in \texttt{carrier.py} reproduce the two cliques. Passing it the compiled enumerator also checks the sweep exclusions of p.~26. The lower bounds on the lengths of schedules are computational exclusions from \texttt{cuts8.cpp}. The gate witness can be checked without a solver or a repetition of that search.
+
+\co The two kinds of memory in this study have distinct functions. A discarded Kraus label carries away information about the input. A live neutral memory can retain information while a reversible computation is running and end empty. Returning the latter cleanly does not supply a way of erasing the former while keeping a noisy output on arbitrary data.
+
+\subh{What remains conditional}
+\co The cost in (2) uses an explicit extension and specified sites. The separate-environment lower bounds use that partition. The multiplier on p.~10 changes the data on a common pointer, with bounded differential in that coordinate. It is a new counterexample to the inference. A position-only phase on the data would fix every \(E_x\) and cannot realize (1) for \(0<r<1\), since \(P\) has off-diagonal entries.
+
+\co Proving a statement about the corner required the same record to carry the metric. The arithmetic comparison does not itself fix a pairing with a reference, access to a rare domain, the choice of a channel, or a schedule for swaps. The linear construction uses unrestricted neutral gates. Its cost is measured in visits.
+
+\ex These calculations are tests of proposed mechanisms for state-independent reconstruction. A local causal net, a physical interior algebra and a dynamical reason to use these experiments still have to be derived. Independent review of the comparison costs, the uniform Fourier estimate and the finite exclusions would be valuable.
+
+\pgt{31}{Three computations to do next}{QUESTIONS RANKED BY RELEVANCE}
+\subh{1\quad How stable is the joint price?}
+\qu How much error in permutation symmetry can the lower bound on p.~14 tolerate? Can a small number of exceptional directions carry all the missing signal?
+
+\co Separate the covariance error of the diagonal Gram matrix from its error on the adjacent exchange energy. Compare operator norm, trace norm and tests on transpositions. Price the register before averaging the channel over permutations. That average can increase its Kraus rank.
+
+\ex \textbf{Expected output.} A threshold for approximate covariance at which the bound still holds, or an explicit low-rank obstruction. A negative result would make the physical justification of exact replica symmetry decisive for the joint price.
+
+\subh{2\quad Can many lower arrows replace one high arrow?}
+\qu As the permitted list length grows, is the exponent \(2/3\) in the necessary height from (9) achievable?
+
+\co At each depth, separate points by the first available prime divisor. Try to propagate the angular estimate along paths supported on successively larger divisors. Compare the price of conditioning with the minimum trace mass reaching the last step. Keep absolute errors and conditional errors separate.
+
+\ex \textbf{Expected output.} An attainable relation between list size, height and error amplification. A negative answer would exhibit a second obstruction beyond points isolated from all the low graphs.
+
+\subh{3\quad Can a linear route forget its decisions?}
+\qu Can one implement the sparse routing of pp.~28--29 with bounded neutral memory, or certify a growing memory requirement for any linear route?
+
+\co First close the gap at eight sites. Extend the support calculation to joint states of a carrier and a few stored sites. In parallel, try to generate settings for a sparse matching without storing its full mismatch list. Charge the visits used to erase intermediate decisions.
+
+\ex \textbf{Expected output.} A reusable small controller or a quantitative limit on memory along linear schedules. A negative result for bounded memory would separate the existence of linear charge paths from the cost of accessible reconstruction.
+
+\end{document}

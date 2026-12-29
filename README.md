@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-10 · What does it cost to hide a signal?](Black_Hole_Information/resources/bhi-10.pdf) gives a sharp resource bound for hiding opposite arrows on one calibrated pointer, reduces the uniform test to one rational arrow and constructs a linear-visit controller with a stored input word.
+
+[Explore the reference states, arrow and controller](Black_Hole_Information/resources/resources.html) · [Read the guide and reproduce the checks](Black_Hole_Information/resources/README.md)
+
 **Computation** · [BHI-09 · Can the Dirac operator protect the pointer?](Black_Hole_Information/stability/bhi-09.pdf) gives a finite test on the calibrated pointer coordinates, identifies the sharp tolerance for word errors in one entropy probe and computes optimal four- and six-site visit counts.
 
 [Explore the pointer, probe and circuits](Black_Hole_Information/stability/stability.html) · [Read the guide and reproduce the checks](Black_Hole_Information/stability/README.md)
