@@ -1,0 +1,195 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can an arithmetic conservation law select speed one?},
+pdfsubject={Additive charges, current fluctuations and the phase of a reversible exchange},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CONSERVED CURRENTS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Arithmetic conservation\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{34c8d43}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/34c8d43bc82db5c37d57527c4d81d02dfc1d7926/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\ddg}{\mathrm{d}\Gamma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\iso}{P_{\rm iso}}
+\newcommand{\ar}{\mathcal J}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\vct}[1]{\lvert #1\rangle}
+\newcommand{\diagop}{\mathop{\rm diag}}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can an arithmetic conservation law select speed one?}{RESULT AND SCOPE}
+Can a conserved quantity carry a quantum signal at speed one while every faster signal leaves information in fresh matter? We test this in the one-dimensional current geometry of the \bhi{encounters}{fresh record study}. One is the speed of the common translation.
+
+\boxx{\tagline{Main finding}The marks identify a sector that no joint arrow can move. It carries more than $95\%$ of the original active weight and travels exactly at one. Two interactions preserve every charge commuting with the marked joint arrows and have identical transition probabilities on position labels. A single return sign decides whether a faster signal survives.}
+
+\subh{What can an additive conserved quantity do?}
+A sum of three one-arm charges conserved by the full arithmetic exchange has commuting fluctuations in the algebra of the marked factors. This prevents those charges alone from providing the two quadratures of a quantum current.
+
+If a charge can depend jointly on a triple and is added over independent copies, a noncommuting fluctuation field is possible. We construct one on immobile arithmetic sites. We also construct one on a moving pair. Conservation by itself leaves the velocity unresolved.
+
+\subh{A test that separates the alternatives}
+Use the same fresh triple on each step to control a transformation of the field directions. In both experiments every allowed edge is sampled. For a fixed original position detector the long-distance probability differences obey
+\[
+\begin{array}{lcc}
+\toprule
+ &\text{speed one}&\text{speed }1+\lambda_{3/2}\\ \midrule
+\text{ordinary exchange}&>1.47\times10^{-4}&>1.9\times10^{-10}\\
+\text{quarter turn}&>1.47\times10^{-4}&0\\ \bottomrule
+\end{array}
+\]
+The quarter turn suppresses the local contrast uniformly ahead of every fixed speed greater than one. No instantaneous velocity measurement is used.
+
+\boxx[alert]{\warn{Limits}The construction assumes a current representation, fresh records shared across space within a time step and access to the indicated arithmetic operations. The sign choice remains unexplained. The underlying limit of causal influence stays faster than one.}
+\pg{02}{Which exchange and which current?}{ARITHMETIC AND DYNAMICAL INPUTS}
+Write $\Gamma=\Q_{>0}^{\times}$ and $L_j=\lcm(1,\ldots,j)$. In the corner of \Fnd{modular}{19},
+\[
+ \U=\{(x,y):0<x\le1,\quad y\in L_{\lfloor1/x\rfloor}\shl\},
+ \qquad \dd\tau=\frac{\dd x\dd y}{V},\quad
+ \dd\psi=\frac{\dd x\dd y}{Zx}.
+\]
+These normalized measures apply to the identity coefficient, with probability Haar measure on $\shl$. Write $w_q$ for the compressed simultaneous dilation by $q$, $P_q=w_q^*w_q$ and $h_q=\tau(P_q)$. Use three independent arms in state $\rho=\psi\otimes\tau\otimes\psi$.
+
+\subh{The marked joint arrows}
+\[
+ J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad
+ \lambda_q=h_q^2 h_{q^2},\qquad
+ G=\sum_{q>1}\lambda_q(J_q+J_q^*) .                                \tag{1}
+\]
+The sum converges absolutely in norm. With $N=W^*(w_q)$, $B=W^*(w_{1/q^2})$ and $q$ ranging over $\Gamma$, use
+\[
+  \ar=W^*(J_q:q\in\Gamma)\ \subset\
+   \Ma=N\ \overline\otimes\ N\ \overline\otimes\ B .
+\]
+A single finite permutation $U$ on selected cells is described on p.~3. It is much less information than (1).
+
+\subh{Two representations to keep distinct}
+In the state representation $(\pi,\K,\xi)$ of $\Ma$, write $C=I+\pi(G)$ for the chosen velocity. We often omit $\pi$. The active direction is $\xi$. At null momentum $k>0$ a propagation step of duration $\tau_0$ acts by $\exp(\ii k\tau_0 C)$. On the bosonic field use its second quantization. Use a separate copy of these directions for each real current species. All arrows are real in the position and group label basis.
+
+The local source and receiver realize arithmetic cells on the active currents. An operator acting on the internal space $\K$ is a different use of the same arithmetic data. Also, the modular frequency of an arrow in a replica experiment is distinct from the momentum $k$ in this propagation law.
+\pg{03}{The finite exchange conserves two differences}{ADDITIVITY ACROSS ARMS}
+Use the \bhi{conversion}{conversion study}, pp.~2--5. Put $E=P_2-P_3$, $F=P_4-P_9$. On the first two arms use $E,2E$ as labels $0,1$. On the last use $4F,F$ in that order. The numeral on a cell denotes its dilation. Write $*$ for the complement and $\Pi_b$ for joint label $bbb$. The original gate is
+\[
+       U=I-\Pi_0-\Pi_1+J_2\Pi_0+\Pi_0 J_2^* .
+\]
+The two exchanged configurations have probabilities $\delta,2\delta$, with $\delta\simeq0.000184306721216$. The actual state $\rho$ is changed by $U$. The simultaneous marked clock, using $\psi$ on all legs, fixes $U$.
+
+\subh{Solve the additive conservation equation}
+Let $Q=\sum_{i=1}^3 Q_i^{(i)}$, meaning a sum of one-arm observables with identities on the other arms. Work first in the finite label algebra $M_2\oplus\C$ on each arm. The condition $[Q,U]=0$ is exactly
+\[
+ Q_i=\diag(c_i,c_i+d_i,s_i),\qquad d_1+d_2+d_3=0 .                \tag{2}
+\]
+Indeed $U$ has a one-dimensional negative eigenspace spanned by
+$(\vct{000}-\vct{111})/\sqrt2$. The six one-bit changes are distinct, so invariance of this line kills all six off-diagonal terms. The two diagonal entries must agree on the line. Conversely (2) commutes with the permutation.
+
+\boxx{\tagline{On the active subspace}Apart from constants the two independent charges may be taken as $n_1-n_3$ and $n_2-n_3$, where $n_i$ counts label one. With the inactive label included there are eight real parameters in the three matrices and six independent sum operators.}
+
+If the middle arm meets a fresh pair and the pair is then ignored, the pair can carry away both differences. A charge on the middle arm alone must have $d_2=0$. Its two active probabilities can therefore exchange weight freely. The old bit distinguishes exactly these two probabilities.
+
+The classification concerns the label algebra. Within-cell observables can also survive a finite selection of gates, as p.~7 shows.
+\pg{04}{Does conserving the sum of arrows suffice?}{RIGIDITY OF CONTINUOUS PRODUCT SYMMETRIES}
+Consider a possibly unbounded self-adjoint charge on each arm affiliated with its marked algebra $N,N,B$, respectively. Thus its unitary group $u_i(t)=e^{\ii tQ_i}$ lies in that algebra. Strong conservation means that $u(t)=\bigotimes_i u_i(t)$ fixes $G$ by conjugation for all $t$.
+
+\boxx{\tagline{Rigidity theorem}This condition already implies, for every $q\in\Gamma$,
+\[
+   u_i(t)b_i(q)u_i(t)^*=e^{\ii t d_i(q)} b_i(q),
+   \qquad \sum_i d_i(q)=0 ,                                        \tag{3}
+\]
+where $(b_1,b_2,b_3)=(w_q,w_q,w_{1/q^2})$. In particular the charge conserves every individual $J_q$.}
+
+\subh{Proof by slicing two arms}
+Use trace $L^2$ norms, including on the two arithmetic state arms. Each family $b_i(q)$ consists of nonzero orthogonal vectors indexed by the distinct group labels. In the expansion of $G$ use $q\ne1$, giving the inverse label the same coefficient. All these coefficients are nonzero.
+
+Take the closed span in $L^2$ of the slices of $G$ obtained by testing the third leg against trace $L^2$ vectors. This span is exactly
+\[
+           \overline{\mathrm{span}}\{b_1(q)\otimes b_2(q):q\ne1\}.
+\]
+One inclusion follows by the expansion and the other by testing with $b_3(q)$. The product of the first two conjugations preserves this span, since the third conjugation is unitary on the trace space.
+
+A nonzero product vector there belongs to a single displayed line. Indeed expanding its two factors in the orthogonal families gives a coefficient matrix supported on the diagonal and of rank one. The normalized lines are mutually orthogonal. Continuity in $t$ prevents a permutation of the lines, so each factor stays on its own line. Slice on another leg to obtain the third assertion.
+
+Each phase is a continuous character of time. Comparing coefficients in $G$ gives the zero sum. Conversely (3) implies strong conservation. \hfill$\square$
+\pg{05}{All the one-arm charges commute}{CLASSIFICATION IN THE ALGEBRA OF THE MARKS}
+Every phase in (3) fixes the initial and final projections of its arrow. On the first two arms these projections determine $x$ almost surely, by the \bhi{detectors}{detector study}, p.~13. An element commuting with $x$ is diagonal in the ambient crossed product. A nonidentity coefficient at label $r$ would require $rx=x$.
+
+On the third arm the rational squares have finite orbits almost surely. The \bhi{sectors}{sector study}, pp.~9--11, gives $B=\prod_S M_{|S|}(\C)$ indexed by normalized lists of sites. The arrow domains determine the list and the root in that list, so commuting with all of them forces diagonality there too.
+
+\subh{An exact description including unbounded charges}
+Let $T_i(q)$ be the partial position map of $b_i(q)$. All solutions are real measurable diagonal observables of the respective algebras satisfying on each arrow domain
+\[
+ Q_i(T_i(q)z)-Q_i(z)=d_i(q)
+ ,\qquad
+ d_i(qr)=d_i(q)+d_i(r),\qquad \sum_i d_i(q)=0 .                     \tag{4}
+\]
+Indeed the phase relation gives the difference equation by taking countably many times tending to zero. Every two-step word has a domain of positive measure. Choose the real coordinate small and bounded away from zero, and the finite coordinates sufficiently divisible. Comparison with the direct step proves additivity. Exponentiation proves sufficiency. This describes the solutions by their realized increments. It does not assert that every abstract homomorphism admits a measurable primitive.
+
+\boxx{\tagline{Bounded case}Use $q^m$ in (4). The increments are bounded by $2\|Q_i\|$ for every $m$, hence vanish. The first two charges are scalars, since commuting with all the arrows and the diagonal implies centrality in the ambient factor. The third is an arbitrary bounded scalar on each list $S$.}
+
+For example, on the first two arms opposite multiples of $\log x$ give an unbounded solution with the third charge zero. In all cases the charges are simultaneously diagonal, including across different solutions. This conclusion uses the square-arrow algebra on arm three. It is not a claim about arbitrary extra spectator algebras.
+\end{document}
