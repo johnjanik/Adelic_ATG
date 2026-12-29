@@ -16,9 +16,9 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the ten gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/trace-test/trace-test.pdf) · [Reproduce the probability and energy tests](Black_Hole_Information/trace-test/README.md)
+[Read the eleven gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/matter/matter.pdf) · [Reproduce the matter exchange and localization tests](Black_Hole_Information/matter/README.md)
 
-The marked-prime model admits a static constraint with a $1/R$ potential. Two matched pairs of rational arrows give the spin-two angular pattern in modular time. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. A scalar can still change the predicted focusing while preserving the static force. In the replicated experiment the original position probabilities can lose a coherent signal even at positive modular cost. Comparing the relative entropies at two cuts gives a physical energy bound that depends on their separation.
+The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. An exchange using $2\cdot 2=4$ changes those probabilities beyond what a unitary on the target alone can achieve. The local realization requires a detector that moves under the surrounding modular clock. How physical matter would select such a detector remains open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 

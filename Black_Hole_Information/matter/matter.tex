@@ -1,0 +1,674 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can matter change an arithmetic position probability locally?},
+pdfsubject={Resonant transfer, modular covariance and localization in Adelic ATG},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MATTER TRANSFER\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Matter transfer and modular time\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{02efbc0}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/02efbc07057b6b032877d0180eba573d98f81385/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\lie}{\mathcal L}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\De}{D_{\mathrm{ret}}}
+\newcommand{\Gf}{G_{\mathrm{far}}}
+\newcommand{\Ward}{\mathcal W}
+\newcommand{\sym}{\mathrm{Sym}}
+\newcommand{\Hess}{\mathsf K}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\la}{\Lambda}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Lh}{\mathscr L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can matter change an arithmetic position probability locally?}{ANSWER AND SCOPE}
+The two requirements pull in different directions. Adelic ATG has enough structure to build an interaction that changes the original probabilities. Preserving their modular time inside a local algebra rules out exactly that change.
+
+\boxx{\tagline{Arithmetic result}Use the trace on one copy, the arithmetic state on two and the identity $2\cdot2=4$. A reversible exchange on the three copies lowers the target's modular energy. The probability of $x_\infty\le1/2$ rises above the maximum possible under any mixture of unitary rotations on the target. At full exchange the probability rises from $0.28436351$ to $0.28450248$. A related preparation gives a nonzero first derivative at balance.}
+
+\subh{Which sense of locality is possible?}
+\tagline{Same probabilities and operations}We realize the contact algebra, including every measurable original target position, in a finite interval of the selected current theory. A unitary in that interval gives the calculated probability change with finite null energy. The restricted reference states and their own modular groups are correct. The construction chooses the encoding of the arithmetic observables.
+
+\tagline{Same positions under ambient modular time}Every stationary observable in a right half-line is contained in all later half-lines. A process localized between two cuts cannot change its statistics. We prove this even when the representation has a stationary sector. With bounded relative entropy and bounded energy times length, a single approximately preserved dilation suffices to suppress the signal.
+
+\subh{What is missing for gravity?}
+The framework has yet to select a matter preparation, identify it with a perturbation of the physical metric trace, or require a particular local detector. Merely observing a transfer would not establish entanglement. We give an independent example in which separable correlations suffice.
+
+{\small\color{teal}
+\slink{02}{The three arithmetic copies, pp.~2--6}\quad$\cdot$\quad
+\slink{07}{Correlations and replication, pp.~7--8}\\
+\slink{09}{The obstruction and its energy cost, pp.~9--14}\quad$\cdot$\quad
+\slink{15}{Local realization, pp.~15--20}\\
+\slink{21}{Implications, tests and sources, pp.~21--24}}
+
+\pg{02}{Specify which clock is kept}{THREE DIFFERENT IDENTIFICATIONS}
+Use a finite arithmetic corner $\F$ with normalized trace $\tau$, reference state $\psi(A)=\tau(dA)$, position algebra $\A$ and modular Hamiltonian $K=-\log d$. All logarithms are natural. The modular group is
+\[
+         \sigma_s^\psi(A)=d^{\ii s}A d^{-\ii s}.
+\]
+The position algebra commutes with $d$. Hence $\psi([B,P])=0$ for each position event $P$ and bounded generator $B$. A differentiable inner rotation through the identity has zero position derivative. The same holds after tracing out any initially independent auxiliary state, by applying the commutator argument to $P\otimes I$.
+
+\subh{What would count as a stronger signal?}
+A differentiable change of the input density can have a nonzero tangent at a fixed interaction. Even a finite change of a single cell under a rotation can be misleading. We ask whether the entire output position law can be reproduced by a randomized unitary on the original target.
+
+\tagline{Marked clock}For several copies use the simultaneous action of the reference group $\sigma_s^\psi$ on every leg. Its logarithmic gaps add. An exchange with total gap zero will be called resonant.
+
+\tagline{State clock}The actual state of one of the copies may be the trace. Its modular group is trivial. Thus the actual product modular group need not be the simultaneous marked clock. Any unitary fixed by the actual product group preserves the reference product state, as follows from the centralizer identity. No signal can be produced that way from that state.
+
+\tagline{Ambient clock}In the limiting local theory $M_a$ denotes a right half-line beginning at $a$. Its vacuum modular group dilates around that cut. We ask if a representation $\pi$ of the arithmetic record in $M_a$ can satisfy
+\[
+                \sigma_s^{\Omega,M_a}(\pi(P))=\pi(P)
+                            \quad(P\in\A).
+\]
+This holds if the embedding intertwines the position clocks. A contact means one application of an exchange between copies, followed by the specified readout.
+
+\boxx{\tagline{Distinction}Matching the state on a subalgebra determines the modular group computed inside it. It does not require the modular group of the ambient algebra to preserve the subalgebra. This difference decides the question.}
+
+\pg{03}{An interaction on literal adèle cells}{THE ARITHMETIC WINDOW}
+In the real positive corner of Foundations 19 take the window
+\[
+ \mathcal U=\{0<x\le1,\ y\in\widehat{\Z},\
+   -\log x\le \inf_\ell(1+v_\ell(y_\ell))\log\ell\},
+ \qquad \A=L^\infty(\mathcal U).
+\]
+Here $\ell$ runs over primes. Relative to unnormalized Haar measure $\dd x\,\dd y$, interpolate by densities proportional to $x^{-u}$. On the factor first take the diagonal coefficient. The resulting normal states are
+\[
+ \psi_u(A)=\tau(d^u A)/\tau(d^u),\qquad
+ \psi_0=\tau,\quad\psi_1=\psi,\qquad d(x,y)=\frac{Z(0)}{Z(1)x}.
+\]
+Put $L_j=\lcm(1,\ldots,j)$. Up to null sets the finite window over $1/(j+1)<x\le1/j$ is $L_j\widehat{\Z}$, so
+\[
+ Z(u)=\sum_{j\ge1}\frac1{L_j}\int_{1/(j+1)}^{1/j}x^{-u}\dd x ,
+ \quad Z(0)\simeq0.602409,\quad Z(1)\simeq0.968574 .
+\]
+The exponential growth of $L_j$ gives convergence locally uniformly in $u$.
+
+\subh{Two disjoint cells for each contact}
+For $q=2,4$ define
+\[
+ C_q=(1/(q+1),1/q]\times L_q\widehat{\Z},
+ \quad D_q=qC_q,\qquad v_q=\one_{D_q}w_q\one_{C_q}
+\]
+using the compressed rational arrow $w_q$. The image has $x>1/2$ and integral finite coordinates, and is disjoint from the source. Thus $v_q^*v_q=\one_{C_q}$, $v_qv_q^*=\one_{D_q}$ and $[K,v_q]=(\log q)v_q$. The product formula gives equal Haar volumes. The high cell $D_q$ has $\psi_u$-weight $q^{-u}$ times the low cell's weight.
+
+\tagline{Weights used below}Write $p=\psi(C_2)$, $t=\tau(C_2)$ and $c_u=\psi_u(C_4)$. They are given by the corresponding single shell divided by $Z(u)$. Numerically $p=0.20931026$, $t=0.13833351$ and $c_1=0.01919862$.
+
+\tagline{A useful coarse measurement}The marked threshold $P=\one_{\{x\le1/2\}}$ includes the entire low cell $C_2$ and excludes $D_2$. Its reference probability is $1-\log(2)/Z(1)$. It is a spectral projection of $d$ because the arithmetic density is largest at the smallest real coordinates. The next two pages use this ordering to separate two methods of preparation.
+
+\pg{04}{A three-copy exchange that cools the target}{THE IDENTITY TWO TIMES TWO EQUALS FOUR}
+Take a target $T$, a trace arm $H$ and an auxiliary arm $C$ in the independent state $\rho_u=\psi\otimes\tau\otimes\psi_u$. Use $q=2,2,4$ respectively. The partial isometry and interaction are
+\[
+        V=v_2\otimes v_2\otimes v_4^*,\qquad
+        U_\theta=\exp\{\theta(V-V^*)\}.
+\]
+The sum of the three marked gaps is zero. This unitary commutes with the simultaneous reference clock. It rotates precisely two sectors and acts identically elsewhere. In the following occupation notation $0$ means low, $1$ high, and each copy also has an unused remainder.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Sector & Target & Trace arm & Auxiliary & Initial mass\\
+\midrule
+$i$ & $0$ & $0$ & $1$ & $p\,t\,c_u\,4^{-u}$\\
+$j$ & $1$ & $1$ & $0$ & $(p/2)t\,c_u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In this basis $U_\theta$ has first column $(\cos\theta,\sin\theta)$ and second column $(-\sin\theta,\cos\theta)$. The initial weights have no coherence. The gain in target high probability is therefore
+\[
+ \boxed{\delta(u,\theta)=p\,t\,c_u(4^{-u}-1/2)\sin^2\theta .}           \tag{1}
+\]
+At $u=1$ this is strictly negative whenever the contact transfers population. No exponent interpolation is needed for this example.
+
+\subh{Read every original position}
+Let $\mu$ be the original target position law. The output is exactly
+\[
+ \frac{\dd\mu_{\rm out}}{\dd\mu}
+ =1-\frac{\delta}{p}\one_{C_2}+\frac{2\delta}{p}\one_{D_2}.            \tag{2}
+\]
+Indeed multiplication by two transports the conditional law of $C_2$ to that of $D_2$. The density ratio is constant on the graph. Reversing the contact uses its inverse. Off-diagonal terms disappear on ignoring the other two arms. In fact the target state is diagonal, with density $d$ times (2).
+
+\tagline{Physical meaning}Cooling here means a decrease in $\ip{K_T}$ by a population transfer. It refers to a calibrated modular quantity. No physical temperature of spacetime has been assigned.
+
+\pg{05}{Why even randomized target rotations fail}{PASSIVITY AND THE RESOURCE COUNT}
+The threshold $P=\one_{\{x\le1/2\}}=\one_{\{d\ge k\}}$ with $k=2Z(0)/Z(1)$ is optimal at its trace. For any unitary $W$ of the target put $Q=W^*PW$. Since $\tau(P)=\tau(Q)$,
+\[
+ \psi(P)-\psi(Q)=\tau((d-k)(P-Q))\ge0 .
+\]
+Indeed the $P$ block contributes the trace of a product of positive operators, as does the complementary block after changing both signs. The bound persists under mixtures. But (2) increases this probability by $-\delta>0$ at $u=1$. The unchanged input already has total variation distance $|\delta|$ from (2), so
+\[
+ \boxed{\ \inf_{\text{mixtures of target unitaries}}
+       \|\mu_{\rm out}-\mu_{\rm mix}\|_{\TV}=|\delta|\quad(\delta<0).\ }
+\]
+Total variation is the supremum over events. The identity attains the minimum.
+
+\subh{Where the energy goes}
+Set $b=\log2$. The changes in the three marked energies are $b\delta(1,1,-2)$. Their sum vanishes. The true product modular Hamiltonian is $K_T+uK_C$ plus a constant. Its change equals the joint relative entropy,
+\[
+             D(U_\theta\rho_u U_\theta^*\Vert\rho_u)
+                       =(1-2u)b\,\delta\ge0 .                         \tag{3}
+\]
+The sum of the marginal relative entropies is smaller by the final total correlation, by the product-state entropy identity. For $u=1,\theta=\pi/2$ the target change is $-9.63282\,10^{-5}$ and the joint cost is $+9.63282\,10^{-5}$ in nats. The target relative entropy is positive, about $1.38437\,10^{-7}$.
+
+\subh{Three copies are minimal in a specified class}
+Assume independent inputs from $\{\psi,\tau\}$, a target at $\psi$, deterministic joint unitaries conserving the total marked clock, and disposal of the other arms.
+\begin{itemize}\setlength{\itemsep}{0pt}
+ \item With only reference copies the true and marked clocks agree. The state stays fixed.
+ \item With one reference copy and any number of trace copies the actual modular Hamiltonian is $K_T$ plus a constant. Its change under a unitary is a relative entropy, hence nonnegative even without resonance.
+\end{itemize}
+Thus two copies cannot cool in this class. Equation (1) achieves it with three. The count excludes pre-existing correlations, conditional selection and other initial densities. It does not bound the height of an ATG implementation.
+
+\pg{06}{A signed response at a balanced input}{VARY THE MATTER STATE}
+At $u=1/2$ the two sectors in the table have equal density after transport. The actual group now fixes $U_\theta$ and the input is unchanged. Differentiating (1) gives
+\[
+ \delta'(1/2,\theta)=-p\,t\,c_{1/2}(\log2)\sin^2\theta,\qquad
+ \I_{\rm pos}=\frac{3}{p}\delta'(1/2,\theta)^2 .                      \tag{4}
+\]
+The second identity gives the classical Fisher information by integrating the squared score from (2). At full exchange the slope is $-0.0002346044$ and the information is $7.88866\,10^{-7}$. The balanced exponent follows from the gaps once this three-arm contact is specified. The choice to vary a power of the arithmetic density is an input.
+
+\begin{center}\includegraphics[width=.98\linewidth]{transfer.pdf}\end{center}
+{\small Left, the signed gain at full exchange. Right, fresh trace and arithmetic auxiliaries with $u=1$ after every contact. The number of contacts has a logarithmic scale.}
+
+\subh{Repeated contact}
+Conditional on being in the target pair, write $r$ for its high probability. The total mass $3p/2$ stays fixed. With $a=t c_u4^{-u}\sin^2\theta$ and $b=t c_u\sin^2\theta$, the exact recurrence is
+\[
+ r_{\rm next}=a+(1-a-b)r,\qquad
+ r_N=\frac1{1+4^u}+(1-a-b)^N\left(\frac13-\frac1{1+4^u}\right).
+\]
+It follows directly from the two incoming auxiliary occupations. At $u=1$ and full exchange the high fraction is $0.204427$ after 1024 contacts and tends to $1/5$.
+
+\tagline{Control}Using just the trace and the target with $v_2\otimes v_2^*$ gives the opposite sign, $+pt\sin^2\theta/2$. Varying $\theta$ at zero gives a quadratic change in both examples. A signed derivative in (4) comes from the incoming matter, with fixed measurement and interaction.
+
+\pg{07}{Hidden correlations can supply the signal}{A SECOND PREPARATION WITH AN EXACT COST}
+Now take two $\psi$ copies and keep even their entire joint position law fixed at input. Write $V=v_2\otimes v_2^*$, $X=V+V^*$ and $m=p^2/2$. Both sectors $01,10$ have mass $m$. Since $X$ commutes with $d\otimes d$, the following is a positive normalized density for $|e|\le1$,
+\[
+             (d\otimes d)(1+eX).
+\]
+Its two marginals are unchanged. So are all initial position probabilities. The same real rotation as on p.~4 sends the target high weight up by $\delta=m e\sin(2\theta)$.
+
+\subh{How much correlation is necessary?}
+For fixed complete joint position law and measured $\ip{X}=2me$, the exact minimum relative entropy against the independent inputs is
+\[
+            m[(1+e)\log(1+e)+(1-e)\log(1-e)] .                       \tag{5}
+\]
+Measure the spectral projections of $X$ at $+1,-1,0$. The first two weights must be $m(1\pm e)$ since $X^2$ records pair membership. Data processing gives (5). Our density attains it. At fixed marginals the relative entropy is mutual information. At $\theta=\pi/4$ the final joint positions recover all of (5) for the minimizer.
+
+\begin{center}\includegraphics[width=.97\linewidth]{correlation.pdf}\end{center}
+{\small The rotation angle is $\pi/4$. The input sign sets the direction of transfer.}
+
+\subh{A separable minimizer}
+Use four equiprobable phases $z=1,\ii,-1,-\ii$. In each copy let $Y_z=zv_2+\bar z v_2^*$. Form the density $d^{1/2}(1+\sqrt{|e|}Y_z)d^{1/2}$ on the first copy, multiplying the perturbation on the second by $\sg(e)$. Each is positive and normalized. Averaging their products leaves exactly the displayed density since the terms with $z$ or $z^2$ average to zero. Thus entanglement is unnecessary. Preparing the nonzero correlation remains a resource.
+
+\pg{08}{Does the signal enter the old fluctuation fields?}{REPLICATION AT FIXED TOTAL INFORMATION}
+Run independent contacts with $u=1/2+h/\sqrt n$ at fixed $\theta$ and keep the $n$ targets. Denote their one-site position law by $\mu_n$. For a nonzero slope in (4), the sum of the reference scores divided by $\sqrt{n\I_{\rm pos}}$ converges to a normal variable of variance one and mean $h\sqrt{\I_{\rm pos}}$. This is the bounded triangular-array central limit theorem applied to (2). Also
+\[
+                nD(\mu_n\Vert\mu)\longrightarrow h^2\I_{\rm pos}/2.
+\]
+The same is the full target entropy because the perturbed density is diagonal.
+
+\subh{A uniform calculation for mixed measurements}
+Use a fixed word of the original arrow probes of Foundations 38. Its one-site factor is $Y_n=\prod_j e^{\ii B_{j,n}/\sqrt n}$ with diagonal expectation $E(B_{j,n})=0$ and $\sum_j\|B_{j,n}\|=n^{o(1)}$. The selected height schedule has this property. Set $g_n=E(Y_n)$. Expansion gives
+\[
+  \|g_n\|_\infty\le1,\qquad \|g_n-1\|_\infty=O(n^{-1+o(1)}).
+\]
+For any joint position statistic $|A_n|\le1$, even one depending on all replicas, the ordered moment with $Y_n^{\otimes n}$ is the classical integral of $A_n\prod_k g_n(z_k)$ against $\mu_n^{\otimes n}$. Its difference from the product of the two means is bounded by
+\[
+ \left(\mu_n(|g_n|^2)^n-|\mu_n(g_n)|^{2n}\right)^{1/2}
+ \le\sqrt{n\,{\rm Var}_{\mu_n}g_n}=O(n^{-1/2+o(1)}).
+\]
+Moreover $|\mu_n(g_n)^n-\mu(g_n)^n|\le n|(\mu_n-\mu)(g_n-1)|=O(n^{-1/2+o(1)})$. Thus every fixed arrow word has its original vacuum limit.
+
+\boxx{\tagline{Consequence}The score is visible on the retained positions and absent from these limiting field correlations. This statement concerns the specified target probes after the contact. It does not cover new interactions inserted among the probes or arbitrary growing words. The local representation below uses a different choice of observables.}
+
+\tagline{A one-bit version}The threshold on p.~5 alone has information $\delta'(1/2,\theta)^2/[w(1-w)]$ for $w=\mu(P)$. Even its replicated count has a nonzero limiting signal. Thus losing the signal in fixed current words cannot be attributed to needing infinitely fine position resolution.
+
+\pg{09}{Every stationary half-line observable persists}{A REPRESENTATION-INDEPENDENT OBSTRUCTION}
+Use a right half-line $M=M_0$ with cyclic separating vacuum $\Omega$, positive translations $U(x)=e^{\ii xP}$ fixing $\Omega$ and $M_x=U(x)MU(-x)\subset M$ for $x\ge0$. The modular group acts by dilations. Write $V_s=\Delta^{-\ii s/(2\pi)}$, so
+\[
+                 V_s U(x)V_s^*=U(e^s x).
+\]
+These are the properties of the standard half-sided inclusion used here. Neither a unique translation vacuum nor a factor assumption is needed.
+
+\boxx{\tagline{Theorem}If $A\in M$ is fixed by a single nonidentity modular dilation, then $U(x)AU(-x)=A$ for all $x$, and in particular $A\in\bigcap_{x>0}M_x$.}
+
+\tagline{Proof}Use the inverse dilation if necessary to take $s>0$. For $a=A\Omega$, invariance gives $V_sa=a$. For every real $x$ and integer $k\ge1$,
+\[
+          \|(U(x)-1)a\|=\|(U(e^{-ks}x)-1)a\|\longrightarrow0 .
+\]
+Strong continuity proves translation invariance of $a$. For $x\ge0$ both $U(x)AU(-x)$ and $A$ belong to $M$ and have identical vacuum vectors. Separation gives equality. Invert the translations for the other sign. \hfill$\square$
+
+\subh{Consequences for open interactions}
+Suppose $\rho$ and the reference agree on $M_L$, with $L>0$. Then $\rho(A)=\omega(A)$, where $\omega$ denotes the vacuum state. This includes every deterministic operation with Kraus operators in the interval algebra $M\cap M_L'$. Indeed these commute with $M_L$ and their squared moduli sum to one. It also covers sources defined only by their agreement beyond the cut.
+
+For any clock-preserving positive unital readout of the original positions into $M$, apply the result to each event. No position law changes. An extra stationary system shared by all cuts cannot help a strictly localized operation. Selective conditioning may change the distant state and is outside this argument.
+
+\tagline{In the selected current theory}The only translation-invariant vector is the vacuum, since every nonempty particle sector has positive total momentum. Separation makes the stationary operators scalar, recovering the earlier trace test.
+
+\pg{10}{What if clock preservation is only approximate?}{A FINITE-AMPLITUDE ESTIMATE}
+Keep the half-line setting and one doubling $V=V_{\log2}$. Let $0\le A\le1$ in $M$ be the measured effect. Use a unit vector $\Psi$ for the perturbed state $\rho$, with finite null energy $E=\ip{\Psi,P\Psi}$ in the form sense. A fixed ancillary purification is allowed by extending translations trivially. Put
+\[
+\begin{aligned}
+ d_A&=\|(V-1)A\Omega\|,\qquad C=LE,\qquad D=D_M(\rho\Vert\omega)<\infty,\\
+ \eta_L&=\sup_{0\le B\le1,\ B\in M_L}|\rho(B)-\omega(B)|,\qquad
+ \beta=|\rho(A)-\omega(A)|.
+\end{aligned}
+\]
+The defect is measured in the reference state. There is no assumption that the signal is a unitary tangent or that it uses a bounded number of particles.
+
+\boxx{\tagline{Estimate}For integers $m\ge1$ define $v_m=\min\{1,(4m+13)d_A/2\}$. For every $s>0$,
+\[
+ \beta\le\eta_L+\sqrt{3C\,2^{-m}}+
+ \frac{D+\log(1+v_m(e^s-1-s))}{s}.                               \tag{6}
+\]
+In particular if $0<v_m<1$, the last term can be replaced by $(D+\log2)/\log(1/v_m)$. If $v_m=0$ it vanishes for finite $D$.}
+
+\subh{What the estimate rules out}
+Consider any sequence of cuts, states and effects with uniformly bounded $C$ and $D$. If $\eta_L\to0$ and $d_A\to0$, then $\beta\to0$. First take $m$ large and fixed, then let the defect decrease. A uniform bound on the defect for all events gives convergence in total variation just by taking the supremum.
+
+\tagline{Why both scales appear}Energy controls small translations of the source. The defect controls detector weight in a band of momenta. Entropy controls the probability that the perturbed state finds a large signal in a rare part of the reference distribution. Each step is proved on pp.~11--12.
+
+\tagline{Normalization}The constant $C$ uses the generator moving the cut. A physical energy $H\ge P$ gives the same estimate with $L\ip{H}$ replacing $C$. A modular generator at just one cut does not define this translation energy.
+
+\pg{11}{Bound the part that can distinguish two distances}{PROOF OF THE SPECTRAL ESTIMATE}
+Average the translates of $A$ over a short interval of distances,
+\[
+ A_x=\int_1^2 U(rx)AU(-rx)\dd r,\qquad
+ F(y)=\int_1^2 e^{\ii r y}\dd r.
+\]
+Then $A_x\in M_x$, $\omega(A_x)=\omega(A)$ and $A_x\Omega=F(xP)A\Omega$. Compare $A_{\ell}$ and $A_L$ with $\ell=2^{-m}L$. Their difference $X=A_{\ell}-A_L$ is self-adjoint, has norm at most one and has zero vacuum mean.
+
+\subh{A single modular step controls every dyadic band}
+Write $a=(A-\omega(A))\Omega$ and $u_k=\|\one_{[2^k,2^{k+1})}(LP)a\|$ for $k\in\Z$. Since $0\le A\le1$,
+\[
+       \sum_k u_k^2\le\|a\|^2\le1/4,\qquad
+       \sum_k(u_{k+1}-u_k)^2\le d_A^2 .
+\]
+The second bound follows by projecting $(V-1)a$ into each band and using the reverse triangle inequality. Dilation by two shifts the bands by one. Telescoping from each end of the sequence gives
+\[
+  2u_j^2\le \sum_k |u_{k+1}^2-u_k^2|
+                    \le 2\|u\|_2 d_A,\qquad \sup_j u_j^2\le d_A/2 .
+\]
+Possible zero momentum is harmless because $F(0)-F(0)=0$.
+
+\subh{Summing the multiplier}
+The difference $|F(2^{-m}y)-F(y)|$ is bounded by the minimum of $2$, $3y/2$ and $4\cdot 2^m/y$ for $y>0$. These follow from the integral, its derivative and the explicit exponential quotient. Sum the squared upper bounds over the bands using the supremum in each.
+\[
+ \sum_{k<0}9\,4^k+\sum_{k=0}^m4+
+                      \sum_{k>m}16\,4^{m-k}=3+4(m+1)+16/3<4m+13 .
+\]
+Multiplying by the largest band weight proves $\omega(X^2)\le v_m$. Averaging the translations is important. Their difference without averaging would still respond at arbitrarily high momenta.
+
+\pg{12}{How costly is a nearly stationary signal?}{ENTROPY AND TRANSLATION ENERGY}
+For any effect $A$ the pure-state trace distance estimate gives
+\[
+ |\rho(A)-\rho(U(x)AU(-x))|\le\|(U(-x)-1)\Psi\|
+                         \le\sqrt{2xE}\qquad(x\ge0).
+\]
+Here the trace distance is half the trace norm. The second inequality uses $1-\cos y\le y$ for $y\ge0$. Average over $x=r\ell$ and use concavity of the square root to get the middle term of (6). At distance $L$ the error is at most $\eta_L$.
+
+\subh{Pay for the middle difference}
+Measure $X$ of p.~11. Its classical relative entropy is at most $D$. The scalar variational entropy inequality and the bound on its second moment give
+\[
+ s|\rho(X)|\le D+\log\omega(e^{\pm sX})
+             \le D+\log(1+v_m(e^s-1-s)).
+\]
+Choose the sign of $\rho(X)$ and use $e^{sy}\le1+sy+(e^s-1-s)y^2$ for $|y|\le1$ from the exponential series. This proves (6). Set $s=\log(1/v_m)$ for the simpler bound.
+
+\subh{Two resource consequences}
+Let the bias stay at least $\beta_0>0$, with leakage tending to zero and $d_A\downarrow0$ through positive values. Choose the smallest integer $m\ge1$ such that $\sqrt{3C2^{-m}}\le\beta_0/4$. For sufficiently small leakage, (6) implies
+\[
+              v_m\ge\exp[-2(D+\log 2)/\beta_0].
+\]
+Since $m=O_{\beta_0}(1+\log(1+C))$, bounded $D$ implies
+\[
+              \log(1+LE)\ \ge\ c(\beta_0,\sup D)/d_A                  \tag{7}
+\]
+eventually, with a positive constant. Pages 13--14 show this order is attainable for effects.
+
+If instead $D\le2\pi C$, set $h=\log(1/d_A)$ and take $m=\lceil 3\log_2 h\rceil$ on any subsequence where $C/h$ stays bounded. Then the translation error vanishes and $\log(1/v_m)\sim h$. Hence $\liminf C/h\ge\beta_0/(2\pi)$. The premise follows from the two-cut bound of the trace study when the later entropy is zero and its domain assumptions hold. We make no optimality claim in this second regime.
+
+\pg{13}{A near-stationary detector with a finite signal}{THE COST IN (7) CAN BE ATTAINED IN ORDER}
+Use a single real current channel of the selected net. For real test data $f$ write
+\[
+ \xi_f(p)=\ii p\int e^{\ii pv} f(v)\dd v,\qquad
+ \|\xi\|^2=\int_0^\infty|\xi(p)|^2\frac{\dd p}{p},
+\]
+\[
+ W(f)=e^{\ii J(f)},\qquad
+ \omega(W(f))=e^{-\|\xi_f\|^2/2}.
+\]
+The Weyl product has phase $-\Im\ip{\xi_f,\xi_g}$. In particular $2\Im\ip{\xi_f,\xi_g}=2\pi\int f g'\dd v$. A displacement $W(f)\Omega$ confined to $(0,L)$ has
+\[
+       E=\pi\int |f'|^2\dd v,\qquad D_0=2\pi^2\int v|f'|^2\dd v.      \tag{8}
+\]
+These follow from Parseval and the full dilation generator for a local unitary. The later half-line has its vacuum state.
+
+\subh{Spread the waveform in logarithmic position}
+Set $h(w)=\sin^4(\pi w)$ on $[-1,0]$, zero elsewhere, $N=\|h'\|_2=\pi\sqrt{5/8}$ and $g=-h'/N$. For width $r$ let $w=\log(v/L)/r$. Use the source and effect
+\[
+ H_r(v)=\frac{\sqrt r}{2\pi N}h(w),\qquad
+ f_r(v)=\frac{g(w)}{\sqrt r},\qquad
+ A_r=\tfrac12(1+\sin J(f_r)).
+\]
+They are localized by approximation inside $[Le^{-r},L]$. The phase in the displaced Weyl expectation is $2\pi\int H_r f_r'=1$, by integration by parts. At $V_r=\|\xi_{f_r}\|^2$ the measured change has absolute value
+\[
+          \beta_r=\tfrac12 e^{-V_r/2}\sin 1 .
+\]
+Substitution in (8) gives
+\[
+   D_0=\tfrac12,\qquad LE=\frac{1}{4\pi}\int_{-1}^0e^{-rw}g(w)^2\dd w.
+\]
+Thus $\log(LE)\sim r$. For the lower bound restrict to any fixed neighborhood of $-1$ with positive mass and then shrink that neighborhood.
+
+\pg{14}{Verify the modular defect of this detector}{THE LOGARITHMIC EXAMPLE}
+Let $G(k)=\int e^{\ii kw}g(w)\dd w$. By the half-line Mellin transform in the trace study, p.~8, adding the positive and negative frequencies gives
+\[
+       V_r=\int_0^\infty \frac{k}{r}\coth(\pi k/r)|G(k)|^2\dd k
+                               \longrightarrow 1 .
+\]
+Indeed $x\coth(\pi x)\le1/\pi+x$, $\int_0^\infty|G|^2=\pi$ and $g$ has square-integrable second derivative. Doubling translates logarithmic position by $\log2$. Thus for $u=\xi_{f_r}$ and its dilated vector $u'$ the squared distance uses the same integrand times $2[1-\cos(k\log2/r)]$. Dominated convergence after multiplication by $r^2$ gives a finite strictly positive limit.
+
+\subh{From a one-particle vector to a bounded measurement}
+The one-particle part of $\sin J(f_r)\Omega$ is $e^{-V_r/2}u$. It gives the lower bound $d_{A_r}\ge e^{-V_r/2}\|u-u'\|/2$. For the upper bound use the two Weyl terms in the sine and
+\[
+ \|(W(u')-W(u))\Omega\|^2
+ =2-2e^{-\|u-u'\|^2/2}\cos(\Im\ip{u,u'})
+ \le(1+V_r)\|u-u'\|^2 .
+\]
+Consequently $d_{A_r}$ has order $1/r$ and the bias tends to $e^{-1/2}\sin(1)/2$. This proves the claimed order of (7) for positive contractions. The calculation of the defect uses $d_{A_r}^2=e^{-V_r}(\sinh V_r-\Re\sinh\ip{u,u'})/2$ by the Weyl relations.
+
+\begin{center}\includegraphics[width=.97\linewidth]{dilation.pdf}\end{center}
+{\small At $r=512$ the computed bias is $0.25509$, the defect is $0.004059$ and $\log(LE)$ is $482.49$. The limiting statements use the preceding integrals.}
+
+\tagline{Scope}This high-energy example is a current measurement. It does not identify a nearly stationary projection with an original cell. It shows why a fixed entropy budget alone cannot give a uniform estimate over arbitrary readouts and source energies.
+
+\pg{15}{How much can be realized in a single interval?}{A POSITIVE RESULT WITH A CHOICE OF OBSERVABLES}
+Return to (1) at $u=1$ with fixed $\theta$. In the selected current net choose one interval $(0,L)$ and independent real channels. The residue multiplicity supplies arbitrarily many orthogonal real cylinder directions. All the instruments below are built inside $M_0\cap M_L'$.
+
+\boxx{\tagline{Local realization}There is an injective normal unital representation of
+\[
+ \mathcal B=(\A\vee\{v_2\})\ \overline\otimes\
+    (\A\vee\{v_2\})\ \overline\otimes\ (\A\vee\{v_4\})
+\]
+inside the interval, with the vacuum restricting to $\psi\otimes\tau\otimes\psi$. The represented $U_\theta$ has finite vacuum translation energy. It gives exactly (2) for every target position event.}
+
+Here the join denotes the generated von Neumann algebra. Each factor of $\mathcal B$ is the sum of a two by two matrix field over the low cell and the ordinary position algebra on the remainder. Indeed the arrow identifies the two disjoint cells and generates their matrix units. Every diagonal function is already present. Functions on the remainder commute with these operations.
+
+\subh{Which data are preserved?}
+The representation preserves products, adjoints, projections and the reference probability of every test in this algebra. It therefore also preserves every contact word and all its statistics, including the signs of interference terms. The statement concerns a single selected contact on each arm. It makes no claim for a simultaneous representation of every rational arrow.
+
+The modular action computed on $\mathcal B$ is intertwined with the action computed on its image with the restricted vacuum state. By p.~9 those operators cannot transform that way under the ambient half-line group. No global vacuum-preserving change of coordinates of the net can remove this distinction.
+
+\subh{Construction plan}
+Each arm will use two oscillator modes to make its two cell projections and arrow, and a further commuting continuous coordinate to label positions within each cell. Vacuum correlations of an interval supply mixed oscillator states. The mode functions, identification of coordinates and measurement design are choices. The following construction gives their energy price for one specific realization.
+
+\pg{16}{Make a thermal oscillator from local currents}{ONE MODE AND ITS TUNING}
+First take $L=1$. Set $f(v)=\sin^4(\pi v)\cos(16\pi v)$ on $[0,1]$ and zero outside. Write $\xi=\xi_f$ and $I_j=\int p^j|\xi(p)|^2\dd p/p$. The fields $Q=J(f)$ and $P_f=J(-f')$ have one-particle vectors $\xi$ and $\ii p\xi$. They are affiliated with the interval algebra. The finite-order zeros at the endpoints allow approximation by interior smooth tests in the one-particle norm. Their commutator is $2\ii I_1$ in the Weyl convention.
+
+Set $a=\sqrt{I_0/I_2}$. The annihilation operator $b_*$ and its vacuum Fock coefficients are
+\[
+ b_*=\frac{Q+\ii a P_f}{2\sqrt{a I_1}}=a_{\rm F}(u_*)+a_{\rm F}^*(v_*),
+ \qquad (u_*,v_*)=\frac{((1+ap)\xi,(1-ap)\xi)}{2\sqrt{a I_1}}.
+\]
+Here annihilation is antilinear. The vectors are orthogonal and their squared norms differ by one. The restricted vacuum is a centered Gaussian with $\omega(b_*^2)=0$ and occupation
+\[
+ N_*=\|v_*\|^2=\tfrac12(\sqrt{I_0 I_2}/I_1-1)\simeq0.002169 .
+\]
+Consequently its number weights are $(1-z)z^k$ with $z=N_* /(1+N_*)$. Indeed the covariance fixes the Gaussian characteristic function, which agrees with this geometric density by the oscillator Weyl relations. The regular finite-mode representation gives the bounded matrix units by Stone--von Neumann, allowing multiplicity.
+
+\subh{Increase the occupation to a specified value}
+Use two independent such modes $b_1,b_2$. Keep only
+\[
+   b=\cosh r\, b_1+\sinh r\, b_2^*,\quad
+   N=N_*+(1+2N_*)\sinh^2r,\quad z=N/(1+N).
+\]
+It is again Gaussian with $\omega(b^2)=0$ and the desired geometric weights. All required ratios on p.~17 are above $0.23$. Even without numerical quadrature, Cauchy--Schwarz and Parseval give
+\[
+ \frac{\sqrt{I_0 I_2}}{I_1}
+ \le \left(\frac{\int f^2\int |f''|^2}{(\int |f'|^2)^2}\right)^{1/4}<1.1
+\]
+by the five cosine coefficients at frequencies $6$ through $10$. Thus the seed suffices.
+
+\pg{17}{Encode the cells and their original coordinates}{SIX OSCILLATORS AND THREE CONTINUOUS LABELS}
+Give each arm two tuned oscillators in independent channels. The vacuum statistics of all six oscillators are a product of geometric laws. In each row use the indicated number vectors for the low and high cells, with $v_q$ represented by the matrix unit from low to high.
+\[
+\begin{array}{c|cc|cc}
+ \text{arm}&\text{low}&\text{high}&z_1&z_2\\ \hline
+ T&00&01&1-2p&1/2\\
+ H&01&10&z_H&z_H\\
+ C&00&01&1-c_u/(1-4^{-u})&4^{-u}
+\end{array}
+\]
+Use $u=1$ here, and $u=1/2$ for the second experiment on p.~20. Take the smaller positive solution of $z_H(1-z_H)^2=t$, which exists since $t<4/27$. It is about $0.238646$. The weights are exactly $(p,p/2)$, $(t,t)$ and $(c_u,c_u4^{-u})$. The complement of each pair represents the remainder.
+
+\subh{Retain more than the binary probabilities}
+Each arm has a further independent local smeared current with a nondegenerate Gaussian distribution. Its cumulative distribution function gives a uniform random variable $Y$. Choose measurable isomorphisms modulo null sets from the unit interval to the conditional low cell and to the conditional remainder, with the reference laws on that arm. These exist for nonatomic standard probability spaces.
+
+If $x_0(Y)$ labels the low cell, use $qx_0(Y)$ for the high cell, precisely the arithmetic map. For any position function $F$, use multiplication by
+\[
+           P_0 F(x_0(Y))+P_1 F(qx_0(Y))+P_R F(x_R(Y)).
+\]
+The $P$'s denote the corresponding occupation projections. These assignments respect the arrow relations and conditional laws. The off-diagonal matrix units have zero mean even with label multipliers. They define normal representations and preserve the faithful states, giving injectivity. This proves the algebraic part of p.~15.
+
+\tagline{Locality}The three auxiliary coordinates commute with the exchange and never enter its generator. This avoids applying a discontinuous classical selector to the vacuum during the interaction. No finite-energy claim is needed for every sharp measurement vector.
+
+\tagline{Back to the arithmetic approximations}For finitely many contact observables, approximate them and their adjoints strongly on bounded sets by local Weyl polynomials, using Kaplansky density. Products then converge in vacuum moments. For each fixed polynomial accuracy the current limit supplies microscopic arrow words to the same moment accuracy, by the counting and fluctuation results. This is moment simulation. It need not preserve exact projections at finite height or identify them with the original position observables on the replicas.
+
+\pg{18}{The local exchange has finite null energy}{A DIRECT CALCULATION}
+Scale all test functions by $v\mapsto v/L$. Then translation energy is divided by $L$. Work at length one below, so the answer is $LE$ at any length. At $u=1$ the interaction rotates just the configurations
+\[
+          i=(00,01,01),\qquad j=(01,10,00)
+\]
+of the six oscillators. Their weights are $P_i=p t c_1/4$ and $P_j=p t c_1/2$. The total oscillator occupation of both is two.
+
+\subh{Translation energy in local coordinates}
+For each tuned mode $b_j=a_{\rm F}(u_j)+a_{\rm F}^*(v_j)$ put
+$W_j^+=\ip{u_j,p u_j}$ and $W_j^-=\ip{v_j,p v_j}$, with $p$ denoting momentum inside the inner products. The corresponding seed weights and their transformation are
+\[
+ W_*^\pm=\frac{I_1\pm2aI_2+a^2I_3}{4aI_1},\qquad
+ W_j^\pm=\cosh^2r_j\,W_*^\pm+\sinh^2r_j\,W_*^\mp .
+\]
+Write $\|B\|_\omega^2=\omega(B^*B)$ and let $U$ denote the local exchange unitary. Then
+\[
+ \boxed{LE=\sum_j\left(W_j^+\|[b_j,U]\|_\omega^2
+                         +W_j^-\|[b_j^*,U]\|_\omega^2\right).}        \tag{9}
+\]
+
+\tagline{Derivation}Apply a vacuum annihilator $a_{\rm F}(h)$ to $U\Omega$. The commutation relations give
+\[
+ \sum_j\big(\ip{h,u_j}[b_j,U]-\ip{h,v_j}[b_j^*,U]\big)\Omega .
+\]
+Indeed the difference of the annihilator and this linear combination of local generators commutes with the modes. The commutators with the finite-rank change $U-1$ are bounded. The expression can also be obtained by differentiating Weyl conjugations on the number matrix units.
+
+Square in the translation form of second quantization. Different $j$ use orthogonal channels preserved by momentum. For fixed $j$ the two commutators have opposite occupation changes and are orthogonal in the thermal state. This proves (9). All terms are finite. In particular no infinite-energy localization at a sharp boundary was used for the contact.
+
+\pg{19}{Compare the two energy measurements}{OCCUPATION SUMS AND RELATIVE ENTROPY}
+Let $D=1-\cos\theta$, $S=\sin^2\theta$. Sum over $(x,y)=(i,j),(j,i)$ from p.~18. For oscillator $k$ the exact weights in (9) are
+\[
+\begin{aligned}
+ \|[b_k,U]\|_\omega^2
+   &=\sum_{x,y}P_x\{D^2x_k+S y_k+2D z_k(x_k+1)\},\\
+ \|[b_k^*,U]\|_\omega^2
+   &=\sum_{x,y}P_x\{D^2(x_k+1)+S(y_k+1)+2D x_k/z_k\}.
+\end{aligned}
+\]
+For $T=U-1$, $T^*T$ is $2D$ times the projection onto the two configurations. In the thermal sum for $[b_k,T]$ the two orders have disjoint input support because one lowering cannot connect these configurations. The direct order gives the first two terms. Lowering before $T$ uses an input weighted by $z_k$ times the listed mass. Raising gives the inverse ratio.
+
+\subh{What the vacuum clock measures}
+The seed is real and symmetric about $1/2$, so its Fourier vector is $\ii e^{\ii p/2}$ times a real function. All coefficient vectors in (9) retain this phase in each real channel. The one-particle full modular generator is $-2\pi\ii p\partial_p$ on $L^2(\dd p/p)$. Its expectation on each such vector is $\pi$ times its translation energy by integration by parts. Rescaling the interval and using the same orthogonality gives
+\[
+                  D_0=\ip{U\Omega,K_0 U\Omega}=\pi LE,\qquad D_L=0 . \tag{10}
+\]
+Here $K_0=-\log\Delta_{M_0,\Omega}$. The first equality is the relative entropy formula for an inner unitary in $M_0$. The other cut is unchanged by locality. For the domain check, the finitely many underlying one-particle vectors have square-integrable dilation derivatives. The finite number changes on thermal modes have finite number moments, also after the finite Bogoliubov transformation. Thus the expectations can be computed on the particle expansion.
+
+\boxx{\tagline{Full exchange}The chosen modes give $LE=3.88004$ and $D_0=12.18950$. The restricted contact entropy (3) is only $0.00009633$. Its reduction under restriction is consistent with data processing. These costs concern one explicit encoding and are not minima.}
+
+\pg{20}{Realize a signed source with a fixed detector}{A LOCAL PERTURBATION THROUGH THE VACUUM}
+Use the second encoding on p.~17 with the auxiliary at $u_0=1/2$. Freeze the measurement
+\[
+                A=U_{\pi/2}^*\pi(\one_{D_2}^{\,T})U_{\pi/2}.
+\]
+Here $\pi$ denotes the representation, and the superscript identifies the target. The contact is included in the detector. The source acts only on the two auxiliary modes and their partners.
+
+For each desired ratio $z_j(u)$ on the last row of p.~17, take $r_j(u)$ from p.~16. Apply a two-mode squeezing unitary on the corresponding two seed modes with parameter $s_j=r_j(u)-r_j(1/2)$. Its adjoint action sends $b_1$ to $\cosh s_j\,b_1+\sinh s_j\,b_2^*$ and similarly for $b_2$. Such finite-dimensional canonical transformations are implemented in the local mode algebra. The parameters add. The new auxiliary probabilities are exactly $c_u,c_u4^{-u}$, so the same fixed $A$ gives (1) and (4). Only the auxiliary occupation weights are varied. This does not encode the new conditional coordinates of that arm.
+
+\begin{center}\includegraphics[width=.96\linewidth]{energy.pdf}\end{center}
+{\small Left, the actual exchange on the reference at $u=1$. Right, the energy of preparing the signed source with a detector fixed at balance. These are distinct physical experiments.}
+
+\subh{Energy of the incoming perturbation}
+Set $a_j=(\cosh s_j-1)^2$ and $b_j=\sinh^2s_j$. For each pair the two seed commutators are linear in opposite ladder operators on independent thermal modes. The squared norms are $a_j N_*+b_j(1+N_*)$ and $a_j(1+N_*)+b_j N_*$. As in (9), their cross term vanishes. Thus
+\[
+ LE=2\sum_j\{W_*^+[a_jN_*+b_j(1+N_*)]
+                +W_*^-[a_j(1+N_*)+b_jN_*]\}.
+\]
+Again $D_0=\pi LE$ and $D_L=0$. Numerically $LE$ starts as $102.324(u-1/2)^2$. This is a signed probability change at quadratic energy cost with a vacuum reference.
+
+\pg{21}{Which matter distributions must be visible?}{AN INTRINSIC TEST USING THE MARKED ARROWS}
+A converse holds for independent matter if we are free to test all resolved resonances. Keep the target at $\psi$ and give the matter arm an arbitrary normal state with position law $\nu$. Write $\mu$ for the arithmetic position law. For any rational $q>1$ take target source $A$ with $\mu(A)>0$ and matter source $B$, in the domains of the corresponding arrows. Use sources disjoint from their own images.
+
+\boxx{\tagline{Equilibrium test}All two-arm resolved exchanges on opposite arrows have zero target position change if and only if $\nu=\mu$. For a full exchange the target gain on $qA$ is
+\[
+         \delta_{A,B}=\mu(A)\{\nu(qB)-q^{-1}\nu(B)\}.                 \tag{11}
+\]}
+
+\tagline{Proof}Use the partial isometry from $A\times qB$ to $qA\times B$. At full exchange the gain is just the difference of the two incoming probabilities. At any other angle it is multiplied by $\sin^2\theta$, because target off-diagonal expectations vanish regardless of matter coherence. If $\nu=\mu$, the two conditional transport laws agree, hence even the full target position law stays fixed.
+
+Conversely there is a nonzero target source for each $q$ by the rational window calculation. If every gain vanishes, the relation $\nu(qB)=\nu(B)/q$ holds on all allowed subsets. Indeed the strips $q^{-k-1}<x\le q^{-k}$ separate each source from its image, and arbitrary sources split into such pieces. The same relation holds for $\mu$, so $\dd\nu/\dd\mu$ is invariant under the rational partial action. Its level projections are central in the corner. Factoriality makes the derivative constant, and normalization makes it one. \hfill$\square$
+
+\subh{The quantifiers matter}
+This result guarantees the \emph{existence} of a detecting interaction whenever the independent matter law differs. A fixed contact tests only one imbalance. For example, perturbing a density on the remainder of its two cells can leave that contact unchanged. Coherences of matter alone may be invisible to the whole family. The correlated example on p.~7 violates the independence hypothesis.
+
+A test chosen from all these contacts need not have a canonical local realization. Page 17 represents a specified contact, with no compatibility asserted across different choices of $q$.
+
+\pg{22}{How far must the local detector move?}{A FIRST-ORDER COST IN THE ACTUAL VACUUM CLOCK}
+The local source of p.~20 has a vector tangent $\ii\xi$ at balance. Since it is generated by self-adjoint operators in the interval, the Tomita operator of $M_0$ fixes $\xi$. This follows by spectral truncation. The two-mode generators on the independent seed pairs are centered, with variance $(1+N_*)^2+N_*^2$. Hence
+\[
+      \|\xi\|^2=\big((1+N_*)^2+N_*^2\big)\sum_j |r'_j(1/2)|^2 .
+\]
+Indeed the generator up to sign is $\ii(b_1^* b_2^*-b_1 b_2)$ on a pair, and only opposite products contribute.
+
+\subh{Use a direct modular test}
+For the fixed target projection $A$ of p.~20 let $d_{\rm rms}^2$ be the mean of $\|(\Delta^{\ii s}-1)A\Omega\|^2$ over a standard Gaussian in modular time $s$. The trace study, p.~22, implies
+\[
+             d_{\rm rms}\ \ge\
+            \frac{|\delta'(1/2,\pi/2)|}{\sqrt2\|\xi\|}.               \tag{12}
+\]
+This uses no variance normalization of the projection. For completeness, both $a=A\Omega$ and $\xi$ are Tomita fixed. With $K_0=-\log\Delta$, pairing spectral values $x$ and $-x$ gives
+\[
+ \Im\ip{a,\xi}=\Im\ip{\tanh(K_0/2)a,\xi},
+ \quad d_{\rm rms}^2=2\ip{a,(1-e^{-K_0^2/2})a}.
+\]
+Use Cauchy--Schwarz on the derivative of magnitude $2|\Im\ip{a,\xi}|$ and $\tanh^2(x/2)\le1-e^{-x^2/2}$.
+
+\boxx{\tagline{Measured consequence}Here $r'_j$ are about $0.18410$ and $-0.98079$, so $\|\xi\|\simeq1.00009$ and $d_{\rm rms}\ge 0.0001658$. The bound survives common dilation of source and detector. Exact stationarity of that same detector would contradict its observed slope.}
+
+\tagline{Two uses of modular motion}This derivative estimate concerns a local unitary source. The single-step bound (6) covers finite changes, including deterministic open processes with finite resources, and only needs agreement on the later cut up to the stated leakage.
+
+\tagline{Moving the apparatus}A detector for $(a,a+L)$ can be obtained by translating and dilating the unit-interval detector. The family is covariant under the affine group, while its individual members are not stationary. Different initial profiles and coordinate identifications give different families with this property.
+
+\pg{23}{What this establishes for Adelic ATG}{A DECISION ABOUT THE PHYSICAL INTERPRETATION}
+\subh{An intrinsic mechanism with a conditional realization}
+The arithmetic corner supplies the two states, partial arrows, probabilities and an exact resonance. Once these contacts are specified their direction and probability transfer are determined. At the same time the identity operation, other angles and different resolved contacts all conserve the marked clock. Arithmetic stationarity alone cannot require the cooling preparation or assign it to physical matter.
+
+Three distinct statements about the same output are now available.
+
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item On the original target the distribution (2) at $u=1$ is separated from every randomized target rotation by one threshold. On the joint system a reversible exchange suffices, with resource accounting given by (3).
+\item Within a local interval, the selected contact algebra can have exactly those statistics. The representation assigns the positions a nonzero motion under the larger vacuum clock. It is a choice of detector.
+\item If the original stationary positions are required to remain stationary under the larger clock, even a nonunitary localized process cannot change their unconditional probabilities. Approximate preservation has a quantified energy penalty.
+\end{enumerate}
+
+\subh{Why this does not remove the massless scalar}
+Let the normalization of the source be fixed as on p.~20. On dilating an interval to length $R$, its Fisher information stays fixed and the incoming energy coefficient falls as $1/R$. Scaling the source parameter by $1/\sqrt R$ instead gives information of order $1/R$ and energy of order $1/R^2$. Both obey the two-cut inequality. No calculation identifies either amplitude with a unit spacetime metric profile. A single contact cannot bound the smallest response over all trace perturbations.
+
+\boxx{\tagline{Next physical test}Can an arithmetic interaction transport the measurement along with the cut, so that the family of local cell projections moves enough under dilations to satisfy (12)? Derive the detector and its motion from a single matter coupling, then compute both the position response and the force between traceful sources in that representation.}
+
+This would require a moving localized record or a genuinely external readout. The present results do not imply a physical horizon, a spin-two spectrum or the relation $\lambda=8\pi g^2$.
+
+\pg{24}{Sources and numerical checks}{WHAT CAN BE REPRODUCED}
+\subh{Arithmetic inputs}
+The baseline is Adelic ATG revision \texttt{02efbc0}. The links point to that revision. The same files are in the local repository.
+
+{\small \Fnd{modular}{19}, pp.~2--7, gives the window, state and factoriality. \Fnd{emergence}{38}, pp.~5--12 and 17, supplies rational source overlaps, replicated fluctuations and the selected local line. \Fnd{preparation}{42}, pp.~3--4, distinguishes the simultaneous clock from the mixed readout and identifies the stationary opposite arrows.
+
+\bhi{modular-response}{Modular response}, pp.~2--5 and 13, fixes the Weyl and translation conventions. \bhi{shear}{Shear}, pp.~2--7, treats coherence and separability for a different pair experiment. \bhi{ward}{Ward identity}, pp.~20--22, formulates the trace test. \bhi{trace-test}{Arithmetic detection}, pp.~3--12 and 22--23, gives the unitary obstruction, two-cut comparison, current transform and first-order detector inequality.}
+
+\subh{Related mathematical and physical constructions}
+{\small The exchange on p.~4 is a realization of the three-body resonance used in quantum absorption refrigerators. See \source{0908.2076}{Linden, Popescu and Skrzypczyk} and \source{1009.0865}{Skrzypczyk, Brunner, Linden and Popescu}. We use a finite contact and the two arithmetic reference states. No thermal reservoir dynamics or coefficient of performance is assumed.
+
+For half-sided modular inclusions see \source{math/0412061}{Araki and Zsid\'o} and for the positive affine representation \source{1004.0616}{Longo and Witten}. For current relative entropy see \source{2107.00039}{Morinelli, Tanimoto and Wegener} and \source{2012.14401}{Bostelmann, Cadamuro and Del Vecchio}. For oscillator Gaussian states see \source{1110.3234}{Weedbrook et al.} We use the Stone--von Neumann theorem for finitely many regular modes and the usual spectral and relative entropy calculus.}
+
+\subh{Finite checks}
+{\small Run \texttt{python3 -B check\_matter.py} in the supplied directory. With \texttt{--plot} it also regenerates the four vector figures. The guide describes the nine tables and the PDF build.
+
+The script evaluates the contact by a 27-state matrix, the correlated preparation by phase averaging, and the local translation energy by occupation sums and an independent sparse action of the ladder commutators. It checks the arithmetic normalization, the derivative, dilation integrals and finite spectral estimates. Floating-point values are diagnostics. The operator and asymptotic statements use the analytic arguments above. The local code is an existence construction, with no proof of bounded arithmetic height for its implementation.}
+
+\end{document}
