@@ -617,4 +617,48 @@ Suppose the coupling direction is proportional to $g(C)\xi$ for a real polynomia
 
 All three use the same fresh-record statistics. The sign of a local probability change, the tensor cost of the original arithmetic gate and the internal modular clocks of the records do not distinguish these choices. Identifying a specific generator of physical interactions remains essential.
 
+\pg{25}{Does the comparison need regularly timed pulses?}{CONTINUOUS TIME WITH A FINITE ENCOUNTER RATE}
+As a robustness test, let homogeneous comparisons occur at independent Poisson times of intensity $\lambda>0$. Use a fresh arithmetic triple each time. The effective interchange events then have intensity $\nu=\lambda\theta$. This version allows any real observation time and has stationary independent increments.
+
+\boxx{\tagline{Same visible velocities}For every $\lambda>0$ the preserved subspace, the uniform local convergence and the limiting probabilities on pp.~18--21 are unchanged. This is a finite-rate result. No infinite measurement frequency or limit of the rate parameter is taken.}
+
+\subh{Proof}
+At momenta $k,l$ the second moment now evolves by the semigroup with bounded generator
+\[
+       A=\ii H+\nu(V-I),\qquad
+       H=k C_{\rm pair}\otimes I-l I\otimes\overline{C_{\rm pair}},
+                    \qquad V=S\otimes\overline S .
+\]
+Here $C_{\rm pair}=C_\alpha\oplus C_\beta$. The same proof works with a single multiplicity space. Condition on zero or one interchange during a short interval to obtain $A$.
+
+For $y(t)=e^{tA}x$,
+\[
+              \frac{\dd}{\dd t}\|y(t)\|^2
+                        =-4\nu\|\tfrac12(I-V)y(t)\|^2 .
+\]
+The squared term is integrable and uniformly continuous since $A$ is bounded at fixed momenta, so it tends to zero. Every weak cluster point evolves entirely in the fixed space of $V$ for all positive times. Its orbit there is just $e^{\ii tH}$. Cesàro averaging with each frequency recovers its spectral components in the fixed space, as on p.~16. Almost every momentum pair separates the ordered velocities. Thus the same tensor product of preserved spaces occurs and the rest of the proof of (15) applies. \hfill$\square$
+
+\warn{A remaining time scale}No nonzero finite stationary event intensity is invariant under all rescalings of time. The expected number of events in an interval would be both $\lambda T$ and $\lambda aT$ for every $a>0$. The rate is a physical input if full dilation invariance is required of the schedule. The proof does not obtain it from modular time.
+
+\pg{26}{How precisely must the record ignore uniform motion?}{AN INSTABILITY OF THE SURVIVING SIGNAL}
+Perturb the single-arm comparison by a small direct coupling to the active current. With $\sigma_\alpha$ from p.~21, take
+\[
+           \eta_\epsilon=
+            \frac{(C-I)\xi+\epsilon\xi}{\sqrt{\sigma_\alpha^2+\epsilon^2}} .
+\]
+The two terms in the numerator are orthogonal because the active mean speed is one. Use the same rate and fresh records at all $\epsilon$.
+
+\boxx{\tagline{Discontinuity}For every $\epsilon>0$, the component at one is now observed by the reflection. No speed $v\ge1$ has a protected direction in the active cyclic space. At most $v=1-\epsilon$ can remain. For each fixed $\epsilon>0$ the limiting unit-ray contrast is zero. At $\epsilon=0$ it is larger than $1.47\times10^{-4}$.}
+
+\subh{Finite times can be misleading}
+Let $S_\epsilon$ be the reflection in the perturbed direction. The exact one-particle norm difference is
+\[
+       \|S_\epsilon-S_0\|=2\sqrt{1-|\langle\eta_0,\eta_\epsilon\rangle|^2}
+                     =\frac{2|\epsilon|}{\sqrt{\sigma_\alpha^2+\epsilon^2}}.
+\]
+Couple the histories using identical record branches. After $j$ interchanges the one-particle difference is at most $j$ times this norm by telescoping. On at most $m$ Fock particles the bound gains a factor $m$. The mean number of interchanges is $n\theta$ after $n$ steps or $\lambda\theta T$ in the Poisson case. Fixed trace-class preparations are approximated by particle truncation. Thus at any finite time the probability responses converge to the unperturbed responses as $\epsilon\to0$.
+
+\subh{Which condition would have to be explained?}
+The order of limits in time and leakage matters. Approximately matching uniform transport for a long but finite time does not establish exact protection. A symmetry or a conservation law would have to explain why an interaction is completely insensitive to the unit component in this family. Freshness of the records only fixes how the branches at different encounters are combined.
+
 \end{document}
