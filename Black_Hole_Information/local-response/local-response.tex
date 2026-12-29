@@ -520,4 +520,74 @@ Use the direct sum of the rotations on the oscillator species. For $|g|\le1$, bo
 Here the prime is a clock derivative. On the finite products the vacuum overlap is the product of $A_\phi^{-1}$ in (13). Its tail tends to one uniformly since $\log A_\phi\le 2N(1+N)(1-\cos\phi)$. Thus the unitaries and their adjoints are Cauchy on the vacuum, and on the dense span of vectors supported on finitely many species. Their strong limits give a unitary in the interval algebra.
 
 \boxx{\tagline{Which inputs are registered?}Every real displacement of these local oscillator modes with a nonsingleton component has $\Delta Z>0$, by (14), the positive infinite product and p.~10. All singleton currents are untouched. The statement tests internal directions in the chosen waveforms. A pulse orthogonal to the local modes need not register.}
+\pg{19}{The energy injected into the current}{AN EXACT PRICE FOR A FINITE INTERVAL}
+Use the common translation generator $P=\ddg(k)$, summed over all real current directions. It is positive and has the vacuum at zero. For the chosen velocities the field energy $\ddg(kC)$ is bounded between $(1-0.0224)P$ and $(1+0.0224)P$.
+
+\subh{Follow both halves of the oscillator}
+At unit width let $u,v$ be the normalized versions of $u_*,v_*$ of p.~14. Set $c=\sqrt{1+N}$, $s=\sqrt N$ and use the corresponding free annihilators $a,d$. In each species write
+\[
+                  b=ca+sd^*,\qquad e=cd+sa^* .
+\]
+The partner $e$ commutes with $b,b^*$. The interval unitary rotates $b$ by $R$ and leaves $e$ fixed. Inverting the change of variables gives
+\[
+ \begin{aligned}
+ a'&=(c^2 R-s^2I)a+cs(R-I)d^*,\\
+ d'&=(c^2 I-s^2R)d+cs(I-R)a^*.
+ \end{aligned}
+\]
+The two creation terms act in orthogonal modes. There is no cross term in the vacuum expectation of $a'^*d'$. All other free modes remain in vacuum.
+
+\boxx{\tagline{Field energy per branch}For a cell of width $\ell$,
+\[
+ E_{\rm field}(R)=\frac{\kappa_f}{\ell}\|R-I\|_{\HS}^2,\qquad
+ \kappa_f=N(1+N)(\langle u,ku\rangle+\langle v,kv\rangle)>0 .          \tag{16}
+\]
+Dilation scales each unit-width momentum by $1/\ell$ and leaves $N$ fixed. The means are finite by the third integral $I_3$. Sum the nonnegative contributions over species for (15).}
+
+The reduced field energy per encounter is $\theta\int E_{\rm field}(R(t))\,\nu(\dd t)$. On a pair $\|R-I\|_{\HS}^2=4(1-\cos\phi)$. Both the small probability change in (14) and the field cost begin at second order in the angle. The energy is supplied by the operation. It has not been identified with an ATG tensor height.
+\pg{20}{Make the auxiliary record spatially local}{A PRODUCT PREPARATION INSIDE THE CURRENT MODEL}
+One can take the finite arithmetic algebras as external local auxiliaries. There is also an interval implementation of the used record data on additional current species. To obtain independent records use different species in different cells. The same species in disjoint intervals would generally have correlated vacuum fluctuations.
+
+\subh{Discrete part of the record}
+Use the oscillator construction of the \bhi{matter}{matter study}, pp.~16--18. Write $p,h,f_0$ for the low-position probabilities on the three arms. With $V,Z_{\rm ar}$ their normalizing volumes and $L_j$ as on p.~8,
+\[
+ p=\frac{\log(3/2)}{2 Z_{\rm ar}},\qquad
+ h=\frac{1}{12V},\qquad
+ f_0=\frac{1}{Z_{\rm ar}}\sum_{j=4}^8\frac{\log(1+1/j)}{L_j},
+                   \quad\delta=phf_0/4.
+\]
+Make two thermal modes per arm with number weights $(1-z_i)z_i^n$.
+\[
+ \begin{array}{c|cc|cc}
+    &\text{label }0&\text{label }1&z_1&z_2\\\hline
+ 1&00&01&1-2p&1/2\\
+ 2&01&10&z_*&z_*\\
+ 3&01&00&1-4f_0/3&1/4
+ \end{array}\qquad z_*(1-z_*)^2=h .
+\]
+Take the smaller positive root. Unlisted numbers are inactive. Matrix units between the two configurations realize the swap $U$ of p.~15. The ground-state marginal on the selected algebra has exactly the probabilities and zero off-diagonal means required there.
+
+\subh{Existence with finite energy}
+A modulated smooth envelope with sufficiently high fixed frequency gives a seed oscillator with arbitrarily small $N$. Indeed its normalized momentum distribution concentrates relatively about that frequency. Mix two independent equal seeds as $b=\cosh r\,b_1+\sinh r\,b_2^*$ to obtain any larger prescribed occupation $N+(1+2N)\sinh^2r$. These are finite Bogoliubov transformations of smooth modes. The low number matrix units applied to the vacuum have finite translation energy. Their commutators with the underlying annihilators are bounded finite sums of number matrix units.
+\pg{21}{A smooth implementation of the clock}{THE AUXILIARY ENERGY IS FINITE AT FIXED WIDTH}
+On two further independent species take normalized local Gaussian coordinates $X,Y$ of variance one. With $\Phi_{\rm N}$ the standard normal distribution function use
+\[
+     u=d\,\Phi_{\rm N}(X),\qquad
+     v=\log(1+(e^d-1)\Phi_{\rm N}(Y)),\qquad t=u-v .
+\]
+These are precisely the conditional logarithms on the active configurations of p.~15, up to the common additive origin. They are unchanged on doubling both coordinates. The clock control on $B_-$ uses only this difference. No extension to inactive outcomes affects (11). The derivatives of $t$ with respect to $X,Y$ are bounded.
+
+\subh{Bound the cost of the continuous control}
+For a finite set of modes write $B=R^T R'$ for the real skew velocity of the rotation. Differentiating its passive implementation on the thermal vector gives
+\[
+       \left\|\frac{\dd}{\dd t}\mathcal V(R(t))\Omega\right\|^2
+                 = N(1+N)\|B\|_{\HS}^2 .
+\]
+Indeed the logarithmic derivative is $\sum_{ij} b_i^* B_{ij} b_j$. The thermal four-point function gives $N^2|\tr B|^2+N(1+N)\tr(B^*B)$, and $\tr B=0$. This is uniformly bounded for the finite products of p.~18 by (15).
+
+In the Gaussian coordinate representation the mean number on the two label modes is the integral of the squared gradient of the resulting vector-valued function against Gaussian probability. This follows by expanding in normalized Hermite polynomials. The chain rule gives a finite bound. Choose the Gaussian smears smooth, so their unit-width momentum means are finite. The same bound passes to the limit by lower semicontinuity.
+
+\boxx{\tagline{Implementation}Together with pp.~19--20 this gives a finite total common translation energy per cell at fixed width, scaling as $1/\ell$ when the whole construction is rescaled. It implements the gate, clock on the used branch and position readout. It does not realize every charged arrow on the auxiliary currents with this energy bound.}
+
+Allocating fresh species and switching the interaction require physical resources. No identification of the restricted arithmetic modular clock with the ambient spatial dilation group has been assumed.
 \end{document}
