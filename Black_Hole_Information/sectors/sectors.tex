@@ -469,4 +469,46 @@ Here $\sum_{d>m}d^{-2}\le1/m$. The vectors in (12) are unnormalized.
 
 Thus approximation in the reference probability alone cannot certify an exact causal exclusion. The query count gives a direct construction, without establishing optimal ATG cost.
 
+\pg{21}{Which extra arrows remove the slower sectors?}{A NECESSARY AND SUFFICIENT PRIME CONDITION}
+Let $\mathcal P$ be a set of primes. Enlarge the independent controls on the third mark to all $w_r$ for
+\[
+        r\in H_{\mathcal P}
+             =\Gamma^2\big\langle \ell:\ell\in\mathcal P\big\rangle .
+\]
+Keep (1), (2) and the first two controls fixed. This family contains the directly compressed ratios, even when a factorization would have an intermediate point outside $\U$.
+
+\boxx{\tagline{Prime criterion}Every nonzero reducing sector of this enlarged control algebra has maximum speed $c_*$ in the current test if and only if
+\[
+                       \sum_{\ell\in\mathcal P}\ell^{-1}=\infty .      \tag{13}
+\]
+This statement permits the real current directions of the sector.}
+
+\subh{Convergence leaves finite orbits}
+Outside $\mathcal P$ any prime in a reduced denominator occurs to an even power, and would need to divide the record at least twice. Inside $\mathcal P$ one division suffices. Under convergence both sets of events are summable outside the finite initial shell. Thus almost surely only finitely many primes can appear, each with finite maximum power. The real coordinate bounds the numerator. The entire third orbit is finite.
+
+The projection onto third orbits of size at most $N_0$ belongs to the algebra by counting the successful source tests. It is central since size is invariant. For some finite $N_0$ it is nonzero. Every joint graph on it has at most $N_0$ sites. At $q=3/2$ the edges form paths of at most $N_0$ vertices. Bounding just this summand by the path eigenvalue and the rest by their norms gives a speed gap at least
+\[
+           2\lambda_{3/2}\big(1-\cos(\pi/(N_0+1))\big)>0 .
+\]
+This proves necessity. In particular any finite collection of extra nonsquare rational labels leaves a slower sector, even if all the mixed ratios of the enlarged subgroup are granted.
+
+\pg{22}{Why divergent access is enough}{NO NEED FOR A FACTOR ON THE THIRD ARM}
+Under divergence, almost every third record has infinitely many $\ell\in\mathcal P$ dividing $y$, by conditional independence and Borel--Cantelli.
+
+\subh{A large square orbit is reachable}
+Fix a finite set of positive integers $F$, with maximum $b$. Choose $J>4b^2$ and a multiple $D$ of $L_J$. For a sufficiently large such $\ell$, an integer $a$ divisible by $Db!$ can be chosen so that
+\[
+      \frac14< x'=\frac{a^2}{\ell}x <\frac12 .
+\]
+The interval for $a$ has length tending to infinity. The new $y'=a^2y/\ell$ is integral and divisible by $(Db!)^2$. Thus the mixed arrow $a^2/\ell$ is allowed. At its endpoint, every further square arrow $1/k^2$ for $k\in F$ passes, since $k\mid b!$ and $k^2/x'<4b^2$. This realizes any prescribed finite ratio pattern after clearing denominators.
+
+\subh{Apply reachability to a whole representation}
+For any integer $m$ let $Q_m$ be the third projection onto square lists of size at least $m$. It is in $B$. The countable join of the pullbacks
+\[
+                    \bigvee_{r\in H_{\mathcal P}}w_r^*Q_m w_r=1
+\]
+follows by taking $F$ of size $m$. Thus in every nonzero normal reducing representation $Q_m$ acts nontrivially for every $m$. Restrict back to (8). Arbitrarily large lists occur, and p.~18 gives $c_*$. This proves (13). \hfill$\square$
+
+\boxx[alert]{\warn{Why directly compressed ratios matter}Merely adding all integer multiplications and their adjoints to the squares can fail. Take $x>1/2$ and $y$ squarefree. No nontrivial rational square is possible. An integer $a\ge2$ leaves the real window, and division by $a$ requires $a^2\mid y$ since $L_{\lfloor a/x\rfloor}$ contains $a$. The joint failure of all nonidentity generator tests thus defines a nonzero central projection onto isolated sites.}
+
 \end{document}
