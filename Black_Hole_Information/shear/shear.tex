@@ -1,0 +1,575 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can modular information produce two shear waves?},
+pdfsubject={Arithmetic modular energy, correlations across cuts and the spectrum of collective shear},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}ENTANGLEMENT\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Modular information and collective shear\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{f5649bd}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/f5649bda7d027c5e0ecee2a271cf9bfd530ace23/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can modular information produce two shear waves?}{RESULTS AND SCOPE}
+Can an information theory have a constrained density and two propagating modes that look like a graviton? We separate three tests. Does a pair of numbers rotate through twice an angle? Does it measure entanglement? Does a conserved detector see two independent massless polarizations?
+
+\boxx{\tagline{What the arithmetic fixes}On a pair of identical rational arrows, modular flow gives one stationary correlation and two real components rotating at twice the arrow frequency. The modular state fixes a sharp minimum cost for a prescribed rotating signal. The bound survives collective preparations on any number of pairs. Near equality controls the whole state in relative entropy per pair.}
+
+\subh{Where the proposed identification fails}
+The two components are conjugate quadratures of one transition. Separable states can display both. Two such transitions, paired with opposite internal rotations, do give the full signed quadrupolar response in modular time. Their angle has no common calibration by modular time across primes. The modular data do not supply a spatial wave equation.
+
+A second test measures information lost at two independent cuts. Its mixed difference is nonnegative. Orthogonal stresses have a \emph{negative} mixed residue for a pure graviton. Direct identification, including any positive extraction of this residue, fails. The signed commutator on p.~9 escapes this restriction.
+
+\subh{A possible collective mechanism}
+The free pair continuum has no massless pole. An attractive interaction at a precise threshold does produce two normalizable shear modes at zero invariant mass. This gives an explicit calculation of the threshold and residue, and shows what an arithmetic derivation must explain. The model leaves the threshold and the matter coupling free.
+
+{\small\color{teal}
+\slink{02}{Arrows and the signed response, pp.~2--10}\quad$\cdot$\quad
+\slink{11}{Information at two cuts, pp.~11--15}\\
+\slink{16}{Collective modes, pp.~16--21}\quad$\cdot$\quad
+\slink{22}{Tests and sources, pp.~22--23}}
+
+\tagline{Verdict}Within the constructions tested here, modular consistency does not imply $\lambda=8\pi g^2$. This limits specific mechanisms. Other interacting limits of Adelic ATG remain open.
+
+\pg{02}{A two-level experiment inside the arithmetic factor}{THE EXACT FINITE CORNER}
+In the finite Haar corner of the adèle crossed product, the arithmetic state $\psi$ has density proportional to $1/x$ in the positive real coordinate $x$. Its modular action on a compressed rational arrow is
+\[
+                    \sigma_t^\psi(w_q)=q^{-\ii t}w_q,\qquad q>1 .
+\]
+Choose a nonzero source projection $P$ on which $w_q$ lands in the window, disjoint from its range. One may restrict to a short real interval with disjoint dilate and impose sufficient finite divisibility. The partial isometry $L=w_qP$ has $L^*L=P$ and $LL^*=P'$ with $\psi(P')=q^{-1}\psi(P)$.
+
+\subh{The conditional clock}
+Condition on $P+P'$. On the matrix units generated by $L=\ket1\bra0$ the reference density and imbalance are
+\[
+ \rho=\diag(a,b),\quad a=\frac q{q+1},\quad b=\frac1{q+1},
+ \quad \delta=a-b,\quad w=ab,\quad \beta=\log q .
+\]
+The restricted trace has equal masses. The arithmetic state supplies the unequal masses and $L(t)=e^{-\ii\beta t}L$. The same calculation applies inside a larger unital probe with an unused scalar complement. Rates below are per selected pair. Selection probability is a separate resource.
+
+\subh{Two copies of the same experiment}
+Use the product reference $\sigma=\rho\otimes\rho$. Let $N$ count the two occupations, $Z=1-N$, and set
+\[
+  A=L\otimes L=\ket{11}\bra{00},\qquad
+  B=L\otimes L^*=\ket{10}\bra{01}.
+\]
+Then $-\log\sigma=\beta N+\mathrm{constant}$ and
+\[
+    \sigma_t^\sigma(B)=B,\qquad
+    \sigma_t^\sigma(A)=e^{-2\ii\beta t}A,\qquad
+    \sigma_t^\sigma(Z)=Z .                                      \tag{1}
+\]
+\boxx{\tagline{Two candidates for density}The opposite-arrow exchange $B+B^*$ and the occupation $N$ are both stationary. They are independent observables. A dynamical constraint would have to say which density is determined by the other variables and give its equation. Stationarity supplies neither statement.}
+
+\pg{03}{The clock produces a double angle}{AN EXACT SUSCEPTIBILITY CALCULATION}
+Put $X=L+L^*$ and $Y=\ii(L-L^*)$. The symmetric products mimicking the trace, plus and cross components are
+\[
+ \begin{split}
+ C_0&=(X\otimes X+Y\otimes Y)/2=B+B^*,\\
+ C_+&=(X\otimes X-Y\otimes Y)/2=A+A^*,\\
+ C_\times&=(X\otimes Y+Y\otimes X)/2=\ii(A-A^*).
+ \end{split}
+\]
+The double angle is exact in modular time. But
+\[
+         [C_+,C_\times]=2\ii Z,\qquad \tr(\sigma Z)=\delta .
+\]
+In the span of $C_+,C_\times$ the two modular frequencies have multiplicity one each. The two real observations are the quadratures of a single transition. There are also many other operators in the full factor at frequency $2\beta$, including a single marked arrow with label $q^2$.
+
+\subh{What equilibrium actually normalizes}
+For centered observables define the Kubo--Mori form
+\[
+  G(U,V)=\int_0^1\tr(\sigma^t U^*\sigma^{1-t} V)\dd t .
+\]
+This is the second derivative of $\log\tr\exp(\log\sigma+\sum_i h_i C_i)$ in the real source coordinates. The weight for a matrix entry between populations $x,y$ is their logarithmic mean $(x-y)/(\log x-\log y)$, with value $x$ on the diagonal. Hence in order $0,+,\times$,
+\[
+ G=\diag(2w,\delta/\beta,\delta/\beta),\qquad
+                  \frac{G_{++}}{G_{00}}=\frac{\sinh\beta}{\beta}. \tag{2}
+\]
+The equal-time symmetrized variance ratio instead equals $\cosh\beta$. For $q=2$ the two ratios are $1.08202$ and $1.25$.
+
+\boxx{\tagline{A useful distinction}An equilibrium susceptibility is the cost curvature for a specified source convention. A massless residue measures the singular part of a response as physical energy and momentum approach the light cone. Equation (2) has no spatial momentum argument.}
+
+\pg{04}{A sharp modular energy bound at every power}{COLLECTIVE PREPARATIONS}
+Consider any state $\eta$ on $n$ pairs. Put $\Delta S=S(\eta)-nS(\sigma)$ in nats. Use bars for means of one-pair expectations, and write
+\[
+   s=\overline{\ip A},\quad e=\tfrac12(\overline{\ip N}-2b),
+   \quad \mathbf m=(\overline{\ip{C_+}},\overline{\ip{C_\times}},\overline{\ip Z}),
+   \qquad |\mathbf m|^2=4|s|^2+(\delta-2e)^2 .
+\]
+The increase of reference modular energy per pair is $2\beta e$. Here $s$ is a complex mean coherence, not a transition probability.
+
+\boxx{\tagline{Theorem}If $\Delta S\ge0$, in particular for any reversible unitary on the original $n$ pairs, then $|s|\le\delta/2$ and
+\[
+    e(\delta-e)\ge |s|^2,\qquad
+    e\ge e_*(s)=\frac{\delta-\sqrt{\delta^2-4|s|^2}}{2}.          \tag{3}
+\]
+Every point on the lower boundary is attained by identical rotations of the even subspace $\mathrm{span}\{\ket{00},\ket{11}\}$.}
+
+\subh{Proof and exact stability identity}
+On that subspace $(C_+,C_\times,Z)$ are Pauli matrices. All three vanish on the odd subspace. For a unit vector $u$, rotate $Z$ to $u\cdot\mathbf C$ for this triple, obtaining $\log\sigma_u=\beta u\cdot\mathbf C+\mathrm{constant}$ with the same constant as for $\sigma$. Take $u=\mathbf m/|\mathbf m|$, arbitrary at zero. Substitution gives
+\[
+     \boxed{\beta(\delta-|\mathbf m|)
+       =\frac{D(\eta\Vert\sigma_u^{\otimes n})+\Delta S}{n}.}       \tag{4}
+\]
+Positivity proves (3). A rotated product has $\mathbf m=\delta u$. Choose its third coordinate nonnegative for the minimum. Equality in the minimum requires $\Delta S=0$ and exactly that product. \hfill$\square$
+
+The bound persists asymptotically with an entropy loss $o(n)$. If the gap in (4) tends to zero with that allowance, relative entropy per pair vanishes. Its chain rule controls the average marginal discrepancy and the total correlation per pair. This need not give global trace-norm convergence.
+
+\pg{05}{When does the density follow the signal?}{A RESTRICTED POSITIVE RESULT}
+On one selected pair, require a unitary $U$ preserving occupation parity. The odd sector has reference density $wI$, so its rotation has no effect. In the even sector, let $r$ be the mixing angle, $0\le r\le\pi/2$, and let $\phi$ be the phase of $s$. Directly,
+\[
+   e=\delta\sin^2 r,\quad s=\tfrac\delta2\,e^{\ii\phi}\sin(2r),
+       \qquad |s|^2=e(\delta-e).
+\]
+On the branch connected to zero without passing the maximum signal, $r\le\pi/4$, the occupation is therefore a function of the two quadratures.
+\[
+          D(U\sigma U^*\Vert\sigma)=2\beta e_*(s)
+                    =\frac{2\log q}{\delta}|s|^2+O(|s|^4).          \tag{5}
+\]
+This is a coefficient fixed by the state and the marked matrix unit. The sign of $s$ is irrelevant. At $q=2$ the coefficient is $6\log 2$.
+
+\subh{A precise role for replica consistency}
+Suppose $\eta_n$ is permutation invariant on \emph{pairs}, has one-pair marginal $\eta_1$ for every $n$ and is a unitary image of $\sigma^{\otimes n}$ at every size, including one. Then
+\[
+ D(\eta_n\Vert\eta_1^{\otimes n})
+              =nS(\eta_1)-S(\eta_n)=0 .
+\]
+Thus the outputs factor exactly. With one-pair parity preservation, (5) holds on the weak branch at every size. This argument uses consistency of the prepared output states. The existence of replicated inclusions alone imposes no such equation on a size-dependent preparation.
+
+\boxx{\tagline{Which density?}Here the stationary quantity is the mean occupation. Its response starts at second order in $s$, as a shear contribution to focusing might. The opposite-arrow component remains zero. A stationary mass also needs a response linear in the matter stress. Equation (5) gives no such constraint or spatial inverse.}
+
+\tagline{Scope}If a perturbation preserves the reference state exactly there is no signal. Throughout, the reference defines the comparison and its modular clock. Prepared states can differ from it.
+
+\pg{06}{Permutation symmetry still allows excess energy}{A REVERSIBLE FAMILY AT LINEAR HEIGHT}
+Let $R_r$ be the real rotation of the even pair used on p.~5, identity on the odd sector. Let $\Pi=(-1)^N$ and $P_\pm=(1\pm\Pi^{\otimes n})/2$. Use the closed system unitary
+\[
+             U_n=P_+ R_r^{\otimes n}+P_- .
+\]
+It commutes with every pair parity and every permutation of pairs. Its infinitesimal generator is the usual sum of pair rotations multiplied by the conserved projector $P_+$. Its only nonzero modular frequencies are still $\pm2\beta$. No external random bit is used.
+
+\subh{What one pair sees}
+A particular pair can change only in its even block. In that block the remaining $n-1$ parities must multiply to $+1$ for the rotation to act. Since $\tr(\sigma\Pi)=\delta^2$, the relevant probability is
+\[
+  t_n=\frac{1+\delta^{2(n-1)}}2,\qquad
+     e_n=t_n\delta\sin^2 r,\qquad s_n=t_n\delta\sin r\cos r .
+\]
+For $0<r<\pi/4$, an independent rotation at $r'_n=\tfrac12\arcsin(2s_n/\delta)$ gives exactly the same coherence and strictly lower cost when $n>1$. At weak amplitude $e_n/e_*(s_n)\to1/t_n$ as $r\downarrow0$. This ratio tends to two with replication.
+
+\subh{The arithmetic size test}
+For $\cos r=4/5,\ \sin r=3/5$, every entry of $U_n$ has a common denominator dividing $5^n$ and magnitude at most one. The inverse has the same bound. The logarithmic matrix height is at most $n\log5$. At $q=2$ the limiting signal is $0.08$, the excess occupation is $0.06$ and the minimum at that signal is about $0.02046$.
+
+\boxx[alert]{\warn{What this rules out}A common frequency, permutation symmetry and linear logarithmic height cannot enforce (5). This family fails output consistency across sizes. The matrix estimate makes no claim of separate site locality, dyadic realizability or a bound on the cost of preparing the initial blocks.}
+
+\pg{07}{Does the rotating signal measure entanglement?}{A TWO-QUBIT TEST}
+In the rotated state the diagonal is $(a^2-e,w,w,b^2+e)$. The coherence $s$ occupies the $00,11$ entry. Partial transposition puts it in the middle block, with eigenvalues $w\pm|s|$. For two qubits positivity of the partial transpose is necessary and sufficient for separability. The negativity, the sum of absolute negative eigenvalues, is
+\[
+               \mathcal N=\max(0,|s|-w) .
+\]
+Thus a nonzero interval of optimal signals is separable at every finite $q$. Entanglement occurs somewhere on the rotation orbit precisely when $\delta/2>w$, or $q>1+\sqrt2$. At $q=2$ the whole orbit is separable.
+
+\begin{center}\includegraphics[width=.98\linewidth]{orbit.pdf}\end{center}
+
+\subh{Equal signals and equal local spectra can also disagree}
+Keep both marginals equal to $\rho$. Use diagonal entries
+$(a^2+k,w-k,w-k,b^2+k)$ and the same off-diagonal $s=w/2$, with all other coherences zero. For $k=0$ and $k=3w/4$ both matrices are positive since $(a^2+k)(b^2+k)\ge w^2$. They have identical $C_0,C_+,C_\times,N$ means and identical local states. The negativities are $0$ and $w/4$. These are possible state comparisons outside the isospectral orbit.
+
+\tagline{Readout}The rotation creates mutual information $2[H(b+e)-H(b)]$, with $H$ the binary entropy in nats. Even when it is positive the state can be separable. The coefficient in (5) measures a local modular energy cost, not an entanglement monotone.
+
+\pg{08}{A screen rotation must be independent of time}{COUNTING THE POLARIZATIONS}
+A rotation about the direction of propagation should act at a fixed positive frequency. The two quadratures on p.~3 give just one complex line at that frequency. A two-helicity wave would have two independent amplitudes at the same future null momentum. The complex conjugate at the opposite frequency is already required by reality.
+
+\subh{Give the experiment a separate plane}
+Take two independent banks of two identical arrow probes with the same $q$. In each bank let $L_1,L_2$ be the two marked raising operators on different copies. For a real symmetric $2\times2$ matrix $F$ define
+\[
+    A_F=\sum_{i,j}F_{ij}L_i^{\rm left}L_j^{\rm right},
+                     \qquad C_F=A_F+A_F^* .
+\]
+Use $F=I/\sqrt2$, $\diag(1,-1)/\sqrt2$ and $(e_{12}+e_{21})/\sqrt2$. These three tests are orthonormal in the matrix inner product. A common rotation of the two index spaces gives the representation $F\mapsto OFO^t$, splitting a scalar and a double-angle pair.
+
+\subh{All three pass the same modular test}
+In the product reference $\ip{A_F^* A_G}=a^2\tr(F^tG)$ and $\ip{A_F A_G^*}=b^2\tr(F^tG)$. Crossed indices vanish because each unmatched arrow is centered. Every $A_F$ has frequency $2\beta$. Integration as on p.~3 gives
+\[
+                   G(C_F,C_G)=\frac{\delta}{\beta}\tr(F^tG).
+\]
+Even after giving the source labels a plane, the reference clock admits a rotating trace channel with the same susceptibility as either shear.
+
+\boxx[alert]{\warn{Scope of the rotation}This is a change of basis on the sources. A continuous rotation mixing two finite raising operators need not preserve their products. Independent Gaussian fluctuations have a genuine orthogonal mixing symmetry for equal covariances. Identifying that internal symmetry with spatial rotations would still be an extra step.}
+
+The source redefinition $F\mapsto c_0(\tr F)I/2+c_2(F-(\tr F)I/2)$ also respects these rotations. Modular covariance alone fixes neither of the two matter couplings.
+
+\pg{09}{A signed shear response from two matched pairs}{A CONDITIONAL CONSTRUCTION WITH FOUR COPIES}
+Use $X,Y$ of p.~3. For one pair measure the product of the same quadrature on both copies,
+\[
+ O_\theta=(X\cos\theta+Y\sin\theta)^{\otimes 2}
+     =C_0+C_+\cos2\theta+C_\times\sin2\theta .
+\]
+The trace component $C_0$ commutes with both rotating components. Use the retarded convention $-\ii\one_{t>0}\ip{[O_\theta(t),O_\phi]}$ with the reference modular evolution, and write $\omega=2\beta$ and $\Delta=\theta-\phi$. The commutator on p.~3 gives $2\delta\one_{t>0}\sin(\omega t-2\Delta)$. At one frequency the complex angular kernel has rank one.
+
+\subh{Reverse the angle in the second pair}
+Use four independent copies in two banks of two. On the same reference clock for all four, choose
+\[
+    Q_\theta=\sqrt{\eta}\,O_\theta^{(1)}
+                   +\sqrt{1-\eta}\,O_{-\theta}^{(2)},\qquad 0\le\eta\le1.
+\]
+The crossed commutators vanish. For $t>0$ their sum is
+\[
+ \chi_{\theta\phi}(t)=2\delta\left[
+     \sin(\omega t)\cos2\Delta
+                  -(2\eta-1)\cos(\omega t)\sin2\Delta\right].
+\]
+Impose exchange of the two banks as reflection $\theta\mapsto-\theta$ of the normalized probe. This forces $\eta=1/2$ in this family. At equal weights,
+\[
+       \boxed{\chi_{\theta\phi}(t)
+                =2\delta\sin(2\beta t)\cos(2\theta-2\phi).}          \tag{6}
+\]
+Now the two angular weights at the same positive frequency are both present with equal strength. The orthogonal response is the negative of the parallel one. The isotropic commutator vanishes.
+
+On equally spaced axes $\pi j/8$ the angular response matrix at one frequency has singular values proportional to $\eta$ and $1-\eta$. Indeed the coefficient of $e^{-\ii\omega t}$ is $\ii\delta$ times a sum of two orthogonal outer products of $e^{\pm 2\ii\theta}$ with exactly those weights. This distinguishes the rank-two signal from a single rotating transition.
+
+\boxx{\tagline{What has been built}The two complex lines at a chosen frequency use a relative rotation of two independent banks. The reference is still a product state. This is a modular response to applied observables, which can exist without initial entanglement. Its frequency is a gap of the internal clock.}
+
+\pg{10}{What selects the angle and the normalization?}{THE SCOPE OF THE FOUR-COPY CONSTRUCTION}
+For one nondegenerate two-level state, continuous state-preserving on-site rotations act on $L$ by $e^{\ii m\theta}$ with integer $m$. Indeed the implementing matrices are diagonal up to a common phase. Assume the same rotation on the two members of each bank and that exchanging banks reverses the rotation. The weights must be $(m,m,-m,-m)$. Faithful action on the single-site operators requires $|m|=1$. This explains the double angle of the pair products within this choice of sites and reflection.
+
+\subh{Can one read this angle off the arithmetic clock?}
+For a single $q$, running two clocks in opposite directions for modular time $\theta/\log q$ produces the required relative phase up to orientation. If a common nonzero conversion $t=c\theta$ worked for the pair observables at all primes, both $2c\log 2$ and $2c\log 3$ would be integers. This contradicts unique factorization.
+
+One may instead choose a circle of phases on the marked algebra. For an action scalar on each rational arrow sector, requiring multiplication on nonzero products gives
+\[
+       m(qr)=m(q)+m(r),\qquad m(q)=\sum_p m(p)v_p(q).
+\]
+Positive rational arrows have nonzero successive products on sufficiently small real intervals with enough finite divisibility. Such phases preserve the clock, trace and arithmetic state. But the prime weights are choices. Even imposing unit weight at every prime gives weight two at a squared prime and zero on a ratio of distinct primes. A universal single-arrow weight on all rational labels is impossible this way. A selected subspace or an action mixing labels remains possible.
+
+\subh{A controlled comparison of strengths}
+Integrating (6) against $e^{-\eps t}$ over positive time gives
+\[
+ \frac{2\delta(2\beta)}{\eps^2+(2\beta)^2}\cos2\Delta
+       \ \longrightarrow\ \frac{\delta}{\beta}\cos2\Delta .
+\]
+This recovers the shear susceptibility (2). The trace has equilibrium susceptibility $2w>0$, but its commutator response is zero at all frequencies. A static gravitational constraint must still be derived. In particular rescaling $C_0$ in the applied observable leaves (6) unchanged and rescales its equilibrium cost quadratically.
+
+\pg{11}{Information lost when two cuts move}{THE SELECTED CONTINUOUS LIMIT}
+The finite reference clock has pure point spectrum and is recurrent. Its double frequency supplies no propagating null direction. We now use the selected continuous limit of Foundations 38, with cylinder marks retained. Its one-particle space and vacuum cut relation are
+\[
+ \HH=L^2(X,\nu)\otimes L^2(\R_+,\dd p/p),\qquad
+ K_a-K_{a+h}=2\pi\,\dd\Gamma(h(z)p).
+\]
+Here $X=\prod_\ell(\Z_\ell^2\setminus\ell\Z_\ell^2)$ with primitive Haar probability, $p$ is null momentum, $K_a=-\log\Delta_{M[a],\Omega}$ and $M[a]$ is the right current algebra at the cut $a(z)$. Disjoint sets of marks give independent Fock factors in the vacuum.
+
+\tagline{Can a circle preserve each cut?}Consider vacuum symmetries given by second quantization that preserve each cut algebra as a set, with independently movable cuts also in each replica. They commute with the corresponding modular operators and conjugations. The differences above generate multiplication by $p$ and all mark and replica projections by spectral calculus. Thus the one-particle unitary is multiplication by phases. The zero-cut dilations make them independent of $p$. Modular conjugation acts by real conjugation on the remaining multiplicities, forcing signs. A circle of such signs is trivial since every circle element is a square. If only common cuts across replicas are fixed, real orthogonal mixing of replicas is possible. A rotation moving the cuts is also outside the argument.
+
+\subh{Allow the prepared state to entangle the factors}
+Use disjoint mark sets with early and late cuts $A_0\supset A_1$ and $B_0\supset B_1$. For a normal prepared state $\omega$ let
+\[
+ D_{ij}=D(\omega_{A_i B_j}\Vert\omega^0_{A_i}\otimes\omega^0_{B_j}),
+ \qquad I_{ij}=D(\omega_{A_i B_j}\Vert\omega_{A_i}\otimes\omega_{B_j}),
+\]
+where superscript zero denotes the vacuum and the algebras form spatial tensor products. Use finite $D_{00}$, or just finite $I_{00}$ for an information-only test. No entropy of a local type III density matrix is needed.
+
+\boxx{\tagline{An observable with no free normalization}By the chain rule for relative entropy against a product state, $D_{ij}=I_{ij}+D_{A_i}+D_{B_j}$ with the two marginal vacuum costs. Thus for finite costs
+\[
+  \mathcal C=D_{00}-D_{10}-D_{01}+D_{11}
+               =I_{00}-I_{10}-I_{01}+I_{11}.                       \tag{7}
+\]
+It removes every term depending on only one of the two cuts. In particular, all transverse product preparations, including coherent pulses, give zero.}
+
+For finite-dimensional systems (7) is the conditional mutual information of the two discarded parts given the two retained parts. The next page proves the sign directly for the current algebras without assuming tensor complements at adjacent cuts.
+
+\pg{12}{A sign theorem for independent cuts}{STRONG SUBADDITIVITY IN THE CURRENT NET}
+\boxx{\tagline{Theorem}For the cuts on p.~11 and every normal state with finite $I_{00}$, $\mathcal C\ge0$. Other fixed channels can be included in the retained algebra on one side.}
+
+\subh{First split a finite part of one inclusion}
+Suppose $A_0=A_1\overline\otimes E$ with $E$ a matrix algebra. By the mutual information chain rule,
+\[
+ I(A_1 E:B_j)-I(A_1:B_j)=I(E:A_1B_j)-I(E:A_1) .
+\]
+The second term on the right does not depend on $j$. The first decreases on restriction from $B_0$ to $B_1$ by data processing. This proves the sign. The identity follows by decomposing relative entropy against the product of the three marginals in two orders. All terms involving $E$ are bounded by $2\log\dim E$. It extends to a separable type I factor $E$ by increasing matrix subfactors generating $E$ and continuity of relative entropy from below.
+
+\subh{Now approximate the nested half-lines}
+Work with the dense real spaces of smooth tests defining $A_1,A_0$. Their symplectic form is nondegenerate. For the current on a half-line the pairing on smooth compact tests is proportional to $\int f g'$. Vanishing against all such $g$ forces a constant, zero for a compactly supported test. The same argument works on each mark channel.
+
+Choose increasing finite nondegenerate test spaces $V_n\subset W_n$ exhausting the late and early spaces respectively. At each step extend the previous late space by the next late test and any needed symplectic partner in the late space. In the early space include this extension, the previous early space and the next early test, adding partners to eliminate the radical. Countable dense test lists suffice.
+
+The symplectic decomposition $W_n=V_n\oplus(V_n^\perp\cap W_n)$ gives a tensor factorization of the two finite-mode Weyl algebras by the regular canonical commutation relations. The added factor is type I. Apply the first step and pass to the increasing limit of each of the four finite information terms. This proves the claim. \hfill$\square$
+
+\tagline{Why the limit matters}Data processing for each individual cut alone would not determine the sign of a difference of two decreases.
+
+\pg{13}{The sign required by a graviton}{A TEST WITH ORTHOGONAL STRESSES}
+Give the detectors a transverse plane for this test. Write $T_\theta=n_\theta n_\theta^t$ for unit stress along $n_\theta=(\cos\theta,\sin\theta)$. Use the screen basis of p.~8, ordered as plus, cross, trace. At a null momentum normal to the screen these stresses are conserved. The benchmark family in the constraints study has pole residue
+\[
+   \mathcal R_\alpha=2g^2\diag(\alpha,\alpha,1-\alpha),
+                      \qquad 0\le\alpha\le1 .
+\]
+Here $g^2$ was calibrated by static exchange in arithmetic units. The pure tensor target is $\alpha=1$. The same static strength and every compact conserved longitudinal test in that family are independent of $\alpha$.
+
+\subh{The sign test is stronger than positivity of a matrix}
+Contracting with two stresses gives
+\[
+ K_\alpha(\theta,\phi)=g^2[1-\alpha+\alpha\cos(2\theta-2\phi)],
+ \qquad K_\alpha(0,\pi/2)=g^2(1-2\alpha).                         \tag{8}
+\]
+The matrix $\mathcal R_1$ is positive semidefinite. Its mixed value for the two orthogonal stresses is $-g^2$. A positive semidefinite matrix can have negative off-diagonal entries. By contrast every individual mixed information loss on p.~12 is nonnegative.
+
+\boxx[alert]{\warn{Conditional exclusion}If each stress is represented by an independent, positively oriented loss of access and the residue comes from positive sums, rescalings and limits of (7), then (8) requires
+\[
+                           \alpha\le\tfrac12 .
+\]
+In particular this procedure cannot give pure shear. The bound applies even to genuinely entangled preparations.}
+
+For example a limit $\lim_{\xi\downarrow0}\xi H_\xi$ inherits the sign if every $H_\xi$ is such a positive average. Fourier transformation, subtraction of a correlated background and a retarded commutator need not preserve it. Nothing here limits the tensor fraction of a general causal theory. The test addresses a proposed way to \emph{extract} a field from modular information.
+
+\pg{14}{How much freedom do the cuts allow?}{SHARPNESS AT FINITE ANGULAR RESOLUTION}
+For each of two banks of $m$ distinct residue channels choose two cuts and an interval strictly between them. Use $m$ mutually independent qubit factors inside the interval on each channel, one for each partner in the other bank. The real current has canonical pairs of smooth tests in the interval. Each pair generates a type I oscillator factor, containing a qubit acting on the even and odd number labels. Different factors can use disjoint mark subcells.
+
+\subh{Assign information to edges}
+Write $Q$ for the product of the finite qubit factors in an early algebra. The early algebra is $Q\overline\otimes Q_{\rm rest}$ with $Q_{\rm rest}$ its relative commutant there. The late algebra lies in $Q_{\rm rest}$ by locality. Put a two-qubit state with maximally mixed marginals on each selected edge and take a product over edges. Use the vacuum restrictions independently on the remaining factors of each channel. This defines a normal state on the early algebras.
+
+All individual channel states are independent of the edge correlations. If one endpoint moves past its interval, that edge gives no further information between the two banks. Thus $\mathcal C_{ij}$ for a pair of channels equals exactly the mutual information of its edge. The other channels can be retained or omitted.
+
+\subh{These states can have finite vacuum cost}
+The marginal on each early channel is the Pauli average of its vacuum on the selected qubits. On one oscillator use $Z=(-1)^{N_{\rm osc}}$ and the swap of consecutive even and odd levels for $X$. Each Pauli unitary $U$ is local and has finite vacuum modular energy. Indeed the oscillator tests span a finite complex one-particle space of smooth vectors for the dilation generator. Within that space a finite canonical transformation isolates the oscillator and preserves the Schwartz space. The swaps and signs preserve rapid decay of number coefficients. Thus $U\Omega$ has finite number moments in smooth modes, sufficient for the expectation of $K_a$.
+
+For a local unitary the relative entropy is this modular energy expectation. Convexity bounds the averaged cost. The remaining inter-channel cost is the finite sum of edge mutual informations by the chain rule.
+
+\tagline{Scope}This realizes normal preparations in the selected current experiment. It does not establish a microscopic height budget or a canonical labeling of the screen.
+
+\pg{15}{The same cut data with and without entanglement}{A FAMILY OF EXACT EXAMPLES}
+Two convenient edge states with maximally mixed marginals are
+\[
+ \eta_c=(I+c Z\otimes Z)/4,\qquad
+ \xi_t=(1-t)I/4+t\ket\Bell\bra\Bell,\qquad
+ \ket\Bell=(\ket{00}+\ket{11})/\sqrt2 .
+\]
+Here $Z$ is the single-qubit Pauli matrix and $0\le c,t\le1$. The first state is classical. The second has negativity $\max(0,(3t-1)/4)$. The mutual information of each state is $\log4-S$. It covers $[0,\log2]$ in the first family and $[0,\log4]$ in the second. At $t=1/3$ it is $\tfrac12\log(4/3)$.
+
+\subh{Hold the marginal states and total cost fixed}
+On a uniform angular grid $\theta_i=2\pi i/m$ with $m=16$, assign
+\[
+      \mathcal C_{ij}=c_*[1+\eps\cos(\ell(\theta_i-\theta_j))].
+\]
+For $c_*=0.32$, $\eps=1/2$ and $\ell=2$ every entry is between $0.16$ and $0.48$ nats. Each can be realized by either a classical edge or an entangled edge, with the same single-channel states and the same costs for every choice of early or late channel cuts. This does not identify all intermediate cuts or the full joint state.
+
+\begin{center}\includegraphics[width=.97\linewidth]{signs.pdf}\end{center}
+
+At $\eps=1,\ell=2$ this realizes the boundary $\alpha=1/2$ of (8) up to scale. Subtracting row and column means and adding back the grand mean retains a pure signed harmonic. With normalized counting measure its two eigenvalues are $c_*\eps/2$. Changing $\eps$ or using $\ell=4$ preserves both sets of sums. Centering is available, but it determines neither the chosen harmonic nor the strength of its response.
+
+\pg{16}{Can positive arithmetic transport isolate shear?}{A BOUND THAT SURVIVES APPROXIMATION}
+A second proposal uses the same transport that mixed arithmetic resolutions in the force study. Consider complex scalar amplitudes on a probability space with a positive jump and potential form
+\[
+ \En(f)=\int |f(z)-f(z')|^2\dd J(z,z')+\int V|f|^2\dd\nu,\qquad V\ge0 .
+\]
+This includes the prime form $\sum_{p,\pm}\alpha_p\|f\circ T_p^{\pm1}-f\|^2$, with $T_p$ the marked multiplication of rational labels, and the height potential. It also includes the loss $\|f-\mathbb E(f\mid\mathcal B)\|^2$ for a classical conditional expectation by drawing two independent samples conditional on $\mathcal B$ and taking half the mean squared difference.
+
+\boxx{\tagline{Theorem}Suppose a measure-preserving circle acts on the labels. Let $f$ have weight two, $f(R_\theta z)=e^{2\ii\theta}f(z)$, and unit norm. Then there is a unit scalar and, for every integer $k\ge1$, a unit weight-$2k$ amplitude with
+\[
+                  \En(f_0)\le\En(f),\qquad \En(f_k)\le k^2\En(f).
+\]
+The amplitudes are mutually orthogonal. In particular an isolated shear doublet cannot be the entire space of soft scalar amplitudes in this mechanism.}
+
+\subh{Proof}
+Use $f_0=|f|$ and $f_k=|f|e^{\ii k\arg f}$, zero at a zero of $f$. All preserve norms and the potential term. The modulus is a contraction. For two complex values of radii $r,s$ and angle difference $\theta$, the squared distance after the $k$th map is
+\[
+                  (r-s)^2+4rs\sin^2(k\theta/2).
+\]
+This is at most $k^2$ times the original distance. Integrate over jumps. The circle characters are distinct, giving orthogonality. \hfill$\square$
+
+\tagline{Interpretation}The result concerns a common scalar form and a domain stable under these maps. It does not count the modes seen by a detector that discards some characters, or apply automatically to tensors with a connection or a gauge quotient.
+
+\pg{17}{Could the additional modes be hidden?}{VISIBILITY AND THE LIMIT OF CONDITIONING}
+Suppose the form on p.~16 has nonnegative self-adjoint generator $H$ and $P_\tau=\one_{[0,\tau]}(H)$. The scalar $|f|$ can be compared with the old uniform source. By the spectral theorem,
+\[
+ \norm{(1-P_\tau)|f|}\le\sqrt{\En(f)/\tau},\qquad
+ \boxed{\norm{P_\tau\one}\ge
+          \left(\norm f_1-\sqrt{\En(f)/\tau}\right)_+.}             \tag{9}
+\]
+Indeed split $\ip{\one,|f|}$ at $P_\tau$ and use Cauchy--Schwarz. For $\norm f_4\le C$ the first term is at least $C^{-2}$ by interpolation. Concentration of the normalized amplitude can defeat this lower bound. A scalar overlap may also be entirely in the constant mode, which a connected measurement removes.
+
+\subh{The prime angles pass the bound for every harmonic}
+On the marks, take the ratios $Z_j$ of high-prime unit characters used in the constraints study. Each has modulus one. For every fixed prime arrow the multiplier of $Z_j$ tends to one, so $\En_B(Z_j)\to0$ for the summable prime rates. For any fixed $k$, $\En_B(Z_j^k)\le k^2\En_B(Z_j)$. The limiting moments are Haar moments, making distinct fixed powers orthogonal in the limit. Thus this construction supplies the entire angular family. It gives no preference to $k=2$. The estimate here concerns the mark part $B$ alone.
+
+\subh{A conditional expectation cannot just retain two harmonics}
+If a state-preserving conditional expectation onto a von Neumann subalgebra fixes a unitary $U$, it fixes every power. Even approximate preservation implies
+\[
+    \norm{U^k-E(U^k)}_{2}\le k\norm{U-E(U)}_{2}
+\]
+for a trace-preserving expectation in the tracial norm, by best approximation with $E(U)^k$ and telescoping contractions. On the classical angle take $U=e^{2\ii\theta}$. Projection onto just the constant and first two shear components is not such an expectation.
+
+\boxx{\tagline{An opening}For noncommuting variables the power argument can stop. The two-arrow transition on p.~2 has $A^2=0$. Its products $A^*A,AA^*$ are stationary. One must still derive the physical motion and the removal of redundant states.}
+
+\pg{18}{Do two free excitations give one massless particle?}{THE SPECTRAL TEST}
+Even granting the extra translations and a flat transverse momentum disk of the preceding study, a free pair faces a separate problem. Use positive light-front momentum $p$, transverse momentum $k\in\R^2$ and $p_-=|k|^2/(4p)$ for each massless constituent. Set $x=p_1/(p_1+p_2)$. Under additive translations the invariant mass obeys
+\[
+ \begin{split}
+ M^2&=4(p_1+p_2)(p_{1-}+p_{2-})-|k_1+k_2|^2\\
+ &=\frac{|(1-x)k_1-xk_2|^2}{x(1-x)}.
+ \end{split}\tag{10}
+\]
+Thus exactly parallel velocities are required. This set has product measure zero for absolutely continuous transverse momenta at fixed $0<x<1$.
+
+\boxx{\tagline{No pole for a normalizable free pair}Let $v$ be any fixed two-particle vector with this spectral measure class. Even an entangled $v$ gives
+\[
+    \lim_{z\downarrow0} z\ip{v,(z+M^2)^{-1}v}
+                 =\norm{\one_{\{0\}}(M^2)v}^2=0 .
+\]
+Angular momentum two in the relative variable changes the wavefunction. It cannot turn the continuum into an atom.}
+
+\subh{A quantitative price for concentrating near the cone}
+For two independent uniform disks of radius $\Lambda$ let $\pi$ be the product law. Conditional on $k_1$, the event $M^2\le s$ confines $k_2$ to a disk of squared radius $s(1-x)/x$. Conditioning in reverse gives
+\[
+    \pi(M^2\le s)\le \frac{s}{\Lambda^2}
+            \min\!\left(\frac{x}{1-x},\frac{1-x}{x}\right).
+\]
+A new momentum law placing probability $h$ on this event costs at least $h\log(\Lambda^2/s)-H(h)$ in classical relative entropy against $\pi$, for $s<\Lambda^2$, by binary data processing. This is a distinguishability bound, with no presumed conversion to arithmetic implementation height.
+
+\tagline{Limits}A singular sequence, an interacting bound mode or an independent one-particle component falls outside the fixed free-pair argument.
+
+\pg{19}{An interaction with two massless eigenmodes}{A POSITIVE CONSTRUCTION WITH EXTRA INPUT}
+Test a model for relative motion in (10). Absorb the momentum fraction into the relative momentum and cut off its squared length at one in chosen units. Write $u$ for the resulting squared radius, independent of the earlier height variable. The Hilbert space is $L^2([0,1]\times S^1,\dd u\,\dd\theta/(2\pi))$ and the free mass squared is multiplication by $u$.
+
+For $k\ge1$, define
+\[
+ e_+=\sqrt2\cos2\theta,\quad e_\times=\sqrt2\sin2\theta,\quad
+ v_i=\sqrt{2k+1}\,u^k e_i,\qquad
+ L_c=u-c\sum_{i=+,\times}\ket{v_i}\bra{v_i}.
+\]
+Here the real pair is an angular representation of rotations. The attraction is chosen in only those two harmonics. Its integral kernel changes sign with angle, so the positive jump bound of p.~16 does not apply. For $k=1$ the profiles are the two traceless quadratic polynomials in relative momentum, up to normalization.
+
+\subh{The threshold and its exact eigenstates}
+In either channel $\|u^{-1/2}v_i\|^2=(2k+1)/(2k)$. The two weighted vectors are orthogonal. Bessel's inequality applied to $\sqrt u\,f$ gives
+\[
+     L_c\ge0\quad\Longleftrightarrow\quad c\le c_*=\frac{2k}{2k+1}.
+\]
+Indeed equality at threshold is attained just on the span of $u^{-1}v_i$ and the quadratic form there becomes negative above threshold. Both vectors are square-integrable. Below threshold there is no zero eigenvector. At threshold the normalized modes are $\sqrt{2k-1}\,u^{k-1}e_i$ and the scalar has no atom.
+
+\boxx{\tagline{A possible wave dynamics}With total transverse momentum $K$ and total positive null momentum $P$, grant $P_-=(|K|^2+L_c)/(4P)$. At threshold both modes then obey massless dispersion. Below threshold the same positivity and longitudinal boost scaling hold without either pole.}
+
+This calculation implements a reduced mass operator. It establishes neither a local interacting field theory nor a derivation of this interaction from arithmetic modular inclusions.
+
+\pg{20}{Even exact threshold leaves a free residue}{WHAT A CONSERVED DETECTOR WOULD NEED}
+Measure the response with a unit source $v_i$ from p.~19. For $z>0$ put
+\[
+   F_k(z)=(2k+1)\int_0^1\frac{u^{2k}}{z+u}\dd u,\qquad
+   \ip{v_i,(z+L_c)^{-1}v_i}=\frac{F_k(z)}{1-cF_k(z)}.
+\]
+The resolvent identity gives this formula by solving a single scalar equation. At threshold the residue is the squared overlap with the normalized zero mode,
+\[
+      Z_k=\lim_{z\downarrow0}\frac{z F_k(z)}{1-c_* F_k(z)}
+                      =1-\frac{1}{4k^2}.                           \tag{11}
+\]
+
+\begin{center}\includegraphics[width=.98\linewidth]{poles.pdf}\end{center}
+
+\subh{Match two independently measured quantities}
+In the arithmetic exchange convention, let $h$ couple the same calibrated matter stress to each unit profile. The resulting shear strength is $\gamma=h^2 Z_k$. Neither a unit source nor the number of soft modes fixes $\gamma$. For example $Z_1=3/4$ and $Z_2=15/16$. Adding an analogous critical interaction in the scalar channel can give a third atom.
+
+In the previous constraint calculation a conserved pulse at longitudinal separation $R>0$ leaves an instantaneous coefficient $(g^2-\gamma/2)m^3e^{-mR}/2$ at each transverse momentum magnitude $m>0$ under a pure tensor pole and instantaneous constraints. Causality under those assumptions would require
+\[
+             h^2 Z_k=2g^2,\qquad \lambda=4\pi\gamma=8\pi g^2
+\]
+with the common metric, Fourier measure, flux and area identifications. The present model includes a continuum in addition to the pole. A complete matching must also control its contribution and derive the constraints. The pole comparison alone is a necessary benchmark for the proposed pure leading exchange.
+
+\pg{21}{Can the original modular inclusions tell the difference?}{TWO EXTENSIONS OF THE SAME NULL EXPERIMENT}
+There is a precise way to test the freedom in $L_c$ without assuming that a microscopic bound state has formed. Use $L_c$ as a \emph{one-particle multiplicity operator} on the selected null net. This tests what its modular data alone determine about a second translation. It is distinct from the physical pair interpretation on p.~19.
+
+\subh{Keep the vacuum, original cuts and modular clocks}
+The probability space of marks on p.~11 is standard and nonatomic. Choose a real measure-space identification, up to null sets, with a transverse disk of $K$ values with normalized area measure times the $(u,\theta)$ space on p.~19. This is a choice of multiplicities with no claim of arithmetic canonicity. For each $c\le c_*$ let
+\[
+   B_c=|K|^2+L_c,\qquad P_+=p,\qquad P_-^{(c)}=B_c/(4p).
+\]
+The joint spectral calculus gives positive commuting null generators. The dilation of $p$ in the modular group scales the two inversely. The mass operator is bounded on these multiplicities and real. If transverse translations are included, one can represent the real structure by conjugation with $K\mapsto-K$ using a fixed change of real form.
+
+\subh{The same half-sided condition for every $c$}
+In a real spectral representation of $B_c$, the one-particle multiplier for $s\ge0$ is
+\[
+                         \exp(-\ii s b/(4p)),\qquad b\ge0.
+\]
+It is bounded by one in the upper half $p$-plane and its boundary values at $p,-p$ are conjugates. The half-line criterion of Longo and Witten therefore preserves the right current standard subspace. It commutes with the first translation, so second quantization acts by endomorphisms on every constant-cut algebra. All the original algebras and their reference modular data remain unchanged.
+
+\boxx[alert]{\warn{Consequence}This test allows both $c=0$ and $c=c_*$, and even replacing the angular index two by four. Requiring preservation of every nonconstant cut by the added motion is stronger. The factorization argument of the modular response study then forbids transfer between distinct mark cells.}
+
+\pg{22}{What would make the mechanism intrinsic?}{THREE TESTS FOR THE NEXT CONSTRUCTION}
+\subh{1\quad Obtain a signed response from the arithmetic preparation}
+Construct two independent transverse perturbations of the same matter representation and derive their retarded commutator. A useful first target is the crossed response of orthogonal unit stresses. The pole residue must be $-g^2$ in the normalization of p.~13, with $+g^2$ on the same axis. Equation (6) gets this relative sign in modular time. Derive its physical counterpart with the actual source operators and a common spatial rotation.
+
+\subh{2\quad Derive the null space before naming a graviton}
+At a common future momentum check for two independent residues with equal weight, zero trace residue and no additional long-range polarization. The free-pair test and the positive transport test fail for different reasons. A possible route is a constraint identity that removes the trace and forces a vanishing inverse susceptibility in the two shear channels. In the example on p.~20 this would have to imply $1-cF_k(0)=0$.
+
+\subh{3\quad Compare one static and two focusing measurements}
+Use the same source calibration in all three tests. Fix $G_{\rm far}=g^2/\Lambda^2$ by the force. For a twist-free affinely parametrized bundle about a stationary null background, with final stationarity, the leading matter term and the shear contribution in vacuum to the area deficit per initial area are respectively
+\[
+  8\pi G_{\rm far}\int_a^\infty(v-a)T_{vv}\dd v,\qquad
+              \int_a^\infty(v-a)\sigma_{AB}\sigma^{AB}\dd v .
+\]
+These follow from Raychaudhuri and the Einstein null response as benchmarks. The second expression is quadratic in wave amplitude when expansion starts at second order. A derivation would need the same independently varied arithmetic area observable in both tests.
+
+\boxx{\tagline{What survives}The local quadratic law (5) has the order expected of a shear contribution. It carries a label-dependent coefficient, lacks an affine propagation law and can hold in separable states. A physical identification needs an independent relation between the arrow coherence, the shear rate and the area measurement.}
+
+\pg{23}{Sources and verification}{RESEARCH RECORD}
+All internal references use Adelic ATG revision \texttt{f5649bd}. The results in this note are organized by the assumptions needed for each experiment.
+
+\subh{Arithmetic and modular inputs}
+\tagline{Finite factor}\Fnd{modular}{19} constructs the window and arithmetic state. \Fnd{inclusions}{22}, pp.~3--5, constructs modular matrix units. \Fnd{emergence}{38}, pp.~2--7 and 12--15, gives the recurrence argument, nonzero arrow supports, the fluctuation limit and the half-line realization.
+
+\tagline{Continuous limit}\bhi{modular-response}{Does modular energy change the area?}, pp.~2--5, 8--9 and 13, specifies the cylinder extension, factorization, coherent states and second translations. See also \source{1004.0616}{Longo and Witten}, Cor.~2.5, for the half-line multipliers, and \source{2107.00039}{Morinelli, Tanimoto and Wegener} for null cuts of free fields.
+
+\tagline{Prior comparisons}\bhi{dirac-mixing}{The force study}, pp.~5--8, supplies the positive jump form. \bhi{spin-two}{The spin study}, pp.~9--14, tests prime angles and stress. \bhi{constraints}{The constraints study}, pp.~5--13 and 20--21, gives the source conventions, conditional normalization, polarization family and height-dependent transverse phases. The area benchmark uses the integrated null focusing equation, with final stationarity here. See \source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(7).
+
+\subh{Information theory}
+For the partial transpose test see \source{quant-ph/9604005}{Peres}, with sufficiency for $2\times 2$ from \source{quant-ph/9605038}{Horodecki, Horodecki and Horodecki}. For operator-algebraic relative entropy we use the product chain rule, monotonicity and continuity from below. See M.~Ohya and D.~Petz, \emph{Quantum Entropy and Its Use}, and H.~Araki, \href{https://doi.org/10.2977/prims/1195191148}{Relative Entropy of States of von Neumann Algebras}.
+
+\subh{Reproduction}
+Run \texttt{python3 -B check\_shear.py} with NumPy and SciPy. Add \texttt{-{}-plot} with ReportLab to regenerate the figures. The accompanying guide lists each data table. The tests check finite examples of the formulas. The limiting and continuum arguments are analytic.
+
+\end{document}
