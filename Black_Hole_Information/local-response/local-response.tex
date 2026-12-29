@@ -398,4 +398,126 @@ Finiteness of $N$ makes $b$ unitary. Taking the other product now gives $W(vv^*\
 In a layer of the controlled gates used in the \bhi{conserved}{conservation study}, (10) already forbids any dependence of the field action on a classical record branch of positive weight. Requiring only the same thermal state on selected modes is weaker than requiring the same vacuum on the full net. The construction below exploits exactly that distinction.
 
 The proof concerns disjoint cell unitaries. It does not treat networks with overlapping causal neighborhoods, initially correlated records or preparation of a different stationary field state.
+\pg{14}{Localize a canonical pair instead of a point}{AN EXPLICIT REVERSIBLE INTERACTION}
+Allow a bounded cell to disturb the full field vacuum. Use a real envelope $f(x)=\sin^4(\pi x)$ on $[0,1]$, zero elsewhere, and rescale to $f_\ell(x)=f(x/\ell)$ in a cell of length $\ell$. For one current direction put
+\[
+ I_j=\int_0^\infty k^j|\xi_{f_\ell}(k)|^2\frac{\dd k}{k},\qquad
+ a=\sqrt{I_0/I_2},\qquad
+ b=\frac{J(f_\ell)+\ii a J(-f_\ell')}{2\sqrt{a I_1}} .
+\]
+Here $J(f)$ denotes the current, distinct from a marked arrow $J_q$. The endpoint regularity permits approximation by smooth interior smears. Equation (9) gives $[b,b^*]=I$.
+
+\subh{The state on the selected oscillator}
+In the full current Fock representation, with annihilation antilinear, the two coefficient vectors are
+\[
+ u_*=\frac{(1+ak)\xi_{f_\ell}}{2\sqrt{a I_1}},\qquad
+ v_*=\frac{(1-ak)\xi_{f_\ell}}{2\sqrt{a I_1}} .
+\]
+They are orthogonal. Their squared norms are $N+1,N$, where
+\[
+                   N=\tfrac12(\sqrt{I_0 I_2}/I_1-1)>0 .
+\]
+Strict Cauchy--Schwarz applies since the momentum law is not a point mass. Thus the restricted vacuum is a centered thermal oscillator. The number $N$ is independent of $\ell$.
+
+\boxx{\tagline{The interval rotation}Use the same envelope in $n$ orthogonal real internal directions. These oscillators have a product thermal state. For any real orthogonal matrix $R$ their ordinary passive unitary $\mathcal V(R)$, defined with fixed oscillator vacuum phase, obeys
+\[
+                 \mathcal V(R)^* b\,\mathcal V(R)=R b
+\]
+for the column of annihilators. It belongs to the cell algebra by the regular finite-mode representation. It preserves the selected thermal marginal.}
+
+The full vacuum includes correlations between these oscillators and their partners. Changing those correlations costs positive energy, as computed on p.~19.
+\pg{15}{Prepare one arithmetic triple in each cell}{INDEPENDENT INPUTS WITHOUT A SHARED SPATIAL CONTROL}
+Use the original reversible gate $U$ of the \bhi{conversion}{conversion study}, pp.~2--3. On the first two arms label $1/3<x\le1/2$ and its doubled image by $0,1$. On the third arm label $1/9<x\le1/4$ and its quadrupled image by $1,0$. Images include the finite coordinates. The joint shift $J_2$ carries $000$ to $111$. $U$ swaps both ways and is the identity elsewhere.
+
+The two joint positions $\Pi_0,\Pi_1$ have weights $\delta,2\delta$, where $\delta\simeq 0.000184307$. Put $B_\pm=(I\pm U)/2$. On the fresh record,
+\[
+ D_0=\log x_1-\log x_2,\qquad [D_0,U]=0,\qquad
+                  \rho(B_-)=\theta=3\delta/2 .
+\]
+On the $B_-$ branch the law $\nu$ of $D_0$ is the difference $t=u-v$ of independent variables on $(0,d)$ with
+\[
+ d=\log(3/2),\quad u\sim\dd u/d,\qquad
+                  v\sim e^v\dd v/(e^d-1).
+\]
+The two swapped cells have identical conditional clock laws because doubling cancels in the difference. This is the \bprev{21}.
+
+\subh{The full gate}
+Let $E$ be the spectral measure of $D_0$. In cell $j$ use (7) on a chosen list for now, $R(t)=\exp L_i(g,t)$, $i=1$ or $5$. Apply
+\[
+ W_j(g)=I\otimes B_+ +\int\mathcal V_j(R(t))\otimes B_- E(\dd t).     \tag{11}
+\]
+It is unitary, with inverse $W_j(-g)$. It preserves the control $D_0$. The reduced field is unchanged on the idle branch and otherwise undergoes the indicated rotation. Disjoint cells commute and use independent triples in their actual states. There is no averaging over a common spatial clock.
+
+This is an algebraic local gate in $M(I_j)\overline\otimes N_j$. A realization of the used part of each record by separate auxiliary current species is given on p.~21.
+\pg{16}{Observe the signed response locally}{SAME INPUT, SAME CLOCK, TWO DIFFERENT SLOPES}
+On a two-site list start with a real coherent displacement of the thermal modes by $\alpha e_+$, where $\alpha>0$ and $e_+=(1,1)/\sqrt2$. It is a local Weyl operation. Set $e_-=A e_+$, with $A$ as on p.~8. Measure the mean of $(b_-+b_-^*)/2$ after (11). One obtains
+\[
+ M_i(g)=\theta\alpha\int\sin(\phi_i(t))\,\nu(\dd t),\quad
+ \phi_1=g\lambda_q\sin(t\log q),\quad
+ \phi_5=16(g\lambda_q)^5\sin^3(t\log q).                              \tag{12}
+\]
+One could instead measure the bounded sine of a small multiple of the quadrature. The thermal characteristic function is strictly positive, so the leading order in $g$ is unchanged for a nonzero multiplier.
+
+\subh{A signed mean survives averaging}
+The clock law is not symmetric. On $0<t<d$ its density satisfies
+\[
+ \nu'(t)=\frac{e^{d-t}-1}{d(e^d-1)},\qquad
+                         \nu'(-t)= e^t\nu'(t).
+\]
+Integrate the density of $v$ subject to $0<v+t<d$. For $q=3/2$ the sine of $t\log q$ is strictly positive on this positive interval. Its first and third moments under $\nu$ are both strictly negative.
+
+\boxx{\tagline{A test with no clock readout}At $q=3/2$ the linear law gives
+\[
+             M_1'(0)=\theta\alpha\lambda_q
+                      \int\sin(t\log q)\,\nu(\dd t)<0 .
+\]
+The other contact has $M_5'(0)=0$ and a nonzero fifth-order coefficient. Both use the same coupling calibration $G\mapsto gG$ inside the contact. Changing $g$ does not change the incoming clock distribution.}
+
+A pulse in one cell leaves all disjoint cells' field observables unchanged at that instant. Independence of the incoming triples allows this test to be repeated locally even in the presence of the other gates.
+\pg{17}{What reaches the outgoing arithmetic positions?}{A POSITIVE RESPONSE WITHOUT A SIGNED FIELD PROBE}
+Read $Z=\Pi_0-\Pi_1$ on the outgoing triple. Compare a real displacement vector $x$ in the local modes against their undisplaced thermal state. The field state here is the reduced density on these modes, with no assumption of a tensor product of field states between cells.
+
+\subh{Compute the visibility of a rotation}
+Put $D_R=I+N(I-R)$. For a displaced thermal state $\omega_x$,
+\[
+  \omega_x(\mathcal V(R))
+   =\frac{\exp\big(x^T(R-I)D_R^{-1}x\big)}{\det D_R}.                  \tag{13}
+\]
+Indeed the thermal state is the Gaussian mixture of coherent states of complex amplitude $z$ with mean $x$ and covariance $NI$. A coherent diagonal element is $\exp(z^*(R-I)z)$. Diagonalize $R$ unitarily and integrate the scalar Gaussians. On a rotation plane of angle $\phi$ the determinant and real exponent are
+\[
+ A_\phi=1+2N(1+N)(1-\cos\phi),\qquad
+      -\frac{(1+2N)(1-\cos\phi)}{A_\phi}\|x_{\rm plane}\|^2 .
+\]
+They multiply and add, respectively, over the planes. Real displacements give a positive real expectation.
+
+\subh{Use the actual record}
+Since $Z$ anticommutes with $U$, only cross terms between $B_+$ and $B_-$ remain. In the clock measure each has weight $-\delta\,\nu(\dd t)/2$. Hence the measured difference is
+\[
+  \Delta Z=\delta\int
+   \big[\omega_0(\mathcal V(R(t)))-\omega_x(\mathcal V(R(t)))\big]\,\nu(\dd t).
+                                                                         \tag{14}
+\]
+It is positive precisely when $R(t)x\ne x$ on a set of positive clock probability.
+
+\boxx{\tagline{Two-site prediction}For $x=\alpha e_+$ the first nonzero term is
+$\delta(1+2N)\alpha^2\E_\nu[\phi_i^2]/2$ with error $O(\E_\nu[\phi_i^4])$ at fixed $\alpha,N$. The observed orders are $g^2$ and $g^{10}$, even though the signed amplitudes start at $g$ and $g^5$.}
+\pg{18}{One cell can test all the arithmetic lists}{A SUMMABLE IMPLEMENTATION}
+So far we acted on one finite list. We now give one fixed rule covering the active arithmetic representation of p.~8. It uses no test of the incoming velocity.
+
+\subh{Control the multiplicities}
+Normalize each list by its least element. For each normalized list $S$ of size $n_S$, there are at most $n_S$ choices of root in the state model. Let $p_S>0$ be their total probability. Use one oscillator per site for each root, and the same control $t$ for the entire cell. In this construction scale the local input $g$ on list $S$ by
+\[
+                    w_S=\sqrt{p_S}/n_S,\qquad
+               \sum_S n_S^2 w_S^2=1 .
+\]
+This is a choice for finite energy. It is made before applying either law. The comparison in (7) concerns composition of the calibrated inputs. It does not require recalibrating weights after combining systems.
+
+\subh{A genuine interval unitary}
+Use the direct sum of the rotations on the oscillator species. For $|g|\le1$, both (7) and their first time derivatives are bounded in operator norm on each copy by a constant times $w_S$. This follows by the absolute logarithmic moment bound on p.~2. Duhamel's formula for differentiating an exponential therefore gives
+\[
+       \sup_t\left(\|R(t)-I\|_{\HS}^2+\|R'(t)\|_{\HS}^2\right)<\infty . \tag{15}
+\]
+Here the prime is a clock derivative. On the finite products the vacuum overlap is the product of $A_\phi^{-1}$ in (13). Its tail tends to one uniformly since $\log A_\phi\le 2N(1+N)(1-\cos\phi)$. Thus the unitaries and their adjoints are Cauchy on the vacuum, and on the dense span of vectors supported on finitely many species. Their strong limits give a unitary in the interval algebra.
+
+\boxx{\tagline{Which inputs are registered?}Every real displacement of these local oscillator modes with a nonsingleton component has $\Delta Z>0$, by (14), the positive infinite product and p.~10. All singleton currents are untouched. The statement tests internal directions in the chosen waveforms. A pulse orthogonal to the local modes need not register.}
 \end{document}
