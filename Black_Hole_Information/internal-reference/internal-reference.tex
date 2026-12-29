@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can an unchanged record restore a signed signal?},
+pdfsubject={An internal arithmetic reference, a shared interaction and the limits of independent copies},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}PHASE REFERENCE\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}An internal phase reference\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{7b6feaf}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/7b6feaf41b9758fbffa59ccb138556154689a633/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\ddg}{\mathrm{d}\Gamma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\iso}{P_{\rm iso}}
+\newcommand{\ar}{\mathcal J}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\vct}[1]{\lvert #1\rangle}
+\newcommand{\diagop}{\mathop{\rm diag}}
+\newcommand{\state}{\varphi}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bprev}[1]{\bhi{conserved}{conservation study}, p.~#1}
+\newcommand{\al}{\mathcal J}
+\newcommand{\ML}{\mathcal L}
+\newcommand{\Loss}{\mathcal I}
+\newcommand{\MD}{\operatorname{MD}}
+\newcommand{\Ent}{D}
+\newcommand{\et}{\varepsilon}
+\newcommand{\st}{\mathsf S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\fine}{\mathsf F}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\VS}{V_{\rm s}}
+\newcommand{\VR}{V_{\rm r}}
+\newcommand{\FR}{F_{\rm r}}
+\newcommand{\xc}{X_\chi}
+\newcommand{\SW}{\mathsf{Swap}}
+\newcommand{\CZ}{\mathsf C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\Wt}{\mathcal W}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can an unchanged record restore a signed signal?}{RESULT AND SCOPE}
+The \bhi{tangent}{modular state study} found a signed response to an arithmetic perturbation. A position phase at two can erase the response from the field. Reading one carefully chosen bit restores it. Must we know which bit to read?
+
+\boxx{\tagline{Constructive answer}An unchanged arithmetic record can carry the signal in a correlation. Couple the two endpoint labels reversibly, then send them in turn through the same local interaction. Two equal hidden signs cancel. The comparison uses no measurement, estimate or address for the hidden digit.}
+
+An uncorrelated copy sitting alongside the signal has zero response. Even an identical hidden sign acting on both records is then insufficient. The useful step is to put the signed perturbation in a two-record correlation \emph{before} the sign acts. Neither marginal needs to carry the signal.
+
+\subh{What comes from the arithmetic}
+A single additional arithmetic triple contains a two-level subsystem in the trace state. A positive part of it remains exactly unchanged when every triple receives the same perturbation. A swap of endpoint labels can reuse the hidden phase of a single arithmetic location without copying its underlying position.
+
+\subh{What still requires a choice}
+Independent records do not automatically encounter the same sign. The preparation allows the joint comparison and also allows independent interactions that erase the signal. The construction needs access to the marked transitions and a local operation connecting the records.
+
+\begin{tabularx}{\linewidth}{@{}p{.355\linewidth}X@{}}
+\toprule
+\textbf{Experiment} & \textbf{Result}\\
+\midrule
+Two passive inputs & A fair sign removes the first derivative.\\
+Correlated endpoint labels & A shared sign restores a signed measurement using the original interval contacts.\\
+Two controlled reflections & Exact recovery of the contact on the available branch, returning the reference.\\
+Arbitrary shared phase & An opposite-endpoint sector gives exact cancellation with a smaller success weight.\\
+\bottomrule
+\end{tabularx}
+
+\pg{02}{The signal and the three different clocks}{ARITHMETIC INPUTS}
+Use the finite arithmetic corner of \Fnd{modular}{19} with real coordinate $x$, finite coordinate $y$, and
+\[
+ \U=\{0<x\le1,\ y\in L_{\lfloor 1/x\rfloor}\widehat{\Z}\},\qquad
+ L_j=\lcm(1,\ldots,j).
+\]
+On the identity coefficient, $\tau$ uses $\dd x\dd y/V$ and $\psi$ uses $\dd x\dd y/(Zx)$, with probability Haar measure on $\widehat\Z$. Here $V\simeq0.602409$, $Z\simeq0.968574$. A triple has state $\rho=\psi\otimes\tau\otimes\psi$ with density $h=(V/Z)^2/(x_1x_3)$ relative to its normalized trace.
+
+\subh{The marked pulse}
+For $q$ a positive rational, $w_q$ is compressed dilation and $P_q=w_q^*w_q$. Write
+\[
+ J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad
+ \lambda_q=\tau(P_q)^2\tau(P_{q^2}),\qquad
+ G=\sum_{q>1}\lambda_q(J_q+J_q^*).
+\]
+The sum converges absolutely. The simultaneous modular flow with $\psi$ on every arm fixes each $J_q$. The actual modular flow of $\rho$ gives $hJ_q=qJ_q h$, hence $\sigma_t^\rho(J_q)=e^{\ii t\log q}J_q$.
+
+\subh{A clock value supplied by the record}
+The spectral measure of $D_0=\log x_1-\log x_2$ commutes with the marks. Write its value as $r$. Use the two source generators
+\[
+     G_\pm=\sum_{q>1}\lambda_q
+       \big(e^{\pm\ii D_0\log q}J_q+e^{\mp\ii D_0\log q}J_q^*\big),
+       \qquad h_s^\pm=e^{\ii sG_\pm}h e^{-\ii sG_\pm}.                  \tag{1}
+\]
+We compare the two orientations at the same source strength $s$. The interaction gain is fixed throughout. A separate marked measurement calibrates $s$ as in the \bhi{tangent}{preceding study}, pp.~4--7. This use of the internal clock sets no time scale in seconds.
+
+The arguments also treat an external modular sample $t$ by replacing $D_0$ in the source by $tI$. The local contact can still depend on $r$.
+
+\pg{03}{A two-level label inside an arithmetic triple}{THE SIGNAL RECORD}
+For the exchange $2\cdot2=4$ put $E=P_2-P_3$ and $F=P_4-P_9$. The lower and upper configurations of the \bhi{conversion}{conversion study} are
+\[
+     P=E\otimes E\otimes 4F,\qquad Q=2E\otimes2E\otimes F .
+\]
+Here $aE$ denotes the image of the cell, including the finite coordinate. Write $T=P+Q$, $\VS=J_2P$. Then $\VS^*\VS=P$ and $\VS\VS^*=Q$. Use the labels $0,1$ for $P,Q$, with Pauli operators
+\[
+       X=\VS+\VS^*,\qquad Y=\ii(\VS-\VS^*),\qquad Z_s=P-Q .
+\]
+The lower endpoint $z\in P$ identifies the pair, independently of which endpoint is occupied. In this representation $T$ carries a two-level label over each $z$. Functions of $z$ acting identically on the two endpoints commute with all three matrices. Recording the individual endpoint would destroy coherence.
+
+\subh{First-order input for the full pulse}
+Write $\rho(P)=\delta\simeq0.00018430672$, $\rho(Q)=2\delta$. The common conditional law of $r$ at both endpoints is $\nu$. It is the law of $u-v$ for independent $u,v$ on $(0,d)$, $d=\log(3/2)$, with respective densities $1/d$ and $e^v/(e^d-1)$. In particular $\nu'(-r)=e^r\nu'(r)$ for $0<r<d$.
+
+For tests on the pair, the conditional endpoint state at zero is $\diag(1,2)/3$. In the two orientations its derivative at zero is
+\[
+      \dot\gamma_\pm(r)=\frac{\lambda_2}{3}
+       \big(\pm\sin(r\log 2)X-\cos(r\log 2)Y\big).                     \tag{2}
+\]
+The source mass is $3\delta$ and its first derivative is zero. These formulas hold when tested also against lower-endpoint functions. Indeed only $J_2$ can return against $\VS^*$ in the identity coefficient of the commutator with $h$. All diagonal derivatives vanish. Thus using this pair does not truncate (1).
+
+\boxx{\tagline{A useful normalization}With $\Delta$ denoting the derivative of the plus expectation minus the minus expectation, $\Delta\langle X\rangle_r=(4\lambda_2/3)\sin(r\log 2)$ on the conditional pair.}
+
+\pg{04}{Why a passive reference fails}{SAME RULE, SAME SIGN AND SAME TRIAL}
+The earlier position phase is $D=2\one_{\{4\mid y_2\}}-I$ on the second arm. On $P$ the finite coordinate is uniform in $2\widehat\Z$ and on $Q$ it has doubled. Thus $DXD=\chi(z)X$, where $\chi=\pm1$ is fair even conditional on $r$. No construction below needs to know this rule. We first work with any common sign $\chi$.
+
+\subh{What an unchanged copy contributes}
+On a two-level system the phase can be represented by $D_\chi=\diag(1,\chi)$. A diagonal reference state $\omega$ satisfies $D_\chi\omega D_\chi=\omega$. For any number of passive references in diagonal states, averaging the common phase on the product input gives
+\[
+  \frac12\sum_{\chi=\pm1}(D_\chi\gamma D_\chi)
+        \otimes (D_\chi\omega D_\chi)^{\otimes m}
+      =\diag(\gamma)\otimes\omega^{\otimes m}.                        \tag{3}
+\]
+The derivative (2) vanishes here. Every subsequent joint measurement on these reduced systems has zero slope. The same conclusion holds for the earlier field contact with its outgoing arithmetic variables discarded. A passive diagonal reference gives a field output independent of the sign.
+
+\boxx{\tagline{Access convention}The hidden position is not a retained output. The no-go statement is for the reduced experiment, conditional on the permitted clock data. The full reversible joint output still carries the original information.}
+
+\subh{Why this differs from the earlier reference}
+In \Fnd{reference}{54} the unchanged reference could already have a nonzero conditional coherence carrying the pointer sign. The untouched state on the two cells here has no such coherence. We will instead correlate the endpoint labels while keeping the reference marginal unchanged.
+
+Applying the same function to two independent positions gives independent signs in this example. Even granting an identical sign in (3) does not help without an earlier coupling. Both issues must be addressed.
+
+\end{document}
