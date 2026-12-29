@@ -242,4 +242,71 @@ For the product $W$ of all the interaction-picture gates, telescope $[W,Y_m]$ us
 
 \boxx{\tagline{Consequence}Even a line of fresh encounters that exactly tracks one velocity need not suppress any other occupied speed across all accessible probes. The case of a contact tracking the tested speed itself requires a different calculation.}
 
+\pg{08}{Follow one ray and keep its memory}{A SECOND TEST OF THE SAME FINITE GATE}
+Now place each contact exactly on $R=vT$ for a fixed occupied $v$. The two carrier modes in each gate are the ones used to send and read. Prepare at zero, make $n$ contacts at $jS$, $1\le j\le n$, and receive at $(n+1)S$. Supply independent $A,C$ each time. First let the flight duration $S$ tend to infinity with $n$ fixed. Write $q=w_\alpha(v)$, so $0<q<1$.
+
+\boxx{\tagline{Limit of all the encounters together}For each of the two oscillators, at every event $j=0,\ldots,n+1$ use
+\[
+              b_j=\sqrt q\,d+\sqrt{1-q}\,e_j .                        \tag{5}
+\]
+The same oscillator $d$ occurs at all events. Each $e_j$ is fresh. Before any operations these modes are independent with mean occupation $N$. Use independent families for the two oscillators.}
+
+\subh{Why the amplitude in (5) is a square root}
+On a single event the variance is unchanged. Between two different events the one-particle inner product of translated quadratures tends to $q$ times its original value. Indeed for every other speed the separation tends to infinity. The complex inner products include both covariance and commutator. Equation (5) reproduces them all. Two couplings to the same resonant component give the amplitude $q$ on p.~4.
+
+\subh{Include all the nonlinear gates}
+Vacuum expectations of finite products of Weyl displacements are continuous functions of the pairwise one-particle inner products. Each gate is a finite sum of products of identities and oscillator matrix units. Substituting their integrable Weyl kernels and applying dominated convergence proves (5) for the whole circuit, including both preparations and the final effect. The number of factors must be held fixed for this argument.
+
+\warn{Order of limits}Increasing $n$ after taking this limit is an experiment with increasingly many long flights. It is not an interchange of the limits or a proof about fixed-spacing contacts on a matched trajectory.
+
+\pg{09}{The exact chain on the returning modes}{REDUCE THE REPEATED GATES WITHOUT RESETTING THE SIGNAL}
+Let $d=(d_1,d_2)$ denote the two returning oscillators and $e=(e_1,e_2)$ a fresh thermal pair. In (5) complete $b$ to an orthogonal pair of mode families by taking $b'=-\sqrt{1-q}\,d+\sqrt q\,e$. Apply (1) on $b$, leave $b'$ untouched and trace out $e$ in the original coordinates.
+
+\subh{A countable Markov chain}
+The initial state of $d$ is diagonal for either bit. It stays diagonal. Each Kraus operator in (1) preserves the two joint occupation totals of $d,e$ or changes them by a fixed vector. Tracing over the output $e$ then eliminates cross terms at distinct output occupations of $d$. Denote by $K_q$ the resulting transition on $\N_0^2$.
+
+Write $\mathcal A_q$ for one-mode thermal attenuation of transmissivity $q$ with noise occupation $N$. After the source, the law difference on $d$ is
+\[
+       \delta\,\nu_q,\qquad
+       \nu_q=\diag\!\left[\mathcal A_q^{\otimes 2}(E_0-E_1)\right] .
+\]
+Indeed before preparation the two rotated modes have the same product thermal law as the original modes. The source changes only $b$. The overlap from $b$ back to $d$ has amplitude $\sqrt q$.
+
+\subh{Read the bit without counting an inactive outcome as a success}
+Let $F_i(m)$ be the probability of output occupation $i$ from input $m$ under $\mathcal A_q$. With $D=1+(1-q)N$ and $L(x)=D-(D-q)x$, the generating functions are
+\[
+       \sum_{m\ge0}F_0(m)x^m=\frac1{L(x)},\qquad
+       \sum_{m\ge0}F_1(m)x^m=\frac1{L(x)}-\frac{1-x}{L(x)^2}.
+\]
+Use a thermal input of mean $x/(1-x)$ to obtain both identities. For $q>0$ the coefficients vanish at infinity. Hence $F_q(m_1,m_2)=F_0(m_1)F_1(m_2)$ belongs to $c_0(\N_0^2)$.
+
+\boxx{\tagline{Exact long-flight signal}In row-law notation the contrast with its sign is
+\[
+       D_n(q)=\delta\,\nu_q K_q^n F_q,\qquad D_0(q)=\mathcal S(q).     \tag{6}
+\]}
+
+\pg{10}{The matched encounters eventually erase this bit}{A PROOF THAT INCLUDES SPEED ONE}
+For any $0<q<1$ the chain $K_q$ is irreducible and aperiodic. To see this, retain just the auxiliary branch giving $I-E_0$ in (1). Its probability coefficient $a$ is strictly positive. In the $b$ modes the selected occupation is $01$.
+
+\subh{Every state can reach every other state}
+Take two distinct occupations $m,m'$ of the returning pair. Choose joint totals $t_i$ at least as large as both $m_i,m'_i$. Supply the difference $t-m$ on the fresh thermal modes. This has strictly positive probability. The identity part of $I-E_0$ has zero matrix element between these distinct returning occupations.
+
+On a fixed one-mode total $t$ the coefficient at $b$ occupation zero for input $(m,t-m)$ is
+\[
+            (-\sqrt{1-q})^m(\sqrt q)^{t-m}\sqrt{\binom tm}.
+\]
+The coefficient at one, for $t>0$, is the preceding one times
+\[
+                      \frac{(1-q)t-m}{\sqrt{tq(1-q)}}.
+\]
+Expand the two creation operators in $b,b'$. For the second oscillator avoid the at most two totals where the latter coefficient vanishes for $m_2$ or $m'_2$. At fixed totals $E_0$ projects onto a single vector. The two resulting overlaps are nonzero, so the desired transition has positive probability. The identity branch of (1) gives a self-loop everywhere.
+
+\boxx{\tagline{Erasure theorem}For the original position bit and every occupied speed, including one,
+\[
+                     \lim_{n\to\infty}D_n(q)=0 .                     \tag{7}
+\]
+Indeed for an irreducible aperiodic countable chain the probability of any fixed state converges to its stationary weight in the positive recurrent case and to zero otherwise. In either case the limit is independent of the input. Approximate $F_q$ uniformly by finite-support functions and use $\nu_q(\N_0^2)=0$.}
+
+This argument needs no spectral gap, finite truncation or assertion of thermal equilibrium. It concerns a specific receiver and the order of limits on p.~8.
+
 \end{document}
