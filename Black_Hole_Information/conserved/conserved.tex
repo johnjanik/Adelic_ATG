@@ -302,4 +302,98 @@ Both summands have modular eigenvalue $q^{-\ii t}$ since the phases of $V_r,V_r^
 The first identity uses the two-site matrix. The second holds because the diagonal state sees no cross term between the two root projections. Exactly half the squared norm lies at each speed $1\pm\lambda_r$.}
 
 The conserved observable commutes with the arrows. Its field vector need not be fixed by them. In particular $RX=XR$ implies $RX\xi=XR\xi$, which can differ from $X\xi$.
+\pg{11}{The part that no joint step can reach}{THE ARITHMETIC MULTIPLICITY}
+For a triple $z$ in the window put
+\[
+  \mathcal R_z=\{s\in\Gamma:(sz_1,sz_2,s^{-2}z_3)\in\U^3\}.
+\]
+This list contains $1$ and is almost surely finite. The denominator of $s$ must divide both first finite coordinates. Conditional on the real coordinates, simultaneous divisibility has probability $\ell^{-2}$ at all sufficiently large primes $\ell$. Thus the possible denominators divide a finite integer almost surely. The real coordinates bound the numerator.
+
+\subh{A countable family of finite matrices}
+On such a list the arrow $J_q$ takes the basis vector at $s$ to that at $qs$ if present, and to zero otherwise. The matrix of $G$ has zero diagonal and entries
+\[
+     G_{s,t}=\lambda_{\max(s/t,t/s)}>0,\qquad s\ne t .
+\]
+These models suffice on the reducing space $\overline{\ar\xi}$. Indeed the expectation of every word in the arrows is the average of its return matrix element at $1$. This follows by multiplying the partial shifts and extracting the identity label. Take a direct sum of the lists with positive probabilities and use their square roots on the respective root vectors. The cyclic part gives the state representation, including its real structure. Only countably many lists occur.
+
+\boxx{\tagline{Isolated sites}With $H_q=J_q^*J_q$, let
+\[
+         \iso=\bigwedge_{q\ne1}(I-H_q),\qquad m=\rho(\iso).
+\]
+This projection selects singleton lists, is central in $\ar$ and satisfies $G\iso=0$. Its range is the largest subspace annihilated by all nonidentity joint marks.}
+
+The isolated weight exceeds $0.95$ by the union bound on p.~20. This is a joint test of three records. A singleton on arm three alone suffices but is unnecessary. We do not need to identify $\iso$ with the entire zero eigenspace of $G$. Every input using only active directions stays in copies of the indicated cyclic space under our dynamics.
+\pg{12}{Select one edge using two domain tests}{FINITE WORDS IN THE JOINT MARKS}
+A label $a$ is available at site $s$ exactly when $as$ belongs to its list. This gives a small family of tests that suffices on every finite list, without enumerating that list during the experiment.
+
+\subh{Build a disjoint partial exchange}
+Take rationals $q>1$, $0<a\le1$ and $b\ge q$. With $H_1=I$ set
+\[
+ D=H_a H_b,\qquad V_e=(I-D)J_q D,\qquad
+        P_e=V_e^*V_e,\qquad Q_e=V_e V_e^* .                         \tag{7}
+\]
+Here $e=(q,a,b)$ and $V_e$ is a partial isometry because all position tests and their partial translates commute. Its initial and final projections are disjoint. On any list it comprises disjoint pairs, possibly none.
+
+\boxx{\tagline{Separation lemma}On any fixed list every pair $s<t$ occurs as the only selected pair for at least one choice. Indeed take
+\[
+        q=t/s,\qquad a=\min(\mathcal R_z)/s,\qquad
+                      b=\max(\mathcal R_z)/s.
+\]
+The first domain forces a candidate root to be at least $s$. The second forces it to be at most $s$. Both hold at $s$ and the target $t$ is outside $D$.}
+
+\subh{How often must a test be used?}
+For the first two models draw the label $e$ independently at each step from any law giving each triple positive probability. For instance, enumerate by increasing largest numerator or denominator, then lexicographically, and give term $j\ge1$ weight $2^{-j}$. The proof needs no lower bound uniform in $e$.
+
+This sampling rule is a choice of apparatus. Page 21 will remove the list of choices and use an additive charge of the fresh record instead. For now the finite words let us compare two interactions with exactly the same label tests and the same sampling law.
+\pg{13}{Two encounters differing by a return sign}{AN EXACT COMPARISON}
+For each selected matching use either of the following real orthogonal maps on current directions,
+\[
+ \begin{aligned}
+ S_e&=I-P_e-Q_e+V_e+V_e^*,\\
+ T_e&=I-P_e-Q_e+V_e-V_e^* .
+ \end{aligned}                                                      \tag{8}
+\]
+On a selected pair, in source and target order, the two matrices are
+\[
+ S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+They coincide on a forward move and on all untouched sites. Their position transition probabilities agree exactly. Both commute with every charge commuting with all $J_q$. In particular they preserve every sum classified on pp.~4--5.
+
+\subh{Why the sign is physical}
+$S^2=I$ on the pair while $T^2=-I$. Rephasing position basis vectors by conjugation cannot turn one into the other. For a symmetric wave, $S$ does nothing and $T$ produces an antisymmetric wave up to sign. On a two-site orbit these waves have opposite velocity excesses.
+
+\subh{Use the original fresh triple}
+Let $R$ denote either map and $\mathcal R$ its bosonic second quantization, using the same map for all the real species involved. For a fresh triple with gate $U$ of p.~3 put $B_\pm=(I\pm U)/2$. Apply the unitary
+\[
+              W_R=I\otimes B_++\mathcal R\otimes B_- .                \tag{9}
+\]
+Discarding the triple gives a mixture of the identity and conjugation by $\mathcal R$ with probabilities $1-\theta,\theta$, where
+\[
+              \theta=\rho(B_-)=3\delta/2\simeq0.00027646008 .
+\]
+Indeed $U$ is the identity outside the two exchanged cells and its off-diagonal terms have zero expectation. Independence gives fresh choices at consecutive layers. This is the control of the \bhi{encounters}{previous study}, p.~14, with a different field operation. No readout or postselection is required.
+\pg{14}{Does a fresh record actually learn anything?}{A DIRECT TEST OF THE OUTGOING ARITHMETIC PROBABILITIES}
+A field can be changed without leaving an observable signature in a given auxiliary state. Here we can test the record directly. Compare the field vacuum with a normalized field vector $\Psi$ in (9). Measure
+\[
+                    Z_0=\Pi_0-\Pi_1
+\]
+on the outgoing triple. The vacuum leaves it at $-\delta$. The change for the field input is
+\[
+       \Delta\langle Z_0\rangle
+             = \delta\big(1-\Re\langle\Psi,\mathcal R\Psi\rangle\big)
+             = \tfrac{\delta}{2}\|(\mathcal R-I)\Psi\|^2 .            \tag{10}
+\]
+
+\subh{Proof}
+The operator $Z_0$ anticommutes with $U$, so its two diagonal blocks in $B_\pm$ vanish. Each cross term has expectation $-\delta/2$, since $\rho(Z_0U)=0$. The two terms after (9) acquire conjugate field overlaps. This proves (10) and shows that different choices of the matching cannot cancel in the average.
+
+\boxx{\tagline{For one particle}For the quarter turn, (10) equals $\delta\|(P_e+Q_e)\Psi\|^2$ with the indicated projections acting on the internal factor. Thus a nonzero component on any nonsingleton list has positive mean response under the sampling on p.~12. A faster one-particle wave necessarily has such a component.}
+
+For ordinary exchanges the entire symmetric line on a two-site list has zero response, even when its edge is selected. This already distinguishes the two experiments.
+
+\subh{A local preparation}
+For a coherent displacement $f$ in a real field direction the modulus of the overlap in (10) is $\exp(-\|(R-I)f\|^2/2)$. Thus movement of this displacement also gives a strict response. A compact smooth real smear gives a finite-energy pulse.
+
+A wave of definite velocity in this statement need not be cheaply preparable. The test establishes information transfer in an encounter. Proving that fixed local receivers eventually lose the faster signal requires a separate argument.
 \end{document}
