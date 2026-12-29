@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-14 · What the physical probe sees](Black_Hole_Information/visibility/bhi-14.pdf) computes the entropy cost of a $1/q$ symmetry improvement for product signs, separates indexed prime queries from local reads and bounds visits for staggered balance times.
+
+[Explore the probe, searches and site visits](Black_Hole_Information/visibility/visibility.html) · [Read the guide and reproduce the checks](Black_Hole_Information/visibility/README.md)
+
 **Computation** · [BHI-13 · Inside the shrinking margin](Black_Hole_Information/margins/bhi-13.pdf) determines the resource order as the swap tolerance approaches one half, prices the reversible first-divisor selector and gives linear visits with fewer than square-root live bits.
 
 [Explore the margin, scan and prefix transfers](Black_Hole_Information/margins/margins.html) · [Read the guide and reproduce the checks](Black_Hole_Information/margins/README.md)

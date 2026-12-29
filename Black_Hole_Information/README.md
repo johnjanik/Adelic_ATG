@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-14 · What the physical probe sees
+
+[Study](visibility/bhi-14.pdf) · [Guide and reproduction](visibility/README.md) · [Offline experiments](visibility/visibility.html) · [Entropy bounds](visibility/probe.csv) · [Prime reads](visibility/access.csv) · [Nested schedules](visibility/nested.csv)
+
+**Computation** · The $c/q$ improvement below one half forces a positive entropy gain at bounded shared price for exact mixtures of product signs. Within that family the least possible gain at any price is $(s/2+o(1))(\log q)/q$ nats at scaled energy and return at least $s$. A protected family hides the improvement at bounded Kraus rank with order $\log q$ shared bits. General bounded-price invisibility remains open.
+
+**Computation** · For a fixed probability of finding a usable prime below the limiting hit probability, coherent indexed access takes the square root of the optimal number of named reads in order. Preparing a fresh index costs extra. Nested controllers with polylogarithmic storage, leaf sizes and size ratios require order $n\log n/\log\log n$ visits even when their balance times differ.
+
 ## BHI-13 · Inside the shrinking margin
 
 [Study](margins/bhi-13.pdf) · [Guide and reproduction](margins/README.md) · [Offline experiments](margins/margins.html) · [Mask bounds](margins/masks.csv) · [Prime scans](margins/scan.csv) · [Storage budgets](margins/storage.csv)
