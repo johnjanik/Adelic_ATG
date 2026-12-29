@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHI-11 · How much symmetry protects the price?</title>
+<style>
+:root{--ink:#142d42;--teal:#086d66;--rust:#9b431f;--rule:#c4d5d5;--muted:#456272;--pale:#edf5f3;--paper:#fcfbf7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:22px 28px 32px}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+header span,.tag{color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+header b{font-size:13px;color:var(--rust)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.018em}
+h1{font-size:clamp(29px,5vw,45px);line-height:1.13;margin:20px 0 18px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.18;margin:4px 0 14px}
+nav{border-bottom:1px solid var(--rule);display:flex;gap:16px;margin-bottom:23px}
+button{border:0;cursor:pointer;font:inherit;font-weight:650;color:var(--muted);padding:10px 4px;background:none;border-bottom:3px solid transparent}
+button:hover{color:var(--teal)}
+button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+select{display:block;color:var(--ink);width:100%;font:inherit;margin:5px 0 16px;border:1px solid var(--rule);background:white;padding:6px 4px}input,button{accent-color:var(--teal)}
+:focus-visible{outline:3px solid #bd6427;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(210px,27%) 1fr;gap:26px;align-items:start}
+form{margin:0;background:var(--pale);padding:18px 16px}
+label{display:block;font-weight:600;font-size:14px}
+label+label{margin-top:15px}
+output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;display:block;margin:10px 0 0;min-height:22px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+form p{font-size:14px;color:var(--muted);margin-top:18px}
+figure{margin:0;min-width:0;background:white;border:1px solid var(--rule);padding:8px 9px 10px}
+svg{display:block;width:100%;height:auto;font:14px system-ui;overflow:visible}
+figcaption{display:flex;flex-wrap:wrap;gap:6px 17px;color:var(--muted);font-size:13px;padding:0 4px}
+.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 14px}
+.measures div{border-top:2px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;padding-top:8px;font-weight:550;color:var(--muted);font-size:14px}
+.measures b{display:block;margin-top:4px;color:var(--ink);font:600 clamp(21px,3vw,30px)/1.15 Georgia,serif;font-variant-numeric:tabular-nums}
+p{overflow-wrap:anywhere;max-width:90ch;margin:9px 0}
+strong{font-size:.91em;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:3px}
+footer{color:var(--muted);font-size:13px;margin-top:20px;border-top:1px solid var(--rule);padding-top:10px}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:14px 14px 25px}nav{font-size:14px;gap:6px;font-size:13px;justify-content:space-between}nav button{padding:8px 0}
+.grid{grid-template-columns:1fr;gap:12px}form{padding:13px 14px}input[type=range]{margin-top:4px}label+label{margin-top:10px}
+form p{margin:10px 0 0}.measures{gap:8px}.measures div{font-size:12px}.measures b{font-size:clamp(14px,4.3vw,22px)}
+header span{font-size:10px}h1{margin:15px 0 13px}svg{font-size:18px}p{font-size:15px}}
+
+  .key{display:flex;gap:8px 18px;flex-wrap:wrap;margin:10px 0 0;color:var(--muted);font-size:14px}
+  .key i{display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:5px}
+  .measures{font-variant-numeric:tabular-nums}
+  .grid>div{min-width:0}
+  .table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  td,th{font-size:15px;border-bottom:1px solid var(--rule);padding:.72em;text-align:right}
+  th{color:var(--teal);font-weight:600}
+  td:first-child,th:first-child{text-align:left}
+  .state{font-family:ui-monospace,monospace;font-weight:600}
+  .status{background:var(--pale);padding:8px 12px;margin:14px 0 0}
+  svg text{fill:var(--ink);font-variant-numeric:tabular-nums}
+  .dots{display:flex;gap:5px;justify-content:center;margin:12px}
+  .dots span{display:grid;place-items:center;width:33px;height:33px;background:var(--pale);border:1px solid var(--rule);font-family:monospace}
+  .dots span:nth-child(even){margin-right:10px}
+  .dots .one{background:var(--teal);color:white}
+  .dots .fixed{border-bottom:4px solid var(--rust)}
+  .trace{display:grid;grid-template-columns:100px 1fr;align-items:center}
+  .trace b{color:var(--teal);margin-left:12px}
+  #memoryView{padding:8px}
+  @media(max-width:740px){
+   .trace{grid-template-columns:50px 1fr}.dots span{width:27px;height:29px}.dots{gap:3px}
+   .dots span:nth-child(even){margin-right:5px}.trace b{margin-left:4px;font-size:13px}
+   .key{font-size:12px}td,th{font-size:13px;padding:.55em .27em}
+  }
+</style>
+</head>
+<body>
+<main>
+<header><span>Adelic ATG &nbsp; / &nbsp; Black hole information</span><b>BHI-11</b></header>
+<h1>How much symmetry protects the price?</h1>
+<nav aria-label="Experiments">
+<button type="button" aria-pressed="true" data-mode="mask">Symmetry</button>
+<button type="button" aria-pressed="false" data-mode="arrow">Arrows</button>
+<button type="button" aria-pressed="false" data-mode="route">Visits</button>
+<button type="button" aria-pressed="false" data-mode="memory">Memory</button>
+</nav>
+<div class="grid">
+<form onsubmit="return false">
+<div id="mask">
+<label>Sites q <output for="q" id="qVal"></output>
+<input id="q" type="range" min="5" max="51" step="2" value="13"></label>
+<label>Display<select id="metric"><option value="0">Error / energy</option><option value="1">Absolute error</option></select></label>
+<p>One mask covers the first (q − 1)/2 sites. The sign is applied with probability 1/q. A return test applies the trace adjoint after the channel.</p>
+</div>
+<div id="arrow" hidden>
+<label>Largest prime allowed, up to B <output id="BVal" for="B"></output><input id="B" type="range" min="16" max="53" value="32"></label>
+<label>Rational arrow<select id="r">
+<option value="5,3">5/3</option><option value="17,11">17/11</option><option value="25,16">25/16</option><option value="41,37">41/37</option><option value="48,35">48/35</option>
+</select></label>
+<label>Unit rotation at two<select id="rot"><option value="1">1 · unchanged</option><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></label>
+<p>Start at λ = 9/16 and y = 11 times the denominator. All endpoints are in the head. The unit acts only at two.</p>
+</div>
+<div id="route" hidden>
+<label>Excess lengths at the ends<select id="shape"><option value="-1">All schedules</option></select></label>
+<p>Each end contains seven distinct sites. Excesses count repeats. The singleton has just one central visit. Counts begin after joining the possible ends.</p>
+</div>
+<div id="memory" hidden>
+<label>Cross edges after matching<select id="edge"><option value="0">One mate missing</option><option value="1">Both mates present</option></select></label>
+<label>Edges scanned <output id="stepVal" for="step"></output><input id="step" type="range" min="0" max="5" value="5"></label>
+<p>Swap two unfixed opposite bits, then freeze both. Underlines mark frozen bits. The initial matching visits the three pairs from left to right.</p>
+</div>
+</form>
+<div>
+<h2 id="heading"></h2>
+<figure>
+<div id="visual"></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<div class="measures" id="metrics" aria-live="polite"></div>
+<p id="note"></p>
+<p class="status" id="claim"></p>
+</div>
+</div>
+<footer>Adelic ATG &nbsp; / &nbsp; BHI-11 &emsp; <a href="bhi-11.pdf" id="pdf">Study</a> &nbsp;·&nbsp; <a href="README.md">Reproduction guide</a> &nbsp;·&nbsp; Works offline</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), val=id=>+$(id).value;
+const orders=[[0,0,5,352416,235650,32139072,1076164,811],[1,0,4,3525648,709710,17953056,796513,252],[1,1,3,11680128,1981090,11977632,674960,925],[2,0,3,4056624,813710,4882260,101808,5],[2,1,2,15746832,1453046,2906092,125604,389],[2,2,1,10601280,476444,476444,86091,599],[3,3,-1,4536000,4536000,4536000,28136,144]];
+orders.forEach(([a,b,c],i)=>$("shape").add(new Option(a+" + "+b+(c<0?" · singleton":""),i)));
+const colors=["#086d66","#9b431f","#365a99","#80547a"];
+let mode="mask";
+function fmt(x){return typeof x==="string"?x:Math.abs(x)>=1000?x.toLocaleString("en-US"):Number(x.toPrecision(6)).toString()}
+function render(title,graphic,key,values,note,claim,p){
+ $("heading").textContent=title;
+ $("visual").innerHTML=graphic;
+ $("caption").innerHTML=key;
+ $("metrics").innerHTML=values.map(([a,v])=>'<div>'+a+'<b>'+fmt(v)+'</b></div>').join("");
+ $("note").innerHTML="<strong>Computation</strong> · "+note;
+ $("claim").innerHTML="<strong>Computation</strong> · "+claim;
+ $("pdf").href="bhi-11.pdf#page="+p;
+ $("pdf").textContent="Study, page "+p;
+}
+function choose(n,k){if(k<0||k>n)return 0;let b=1;for(let i=1;i<=k;i++)b=b*(n-i+1)/i;return b}
+function mask(q){
+ const k=(q-1)/2,d=choose(q,k),e=(1+1/q)/q;
+ const root=energy=>{
+  let rows=[];
+  for(let i=0;i<=k;i++){
+   let m=choose(q,i)-choose(q,i-1),w=(2**i*choose(k-i,Math.floor((k-i)/2))/d)**2;
+   if(energy)w*=i*(q+1-i)/(k*(k+1));
+   if(w)rows.push([m*w,w]);
+  }
+  let a=0,b=2;
+  for(let j=0;j<65;j++){
+    let t=(a+b)/2;
+    if(rows.reduce((sum,[mass,w])=>sum+mass/(t+w),0)>1)a=t;else b=t;
+  }
+  return (a+b)/(2*q);
+ };
+ let dist=Math.sqrt(1-1/q**2)/q;
+ return [root(false),root(true),dist*(q+1)/(2*q),dist/(q-1)].map(x=>val("metric")?x:x/e)
+}
+function svg(title,content,h=258){
+ return '<svg viewBox="0 0 560 '+h+'" role="img" aria-label="'+title+'">'+content+'</svg>'
+}
+function line(x1,y1,x2,y2,stroke="#d6e1e1"){
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'"/>'
+}
+function label(x,y,title,anchor="middle"){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+title+'</text>'
+}
+function showMask(){
+ const q=val("q"), abs=val("metric"), ymax=abs ? .22 : 1;
+ $("qVal").textContent=q;
+ const rows=Array.from({length:24},(_,i)=>mask(5+2*i)),x=i=>58+21*i,y=v=>220-v*197/ymax;
+ let chart="";
+ for(let j=0;j<=4;j++){
+  let t=ymax*j/4;
+  chart+=line(58,y(t),541,y(t))+label(51,y(t)+5,+t.toFixed(2),"end");
+ }
+ for(let i of [0,4,8,12,16,20,23])chart+=label(x(i),244,5+i*2);
+ const idx=(q-5)/2;
+ chart+=line(x(idx),12,x(idx),224,"#677f8c");
+ colors.forEach((color,j)=>{
+  chart+='<polyline stroke="'+color+'" stroke-width="3" fill="none" points="'+rows.map((a,i)=>x(i)+','+y(a[j])).join(' ')+'"/>';
+  chart+='<circle stroke="white" stroke-width="1.5" fill="'+color+'" cx="'+x(idx)+'" cy="'+y(rows[idx][j])+'" r="5"/>';
+ });
+ let names=["Gram","Energy matrix","All swaps","Neighbors"];
+ let key='<div class="key">'+names.map((n,j)=>'<span><i style="background:'+colors[j]+'"></i>'+n+'</span>').join("")+'</div>';
+ const r=rows[idx],e=(q+1)/(q*q);
+ render(abs?"Trace errors decrease with the signal":"The energy error approaches the full signal",svg("Four trace errors by number of sites",chart),key,
+ [[abs?"Gram error":"Gram / e",r[0]],[abs?"Energy error":"Energy error / e",r[1]],["q × return deficit",2*(1-q**-2)]],
+ "At "+q+" sites the exchange energy e is "+fmt(e)+". The mean error is "+fmt(r[2])+" for all swaps and "+fmt(r[3])+" for neighbors"+(abs?".":" in units of e.")+" The horizontal axis counts sites.",
+ "The first two curves compare the original matrices with their permutation averages. At a fixed positive return signal on the 1/q scale, a fixed margin below one in either relative trace error forces the full resource order. This rank-two example approaches the boundary.",24)
+}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fraction(a,b){let d=gcd(a,b);return (a/d)+"/"+(b/d)}
+function showArrow(){
+ let B=val("B"),[a,b]=$("r").value.split(",").map(Number);
+ $("BVal").textContent=B;
+ let cut=t=>{let x=t;for(let p=2;p<=B;p++)while(x%p===0)x/=p;return t/x};
+ let n=cut(11*b),m=cut(11*a),z=val("rot")*(11*b/n)%8,w=val("rot")*(11*a/m)%8;
+ let rows=[["Real λ","9/16",fraction(9*a,16*b)],["Finite product n",n,m],["Ratio λ/n",fraction(9,16*n),fraction(9*a,16*b*m)],["Residue mod 8",z,w],["Phase active",z===1?"yes":"no",w===1?"yes":"no"]];
+ let table='<table class="table"><thead><tr><th>Quantity</th><th>Before</th><th>After</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const theta=1/(1+18*Math.log(B)),smooth=cut(a)===a&&cut(b)===b;
+ render(smooth?"The ratio and angular residue agree":"The arrow uses a prime above the cutoff",table,"Both real cutoffs are on their plateau. The differential cap is one.",
+ [["Phase angle",theta],["Pointer lower bound",theta/(6*Math.SQRT2*Math.PI)],["Endpoint gap",(z===1)!==(w===1)?2*Math.sin(theta/2):0]],
+ smooth?"All prime factors of this arrow are ≤ B. Every product and inverse of such arrows preserves the same two quantities. Try changing the unit at two.":"This arrow can move between distinct invariant sets. The pointwise phase gap only records what happens at these endpoints.",
+ "The pointer estimate uses the full window and unit rotations. An endpoint gap alone is not an integrated measurement error. Any list attaining uniform precision ε needs a prime whose logarithm has order at least 1/ε.",15)
+}
+function showRoutes(){
+ let a=val('shape'), counts=orders.reduce((total,row,i)=>total.map((s,j)=>s+(a<0||i===a?row[j+3]:0)),[0,0,0,0,0]);
+ counts.push(0);
+ let chart="";
+ counts.forEach((v,i)=>{
+  let y=24+i*38;
+  chart+=label(6,y+6,["Joined","Ends pass","Filled","Local pass","Flow pass","Unresolved"][i],"start");
+  chart+='<rect x="130" y="'+(y-10)+'" height="21" width="'+(Math.log10(1+v)*35)+'" fill="'+colors[i%2]+'"/>'+label(552,y+6,v.toLocaleString("en-US"),"end");
+ });
+ render("Every remaining order has a contradiction",svg("Counts by step of the 21-visit search",chart,241),"Bar length shows log₁₀(1 + count). Filling a middle can generate many orders per joined pair.",
+ [["Orders filled",counts[2]],["Need certificates",counts[4]],["Minimum visits",22]],
+ "In the 21-visit search, local charge conservation removes most orders. A flow test asks whether each input can separately transport its charge. Integer combinations of conservation equations then link different inputs.",
+ "The 22-visit upper bound uses the same circuit on all 256 words. The exclusion permits coherent neutral memory of arbitrary size and assumes a fixed order, one binary charge and clean return.",20)
+}
+function showMemory(){
+ let full=val("edge"), seq=[[0,1],[2,3],[4,5],[0,2],...(full?[[1,3]]:[]),[2,4],...(full?[[3,5]]:[])];
+ let a=full?"110000":"001101",b=full?"000011":"011001";
+ $("step").max=seq.length;
+ let t=val("step");$("stepVal").textContent=t+" / "+seq.length;
+ function replay(word){
+  let frozen=new Set(),v=word.split("");
+  for(let [i,j] of seq.slice(0,t)){
+   if(!frozen.has(i)&&!frozen.has(j)&&v[i]!==v[j]){
+    [v[i],v[j]]=[v[j],v[i]];frozen.add(i);frozen.add(j);
+   }
+  }
+  return [v.join(""),frozen];
+ }
+ let [x,s]=replay(a),[y,f]=replay(b);
+ function draw(title,w,marks=new Set()){
+   return '<div class="trace"><b>'+title+'</b><div class="dots">'+w.split('').map((v,i)=>'<span class="'+(v==="1"?"one ":"")+(marks.has(i)?"fixed":"")+'">'+v+'</span>').join("")+'</div></div>'
+ }
+ let fig='<div id="memoryView">'+draw('Start A',a)+draw('Start B',b)+'<hr>'+draw('Now A',x,s)+draw('Now B',y,f)+'</div>';
+ render(x===y?"The words agree. The inputs were distinct.":"Two paths through the same controller",fig,
+ t?"Most recent edge, sites "+seq[t-1].map(i=>i+1).join(" and "):"Initial state",
+ [["Current A",x],["Current B",y],["Distinct words",x===y?1:2]],
+ full?"Either occupied leaf transfers both ones to the center. Pair this path with a complemented copy to make a balanced instance.":"On one run two bits remain unfixed. On the other all six freeze. The final data words agree.",
+ "For each independent path, two possible inputs leave the same data. Exact reversible control must retain their distinction elsewhere. This argument requires the specified greedy intermediate word.",23)
+}
+const draw={mask:showMask,arrow:showArrow,route:showRoutes,memory:showMemory};
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+ mode=btn.dataset.mode;
+ for(let name of Object.keys(draw))$(name).hidden=name!==mode;
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+ draw[mode]();
+});
+document.querySelector("form").addEventListener("input",e=>{
+ if(e.target.id==="edge"){$("step").max=val("edge")?7:5;$("step").value=$("step").max}
+ draw[mode]();
+});
+showMask();
+</script>
+</body>
+</html>

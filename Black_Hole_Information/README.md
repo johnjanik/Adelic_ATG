@@ -4,6 +4,14 @@
 
 **Question** · Can arithmetic tensor comparison on the adèle class space predict a boundary signature of a spacelike singularity or the action of one interior operator on several states?
 
+## BHI-11 · How much symmetry protects the price?
+
+[Study](covariance/bhi-11.pdf) · [Guide and reproduction](covariance/README.md) · [Offline experiments](covariance/covariance.html) · [Trace ratios](covariance/masks.csv) · [Prime cutoffs](covariance/cutoffs.csv) · [Search counts](covariance/orders.csv)
+
+**Computation** · With a bounded differential on one pointer, a mean trace error $o(1/q)$ under all transpositions retains the shared price of order $\log q\,(\log\log q)^2$. At order $1/q$, one tracial bit suffices for a counterexample. Even unlimited lists of rational arrows need maximum logarithmic height of order $1/\epsilon$ in the uniform test.
+
+**Computation** · The unrestricted fixed-order minimum at eight sites is 22 visits, including coherent controllers. A sparse greedy pass starting with a perfect matching can require linearly many live bits. General linear routes with bounded neutral memory remain open.
+
 ## BHI-10 · What does it cost to hide a signal?
 
 [Study](resources/bhi-10.pdf) · [Guide and reproduction](resources/README.md) · [Offline experiments](resources/resources.html) · [Residue packing](resources/packing.csv) · [One-arrow tests](resources/arrows.csv) · [Eight-site gates](resources/gates.csv)

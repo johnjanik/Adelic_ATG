@@ -16,6 +16,10 @@
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
+**Computation** · [BHI-11 · How much symmetry protects the price?](Black_Hole_Information/covariance/bhi-11.pdf) gives sharp error scales for approximate permutation covariance, proves a prime cutoff for arbitrarily long lists of rational arrows and establishes the 22-visit minimum at eight sites.
+
+[Explore symmetry, prime cutoffs and controller memory](Black_Hole_Information/covariance/covariance.html) · [Read the guide and reproduce the checks](Black_Hole_Information/covariance/README.md)
+
 **Computation** · [BHI-10 · What does it cost to hide a signal?](Black_Hole_Information/resources/bhi-10.pdf) gives a sharp resource bound for hiding opposite arrows on one calibrated pointer, reduces the uniform test to one rational arrow and constructs a linear-visit controller with a stored input word.
 
 [Explore the reference states, arrow and controller](Black_Hole_Information/resources/resources.html) · [Read the guide and reproduce the checks](Black_Hole_Information/resources/README.md)
