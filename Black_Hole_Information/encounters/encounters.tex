@@ -84,12 +84,12 @@ A record meets a travelling field, interacts locally and is then set aside. Does
 \boxx{\tagline{Original exchange}At finite encounter density along finitely many moving paths, faster signals survive. A fixed, sufficiently high frequency suffices for any chosen occupied speed away from the paths. In a different limit, following a single ray and separating the contacts widely, repeated exchange eventually erases the tested bit even at speed one.}
 
 \subh{A finite-rate construction that does select one}
-Let two travelling arms pass their difference to fresh currents at regular intervals. This passive exchange acts only on the original active directions. It preserves the common translation energy of the system and records together. We prove that precisely the motions shared by both arms can survive in the accessible channels. For almost every ratio of the two rates allowed in the previous study, their only shared velocity is one.
+Let a fresh arithmetic triple control an interchange of two travelling currents at each step. This acts on the original active directions and preserves the common translation energy of the fields. We prove that precisely the motions shared by both arms can survive in the accessible channels. For almost every ratio of the two rates allowed in the previous study, their only shared velocity is one.
 
-A fixed arithmetic position receiver then sees nonzero limiting contrast at one and vanishing contrast on faster rays. This conclusion uses a homogeneous layer of fresh currents. A single localized gate on three arithmetic cells implements a different operation.
+A fixed arithmetic position receiver then sees nonzero limiting contrast at one and vanishing contrast on faster rays. This conclusion uses one fresh record shared across the full spatial layer. A single localized gate on three arithmetic cells implements a different operation.
 
 \subh{Why the question of selection remains}
-The comparison works without a measurement of velocity, a choice of individual spectral projections or a limit of infinitely frequent measurements. It still requires a rule specifying the compared currents. For identical propagation laws the same rule preserves faster signals. Other equally local choices can erase all signals.
+The comparison works without a measurement of velocity, a choice of individual spectral projections or a limit of infinitely frequent measurements. It still requires a rule specifying the compared currents. For identical propagation laws the same rule preserves faster signals. Other support-preserving choices can erase all local contrast in the tested currents.
 
 \boxx[alert]{\warn{Scope}These results concern information carried on one oriented null line, in units where the bare translation rate is one. They concern fixed input tests and local detection. They do not derive a physical photon speed or a cosmological evolution.}
 
@@ -101,7 +101,7 @@ Two preparations differ only by a local setting near the origin. Write $\Delta(T
 These tests keep the receiver size fixed. A broad distribution with mean velocity one can fail the first test. Erasing contrast on all rays would also fail it. Suppression of contrast need not remove a speed from an operator's spectrum.
 
 \subh{Propagation between encounters}
-Use the arithmetic corner of \Fnd{modular}{19}, with compressed rational shifts $w_q$, source projections $P_q=w_q^*w_q$, trace $\tau$ and state $\psi$. In the cyclic representation $(\pi,\K,\xi)$ of $\psi\otimes\tau\otimes\psi$ write
+Use the arithmetic corner of \Fnd{modular}{19}, with compressed rational shifts $w_q$, source projections $P_q=w_q^*w_q$, trace $\tau$ and state $\psi$. In the cyclic representation $(\pi,\K,\xi)$ of $\rho=\psi\otimes\tau\otimes\psi$ write
 \[
  G=\sum_{q\in\Q,\ q>1}\lambda_q(J_q+J_q^*),\quad
  J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad
@@ -155,7 +155,7 @@ Suppose the aligned detector sees amplitude $r$ from the prepared current, the s
  b_{\rm out}=r b_{\rm in}+\sqrt{1-r^2}\,b_{\rm ref},\qquad
         \kappa=r^2,\quad D=1+(1-\kappa)N .
 \]
-For occupation inputs zero and one, the first two rows of the transition matrix are
+For occupation inputs zero and one, the submatrix for outputs zero and one is
 \[
  M(\kappa)=
  \begin{pmatrix}
@@ -520,7 +520,7 @@ Let $\mathcal E$ be the countable set of occupied eigenvalues of $\pi(G)$ in the
     \frac{\alpha}{\beta}\in
                   \{y/x:x,y\in\mathcal E,\ x>0,\ y>0\}.               \tag{17}
 \]
-Requiring $x,y$ of the same nonzero sign tests for any additional shared speed. Outside that countable set only one survives. The conclusion holds at any fixed step duration since momentum is continuous. Discrete sampling identifies extra phases only on a null set of momenta.
+Requiring $x,y$ of the same nonzero sign tests for any additional shared speed. Outside that countable set only one survives. At fixed step duration the extra phase coincidences form a null set by p.~17.
 
 \subh{Two tests of the exception}
 \tagline{Identical clocks}At $\alpha=\beta$ every velocity is shared. The symmetric current passes through untouched at every step. Each occupied speed gives amplitude $w_\alpha(v)/2$. Interactions and fresh records are present throughout. Faster signals persist arbitrarily near $c_*$ if both coefficients are one.
@@ -529,7 +529,14 @@ Requiring $x,y$ of the same nonzero sign tests for any additional shared speed. 
 
 \boxx[alert]{\warn{No probabilistic selection}A countable exceptional set has Lebesgue measure zero. The arithmetic geometry supplies no sampling law for the two clocks. In particular a symmetry might favor exactly equal coefficients. The faster exceptional ratios are dense in the positive line because positive occupied excesses are dense in an interval down to zero.}
 
-At any finite number of steps the probabilities for fixed preparations and readouts depend continuously on the two coefficients by strong continuity of the free multipliers. Close resonances can therefore remain unresolved for long times. The limiting selection has no uniform time scale over rate ratios.
+\subh{One computable choice without a random draw}
+Fix $\beta=1$. Enumerate all pairs $x,y$ of eigenvalues from any two finite compressions of the convolution to positive rational sites, together with all integers $j\ge1$. The \bhi{continuous}{continuous study}, pp.~13--14, gives computable entries and covers every active atom. Ordered eigenvalues are computable by norm approximation. The list
+\[
+                        xy/\max(x^2,2^{-j})
+\]
+therefore contains every exceptional ratio, with no zero test. Start at $[1/2,1]$. Approximate each successive entry within $1/16$ of the current length. Keep the end quarter farthest from this approximation, breaking ties to the left. Its distance from the entry is positive. The nested intervals define a computable $\alpha$ avoiding the whole list.
+
+The choice is external. Finite-time probabilities vary continuously with the rates by strong continuity of the multipliers. No finite precision excludes all resonances.
 
 \pg{21}{Can one use just a single clock?}{A SECOND SUFFICIENT COUPLING}
 Let $C=C_\alpha$ on one cyclic multiplicity space. The common labelling translation and the propagation define the normalized real direction
@@ -558,7 +565,7 @@ All faster contrasts vanish under the same locality conditions.}
 \warn{Control}Reflecting the original $\xi$ instead leaves no preserved component. The same record state and the same probability (12) then suppress even the unit signal. A law coupling specifically to the difference of motions would be substantive additional physics.
 
 \pg{22}{Where is the interaction local?}{SPATIAL SUPPORT AND THE PRICE OF A RECORD}
-The two-arm exchange is an internal orthogonal transformation of a finite collection of real current species. It sends a field supported in any interval to a field in that same interval on the two arms. The same holds for the reflection on p.~21 if that direction is available. Each history preserves support at the instant of the gate. The mixture (12) restricts consistently to the local algebras.
+The two-arm exchange acts by an internal orthogonal transformation on finitely many active real current directions. It sends a field supported in any interval to a field in that same interval on the two arms. The same holds for the reflection on p.~21 if that direction is available. Each history preserves support at the instant of the gate. The mixture (12) restricts consistently to the local algebras.
 
 \subh{A finite observation has a local implementation}
 For a finite number of steps and the fixed oscillator cell tests, work backwards with their Weyl smears. A free step moves each speed component by its own displacement. All resulting smears lie in a bounded interval enlarged by at most the largest speed times the elapsed time on each side. The projection onto an active direction is a convergent sum of translates with summable coefficients. It retains this support.
@@ -660,5 +667,66 @@ Couple the histories using identical record branches. After $j$ interchanges the
 
 \subh{Which condition would have to be explained?}
 The order of limits in time and leakage matters. Approximately matching uniform transport for a long but finite time does not establish exact protection. A symmetry or a conservation law would have to explain why an interaction is completely insensitive to the unit component in this family. Freshness of the records only fixes how the branches at different encounters are combined.
+
+\pg{27}{Check the return of the same two modes}{NUMERICAL TEST OF THE LONG-FLIGHT CHAIN}
+Use the exact rotation coefficients of p.~10. To calculate the matrix of a transition $\bket l\Br s$ on $b$, condition on a persistent population $m$ and fresh thermal occupation $u$. For one mode put $t=m+u$. Multiply the probability of $s$ at input total $t$ by the probability of $l$ for the chosen output occupation at total $t+l-s$. Sum over $u$ with the geometric weights. The two-mode expression is the product of the two resulting matrices.
+
+For $I-E_s$ also include the identity amplitude and the negative interference term on the diagonal. This constructs the transition matrix directly, without using the drift on p.~12. The receiver effect is centered at its reference probability $h$ before taking the signed difference.
+
+\begin{center}\includegraphics[width=.99\linewidth]{contact.pdf}\end{center}
+{\small Left, the fraction of initial contrast for $q=0.95$ in rust and $q=0.00175$ in teal. Right, difference from (8) multiplied by $1000$, for $q=0.01$ in rust, $0.00175$ in teal and $0.00025$ in blue. The masses are test parameters.}
+
+\subh{At scaled count near 257}
+\[
+\begin{array}{r|r|cc}
+q& n & D_n/\mathcal S(q) & \text{formula (8)}\\\hline
+0.95&271&0.400317&0.499109\\
+0.01&25{,}700&0.501190&0.499703\\
+0.00175&146{,}857&0.499969&0.499704\\
+0.00025&1{,}028{,}000&0.499741&0.499703
+\end{array}
+\]
+Keep occupation numbers $0$ through $23$ per returning oscillator and $0$ through $32$ per fresh oscillator. Discard omitted paths without renormalization. A second computation keeping 20 returning levels agrees within $10^{-8}$ in contrast fraction over all 364 rows. The loss diagnostic and cutoff comparison check truncation numerically. They do not bound roundoff.
+
+\pg{28}{Check that both momenta use the same history}{A FINITE SPECTRUM FOR DIAGNOSTICS}
+Use a synthetic three-speed distribution on each arm. The central mass is $0.96$ and the two outer masses are $0.02$ each. In units of the first arm's excess, the shifts are $0,\pm1$ on the first arm and $0,\pm\beta$ on the second. At two momenta take the free phase multiples of these shifts to be $1$ and $\sqrt2$ with the common translation removed.
+
+\subh{A test of the correlation calculation}
+Use the actual probability $\theta$ of (12) and, separately, $1/2$ as a stress test. For $\beta=1$ and $1/2$, enumerate every interchange history of lengths one through eight. Compare the mean product of the two active return amplitudes, conjugating the second, with the tensor product calculation on p.~17. All 32 comparisons over 2,040 histories agree within $2\times10^{-13}$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{comparison.pdf}\end{center}
+{\small Absolute value of that two-momentum matrix element after removing the preserved component from the input, at the arithmetic probability $\theta$. The horizontal variable is $\log_2 n$. These graphs show one pair of momenta. Diagonal momentum pairs need not decay.}
+
+\subh{The part removed from these curves}
+For equal rates the preserved amplitudes in (14) are $0.48$ for the central speed and $0.01$ for each other speed. Halving one rate leaves only $0.48$ at the central speed. The table of projections is computed before iterating the transfer matrix.
+
+\boxx{\tagline{Limit of the test}The toy support omits the dense arithmetic atoms. Neither the time scale in this plot nor the absence of an additional match at ratio two is a prediction for the full arithmetic spectrum. Equation (17) specifies the exact test there.}
+
+\pg{29}{Which physical claim survives?}{CONDITIONS THAT CHANGE THE ANSWER}
+\subh{The original contacts}
+Repeated gates on the same two modes erase the initial difference between the two preparations. A finite density of encounters confined to finitely many paths leaves some faster probes visible at every occupied speed away from those paths. Following one particular ray and separating the contacts widely gives erasure even at one. These are different experiments. We have not solved the full dynamics of fixed-spacing resonant contacts with a single prescribed oscillator realization.
+
+\subh{Homogeneous comparisons}
+A new coupling to the old arithmetic gate can suppress the faster rays at a finite rate while retaining the original position signal at one. The sufficient property is a direction left unchanged by every encounter within the unit velocity space and no such accessible direction at any faster atom. Each fixed-size receiver then sees only the preserved propagation at long range.
+
+The proof relies on independent fresh triples, an equal-time comparison acting coherently across space and a chosen propagation law. In (11) the current interchange preserves the field vacuum. The record gate commutes with the simultaneous marked clock. It need not commute with the modular group of the actual product state because the middle leg is tracial. No identification of these clocks with a universal physical time was used.
+
+\subh{Implication for apparent slowing}
+The conditional construction retains a measurable central signal without requiring collapse onto a single internal arithmetic block. Faster responses can become arbitrarily faint locally, even while the ideal outer support remains. The unit velocity is already present in the free dynamics. Its visibility has been selected under stated conditions. These calculations supply no law of cosmological expansion.
+
+\boxx[alert]{\warn{Answer to the intrinsic question}The arithmetic data permit an explicit finite-rate example. They also permit preserved faster signals or complete loss of the local signal. A universal selection of the interaction and the common motion has not followed from the comparison principle, modular data or freshness alone.}
+
+\pg{30}{What would make the selection intrinsic?}{NEXT TEST, SOURCES AND REPRODUCTION}
+The simplest additional statement suggested by the calculation is invariance of the interaction under adding a uniformly transported field. If such an invariance followed independently from arithmetic conservation, it could explain the zero at speed one. An invariant interaction can still leave unwanted faster modes unchanged. A second test must check that those modes actually meet the record.
+
+\boxx{\tagline{Next investigation}Classify the additive observables unchanged by the original marked exchange on replicated matter. Determine whether their continuously transported fluctuations generate a nontrivial local current, and whether those same fluctuations exhaust the protected part of a finite-rate, spatially local interaction. A conserved classical population alone would be insufficient.}
+
+\subh{Research inputs}
+The repository baseline is \texttt{171863a}. See \Fnd{emergence}{38}, pp.~9--11, for the current realization, the \bhi{matter}{matter study}, pp.~15--18, for the thermal modes, and the \bhi{continuous}{continuous study}, pp.~12--18, for the arithmetic velocity law. The \bhi{sectors}{sector study}, pp.~5--8 and 29--31, distinguishes velocity support from detectable signal and explains the optional rate coefficients. The \bhi{conversion}{conversion study}, pp.~2--11, provides the finite gate and the probability test.
+
+The countable chain argument uses the standard irreducible aperiodic transition limit, including the zero limit outside positive recurrence, as in J.~R.~Norris, \emph{Markov Chains}, Cambridge University Press (1997), Chapter~1. The arguments on the two-momentum comparison are included in this note. Repository links reference the baseline revision and work online once published.
+
+\subh{Reproduce the checks}
+Run \texttt{python3 -B check\_encounters.py} with assertions enabled and NumPy installed. Add \texttt{--plot} with ReportLab to regenerate the figures. The guide describes the four numerical tables. The script checks shell bounds, finite gates, both oscillator cutoffs and the correlated histories. The analytic limits and their interpretation require the proofs and remain subject to independent review.
 
 \end{document}
