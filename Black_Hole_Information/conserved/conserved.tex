@@ -591,4 +591,41 @@ Such lists have positive mass. Take the three joint labels $1,2,3$ on a common d
 On any two-site list $G^2=\lambda_q^2 I$, so (19) vanishes identically. The faster line remains. To justify the original probability test in the presence of larger lists, observe that every compression of $\widetilde K(t)$ to a single velocity is zero. An invariant space of definite velocity for $\exp\widetilde K(t)$ is invariant for its logarithm, hence fixed pointwise by the exponential. Thus (11)--(13) apply with all the retained velocities deterministic.
 
 \boxx{\tagline{Counterexample}The limiting contrasts of (19) at one and at $1+\lambda_{3/2}$ are at least the two lower bounds on p.~1. Even a nontrivial interaction built from $G$ and its modular orbit need not touch all faster modes. The suppression in (15) depends on how those data enter the law.}
+\pg{25}{A fixed finite list of ratios misses fast signals}{A LIMITATION OF FINITE RESOLUTION}
+For every integer $n\ge4$ there is a positive-probability joint list with exactly two sites,
+\[
+                  \{1,q_n\},\qquad q_n=n/(n-1).                      \tag{20}
+\]
+This gives infinitely many tests approaching the unit speed, independently of the preceding $3/2$ estimate.
+
+\subh{Construct the list}
+On the third arm take $y_3=n^2u$ with $u$ squarefree and choose $x_3$ so that $n^2<n^2/x_3<n^2+1$. The integer root is $n$. A possible joint step has form $q=n/k$ with integer $1\le k\le n$, since $(n/q)^2u$ is integral and its real partner at most one. Both $n$ and $n-1$ pass the top shell condition because $(n-1)^2/(n^2+1)>1/2$ for $n\ge4$.
+
+On each of the other two arms choose
+\[
+          (n-2)/n<x_i<(n-1)/n,\qquad
+                         y_i\in (n-1)\shl .
+\]
+The step $q_n$ is allowed and all $k\le n-2$ fail the real endpoint test. All conditions have positive measure by Haar divisibility and positive squarefree probability. This proves (20).
+
+\boxx{\tagline{A persistent missed signal}Any fixed finite set of nontrivial joint shift generators and their adjoints misses one of these pairs. On this pair every such shift is zero. Encounters built as (8) or (15) with that restricted set act identically there. The free velocity $1+\lambda_{q_n}>1$ remains protected on that pair.}
+
+The claim concerns the action of a fixed set of joint ratios on internal directions, with full $G$ still used for propagation. It does not rule out all finite algorithms or gates with access to more general operators.
+
+\subh{No uniform strength}
+Even the full law (15) has $p_{q_n}\le\theta\lambda_{q_n}^2 d^2\log^2 q_n\to0$, using $\lambda_{q_n}\le V^{-3}n^{-4}$. Thus a positive response on each faster line cannot give a uniform lower bound per encounter.
+\pg{26}{How slowly can the apparatus improve?}{A SINGLE RUN WITH FINITE RESOLUTION AT EACH STEP}
+In (15) truncate the numerator height at $H_j$ for encounter $j$. Replace the control on the active branch by a finite-valued $D_j$ converging in probability there to $D_0$. Use the same free law and fresh independent triples. No reset of the travelling field is made.
+
+\boxx{\tagline{Refinement theorem}Any $H_j\to\infty$ and any such improving control preserve the limiting conclusions of p.~22. No rate of refinement is needed. The contrast limit at one remains $\mathcal S(m)$ and the contrast tends uniformly to zero beyond $(1+\varepsilon)T$ for each $\varepsilon>0$.}
+
+\subh{A compatible approximation on the record}
+On $\Pi_0$, approximate each $1/x_i$, $i=1,2$, by the maximum of one and the allowed ratios among finitely many first-arm or second-arm domain tests. As the menus exhaust the rationals, the maxima converge almost surely by the reconstruction on p.~5. Take the logarithmic difference with the appropriate sign. Copy the value to $\Pi_1$ using $J_2\Pi_0$ and set it to zero elsewhere. This commutes exactly with $U$ and with the diagonal charges. The copied value approaches $D_0$ because doubling cancels in the ratio.
+
+\subh{Proof of convergence}
+Fix two finite lists and two momenta off the exceptional lines of p.~16. Eventually all ratios appearing on these two lists are included. The finite-dimensional matrices in (11) become a sequence $M_j$ of contractions tending in norm to $M$, by bounded continuity of the rotations and convergence in probability. Every step fixes the isolated directions at the encounter.
+
+On the two complementary legs the limit has spectral radius below one. Choose $a$ with $\|M^a\|<1/2$. For sufficiently late $j$ the blocks $M_{j+a-1}\cdots M_j$ have norm below $3/4$. Independence gives exactly the ordered product of these matrices for the joint moment. Its decay proves (12) by the same domination and truncation. The local argument is unchanged. \hfill$\square$
+
+This controls the number of ratios and the clock precision. Exact exponentials of the truncated generators are still assumed. A uniform finite cost for the full physical layer has not been proved.
 \end{document}
