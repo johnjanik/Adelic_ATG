@@ -590,4 +590,82 @@ In the Gaussian coordinate representation the mean number on the two label modes
 \boxx{\tagline{Implementation}Together with pp.~19--20 this gives a finite total common translation energy per cell at fixed width, scaling as $1/\ell$ when the whole construction is rescaled. It implements the gate, clock on the used branch and position readout. It does not realize every charged arrow on the auxiliary currents with this energy bound.}
 
 Allocating fresh species and switching the interaction require physical resources. No identification of the restricted arithmetic modular clock with the ambient spatial dilation group has been assumed.
+\pg{22}{A lower bound without choosing an oscillator}{LOCALITY AND POSITIVE TRANSLATION ENERGY}
+Let $V$ be any field unitary in an interval of length $\ell$. Use the common translation $T(s)=e^{\ii sP}$, $\alpha_s=\Ad T(s)$, positive generator $P$ and unique zero-energy vector $\Omega$ up to scalars. Write
+\[
+    d(V)=1-|\langle\Omega,V\Omega\rangle|^2,\qquad
+    E(V)=\|P^{1/2}V\Omega\|^2 .
+\]
+Then
+\[
+                  \boxed{E(V)\ \ge\ \frac{\pi}{4\ell}\,d(V).}        \tag{17}
+\]
+
+\subh{Proof}
+Let $\mu,\nu$ be the spectral probabilities of $P$ in $V\Omega,V^*\Omega$. Both have atom $1-d(V)$ at zero. The Fourier transform of $\mu$ minus the reflection of $\nu$ is
+\[
+ \begin{aligned}
+ F(s)&=\langle V\Omega,T(s)V\Omega\rangle
+            -\langle V^*\Omega,T(-s)V^*\Omega\rangle\\
+     &=\langle\Omega,[V^*,\alpha_s(V)]\Omega\rangle .
+ \end{aligned}
+\]
+It vanishes for $|s|>\ell$ by locality, and $|F(s)|\le2d(V)$ by cancellation of the atoms. On $p>0$ only $\mu$ can contribute. Fourier inversion of the finite signed measure therefore bounds its density on this half-line by
+\[
+                    B=\|F\|_1/(2\pi)\ \le\ 2\ell d(V)/\pi .
+\]
+If $d(V)>0$, placing the positive mass as close to zero as this bound allows gives
+\[
+     E(V)=\int_0^\infty\mu((p,\infty))\dd p
+          \ge\int_0^\infty(d(V)-Bp)_+\dd p
+          =d(V)^2/(2B).
+\]
+This proves (17), also trivially when $d(V)=0$. \hfill$\square$
+
+The estimate needs no spectral gap, thermal truncation or bound on the commutator with $P$. It applies separately to each conditional field unitary of (11). It concerns the vacuum cost of switching that unitary, independently of the state used for signalling.
+\pg{23}{Many independent records in a bounded region}{AN ENERGY BOUND ON COLLECTIVE READOUT}
+Take a finite set of separated intervals in a fixed bounded region $\Lambda$, each of length at most $\ell$. The records are initially independent, and each cell controls a local field unitary $V_j(z_j)$ from an orthogonal control measure, as in (11). Include the idle branch in the random variable $z_j$. The full gate is reversible. All output records may be measured coherently together.
+
+\subh{The field energy of a layer adds}
+For any fixed history of finite-energy unitaries put $V=\prod_jV_j$. Then
+\[
+                           E(V)=\sum_j E(V_j).
+\]
+To see this, at sufficiently small $|s|$ the different cells and their translates still commute. Put $A_j=V_j^*\alpha_s(V_j)$. The vacuum characteristic function of $V\Omega$ is $\omega(\prod_j A_j)$. Both $(A_j-I)\Omega$ and $(A_j^*-I)\Omega$ have norm $o(\sqrt{|s|})$ by the spectral theorem and finite energy. Every cross term in the expansion is $o(|s|)$ by Cauchy--Schwarz, leaving the sum of first derivatives.
+
+For finiteness of the product energy, use $\|(\prod_j A_j-I)\Omega\|\le\sum_j\|(A_j-I)\Omega\|$ near zero. The integral of $\|(T(s)-I)\psi\|^2/s^2$ over the line is $2\pi\|P^{1/2}\psi\|^2$ by the spectral theorem. The large-$|s|$ part is finite automatically.
+
+\subh{Remove record-only phases}
+For each branch choose the phase of $V_j$ so that its vacuum overlap is nonnegative. This is the same record-only unitary for every field input, so record distinguishability is unchanged. Then
+\[
+    \|(V_j-I)\Omega\|^2\le2d(V_j).
+\]
+Write $\mathcal E=\E E(V)$ for the field energy on a vacuum trial. By (17),
+\[
+                  2\sum_j\E d(V_j)\le\frac{8}{\pi}\ell\mathcal E .    \tag{18}
+\]
+The number of cells can vary, and their positive separations need not have a common lower bound along a sequence of layers.
+\pg{24}{When shrinking cells lose the signal}{THE JOINT RECORD BOUND}
+After the phases on p.~23 write $M=\E V$ and
+$\mathcal D_\psi=\E\|(V-M)\psi\|^2$ for a normalized field input. Purify all records in their initial product vector $\eta$. Orthogonality of the control measures gives
+\[
+       \|(I\otimes\langle\eta|)W(\psi\otimes\eta)\|^2
+                         =\|M\psi\|^2=1-\mathcal D_\psi .
+\]
+The trace distance of the purified records' marginal from $|\eta\rangle\langle\eta|$ is therefore at most $\sqrt{\mathcal D_\psi}$, also for any restriction of the readout.
+
+\subh{Use independence of the controls}
+The variance of a Hilbert-space-valued function of independent variables is bounded by the sum of its one-coordinate conditional variances given the others. Indeed decompose into orthogonal components by applying either the averaging projection or its complement in each variable. Each nonconstant component is counted at least once on the right.
+
+For coordinate $j$ compare to the product omitting that gate. The other unitaries commute with it. For any $X'$ in the commutant of the region $\Lambda$ this gives
+\[
+   \mathcal D_{X'\Omega}
+       \le\sum_j \E\|(V_j-I)X'\Omega\|^2
+       \le\|X'\|^2\,8\ell\mathcal E/\pi .                              \tag{19}
+\]
+Here the variance definition extends to unnormalized vectors. Its square root is a seminorm bounded by vector norm. The complement contains an open interval with cyclic vacuum, so $X'\Omega$ approximate every fixed vector, independently of the layer.
+
+\boxx{\tagline{Conclusion}If $\ell\mathcal E\to0$, every two fixed normal field inputs give asymptotically indistinguishable joint records. Apply (19) by density, the trace distance triangle inequality and trace-class approximation. In particular bounded total field energy cannot retain a fixed signal in shrinking cells.}
+
+For any fixed pair with contrast bounded below one must have $\liminf\ell\mathcal E>0$. This is a one-layer theorem for independent controlled unitaries. It does not exclude coherent deterministic motion of the field or the accumulation of weak information over many layers.
 \end{document}
