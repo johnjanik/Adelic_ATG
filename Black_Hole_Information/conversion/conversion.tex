@@ -178,4 +178,73 @@ The three gate calls use at most $3\log_2 5$ shared amplitude bits per experimen
 
 \warn{Boundary of this price}This prices the finite arithmetic operations in the stated sites, with the reference states and propagation supplied. It does not price constructing a current, a time evolution, a laboratory or a blank readout bit from the tensor preorder.
 
+\pg{06}{Which evolution is being tested?}{A CURRENT MODEL ON ONE ORIENTED NULL LINE}
+We use the \bhi{sectors}{matter sector study}, pp.~3--4 and 29. On the cyclic representation $(\K,\pi,\xi)$ of the arithmetic product in $\rho=\psi\otimes\tau\otimes\psi$, put
+\[
+ \begin{split}
+ G&=\sum_{q\in\Q,\ q>1}\lambda_q(J_q+J_q^*),
+       \qquad \lambda_q=\tau(P_q)^2\tau(P_{q^2}),\\
+ C_j&= I+\alpha_j\pi(G),\qquad 0<\alpha_j\le1,\quad j=A,B,C .
+ \end{split}
+\]
+Each real current direction used by arm $j$ has its own copy of $\K$, with $\xi$ the active direction. The velocity operator acts on these multiplicities. The Hamiltonian on bosonic Fock space is the second quantization of the direct sum of $k C_j$ with null momentum $k>0$. The arms evolve independently between gate calls. The local $U$ of (1) acts on observables in an interval. It is distinct from the action of $G$ on current directions.
+
+\subh{A choice within the modular geometry}
+The Hamiltonian is positive, preserves the vacuum and scales under the common half-line dilation. The translated right half-line gives a second cut. Comparing the two modular groups gives this translation, as on p.~4 of the sector study. Its construction allows different $\alpha_j$.
+
+Write $w_j(v)$ for the spectral mass of $C_j$ at speed $v$ in $\xi$. The \bhi{continuous}{continuous interaction study}, pp.~12--18, gives a pure point law with dense support in a compact interval and no atom at its upper end. Thus
+\[
+ c_j^*=1+\alpha_j(c_*-1),\quad
+ c_*=1+2\sum_{q>1}\lambda_q\in(1.02230,1.02238),\qquad
+ c_{\max}=\max_j c_j^* .
+\]
+The endpoint is a supremum of occupied speeds. All three means are one because the identity coefficient of $G$ vanishes.
+
+\boxx{\tagline{Travel test}Translate the receiving apparatus by $-R$ and evolve its effect for time $T$. On speed $v$ the net shift is $vT-R$. For intervals of length $L$, locality excludes any signal at $T<(R-L)/c_{\max}$.}
+
+\pg{07}{A local realization of the finite gate}{THE SAME INTERVAL FOR ALL THREE RECORDS}
+We give a specific finite-energy placement. In an interval of length $L$ take two independent tunable oscillator modes on each arm. A mode with ratio $z$ has reference number probabilities $(1-z)z^n$ and mean occupation $N=z/(1-z)$. Use the local construction of the \bhi{matter}{matter study}, pp.~15--18. The required number vectors in the two modes are
+\[
+\begin{array}{c|cc|cc}
+ j&0&1&z_1&z_2\\\hline
+ A&00&01&1-2p&1/2\\
+ B&01&10&z_B&z_B\\
+ C&01&00&1-4f/3&1/4
+\end{array}                                                        \tag{3}
+\]
+where $z_B$ is the smaller positive root of $z(1-z)^2=h$, near $0.239$. All other occupations are the inactive subspace. The two probabilities in each row are exactly those on p.~3. The matrix units representing the arrows have zero reference expectation.
+
+\subh{How the ratios are obtained}
+For $L=1$ use the local current smeared with $\sin^4(\pi x)\cos(16\pi x)$ on the interval and the current smeared with its negative derivative. The normalized oscillator of the earlier construction has no anomalous covariance and mean $N_0<0.05$. For independent copies $b_1,b_2$ use
+\[
+ b=\cosh u\, b_1+\sinh u\, b_2^*,\qquad
+                  N=N_0+(1+2N_0)\sinh^2 u .
+\]
+This realizes all ratios in (3). Fresh records use further independent directions. The exchange acts only on the selected occupations.
+
+\subh{Energy and scope}
+For each participating mode the commutators of $b,b^*$ with its finite matrix units are bounded. The current smears and their derivatives have finite momentum form norm. Commuting a Fock annihilator through the finitely many factors as in the earlier study, p.~18, gives finite translation energy, hence finite energy for the Hamiltonian on p.~6. The same argument without a momentum weight gives finite mean particle number.
+
+\warn{Choice}We realize the finite contact algebra. A local implementation of every arrow with the same energy control would be a stronger claim.
+
+\pg{08}{What reaches the aligned receiver?}{AN EXACT LIMIT OF THE LOCAL MODES}
+Fix any $v>0$ and take $R=vT$ with $T\to\infty$. On the active one-particle coordinates of arm $j$, the propagated smears have weak limit $w_j(v)$ times the initial smears. Indeed, on a component of speed $v'$ the multiplier is $e^{\ii k(v'-v)T}$. The Riemann--Lebesgue lemma applies to the momentum integrals for $v'\ne v$. Truncate the sum of velocity weights and use the contraction bound.
+
+\boxx{\tagline{Aligned limit}For each mode on arm $j$ the receiver sees a thermal attenuator
+\[
+        b_{\rm rec}=w_j(v)b+\sqrt{1-w_j(v)^2}\,b_{\rm env},
+        \qquad \kappa_j=w_j(v)^2 .                                    \tag{4}
+\]
+The independent environment mode has the same reference occupation as $b$. The mass is the amplitude. Its square is the transmissivity.}
+
+\subh{Proof at the level of measured probabilities}
+Normalize the Weyl displacement $W(g)$ to have vacuum expectation $e^{-\|g\|^2/2}$. Take $g$ in the finite real span of the mode quadratures and $S_T$ the one-particle shift. In matrix elements between exponential vectors of the active currents, the Gaussian scalar for $W(S_Tg)$ stays fixed. All linear terms use inner products with the active projection of $S_Tg$. Hence the limiting compression is
+\[
+           \exp[-(\|g\|^2-\|Dg\|^2)/2]\,W(Dg),
+              \qquad D|_j=w_j(v)I .
+\]
+Density and boundedness give this limit on all active vectors, also after tracing out the preparation records. The scalar is the characteristic function of independent reference modes with the missing amplitudes. The formula depends only on the prepared reduced state of the measured modes, even when they have other purifying degrees of freedom.
+
+Every finite number matrix unit is a Weyl integral with integrable polynomial times Gaussian coefficient, by the oscillator inversion formula. Dominated convergence therefore gives (4) for the products of cell effects, including identity factors and complements. This step uses the fixed receiver. It makes no assertion of norm convergence of the full evolution.
+
 \end{document}
