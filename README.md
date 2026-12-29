@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the nineteen gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/local-response/local-response.pdf) · [Reproduce the local response calculations](Black_Hole_Information/local-response/README.md)
+[Read the twenty gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/tangent/tangent.pdf) · [Reproduce the modular state calculations](Black_Hole_Information/tangent/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -35,6 +35,8 @@ The [fresh record study](Black_Hole_Information/encounters/encounters.pdf#page=5
 The [conservation study](Black_Hole_Information/conserved/conserved.pdf#page=9) constructs noncommuting fluctuations that travel at one and others that also have a faster component. A [conserved difference of logarithmic positions](Black_Hole_Information/conserved/conserved.pdf#page=21) can drive an interaction that preserves the unit-speed signal and makes every faster mode visible to fresh records. A [second interaction](Black_Hole_Information/conserved/conserved.pdf#page=24) conserves the same charges while sparing faster signals.
 
 The [local response study](Black_Hole_Information/local-response/local-response.pdf#page=3) finds a linear term by comparing two relative modular flows. With an independent arithmetic record in each interval, [two reversible interactions](Black_Hole_Information/local-response/local-response.pdf#page=16) give a signed response at first or fifth order in the same contact strength. In [one layer of shrinking cells](Black_Hole_Information/local-response/local-response.pdf#page=27), bounded total field energy on the vacuum makes even the joint records lose the distinction between fixed input states.
+
+The [modular state study](Black_Hole_Information/tangent/tangent.pdf#page=4) holds the interaction fixed and calibrates the incoming perturbation independently. [One digit at two](Black_Hole_Information/tangent/tangent.pdf#page=8) can cancel the first-order field signal. Keeping a single position bit restores it. A [local detector using the joint ratio 3/2](Black_Hole_Information/tangent/tangent.pdf#page=21) retains over 97% of the relative entropy curvature of the specified source. [Preserving all of it](Black_Hole_Information/tangent/tangent.pdf#page=12) would require exact recovery of the joint marks.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
