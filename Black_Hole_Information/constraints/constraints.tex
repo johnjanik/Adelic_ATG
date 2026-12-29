@@ -1,0 +1,662 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic constraints fix the graviton coupling?},
+pdfsubject={Constraint exchange, radiation and null focusing in Adelic ATG},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CONSTRAINTS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Constraint exchange and graviton radiation\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{abe3933}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8a1a38a3b4674dc0210cb537c2d02ca506607885/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Zh}{\widehat{\Z}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lop}{\mathsf L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ae}{\mathcal A}
+\newcommand{\GF}{G_{\rm far}}
+\newcommand{\GA}{G_{\rm area}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}[1]{\nu(#1)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\Lambda}
+\newcommand{\Dir}{D_{\rm cal}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\zer}{\mathbf 0}
+\newcommand{\pih}{P_h}
+\newcommand{\comp}{\mathcal K}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\meas}{\mathcal E}
+\begin{document}
+\color{ink}
+
+\newcommand{\U}{\mathcal U}
+\newcommand{\K}{\mathsf K}
+\newcommand{\Hess}{\mathsf H}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Rho}{\varrho}
+\newcommand{\ph}{\varphi}
+\newcommand{\Tflux}{\mathcal T}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\He}{\mathcal H}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Hh}{\mathsf H}
+\newcommand{\pa}{\partial}
+\newcommand{\grad}{\nabla}
+\newcommand{\KL}{d_{\rm P}}
+\newcommand{\me}{\mathrm e}
+\newcommand{\pbox}[1]{\boxed{\displaystyle #1}}
+
+
+\newcommand{\W}{\mathcal W}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathscr K}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ddG}{\mathrm d\Gamma}
+\newcommand{\idty}{\mathrm{id}}
+\newcommand{\weak}{\rightharpoonup}
+\newcommand{\mass}{\mathsf M^2}
+\newcommand{\Uc}{\mathsf U}
+\newcommand{\ee}{e_\delta}
+\newcommand{\GG}{G_2}
+\newcommand{\Rd}{\mathscr R}
+\newcommand{\RR}{\mathsf R}
+
+
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\st}{\mathrm{stat}}
+\newcommand{\gR}{g_{\mathrm{rad}}}
+\newcommand{\Rm}{\mathcal R}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Eps}{\epsilon}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\ret}{\mathrm{ret}}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\src}{\mathsf S}
+\newcommand{\Df}{D_{\mathrm{ret}}}
+
+\pg{01}{Can arithmetic constraints fix the graviton coupling?}{THE RESULT IN ONE PAGE}
+A graviton is a quantum of the gravitational field. In four dimensions a massless spin-two field with the two physical helicities $+2$ and $-2$ has the right radiative modes. To identify the gravitational field we must also show how they couple to matter and how the static field is determined.
+
+\boxx{\tagline{Conditional result}Keep the arithmetic force kernel. Suppose that a conserved longitudinal pulse couples only to the usual transverse traceless radiation pole and instantaneous constraints. If the combined response cannot signal across a spatial separation at equal time, then the radiation strength in arithmetic units is fixed.
+\[
+                      \boxed{\gamma=2g^2 .}
+\]
+With a common metric, the transverse momentum measure and the null area identification specified on p.~12, this gives $\lambda=8\pi g^2$. The argument does not insert the Einstein field equation.}
+
+\subh{What the arithmetic supplies}
+The earlier marked-prime model admits a static constraint with the required force and no propagating scalar. A contact term from projecting the radiative field must cancel its instantaneous signal. Testing the cancellation at every distance even determines the radiation spectrum visible to the sources, away from zero transverse mass.
+
+\subh{Why the inference is still conditional}
+All conserved probes confined to the two known spacetime directions give identical exchanges for a pure tensor and a suitably normalized scalar. The existing measurements therefore leave a choice of polarization. They also do not identify the heat measurement of the Dirac geometry with the area focused by metric curvature. If the marks themselves label separated detectors, the bounded mass spectrum gives a further problem. Even a large-scale limit with changing profiles of bounded norm cannot produce a positive transverse travel time in the rescaled units. A height-dependent phase restores both the distance law and the delay, conditional on a choice of transverse translations.
+
+{\small\color{teal}\slink{02}{Arithmetic constraint, pp.~2--4}\quad$\cdot$\quad
+\slink{05}{Causal cancellation and its strength, pp.~5--8}\\
+\slink{09}{Building and completing the radiation field, pp.~9--12}\\
+\slink{13}{Indistinguishable responses and the area test, pp.~13--15}\\
+\slink{16}{Transverse travel times, pp.~16--20}\quad$\cdot$\quad\slink{21}{Next test and sources, pp.~21--22}}
+
+\pg{02}{What is being separated?}{ARITHMETIC INPUT AND PHYSICAL CHOICES}
+Use $c=\hbar=k_{\rm B}=1$. Let $X=\prod_p(\Z_p^2\setminus p\Z_p^2)$ with normalized primitive Haar measure $\nu$, and write $\av f=\int_X f\dd\nu$. The marked prime $p$ takes $(a,b)$ to $(pa,b)$ for $p\nmid b_p$ and to $(a,b/p)$ otherwise. Call this map $T_p$. Keep the form and height distribution of the preceding studies,
+\[
+\begin{split}
+ \ip{f,B f}&=\sum_{p,\sigma=\pm1}\alpha_p\|f\circ T_p^\sigma-f\|^2,
+       \qquad B\ge0,\quad\ker B=\C\one,\\
+ \comp&=L^2((0,1]\times X,2u\dd u\dd\nu),\qquad (J f)(u,z)=f(z),\\
+ M^2&=\la^2(u^2+B),\qquad \LL=-\partial_x^2+M^2 .
+\end{split}                                                        \tag{1}
+\]
+Here $M$ is the positive square root, $x$ denotes longitudinal position and $\la$ is an inverse length. The measured rates $\alpha_p$ give bounded $B$. The joint law of height and fixed marks follows from counting primitive rational labels. See p.~22 for sources.
+
+\subh{What is intrinsic at this stage?}
+The selected continuous modular experiment gives a null momentum and weighted null energy. Acting by the extracted residue shifts at fixed height, assigning mass $\la u$ to the height, and using an additional null translation are choices of the earlier comparison model. The operator $\LL$ uses those choices. It is not a spectral function of the original self-dual Dirac operator.
+
+\subh{Why change the field content?}
+The previous cubic identity picks out a uniform change of the geometric levels. If this change itself belongs to the propagating scalar field, linear symmetries of the quadratic and cubic terms must fix it. A massless interpretation of the static force then fails the transverse translation test.
+
+\boxx{\tagline{New test}We allow the static field to be determined on each time slice by the source. It has no freely specifiable wave data. A separate pair of modes can carry radiation. We ask which conditions tie these parts together and which are actually consequences of (1).}
+
+\pg{03}{A static field from a constraint}{THE ARITHMETIC CONSTRUCTION}
+There is a concrete factorization of $\LL$. For a real test field on the line set
+\[
+ D\Phi=\left(\partial_x\Phi,\ \la u\Phi,\
+   \big(\la\sqrt{\alpha_p}\,(\Phi\circ T_p^\sigma-\Phi)\big)_{p,\sigma}
+                                              \right).
+\]
+Composition acts on the marks. The direct sum norm includes integration in $x$ and the measure in (1). Then $D^*D=\LL$ in the sense of forms. At each time minimize
+\[
+     \frac{\|D\Phi\|^2}{2g^2}-\ip{J\rho,\Phi},\qquad g>0 .
+\]
+The resulting equation is a Gauss constraint $D^*E=g^2 J\rho$, $E=D\Phi$. The gradient solution has minimum flux norm because every other solution differs by a vector orthogonal to the closure of the gradient range. The sign of the source and the attractive energy convention here are physical choices.
+
+\subh{Interaction between two masses}
+For $\rho=m_1 f\,\delta(x)+m_2 h\,\delta(x-R)$, the mixed minimized energy is $-g^2m_1m_2\ip{f,K_R h}$. The inverse on the line and integration in $u$ give
+\[
+ K_R=J^*\frac{e^{-RM}}{2M}J
+   =\frac{e^{-\la R\sqrt{B}}-e^{-\la R\sqrt{I+B}}}{\la^2R},
+ \qquad R>0 .                                                     \tag{2}
+\]
+The substitution is $m=\la\sqrt{b+u^2}$ at spectral value $b$ of $B$. At $R=0$ the integrable compression is $(\sqrt{I+B}-\sqrt B)/\la$. Hence point sources with $L^2$ profiles act continuously on the energy completion. The potential itself need not lie in $L^2$. One can first add a positive mass regulator and take the limit in these forms.
+
+\boxx{\tagline{Static answer}For fixed profiles with $\av f=\av h=1$ the first exponential tends strongly to the projection onto constants. The second vanishes. Thus
+\[
+      V(R)\sim-\frac{G_{\rm far}m_1m_2}{R},\qquad
+                       \GF=\frac{g^2}{\la^2}.
+\]
+The same force is possible without a scalar wave. The constraint alone would transmit a time-dependent change instantaneously.}
+
+\pg{04}{Does the old pulse drive this field?}{A FAILED DIRECT IDENTIFICATION}
+For an affine null coordinate $v=t+x$ and a flux density $\mathcal T$ per unit $\nu$, the previous source used
+\[
+ j_a(z)=\int_a^\infty(v-a)\mathcal T(v,z)\dd v,\qquad
+ s(a,z)=-\partial_a(2\pi j_a)=2\pi\int_a^\infty\mathcal T(v,z)\dd v .
+\]
+The normalization $2\pi$ belongs to the selected modular energy. Coupling its derivative to a sheet was an additional prescription. Test the same sheet in the constraint of p.~3, with $\rho=2\eps s(t+x,z)\delta(t-x)$.
+
+\subh{The zeroth moment replaces the first moment}
+At fixed $t$ the source is concentrated at $x=t$. The value of the constraint potential at the sheet in the sign convention of p.~3 is
+\[
+       \Phi(t,t)=g^2\eps M^{-1}J s(2t),\qquad
+       J^*\Phi(t,t)=\frac{2g^2\eps}{\la}
+                   (\sqrt{I+B}-\sqrt B)\,s(2t).                     \tag{3}
+\]
+Consider two identical pulses translated relative to one another, both later than the cut $a=2t$. Their $s(a)$ agree. Their $j_a$ differ by the translation distance times the integrated flux. No instantaneous function of (3) can give the desired answer for both.
+
+\subh{The proposed level shift is also singular}
+At nonzero mean flux the constant mark component of $M^{-1}Js$ is $\av s/(\la u)$. Its squared norm contains
+\[
+                  \frac{2|\av s|^2}{\la^2}\int_0^1\frac{\dd u}{u}.
+\]
+It is outside $\comp$ and cannot serve as the small bounded perturbation of the calibrated Dirac levels in the preceding action. The compressed form and the finite energy of a static source remain well defined.
+
+\boxx[alert]{\warn{Consequence}Simply removing a kinetic term loses the original focusing calculation. A metric constraint, a freely propagating field and a measured area are different objects. The next calculation uses a conserved source to test the combined response. It does not reuse the singular potential as area.}
+
+\pg{05}{A source that tests both sectors}{THE CONSERVED PULSE}
+Use Fourier modes $e^{\ii(kx-\omega t)}$ with $k$ longitudinal. From a compactly supported smooth real potential $F(t,x)$ form the signed test stress
+\[
+ T^{00}=-\partial_x^2F,\quad T^{01}=\partial_t\partial_xF,\quad
+ T^{11}=-\partial_t^2F .
+\]
+All other components vanish. Both divergences are zero identically. This is a probe of a linear response, without a positive-energy assumption on $F$. It may be multiplied by any fixed mark profile. In Fourier variables the three components are $(k^2,\omega k,\omega^2)\widehat F$.
+
+\subh{Postulate two physical shear polarizations for the test}
+At a spectral value $m$ of $M$ set $L=k^2+m^2$. Interpret $m$ as the magnitude of transverse momentum, and $n$ as the unit spatial momentum vector. For $P=I-nn^t$ the orthogonal projection of a spatial stress $S$ onto the transverse traceless part is
+\[
+             S^{\TT}=PSP-\tfrac12P\tr(PS).
+\]
+Here $P_{11}=m^2/L$. For $S=e_x e_x^t$, one finds $\|S^{\TT}\|^2=P_{11}^2/2$. No transverse angle is needed to obtain this factor. It uses the dimension of the proposed polarization plane.
+
+\subh{A specific meaning of independent radiation}
+Write $D_{\rm ret}=L-(\omega+\ii0)^2$ for the retarded denominator. Suppress the product of source amplitudes. For a common tensor strength $\gamma$, the radiative exchange between the two probes must have the form
+\[
+     W_{\TT}=\frac{\gamma}{2}\frac{\omega^4 m^4}{L^2D_{\rm ret}}.            \tag{4}
+\]
+Allow in addition instantaneous constraints, meaning distributions supported at $t=0$, with arbitrary spatial kernels. The static coefficient on this probe is $g^2 k^4/L$ by p.~3. We assume that (4) is the only part with propagation in time.
+
+\boxx{\tagline{What this grants}The pulse, the radiation projector, the unit propagation speed and the source coupling in (4) are a proposed experiment. Arithmetic modular inclusions supply no transverse stress projector so far.}
+
+\pg{06}{The cancellation that fixes a normalization}{A CONDITIONAL THEOREM}
+Call a response longitudinally causal if compact sources and detectors have retarded support in $t\ge |x|$. Only this weaker cone is needed. In particular no distribution at $t=0$ may connect points with longitudinal separation $R>0$.
+
+\boxx{\tagline{Theorem}Under the static and radiation hypotheses on p.~5, longitudinal causality requires $\gamma=2g^2$. An instantaneous completion realizing that value exists on this probe.}
+
+\subh{Separate the terms supported at equal time}
+Use the retarded distributional identity
+\[
+    \frac{\omega^4}{L^2D_{\rm ret}}
+        =\frac1{D_{\rm ret}}-\frac1L-\frac{\omega^2}{L^2}.
+\]
+Thus the only part of (4) that propagates is $\gamma m^4/(2D_{\rm ret})$. The inverse transform of $1/D_{\rm ret}$ is the retarded Klein--Gordon kernel on the line, supported in the stated cone. Every remaining term is instantaneous. At nonzero separation the coefficient of $\delta(t)$ must vanish separately from all its derivatives.
+
+At zero frequency the spatial kernel of that coefficient is
+\[
+          \frac{g^2 k^4-\gamma m^4/2}{k^2+m^2}.
+\]
+Since $k^4/L=k^2-m^2+m^4/L$, the first two polynomial terms are supported at $x=0$. At separation $R>0$ the uncancelled signal would be
+\[
+        \boxed{\left(g^2-\tfrac12\gamma\right)
+                           \frac{m^3}{2}e^{-mR}.}                   \tag{5}
+\]
+It has one sign for all $m>0$, so compression to the uniform source cannot hide it.
+
+\subh{Check existence, including derivatives of the impulse}
+At $\gamma=2g^2$ add the instantaneous exchange
+\[
+ W_C=g^2\left[\frac{k^4}{L}
+                +\omega^2\left(\frac{k^4}{L^2}-\frac{2k^2}{L}\right)\right].
+\]
+Then $W_C+W_{\TT}=g^2(k^2-\omega^2)^2/D_{\rm ret}$, a differential operator applied to a retarded wave kernel. This proves sufficiency on the test and displays the additional time-derivative term needed beyond the static potential. \hfill$\square$
+
+\pg{07}{Can radiation have a different spectrum?}{UNIQUENESS ON THE MEASURED SECTOR}
+The force and radiation may even start on different Hilbert spaces. For the static mass operator use the positive operator-valued measure $\Sigma(E)=J^*\one_E(M)J$ on marks. For radiation let $\widetilde M\ge0$ and a bounded source map $Y$ give
+\[
+            \widetilde\Sigma(E)=Y^*\one_E(\widetilde M)Y .
+\]
+This includes the radiation strength. Use (4) integrated against $\widetilde\Sigma$ with the coefficient $\gamma$ absorbed into it. Use (2) for the static part. The spectral measures are independent of $k,\omega$. This retains the assumption of a pure tensor pole on each radiative fiber.
+
+\boxx{\tagline{Theorem}If the cancellation works at every $R>0$ between all fixed cylinder profiles, then on the strictly positive mass axis
+\[
+                     \widetilde\Sigma=2g^2\Sigma.                    \tag{6}
+\]
+Here the mass variable is transverse momentum magnitude in the proposed massless four-dimensional representation.}
+
+\tagline{Proof}Pair the measures with any two profiles. Equation (5) says that the Laplace transform of $m^3(g^2\Sigma-\widetilde\Sigma/2)$ vanishes. Multiply first by $e^{-R_0m}$ for any $R_0>0$ to obtain a finite measure. Its pushforward by $m\mapsto e^{-m}$ has every polynomial moment zero, using $R=R_0+n$ in fixed units. Polynomial density on $[0,1]$ gives zero. Divide out the positive weight for $m>0$ and use density of the cylinder profiles. \hfill$\square$
+
+\subh{How much of the arithmetic space is tested?}
+The span of bounded spectral functions of $M$ applied to $J f$ is dense in $\comp$. Indeed $u^2Jf=M^2Jf/\la^2-JBf$. Inductively all $u^{2n}Jf$ are available. Polynomials in $u^2$ are dense for the height measure. Thus (6) identifies the positive-mass subspace generated by $Y$ up to a unitary after normalization by $\sqrt{2}g$, by equality of all spectral inner products.
+
+An atom at $m=0$ is invisible to (5), as are sectors orthogonal to the sources. The theorem identifies neither extra polarizations nor the two fields as a single dynamical variable.
+
+\tagline{Finite check}For six known positive masses, changing two weights leaves the signal at $R=1$ unchanged. Six distances $R=1,\ldots,6$ recover the weights within $10^{-8}$ in the reference run. The matrix has condition number $1.37\times10^7$, so the recovery is sensitive to noise.
+
+\pg{08}{What can a finite experiment distinguish?}{RESOLUTION OF THE CAUSAL TEST}
+For the uniform source, $B\one=0$ gives $m=\la u$. Define $t=\la R$. When $\gamma$ is constant the magnitude of the coefficient in (5) after compression, divided by $|g^2-\gamma/2|\la^3$, is
+\[
+   I(t)=\int_0^1 u^4 e^{-tu}\dd u
+       =\frac{24}{t^5}\left(1-e^{-t}\sum_{j=0}^4\frac{t^j}{j!}\right).
+\]
+Thus the leading instantaneous error would decay as $R^{-5}$ for this conserved probe. The underlying force still has a $1/R$ term. Four longitudinal derivatives account for the different powers.
+
+\subh{A change above half the height range}
+Take $\gamma=2g^2$ below $u=1/2$ and $\gamma=g^2$ above, with the static force unchanged and no extra propagating mode. The fractional uncancelled coefficient is
+\[
+             d(t)=\frac{\int_{1/2}^1 u^4 e^{-tu}\dd u}{2 I(t)} .
+\]
+The change is substantial at moderate distance and exponentially difficult to see from far away. Exact uniqueness from every separation does not imply stable inference from the asymptotic force.
+
+\begin{center}\includegraphics[width=.99\linewidth]{cancellation.pdf}\end{center}
+{\small The first curve is the positive weight multiplying a constant mismatch. The second experiment moves only the upper half of the height interval. The diagnostic compares instantaneous coefficients and has no fitted gravitational constant.}
+
+\tagline{Interpretation}A bound $|\text{signal}|\le\varepsilon g^2\la^3 I(t)$ at a single $t$ gives $|1-\gamma/(2g^2)|\le\varepsilon$ for constant strength. A varying strength can give opposing contributions. In that case a single measurement controls only a weighted average.
+
+\pg{09}{Where could two shear modes come from?}{AN ARITHMETIC REALIZATION OF THE MULTIPLICITY}
+There is room for both polarizations in a limit of the marks. This is an existence statement for matrix elements. It leaves the choice of polarization open.
+
+\subh{Angular variables from the same arithmetic space}
+Use the prime-unit construction of the preceding spin study. At large odd $p$ evaluate a character of order $p-1$ on the unit part of $a_p/b_p$ modulo $p$. These phases are uniform on their root groups, independent at distinct primes. Each marked arrow multiplies a phase by a constant. Pass to a subsequence on which all these constants converge for each fixed arrow, using compactness of the countable product of circles.
+
+Take ratios of consecutive disjoint pairs of those phases. Their orders tend to infinity and their arrow multipliers tend to one. Alternating pairs give independent phases $Z_j,W_j$. Their moments with every fixed cylinder converge to those of two independent Haar angles $\theta,\psi$ independent of that cylinder.
+
+\subh{Keep the full operator, including mark mixing}
+For $A_j=Z_j^nW_j^r$ and fixed integers $n,r$, the jump formula for $B$ gives
+\[
+       \|B(A_j f)-A_j Bf\|_2\longrightarrow0 .
+\]
+Indeed each fixed composition changes $A_j$ by a phase tending to one. Its commutator norm is bounded by twice the composition norm, and the series for $B$ converges absolutely in operator norm. The assertion passes to $M^2$ and continuous functions of $M^2$ by polynomial approximation. Consequently fixed trigonometric tests realize the limiting space $\comp\otimes L^2(S^1\times S^1)$ with $M^2$ acting on $\comp$.
+
+\boxx{\tagline{One possible choice}Take $\bk_\perp=m(\cos\theta,\sin\theta)$ and the two orthonormal channels $1,\sqrt2\cos\psi$ on the second circle. For $m>0$ an orthonormal screen can use the normalized projection of the longitudinal axis and its cross product with $n$. The two normalized traceless matrices on that screen rotate through twice the screen angle. Assigning them to the channels implements (4) at quadratic order.}
+
+This assignment supplies no reason to choose that pair or that transformation law. The moments do not establish full rotation covariance, Lorentz boosts or a tensor action on matter. The preceding exact obstruction to a connected group of mark-preserving rotations still applies at fixed resolution.
+
+\pg{10}{What constraints complete the two waves?}{A RESPONSE FOR GENERAL CONSERVED SOURCES}
+Now grant a three-dimensional spatial momentum $\bk$, $L=|\bk|^2>0$, $n=\bk/\sqrt L$ and an arbitrary symmetric conserved source in signature $(-,+,+,+)$. Write
+\[
+   T^{00}=\rho,\quad T^{0i}=j_i,\quad T^{ij}=S_{ij},
+      \qquad \sigma=\tr S,\quad y=\omega/\sqrt L .
+\]
+Use primes for a second source. Conservation means $n\cdot j=y\rho$ and $Sn=yj$. Consider the exchange from the two waves and the following instantaneous constraint terms,
+\[
+\begin{aligned}
+ W_{\TT}&=\gamma\,\frac{S^{\TT}:S'^{\TT}}{D_{\rm ret}},\\
+ W_C&=\frac{\gamma}{L}\left[\frac{1+y^2}{2}\rho\rho'
+        +\frac{\rho\sigma'+\sigma\rho'}2-2j\cdot j'\right].
+\end{aligned}                                                       \tag{7}
+\]
+The second expression is polynomial in frequency. It has no independent wave pole. A static mass probes its first term with $y=0$.
+
+\subh{Verify cancellation for all components}
+The transverse spatial trace is $s=\sigma-y^2\rho$. Decompose
+\[
+ S=S^{\TT}+\tfrac12 sP
+      +y(n j_\perp^t+j_\perp n^t)+y^2\rho\,nn^t ,
+ \quad P=I-nn^t,\quad j_\perp=Pj .
+\]
+Contract the two sources using this orthogonal decomposition. With $T_4=-\rho+\sigma$ and $T:T'=T^{\mu\nu}T'_{\mu\nu}$, the difference
+$T:T'-T_4T'_4/2-S^{\TT}:S'^{\TT}$ is $1-y^2$ times the bracket in (7). Hence
+\[
+        \boxed{ W_{\TT}+W_C
+                =\gamma\frac{T:T'-T_4T'_4/2}{D_{\rm ret}} .}        \tag{8}
+\]
+The projector's spatial inverses cancel, leaving a retarded kernel. Its static coefficient is $\gamma/2$. On the longitudinal pulse the constraint reduces to p.~6 at the matched normalization.
+
+\tagline{Scope}This is a constrained response between conserved external sources. It does not yet give a Hamiltonian constraint algebra, including its brackets with matter, or an interacting quantum theory.
+
+\pg{11}{How unique is the completion?}{A LOCALITY ARGUMENT WITHOUT THE EINSTEIN EQUATION}
+Assume the two radiative polarizations of (7) are fixed. Let another translation-invariant completion differ by an instantaneous tempered kernel $C$ on stress pairs. Consider a scale-free term homogeneous of degree $-2$ under common scaling of $(\omega,\bk)$, smooth for $\bk\ne0$. Require longitudinal causality for all compact conserved source potentials.
+
+\boxx{\tagline{Theorem}The difference vanishes between conserved sources for $\bk\ne0$. Thus (8) is the unique leading exchange within these hypotheses, up to terms invisible to conserved tests.}
+
+\subh{Use sources that obey conservation identically}
+Write $q=(-\omega,\bk)$ as a covector. For a constant antisymmetric rank-two matrix $A$, $v=Aq$ satisfies $q\cdot v=0$. Use $T=vv^t$ times a scalar Fourier test. It is obtained by differentiating a compact potential twice. Use $w=B_1 q$ for a second such matrix. Set
+\[
+                p(q)= C(q)[vv^t,ww^t].
+\]
+This distribution is homogeneous of degree two. Its inverse Fourier transform is supported at $t=0$ by instantaneity and at $x=0$ by longitudinal causality of the difference. Thus it is a polynomial in $\omega,k_x$ with distributional coefficients in $\bk_\perp$.
+
+Those coefficients are smooth near $\bk_\perp=0$. Recover them from finitely many evaluations at generic $(\omega,k_x)$ with $k_x\ne0$, where $p$ is smooth. Equivalently use smooth averages there with invertible moment matrix. Homogeneity makes each coefficient smooth at the origin of its variables and homogeneous of the remaining integer degree. Taylor expansion makes it a polynomial, zero for negative degree. Thus $p$ is a homogeneous quadratic polynomial in all four variables.
+
+\subh{The two kernels leave no such quadratic}
+For generic simple $A,B_1$ their two-dimensional kernels are complementary. The polynomial vanishes to second order on each kernel because $v$ or $w$ occurs twice. It suffices to check the dense points there with $\bk\ne0$. In coordinates adapted to the two planes a quadratic with both properties is zero. Continuity covers all simple pairs. For fixed $q\ne0$, every $v$ transverse to $q$ is $(v\wedge a)q$ with $a\cdot q=1$. The squares $vv^t$ span the conserved symmetric tensors. This proves the claim. \hfill$\square$
+
+\pg{12}{Where the factor eight pi comes from}{NORMALIZATION OF CURVATURE AND AREA}
+On the constant residue mode $m=\la u$. The arithmetic radial law supplemented by a uniform angle becomes
+\[
+       2u\dd u\,\frac{\dd\theta}{2\pi}
+         =\frac{\dd^2\bk_\perp}{\pi\la^2}
+         =\frac{4\pi}{\la^2}\frac{\dd^2\bk_\perp}{(2\pi)^2},
+             \qquad |\bk_\perp|\le\la .
+\]
+Thus the coefficient of (8) in the ordinary transverse Fourier measure is $\kappa=4\pi\gamma/\la^2$. This comparison uses a common long-wavelength metric normalization. A disk cutoff does not provide a local four-dimensional continuum theory at all scales.
+
+\subh{Test a gauge-invariant curvature}
+Write the exchange as half the contraction of a probe with a metric perturbation. Equation (8) has the representative
+\[
+    h_{\mu\nu}=\frac{2\kappa}{D_{\rm ret}}
+              (T_{\mu\nu}-\tfrac12\eta_{\mu\nu}T_4)
+\]
+in continuum units. For null $\ell$, linearized Ricci curvature is $R_{\ell\ell}^{(1)}=P_\ell^{\mu\nu}h_{\mu\nu}$ with the conserved probe
+\[
+ P_\ell^{\mu\nu}=\tfrac12\left[q^2\ell^\mu\ell^\nu
+     +(q\cdot\ell)^2\eta^{\mu\nu}
+     -(q\cdot\ell)(q^\mu\ell^\nu+\ell^\mu q^\nu)\right].
+\]
+Its trace is $(q\cdot\ell)^2$. Conservation cancels the last term, trace reversal cancels the second, and $q^2/D_{\rm ret}=1$ gives $R_{\ell\ell}^{(1)}=\kappa T_{\ell\ell}$. This contact response refers to the represented source modes.
+
+\boxx{\tagline{Conditional matching}On a twist-free stationary null background with zero expansion and shear and final stationarity, linearized Raychaudhuri gives the deficit $\Delta A=\kappa\int(v-a)_+ T_{vv}\dd v\dd A_0$. Identify this stress measure with the measured flux and this area with the ATG readout. Then
+\[
+        \lambda=\la^2\kappa=4\pi\gamma=8\pi g^2,\qquad
+              \GA=\kappa/(8\pi)=\GF .
+\]
+The $2$ comes from the physical shear projector. The $4\pi$ comes from converting the arithmetic measure. Neither step uses black-hole entropy as input.}
+
+\pg{13}{What the longitudinal probes cannot see}{AN EXACT AMBIGUITY}
+The cancellation theorem assumes pure tensor radiation. Could the same measured exchanges force that premise? Let $0\le a\le1$. At each spectral fiber consider
+\[
+ W_a(T,T')=\frac{g^2}{D_{\rm ret}}
+   \left[2a\big(T:T'-\tfrac12 T_4T'_4\big)
+                     +(1-a) T_4 T'_4 \right].                        \tag{9}
+\]
+The first term has two shear polarizations with a matching instantaneous completion. The second term is a scalar of nonnegative pole strength coupled to the trace. Both are retarded on the longitudinal line. For static masses, $W_a=g^2\rho\rho'/L$ for every $a$.
+
+\subh{The ambiguity persists at every frequency}
+Restrict the indices of both sources to $0,1$ and impose conservation. For $(\omega,k)\ne(0,0)$ the transverse subspace in those two coordinates is one-dimensional. Both tensors are multiples of the square of the same vector $(k,\omega)$. Consequently
+\[
+          T:T'= T_4 T'_4,\qquad
+          W_a=\frac{g^2 T_4 T'_4}{D_{\rm ret}} .
+\]
+This includes the null case by continuity. At $\omega^2=k^2$ the traces vanish. The longitudinal test cannot measure null focusing there. At exactly zero longitudinal frequency and momentum, conservation alone is empty. The static mass channel still agrees.
+
+\boxx[alert]{\warn{Two distinct completions}Take $a=1$ or $a=1/2$. These have identical static and conserved longitudinal responses, including the full retarded experiment. Both contain spin-two radiation. In a common metric interpretation a traceless beam does not excite the trace scalar. The second model has half the tensor focusing of the first.}
+
+\subh{One measurement that separates them}
+At a null pole, use a transverse orthonormal pair of shear matrices and the normalized transverse trace $I_2/\sqrt{2}$. The three pole strengths of (9) are
+\[
+                  2g^2\,(a,\ a,\ 1-a).
+\]
+In these units, the shear and trace shares together are fixed by the static measurement. Their partition is invisible to the whole longitudinal class. A calculation of the trace channel is indispensable.
+
+\pg{14}{Can pure low-energy radiation be enough?}{ONE TEST AT ALL ARITHMETIC HEIGHTS}
+Even a sharp exclusion of scalar radiation at small momentum leaves a distinction between measurements. Allow $a$ in (9) to be a function of the commuting height variable. Take
+\[
+               a(u)=\one_{\{u\le c\}},\qquad 0<c\le1 .
+\]
+Since $M\ge\la u$, there is no trace-scalar contribution at $m<\la c$. The pole is purely tensor there. All longitudinal responses stay fixed at all masses. This is an arithmetic spectral split with longitudinal causality. Its height cutoff is an additional choice. We do not claim a local Lorentz-invariant completion at high momentum.
+
+\subh{Measure a null contact in the original source channel}
+For traceless input the fiber curvature in the units of p.~12 has strength $8\pi g^2 a(u)$ after multiplication by $\la^2$. Test a possible arithmetic measurement by applying the same $J$ and $J^*$ to this dimensionless contact. Its ratio to the pure tensor answer is
+\[
+             J^*a(u)J=c^2 I .
+\]
+If one uses normalized probes restricted to $u\le d$, with $J_d=d^{-1}\one_{\{u\le d\}}J$, the corresponding ratio is $\min(1,c^2/d^2)$. This is height selection. A low-height test alone does not remove nonzero $B$.
+
+\begin{center}\includegraphics[width=.99\linewidth]{profiles.pdf}\end{center}
+
+\boxx{\tagline{Interpretation}The ratio $c^2$ describes this particular compression. A normalized low-momentum test confined to $m<\la c$ sees unit tensor fraction. Deriving which test measures horizon area is part of the physical problem.}
+
+\pg{15}{Can the original heat area select the test?}{THE DIRAC GEOMETRY}
+In the preceding variational study the candidate area on a cell $E$ was
+\[
+    A_H(E)=\lim_{\tau\to\infty}
+                \tau\ip{\one_E,J^*e^{-\tau\la^2 H}J\one},
+        \qquad H=u^2+B\ \text{in vacuum}.
+\]
+The parameter $\tau$ has units of length squared. The vacuum measure is $\nu(E)/\la^2$. It is obtained from a smeared response, distinct from the expectation-state distance of the calibrated Dirac operator.
+
+\subh{A low-mass projection loses the fixed cells}
+A tempting replacement for the contact measurement on p.~14 is to retain only $M\le\la\delta$ in the original source. For $0<\delta\le1$, height integration gives exactly
+\[
+  \delta^{-2}J^*\one_{[0,\la\delta]}(M)J
+         =(I-B/\delta^2)_+
+         \ \xrightarrow[\delta\downarrow0]{\rm strong}\
+                        P_{\one} .
+\]
+Thus a centered fixed cylinder loses its leading signal. The same occurs for the heat filter since $\tau\la^2 J^*e^{-\tau M^2}J=(1-e^{-\tau\la^2})e^{-\tau\la^2 B}$. This limits a proposal based solely on projecting the source. A variation of the operator itself can move its kernel.
+
+\subh{The response of that kernel is still free}
+For a bounded real cylinder $j$ and small $\eps$, set $h=1-b\eps j>0$ and test $H_h=\M_{1/h} B \M_{1/h}+u^2\M_{1/h}$, where $\M$ denotes multiplication. The kernel of the first term is spanned by $h$. The earlier heat limit gives
+\[
+    \la^2\frac{\dd A_{H_h}}{\dd\nu}
+        = \frac{h\,\av h}{\av{h^2/h}} = h .
+\]
+Every $b$ has the same vacuum. This example is a prescribed geometric response, with no claim that it is a scalar Hessian. The integrable potentials of the one-action study also allow a free slope.
+
+\boxx[alert]{\warn{Unresolved identification}The static equation and its causal completion constrain the exchange in vacuum. Neither equation determines a matter-induced variation of the heat operator. An equality of area observables requires a further derivation.}
+
+\pg{16}{Can two arithmetic cells be spatially separated?}{A LIMIT ON TRANSVERSE CAUSALITY}
+Cancellation on the line still permits immediate propagation between marks. Suppose the pulse of p.~5 and a detector of the same kind can be localized in two disjoint cylinders. Give each cylinder its normalized indicator $f,h$ and place them at the same $x$. A physical transverse gap with finite signal speed would require a positive waiting time.
+
+\boxx[alert]{\warn{Theorem}The exchange of p.~6 has no such waiting time for any two fixed cylinders of positive measure. This also holds for the measured spectrum of p.~7 and every mixture in (9).}
+
+\subh{A bounded spectrum forbids a time interval of silence}
+In the open cone $t>|x|$ put $s=\sqrt{t^2-x^2}$. The line Green function is $J_0(ms)/2$ there, with $J_0$ the Bessel function. This follows by substituting the Bessel equation and matching the massless jump at the cone. Each factor $k^2-\omega^2$ in the pulse acts as $-m^2$ away from the source. Thus the kernel on the two scalar test potentials in the open cone is
+\[
+    U_{fh}(s)=\frac{g^2}{2}\int m^4 J_0(ms)\dd\Sigma_{fh}(m),
+    \qquad \Sigma_{fh}(E)=\ip{f,\Sigma(E)h}.
+\]
+It extends to an entire function of $s$ since $M$ is bounded. If it vanishes on any open interval then the Bessel series gives zero for every moment $\int m^{4+2n}\dd\Sigma_{fh}$, $n\ge0$. Polynomials in $m^2$ are dense on this compact mass interval. Hence the measure vanishes away from zero. There is no zero atom by (1). This contradicts the nonzero force in (2). Smooth probes with sufficiently small supports detect a nonzero value inside the cone. \hfill$\square$
+
+\subh{An explicit pair at one prime}
+Take $j=v_p(a_p)-v_p(b_p)$ and $f,h=(p+1)\one_{\{\pm j>0\}}$ respectively. The masses are $w_j=(p-1)p^{-|j|}/(p+1)$ and edge weights are $\alpha_p(w_j+w_{j+1})$. Thus $\ip{f,Bh}=0$ and $Bf,Bh$ overlap only at zero, both with value $-\alpha_p(p+1)^2/p$. Consequently
+\[
+ U_{fh}(0^+)=\frac{g^2\la^4}2\ip{Bf,Bh}
+         =\frac{g^2\la^4(p-1)(p+1)^3\alpha_p^2}{2p^2}.
+\]
+For $p=2$ this gives $0.272911\,g^2\la^4$. This obstruction concerns exact locality with the fixed source map. It allows an emergent limit with different local probes or an unbounded spectrum.
+
+\pg{17}{Does the short-time effect go away at large scales?}{THE RETARDED SCALING LIMIT}
+The cutoff alone could explain p.~16. We therefore measure lengths in increasingly large units, writing $N$ for the resulting value of $\la$ and taking $N\to\infty$. Divide out the overall strength $\GF=g^2/N^2$ in those units. We examine longitudinal separations $x=R>0$, away from source contact terms.
+
+\boxx{\tagline{Limit for fixed profiles}The retarded Green response underlying the conserved pulse converges in distributions to
+\[
+                     \av f\,\av h\,\frac{\delta(t-R)}{R}.
+\]
+The pulse response converges to $(\partial_t^2-\partial_R^2)^2$ applied to this expression. Distinct unit profiles still have the same first arrival time.}
+
+\subh{Calculation with a smooth detector}
+At spectral value $b$ of $B$, put $r=N\sqrt b$. Integrating the line Green function of p.~16 over height gives the normalized kernel
+\[
+   Q_N(t,R;b)=\one_{\{t>R\}}
+       \int_r^{\sqrt{r^2+N^2}} m J_0(m\sqrt{t^2-R^2})\dd m .
+\]
+For a smooth compact time test $\phi$, put $F_R(s)=\phi(\sqrt{R^2+s^2})/\sqrt{R^2+s^2}$. Substitution gives
+\[
+ \int Q_N\phi\dd t=\int_r^{\sqrt{r^2+N^2}}m\widehat F_R(m)\dd m,\qquad
+ \widehat F_R(m)=\int_0^\infty s J_0(ms)F_R(s)\dd s .
+\]
+The radial extension of $F_R$ to the plane is smooth with compact support. Its transform decreases faster than any power. The estimates hold uniformly on compact $R$ intervals away from zero. The upper endpoint can therefore be replaced by infinity with vanishing error, uniformly in $b$. Radial Fourier inversion gives $\int_0^\infty m\widehat F_R(m)\dd m=F_R(0)=\phi(R)/R$.
+
+Only $b=0$ survives for fixed profiles by dominated convergence. Its spectral projection is $P_{\one}$, giving the claimed limit. Distributional differentiation preserves convergence. The pulse includes $24\delta(t-R)/R^5$ from differentiating $1/R$, so its front survives. \hfill$\square$
+
+\tagline{Comparison}A massless Green function between points separated also by a transverse distance $d>0$ would arrive at $\sqrt{R^2+d^2}$. A positive delay in the rescaled units cannot be assigned to these fixed profiles.
+
+\pg{18}{How many prime scales can remain visible?}{THE LOW SPECTRUM OF THE MARKED JUMPS}
+Changing the profiles with $N$ can retain small positive values of $B$. We need a property of the actual rates on p.~22. Define $d_p=(p+1)\alpha_p$.
+
+\boxx{\tagline{Spectral claim}Close to zero the positive spectrum of $B$ lies in bands $d_p(1+o(1))$ as $p\to\infty$. For consecutive primes $p,q$ we have $d_q/d_p\to0$. The claim concerns the mark operator before the continuous height integral.}
+
+\subh{The numbers assigned to the primes}
+Let $L_j=\operatorname{lcm}(1,\ldots,j)$. The first term of the series gives $d_p\ge c/L_p$ for a fixed $c>0$. Write $q'$ for the next prime after $q$. The sum from $q$ through $q'-1$ is at most $(q'-q)/(qL_q)$ before normalization. Each later interval between consecutive primes has sum at most $C/L_\ell$ for its initial prime $\ell$, since consecutive primes have bounded ratio. Each new prime multiplies the running least common multiple by at least that prime. Hence
+\[
+ d_q\le C'\frac{q'-q+1}{L_q},\qquad
+              \frac{d_q}{d_p}\le C''\frac{q'-q+1}{q}\longrightarrow0 .
+\]
+Here $q'/q\to1$ follows from the prime number theorem. In particular $\sum_{\ell>p}d_\ell=o(d_p)$ over primes.
+
+\subh{The operators assigned to the primes}
+Write $B=\sum B_p$ as in (1). Distinct shifts commute, including their inverses. Each shift preserves the Jacobians of the others, which depend only on their respective valuations. Thus the $B_p$ commute. At a single $p$, identify each level $j$ with level zero by $T_p^j$. This transports the conditional Haar laws because the Jacobian is constant on each level. The only remaining coordinate in $B_p$ is the chain on p.~16, with multiplicity.
+
+Conjugating by $\sqrt{w_j}$ gives $B_p/d_p$ with diagonal $1+1/p$ off zero, $2/p$ at zero, and neighbor entries $-1/\sqrt p$. Removing the row and column at zero leaves two half-lines bounded below by $(1-1/\sqrt p)^2$. The constant mode of the chain is a zero eigenvector. The variational principle bounds every other spectral value below by that positive number and above by $(1+1/\sqrt p)^2$.
+
+In the joint spectral representation take the first prime with nonzero contribution. All later contributions sum to $o(d_p)$. Approaching zero requires this first prime to diverge. Taking closures gives the stated bands. \hfill$\square$
+
+\pg{19}{Can moving detectors recover a transverse delay?}{A RESTRICTION FROM THE ARITHMETIC RATES}
+Let the profiles $f_N,h_N$ vary with scale subject to
+$\sup_N\|f_N\|_2\|h_N\|_2<\infty$. Retain the height injection $J$ and the exchange on p.~6. This includes bounded preparations made from changing unit phases, as on p.~9.
+
+\boxx[alert]{\warn{Theorem}Every sequence $N\to\infty$ has a subsequence on which the normalized static Green response takes the limiting form
+\[
+                   \frac{c_0+c_1e^{-\mu R}}{R},\qquad \mu>0 .
+\]
+If it is nonzero, the conserved pulse has support reaching $t=R$. No such limit has a strictly positive transverse travel time in the rescaled units.}
+
+\subh{Only one finite positive threshold can survive}
+On the compactified half-line take a weak limit of the measures
+\[
+       \eta_N(E)=\ip{f_N,\one_E(N\sqrt B)h_N}.
+\]
+Their total variations are uniformly bounded by the norm product. Page 18 implies that on any compact positive interval at most one band can meet the interval for large $N$, and its width there tends to zero. Thus the limit is supported on $\{0,\mu,\infty\}$ with at most one finite positive point. Denote the weights at zero and $\mu$ by $c_0,c_1$, allowing either to vanish. Formula (2) gives the static limit directly. The upper exponential is bounded by $e^{-NR}$.
+
+\subh{The arrival time follows from the same two weights}
+The detector integral on p.~17 with upper endpoint infinity is a continuous function of $r\in[0,\infty]$, zero at infinity. Subtract the missing interval $[0,\mu]$ from the complete integral. The resulting Green response is
+\[
+ (c_0+c_1)\frac{\delta(t-R)}{R}
+  -c_1\one_{\{t>R\}}\int_0^\mu m J_0(m\sqrt{t^2-R^2})\dd m .
+\]
+If $c_1\ne0$, applying $(\partial_t^2-\partial_R^2)^2$ in the open cone gives a right limit $-c_1\mu^6/6$ at the front. If $c_1=0$ and $c_0\ne0$, the front itself survives by p.~17. This proves the claim. \hfill$\square$
+
+\tagline{Limit of this obstruction}Normalized indicators of shrinking cells can have divergent norms. Height-dependent local sources, different transport rates and other dynamical kernels also fall outside this theorem.
+
+\pg{20}{A choice that restores both distance and delay}{AN EXPLICIT HEIGHT-DEPENDENT SOURCE}
+One can recover a flat transverse plane by changing how a local source enters the arithmetic space. The same change fixes the two kernels. It leaves their polarization ambiguity intact.
+
+\subh{Use height in the translation phase}
+Take a mark angle $\theta_j$ from p.~9 and $e(\theta)=(\cos\theta,\sin\theta)$. For a transverse point $y\in\R^2$ prescribe the unit vector
+\[
+             F_{y,N,j}(u,z)=\exp\!\big(\ii N u\,y\cdot e(\theta_j(z))\big).
+\]
+These are Fourier amplitudes. Opposite directions give conjugate amplitudes for a real source. The original unit source is $y=0$. For another point $y'$ put $d=|y-y'|$ and $D=\sqrt{R^2+d^2}$.
+
+First let $j\to\infty$ at fixed $N$. By p.~9 the mark operator acts as zero on these limiting angular functions tensored with the constant mark. Indeed trigonometric approximation at fixed $N,y$ reduces this to the commutator estimate with $f=\one$. The static integrand is dominated at $u=0$ by a constant times $1/u$ against $2u\dd u$. Smooth time tests are bounded there. The angular average of the relative phase gives $J_0(md)$ with $m=Nu$.
+
+\subh{Two consequences of the same phase}
+Divide by $\GF$ as on p.~17. The static Green response converges as
+\[
+         \int_0^N e^{-mR}J_0(md)\dd m\longrightarrow
+                     \frac1{\sqrt{R^2+d^2}} .
+\]
+This follows by averaging $(R-\ii d\cos\theta)^{-1}$ over the angle. For the retarded response tested by $\phi$, radial inversion now gives
+\[
+         \int_0^N m J_0(md)\widehat F_R(m)\dd m
+                   \longrightarrow F_R(d)=\frac{\phi(D)}{D}.
+\]
+Thus the limiting signal is $\delta(t-D)/D$. Applying the pulse derivatives preserves its front. For $R=d=1$ the arrival moves from $1$ to $\sqrt2$ and the static strength from $1$ to $1/\sqrt2$.
+
+\boxx{\tagline{What is selected?}Requiring this static law at all $R>0$ would fix the averaged phase $J_0(md)$ almost everywhere by Laplace uniqueness. That law would already specify the transverse distance. ATG has yet to supply the two translations, the choice of $y$ and this coupling to height.}
+
+\pg{21}{An experiment that could settle the question}{WHAT WOULD CHANGE THE CONCLUSION}
+\subh{Resolve the trace alongside the two shears}
+Construct three screen variations in the same matter representation,
+\[
+  E_+=\frac{\operatorname{diag}(1,-1)}{\sqrt2},\qquad
+  E_\times=\frac1{\sqrt2}\begin{pmatrix}0&1\\1&0\end{pmatrix},
+       \qquad E_0=\frac{I_2}{\sqrt2}.
+\]
+Derive the retarded response to compact conserved sources, including those with both transverse indices. Before any angular averaging extract the residue matrix on this basis. With the source normalization of (2), the required leading residue in arithmetic units is
+\[
+             \mathscr R=2g^2\operatorname{diag}(1,1,0).
+\]
+Test the zero trace eigenvalue and check for other radiative channels.
+
+\tagline{One discriminating measurement}At the pole take one unit stress along each of two orthogonal screen axes. Their mixed residue in (9) is $g^2(1-2a)$ since their contraction vanishes and both traces are one. It is $-g^2$ for pure tensor exchange and $+g^2$ for pure scalar exchange. Each same-axis residue is $g^2$. The compact conserved probes of p.~11 realize these polarizations at the chosen momentum.
+
+\subh{Use the same source for an area comparison}
+Let the measured null flux per mark be $\eps\mathcal T(v,z)$ and $j_a$ as on p.~4. From the same variation of matter that determines the response matrix, calculate the change of the transverse operator. A cell-by-cell test of the physical identification is
+\[
+ \boxed{\left.-\la^2\frac{d}{d\eps}A_{H(\eps)}(E)\right|_{\eps=0}
+          =8\pi g^2\int_E j_a\,\dd\nu .}
+\]
+Measure $g^2$ beforehand in (2). Deriving $H(\eps)$ from the displayed equality would make the test circular.
+
+\boxx{\tagline{Conclusion}A constraint and a radiative field can be separated consistently at linear order. In the pure tensor model, causal cancellation fixes their relative normalization. The existing arithmetic data do not require the pure tensor model, the conserved source map, or equality of the two area measurements.}
+
+\tagline{Limits}The argument concerns exchange on a fixed background. It supplies neither the nonlinear gravitational constraint algebra nor a black-hole horizon. Even a successful linearized comparison would still leave thermodynamic state counting and the Schwarzschild and Kerr tests to be established.
+
+\pg{22}{Sources and finite checks}{RESEARCH RECORD}
+The baseline is Adelic\_ATG revision \texttt{abe3933}. The companion studies are in \texttt{Black\_Hole\_Information}. The original Foundations links below use the earlier revision \texttt{8a1a38a}, with the same underlying arithmetic files.
+
+\subh{Where each input comes from}
+\tagline{Kinematics}\Fnd{diagonal}{6}, pp.~9--13, gives the calibrated Dirac operator. \Fnd{emergence}{38}, pp.~5--17, constructs the selected continuous sector. \Fnd{marking}{40}, pp.~3 and 11, supplies marked steps and rates. Those used in (1) are
+\[
+ \alpha_p=\frac{\sum_{n\ge p}\log(1+1/n)/\operatorname{lcm}(1,\ldots,n)}
+                  {\sum_{n\ge1}\log(1+1/n)/\operatorname{lcm}(1,\ldots,n)}.
+\]
+
+For the gap estimate on p.~18 we use the classical prime number theorem $\pi(x)\sim x/\log x$. The transform on p.~17 is ordinary Fourier inversion on radial Schwartz functions in two dimensions.
+
+\tagline{Prior proofs}\emph{Does modular energy change the area?}, pp.~2--5 and 9, fixes the null energy conventions. \emph{Can the calibrated Dirac operator give a universal force?}, pp.~4--8 and 11--13, proves the constant kernel, counting law and heat formula used here. \emph{Does one arithmetic action fix the gravitational coupling?}, pp.~5--13, gives the old sheet prescription and the Hessian test. \emph{Can arithmetic stress generate a massless spin-two response?}, pp.~6--15, gives the direct scalar obstruction, prime angles and tensor benchmark.
+
+\tagline{Physical background}For the separation of constraints and radiative data see \source{gr-qc/0501041}{Flanagan and Hughes}, Eqs.~(2.62)--(2.65). \source{1902.03294}{Chu and Liu}, Sec.~IV, analyze the cancellation of acausal contributions to the tidal field in Minkowski spacetime. For the null focusing comparison see \source{gr-qc/9504004}{Jacobson}, Eqs.~(4)--(6), with final stationarity here. For black-hole normalization see \source{gr-qc/9912119}{Wald}, Eqs.~(5), (9)--(10). The exchange and uniqueness arguments on pp.~5--13 are given explicitly.
+
+\subh{Reproduction}
+Run \texttt{python3 -B check\_constraints.py} with NumPy and SciPy. Add \texttt{-{}-plot} with ReportLab to regenerate the figures. The source package includes the tables, vector figures and LaTeX manuscript. The checks test finite examples of the identities, including the tensor contractions, prime spectral bands, the retarded limit and the short-time signal. The continuum arguments are analytic. No measured value of Newton's constant is used.
+
+\end{document}

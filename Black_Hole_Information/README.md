@@ -14,8 +14,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [Can the calibrated Dirac operator give a universal force?](dirac-mixing/dirac-mixing.pdf) | Marked prime mixing with a chosen radial mass law gives a common leading potential for fixed unit profiles. | [Guide](dirac-mixing/README.md) |
 | [Does one arithmetic action fix the gravitational coupling?](one-action/one-action.pdf) | The proposed local area test becomes a cubic identity in a scalar model. Its slope is free even with the vacuum force fixed. | [Guide](one-action/README.md) |
 | [Can arithmetic stress generate a massless spin-two response?](spin-two/spin-two.pdf) | The uniform cubic identity obstructs interpreting the force-carrying scalar modes as freely translating massless modes. A pure tensor pole would give the required normalization under additional physical identifications. | [Guide](spin-two/README.md) |
+| [Can arithmetic constraints fix the graviton coupling?](constraints/constraints.pdf) | A static constraint can coexist with independent radiation. Longitudinal causality fixes the strength of a pure spin-two pole. Bounded profiles using the original height-independent source have no extra transverse travel time in a nonzero scaling limit. A chosen translation phase restores it. | [Guide](constraints/README.md) |
 
-**Next test** · Construct two shear responses and a trace response, check the total stress conservation law, and derive the static constraint and the radiative pole from the same variables. The [pole calculation](spin-two/pole.csv) gives a benchmark for distinguishing the two shear modes from an additional scalar.
+**Next test** · Derive the transverse translations and stress variations from the arithmetic matter representation. Two unit stresses along orthogonal transverse axes give a [mixed pole residue](constraints/polarizations.csv) of $-g^2$ for pure tensor exchange and $+g^2$ for pure scalar exchange. Check the area response to the same matter perturbation using the independently measured static coupling.
 
 ## Reconstruction and information
 

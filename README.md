@@ -16,9 +16,9 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the six gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/spin-two/spin-two.pdf) · [Reproduce the stress and spin tests](Black_Hole_Information/spin-two/README.md)
+[Read the seven gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/constraints/constraints.pdf) · [Reproduce the constraint and radiation tests](Black_Hole_Information/constraints/README.md)
 
-The selected modular limit supplies an integrated null energy. In the scalar comparison model the measured static force persists, but its directly massless component cannot supply the leading coefficient if both cubic matching and transverse translation symmetry hold at low energy. Whether arithmetic constraints can give a static response with separate spin-two radiation remains open.
+The marked-prime model admits a static constraint with a $1/R$ potential. If only the two spin-two polarizations radiate, causal propagation along the line fixes their strength relative to the static force. The current probes also admit scalar exchange. A chosen height-dependent phase recovers the transverse distance law and travel time in a scaling limit. Deriving that phase and identifying physical area remain open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
