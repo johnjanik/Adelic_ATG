@@ -383,4 +383,94 @@ Even complete agreement with an idle comparison on the rejected matrices provide
 
 \boxx[alert]{\warn{Fixed geometry}Replication scales the size of the laboratory. For the fixed four-position clock the single nine-label transfer already settles the proposed strict inequality. A finite alphabet limits possible dimensions without supplying a rule to use the least expensive admissible dynamics.}
 
+\pg{17}{When does a strict price select sharing?}{FIX THE ENTIRE REVERSAL BEFORE MINIMIZING}
+There is a positive theorem for a specified experiment. Keep the same endpoints and force reversal on a selected path. Allow the two middle balancing vectors to vary within their full one-excitation space,
+\[
+ \ket{c_1}=\ket{01}\ket{u},\quad \ket{c_2}=\ket{10}\ket{v},\qquad
+ u,v\in\operatorname{span}\{\ket{01},\ket{10}\}.
+\]
+Use real rational unit vectors. The reference weight on this space is scalar. The original pulsed balancing matrix there is scalar, with eigenvalue equal to the product of the two level masses on p.~7. Hence changing these vectors preserves the activation, even though it can change the selected working coherence. At equal priors the two pure balancing states have trace distance $\sqrt{1-|\langle u|v\rangle|^2}$.
+
+Use a single scalar remainder per site. Its availability mask $m$ has bit one exactly at a remainder. Permit a central sign $Z(m)\in\{\pm1\}$ with $Z(0000)=1$, acting on the whole clock. With $D_j=D$ for the endpoints and $S$ for the middle consider
+\[
+   V_Z=(Z-\Pi)\otimes I+\sum_{j=0}^3 \ket{c_{3-j}}\bra{c_j}\otimes D_j .
+                                                                    \tag{5}
+\]
+Thus every rejected binary input is fixed and every other rejected block has a scalar sign. This preserves all rejected observables of the stated algebra.
+
+\boxx{\tagline{Reversal theorem}The price in (5) is strictly below $\log_2 9$ if and only if $u,v$ lie on the same binary basis ray and $Z$ is a product of one-site signs. Then the price is three bits.}
+
+\subh{Consequences}
+For $Z=I$, even two \emph{identical} superposed balancing vectors exceed the threshold. Merely forbidding information in the balancing pair is weaker than this price test. Conversely, the theorem cannot select the experiment itself. The cheaper clock on p.~6 does not reverse the middle words. The theorem pertains to the displayed representative, including the relative phase of success and binary rejection.
+
+\pg{18}{Resolve the basis cases and all central signs}{PROOF OF THE REVERSAL THEOREM, PART ONE}
+Distinct basis rays give $T$ up to exchanging balancing sites. The five diagonal and four moving directions on p.~9 give the lower bound even with signs. For a common ray exchange sites if necessary so that it is $01$. Signs of the vectors only affect shift coefficients.
+
+At either mixed cut $W_1B_i$ against $W_2B_{3-i}$ and matter, let $Z_i$ be the four by four sign matrix on the corresponding two pairs of mask bits. The binary diagonal tables of the subtracted projector, in order $00,01,10,11$, are
+\[
+ A_1=\begin{pmatrix}
+ 0&0&0&1\\0&1&0&0\\0&1&1&0\\0&0&0&0
+ \end{pmatrix},\qquad
+ A_2=\begin{pmatrix}
+ 0&0&0&0\\0&1&1&0\\0&0&1&0\\1&0&0&0
+ \end{pmatrix}.
+\]
+Each has rank three with a missing row and column. Every mask vector is constant on the four binary entries. Its span intersects the active row and column spaces trivially on the respective sides, since those spaces also vanish away from the binary entries. Thus the ranks of $Z_i$ and $A_i$ add. The four shifts are different off-diagonal units on each side, adding four more. The cut ranks equal
+\[
+                              7+\rank Z_i .                          \tag{6}
+\]
+For a strict price both sign matrices must have rank one. Rank one at the first cut factors $Z$ as a function of $(m_1,m_3)$ times one of $(m_2,m_4)$. Normalize the factors at zero. Setting the second pair to zero in the other factorization splits the first pair into singletons. The same argument splits the second pair. Exactly $2^4=16$ of the $2^{15}$ normalized signs work.
+
+\boxx{\tagline{Upper bound}A product sign multiplies the idle reversal by local invertible maps. The eight-label interpolation on p.~20 therefore suffices. Enumeration in \texttt{signs.csv} checks the count and records both ranks for all normalized signs, grouped by their values.}
+
+\pg{19}{A superposition makes the cut larger}{PROOF OF THE REVERSAL THEOREM, PART TWO}
+At least one middle vector now has two nonzero components. Swap balancing sites if needed so $X=|u_{01}|^2>0$ and $Y=|v_{01}|^2<1$. Across $W_1B_1$ versus the rest the binary diagonal subtraction is
+\[
+ A=\begin{pmatrix}0&0&0&X\\0&1&1-X&0\\0&Y&1&0\\1-Y&0&0&0\end{pmatrix}.
+\]
+Let $e$ be the four-vector of ones. The diagonal block is $ee^t-A$. Direct inversion of $A$ gives
+\[
+ k=e^t A^{-1}e=\frac1X+\frac1{1-Y}+
+           \frac{1+X-Y}{1-(1-X)Y}>1 .
+\]
+Thus $ee^t-A$ is invertible and $e^t(ee^t-A)^{-1}e=k/(k-1)>1$. Append one remainder row and column. The two strips are constant signs, so vanishing of the Schur complement would require a corner entry of modulus greater than one. The diagonal rank is at least five.
+
+\subh{Other independent rows}
+With working letters unchanged, each superposed vector contributes two more directions from opposite balancing flips in its projector. They have distinct rows and columns, separate from the position diagonal. With both working letters changing, write $d_u,d_v$ for the numbers of components. Each direction of the middle transfer gives $d_ud_v$ independent units on both sides, indexed by the balancing input and output. Opposite directions use disjoint working changes.
+
+For two superpositions project the matter coordinate onto $S$ while killing $D$. This keeps all eight middle entries. For just one superposition each endpoint gives an extra row. In the forward direction $B_1$ changes from one to zero, absent from the middle because $u$ is purely $01$ or $v$ purely $10$. The reverse is identical with directions reversed. Their columns are independent by the independent $D,S$ coordinates. Indeed $D$ has probe transitions and $S$ has none.
+
+Hence the lower bases are $5+2+6=13$ and $5+4+8=17$. The proof uses no assumption on the signs beyond the mask condition.
+
+\pg{20}{Upper bounds with rational arithmetic}{PROOF OF THE REVERSAL THEOREM, PART THREE}
+Put $Z=I$. Expanding (5) gives at most $5+(d_u+d_v)^2$ products. There is one identity, two endpoint subtractions, two endpoint moves and all pairs of middle components. A diagonal group of three projections on neighbors of one binary word can be reduced from three to two at the level of rates.
+
+For a center $b$ and three varying sites, take a product $B(t)$ of the level projections $[b_i]$, replacing each varying factor by $[b_i]+t a_i[1-b_i]$. The linear coefficient is the weighted sum of neighboring projections, with the desired weights $a_i$. Use the following disjoint groups where available.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Center & Three neighbors\\
+\midrule
+$u,v$ both contain $01$ & 0001 & 0011,\ 0101,\ 1001\\
+$u,v$ both contain $10$ & 1110 & 1100,\ 0110,\ 1010\\
+\bottomrule
+\end{tabular}
+\end{center}
+Replace each group by $(B(t)-B(0))/t$. This has degree at most two, the correct constant term and a two-product expression at every nonzero rational $t$. Use the same interpolation variable in both groups. For $k$ copies interpolate the constant coefficient using $2k+1$ positive integer arguments. With $r$ products per evaluation this gives $(2k+1)r^k$ products. Fix the block size for the desired slack, then repeat with the linear height control on p.~5.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Idle reversal & Initial count & Groups & $2^{\amp}$\\
+\midrule
+Same basis ray &9&1&8\\
+Distinct basis rays &9&0&9\\
+One superposition &14&1&13\\
+Two superpositions &21&2&$[17,19]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes the strict-threshold theorem. The exact rate with two superpositions remains open here. All interpolating tensors serve solely as comparison maps. They need not be unitary at the sampled arguments.
+
 \end{document}
