@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can an excitation carry its own start record?},
+pdfsubject={Arithmetic reach, continuous emission and the cost of detecting an earlier start},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MOVING SOURCE\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can an excitation carry its own start record?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{085fb55}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/085fb55c96d121e091914e616017d2d2ef908ba2/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pointer}[1]{\bhi{pointer-algebra}{pointer study}, p.~#1}
+\newcommand{\pin}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\av}{\operatorname{Re}}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\signs}[1]{\bhi{sign-correlation}{sign study}, p.~#1}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Dt}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SD}{\mathsf D}
+\newcommand{\mtx}{\mathsf M}
+\newcommand{\auto}[1]{\bhi{autonomous-clock}{autonomous clock study}, p.~#1}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\br}{\mathsf b}
+\newcommand{\enc}{\mathcal E}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\ph}{\varphi}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\data}{\mathsf a}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
+\newcommand{\cycle}[1]{\bhi{autonomous-cycle}{autonomous cycle}, p.~#1}
+\newcommand{\contact}[1]{\bhi{continuous}{continuous interaction}, p.~#1}
+\newcommand{\sectors}[1]{\bhi{sectors}{sector study}, p.~#1}
+\newcommand{\field}{\mathcal F}
+\newcommand{\act}{\mathcal A_{\rm act}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\GL}{G_{\rm loc}}
+\newcommand{\vv}{\upsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\color{ink}
+
+
+\pg{01}{Can an excitation carry its own start record?}{A LAUNCH TEST FOR THE ORIGINAL MATTER INTERACTION}
+\boxx{\tagline{A conditional yes for motion}Place the original interaction on the right-moving current line and leave it on. An earlier start produces a signal distinguishable from a later start at every distance. The contact needs no separate memory bit or switch during flight. The initialization still comes from preparing the free vacuum for a different dynamics.}
+
+\noindent\includegraphics[width=\linewidth]{passage.pdf}
+
+\subh{What can actually be read}
+The two trials use identical interactions. One has run for a time $d$ when the other begins. A bounded receiver beyond the contact has different probabilities in the two trials. Translate that receiver along the current. Its contrast stays exactly constant. The signal can be very weak. In the example with unit coupling and $d=2$, even the best single decision with equal priors succeeds with probability below $0.500715$.
+
+\subh{What arithmetic supplies by itself}
+The marked arrows can carry a label identifying a starting pair. We find an invariant that limits how far the label can go. The weight of components allowing a reduced rational move of height at least $H$ is $H^{-2+o(1)}$. A nonvanishing success rate at growing height requires increasing preparation resources.
+
+\boxx[alert]{\warn{Verdict}The original arithmetic data do not force a propagating medium, a timed start or a perfectly reliable initialization flag. They admit the conditional mechanism above. The test detects a difference between two starting times. It does not reconstruct a continuously valued clock reading or launch the full four-port protocol.}
+
+\pg{02}{What counts as a record of initialization?}{THE QUESTION LEFT BY THE AUTONOMOUS CYCLE}
+The \cycle{27} used a prepared travelling excitation to control the source, a $21/20$ flip, a free wait and the inverse. Here we remove the programmed chain and ask whether the matter interaction can itself produce a readable outgoing signal.
+
+\subh{A test that counts every trial}
+Let $\Psi_t=U(t)\Omega$ for one fixed evolution and reference vector. At a common comparison time, the early trial is $\Psi_d$ and the late trial is $\Omega$. After another time $t$ measure the same translated effect $0\le E_t\le I$ in both. Write
+\[
+    p_{\rm early}(t)=\langle\Psi_{d+t},E_t\Psi_{d+t}\rangle,\qquad
+    p_{\rm late}(t)=\langle\Psi_t,E_t\Psi_t\rangle .
+\]
+We require $p_{\rm early}(t)-p_{\rm late}(t)\ge\delta>0$ at arbitrarily large separations, with a fixed receiver width and a fixed preparation. Interchange the two outcome labels if needed. This implies a nonvanishing true detection probability. A positive vacuum background alone cannot pass. The equal-prior success probability of this decision is $(1+\delta)/2$ when the difference equals $\delta$.
+
+\subh{Three distinct costs}
+On the arithmetic records we measure preparation by relative entropy, domination by a multiple of the reference and pulse strength. In the current model we bound translation energy and the relative entropy on a half-line containing the emitted record. Finite cost in either model is a separate question from a bound on the ATG height of an implementation by finite local tensor maps.
+
+\boxx{\tagline{Reading map}Pages 3--8 treat the original arithmetic records. Pages 9--13 prove that a stationary contact can emit a readable start signal in a chosen transport model. Pages 14--18 bound its energy, entropy and reliability. Pages 19--21 test the choice of transport, the receiver and the remaining physical assumption.}
+
+\pg{03}{The interaction before assigning a space}{THE ORIGINAL THREE-ARM ARITHMETIC RECORD}
+On the \window, pp.~4--5, a position $(x,y)$ obeys
+\[
+ 0<x\le1,\qquad y\in L_{\lfloor1/x\rfloor}\zh,\qquad
+ L_j=\operatorname{lcm}(1,\ldots,j).
+\]
+The trace $\tau$ and arithmetic state $\psi$ integrate the identity coefficient against $\dd x\,\dd y/V$ and $\dd x\,\dd y/(Zx)$, with probability Haar measure $\dd y$. The triple has state $\rho=\psi\otimes\tau\otimes\psi$ and density $h\propto1/(x_1x_3)$. For compressed rational multiplication $w_r$ put
+\[
+ \begin{aligned}
+    J_r&=w_r\otimes w_r\otimes w_{1/r^2},\qquad hJ_r=rJ_rh,\\
+    h_r&=\tau(w_r^*w_r),\qquad \lambda_r=h_r^2 h_{r^2},\\
+    G&=\sum_{r\in\mathbb Q,\ r>1}\lambda_r
+         (e^{\ii\eps\ell\log r}J_r+e^{-\ii\eps\ell\log r}J_r^*).
+ \end{aligned}
+\]
+Here $\ell=\log(x_1/x_2)$ is conserved and $\eps=\pm1$ is shared. The prepared density is $h_s=e^{\ii sG}he^{-\ii sG}$ as in the \gen{2}. Its modular time $t$ and the strength $s$ are different parameters.
+
+\subh{What the phase changes}
+Conjugating the undressed sum by $e^{\ii\eps\ell\log h}$ gives $G$. The conjugation preserves $\rho$ and all physical position projections. The contact below uses the full dressed sum. In the velocity representation one can use the real undressed representative with the same cyclic spectral weights.
+
+\boxx[alert]{\warn{No transport between independent copies}The product pulse and product modular flows factorize across triples. A local trace-preserving preparation on one triple leaves the reduced state of all others unchanged, even with initial correlations. Their subsequent independent evolutions cannot signal which preparation occurred. This says nothing against transfer among the three arms of one triple.}
+
+\pg{04}{What one resonant pair remembers}{THE CALIBRATED FLAG WITHOUT A TRAVELLING CONTROLLER}
+Take $q=21/20$, $\nu=\log q$ and the isolated lower event of the \localref{6}. Its reference mass is $p_0\simeq4.58731548\,10^{-7}$. The upper mass is $q p_0$. Matched addresses absorb the pulse phase, so on this pair
+\[
+ \rho_{\rm pair}=\frac{\diag(1,q)}{1+q},\qquad
+ G=\lambda_q X,\qquad X=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \quad \lambda_q\simeq4.94841\,10^{-6}.
+\]
+Let $u=s\lambda_q$. On a supplied lower input the raw pulse transfers upward with probability $\sin^2u$. Under the modular evolution of the pulsed state the probability instead is
+\[
+ \left|\bra1 e^{\ii uX}\diag(1,e^{\ii\nu t})e^{-\ii uX}\ket0\right|^2
+                  =\sin^2(2u)\sin^2(\nu t/2).
+\]
+For the reachable calibration $x=1/81$ of the \loadref{20}, take the solution with $6<s<3290$. Even allowing arbitrary modular time, the latter probability is below $0.001061$. The result is conditional on an initially lower flag. The state generating its own modular motion would be stationary.
+
+\subh{Can the pair certify that the pulse occurred?}
+Compare the equilibrium pair with its pulsed version, prior to the modular wait. Diagonalizing their traceless difference gives trace distance
+\[
+       \tfrac12\|e^{\ii uX}\rho_{\rm pair}e^{-\ii uX}
+                         -\rho_{\rm pair}\|_1
+          =\frac{q-1}{q+1}|\sin u|=\frac{|\sin u|}{41}.
+\]
+This is below $0.000398$ in the same strength range. At any strength a definite upper outcome is also possible without applying a pulse.
+
+\boxx{\tagline{Two different questions}A known swap lets the final level identify the initial level. With no record of whether the swap was applied, an observed upper level has another explanation. No effect confined to the pair can conclusively certify a launch against its faithful reference.}
+
+\pg{05}{An invariant that limits the whole orbit}{RATIONAL HEIGHT IS DISTINCT FROM SPATIAL DISTANCE}
+At any arithmetic position define the integers
+\[
+ A=\max\{n:n^2\mid y_3\},\qquad B=\gcd(y_1,y_2).
+\]
+They are finite almost surely. Under unrestricted probability Haar measure either integer has law $1/(\zeta(2)n^2)$ by exclusion of additional prime squares or common primes. The two are independent there. Absolute continuity passes finiteness to the window.
+
+For a permitted reduced move $r=a/b$, necessarily $a\mid A$, $b\mid B$. The valuation of $B$ at each prime increases by that of $r$, while the valuation of $A$ decreases by exactly the same amount. The change in the third arm is twice that valuation with opposite sign. Consequently
+\[
+     A'=A/r,\qquad B'=Br,\qquad
+     M_0=AB,\qquad J=x_1^2x_3
+\]
+give two conserved quantities $M_0,J$. Every orbit has at most the number of divisors of $M_0$ sites, since $B'$ determines the move. The same restrictions hold between any two endpoints after arbitrarily many intermediate steps.
+
+\subh{Uniform height bound}
+Set $\mathfrak h(r)=\max(a,b)$. At every site $\sqrt J\le x_1\le1$. For two sites the ratio of their first real coordinates is $r$, giving
+\[
+         \mathfrak h(r)^2=ab\,\max(r,1/r)
+                        \le \frac{AB}{\sqrt J}=Y.
+\]
+The right side is constant on the entire orbit. Thus the event $C_H$ that \emph{some} two sites in the orbit have ratio of height at least $H$ is central in the position and joint-arrow algebra and satisfies $C_H\subset\{Y\ge H^2\}$.
+
+\boxx[alert]{\warn{Why use an orbit test?}It applies even to coherent inputs, long waits and a change of basis within each component. A protocol claiming arrival across a height $H$ must include evidence of such a displacement. A large pre-existing position label by itself is insufficient.}
+
+\pg{06}{The preparation price of arithmetic range}{AN UPPER BOUND INDEPENDENT OF PULSE DURATION}
+For $0<\beta<1$ the moment $\mathbb E_\rho Y^\beta$ is finite. To see it use unrestricted real Lebesgue and finite Haar probability measure on the three arms. Relative to it the integrand is
+\[
+ \frac1{VZ^2}(AB)^\beta\,
+  \frac{\ind_{\rm window}}{x_1^{1+\beta}x_3^{1+\beta/2}}.
+\]
+Choose $p>1$ with $p\beta<1$. The first variable factor belongs to $L^p$ by the two integer laws on p.~5. The other factor belongs to every finite $L^{p'}$. On shell $1/(j+1)<x\le1/j$ the inverse powers grow polynomially while the finite Haar volume is $1/L_j\le 2^{1-j}$. Apply H\"older's inequality. Markov's inequality now gives
+\[
+       m_H=\rho(C_H)\le \mathbb E_\rho Y^\beta\,H^{-2\beta}.
+\]
+The same $m_H$ applies to every pulsed state $\rho_s$ because $C_H$ commutes with $G$. Pages 7--8 give the matching exponent.
+
+\subh{A test that pays for all branches}
+Let $z$ be the unconditional probability of a genuine transfer of height at least $H$. Its success effect is supported on $C_H$. For input $\eta$ one therefore has $z\le\eta(C_H)$. Measuring just this central event and using binary relative entropy gives, with $h_2$ the entropy in nats,
+\[
+ \rel{\eta}{\rho}\ \ge\ \eta(C_H)\log(1/m_H)-h_2(\eta(C_H))
+      \ \ge\ z\log(1/m_H)-\log 2.
+\]
+If $\eta\le K\rho$, then $z\le K m_H$. Both bounds hold with $\rho_s$ in place of $\rho$. The entropy bound allows coherent auxiliaries by restriction to the source marginal.
+
+\boxx{\tagline{Consequence}At bounded preparation entropy the success probability vanishes at least as fast as $O(1/\log H)$. For independent reference supplies the probability that any one of $n$ triples qualifies is $1-(1-m_H)^n$. This counts availability when each triple retains its own charges.}
+
+\pg{07}{Sharpness from two large primes}{THE SAME INTERACTION CAN MOVE AN ADDRESS LABEL}
+For large $H$, choose primes in disjoint bands
+\[
+          H\le b\le1.005H,\qquad 1.05H\le a\le1.055H.
+\]
+Take $A=a$, $B=b$ and all three initial real coordinates in $(0.75,0.76)$. Then the only ratios available are $1$ and $r=a/b$. The divisors on p.~5 permit also $a$ or $1/b$ in isolation, but neither satisfies the real bounds. Both endpoints of the allowed move have all real coordinates above $1/2$. The first real coordinate ends above $0.76$, separating the arrival event from the initial one.
+
+At arrival $A'=b$, $B'=a$. The invariant product identifies both primes since their bands are distinct. The final orientation identifies the lower starting address by the inverse arrow when the input was supplied on the lower event. This retains an existing label without copying any unknown quantum state.
+
+\subh{Compute the original weight}
+For one pair the reference weight of this lower event is
+\[
+       m_{a,b}=\frac{0.01\log^2(76/75)}
+                     {VZ^2\,\zeta(2)^2\,a^2 b^2}.
+\]
+The finite Haar factors are independent in this top shell. All these events are disjoint. The prime number theorem for fixed relative intervals gives order $H/\log H$ choices in each band. Summing proves
+\[
+    m_H\ \ge\ \sum_{a,b}m_{a,b}\ \asymp\
+           H^{-2}(\log H)^{-2},\qquad
+    \lim_{H\to\infty}\frac{-\log m_H}{\log H}=2
+\]
+by p.~6. The order estimate refers to the constructed subset, not an exact logarithmic correction for the full event.
+
+\boxx{\tagline{Cost of the subset}Conditioning the reference on these lower positions costs $2\log H+2\log\log H+O(1)$ nats. The event commutes with the reference density. The remaining test is whether one pulse strength works across the entire band without identifying the two primes in advance.}
+
+\pg{08}{One setting across the entire band}{LARGE TRANSFER AT A LARGE RESOURCE COST}
+Write $F(r)=1-(1-1/r)/V$, $g(r)=F(r)^2F(r^2)$. For $j=1,2$ and shell index below $b$, the prime $b$ is coprime to the shell modulus. Requiring $b^j\mid y$ costs a factor $b^{-j}$. After multiplication by $r^j$ the new shell modulus divides the old one. The real cutoff removes only the top interval $x>1/r^j$. Therefore
+\[
+  |b^j h_{r^j}-F(r^j)|\le b^2\frac{4}{Vb\,2^b}<10^{-55}
+       \qquad (b\ge256).
+\]
+Set $s_H=\pi H^4/(4g(q))$ and use free modular time $t=\pi/\log q$ for the density prepared at this strength. The transfer from an independently supplied lower level is
+\[
+   \sin^2\!\left(\frac\pi2\frac{H^4\lambda_r}{g(q)}\right)
+   \sin^2\!\left(\frac\pi2\frac{\log r}{\log q}\right)>0.9677 .
+\]
+The two ratios lie in $(0.9481,1.0354)$ and $(0.8977,1.0974)$ respectively. Use $\cos^2 z\ge1-z^2$ and the exact enclosures in \texttt{bands.py}.
+
+\noindent\includegraphics[width=\linewidth]{pairs.pdf}
+
+{\small\color{grey}Logarithmic axes. Each sample uses all eligible prime pairs. At $H=10^4$ their total lower mass is about $1.65\,10^{-21}$.}
+
+\boxx[alert]{\warn{Scope}The pulse strength grows as $H^4$. At a fixed strength the same pairs have transfer at most $O(H^{-8})$ uniformly in the wait. They move by a ratio near $1.05$, even as their rational height diverges. Neither the lower input nor a spatial flight follows from this example.}
+
+\end{document}
