@@ -237,4 +237,101 @@ With $K=e^{-aH}$ the $i,j$ block of $h_a$ is
 \]
 Every diagonal block is a scalar times $\rho$. Forgetting the entire timing register restores exactly $\rho$ for all $a,\chi,b$. Thus a region without the timing register can have trivial relative motion even when the larger region has nontrivial motion.
 
+\pg{05}{What should agree on the intersection?}{THREE DIFFERENT TESTS}
+Take unital algebras $\cA,\cB$ in one experiment and write $\cO=\cA\cap\cB$. Restrict the same pair of faithful states to each. For a region $M$ let
+\[
+ u_M(t)=h_{a,M}^{\ii t}h_{0,M}^{-\ii t},\qquad
+ \alpha_t^M=\Ad(u_M(t)).
+\]
+The densities are taken with respect to a common trace within $M$. In a matrix subalgebra they can be obtained using the trace preserving projection onto that algebra, with a consistent normalization. Scalar factors cancel in the adjoint action.
+
+\subh{First restrict both states}
+The two restrictions to $\cO$ are identical by transitivity. Computing a new modular motion from those two densities gives the same answer by either route, for \emph{every} choice of the dynamics. This observation imposes no phase constraint.
+
+\subh{First compute each regional motion}
+We will test the stronger condition
+\[
+       \alpha_t^\cA(Y)=\alpha_t^\cB(Y)\quad
+               (Y\in\cO,\ t\in\R).                                    \tag{6}
+\]
+The comparison is in the joint algebra. Equality requires the image to stay in the intersection. Equivalently $u_\cB(t)^*u_\cA(t)$ must commute with $\cO$. Checking this on a single observable gives a necessary condition and sometimes suffices for a whole intersection. If a regional motion sends a shared observable outside the intersection, (6) already fails.
+
+\subh{Compare the implementing unitaries}
+Literal equality of the two embedded cocycles is much stronger. Even an independent perturbation in a private factor contributes its own tensor factor to one cocycle. Comparing their adjoint actions on shared data eliminates that spurious dependence. Equating scalar phases of implementers alone would miss the relative phase \emph{inside} (1).
+
+\boxx[alert]{\warn{Scope}We investigate (6) as a proposed selection rule. The modular theory of a single faithful state does not give (6) for arbitrary overlapping subalgebras. We do not presume that every subexperiment is a spatial region.}
+
+\pg{06}{Complete cells give a counterexample}{EXACT COMPATIBILITY AT EVERY SIZE}
+At each independently prepared location put one copy of the active cell (3), with the same local law. A region contains all registers and modes of the cells at its locations. Use both product states
+\[
+ h_{0,I}=\bigotimes_{x\in I}h_{0,x},\qquad
+ h_{a,I}=\bigotimes_{x\in I}h_{a,x}
+\]
+on every finite region $I$. Intervals of consecutive cells suffice. The central hidden addresses can be kept locally, or integrated out in each cell first. Choose one convention consistently.
+
+The cocycle is the product of the local cocycles. In its action on an observable of $I\cap J$ the factors outside the intersection cancel exactly. This proves (6) for all pairs of regions, all times and all replicas. It also gives precisely the motion of the restricted pair on the intersection. The argument works unchanged for translated intervals containing arbitrarily many common cells.
+
+\boxx{\tagline{Counterexample}Use $b=1$ throughout one such family and $b=\chi$ throughout a second. Both families obey all these overlap equations. They have the same equilibrium arithmetic records and the same state restrictions after discarding the clocks. Their signed slopes differ by the full signal.}
+
+\subh{Can we simply make the regions finer?}
+Suppose $AB$ and $BC$ are full matrix regions with product reference and a consistent faithful perturbed state. If (6) holds, the relative action of $AB$ preserves $B$. The reference modular group also preserves $B$, hence so does the perturbed modular group. Differentiate at zero to get
+\[
+ [\log h_{a,AB}, I_A\otimes B]\subseteq I_A\otimes B .
+\]
+Expand the logarithm in a basis consisting of the identity and traceless matrices on $A$. Every coefficient on $B$ multiplying a traceless basis element must commute with all of $B$, hence is scalar. Exponentiation gives $h_{a,AB}=h_{a,A}\otimes h_{a,B}$. The same holds on $BC$. Conversely these two factorizations suffice. This proves a statement about the two marginals only.
+
+Consequently, imposing (6) at every full tensor cut forbids couplings through those cuts. The cell construction establishes consistency for an explicit arithmetic cover. Deriving a finer physical cover is a separate problem.
+
+\pg{07}{Isolate the exchange in the original clock}{AN EXACT RESTRICTION}
+Write $p_j=\ket j\bra j$, $p=p_1+p_2$ on the timing register. Keep all labels and the timing algebra
+\[
+               \C p_0\ \oplus\ pM_4p\ \oplus\ \C p_3 .
+\]
+This is an ordinary unital subalgebra. It records which stage the clock occupies and keeps the coherence between levels 1 and 2 only. Tracing out the equilibrium probes now leaves $G_2=S_b$ in the sole off-diagonal block by (5). There is no need to sample a specific clock outcome.
+
+\subh{A two-level calculation}
+Put $c=\cosh a$, $s=\sinh a$. In $K=e^{-aH}$ the middle entries are
+\[
+       K_{11}=K_{22}=d=c(c^2+2s^2),\qquad
+       K_{12}=K_{21}=e=-s(2c^2+s^2).
+\]
+Indeed, $H$ is the sum of three flips on the symmetric cube. Average the tensor cube of $cI-sX$ between normalized weight-one and weight-two vectors. There are two single flips and one triple flip per input in the off-diagonal sum. The diagonal has one unchanged term and two double flips.
+
+The probability of $p$ is $1/2$ in $h_0$ and $d/(2Z_a)$ in $h_a$. In this block call the remaining clock $T$ and use normalized traces $\tau_n=\Tr/n$. The normalized reference density relative to $\tau_8$ is $I$. The second density and the induced motion are
+\[
+ \begin{aligned}
+ h_b^{\rm mid} &= I+\ell X_T\otimes S_b,\qquad
+       \ell=e/d=-\tanh a\,\frac{2+\tanh^2 a}{1+2\tanh^2 a},\\
+ \alpha_t^{\rm mid}&=\Ad\!\left(\exp(\ii t\kappa X_T\otimes S_b)\right),
+       \qquad \kappa=\operatorname{arctanh}\ell .
+ \end{aligned}\tag{7}
+\]
+Indeed $|\ell|<1$ by positivity and $X_T\otimes S_b$ squares to $I$. The two end blocks have trivial motion. Regionally (7) holds on the middle summand because the central weights contribute only scalars.
+
+\boxx[alert]{\warn{Order matters}This is the flow of a restricted pair. In general $p$ moves under (4), so compressing the already evolved observable would give a different experiment.}
+
+\pg{08}{One shared observable fixes the exchange}{A QUANTITATIVE CRITERION}
+In a second region keep only data independent of the timing register. Both states agree there by (5). Suppose this region shares
+\[
+            B=(X_L+X_R)/2,\qquad \|B\|=1 ,
+\]
+with the region on p.~7. Its motion in the second region is the identity. In the first region the only possible change is in the middle block.
+
+\subh{Compute the commutator}
+Write $u=(\ket{00}+\ket{11})/\sqrt2$ and $w=(\ket{01}+\ket{10})/\sqrt2$. Then $B=\ket u\bra w+\ket w\bra u$, $S_bu=u$ and
+\[
+     \|(S_b-I)w\|^2=2(1-\Rea b)=|1-b|^2.
+\]
+The commutator has two singular values $|1-b|$. For the norm $\|Y\|_{2,n}^2=\tau_n(Y^*Y)$ this gives $\|[S_b,B]\|_{2,4}^2=1-\Rea b$. Subtract the identity action in (7) and multiply on the right by its implementing unitary. Only the sine term of that unitary contributes. Thus, with the digit retained in the algebra and integrated in the norm,
+\[
+ \boxed{\quad\eps^2(t):=\E\,\|\alpha_t^{\rm mid}(I_T\otimes B)
+                          - I_T\otimes B\|_{2,8}^2
+             =\sin^2(\kappa t)\,(1-v).\quad}                          \tag{8}
+\]
+For the unconditioned timing algebra with reference weights multiply (8) by $1/2$. In the normalized middle block the perturbed quadratic norm gives the same answer, since the extra term has zero clock trace after commuting the implementing unitary through the density.
+
+\boxx{\tagline{Sharp implication}For $a\ne0$ a single time with $\sin(\kappa t)\ne0$ suffices. Agreement forces $v=1$, hence $b=1$ almost surely. At $t_*=\pi/(2|\kappa|)$ a root mean square discrepancy at most $\delta$ implies $v\ge 1-\delta^2$. For signs the probability of a wrong exchange is then at most $\delta^2/2$.}
+
+At $a=0$ all clocks agree without testing anything. Small $a$ makes the optimal modular observation time long. It has no calibrated duration in seconds.
+
 \end{document}
