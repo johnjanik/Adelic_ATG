@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the twenty-eight gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/direction/direction.pdf) · [Interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the directional calculations](Black_Hole_Information/direction/README.md)
+[Read the twenty-nine gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/generation/generation.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the clock calculations](Black_Hole_Information/generation/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -53,6 +53,8 @@ The [balancing record study](Black_Hole_Information/balance/balance.pdf#page=4) 
 The [rejected sector study](Black_Hole_Information/rejection/rejection.pdf#page=11) finds a local phase that changes rejected coherences at no extra shared price. A [seven-label clock](Black_Hole_Information/rejection/rejection.pdf#page=6) fixes rejected inputs and keeps a perfect record of the middle alternative while reproducing the original matter measurements. A [comparison from opposite endpoints](Black_Hole_Information/rejection/rejection.pdf#page=22) detects the missing middle transition and can certify when nine labels are necessary.
 
 The [direction study](Black_Hole_Information/direction/direction.pdf#page=7) finds a small arithmetic imbalance between the starting endpoints. Two copies sharing modular time [recover the mean squared contrast](Black_Hole_Information/direction/direction.pdf#page=15) without logging a starting word. Delayed endpoint arrival [forces two orthogonal directions](Black_Hole_Information/direction/direction.pdf#page=17). They may be coherent combinations of the original positions, as the [interactive clock](Black_Hole_Information/direction/direction.html) illustrates.
+
+The [clock generation study](Black_Hole_Information/generation/generation.pdf#page=5) derives a delayed $\sin^6(\beta u)$ transfer from the conditional modular state of three specified pairs. The [original reflected clock](Black_Hole_Information/generation/generation.pdf#page=3) cannot make this transfer using the joint pulse alone. [Minimum spectral width](Black_Hole_Information/generation/generation.pdf#page=20) would fix the relative levels. The arithmetic data still leave the pairing and the phase against idle records open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
