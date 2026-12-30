@@ -235,4 +235,91 @@ For identically pulsed inputs replace $p,2p$ by the unnormalized diagonal weight
 
 \boxx{\tagline{What is counted}These are position probabilities under specified product laws. Acceptance of a cut does not prepare an arbitrary unknown quantum input, and a branch supported on $R$ can occupy either flag level. Pages 6--8 solve the latter problem coherently, conditional on entry.}
 
+\pg{06}{Prepare the lower level reversibly}{ONE BIT OF MEMORY SUFFICES ON AN ACCEPTED PAIR}
+At a fixed matched address, let $m$ be a memory bit initially zero and $f$ the flag. Use the basis on p.~3 for $f$ throughout, including during the swap
+\[
+ S\ket{m,c}=\ket{c,m},\qquad c=0,1 .
+\]
+In a bare position basis the swap is conjugated by the diagonal flag phase $\diag(1,e^{\ii\eps\ell\log q})$. Thus the same address convention used by the pulse also specifies the inverse. No one has to estimate $\ell$ from a measurement of the logical word.
+
+\subh{A reversible transfer of the original orientation}
+Write $b=1$ on the bright subspace and $b=0$ on the dark subspace. Let $F=e^{\ii\pi Q/4}$. Suppress the unchanged logical vector. The two bits follow
+\[
+\begin{aligned}
+ \ket{0,c}&\xrightarrow{S}\ket{c,0}
+  \xrightarrow{W}\ket{c,b}\xrightarrow{F^2}\ii^b\ket{c,b}\\
+ &\xrightarrow{W}\ii^b\ket{c,0}
+  \xrightarrow{S}\ii^b\ket{0,c}.
+\end{aligned}
+\]
+Here $W$ acts trivially on $m$. The identity on each column gives, for arbitrary $\xi,v$,
+\[
+       SWF^2WS(\xi\otimes\ket0\otimes v)
+        = U_{\pi/2}\xi\otimes\ket0\otimes v .
+\]
+The equality tensors with the identity on any reference. Even a coherent superposition of both starting orientations returns intact. The loaded flag alone can reveal brightness during the wait. The joint state retains both amplitudes.
+
+\boxx{\tagline{Minimal memory at fixed address}A unitary that resets either of two orthogonal flag inputs to the same lower vector while preserving the same logical input must send the two inputs to orthogonal states elsewhere. This requires at least a two-dimensional remaining space. A fresh zero in that space is a resource.}
+
+\pg{07}{Where can the clock and memory fit?}{AN EXACT ENCODING IN THE EXISTING POINTER BANK}
+For each word $A$ the six pointer bits have 64 occupation patterns. Just four are used on entry. On the same six matched doubling pairs choose a bijection
+\[
+    (j,m,a)\ \longleftrightarrow\ \text{occupation pattern},
+    \quad 0\le j\le7,\quad m=0,1,\quad a\in C_A .
+\]
+Here $j$ is a clock reading, $m$ stores the original flag and $a$ labels the logical port. Reserve the following patterns before assigning the remaining ones.
+\[
+   (0,0,a)\longmapsto\{a\},\qquad
+   (6,0,a)\longmapsto\{0,\ldots,5\}\setminus\{a\}.
+\]
+Within each word assign unused patterns in increasing binary order to unused triples in lexicographic order. The file \texttt{labels.csv} gives all 1,280 entries. The physical entry is the original one-upper code. The output has one hole at the same port, so the final identification is independent of $A$.
+
+\subh{What has been used}
+The matrix units between the two levels of each bit are supplied by $P_2,Q_2,V_2,V_2^*$. Their tensor products and the word projections realize the complete relabeling on the indicated block. No additional clock record is needed for the eight readings. The input cut already fixes four binary degrees of freedom, three for time and one for temporary storage.
+
+\boxx[alert]{\warn{A physical price}The intermediate port observable depends on the encoding. The pointer can leave the one-upper sector, and the generator can involve all six data and all six pointer records together with the flag. The relabeling does not commute with the original arithmetic density. This construction tests finite capacity and autonomous control. Page 16 treats bounded support per interaction.}
+
+With a permanent one-upper restriction to the allowed four ports there is no room there for even two orthogonal readings carrying all four unknown port amplitudes.
+
+\pg{08}{One generator executes all eight readings}{EXACT SAMPLED IMPLEMENTATION}
+Use $\Delta=\pi/(4\Om)$. In chronological order specify the eight edge unitaries
+\[
+ E_1,\ldots,E_8=S,\ W,\ F,\ F,\ W,\ S,\ F^*WS,\ SWF^* .
+\]
+Define $A_0=I$ and $A_j=E_jA_{j-1}$. Direct multiplication gives $A_6=SWF^2WS$, $A_7=FWS$, $A_8=I$. Introduce the fixed change of basis and eight Fourier modes
+\[
+ B=\sum_{j=0}^7\proj j\otimes A_j,\qquad
+ \ket{\widehat k}=\frac1{\sqrt8}\sum_{j=0}^7e^{-2\pi\ii jk/8}\ket j .
+\]
+On the encoded bank and flag take the single time-independent generator
+\[
+     K_* = B\left(\Om\sum_{k=-3}^4 k\proj{\widehat k}\otimes I\right)B^* .
+\]
+The bare exponential shifts $\ket j$ forward by one at $\Delta$. Conjugating gives
+\[
+  e^{\ii\Delta K_*}(\ket j\otimes v)
+   =\ket{j+1\bmod 8}\otimes E_{j+1}v .
+\]
+This equation holds for every column, including the closing edge. There are no switches after entry. At readings $2,3,4$ the state in the identified port space is $F^{j-2}WS$ applied to the input. The loaded joint sine runs from zero through $1/\sqrt2$ to one. The inverse acts by reading five. Reading six restores the original flag and zero memory.
+
+\boxx{\tagline{Readout is different from recurrence}At six the clock has advanced and the logical quarter-turn survives. At eight the entire operator is the identity. Reading six repeatedly requires a mechanism for extracting that output and restarting. The edge phases and their order have been written into the generator.}
+
+The faithful density proportional to $e^{K_*}$ has relative weights $q^k$. Pages 12--13 examine whether this spectrum and its required return times follow from the original arithmetic records.
+
+\pg{09}{Between readings the flag can be wrong}{THE SAME TICKS ADMIT DIFFERENT CONTINUOUS FLOWS}
+Start with a bright unit vector, memory zero and lower flag. For $x=t/\Delta$ the amplitude of reading $j$ has scalar factor
+\[
+       a_j(x)=\tfrac18\sum_{k=-3}^4
+                       \exp(2\pi\ii k(x-j)/8).
+\]
+Its internal vector is the corresponding prefix $A_j$ applied to that input. The flag is lower for exactly $j=0,1,5,6$. Orthogonal readings therefore give the wrong-level probability $\sum_{j\in\{0,1,5,6\}}|a_j(x)|^2$ during the intended wait.
+
+\noindent\includegraphics[width=\linewidth]{between.pdf}
+
+Changing just the frequency $4\Om$ to $12\Om$ on the same Fourier vector changes none of the eight steps. At reading $2.25$ the lower probabilities for the two generators are respectively $0.06616457$ and $0.12683505$. Both vanish at readings two, three and four. Both generators have only rational density ratios.
+
+\boxx[alert]{\warn{A second ambiguity}Replace the bright-controlled flip by $\Pi\otimes I+D\otimes X$. The same memory, clock and source now give $\Pi+\ii D=\ii U_{-\pi/2}$ at readout. Logical basis inputs give identical final position probabilities because the two matrices are conjugates up to phase. A balanced bright--dark probe gives orthogonal outputs.}
+
+The comparison experiment specifies which sign would pass the test. Knowledge of the clock spectrum, reversibility and output position probabilities alone cannot establish that the interaction passes it.
+
 \end{document}
