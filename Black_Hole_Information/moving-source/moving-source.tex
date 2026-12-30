@@ -297,4 +297,106 @@ The two ratios lie in $(0.9481,1.0354)$ and $(0.8977,1.0974)$ respectively. Use 
 
 \boxx[alert]{\warn{Scope}The pulse strength grows as $H^4$. At a fixed strength the same pairs have transfer at most $O(H^{-8})$ uniformly in the wait. They move by a ratio near $1.05$, even as their rational height diverges. Neither the lower input nor a spatial flight follows from this example.}
 
+\pg{09}{Leave the original interaction on}{A SPATIAL TEST WITH NO PROGRAMMED CHAIN}
+Use the selected right-moving bosonic currents of the \contact{4}. The vacuum $\Omega$ is cyclic and separating for each half-line. Operators in disjoint intervals commute. Independent current directions have a product vacuum. The ordinary translation $T(x)=e^{\ii xP}$ moves the currents to the right, $P\ge0$. This placement is additional structure.
+
+Place the triple in the active currents of $(0,L)$ with the given product state, as in the \bhi{detectors}{detector study}, p.~20. Write $\GL$ for its bounded image of the full sum on p.~3. No selection of an isolated pair enters here. We have
+\[
+      \langle\Omega,\GL\Omega\rangle=0,\qquad
+      \sigma^2=\|\GL\Omega\|^2>0,\qquad \|\GL\|\le M=0.0224.
+\]
+The zero follows from the absence of an identity arrow. Page 14 bounds the other quantities from the original trace weights.
+
+\subh{A single time-independent Hamiltonian}
+Take
+\[
+        H=H_0+\kappa\GL,\qquad U(t)=e^{\ii tH}.
+\]
+The simplest choice is $H_0=P$. We also allow the \sectors{3} choice $H_0=\dd\Gamma(pC)$ on a Fock space with positive null momentum $p$. The real multiplicity operator $C=I+\pi(G)$ uses the undressed representative of the sum. Thus $0<c_- I\le C\le c_+I$ with $c_\pm=1\pm M$. In each current species a separate copy of the state vector $\xi$ is the active multiplicity. For $H_0=P$ take $c_-=c_+=1$.
+
+\boxx{\tagline{The launch condition}The input is the free vacuum at a specified time. It is stationary for $H_0$ and has the required arithmetic state at the contact. It is not stationary for $H$ when $\kappa\ne0$ since $H\Omega=\kappa\GL\Omega$ is nonzero and orthogonal to it. Bounded perturbation theory gives one evolution for the entire flight.}
+
+\pg{10}{Every occupied speed carries a start record}{AN ALL-STRENGTH STATEMENT FOR A FIXED TRANSPORT MODEL}
+For a speed $v$ let $Q_v$ denote its spectral projection and $w_v=\|Q_v\xi\|^2$. In the common translation model $v=1$, $w_v=1$. For $C=I+\pi(G)$ the measure is atomic with dense support and no atom at its top endpoint (\sectors{4}). The speed-one weight exceeds $0.953$ by p.~14.
+
+For $w_v>0$ use the current directions $e_v=Q_v\xi/\sqrt{w_v}$, one per active species. Write $\mathcal N_v(I)$ for their local algebra. Its observables move rigidly by $vt$ under $H_0$. These directions at distinct speeds are orthogonal. A receiver that isolates a direction is an extra laboratory capability.
+
+\boxx{\tagline{Emission theorem}For each fixed $\kappa\ne0$, each $d>0$ and each occupied $v$, a bounded interval beyond the right edge of the contact contains a two-outcome effect $E$ in $\mathcal N_v$ with
+\[
+   \langle U(d)\Omega,E U(d)\Omega\rangle-\langle\Omega,E\Omega\rangle
+      =\delta>0 .
+\]
+For every $t\ge0$ its translate by $vt$ has the same difference between ages $d+t$ and $t$. No switch, extra memory, postselection or additional source operation occurs during that motion.}
+
+\subh{The edge used in this statement}
+Let $a$ be the infimum of cuts $x$ for which $\GL$ commutes with the active algebra of $(x,\infty)$. By additivity it also commutes at $a$. We have $0\le a\le L$ since the operator is local and nonscalar. For the simpler choice of a receiver strictly beyond the nominal interval $(0,L)$ the proof works whenever $vd>L$.
+
+{\small\color{grey}The signal is a difference of probabilities in ordinary trials. The theorem leaves its size and the required interval width dependent on the placement, $d,\kappa,v$. It concerns a moving disturbance. No claim of a pure one-particle state or a clock that fires exactly once is needed.}
+
+\pg{11}{Why the outgoing state must change}{A LOCAL UNITARY CANNOT HIDE ITS ACTION IN OTHER CURRENTS}
+We need a state test, since showing that a distant operator fails to commute with a source does not establish a difference on the specified input. Split the field into the chosen $v$ currents and everything else, with vacuum $\Omega_v\otimes\Omega_e$.
+
+\boxx{\tagline{Lemma}Let a unitary $W$ belong to the product of the two field algebras in a bounded interval. If $W\Omega$ and $\Omega$ have identical expectations on $N=\mathcal N_v((a,\infty))$, then $W$ commutes with $N$ on the full Hilbert space.}
+
+\subh{Proof}
+For an orthonormal basis $(f_j)$ of the other currents take the partial matrix elements
+\[
+               W_j=(I\otimes\bra{f_j})W(I\otimes\ket{\Omega_e}).
+\]
+These belong to the chosen current algebra of the same bounded interval. Equality on $N$ implies for every $X\in N$ that
+\[
+             \sum_j\|X W_j\Omega_v\|^2=\|X\Omega_v\|^2 .
+\]
+Each map $X\Omega_v\mapsto XW_j\Omega_v$ extends by cyclicity to a contraction $B_j$. It commutes with $N$ by construction and agrees with $W_j$ on $\Omega_v$.
+
+Choose a right half-line beyond both the bounded interval and $a$. Its algebra commutes with $B_j$ and $W_j$. Its action on the vacuum is dense, so $B_j=W_j$. Thus every $W_j$ commutes with $X$. The operator $[W,X\otimes I]$ now annihilates every $u\otimes\Omega_e$. Its slices between arbitrary chosen-current vectors are local operators of the other currents annihilating $\Omega_e$. Separation forces every such slice to vanish. This proves the lemma, also when the other factor is trivial.
+
+\subh{Why each speed sees the same contact edge}
+A Weyl operator in direction $e_v$ factors into a Weyl operator on the active currents with smear multiplied by $\sqrt{w_v}$ and an orthogonal spectator operator. The spectator commutes with $\GL$. Scaling the real test functions by a nonzero number preserves the full test space. The edge $a$ is therefore the same for every occupied speed.
+
+\pg{12}{A cancellation would move the contact edge}{PROOF OF THE EMISSION THEOREM}
+Write $\alpha_t^0=\Ad e^{\ii tH_0}$ and take the relative unitary
+\[
+ W_t=U(t)e^{-\ii tH_0},\qquad
+ W_{t+s}=W_t\alpha_t^0(W_s)=W_s\alpha_s^0(W_t).
+\]
+The bounded interaction expansion uses translates $\alpha_u^0(\GL)$ for $0\le u\le t$. Thus $W_t$ belongs to the field algebra of $(0,L+c_+t)$, commutes with $\mathcal N_v((a+vt,\infty))$ and satisfies $W_t\Omega=U(t)\Omega$. In the multiple-speed model locality of the translates follows first for finite spectral sums of current smears, then by strong convergence of Weyl operators and normality.
+
+\subh{Suppose the emitted record is absent}
+Equality at age $d$ on $\mathcal N_v((a,\infty))$ would force $W_d$ to commute with that algebra by p.~11. For every $s>0$ the identity
+\[
+              \alpha_d^0(W_s)=W_d^* W_s\alpha_s^0(W_d)
+\]
+would make its left side commute with all $v$ tests to the right of $a+vs$. Hence $W_s$ would commute with all such tests to the right of $a+vs-vd$. Fix any test supported strictly to the right of $a-vd$ with a positive margin. Send $s$ down to zero using
+\[
+         \mathop{\rm s\!-\!lim}_{s\downarrow0}(W_s-I)/s=\ii\kappa\GL .
+\]
+This would put the contact edge at or to the left of $a-vd$, contradicting p.~11. Starting the argument with cut $L$ gives a contradiction for $vd>L$ as well. Normality and generation by bounded intervals give an effect in a finite interval. Replace it by its complement to choose positive contrast.
+
+\boxx{\tagline{Propagation}Set $E_t=\alpha_t^0(E)$. The operator $W_t$ commutes with $E_t$ since its $v$ support ends before the translated receiver. Hence $U(t)^*E_tU(t)=E$. This proves the exact equality of contrasts at every distance, with a single choice of effect and without taking a large-time limit.}
+
+\pg{13}{Can the receiver use the same interaction?}{A SPECIFIED ARITHMETIC EFFECT FOR COMMON TRANSLATION}
+Take $H_0=P$, $d=L$ and $G_x=T(x)\GL T(-x)$. Measure the effect $E=(I+G_L/M)/2$ just beyond the contact. The two open intervals meet only at their boundary. The later trial gives $1/2$. By p.~12 the difference is constant after further flight. Its value at departure is
+\[
+  \delta_G(\kappa)=\frac{-\ii\kappa}{2M}
+       \int_0^L\!\langle U(s)\Omega,[\GL,G_s]U(s)\Omega\rangle\,\dd s .
+\]
+This follows by integrating the bounded perturbation identity for $U(s)^*G_sU(s)$. No derivative of a sharp local observable is required.
+
+\subh{The leading response is strictly positive}
+Let $\mu$ be the spectral measure of $P$ in $\GL\Omega$. It has mass $\sigma^2$ and no zero mode. Free positive momentum on the nonvacuum Fock sectors is absolutely continuous. At $\kappa=0$ the integrand gives the commutator of the two translates, so
+\[
+ \delta_G'(0)=B/M,\qquad
+ B=\int_0^L\!\!\int\sin(ps)\,\dd\mu(p)\,\dd s
+   =\int\frac{1-\cos(pL)}p\,\dd\mu(p)>0 .
+\]
+The bounded perturbation series is analytic in $\kappa$ at every finite time. Therefore the same arithmetic effect distinguishes the two starts for all real strengths outside a discrete set. At an exceptional strength the existence theorem still applies, possibly with a different field effect.
+
+\boxx{\tagline{Quantitative remainder}Since $\|(U(s)-I)\Omega\|\le|\kappa|s\sigma$, $\|[\GL,G_s]\Omega\|\le2M\sigma$ and $\|[\GL,G_s]\|\le2M^2$, expanding the two vector slots gives
+\[
+ \left|\delta_G(\kappa)-\kappa B/M\right|
+   \le \kappa^2L^2\sigma^2(1+|\kappa|ML/3).
+\]
+The placement determines $B$. The original arithmetic weights alone give no numerical lower bound for this receiver at unit strength.}
+
 \end{document}
