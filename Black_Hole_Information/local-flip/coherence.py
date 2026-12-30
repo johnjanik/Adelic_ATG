@@ -60,6 +60,25 @@ def pair_test():
     print('Visibility envelope saturated at eight choices of initial occupation.')
 
 
+def competing():
+    X=flag(.283)
+    forward=controlled(S,X)
+    reverse=controlled(I-S,X)
+    start=K(np.eye(4),np.array([[1],[0]]))
+    for m in range(17):
+        t=m*np.pi/8
+        H=K(I,P+np.exp(1j*t)*Q)
+        f=start.T@forward@H@forward@start
+        r=start.T@reverse@H@reverse@start
+        assert np.linalg.norm(f-target(t))<1e-13
+        assert np.linalg.norm(r-np.exp(1j*t)*target(-t))<1e-13
+        assert np.max(abs(abs(f)**2-abs(r)**2))<1e-13
+        balanced=(np.ones(4)/2+np.array([1.,-1.,0.,0.])/np.sqrt(2))/np.sqrt(2)
+        delta=dist(projector(f@balanced),projector(r@balanced))
+        assert abs(delta-abs(np.sin(t)))<1e-13
+    print('Competing lower-source clocks agree on positions and separate perfectly at the quarter-turn.')
+
+
 def all_words():
     rng=np.random.default_rng(2306)
     # Three different address phases, a five-dimensional external reference.
@@ -82,4 +101,5 @@ def all_words():
 
 if __name__=='__main__':
     pair_test()
+    competing()
     all_words()

@@ -38,8 +38,8 @@ def controlled(n,X):
 def contact(X):
     # Two unconditional forward pulses of strength pi/(4 lambda).
     D=np.eye(8)-2*K(I-pivot,Q)
-    half=K(I,(E-1j*X)/np.sqrt(2))
-    phase=K(I+(1j-1)*pivot,E)
+    half=K(I,(E+1j*X)/np.sqrt(2))
+    phase=K(I, E)-K((1+1j)*pivot, E)
     return phase@half@D@half@D
 
 

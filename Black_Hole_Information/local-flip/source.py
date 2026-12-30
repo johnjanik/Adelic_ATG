@@ -53,6 +53,12 @@ def main():
                          for b in range(1,21) if 20%b==0 and F(3,4)<F(a,b)<F(7,5)))
     assert permitted==[1,q] and F(9,16)/q**2>F(1,2)
     assert q**4<2 and 21%2 and 20%3
+    # On the rectangle, a common divisor 7 is absent on the lower level,
+    # but is always present on the upper one. The conditional lower
+    # probability of the first finite arm being a 7-adic unit is 7/8.
+    assert 20%7!=0 and 21%7==0
+    assert F(sum(i!=0 for i in range(7) for j in range(7) if i or j),48)==F(7,8)
+    print('Single-arm sign subset has fraction 7/8 in the explicit rectangle.')
     print('Only allowed ratios on the isolated rectangle',*(str(s) for s in permitted))
     lam=coupling(q)
     print('Pulse coefficient',*show(lam))
