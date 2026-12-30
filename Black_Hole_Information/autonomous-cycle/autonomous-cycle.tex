@@ -132,7 +132,7 @@ A different construction leaves the free flag generator on continuously. A trave
 
 \boxx[alert]{\warn{A strict limit}Exact loading followed by a nonempty time interval of perfectly free loaded evolution and then unloading is impossible in the finite arithmetic model. The obstruction extends to modular flows with dominated input states. Perfectly timed observations can miss this failure.}
 
-{\small\color{grey}Pages 2--5 identify the physical inputs. Pages 6--9 give the finite controller. Pages 10--15 prove the restrictions on timing and preparation. Pages 16--21 construct and test continuous motion. Page 22 gives the verdict and a further experiment.}
+{\small\color{grey}Pages 2--5 identify the physical inputs. Pages 6--9 give the finite controller. Pages 10--15 prove the restrictions on timing and preparation. Pages 16--17 treat stationary correlations. Pages 18--23 test continuous motion. Page 24 gives the verdict and a further experiment.}
 
 \pg{02}{Which state generates time?}{THE ORIGINAL ARITHMETIC DYNAMICS}
 One arm of the \window, pp.~4--5, has $0<u\le1$ and $y\in L_{\lfloor1/u\rfloor}\zh$ with $L_k=\operatorname{lcm}(1,\ldots,k)$. Write $\tau$ for normalized trace. Its position law is $du\,dy/V_0$ and that of the arithmetic state is $du\,dy/(Z_0u)$, with $dy$ normalized Haar measure. On three arms in state, trace, state order the density is $h\propto 1/(u_1u_3)$.
@@ -277,7 +277,7 @@ Within each word assign unused patterns in increasing binary order to unused tri
 \subh{What has been used}
 The matrix units between the two levels of each bit are supplied by $P_2,Q_2,V_2,V_2^*$. Their tensor products and the word projections realize the complete relabeling on the indicated block. No additional clock record is needed for the eight readings. The input cut already fixes four binary degrees of freedom, three for time and one for temporary storage.
 
-\boxx[alert]{\warn{A physical price}The intermediate port observable depends on the encoding. The pointer can leave the one-upper sector, and the generator can involve all six data and all six pointer records together with the flag. The relabeling does not commute with the original arithmetic density. This construction tests finite capacity and autonomous control. Page 16 treats bounded support per interaction.}
+\boxx[alert]{\warn{A physical price}The intermediate port observable depends on the encoding. The pointer can leave the one-upper sector, and the generator can involve all six data and all six pointer records together with the flag. The relabeling does not commute with the original arithmetic density. This construction tests finite capacity and autonomous control. Page 18 treats bounded support per interaction.}
 
 With a permanent one-upper restriction to the allowed four ports there is no room there for even two orthogonal readings carrying all four unknown port amplitudes.
 
@@ -445,5 +445,60 @@ The state generating modular flow is invariant. More generally, for a channel or
 A nonzero branch remains invariant after normalization. The statement for a success operation requires covariance of that branch itself. An outcome that moves under time translation can evade this argument.
 
 \boxx[alert]{\warn{Circular preparation}The static label $R$ can route existing pairs. It cannot by itself launch an ordered sequence from the stationary state. Conditioning on a clock position that moves under the flow breaks the hypothesis above. That conditioning, or a supplied incoming excitation, must be accounted for separately.}
+
+\pg{16}{Can a stationary state contain the sequence?}{AN INTERNAL READING IN PLACE OF A LAUNCH}
+The obstruction on p.~15 concerns a clock that actually starts moving from a selected reading. Suppose instead that an observer asks for the state of the records \emph{given} a reading. This question admits an exact answer using the same generator.
+
+Let $J$ append $m=0$ to a logical input and an arbitrary flag. Write $\chi$ for the normalized exponential of the bare Fourier generator on p.~8. In this clock block of internal dimension $d$, set
+\[
+ \omega_*=B(\chi\otimes I_d/d)B^*,\qquad
+ \Gamma(\rho)=B(\chi\otimes J\rho J^*)B^* .
+\]
+Both states commute with $K_*$. Since $\langle j|\chi|j\rangle=1/8$,
+\[
+ 8\langle j|\Gamma(\rho)|j\rangle=A_jJ\rho J^* A_j^*,
+ \qquad 8\langle j|\omega_*|j\rangle=I_d/d .
+\]
+The conditional state at six has the correct quarter-turn and inverse. The formula holds with an untouched reference. The unconditioned driving state gives exactly the same maximally mixed internal state at every reading.
+
+\subh{A success operation that respects modular time}
+Let $P_{\rm m}=JJ^*$ and form the transported memory test
+\[
+ C=B(I_8\otimes P_{\rm m})B^*
+    =\sum_j\proj j\otimes A_jP_{\rm m}A_j^* .
+\]
+It commutes with the generator. Conditioning $\omega_*$ on $C$ succeeds with probability $1/2$ and gives $\Gamma$ of the maximally mixed input. The test has a simpler description. Its internal projection is
+\[
+ A_jP_{\rm m}A_j^*=
+ \begin{cases}
+  P_{\rm m} & j=0,6,\\
+  I-Q & j=1,5,\\
+  I-(\Pi-Q)^2 & j=2,3,4,7 .
+ \end{cases}
+\]
+Indeed $S$ moves the zero to the flag and $W$ then enforces equality of the commuting bright and upper projections. $F$ preserves this equality. No knowledge of its phase enters this test.
+
+\boxx{\tagline{A conditional success}An observer can verify conditional predictions in separate stationary samples. The assignment of tests to readings is supplied. Selecting $j=0$ as an actual start is a further operation that fails to commute with $K_*$. Conditional states alone provide no sequence of interventions or records of elapsed time.}
+
+\pg{17}{How much freedom does a history leave?}{CLASSIFICATION FOR A FIXED CONTROLLER}
+Suppose a channel $\Lambda$ takes every input to a stationary state of $K_*$ and the conditional state at reading zero is exactly $J\rho J^*$. All such channels have the form
+\[
+       \Lambda(\rho)=B\left(\sum_k p_k\proj{\widehat k}
+                               \otimes J\rho J^*\right)B^*
+\]
+for a fixed probability distribution $p$. Thus every reading is correct as soon as the initial one is. The distribution can carry no information about the unknown input.
+
+\subh{Proof}
+Conjugate by $B^*$. The eight distinct Fourier energies force a stationary output to be block diagonal, with completely positive blocks $\Phi_k(\rho)$. Each Fourier mode gives every reading weight $1/8$. At reading zero, $\sum_k\Phi_k(\rho)=J\rho J^*$. The Choi matrix of the sum is rank one because there is a single isometry. Every positive summand is a nonnegative multiple of this matrix. This proves the formula, including preservation of entanglement. Conversely every indicated channel works.
+
+\subh{The minimum relative entropy history}
+Let $g_k$ be the weights of $\chi$. Unitary invariance and additivity give
+\[
+    \rel{\Lambda(\rho)}{\omega_*}
+       =\sum_k p_k\log(p_k/g_k)+\log d-S(\rho),
+\]
+where $S$ is von Neumann entropy. The unique minimizing distribution is $g$. For the uniform input of dimension $d/2$ the cost is exactly $\log 2$. Conditioning further on reading zero gives a state of cost $\log16+\log c_8$ on p.~15. The additional $2.0856822641$ nats quantify the distinction between an encoded history and a timed start in this model.
+
+\boxx[alert]{\warn{What remains undetermined}Entropy minimization here assumes the controller and the faithful recovery of the initial state. Replace $F$ by $F^*$ throughout the edges. All three tests on p.~16 are unchanged, as are the spectrum and the costs. The logical quarter-turn reverses. Energy agreement alone cannot enforce the directed free wait.}
 
 \end{document}

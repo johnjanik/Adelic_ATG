@@ -20,6 +20,19 @@ def history():
     ready=entry@entry.T
     carried=B@kron(np.eye(8),ready)@B.conj().T
     rho=B@kron(chi,eye/16)@B.conj().T
+    Pi=kron(bright,np.eye(4))
+    Q=kron(np.eye(8),np.diag([0.,1.]))
+    match=eye-(Pi-Q)@(Pi-Q)
+    simple=block_diag(ready,eye-Q,match,match,match,eye-Q,ready,match)
+    assert np.linalg.norm(carried-simple)<1e-12
+    from shared import gates
+    S,W,F=gates(.91)
+    alt=[eye]
+    for gate in [S,W,F.conj().T,F.conj().T,W,S,F@W@S]:
+        alt.append(gate@alt[-1])
+    altB=block_diag(*alt)
+    assert np.linalg.norm(altB@kron(np.eye(8),ready)@altB.conj().T-simple)<1e-12
+    assert np.linalg.norm(alt[6]@entry-entry@kron(dark-1j*bright,np.eye(2)))<1e-12
     assert np.linalg.norm(carried@U-U@carried)<1e-12
     assert np.linalg.norm(carried@rho-rho@carried)<1e-12
     assert np.linalg.norm(kron(np.eye(8),ready)@U-U@kron(np.eye(8),ready))>.1
