@@ -1,0 +1,240 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can overlapping modular clocks fix the phase?},
+pdfsubject={Coherent arithmetic overlaps, relative modular flow and signed visibility},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MODULAR OVERLAPS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Overlapping modular clocks\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{b9e8ed4}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/b9e8ed4be756ab3749b5aad1cf8e3e3ba6aa5bc4/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\ddg}{\mathrm{d}\Gamma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\iso}{P_{\rm iso}}
+\newcommand{\ar}{\mathcal J}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\vct}[1]{\lvert #1\rangle}
+\newcommand{\diagop}{\mathop{\rm diag}}
+\newcommand{\state}{\varphi}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bprev}[1]{\bhi{conserved}{conservation study}, p.~#1}
+\newcommand{\al}{\mathcal J}
+\newcommand{\ML}{\mathcal L}
+\newcommand{\Loss}{\mathcal I}
+\newcommand{\MD}{\operatorname{MD}}
+\newcommand{\Ent}{D}
+\newcommand{\et}{\varepsilon}
+\newcommand{\st}{\mathsf S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\fine}{\mathsf F}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\VS}{V_{\rm s}}
+\newcommand{\VR}{V_{\rm r}}
+\newcommand{\FR}{F_{\rm r}}
+\newcommand{\xc}{X_\chi}
+\newcommand{\SW}{\mathsf{Swap}}
+\newcommand{\CZ}{\mathsf C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\Wt}{\mathcal W}
+\newcommand{\trn}{\operatorname{tr}_{4}}
+\newcommand{\actv}{p_{\rm a}}
+\newcommand{\Ient}{\mathcal I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\old}[1]{\bhi{internal-reference}{phase reference study}, p.~#1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\Adx}{\operatorname{Ad}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Etr}{\operatorname{E}}
+\newcommand{\unit}{\mathbb T}
+\newcommand{\Had}{H_{\rm hop}}
+\newcommand{\ord}{P_{\rm eq}}
+\newcommand{\opp}{P_{\rm op}}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\Trc}{\operatorname{Tr}_{C}}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can overlapping modular clocks fix the phase?}{RESULT AND SCOPE}
+Two records pass through the same arithmetic position. A fixed hidden sign accompanies both passages. One exchange of the records cancels that sign in the joint readout. Another exchange erases the signed response. Both conserve the total arithmetic modular generator. Can agreement between regions tell us which one to use?
+
+\boxx{\tagline{Finding}Agreement selects the required phase if the shared algebra contains a particular coherent comparison of the two transitions and the timing register stays on one side. The arithmetic preparation permits that overlap. It also permits overlaps on which both laws agree exactly. There is no unconditional selection from compatibility alone.}
+
+\subh{What makes the difference}
+Let $X_L,X_R$ exchange the levels of the two neutral records in their marked bases. The single observable below suffices.
+\[
+                      B=(X_L+X_R)/2 .
+\]
+In the two-level part of the clock that performs the exchange we find an exact relation, using the normalized Hilbert--Schmidt norm,
+\[
+                  \text{mean squared flow discrepancy}
+                     =\sin^2(\kappa t)\,(1-v).
+\]
+Here $v$ is the retained fraction of the signed response, $\kappa$ is computed from the timing state and $t$ is modular time. Forgetting the hidden digit before computing the modular flow changes this formula. We derive a separate test for that experiment.
+
+\begin{tabularx}{\linewidth}{@{}p{.43\linewidth}X@{}}
+\toprule
+\textbf{What the two regions share} & \textbf{Effect of exact agreement}\\
+\midrule
+Complete independent cells & Both phase conventions survive.\\
+All ordered labels without the clock & Neither nontrivial exchange survives.\\
+Unordered positions & Both survive.\\
+A common coherent transition & Only the aligned exchange survives.\\
+Locally chosen transition axes & Loop tests leave a choice at each site.\\
+\bottomrule
+\end{tabularx}
+
+The result concerns the finite arithmetic records of the \bhi{routing}{routing study}. It makes no identification of their clock with the modular flow of a spacetime wedge.
+
+\pg{02}{Which two phases are in question?}{THE ARITHMETIC RECORDS}
+Use the finite corner of \Fnd{modular}{19}. The input state on a triple is $\psi\otimes\tau\otimes\psi$, with the trace on the middle arm. For compressed rational multiplication $w_q$ the joint mark $J_q=w_q\otimes w_q\otimes w_{1/q^2}$ has modular frequency $\log q$ for this state. The simultaneous arithmetic clock with $\psi$ on every arm fixes it.
+
+Take the selected transition $V_S$ of ratio two from the \rout{3}. In the conserving contact a supply partial isometry $U$ of the same frequency gives $V_L=V_S\otimes U^*$, with frequency zero. Its two endpoints have equal reference weight. The other neutral label $R$ can be obtained by moving the two equal-weight arms of a spare in opposite directions, as in the \bhi{internal-reference}{reference study}, pp.~5--6. Conditional on the active sectors the reference label density is $I_{LR}/4$. Our comparisons are on these sectors.
+
+\subh{One position, two possible exchanges}
+Let $V=\ket1\bra0$, $X=V+V^*$ and $Z=\diag(1,-1)$ on a label. The lower signal endpoint carries a sign $\chi=\pm1$ acting by $X_L\mapsto\chi X_L$. In the original example $\chi=+1$ when $4\mid y_2$ and $-1$ otherwise. Conditional on the lower cell, $y_2$ is Haar on $2\widehat\Z$, independent of the real clock $r=\log x_1-\log x_2$. We keep the twist on both field contacts fixed.
+
+Consider the family of self-adjoint exchanges, $|b|=1$,
+\[
+  S_b=\ord+b\ket{10}\bra{01}+\bar b\ket{01}\bra{10},\qquad
+  \ord=\ket{00}\bra{00}+\ket{11}\bra{11}.                               \tag{1}
+\]
+For a sign $b$, $S_b=D_b S_1 D_b^*$ with $D_b=\diag(1,b)_L$. The aligned law uses $b=1$. Twisting the entire original apparatus gives $b=\chi$. Each law sends the same position labels to the same destinations and preserves both reference clocks. They differ in the relative phase of the amplitude being exchanged.
+
+A complex $b$ in (1) will also let us test whether a compatibility criterion fixes a whole circle of possible phases.
+
+\pg{03}{How the field reads the exchange}{THE RESPONSE TO BE RECOVERED}
+Use the encoding $C=\ket0\bra0_L\otimes I_R+\ket1\bra1_L\otimes X_R$. The tracial reference converts the signal Bloch coordinates $(x,y,z)$ to the joint density
+\[
+       \Gamma=\tfrac14(I+z Z_L+x X_L X_R+y Y_L X_R),\qquad
+       Y=\ii(V-V^*).
+\]
+The two probe gates have the form
+\[
+ W_j^\chi=I\otimes(I+\chi X_L)/2+
+                      \mathcal V_j\otimes(I-\chi X_L)/2 ,\quad j=1,2.
+\]
+Here $\mathcal V_j$ is the turn of two equal-occupation modes on probe $j$. Between the two contacts use $S_b$ and then undo the routing and encoding. In the input frame of the encoded state the two controls are $\chi X_L$ and $\chi S_b^* X_L S_b$. The latter is $\chi$ times the reference flip with off-diagonal phases $b,\bar b$. These controls commute.
+
+\subh{A measurement independent of the hidden digit}
+For independent incoming probes choose a bounded quadrature test on each with idle mean zero and active mean $f(r)$ as on p.~7 of the \bhi{routing}{routing study}. Only two negative outcomes contribute. Taking their joint probability in $\Gamma$ gives
+\[
+       \langle A_1 A_2\rangle=\frac{f(r)^2}{4}\big(1+x\,\Rea b\big).      \tag{2}
+\]
+Indeed each single control has zero mean. The product eliminates $\chi^2$ and reads just the $X_R$ part. The $Y_L X_R$ term makes no contribution. The sign convention at the two contacts is identical within a trial.
+
+\boxx{\tagline{Visibility}For phase choices varying with a hidden position, set $m=\E[b]$ and $v=\Rea m$, at fixed allowed address data. The signed slope in the $x$ direction is multiplied by $v$ when that tangent is independent of the hidden choice. The aligned law has $v=1$. The fair common twist of the whole apparatus has $v=0$.}
+
+We compare the same activated trial with either rule. The activation, supply and timing weights multiply the raw field slope separately. Our visibility does not include those probabilities.
+
+\pg{04}{The relative modular flow of a routing region}{A FOUR-LEVEL TIMING STATE}
+Use a tracial timing register with levels $0,1,2,3$ and a faithful equilibrium object state $\rho$ on records and probes. Write
+\[
+  G_1=W_1^\chi C,\qquad G_2=S_b,\qquad
+  G_3=C^* S_b^* W_2^\chi,\qquad U_j=G_j\cdots G_1,\quad U_0=I .
+\]
+Every gate commutes with $\rho$. In particular the thermal field reference is used here, before the displacements used in (2). With $h_0=I_4/4\otimes\rho$ define
+\[
+ \begin{aligned}
+ H &=\sum_{j=1}^3\sqrt{j(4-j)}\,
+           (\ket j\bra{j-1}+\ket{j-1}\bra j),\\
+ D&=\sum_{j=0}^3\ket j\bra j\otimes U_j,\qquad J=D(H\otimes I)D^*,\\
+ h_a&=h_0 e^{-aJ}/Z_a,\qquad Z_a=\cosh a\,\cosh(2a).
+ \end{aligned}                                                        \tag{3}
+\]
+The eigenvalues of $H$ are $-3,-1,1,3$. The two states commute and the relative modular automorphisms are
+\[
+  \alpha_t^a=\sigma_t^{h_a}\sigma_{-t}^{h_0}
+          =\Ad(e^{-\ii atJ}),\qquad
+  [D h_a:D h_0]_t=Z_a^{-\ii t}e^{-\ii atJ},                            \tag{4}
+\]
+where $\Ad(U)(A)=UAU^*$. The last expression denotes the Connes cocycle of the corresponding states. For general noncommuting states the relative automorphisms need not form a group. We use a group only where commutation is proved.
+
+\subh{What happens when the clock is removed}
+With $K=e^{-aH}$ the $i,j$ block of $h_a$ is
+\[
+           (h_a)_{ij}=K_{ij}\,\rho\, U_i U_j^*/(4 Z_a).                \tag{5}
+\]
+Every diagonal block is a scalar times $\rho$. Forgetting the entire timing register restores exactly $\rho$ for all $a,\chi,b$. Thus a region without the timing register can have trivial relative motion even when the larger region has nontrivial motion.
+
+\end{document}
