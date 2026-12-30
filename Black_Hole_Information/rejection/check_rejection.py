@@ -197,5 +197,142 @@ def sign_tests():
     return sum(cases.values())
 
 
-cube_tests()
-print(prices(),sign_tests())
+# Active matter gates from the preceding balance study (9003f2f).
+def kron(*ops):
+    m = ops[0]
+    for op in ops[1:]:
+        m = np.kron(m, op)
+    return m
+
+
+I, I3, I4 = (np.eye(j) for j in (2, 3, 4))
+X = I[::-1]
+P, Q = np.diag([1, 0]), np.diag([0, 1])
+S = I4[[0, 2, 1, 3]]
+turn = I3[[0, 2, 1]]  # vacuum fixed, two probe positions exchanged
+Id = np.eye(36)
+ladder = np.diag([sqrt(3), 2, sqrt(3)], 1)
+ladder = ladder + ladder.T
+
+
+def gates(sign):
+    c = kron(kron(P, I)+kron(Q, X), I3, I3)
+    sx = kron(S, I3, I3)
+    h = (I4+sign*kron(X, I))/2
+    u = kron(h, I3, I3)+kron(I4-h, turn, I3)
+    v = kron(h, I3, I3)+kron(I4-h, I3, turn)
+    return [u @ c, sx, c.T @ sx.T @ v]
+
+
+def clock_path(sign):
+    gs = gates(sign)
+    endpoint = gs[2] @ gs[1] @ gs[0]
+    check("endpoint involution", endpoint @ endpoint, Id)
+    assert np.array_equal(np.round(4*endpoint), 4*endpoint)
+    assert np.any(np.round(4*endpoint).astype(int) % 2)
+    # Exact certificate on dyadic matrices, using small integer coordinates.
+    mat = np.stack([4*Id, 4*gs[1], 4*endpoint]).astype(int).reshape(3, -1)
+    assert SparseMatrix((mat @ mat.T).tolist()).det() != 0
+    h = sum(ladder[j+1, j]*kron(np.outer(I4[j+1], I4[j]), g)
+            for j, g in enumerate(gs))
+    h = h+h.T
+    mirror = sum(kron(np.outer(I4[3-j], I4[j]), gate)
+                 for j, gate in enumerate((endpoint, gs[1], gs[1], endpoint)))
+    check("active mirror", expm(-1j*np.pi/2*(h+np.eye(144))), mirror)
+    return h, mirror
+
+
+def modular_tests():
+    # Work on the common active coordinates. The rejected terms are scalar
+    # on matter and are treated exactly as orthogonal blocks.
+    paths = [clock_path(sign)[0]+np.eye(144) for sign in (-1, 1)]
+    symmetric = [(y+S@y@S)/2 for y in np.eye(16).reshape(16, 4, 4)]
+    assert np.linalg.matrix_rank(np.array(symmetric).reshape(16, -1)) == 10
+    timed = np.eye(4)
+    timed[1, 2] = timed[2, 1] = 1
+    rows = []
+    for a in (-.8, -.2, 0, .2, .8):
+        ratios = [expm(-a*h).reshape(4, 36, 4, 36) for h in paths]
+        k = expm(-a*(ladder+I4))
+        for mat in ratios:
+            untimed = np.trace(mat, axis1=0, axis2=2)
+            check("untimed ratio scalar", untimed, np.trace(k)*Id)
+        d = (sum(ratios)/2*timed[:, None, :, None]).reshape(144, 144)
+        check("middle coefficient", d[72:108, 36:72], k[2, 1]*kron(S, I3, I3))
+        for x in symmetric:
+            op = kron(I4, x, I3, I3)
+            check("shared action", d @ op-op @ d, 0)
+        ordered = kron(I4, X, I, I3, I3)
+        speed = np.linalg.norm(d @ ordered-ordered @ d, 2)
+        check("ordered commutator", speed, 2*abs(k[2, 1]))
+        if a:
+            assert speed > .1
+        rows.append([a, k[2, 1], speed, np.linalg.eigvalsh(d)[0]])
+    save("overlap.csv", "tilt K21 ordered_commutator min_active_ratio", rows)
+
+
+def physical_signs():
+    # Use separate low and high parts of the remainders on all four sites.
+    # Lower and upper on W are positive in r, lower on B positive, upper negative.
+    rows = []
+    for name, code in codes.items():
+        for level in ("idle", "one", "two", "balancing"):
+            if name == "T" and level == "balancing":
+                continue
+            t = defaultdict(F)
+            t.update({k: v for k, v in coeffs(A if name == "C" else B, A).items()
+                      if "rr" not in k})
+            witness = {}
+            for raw in product("01lh", repeat=4):
+                neg = [x == "l" or (i >= 2 and x == "1") for i, x in enumerate(raw)]
+                flip = {"idle": False, "one": neg[0], "two": neg[0] and neg[1],
+                        "balancing": neg[2] and not neg[3]}[level]
+                w = "".join(raw)
+                assert not (flip and w in code)
+                witness[w] = -1 if flip else 1
+                t[unit(w, w)+("I",)] = witness[w]-int(w in code)
+            rank = max(cut_rank(t, cut) for cut in cuts)
+            target = (8 if name == "C" else 9)+int(level in ("two", "balancing"))
+            assert rank == target
+            if level == "balancing":
+                assert witness["0010"] == -witness["0001"]
+            if level == "one":
+                assert witness["lh00"] == -witness["hl00"]
+            if level == "two":
+                assert witness["ll00"] == -witness["hl00"]
+            rows.append([name, level, rank, log2(rank)])
+    save("extensions.csv", "clock rejected_phase rate_base bits", rows)
+
+
+def parity_test():
+    a = np.ones((5, 5), dtype=int)
+    a[:4, :4] -= np.eye(4, dtype=int)
+    assert Matrix(a).det() % 2 == 1
+    # Every signed variant of the 12 off-graph binary entries.
+    for signs in product((-1, 1), repeat=12):
+        test = a.copy()
+        test[:4, :4][~np.eye(4, dtype=bool)] = signs
+        assert round(np.linalg.det(test)) % 2 == 1
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--plot", action="store_true", help="also redraw cuts.pdf")
+    args = p.parse_args()
+    cube_tests()
+    print("Exact balancing examples", prices())
+    print("Normalized availability signs", sign_tests())
+    modular_tests()
+    physical_signs()
+    parity_test()
+    if args.plot:
+        from figures import draw
+        draw()
+    print("Maximum absolute discrepancies")
+    for name, value in errors.items():
+        print(f"{name:37s}{value:.3e}")
+    print("All checks passed.")
+
+
+if __name__ == "__main__":
+    main()
