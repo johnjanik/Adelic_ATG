@@ -205,4 +205,97 @@ A flag vector $\sqrt{1-w}\,v+\sqrt w\,Xv$ attains the bound. It requires its own
 
 {\small\color{grey}The curve is an upper envelope. A diagonal mixture has zero visibility at every occupation. Exact joint phase visibility remains available on the lower input as shown on p.~3.}
 
+\pg{05}{The pulse identifies its own isolated pairs}{A SOURCE DEFINED BY THE ORIGINAL GENERATOR}
+Once the target gap is fixed, the mark $q=e^\Omega$ is known. In the joint-arrow algebra write $E_{\rm pos}$ for the conditional expectation keeping just the identity arrow. The modular coefficient
+\[
+ B=\lim_{R\to\infty}\frac1{2R}\int_{-R}^R
+       e^{-\ii t\log q} h^{\ii t}G h^{-\ii t}\,dt
+    =\lambda_q e^{\ii\eps\ell\log q}J_q
+\]
+converges in norm by absolute summability (p.~16). Put $F=\supp(B^*B)$ and $F'=\supp(BB^*)$. Then $P=F(I-F')$. This recovers the first source from the pulse, clock and orientation. A long-time mean is a mathematical operation whose laboratory implementation needs justification.
+
+\subh{An exact test for isolation}
+There is also a position test involving just the diagonal of $G^2$. Define
+\[
+       P_* = P\,\ind_{\{\lambda_q^2\}}\big(E_{\rm pos}(G^2)\big),
+       \qquad Q_*=V P_* V^* .
+\]
+At a point $\xi$ the allowed ratios form
+$\mathcal O_\xi=\{r>0\text{ rational}:(r,r,r^{-2})\xi\ \text{is in the window}\}$.
+The matrix of $G$ connects each pair of distinct vertices, since every compressed step between two allowed points is present with positive coefficient. Hence
+\[
+ E_{\rm pos}(G^2)(\xi)=\sum_{r\in\mathcal O_\xi,\ r\ne1}
+                          \lambda_{\max(r,1/r)}^2.
+\]
+At a first source the $q$ term is present. Equality to $\lambda_q^2$ holds exactly when there are no other neighbors. The two vertices form a reducing pair. This proves maximality among first sources made of isolated two-vertex components.
+
+\boxx{\tagline{Direct generator}On $P_*+Q_*$ the entire original $G$ equals $\lambda_q X$. The arithmetic identifies a place where no spectral filter is needed during loading. The equality test itself is exact and can involve arbitrarily fine arithmetic information. Its probability must still be shown positive.}
+
+\pg{06}{A source of positive arithmetic mass}{AN EXPLICIT SUBSET OF THE ISOLATED PAIRS}
+Let $\gcd(y_1,y_2)$ mean the positive integer with prime valuations the smaller of the two valuations. Let $s(y_3)$ be the largest integer whose square divides $y_3$. They are finite almost everywhere since $\sum_p p^{-2}<\infty$. Take the position event
+\[
+ \begin{gathered}
+   1/2<u_1,u_2<20/21,\qquad \max(u_1,u_2)>5/7,\qquad
+                    9/16<u_3<1,\\
+     \gcd(y_1,y_2)=20,\qquad s(y_3)=21 .
+ \end{gathered}
+\]
+If $r=a/b$ is reduced, membership after the move requires $b\mid20$ and $a\mid21$. The real coordinates give $3/4<r<7/5$. The only candidates are $1$ and $21/20$. Both work since all three real coordinates before and after the move exceed $1/2$ and the finite entries are integral. Thus the event lies in $P_*$.
+
+\subh{Computing the probability}
+The first finite constraint has Haar probability $1/(20^2\zeta(2))$, the second $1/(21^2\zeta(2))$. These follow by removing the specified factors and excluding each further common prime or prime square. The arms are independent on this rectangle before the tests. With $\zeta(2)=\pi^2/6$ the total reference mass is
+\[
+ \frac{\big[\log(2/q)(1/q-1/2)-(3/14)\log(10/7)\big]\log(16/9)}
+      {V_0 Z_0^2 (20\cdot21)^2\,\zeta(2)^2}
+      \simeq 4.58731548\,10^{-7}.
+\]
+The product in brackets removes the smaller rectangle on which neither of the first two coordinates exceeds $5/7$. The full first lower mass is approximately $5.06958536\,10^{-6}$.
+
+\boxx{\tagline{A guaranteed fraction}More than $9.0486\%$ of the first lower source already admits the raw two-level evolution. The explicit event alone would take about $2.18$ million independent unrestricted trials on average with an ideal success test. This count does not price the test or optimize over all isolated components.}
+
+{\small\color{grey}The directed calculation uses the single-arm integration of the \direc{5}. The script bounds $\pi$ by alternating arctangent series and all shell logarithms by rational intervals.}
+
+\pg{07}{Why a raw pulse fails on the full source}{A POSITIVE-MASS THREE-LEVEL OBSTRUCTION}
+A second event lies inside the very same first lower source. Take
+\[
+ 8/9<u_1,u_2<1/q^2,\quad (49/50)^2<u_3<1,\quad
+ \gcd(y_1,y_2)=400,\quad s(y_3)=441 .
+\]
+Now $a\mid441$, $b\mid400$ and $49/50<a/b<9/8$. The only levels are $1,q,q^2$. All are admitted, since their real coordinates exceed $1/2$ and the specified divisions are integral. There is no predecessor at $1/q$. The same product calculation as on p.~6 gives mass above $3.11\,10^{-16}$.
+
+\noindent\includegraphics[width=\linewidth]{paths.pdf}
+
+\subh{An obstruction independent of pulse duration}
+A diagonal gauge with entries $e^{\ii\eps\ell\log r}$ removes the phase on every edge. In level order the resulting matrix is
+\[
+ G_3=\begin{pmatrix}0&a&b\\ a&0&a\\ b&a&0\end{pmatrix},
+ \qquad a=\lambda_q,\qquad b=\lambda_{q^2}.
+\]
+Reflection exchanging the endpoints commutes with $G_3$. The antisymmetric component of the first endpoint has squared norm $1/2$ and is orthogonal to the middle at every time. Therefore
+\[
+       |\bra q e^{\ii sG}\ket1|^2\le 1/2
+                    \qquad \text{for every real }s .
+\]
+At the isolated-pair duration the actual probability here is about $0.316564$.
+
+\boxx[alert]{\warn{Role of the example}Positive measure suffices to exclude an operator identity on the full source. The small mass of this rectangle alone gives no large average error. Extra position controls can break the reflection. Pages 16--17 give a uniform approximation using such controls.}
+
+\pg{08}{Selecting a source without reading the data}{A HERALDED PROCEDURE AND ITS LIMITS}
+An ideal independent flag test accepts the lower event on p.~6. Its probability is independent of the input word, partner, and external reference. A fixed successful branch leaves that input untouched. Many independent attempts can retain the success index without retaining any additional information about the input. For a lower-event mass $p$ the probability of no success after $n$ trials is $(1-p)^n$.
+
+One may also accept the matched upper image and first apply a complete raw pulse there. This multiplies the acceptance probability by $1+q$. The initial occupation needs to be recorded or measured before this reset. It is independent of the logical input.
+
+\subh{What finite prime tests can do}
+Keep the real conditions and required factors of p.~6. For the residual finite digits check the absence of an extra common divisor or square factor only through prime $N\ge7$. The conditional probability that an untested prime violates one of these requirements is
+\[
+    1-\left(\frac{1/\zeta(2)}{\prod_{p\le N}(1-p^{-2})}\right)^2
+           \le 2\sum_{p>N}p^{-2}\le2/N .
+\]
+It is below $0.003436$ at $N=101$ and $0.000252$ at $N=1009$. For the conditioned reference mixture these are upper bounds on the channel distance from the ideal procedure, uniformly over inputs and wait times. They bound the exceptional mass, without asserting every exceptional orbit fails.
+
+\subh{A finite cylinder cannot certify isolation here}
+On any positive-measure subcylinder specified by real positions and finitely many prime tests within this first-level rectangle, a ratio different from $1,q$ can still be admitted on a positive subset. Restrict to a positive real margin from the boundaries. For a multiple $L$ of the tested primes use $(kL+1)/((k+1)L+1)$ with $k$ large. Both integers are units at the tested primes and are coprime. Requiring the denominator in $y_1,y_2$ and the numerator squared in $y_3$ costs only positive probability at other primes. All real coordinates remain above $1/2$ and below one.
+
+\boxx[alert]{\warn{Preparation is an operation}Unitary conjugation of a faithful normal state on a fixed finite supply keeps it faithful. It cannot place the entire output on a proper lower projection. Conditioning, fresh trials or an existing restricted sector change this resource question.}
+
 \end{document}
