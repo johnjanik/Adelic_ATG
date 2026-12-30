@@ -29,8 +29,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [Must the local response to modular motion be linear?](local-response/local-response.pdf) | Relative modular flows supply a linear term. Independent local contacts permit both first- and fifth-order signals. Exact preservation of the full field vacuum decouples faithful independent records in finite von Neumann algebras. | [Guide](local-response/README.md) |
 | [Can arithmetic matter keep a signed modular signal?](tangent/tangent.pdf) | One existing digit can cancel the first derivative of an independently calibrated state change. A local detector using 3/2 retains over 97% of its entropy curvature. Exact preservation would recover all joint marks. | [Guide](tangent/README.md) |
 | [Can an unchanged record restore a signed signal?](internal-reference/internal-reference.pdf) | Two labels using one position twice recover the signed signal without identifying the hidden digit. Permutation symmetry supplies a reference. The preparation leaves the routing operation open. | [Guide](internal-reference/README.md) |
+| [Who powers the arithmetic exchange?](routing/routing.pdf) | Conserving routes can use coherence from many weakly pulsed records. A static path admits relative modular time. Its phase convention and rate remain choices. | [Guide](routing/README.md) |
 
-**Next test** · Can a local matter interaction supply the [relative phase and energy required to exchange the labels](internal-reference/internal-reference.pdf#page=23) while keeping the same address for both contacts? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
+**Next test** · Can a fixed local matter law [distinguish the two routing phases](routing/routing.pdf#page=28) while controlling the physical energy per interval? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
 
 ## Reconstruction and information
 

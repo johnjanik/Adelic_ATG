@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the twenty-one gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/internal-reference/internal-reference.pdf) · [Reproduce the phase reference calculations](Black_Hole_Information/internal-reference/README.md)
+[Read the twenty-two gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/routing/routing.pdf) · [Reproduce the routing and energy calculations](Black_Hole_Information/routing/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -39,6 +39,8 @@ The [local response study](Black_Hole_Information/local-response/local-response.
 The [modular state study](Black_Hole_Information/tangent/tangent.pdf#page=4) holds the interaction fixed and calibrates the incoming perturbation independently. [One digit at two](Black_Hole_Information/tangent/tangent.pdf#page=8) can cancel the first-order field signal. Keeping a single position bit restores it. A [local detector using the joint ratio 3/2](Black_Hole_Information/tangent/tangent.pdf#page=21) retains over 97% of the relative entropy curvature of the specified source. [Preserving all of it](Black_Hole_Information/tangent/tangent.pdf#page=12) would require exact recovery of the joint marks.
 
 The [internal phase reference study](Black_Hole_Information/internal-reference/internal-reference.pdf#page=8) uses a correlation between two arithmetic labels to recover the signed signal without identifying the digit. [Three identically prepared copies](Black_Hole_Information/internal-reference/internal-reference.pdf#page=18) supply an unchanged reference through permutation symmetry. Recovery requires a stable local comparison. If the phase [affects the entire apparatus](Black_Hole_Information/internal-reference/internal-reference.pdf#page=20), the signal disappears again.
+
+The [modular routing study](Black_Hole_Information/routing/routing.pdf#page=5) computes what the swap borrows and returns. A stationary supply cannot recover the original ratio-two slope. [Many weakly pulsed records](Black_Hole_Information/routing/routing.pdf#page=17) can supply coherence at finite total modular preparation cost in a scaling limit. A [relative modular flow](Black_Hole_Information/routing/routing.pdf#page=27) implements both passages, but the reduced arithmetic data leave the routing law undetermined.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
