@@ -431,4 +431,91 @@ Use $S_\zeta$ in the flag construction. The same trace identities hold, and (8) 
 
 The distinction parallels the treatment of replicated modular inclusions in \Fnd{replicas}{34} and of compatible preparations in \Fnd{compatibility}{44}. A trace projection can exist and commute with another projection even when the two perturbed regional motions disagree. In particular the trace projection onto $\D$ that drops $T$ does not preserve the full density (9) for $\ell\ne0$.
 
+\pg{13}{What can the timing register see by itself?}{A DIFFERENT POSITIVE TEST}
+Could two regions calibrate the exchange by retaining the bare timing register and no label transitions? Keep signs $b=\pm1$. At a fixed public address let
+\[
+        w_0=\E[\chi b],\qquad
+        c_f=\langle\mathcal V_2\rangle_{\rm eq},\qquad
+        A_f=(1+c_f)/2,\quad D_f=(1-c_f)/2 .
+\]
+For a turn by $\phi$ on two thermal modes of equal occupation $N_f$,
+\[
+        c_f=\big[1+2N_f(1+N_f)(1-\cos\phi)\big]^{-1}.
+\]
+Indeed the single-particle rotation diagonalizes with eigenvalues $e^{\pm\ii\phi}$. Summing the two geometric thermal series with ratio $N_f/(1+N_f)$ gives the formula. These modes have zero displacement in (3).
+
+\subh{Read the last link}
+The equilibrium probe average of $W_2^\chi$ is $A_f I+\chi D_f X_L$. The normalized traces of $C S_b$ and $C S_bX_L$ are $1/4$ and $b/4$ respectively. The first product fixes only $00$ and the second fixes only $11$ with amplitude $b$. From (5) the clock marginal therefore has entry
+\[
+          (h_{a,\rm clock})_{32}
+             =\frac{K_{32}}{16 Z_a}\,(A_f+D_f w_0),
+      \qquad K_{32}=-\sqrt3\,\sinh a\cosh^2 a .                         \tag{12}
+\]
+The diagonal entries are independent of the exchange. Restricting to levels $2,3$, the eigenvalue gap of the normalized two-level density is
+\[
+    \frac{\sqrt{(K_{22}-K_{33})^2+
+                K_{32}^2(A_f+D_f w_0)^2/4}}{K_{22}+K_{33}} .
+\]
+This determines $w_0$ for calibrated $a\ne0$, $c_f<1$ because the factor in parentheses is nonnegative. The gap also determines the magnitude of the log eigenvalue ratio, observable as a relative modular frequency against the trace.
+
+\boxx{\tagline{Two candidates}At a fair sign, $b=1$ gives $w_0=0$ and $b=\chi$ gives $w_0=1$. The two spectra differ without an absolute phase convention for the clock. Compatibility imposes no preferred numerical value for this frequency.}
+
+\pg{14}{The same restricted flows can hide opposite signals}{AN EXACT OBSTRUCTION}
+The last link sees $w_0$ where the signed response sees $v=\E b$. For a fair $\chi$,
+\[
+         \E[b\mid\chi=+1]=v+w_0,\qquad
+         \E[b\mid\chi=-1]=v-w_0 .
+\]
+Consequently $|v|+|w_0|\le1$, and any point of this diamond is realized by the corresponding two conditional sign laws. Finite fair binary digits give the dyadic choices. The extremes $w_0=\pm1$ certify zero signal. The aligned clock value $w_0=0$ allows the full range $[-1,1]$.
+
+\subh{An identity for every link at once}
+Conjugate the path by $D_b$ on $L$ in each hidden fibre. For signs $D_b$ commutes with $C$, sends $S_b$ to $S$ and changes $W_j^\chi$ to $W_j^{\chi b}$. Thus
+\[
+        D_b\, h_a(\chi,b)\,D_b^*=h_a(\chi b,1).                        \tag{13}
+\]
+The same identity holds for the reference state. Every observable diagonal on $L$ commutes with this conjugation. After forgetting the hidden digits, the restriction of the \emph{entire pair} to
+\[
+   M_4(\text{clock})\otimes\operatorname{diag}(L)
+       \otimes M_2(R)\otimes\B(\text{probes})
+\]
+depends only on the distribution of $\chi b$, for fixed public parameters. For signs this distribution is determined by $w_0$. Thus every subregion of this algebra has identical state pairs, cocycles and relative actions when the laws of $\chi b$ agree.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Exchange law} & $w_0$ & $v$\\
+\midrule
+$b=1$ & $0$ & $1$\\
+$b$ from the next independent binary digit of $y_2/2$ & $0$ & $0$\\
+$b=-1$ & $0$ & $-1$\\
+$b=\chi$ & $1$ & $0$\\
+\bottomrule
+\end{tabularx}
+
+The extra fair digit is already available under Haar measure on the lower endpoint. It can act as a controlled phase without being reported. The indistinguishability concerns the two equilibrium states used to define the flows. A pulsed coherent input in (2) distinguishes the routes.
+
+\pg{15}{A measurement that recovers the missing number}{OBSERVABLE CONSEQUENCES}
+There is a direct readout in the timing block. It requires no hidden digit and no estimation of the logarithm of a density. In the state (9) measure the two commuting observables
+\[
+      M_0=X_T\otimes I,\qquad M_1=X_T\otimes X_L X_R .
+\]
+Since $\tau_4(T_m)=1/2$ and $\tau_4(T_m X_LX_R)=v/2$, their means satisfy
+\[
+     \langle M_0\rangle=\ell/2,\qquad
+     \langle M_1\rangle=\ell v/2,\qquad
+     v=\frac{\langle M_1\rangle}{\langle M_0\rangle}.                  \tag{14}
+\]
+On the whole register extend both operators by zero outside $p$. Both means acquire the same factor $d/(2Z_a)$, which cancels. An unknown common clock phase can be handled by also measuring the $Y_T$ quadratures on separate trials and taking the ratio of the two complex amplitudes.
+
+If each mean has error at most $\eta<|\ell|/2$ in the normalized middle experiment, the ratio error is at most $2\eta/(|\ell|/2-\eta)$, by $|v|\le1$. At small $a$ the denominator is small. There is no lower bound on $|a|$ from overlap agreement.
+
+\subh{Which part of a field signal is protected?}
+Write the aligned first derivative as $\mathcal R_0=\int q(r)\,\nu(\dd r)$, absorbing all pulse, supply and activation factors into the signed weight $q$. The exchange multiplies the conditional $X$ response in (2) by $v(r)$ when the conditional tangent is independent of the remaining hidden choice. Thus
+\[
+     |\mathcal R-\mathcal R_0|\le \int |q(r)|\,\big(1-v(r)\big)\,\nu(\dd r)
+             =\int |q(r)|\,\eps_r^2(t_*)\,\nu(\dd r).                 \tag{15}
+\]
+Use (8) at fixed $a\ne0$ separately at each public address. Additional supply settings can be included among these public variables. The last equality uses the norm before integrating out the digit in the state.
+
+\boxx[alert]{\warn{Interpretation}When $q$ changes sign, an unweighted average visibility need not equal the ratio of the two integrated slopes. A small absolute error can still be a large fraction of a nearly cancelling signal. The readout (14) itself uses coherent label transitions.}
+
 \end{document}
