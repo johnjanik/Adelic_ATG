@@ -468,4 +468,84 @@ By (5), $z'_s=b_qs+O(s^2)$. Put $\beta=b_q^2 H^2$. At $s=s_n$,
 \]
 The second moment stays bounded even though the operator norm may grow. This distinction permits an estimate in operational trace distance from the difference of the means.
 
+\pg{17}{How much can a comparison change the sum?}{POSITION PRESERVATION AND REPLICA CONSISTENCY}
+For each $n$ let $\Phi_n$ be a normal unital completely positive map on the $n$ raw triples. Assume it fixes all positions pointwise and is permutation equivariant. Assume also that on a two-slot observable it acts in those slots alone. The two-slot map may depend on $n$. These hypotheses hold for a permutation-equivariant replica family consistent under adjoining unused records. We state them explicitly because the reference state does not impose them on every operation.
+
+From (4), the image of $A_i A_j^*$ has a multiplier $c^{(n)}$ on the two matched addresses, of modulus at most one. Identify both addresses with their lower endpoints. Write
+\[
+                  m_n=\int c^{(n)}(x,y)\,\dd\mu(x)\dd\mu(y).
+\]
+This is real, since interchanging the slots and taking the adjoint conjugates the coefficient and reverses the lower addresses. The same multiplier applies to $V_i V_j^*$ without the calibration phases, by the multiplicative domain.
+
+\subh{First and second moments after comparison}
+At $s=H/\sqrt n$ put $\omega_n=\omega_{s,n}$ and $\omega'_n=\omega_n\circ\Phi_n$. Then
+\[
+            \omega'_n(W_n)=\beta m_n+o(1),\qquad
+            \omega'_n(W_n^2)\le M+o(1).                              \tag{18}
+\]
+For the mean, (6) on two slots gives the same uniform $O(|s|^3)$ bound for every multiplier. Spectators do not occur by assumption. Multiplication by $n-1$ leaves an $o(1)$ remainder.
+
+For the second moment, each nonzero product in (16) is a position projection or a partial shift with a position multiplier of modulus at most one after applying the channel. It retains frequency zero because the multiplier is diagonal. The absolute integral on each unpaired slot is bounded by the total variation $b_q|s|+O(s^2)$ from (5), also for the adjoint. A slot paired on itself gives the mass $a_s$ or $d_s$, and spectator measures have mass one. Use these bounds in the counts on p.~16 to obtain (18).
+
+\boxx{\tagline{No factorization of the noise}The higher moments need no assumption that the map is a tensor power. Correlated changes of the off-diagonal entries are allowed. Pair consistency identifies the same averaged loss throughout the sum.}
+
+\pg{18}{A collective lower bound for sector loss}{THE ASYMPTOTIC THEOREM}
+For the probability laws $P,Q$ of the same scalar observable under two states, Cauchy--Schwarz with the measure $|P-Q|$ gives
+\[
+     |\E_P X-\E_Q X|^2
+         \le 2\,\td(P,Q)\,(\E_P X^2+\E_Q X^2).
+\]
+This uses $|P-Q|\le P+Q$ as measures. The trace distance of the two states bounds that of the measured laws from above. Apply the inequality to the spectral measurement of $W_n$. Equations (17)--(18) imply
+\[
+ \boxed{\ \td(\omega_n,\omega'_n)
+              \ \ge\ \frac{\beta^2}{4M}(1-m_n)^2-o(1).\ }             \tag{19}
+\]
+Thus vanishing error on the complete stationary experiment forces $m_n\to1$ for every fixed active edge. The test uses the prepared states themselves.
+
+\subh{Return to the timing clock}
+Use (8) on four of the $n$ slots, with the remaining records in reference states. Embed a clock state by using the normalized reference distribution of its unreported addresses, and restrict the compared output back to the clock. At equilibrium the four levels have equal weights and their matrix units intertwine the reference density. This defines the same address distribution in the four identified corners.
+
+The middle entry is the two-slot product times a balancing projection. The projection is fixed and multiplies through $\Phi_n$. Pair consistency removes the balancing and spectator coordinates from the coefficient. The conditional lower-address law is precisely $\mu\otimes\mu$. Consequently the induced middle multiplier is $m_n$. From (1) the sector success probability tends to one. Moreover
+\[
+          \int |1-c^{(n)}|^2\,\dd(\mu\otimes\mu)\le 2(1-m_n).
+\]
+This is a mean-square conclusion. It does not give uniform control on arbitrarily rare addresses.
+
+\boxx[alert]{\warn{Scope}Equation (19) is a constraint on families required to approximate the original stationary states in trace distance. It does not turn unrestricted ATG tensor convertibility into such a requirement. The operator $W_n$ has a bounded second moment on these states. A low-height implementation of its spectral measurement remains open.}
+
+\pg{19}{How strong is the bound in this arithmetic model?}{SCALES AND FAILURE MODES}
+For the first $3/2$ edge, $b_q^2\simeq3.0874\,10^{-10}$. At $H=1$ the lower bound coefficient in (19) is of order $10^{-16}$. Its positivity is mathematically significant for convergence to zero. A practical measurement at this scale would be difficult.
+
+\noindent\includegraphics[width=\linewidth]{collective.pdf}
+
+Here $\zeta=\beta/p$, so the coefficient of $(1-m_n)^2$ is $\zeta^2/[4(q+(1+q)\zeta+\zeta^2)]$. The plot uses $q=3/2$. Raising the scaled preparation amplitude $H$ increases this coefficient, with an entropy cost proportional to $H^2$. All limits hold at fixed $H$ as $n\to\infty$.
+
+\subh{What if the chosen pair is exceptional?}
+Without permutation equivariance, an operation can completely dephase a single named raw slot while leaving all others unchanged. For instance conjugate that slot by $I-2P$ with probability one half, independently of everything else. This kills its $V$ and therefore the middle coherence of a clock using it. The operation fixes positions, commutes with total modular time and fixes the reference.
+
+The raw product trace distance changes by at most $2\td(\rho_{s_n},\rho)=O(n^{-1/2})$ by the triangle inequality and contractivity, since only one slot changes. Applying the stationary average cannot increase the error. Thus a named clock can fail even though the error on the full stationary family tends to zero.
+
+\boxx{\tagline{Different limits}The bound on p.~18 concerns a loss applied consistently to interchangeable pairs. The disjoint-clock calculation on p.~15 compares a smaller reported experiment. The exceptional-slot example here deliberately breaks interchangeability.}
+
+\pg{20}{Does the earlier field detector see the coherence?}{THE FOUR-STAGE PATH}
+The earlier route can be tested on (8) because all four words have equal reference weight and every link is neutral. This uses the reflected marks as well as the joint ones. The equilibrium clock is tracial. In the pulsed experiment the incoming clock is $\Gamma_s$, independent of the signal and its supplies. A probe has idle mean zero for the chosen field statistic.
+
+Use the path in the \rout{23}, with fields 1 and 2 coupled only on the first and last link, respectively. Let $G_j$ be the link gates, $U_j=G_j\cdots G_1$, $U_0=I$. If $k(t)$ is the bare clock propagator with link strengths $\sqrt3,2,\sqrt3$ in unit rate, the full block from $j$ to $i$ is
+\[
+                         k_{ij}(t)\, U_i U_j^* .                      \tag{20}
+\]
+Conjugating the bare path by the diagonal of the $U_i$ proves this formula. All repeated paths have already been summed.
+
+\subh{The product observable is exactly insensitive}
+For either middle input $j=1,2$, the two paths to a fixed final level $i$ act on at most the first field if $i=0$, at most the second if $i=3$, and neither if $i=1,2$. In every case at least one field is idle on both sides of the density matrix. Independence and its zero mean remove the entire $12$ cross term from the field product expectation. They remove the middle populations as well.
+
+Consequently the measured product is exactly the same on $\Gamma_s$ and $\diag\Gamma_s$ for all times, even if one records the final clock position in the joint statistic. Only the two endpoint inputs contribute after summing over final positions. When the forward and reverse circuits have equal product mean as in the prior route, the multiplying transfer weight is
+\[
+    \big(1-2t_s\big)\sin^6 t
+             =\big(\tfrac12+O(s^4)\big)\sin^6 t .
+\]
+This leaves the original leading signal intact conditional on clock activation.
+
+\boxx[alert]{\warn{Consequence}The new input contains a genuine sector signal that the original field product does not require. Preserving that readout alone cannot justify preservation of the timing sectors. This calculation does not cover arbitrary additional field or clock measurements.}
+
 \end{document}
