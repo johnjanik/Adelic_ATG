@@ -267,4 +267,90 @@ On each triple use the independent matrices $I,P,Q,V,V^*$, with the reflected un
 
 \boxx{\tagline{Accounting}The same writer price is a comparison of two specified gates. It does not imply that doing nothing costs $\log_2 5$. The next pages compute the whole autonomous transfer separately. Creating the marks, the initial probes, or the continuous global pulse is outside both finite tensor prices.}
 
+\pg{11}{An exact price difference with idle inputs fixed}{THE COMPLETE TRANSFER TENSOR}
+At the transfer time $t_*$, let $D=G_3G_2G_1$ denote the endpoint circuit on matter. It and the middle swap $S$ are involutions. On either clock the full operator, including the complement, is
+\[
+ \begin{aligned}
+ U&=I-\Pi\otimes I_{\mc}
+    +\sum_{j=0}^3 \ket{c_{3-j}}\bra{c_j}\otimes D_j,\\
+ D_0&=D_3=D,\qquad D_1=D_2=S .
+ \end{aligned}                                                       \tag{10}
+\]
+Here $D_j$ denotes a matter operation, distinct from the working controls in (3). The identity and four transfers are five product terms. The four subtracted positions naively give four more.
+
+\subh{Lower bounds from matrix rank}
+For $T$ flatten both working sites against everything else. Its four working projections are independent and paired with four distinct balancing projections. The identity is independent because of the remainders. The four working transitions are distinct off-diagonal units paired with four distinct balancing transitions times nonzero matter matrices. This gives rank $9$, exactly the nine-term upper bound.
+
+For $C$ use $W_1 B_1$ versus $W_2 B_2$ and matter. The active diagonal terms have the following incidence table. A one denotes a subtracted clock projection, with the common matter identity suppressed.
+\[
+\begin{array}{c|rrrr}
+     & 00&01&10&11\\ \hline
+  00 &0&0&0&1\\
+  01 &0&1&0&0\\
+  10 &0&1&1&0\\
+  11 &0&0&0&0
+\end{array}
+\]
+This has rank three. The identity adds one. On the left, the two transfer pairs are $01\leftrightarrow10$ and $00\leftrightarrow10$. On the right they are $01\leftrightarrow10$ and $11\leftrightarrow01$. Thus all four off-diagonal terms are independent on each side. The flattening rank is $8$.
+
+\boxx{\tagline{Remaining step}One must exhibit an eight-label rate for $C$. The smaller flattening alone would not justify an upper bound for a tensor on five separate sites.}
+
+\pg{12}{Why eight labels suffice asymptotically}{AN EXPLICIT RATIONAL RESTRICTION}
+Write $[b]$ for a local level projection and $[w]$ for their product. The first three words of $C$ are $0011,0101,1001$. They differ from $0001$ in just one of its first three positions. Their sum of projections is the linear coefficient of
+\[
+                  B(t)=([0]+t[1])^{\otimes3}\otimes[1].
+\]
+Replace those three diagonal terms of $\Pi$ by $(B(t)-B(0))/t$ in (10), obtaining $U(t)$. This is a polynomial in the interpolation variable $t$, unrelated to physical or modular time. It has degree two and constant term $U$. For any nonzero rational $t$ the replacement costs two product terms. With the fourth projection, identity and four transfers there are eight terms.
+
+For a block of $k$ copies, $U(t)^{\otimes k}$ has degree at most $2k$. Interpolating from $t=1,\ldots,2k+1$ gives its constant term $U^{\otimes k}$ as a rational sum of at most $(2k+1)8^k$ products. The rate bound is
+\[
+             3+\frac{\log_2(2k+1)}{k}\ \longrightarrow\ 3 .
+\]
+This is a restriction argument. The interpolating tensors are never used as time evolutions.
+
+\subh{Height control in the dyadic preorder}
+Fix $k$ for a desired rate slack before increasing the number $n$ of copies. Use the same finite rational decomposition on whole blocks and an ordinary decomposition on the bounded remainder. Clearing denominators of local maps gives an integer restriction to $d_n U^{\otimes n}$ with map entries and positive integer $d_n$ bounded by $2^{O_k(n)}$. Indeed the denominators can be cleared once per site of a fixed block, independently of the shared label.
+
+Write $d_n=2^a b$ with $b$ odd. Apply $2^{-a}$ at one site and multiply there by the inverse of $b$ modulo $2^{(c+2)n}$ for the requested arithmetic precision $c$. Entries of $U$ have denominator dividing four. Hence the remaining error lies in $2^{cn}\Z$ entrywise, with no small real remainder. The resulting maps have linear logarithmic height for fixed slack and precision. This verifies the claimed rate with the original comparison convention.
+
+\pg{13}{One common phase removes the price gap}{WHAT HAPPENS TO A REJECTED INPUT}
+The word $1010$ is rejected by both $C$ and $T$. Put $E=[1010]$ and add $2E\otimes I_\mc$ to each Hamiltonian (6). This shift is neutral, commutes with both paths and leaves all active trajectories unchanged. It produces the same phase $-1$ at $t_*$. The new transfer in each case is
+\[
+                      U'=U-2E\otimes I_\mc .                          \tag{11}
+\]
+The two modified generators still have the same spectrum as each other. The extra term moves no positions. Equation (8) and the rejected matter readouts are unchanged.
+
+\subh{Two exact rank certificates}
+For $C$, (11) adds a product term to p.~12. In the table on p.~11 this term inserts a two in the formerly empty row $11$, column $00$. Hence the diagonal rank rises to four, giving total rank nine across the cut. The nine-label upper bound is attained in rate.
+
+For $T$, the original working cut still has rank nine. The new diagonal term adds a multiple of an existing column to another in the active permutation table. For the upper bound the three terms $[1100]+[1001]+2[1010]$ are the linear coefficient of
+\[
+         [1]\otimes([0]+t[1])\otimes([0]+2t[1])\otimes([0]+t[1]).
+\]
+Two other subtracted projections remain. The interpolation argument gives $5+2+2=9$ shared labels in rate.
+
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+\textbf{Shared amplitude bits per copy} & $C$ & $T$\\
+\midrule
+Identity on rejected words & $3$ & $\log_2 9$\\
+Common sign on $1010$ & $\log_2 9$ & $\log_2 9$\\
+\bottomrule
+\end{tabularx}
+
+\boxx[alert]{\warn{The phase has observable content}On $C$, both $0110$ and $1010$ are unused. Their equal superposition is taken to its orthogonal difference by the extra phase. Even the raw pulsed input has a cross entry $uv|z|^2$ between those two words. A requirement to preserve the entire rejected quantum state can exclude this example.}
+
+\pg{14}{Which costs and symmetries agree?}{INTERPRETING THE PRICE COMPUTATION}
+\subh{The exact conclusion from the rates}
+With the identity completion, sharing is strictly cheaper in the four-word family at transfer time. The gap is $\log_2(9/8)\simeq0.169925$ bits per copy. Swapping the two balancing sites covers both remaining word assignments. The program checks all four assignments, each with the identity and either possible single sign on the two unused binary words of weight two.
+
+If both indices of the reversible density transformation are retained locally, the tensor is $U\otimes\overline U$ with sites regrouped. The cut ranks square. Taking two copies of the product decompositions or the interpolation bounds gives the matching upper rates. All entries in the table on p.~13 then double.
+
+\subh{Operator height and motion of the individual arms}
+All four complete transfers have the same operator height. In the finite position basis, including one remainder per record, they are real orthogonal with dyadic entries. The controlled turns have denominators dividing two, and the endpoint product has an entry of denominator four. For example, choosing a probe input in each exchanged pair gives two factors of $1/2$ for the two separate turns. The outer label permutations preserve this denominator. Hence the real operator norm is one and the largest finite entry norm is four at two and one at odd primes. The log operator height is $\log 4$ in natural units. The Euclidean coefficient height adds $\tfrac12\log N$ in dimension $N$, as in \Fnd{measured}{20}, p.~17.
+
+There is a difference if one counts scalar dilations separately along each direct link. Put $h(q)=\log\max(a,b)$ for $q=a/b$ reduced. One working or reflected move uses $4h(q)$ summed across the three arms, by \Fnd{measured}{20}, p.~6. The successive numbers of changed triples are $(2,2,2)$ for $C$ and $(2,4,2)$ for $T$. The sums are $24h(q)$ and $32h(q)$. This accounts for one traversal using those specific arrows. It is a different quantity from the tensor rate of (10).
+
+\boxx{\tagline{Selection}The rate gap is a conditional way to favor sharing. It requires a particular placement of the sites, an idle extension and a reason to minimize this cost. Reversibility alone supplies none of these optimization requirements.}
+
 \end{document}
