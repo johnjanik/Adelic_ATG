@@ -311,4 +311,117 @@ At $\Tst=\pi/2$ the endpoints exchange with $D$ and the middle acts by $L_\theta
 
 \boxx{\tagline{No hidden choice of readout time}For this rotated clock, each marked middle word has the same probability from the two endpoints. For the original reversal even a perfect measurement gives zero contrast at the midpoint. A nonzero signed average requires more care than the existence of intermediate positions.}
 
+\pg{12}{Recover direction without logging a start}{A RESPONSE IDENTITY FROM THE ARITHMETIC INPUT}
+Use any fixed evolution on $T$ and independent matter. Let $F_1(r,t)$ be the probability of reading $01$ on the selected input (2). The four columns $p_{1|j}$ of the experiment are independent of the setting. Linearity in (2) gives
+\[
+  F_1(r,t)=F_1(0,t)+\tfrac12r\,\Delta(t)
+        +\tfrac14r^2(p_{1|0}+p_{1|3}-p_{1|1}-p_{1|2}).              \tag{6}
+\]
+Consequently the derivative from positive $r$ gives the signed contrast. Using (3), the same statement is
+\[
+        \boxed{\quad \partial_s^2 F_1(r(s),t)|_{s=0}
+                       =\kappa\,\Delta(t).\quad}
+\]
+The calibration can be obtained directly by measuring $P_0-P_3$ in separate preparation runs. Conditioning on acceptance matters. An unconditional probability contains a derivative of the activation as well.
+
+\subh{A finite identity}
+Use two nonzero biases $u,v$ and a zero-strength control. Let $A(u)=2(F_1(u,t)-F_1(0,t))/u$ and similarly for $v$. Then
+\[
+                    \Delta(t)=\frac{v A(u)-u A(v)}{v-u}.
+\]
+The intervals in (4) guarantee that strengths $1/2$ and $1$ have distinct positive biases. This experiment needs repeatable timing. It needs no separate endpoint-conditioned source and stores no initial word.
+
+\boxx[alert]{\warn{Identifiability requires a fixed channel}The proof uses the independent matter law and the same matched-address dynamics for all $s$. If the pulses also change matter, or the apparatus acts on hidden addresses whose conditional law varies with $s$, the observed curvature can include that response. If only the pooled event $P_m$ is read, the two endpoint probabilities in (5) sum to the same value, and the witness can vanish.}
+
+\pg{13}{Let a second copy supply the time reference}{THE COMMON MODULAR AVERAGE}
+Give each independent selected copy the same setting $r$ and tracial matter. Read the signed position observables
+\[
+                  X=P_0-P_3,\qquad Y=P_1-P_2 .
+\]
+For the family on p.~9 the transition table is doubly stochastic. Its middle-to-middle block is symmetric in the probabilities, and so is the endpoint block. From (2) and (5) the two means at a fixed time are
+\[
+     x(t)=r c(1-p(t)/3),\qquad y(t)=r f c\,p(t).                      \tag{7}
+\]
+For example the endpoint difference from zero is $\cos^6t-\sin^6t$. The middle inputs have equal weights and their contributions to both differences cancel.
+
+\noindent\includegraphics[width=\linewidth]{paired.pdf}
+
+The figure uses the reversal $f=1$ and shows one transfer. On the product of the two tilted states the modular parameter is common. The stationary projection for the relative action averages the product over that one parameter. The generator has spectrum $-2,0,2,4$, so it suffices to average $t$ uniformly over $[0,\pi]$. Write this mean as $\av{\cdot}$. Conditional independence of the two copies at a given time yields
+\[
+    \av{x}=\av{y}=0,\qquad
+    \boxed{\av{x y}=\tfrac{21}{256}r^2 f} .                           \tag{8}
+\]
+In fact $x y=r^2 f c^2 p(t)(1-p(t)/3)$. Its sign cannot cancel under any common time law with positive mass away from the zeros. The coefficient in (8) uses the uniform mean.
+
+\pg{14}{What synchronization supplies}{ONE MODULAR PARAMETER OR TWO INDEPENDENT AVERAGES}
+Let $\alpha_t(A)=V(t)^*A V(t)$. The actual stationary observable behind (8) is
+\[
+         \frac1\pi\int_0^\pi \alpha_t(X)\otimes\alpha_t(Y)\,\dd t .
+\]
+This is the canonical finite-dimensional conditional expectation of $X\otimes Y$ onto the fixed algebra of the diagonal action. It is invariant under a common change of time origin. It can also be estimated by paired runs with a common uniform time. Averaging separately in the two copies gives the product of the two means, which is zero. The two projections onto stationary observables answer different questions.
+
+\subh{Exact harmonic content}
+For $z=2t$ one has
+\[
+ \frac{x(t)}r=\frac{15\cos z+\cos 3z}{16},\qquad
+ \frac{y(t)}r=\frac{3f(\cos z-\cos 3z)}{16}.
+\]
+Orthogonality gives (8) and
+\[
+       \av{x^2}=\tfrac{113}{256}r^2,\qquad
+       \av{y^2}=\tfrac{9}{256}r^2 f^2 .
+\]
+These squares use different copies of the same readout. Squaring one outcome instead gives an ordinary position probability. For $r\ne0$, two choices of the second readout recover $f=(113/21)\av{xy}/\av{x^2}$ in this family.
+
+\subh{A relative time offset has a measurable effect}
+For $b=\cos(2\delta)$ one obtains
+\[
+       \av{y(t)x(t+\delta)}
+             =\frac{3r^2 f}{256}\, b(9-2b^2).
+\]
+A quarter-period offset erases this signed witness. A random offset supported on $|\delta|<\pi/4$ preserves its sign if independent of uniform common time.
+
+\boxx{\tagline{What is intrinsic}The product modular flow supplies a common parameter for the specified product states. Constructing that flow does not require an apparatus to record the product observable or to preserve every joint stationary correlation.}
+
+\pg{15}{A test for an arbitrary autonomous exchange}{REMOVE THE EVEN RESPONSE WITH TWO PULSE SETTINGS}
+Let $V(t)$ be any finite autonomous unitary group on $T$ and matter. Require exact exchange of both endpoint subspaces at $\Tst$. Use tracial matter, so row sums of $p_{i|j}$ equal one. Put $B(t)=p_{1|0}+p_{1|3}-1/2$. Equation (6) becomes
+\[
+            F_1(r,t)-1/4=\tfrac12 r(\Delta(t)+r B(t)).
+\]
+On two copies measure $P_1- I/4$ in both at the same time. The common stationary value of the product is $C(r)=\av{(F_1(r,t)-1/4)^2}$. Use the long-time mean for arbitrary spectra. Finite frequency expansions give this mean without a periodicity assumption.
+
+\subh{Why two settings suffice}
+The endpoint exchange transports the maximally mixed state of each endpoint to that of the other. By autonomy, time translation by $\Tst$ interchanges $p_{1|0}$ and $p_{1|3}$. Thus $\Delta$ changes sign and $B$ stays fixed. Their product has zero mean. For any distinct positive calibrated biases $u,v$ we have
+\[
+ G(r)=4C(r)/r^2=\av{\Delta^2}+r^2\av{B^2},
+ \qquad
+ \boxed{\displaystyle \av{\Delta^2}
+       =\frac{v^2G(u)-u^2G(v)}{v^2-u^2}} .                                                       \tag{9}
+\]
+The two members of each pair can use the same pulse strength. If $\Delta$ is a finite exponential sum, its mean square equals the sum of squared moduli of its distinct-frequency coefficients. Hence (9) is positive exactly when there is some time with nonzero contrast.
+
+\boxx[alert]{\warn{Beware of a false signal}A positive $C(r)$ alone can arise from the even response. Since $|B|\le1/2$, one setting suffices if $C(r)>r^4/16$. In the seven-label clock the value is $11r^4/512$ and (9) returns zero. The result above uses the global modular evolution of the interaction. The regional restrictions on p.~10 have different generators.}
+
+\pg{16}{When the measurement certifies a price}{AUTONOMY CONNECTS AN INTERMEDIATE COUNT TO THE FINAL UNITARY}
+Write $V_*=V(\Tst)$, $R=I-\Pi$ and assume literal identity on rejected inputs at transfer. Let $\sigma(t)$ be the evolving endpoint-zero state with tracial matter. By commutation of the propagators and the paired endpoint input,
+\[
+ \Delta(t)=\Tr\big(\sigma(t)(P_1-V_*^*P_1 V_*)\big).
+\]
+The difference is supported on the middle pair. Its norm is the norm of $[V_*,P_1]$, equal to the common norm of the two middle moves. Indeed the squares of those norms are the norms of $I-AA^*$ and $I-A^*A$ for $A=(V_*)_{11}$. Therefore
+\[
+        \av{\Delta^2}>0\quad\Longrightarrow\quad
+           (V_*)_{12}\ne0,\qquad (V_*)_{21}\ne0 .
+\]
+This recovers the implication of the \prior{22} without preparing or logging the initial endpoint on the evolving trials.
+
+\subh{The five-site arithmetic comparison}
+For a rational transfer on $T$, write $E_{ij}^W,E_{ij}^B$ for the working and balancing units between selected words. With the four triples and one matter assembly as sites,
+\[
+       V_*=I+\sum_{i,j} E^W_{ij}\otimes E^B_{ij}
+                       \otimes\big((V_*)_{ij}-\delta_{ij}I\big) .
+\]
+The nonzero terms are independent on both sides of the working cut because the balancing words are distinct and the identity also touches remainders. The product expansion attains the cut bound by the \prior{5}. Each input that moves also has a changed diagonal by unitarity. Four directed moves thus force at least nine labels in rate.
+
+\boxx{\tagline{Consequence}A positive result in (9) certifies $\amp\ge\log_2 9$ under these hypotheses. For the original reversal equality holds. At $f=0$ the only moves are the endpoint exchange and all four diagonals change, giving $\log_2 7$. Observing a coherent superposition in place of $P_1$ changes this argument.}
+
 \end{document}
