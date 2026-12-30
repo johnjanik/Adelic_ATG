@@ -353,4 +353,101 @@ There is a difference if one counts scalar dilations separately along each direc
 
 \boxx{\tagline{Selection}The rate gap is a conditional way to favor sharing. It requires a particular placement of the sites, an idle extension and a reason to minimize this cost. Reversibility alone supplies none of these optimization requirements.}
 
+\pg{15}{Look underneath the binary labels}{THE STATE OF THE UNREPORTED ADDRESSES}
+Even if the balancing pair reveals nothing, the working triples have more coordinates than their bits. We now include those coordinates. Identify the upper corner with the lower by $V$. An address is the point or operator left over in that common corner once the level has been removed. On the pulsed input define the two normalized address densities
+\[
+       \sigma_0=\frac{P h_s P}{a},\qquad
+       \sigma_1=\frac{V^* h_s V}{d},\qquad
+       a=\rho_s(P),\quad d=\rho_s(Q).                               \tag{12}
+\]
+Traces here use the original product trace. For selection $C$ the balancing positions are identical on the two middle inputs. By independence the conditional states of all unused arithmetic coordinates are
+\[
+       \sigma_0\otimes\sigma_1\otimes\beta,\qquad
+       \sigma_1\otimes\sigma_0\otimes\beta
+\]
+with the same normalized balancing state $\beta$. The transfer (10) on those inputs only transports the matched addresses and applies the same matter swap. Consequently their trace distance $D_{\rm addr}$ survives the transfer, also for the unused states conditional on the two final middle positions. It obeys
+\[
+        \td(\sigma_0,\sigma_1)\le D_{\rm addr}
+                                 \le 2\td(\sigma_0,\sigma_1).
+\]
+Use restriction to one factor for the lower bound and the triangle inequality for the upper one.
+
+\subh{There is no first-order address distinction}
+At $s=0$, $V^*hV=qPhP$. Also $V^*GV=PGP$ on the lower corner. Indeed between two lower points connected by a joint ratio $u$, the corresponding upper points are connected by exactly the same ratio with the same $r$. Both endpoints already belong to the window. The compressed rational arrows test just the endpoints. This proves equality term by term in (2).
+
+Thus $V^*[G,h]V=qP[G,h]P$. The diagonal mass derivatives vanish and the normalized derivatives in (12) coincide. Trace-norm Taylor expansion for the bounded pulse yields
+\[
+                              D_{\rm addr}=O(s^2).                   \tag{13}
+\]
+We next prove that for the full first edge the quadratic term can actually be seen with position measurements alone. No external purification of the original mixed input is counted as an arithmetic address.
+
+\pg{16}{Two kinds of ratio-two addresses}{AN EXPLICIT PAIR OF ARITHMETIC REGIONS}
+Use $q=2$ and the full first edge $P=J_2^*J_2(I-J_2J_2^*)$. Write $w_i=1/x_i$ and use the following set of lower positions,
+\[
+  2<w_1,w_2<9/4,\qquad 1<w_3<6/5,\qquad
+  y_1\widehat\Z+y_2\widehat\Z=2\widehat\Z,\qquad
+  y_3\in48\widehat\Z .
+\]
+Here the ideal condition says that after dividing $y_1,y_2$ by two no prime divides both. Split this set into $A$ where $9\nmid y_3$ and $B$ where $9\mid y_3$. The letters $A,B$ on pp.~16--18 denote subsets of one working triple.
+
+\subh{Enumerate every possible joint step}
+For a reduced ratio $t$, its denominator divides both $y_1,y_2$, hence divides two. The real bounds require $1/\sqrt{w_3}\le t\le\min(w_1,w_2)$. Only $1,3/2,2$ are possible. In particular $1/2$ is absent. Under $2$ the first two new depths are one. The third is four, requiring $12\mid y_3/4$, exactly the stated divisibility by 48.
+
+For $3/2$ the first two depths again equal one. On the third arm $w_3$ becomes $9w_3/4$ of depth two and $y_3$ becomes $4y_3/9$. This is in $2\widehat\Z$ exactly when $9\mid y_3$. Thus the complete allowed ratios from each lower point are
+\[
+               A:\ \{1,2\},\qquad B:\ \{1,3/2,2\}.                  \tag{14}
+\]
+Any string of allowed steps must end at one of these points, since its product is a rational ratio with both endpoints in the window. Conversely the ratio of any two displayed vertices connects them directly. This proves that the calculated orbits are complete.
+
+\boxx{\tagline{Meaning}The third vertex on $B$ couples to the lower and upper endpoints with different strengths. Its effect on the diagonal probabilities begins in the second derivative of the pulse.}
+
+\pg{17}{A measurable difference at second order}{THE FULL FIRST EDGE LEAKS INFORMATION}
+Index the vertices in (14) by their ratios $t$. Relative to the density at the lower point their equilibrium weights are $t$. The pulse matrix between vertices $t,t'$ has magnitude $\lambda_{\max(t/t',t'/t)}$ for distinct vertices. The phases are removed by the diagonal $t^{\ii\varepsilon r}$, so all position probabilities below are independent of orientation.
+
+Let $f_A(t,s)$ or $f_B(t,s)$ be the new diagonal density divided by its equilibrium value at the same vertex. Expanding the finite matrix exponential gives
+\[
+  f(t,s)=1+s^2\sum_{t'\ne t}(t'/t-1)
+                       \lambda_{\max(t/t',t'/t)}^2+O(s^4).
+\]
+The linear term vanishes. The quadratic term comes from $GhG-(G^2h+hG^2)/2$. After removing phases the generator is real, so diagonal probabilities are even in $s$. The extra vertex in $B$ contributes $\lambda_{3/2}^2/2$ at the bottom and $-\lambda_{4/3}^2/4$ at the top. Consequently
+\[
+ \log\frac{f_B(1,s)f_A(2,s)}{f_A(1,s)f_B(2,s)}
+        =\kappa s^2+O(s^4),\qquad
+ \kappa=\tfrac12\lambda_{3/2}^2+\tfrac14\lambda_{4/3}^2>0.             \tag{15}
+\]
+\subh{A test that needs no access to the rest of the orbit space}
+Write $p_A,p_B$ for the reference masses of the two lower sets and $p=\rho(P)$. Report whether the first unreported address lies in $B$ and the second in $A$. The absolute difference of its probabilities on the two alternatives is
+\[
+ \frac{2p_Ap_B}{ad}
+       |f_B(1,s)f_A(2,s)-f_A(1,s)f_B(2,s)|
+       =\frac{p_Ap_B}{p^2}\kappa s^2+O(s^4).
+\]
+Here $a=p+O(s^2)$ and $d=2p+O(s^2)$. This single event bounds the trace distance from below. Together with (13) it proves $D_{\rm addr}=\Theta(s^2)$ at the full first ratio-two edge for sufficiently small nonzero pulses.
+
+\boxx[alert]{\warn{Location of the information}The working addresses carry this distinction. The balancing records themselves are still identical in $C$. Calling all unused systems a single environment would conceal the difference between these conclusions.}
+
+\pg{18}{An exactly clean arithmetic example}{WHAT THE SMALLER REGION COSTS}
+Replace $P$ on the working records by $A$ alone, with the corresponding upper image $J_2 A J_2^*$. The orbit now has exactly two vertices everywhere. The diagonal pulse ratios at the lower and upper endpoints are constants on $A$ for every $s$. No joint move connects two different lower points in $A$. Thus both normalized densities in (12) equal $A h A/p_A$ as operators, even on the full address algebra. The same conclusion holds for the two working addresses together, and the shared balancing pair is identical on the alternatives.
+
+This example still has a coherence signal in the pulsed input. The lower-to-upper amplitude has a first derivative proportional to the average of $e^{-\ii\varepsilon r\log 2}$ on $A$. Since $|r|<\log(9/8)$ its real part is strictly positive. A shared middle exchange therefore survives for all sufficiently small nonzero strengths.
+
+\subh{Haar masses and activation}
+Let $V_0,Z_0$ be the trace and state window volumes with measures $\dd w/w^2$ and $\dd w/w$ respectively, multiplied on each shell by $1/L_{\lfloor w\rfloor}$. The ideal condition has probability $1/(4\zeta(2))$, by independence over primes. The $B$ fraction among multiples of 48 is $1/3$. Thus
+\[
+ p_A+p_B=\frac{\log(9/8)\log(6/5)}{18\cdot4\zeta(2)\cdot48 V_0 Z_0^2},
+                       \qquad p_A=2p_B .
+\]
+For comparison restrict both balancing records to the reflected versions of the same edge. Values are rounded.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Working selection} & \textbf{Lower mass} & \textbf{Activation at zero}\\
+\midrule
+Full first ratio-two edge & $3.08788\,10^{-4}$ & $1.45467\,10^{-13}$\\
+Two-vertex subset $A$ & $4.45605\,10^{-6}$ & $6.30841\,10^{-21}$\\
+\bottomrule
+\end{tabularx}
+
+The numerical value of $\kappa$ is $1.64316\,10^{-5}$. The lower coefficient on p.~17 is $1.71091\,10^{-9}$. The low acceptance on $A$ is an example, with no optimality claim. The ideal test uses all primes. Its exact implementation cost is outside the finite gate calculation.
+
 \end{document}
