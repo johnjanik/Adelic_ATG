@@ -215,7 +215,7 @@ $\kappa$ & 3.19073 & 3.19148\\
 \end{center}
 
 \subh{Control the exponential}
-The conjugated generator $h^{-1/2}Gh^{1/2}$ has norm at most $B_*=\sum\lambda_t(\sqrt{t}+1/\sqrt{t})<0.028$. For the tail use $3/(2N^2 V^3)$ by summing over denominators. The bounded conjugate is obtained termwise by the eigenoperator relation, first on the density domain. In $h^{-1/2}h_s h^{-1/2}$ the product of the two exponential series has degree-$j$ norm bounded by $(2B_*)^j/j!$. Hence each relative mass remainder after (3) is bounded by
+The conjugated generator $h^{-1/2}Gh^{1/2}$ has norm at most $B_*=\sum\lambda_t(\sqrt{t}+1/\sqrt{t})<0.028$. For the tail use $3/(2N^2 V^3)$ by summing over denominators. The bounded conjugate is obtained termwise by the eigenoperator relation, first on the square-root domain of the reference density. In $h^{-1/2}h_s h^{-1/2}$ the product of the two exponential series has degree-$j$ norm bounded by $(2B_*)^j/j!$. Hence each relative mass remainder after (3) is bounded by
 $(2B_*|s|)^4/[24(1-2B_*|s|/5)]$ for $|s|\le1$.
 
 \pg{07}{The preparation distinguishes both endpoints}{MINIMAL LOSSLESS CLOCK OBSERVATIONS}
@@ -249,7 +249,7 @@ For a local channel $\Phi$ with trace distance errors $\epsilon_0,\epsilon_r$ on
 \]
 Indeed $D_r-D_0=r([0]-[1])/2$. Independent bit flips of probability $\eta\le1/2$ give equality with $\epsilon_0=0$, $\epsilon_r=\eta|r|$. Thus errors $o(s^2)$ suffice for asymptotically lossless discrimination on the local levels.
 
-\subh{A joint observation can merge the middle}
+\subh{A joint observation can merge the middle positions}
 On the full four-record arithmetic experiment let $\gamma$ exchange the two working triples and also the two balancing triples. The expectation $(I+\gamma)/2$ preserves the reference and all independent identical pulses, commutes with their common modular actions and fixes the selection. On $T$ it sends $P_1,P_2$ to $P_m/2$. Applying the same expectation independently to whole four-record cells is compatible with replicating those cells.
 
 \boxx[alert]{\warn{Locality of the device}This last expectation mixes the named sites. The separate-site conclusion presupposes the specified local input-output maps. A tensor comparison with a shared resource does not automatically remove communication or mixing from the physical dynamics. Even preserving every input bit imposes no requirement to write a history.}
@@ -312,7 +312,7 @@ At $\Tst=\pi/2$ the endpoints exchange with $D$ and the middle acts by $L_\theta
 \boxx{\tagline{No hidden choice of readout time}For this rotated clock, each marked middle word has the same probability from the two endpoints. For the original reversal even a perfect measurement gives zero contrast at the midpoint. A nonzero signed average requires more care than the existence of intermediate positions.}
 
 \pg{12}{Recover direction without logging a start}{A RESPONSE IDENTITY FROM THE ARITHMETIC INPUT}
-Use any fixed evolution on $T$ and independent matter. Let $F_1(r,t)$ be the probability of reading $01$ on the selected input (2). The four columns $p_{1|j}$ of the experiment are independent of the setting. Linearity in (2) gives
+Use any fixed evolution on $T$ and independent matter. Let $F_1(r,t)$ be the probability of reading $01$ on the selected input (2). The four conditional probabilities $p_{1|j}$ of the experiment are independent of the setting. Linearity in (2) gives
 \[
   F_1(r,t)=F_1(0,t)+\tfrac12r\,\Delta(t)
         +\tfrac14r^2(p_{1|0}+p_{1|3}-p_{1|1}-p_{1|2}).              \tag{6}
@@ -508,5 +508,102 @@ The second identity uses the averages of $\sin^4(2t)\cos^2(2t)$ and $\sin^6(2t)$
 Replace $L_\theta$ on p.~9 by $2^{-1/2}\left(\begin{smallmatrix}1&\ii\\\ii&1\end{smallmatrix}\right)$ on the middle. This unitary commutes with the middle swap matrix $X_m$. The terminal reversal, regional agreement and original pulsed matter history still hold. Now $f=0$, $M_{12}=\ii/4$ from the normalized trace of $S$, and $g=1/2$. The signed stationary correlation vanishes, while (9) returns $45/1024$.
 
 \boxx{\tagline{A direction fixed by the interaction}For the actual first-motion projection $K_1$ the coefficients are always $(1,0)$. Replacing $Y$ by $K_1-K_2$ gives $21r^2/256$ for every interaction in (11). This is a joint observable and does not certify the price of an exchange of the marked words.}
+
+\pg{21}{Can a finer arithmetic position rescue the test?}{MATCH THE ADDRESSES AS WELL AS THE BITS}
+On the full first edge, conditioning on a starting word can bias unreported arithmetic positions. Such a bias can identify an input before any propagation. The \bal{15}--18 exhibits this phenomenon for the working levels. Equation (1) compares matched input laws on spectator systems. Equations (2)--(9) concern the reduced clock.
+
+\subh{A positive-measure example with no such ambiguity}
+Restrict the lower working mark to
+\[
+ 2<w_1,w_2<9/4,\quad 1<w_3<6/5,\quad
+ 48\mid y_3,\quad 9\nmid y_3,\quad v_2(y_2)=1,
+\]
+with both common ideals $(y_1,y_2)$ and $(y_2,y_3)$ equal to $2\widehat{\Z}$. The local conditions have positive mass at two and three. At primes above three the excluded fraction is at most $2/\ell^2$ for prime $\ell$, with convergent sum. Use the reflected marks on the balancing triples.
+
+A joint step has denominator dividing the common divisor of the first two finite coordinates. Its ratio $t$ lies between $1/\sqrt{w_3}$ and $\min(w_1,w_2)$. On the working lower mark only $1,3/2,2$ are possible, and $3/2$ would require $9\mid y_3$. Exactly the two vertices $1,2$ remain. On the reflected lower mark the denominator divides two and $2/3<t<6/5$, giving only $1$. On the reflected upper mark it divides four and $\sqrt{8/9}<t<9/8$, again giving only $1$.
+
+Put $e=\sin^2(\lambda_2 s)$. In units of this subset's lower mass the four level masses are $1+e,2-e,1,2$. Thus $r=3e/(4+e)$. The two working orbit diagonals are constant multiples of their starting densities, and both reflected vertices are isolated. After matching each level, the complete conditional address states agree for either starting word.
+
+\boxx{\tagline{Consequence}Even retaining the clock addresses gives no middle position contrast at $f=0$ here. This exact selector tests all primes. It is an existence example. The bounds on the full edge used no such selection.}
+
+\pg{22}{How hard is the unlabelled experiment?}{AN EXPLICIT COST FOR A SIMPLE ESTIMATOR}
+For the original reversal, at the best common read time on p.~11,
+\[
+                   \E Y=\frac{r}{2\sqrt3},\qquad \E Y^2=\tfrac12 .
+\]
+In fact $\E Y^2=F_1+F_2=1/2+r^2(p(t)-1/2)$. To make the standard deviation of the empirical mean as small as its signal, the independent accepted trial count is $\operatorname{Var}(Y)/(\E Y)^2=6/r^2-1$, rounded up.
+
+\subh{The stationary pair has a different penalty}
+For one product read $Z'=X_1Y_2$ at common uniform time, conditional independence gives
+\[
+\begin{aligned}
+       \E Z'&=21r^2/256,\\
+       \E[(Z')^2]&=\tfrac14-r^4\av{(p(t)-1/2)^2}
+                    =\tfrac14-11r^4/128 .
+\end{aligned}
+\]
+The same signal criterion therefore takes $16384/(441r^4)+O(1)$ independent accepted pairs. Using the midpoint of the enclosure for $\kappa$ gives the following approximate leading terms as $s\to0$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Readout & Mean & Accepted trials or pairs\\
+\midrule
+One copy at chosen time & $9.21\,10^{-7}s^2$ & $5.89\,10^{11}s^{-4}$\\
+Pair at common uniform time & $8.35\,10^{-13}s^4$ & $3.58\,10^{23}s^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Requiring two simultaneous independent acceptances multiplies the second count by $1/M^2$, giving about $1.69\,10^{49}s^{-8}$ raw pairs. Buffering successes for later use would change this accounting.
+
+\boxx[alert]{\warn{Interpretation}These are variances for specific sample means at unit signal-to-noise ratio. They do not bound the efficiency of all estimators or predict a physical timescale. The arithmetic activation and the small endpoint bias both matter.}
+
+\pg{23}{Recording a middle result changes the trip}{POINTER OVERLAP AND TERMINAL SUCCESS}
+Since the selected input (2) is diagonal, an ideal initial word measurement with a fresh memory can copy its classical label without changing that reduced clock state. Correlations with the memory do change. The identity process leaves the same clock state with no extra memory. Neither assertion extends to an arbitrary coherent input.
+
+At time $t$ couple a pure pointer nondestructively to the binary question $P_1$ versus $I-P_1$. Let its two final states have overlap $m_0$. Use the remaining unmodified propagation to $\Tst$. For endpoint $j$ in the family on p.~9, write $z=p_{1|j}(t)$. Then the probability of reaching the intended endpoint is
+\[
+                   F_j=1-2z(1-z)(1-\Re m_0).                         \tag{13}
+\]
+Indeed, if $A$ is the isometry from the starting matter space to its image at time $t$, then $A^*P_1 A=zI$ by the quadrature calculation. The terminal test pulled back to this instant projects onto $AA^*$. Projection of the coupled state therefore gives pointer amplitudes $z$ and $1-z$ multiplying the same matter state. Their squared norm is (13).
+
+\subh{How much direction is in the pointer?}
+The pointer states conditional on starting at opposite ends are mixtures of the same two states. Their trace distance is
+\[
+               D_{\rm pointer}=|\Delta(t)|\sqrt{1-|m_0|^2}.
+\]
+With $0<z<1$, perfect unassisted transfer forces $m_0=1$, so the pointer supplies no record. A sharp record has $m_0=0$. For the reversal at the earlier maximum of the contrast the two $z$ values are about $0.39434$ and $0.10566$, each producing a loss.
+
+\boxx{\tagline{Separate trials}The tests on pp.~12--15 can stop at the observation. They never require this same trial to complete its undisturbed endpoint exchange. Coherently undoing a pointer coupling while removing its record is also a different protocol.}
+
+\pg{24}{Even optimized recovery pays for a sharp read}{THE BEST POSSIBLE ENDPOINT LABEL AFTER MEASUREMENT}
+Start from either endpoint with equal prior and tracial matter. There is no independently stored starting label available to the decoder. Make a sharp measurement of $P_1$ versus its complement. Keep the outcome classical. Allow arbitrary processing afterward to deliver the correct final endpoint label. This tests only the classical endpoint.
+
+Let $a=p_{1|0}$, $b=p_{1|3}$ and $\Delta=a-b$ in the family on p.~9. The two incoming isometries $A,B$ have orthogonal ranges. Their yes projections are $\sqrt a,\sqrt b$ times unitaries onto the same $m$-dimensional space. The yes branch therefore contributes $|\Delta|$ to the trace norm of the difference. On the no branch the isometry cross product before normalization is $-A^*P_1B$, with all singular values $\sqrt{ab}$. Choosing paired bases gives $m$ orthogonal two-vector problems with squared norms $1-a,1-b$. The total no contribution is $\sqrt{(2-a-b)^2-4ab}$.
+
+\[
+ \boxed{\epsilon_{\min}
+   =\frac{2-|\Delta|-\sqrt{4(1-a-b)+\Delta^2}}{4}.}                    \tag{14}
+\]
+This is the equal-prior binary discrimination error for the two projected states. A general sharp instrument factors through the projected states with a classical outcome. The bound is attained by the optimal discrimination followed by preparing the requested label.
+
+\noindent\includegraphics[width=\linewidth]{disturbance.pdf}
+
+At the earlier maximum of the original contrast, the errors are approximately $6.70\%$ for the reversal and $14.64\%$ for the rotated clock. A stored starting bit would trivially solve this label task. Formula (14) does not bound recovery with that side information.
+
+\pg{25}{What can be called intrinsic?}{RESULTS, LIMITS AND THE NEXT QUESTION}
+\boxx{\tagline{Answer}Arithmetic preparation selects a signed endpoint statistic. Local lossless observation can even protect each input position. The preparation still allows the seven-label clock, with zero contrast in the original middle positions. Reversibility provides no obligation to create a record on the same run.}
+
+\subh{Three results to keep}
+\textbf{Preparation.} The positive second-order bias is certified on the full first ratio-two edge. It opens a way to infer direction from repeated experiments without assigning a starting word to each trial. Lossless restriction here refers to the accepted clock experiment.
+
+\textbf{Modular time.} Two identical replicas at each of two pulse settings recover the mean squared directional contrast by (9). They use the common time of the specified product relative flow. This reduces the observation problem to stationary correlations. A nonzero result would recover the nine-label obstruction under the transfer assumptions on p.~16.
+
+\textbf{Geometry.} Delayed endpoint arrival determines orthogonal middle projections. With the calibrated spectrum, they reconstruct the path and yield the full directional signal. The rotated clock realizes the same structure in a coherent basis of the two records. These hypotheses on the interaction have not been derived from the pulse alone.
+
+\subh{The next question}
+Can the original pulse and marked arrows themselves generate the delayed endpoint transfer? A microscopic derivation could test whether the resulting first transitions select the individual middle positions. A choice of generator made solely to align the two bases would assume the desired conclusion.
+
+{\small\textbf{Verification.} The accompanying \texttt{arithmetic.py} gives rational enclosures with directed rounding. The separate \texttt{check\_direction.py} checks exact time moments, two hidden signs, reconstructed spectral bases, five alternative generators and the measurement losses. The guide lists the data and rebuild commands. Links to previous studies are pinned at Adelic ATG revision \texttt{480ecb7}. These results concern arithmetic models. No causal spacetime or gravitational entropy law is inferred.}
 
 \end{document}
