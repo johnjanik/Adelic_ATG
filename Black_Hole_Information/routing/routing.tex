@@ -371,4 +371,153 @@ Indeed minimization takes $z_B=-\sqrt{1/9-v^2}$. A unitary commuting with $K_B$ 
 
 \boxx[alert]{\warn{A fixed coherent bias would be extra input}The exact $X_B$ eigenstate is pure and cannot come from a unitary on the faithful two-level state alone. We next ask how far the independently calibrated arithmetic pulse itself can take us, without inserting such a state.}
 
+\pg{12}{A stronger bound from rational multiplication}{THE ROLE OF DISTINCT PRIMES}
+The half period on p.~8 is only one symmetry. In the arithmetic model define a multiplicative sign on positive rationals by
+\[
+             \xi(q)=(-1)^{v_2(q)+v_3(q)},\qquad
+             \xi(2)=-1,\quad \xi(3/2)=1 .
+\]
+This is a symmetry used in a proof, independent of which physical digit supplies the hidden sign.
+
+\subh{Why conserving all modular times is restrictive}
+Every finite product of arithmetic position functions and compressed arrows is a sum of eigenoperators of rational frequency, written $\sigma_t(A_q)=q^{\ii t} A_q$. Multiplication multiplies the labels. On tensor products use the total frequency. The action $\alpha_\xi(A_q)=\xi(q)A_q$ fixes the positions and the reference state. It fixes every known operation invariant under the actual modular group.
+
+Indeed the logarithms of distinct primes are rationally independent by unique factorization. Kronecker approximation, first on finite prime sets and then by a diagonal sequence, gives times $t_j$ with $q^{\ii t_j}\to\xi(q)$ for all positive rationals. In the trace Hilbert space the finite sums are dense. The implementing rotations converge strongly there to the sign action. On the bounded algebra the same action is the usual multiplication of group coefficients by a character, and preserves the corner. A modular fixed point is unchanged in this limit. Neutral field factors extend trivially.
+
+\boxx{\tagline{Consequence for the supply}The measured $X_S$ and the signal tangent change sign. Apply (8) with $\sigma'=\alpha_\xi(\sigma)$ on the arithmetic supply. A state built solely by pulsing $3/2$ and its powers is invariant under this test and cannot supply the missing sign.}
+
+In the full source, $3/2$ carries over $98.43\%$ of the modular entropy curvature. This large component can contribute to processing but cannot alone break the needed symmetry. The sign acts on $4/3$ and $2$, among other ratios. The following estimate counts only the components that change.
+
+\pg{13}{A necessary supply size for the actual pulse}{INDEPENDENT RAW RECORDS}
+Let $p_q^{\rm src}=\rho(J_q^*J_q)$ include the full source of a joint step. Use the curvature of the \bhi{tangent}{calibration study}, pp.~12--19,
+\[
+ I_q=2\lambda_q^2p_q^{\rm src}(q-1)\log q,\quad
+ \Ient=\sum_{q>1} I_q,\qquad
+ \Ient_-=\sum_{\xi(q)=-1}I_q .
+\]
+The supply consists of $N$ independent triples in the state (1). Their total preparation cost is $W_N=ND(h_s^\pm\Vert h)=N s^2(\Ient/2+o(1))$. The orientation phases cancel between opposite steps, giving the same curvature. We count records before any filtering.
+
+\subh{Proof by square-root overlap}
+Put $A_s=\tau^{\otimes3}(\sqrt{h_s^\pm}\,\alpha_\xi(\sqrt{h_s^\pm}))$. Unit vectors given by the two square roots purify the states in the trace representation. Their inner product is $A_s$. The trace distance of their $N$-fold pure states is $\sqrt{1-A_s^{2N}}$, an upper bound after restriction to the algebra. The squared distance of the one-copy vectors is $2(1-A_s)$. Differentiating the inner rotations of $\sqrt h$ in trace Hilbert norm gives
+\[
+  1-A_s=4s^2\sum_{\xi(q)=-1}\lambda_q^2p_q^{\rm src}(\sqrt q-1)^2+o(s^2).
+\]
+Different arrows are orthogonal. Each direction has squared commutator norm $p_q^{\rm src}(\sqrt q-1)^2$ and the sign difference doubles its amplitude. The sum is bounded by using $4(\sqrt q-1)^2\le(q-1)\log q$.
+
+\boxx{\tagline{Necessary bound}For $s\to0$, $Ns^2\to H^2<\infty$, (8) yields
+\[
+   \limsup |v|\le\sqrt{1-e^{-\Ient_-H^2}},\qquad
+   W=\lim W_N\ \ge\
+      \frac{\Ient}{2\Ient_-}\log\frac{1}{1-v_*^2} .                    \tag{10}
+\]
+Here $v_*$ is any asymptotically guaranteed fraction. Subcritical supply $Ns^2\to0$ gives none. A fraction tending to one requires unbounded total input cost.}
+
+\pg{14}{A conserving interaction with weak arithmetic spares}{A CONSTRUCTIVE UPPER BOUND}
+We now exhibit a sequence that attains the order $N\asymp s^{-2}$ for fixed positive visibility. Keep the original $S,R$ and the same two field contacts. Put a fresh supply of $N$ copies of (1) in the interval. Each spare uses the pair on p.~3 when present and acts as identity elsewhere. No failed record is replaced. The data, spares and fields are initially independent.
+
+\subh{The exchange used between contacts}
+For an available spare $B_j$ write
+\[
+ H_j=(V_S V_{B_j}^*+V_S^*V_{B_j})Y_R
+       =\tfrac12(X_S X_{B_j}+Y_S Y_{B_j})Y_R .
+\]
+The two levels exchanged have equal total modular energy. The neutral $Y_R$ preserves that equality. This operator can be formed using the resonant part of a pair of marks as on p.~9. Its sign convention on the reference is a choice of marked axes.
+
+Rotate each spare first about $Z_{B_j}$ by a fixed quarter turn so its planar Bloch coordinates become $(x_j,y_j)=(-y_{\rm old},x_{\rm old})$. This phase is diagonal, conserves the actual generator and does not depend on the unknown orientation or digit. For each spare apply
+\[
+          U_j=\exp(\ii\epsilon_j H_j),\qquad
+          \epsilon_j=\frac{t w_j}{\sqrt{N d_2}},\qquad
+          w_j=e^{u_j-d}=2x_{1,\rm lower},\qquad
+          d_2=\actv\,\E_\nu w^2 .
+\]
+Here expectations involving $u,v$ use their joint law on p.~3. The nonnegative parameter $t$ controls interaction strength. Finish with the diagonal $D$ of (5), so $L=D U_N\cdots U_1$ after the basis rotations.
+
+\boxx{\tagline{Locality}The addresses are fixed throughout. These gates preserve both arithmetic clocks. Only the same signal slot touches the two probes. No common pointer is carried between spatial intervals. The gate list is chosen, and grows with the number of spare records.}
+
+For reduced field statistics one can reverse all known interleavings after the last pass or simply discard the records.
+
+\pg{15}{An exact four-operator calculation}{AVERAGING ONE SPARE AT A TIME}
+Start the second readout in the Heisenberg picture with $D^*X_S D=X_S Z_R$. In this order put
+\[
+       A=X_S Z_R,\quad B=Y_S Z_R,\quad F=X_R,\quad J=Z_S X_R .
+\]
+Trace one spare after conjugating by $U_j$. Suppress its index and use $c=\cos\epsilon$, $l=\sin\epsilon$ and planar components $x,y$ after the quarter turn. Let $z$ denote the spare's $Z$ mean. The transformation is
+\[
+ \begin{array}{ll}
+     A\mapsto cA+l x F, & B\mapsto cB+l y F,\\
+     F\mapsto -cl(xA+yB)+c^2 F+l^2 z J, & J\mapsto J .
+ \end{array}                                                          \tag{11}
+\]
+To check, factor the unitary into rotations by the commuting involutions $X_S X_{B_j}Y_R$ and $Y_S Y_{B_j}Y_R$, each with angle $\epsilon/2$. An anticommuting observable $O$ transforms under the first involution $P$ as $cO-\ii l P O$. A commuting one stays fixed. Applying both gives (11).
+
+\subh{Reduction to three real coefficients}
+The last coordinate never feeds back. The first three coefficients transform by the matrix
+\[
+ T_j=\begin{pmatrix}
+ c&0&-cl x\\0&c&-cl y\\ l x&l y&c^2
+ \end{pmatrix}.
+\]
+Average over all spare addresses in the pulsed state, including identity for inactive records, obtaining $\overline T_s^\pm$. Independence gives the exact effective measurement
+\[
+       v_N^\pm=e_3^{\mathsf T}(\overline T_s^\pm)^N e_1.               \tag{12}
+\]
+The operator form is precisely (6), so it measures the original $X$ slope through (7). This reduction uses only the restriction of a spare state to its address and pair algebra. Cross terms between active and idle sectors disappear because the spare is traced out.
+
+For a single available spare at $\epsilon=\pi/2$, (11) sends $A$ to $x F$. This gives the same visibility as the single coherent supply on p.~11.
+
+\pg{16}{The pulse powers the comparison at a definite scale}{A LIMIT WITH ALL FAILURES INCLUDED}
+Set $s=H/\sqrt N$ with $H>0$ fixed. Define
+\[
+  d_2=\actv\,\frac{5}{18d},\qquad
+  \beta=\frac{2\lambda_2\actv}{3\sqrt{d_2}}\E_\nu[w\cos(kr)],
+       \qquad \alpha=\beta H .
+\]
+The weight $w=e^{u-d}$ makes the integration density proportional to $e^{u+v}$. Therefore $\E_\nu[w\sin(kr)]=0$ exactly by exchange symmetry. This explicit choice uses the original position, without an independent phase source. The cosine is strictly positive here. The second moment follows by integrating $w^2$ over the uniform $u$.
+
+\subh{How both orientations supply the same resource}
+Let $\mu_x,\mu_y$ be the one-spare expectations of the two rotated planar coordinates times $w$, setting them to zero off the pair. From (2),
+\[
+       \mu_x=\sqrt{d_2}\,\beta s+O(s^2),\quad
+       \mu_y=O(s^2),\quad
+       \ip{w^2\one_{\rm active}}=d_2+O(s^2).
+\]
+These estimates hold for either orientation. With the angles of p.~14, Taylor expansion in (11) gives
+\[
+ N(\overline T_s^\pm-I)\ \longrightarrow\
+ \begin{pmatrix}-t^2/2&0&-t\alpha\\0&-t^2/2&0\\t\alpha&0&-t^2\end{pmatrix}.
+\]
+All entries are bounded tests on the incoming record and $w\le1$. The convergence uses no approximation of the full pulse by an isolated mark.
+
+\boxx{\tagline{The limiting coefficient}Taking the matrix exponential in (12) gives
+\[
+ v_N^\pm\longrightarrow v(t,\alpha)=
+ e^{-3t^2/4}\,t\alpha\,\frac{\sin z}{z},\qquad
+ z^2=t^2\alpha^2-t^4/16 .                                             \tag{13}
+\]
+The quotient is one at zero and is evaluated by $\sinh |z|/|z|$ for imaginary $z$. For $t=1,\alpha=1$ this is strictly positive.}
+
+The same cancellation of the orientation-odd supply component would generally fail for an unweighted interaction.
+
+\pg{17}{What the limit proves and what it costs}{RESTORING THE ORIGINAL DERIVATIVE}
+Fix the exactly unchanged reference of p.~3. Let $M_N^\pm(s)$ denote the two-field product means with the signal and every spare pulsed in the same orientation. Write $S_0=m\delta\lambda_2\int\sin(kr)f(r)^2\,\nu(\dd r)$ for the earlier full signed slope with the same reference probability.
+
+\boxx{\tagline{Actual field output}For $s=H/\sqrt N$, expansion of (7) gives
+\[
+             \frac{M_N^+(s)-M_N^-(s)}{s}
+                         \longrightarrow v(t,\beta H)\,S_0 .           \tag{14}
+\]
+The constant term $f^2/4$ is independent of the spare state. Both settings have the same limiting $v$. The address measures have no linear diagonal changes, so no response from the spares alone enters this quotient.}
+
+The bounded field test works without reading any arithmetic output. It measures the orientation difference at a calibrated positive $s$. Simultaneously reversing the sign of the pulse on the signal and the supply is a different experiment. A signal linear in $s$ times a supply response odd in $s$ is even under this joint reversal.
+
+\subh{Order of the resources}
+For any fixed target $0<v_*<1$ one can choose finite $\alpha>0$ and $t=\pi/(2\alpha)$ with $v(t,\alpha)>v_*$, since (13) tends to one along this curve. The limiting input cost is
+\[
+      W=\frac{\Ient}{2\beta^2}\alpha^2 .
+\]
+Together with (10) this proves the order $N\asymp s^{-2}$ for a fixed nonzero fraction, under the stated independent full-pulse preparation. It does not determine the optimal cost coefficient.
+
+\subh{Order of limits}
+At every fixed $N$, the derivative at zero for the original edge still vanishes. Equation (14) uses a sequence of experiments with more records. The rules can be indexed by $N$ alone. They require no knowledge of the orientation. The result bounds the input modular cost and says nothing about the cost of creating the full pulse, switching or reading the fields in ordinary energy units.
+
 \end{document}
