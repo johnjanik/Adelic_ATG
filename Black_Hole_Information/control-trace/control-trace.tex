@@ -85,7 +85,7 @@ During the operation the data and register are correlated. Reset removes the aux
 \boxx[alert]{\warn{Limit of necessity}Uniform weights on the active labels do not force a trace on every physical memory. A larger, nontracial register gives the same relative clock. Nor is the relative clock on the full joint algebra the one just constructed. The existing assumptions allow the local mechanism without requiring every interaction to use it.}
 
 \subh{Reading guide}
-Pages 2--6 derive the local state and quantify what restriction loses. Pages 7--12 construct and classify reversible control records. Pages 13--15 test how much of the pointer state is determined. Pages 16--19 derive the disturbance bounds. Page 20 states the remaining selection problem.
+Pages 2--6 derive the local state and quantify what restriction loses. Pages 7--12 construct and classify reversible control records. Pages 13--15 test how much of the pointer state is determined. Pages 16--20 derive the disturbance bounds and test the sign choices. Pages 21--22 return to the selection problem for modular inclusions.
 
 
 \pg{02}{Two roles in one arithmetic preparation}{FIX THE RECORDS BEFORE CHOOSING A CLOCK}
@@ -423,5 +423,72 @@ This is an independent way of deriving a trace \emph{conditional on the readout 
 Let $C\ket A=\ket{A^c}$. For $0<|c|<1$ real, $(I+cC)/20$ is faithful, permutation invariant and uniform in position. It has only within-list coherences. It gives the identical full relative clock while retaining a nontracial calibration state.
 
 \boxx[alert]{\warn{Relation to Foundations}On the stationary paired algebra in \prep, pp.~28--29, keeping the marked clock with independent positions and the specified first law selects a tracial reference there. The argument here uses different hypotheses and a finite balanced sector. Neither conclusion extends by itself to every physical control algebra.}
+
+\pg{16}{What does preserving coherence mean?}{A JOINT ISOMETRY, A SILENT RESULT AND AN UNREAD OUTCOME}
+After reset, the data word controls the pointer vector $y_{S_A}$. Three different experiments on the same apparatus test three different properties.
+
+\subh{Keep the quantum pointer}
+The output is an isometry, even on an unknown input entangled with a reference. Its inverse on the image restores that input exactly. Neither the register initialization nor its reset reads any feature of the data. While the register contains a list, its reduced state alone gives an incomplete account of the evolution.
+
+\subh{Condition on silence}
+Write $\sigma$ for an arbitrary density on data and reference, with operators on the data implicitly tensored by identity. Resolving the pointer in the position basis gives the Kraus operators
+\[
+        M_0=I/2,\qquad M_j=-D_j/2,\qquad
+        \sum_{j=1}^5D_j=3I .
+\]
+The silent branch is $\sigma/4$. Its probability is independent of the input and its normalized state is exactly $\sigma$. A hit at $j$ selects the compatible subspace, preserving the coherence within it. A readout can therefore identify a partner while remaining harmless on the silent branch.
+
+\subh{Discard the outcome}
+The reduced channel $\Phi(\sigma)=\sum_j M_j\sigma M_j^*$ multiplies each data block $AB$ of $\sigma$ by
+\[
+       G_{AB}^{\rm out}=\langle y_{S_B},y_{S_A}\rangle
+                  =\frac{1+|S_A\cap S_B|}{4}.
+\]
+It equals one within each complementary pair and either $1/2$ or $3/4$ between lists. This decoherence occurs even if the pointer is simply traced out.
+
+\boxx{\tagline{Operational test}Use the worst-case trace distance from doing nothing,
+\[
+      e(\Phi)=\tfrac12\|\Phi-\id\|_\diamond
+         =\sup_\sigma \tfrac12\|(\Phi\otimes\id)(\sigma)-\sigma\|_1 .
+\]
+The supremum includes references. We will minimize over all implementations with the specified public outcome probabilities on basis inputs.}
+
+\pg{17}{The least disturbance is exactly three tenths}{A BOUND FOR EVERY INSTRUMENT WITH THE SAME STATISTICS}
+Let $N=20$ and let $K_{j\ell}$ be the Kraus operators of any instrument giving the probabilities $p(j|A)$ on p.~16. The index $\ell$ can include hidden records. Word changes and outcome-dependent recovery operations are allowed. Use the input $\ket\Omega=N^{-1/2}\sum_A\ket{A,A}$ with a reference copy.
+
+\subh{An upper bound on entanglement fidelity}
+The overlap of the resulting unread state with $\ket\Omega$ is
+\[
+ F_e=\frac{1}{N^2}\sum_{j,\ell}|\Tr K_{j\ell}|^2
+      \le\sum_j\left(\frac1N\sum_A\sqrt{p(j|A)}\right)^2 .
+\]
+For each $j$ the diagonal vector $(\bra A K_{j\ell}\ket A)_\ell$ has norm at most $\sqrt{p(j|A)}$. Sum these vectors by the triangle inequality. The silent amplitude bound is $1/2$. Each particular hit is allowed on twelve words, giving mean amplitude $3/10$. Testing the projection onto $\ket\Omega$ gives
+\[
+        e(\Phi)\ \ge\ 1-F_e\ \ge\
+             1-\left[\tfrac14+5(\tfrac3{10})^2\right]=\tfrac3{10}.
+\]
+
+\subh{A matching upper bound}
+For the arithmetic channel the positive Gram matrix $G^{\rm out}$ has constant row sum $Nc$, where $c=7/10$. Removing its uniform eigenvector gives $G^{\rm out}-cJ_N\ge0$. Its diagonal is $1-c$. Division by $1-c$ gives a correlation matrix, hence a channel $\Psi$ by entrywise multiplication. Thus $\Phi=c\,\id+(1-c)\Psi$, which implies $e(\Phi)\le1-c$.
+
+\boxx{\tagline{Rigidity of equality}Attaining the lower bound requires every diagonal-vector bound to be tight. This rules out any change of word. Equality in each triangle inequality requires all nonzero diagonal vectors for that outcome to point along one common ray with the same phase. This fixes each branch map to the one on p.~16. It leaves a common phase per outcome untested by a classical readout.}
+
+\pg{18}{What a forgotten list costs}{RESIDUAL RECORDS AND INDEPENDENT REPETITIONS}
+Suppose an inaccessible record depends only on the list, with real overlap $\eta\in[0,1]$ between any two different lists. For example, use a common unit vector with amplitude $\sqrt\eta$ and an orthogonal list flag with amplitude $\sqrt{1-\eta}$. Its Gram matrix is
+\[
+           H_{AB}=\eta+(1-\eta)\mathbf 1_{\{S_A=S_B\}} .
+\]
+For normalized silence the resulting channel multiplies entries by $H$. For the unread output it multiplies by $H\circ G^{\rm out}$ entrywise. Both are positive with constant row sums. For any such correlation matrix the normalized row sum $c$ is the entanglement fidelity, and the two bounds on p.~17 agree. Thus
+\[
+     e_{\rm silent}=\tfrac9{10}(1-\eta),\qquad
+     e_{\rm unread}=\tfrac9{10}-\tfrac6{10}\eta .
+\]
+
+\noindent\includegraphics[width=\linewidth]{damage.pdf}
+
+The left endpoint models a permanent list copy and the right endpoint a clean reset. The orthogonal list record alone can destroy coherence even on a silent return.
+
+\subh{More than one copy}
+For $n$ separate words with the product conditional law of all $n$ public outcomes, the upper bound on fidelity factors as $(7/10)^n$, even for a collective instrument. The product arithmetic channel attains it since its Gram matrix has the corresponding constant normalized row sum. The optimum is $1-(7/10)^n$, already $0.51$ for two copies. This calculation concerns independent input slots. Retrying the same input after a silent result is a different experiment.
 
 \end{document}
