@@ -1,0 +1,184 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Which algebra drives the pointer?},
+pdfsubject={Modular inclusions and coherent reversal in the arithmetic detector},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}POINTER ALGEBRA\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Which algebra drives the pointer?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{60ac367}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/60ac3673be673a8950b5ed9e30b8e076dbee3e0f/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\color{ink}
+
+\pg{01}{Which algebra drives the pointer?}{MODULAR INCLUSIONS AND COHERENT REVERSAL}
+A reversible interaction stores arithmetic phases, moves a pointer and undoes the storage. There are two ways to identify an auxiliary observable across the interaction. One can follow it through the write, or test the original operator at the same physical site. These give different answers even when the auxiliary state and its entanglement are restored exactly at the end.
+
+\boxx{\tagline{Main result}Keeping the transported observables and allowing local operations leaves multiple clocks. Requiring a state-preserving inclusion for the same auxiliary algebra before and during storage fixes the pointer clock under coherent reversal throughout the motion. With independent replica exchanges at each site there is also a largest algebra passing this test.}
+
+\noindent\includegraphics[width=\linewidth]{choices.pdf}
+
+The finite detector has twenty balanced inputs and ten partner lists. At the successful modular half-turn the pointer returns with amplitude $1/2$ and reaches each of the three allowed partners with amplitude $-1/2$. The auxiliary phases are restored without reading a data word. A single binary inclusion can already force this motion at a specified time, including on an input entangled with a reference.
+
+\boxx[alert]{\warn{What remains open}The arithmetic preparation supplies the binary event. It does not, by itself, require its original projection to remain a state-preserving inclusion during the write. Imposing modular invariance in the full joint state instead brings back the obstruction to transfer.}
+
+{\small Pages 2--6 define the experiment and prove the single-event result. Pages 7--11 determine the modular closures and classify reversible clocks. Pages 12--16 test locality. Pages 17--20 give error bounds, a correlation measurement and the conclusion.}
+
+\pg{02}{The arithmetic input and its positions}{TWENTY WORDS, TEN LISTS AND FOUR PORTS PER LIST}
+Take six identically pulsed records, with lower and upper masses $\alpha,\delta$ and cross entry $z$. Condition on three upper sites. A word $A$ is the set of those sites in $\{0,\ldots,5\}$, and $A_j$ is its bit at $j$. Put
+\[
+     x=\frac{|z|^2}{\alpha\delta}\in(0,1),\qquad
+     F_{AB}=x^{d(A,B)},\qquad d(A,B)=|A\setminus B|.
+\]
+The normalized density is $F/20$ since each exchange substitutes $|z|^2$ for $\alpha\delta$. With pivot 0 define the partners and allowed ports
+\[
+      S_A=\{j:A_j\ne A_0\},\qquad C_A=\{0\}\cup S_A .
+\]
+Two words have the same list precisely when they agree or are complements. The pointer labels $0,\dots,5$ refer to an independent bank. Label 0 is ready. The 80-dimensional space $\HH$ has basis $\ket{A,a}$ with $a\in C_A$. Let $P_a$ denote the projection on physical port $a$ and $J\ket A=\ket{A,0}$.
+
+\subh{Two faithful calibration states}
+Condition the independent pulsed pointer on one upper position. Its density is $M/6$ with $M=(1-x)I_6+xJ_6$, where $J_k$ is the all-ones matrix. Compare with the pointer trace, keeping the data unchanged. Compression to the allowed ports gives
+\[
+  80T_{Aa,Bb}=F_{AB}M_{ab},\qquad
+  80L_{Aa,Bb}=F_{AB}\delta_{ab},\qquad L=\sum_a P_a T P_a .
+\]
+These are the densities of the \old{2}. The standing trace on matrix spaces here is the ordinary unnormalized $\Tr$.
+
+\subh{The candidate clock}
+Write $G$ for the block diagonal operator on $\HH$ having $M_{C_A}=(1-x)I_4+xJ_4$ on each word. Set $\Omega=\log((1+3x)/(1-x))$. Up to a common phase, the action of $G^{\ii t}$ at $t_*=\pi/\Omega$ on the ready input is
+\[
+       \ket{A,0}\longmapsto \tfrac12\Big(\ket{A,0}-\sum_{j\in S_A}\ket{A,j}\Big).
+\]
+We study which algebra gives that clock. The time choice uses the marked completion of the \half{5}.
+
+\pg{03}{Two ways to store the phase}{THE AUXILIARIES REMAIN QUANTUM SYSTEMS}
+A pulsed spare pair conditioned on one upper site has density $b_x=(I+xX)/2$, where $X$ exchanges its two words. Write $Z$ for the relative sign in the original position basis. In the $X$ eigenbasis use bit 0 for $+1$ and bit 1 for $-1$. The sign $Z$ interchanges these eigenvectors. On $r$ pairs set
+\[
+ E=\F_2^r,\qquad \mK=\C^{2^r},\qquad
+ b=b_x^{\otimes r}=\sum_{s\in E}p_s\proj s,\qquad
+ p_s=\left(\tfrac{1+x}2\right)^{r-|s|}
+     \left(\tfrac{1-x}2\right)^{|s|}.
+\]
+Here $|s|$ is the number of ones. Write $Z^h\ket s=\ket{s+h}$ for the corresponding product of signs. Addition is binary. Every weight is positive and $p_{\zv}$ is uniquely largest.
+
+\subh{The two original writes}
+Use either address from the \old{16--18},
+\[
+   f_4(A)=(A_j+A_0)_{j=1}^4,\qquad f_5(A)=(A_j)_{j=1}^5 .
+\]
+The first specifies the list, since three of five partners are valid. The second specifies the word by balance. Abbreviate $f(A)$ by $f_A$. On the joint space use the neutral involution
+\[
+       W\ket{A,a,s}=\ket{A,a,s+f_A}.
+\]
+It is a product of the original controlled signs and uses no pure auxiliary input. The two densities during storage are
+\[
+       \mt=W(T\otimes b)W^*,\qquad
+       \ml=W(L\otimes b)W^* .
+\]
+
+\boxx{\tagline{Two meanings of retention}For an auxiliary observable $Y$ the original observable is $I\otimes Y$. The transported one is $W(I\otimes Y)W^*$. In particular the latter for $Y=X_j$ carries the extra sign $(-1)^{f_A(j)}$. Physical reversal uses the same $W$ again. It need not be an element of the algebra governing the middle stage.}
+
+\pg{04}{Specify the modular inclusion}{RESTRICTION, EXPECTATION AND REVERSAL}
+For a unital matrix subalgebra $\mA$ of the joint system let $E_{\mA}$ be the trace-preserving conditional expectation. The restricted densities and the relative modular unitary, represented on the physical space, are
+\[
+     \ta=E_{\mA}(\mt),\qquad \laa=E_{\mA}(\ml),\qquad
+     U_{\mA}(t)=\ta^{\ii t}\laa^{-\ii t}.
+\]
+Common multiplicity factors cancel in these powers. Restriction computes what an algebra sees. No expectation channel is applied to the live state.
+
+\subh{Which observables can the processor use?}
+Our main classification allows every intermediate algebra
+\[
+       \B(\HH)\otimes I\ \subseteq\ \mA\
+                         \subseteq\ \B(\HH\otimes\mK).
+\]
+Thus $\mA=\B(\HH)\otimes\rr$ for a unique auxiliary algebra $\rr$. Indeed multiplying by data and pointer matrix units on both sides isolates any auxiliary matrix entry and places it at any desired location. Pages 7--9 also analyze smaller algebras starting from physical positions alone.
+
+A subalgebra is called \emph{expected for a state} if some conditional expectation onto it preserves that state. For a faithful finite density $D$ this is equivalent to invariance under $Y\mapsto D^{\ii u}YD^{-\ii u}$ by the finite Takesaki theorem (\inc, pp.~4--5). A binary algebra generated by a projection is expected exactly when the projection commutes with $D$. One-sided invariance here already implies equality by dimension.
+
+\subh{The operational meaning of reversal}
+For a fixed time, clean reversal on ready inputs means
+\[
+     W^*U_{\mA}(t)W(J\otimes I)=Y(t)\otimes I
+\]
+for an isometry $Y(t)$, with no prior assumption about which word or port it produces. For the full motion require $W^*U_{\mA}(t)W=V(t)\otimes I$ on all inputs at every time. Either equation follows from exact restoration of the purification $\sum_s\sqrt{p_s}\ket{s,s}$ uncorrelated with the indicated output. Expand in the reference basis and use $p_s>0$. Merely restoring the reduced density is weaker.
+
+\end{document}
