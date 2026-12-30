@@ -161,4 +161,52 @@ Write $\Omega=\log((1+3x)/(1-x))$. At $t_*=\pi/\Omega$ the cocycle, up to one co
 All hit phases agree. Requiring one reversible operation for all starting positions with the earlier signed shifts selects this nontrivial time modulo the period (\half{5}). A single ready position alone permits other times. The arithmetic state calibrates the motion. A ready input is still needed to see a transition.
 
 
+\pg{05}{The full joint clock has a different action}{RESTRICTION AND MODULAR POWERS DO NOT COMMUTE}
+On $\HH$ put $G=R(I_{20}\otimes M)R$. The local cocycle on p.~4 acts as $G^{\ii t}$. Consider also $U(t)=T^{\ii t}L^{-\ii t}$, which uses the full densities on p.~2. The two prescriptions have different operational predictions.
+
+\subh{A conserved positive form}
+Let $J\ket A=\ket{A,0}$ and $Y=U(t)J$. The ready subspace reduces $L$ and $LJ=JF/80$. Commutation of $T$ with its imaginary powers gives
+\[
+  80Y^*TY=(F/80)^{\ii t}(80J^*TJ)(F/80)^{-\ii t}=F.
+\]
+If $Y\ket A=\ket A v_A$ preserves words, comparison of matrix elements now gives
+\[
+    F_{AB}\langle v_A,Mv_B\rangle=F_{AB}.
+\]
+All entries of $F$ are nonzero. All these inner products, including the diagonal ones, equal one. Hence $\|v_A-v_B\|_M^2=0$. Since $M>0$, the output is a common vector supported in the intersection of all port sets. Only the ready port is there. This recovers the obstruction of the \half{9}.
+
+\subh{Can a state-preserving expectation justify the restriction?}
+Suppose $E:\B(\HH)\to\N$ is a conditional expectation preserving $T$. Bimodularity and centrality give, for each $X$,
+\[
+       \Tr(TP_S X)=\Tr(T P_S E(X))=\Tr(T E(X)P_S)=\Tr(TX P_S).
+\]
+This requires $[P_S,T]=0$. The entries between ready vectors on different lists contradict it. The same argument works for $L$.
+
+\boxx[alert]{\warn{Consequence}The localized clock is available as a unitary on the original coherent inputs. Replacing the full comparison by its local restriction cannot be justified by modular sufficiency for this pair. An isometric encoding of the entire comparison preserves the obstruction on its image.}
+
+\pg{06}{The price of restricting the comparison}{STRICT LOSS OF RELATIVE ENTROPY FOR EVERY POSITIVE PULSE}
+Write $D_{\rm loc}=D(T|_{\N}\|L|_{\N})=\Tr(T\log G)$. All logarithms here are natural. The eigenvalues on p.~4 give
+\[
+  D_{\rm loc}=\tfrac14\big[(1+3x)\log(1+3x)+3(1-x)\log(1-x)\big].
+\]
+Let $Z=\Tr\exp(\log L+\log G)$ and $B=\exp(\log L+\log G)/Z$. Then
+\[
+  D(T\|L)-D_{\rm loc}=D(T\|B)-\log Z\ \ge -\log Z>0 .
+\]
+Indeed $\Tr LG=1$. The Golden--Thompson bound is strict here. Across different lists the block of $L$ is a positive multiple of the partial identity on shared ports. It fails to intertwine the two $M_S$ at a shared ready port and an exclusive hit. Thus $[L,G]\ne0$.
+
+For a direct check, the Lie product formula along powers of two gives
+\[
+Z\le\Tr(\sqrt L\sqrt G)^2=1-\|[\sqrt L,\sqrt G]\|_{\rm HS}^2/2<1.
+\]
+At each halving use $\Tr X^{2m}\le\Tr (X^*X)^m$ for $X=L^{1/(2m)}G^{1/(2m)}$ and cycle the factors. In Schur form the eigenvalues are positive and their squares are bounded by the diagonal of $X^*X$. Convexity gives the trace inequality.
+
+\noindent\includegraphics[width=\linewidth]{gap.pdf}
+
+Expanding the matrix logarithms of $80T,80L,G$ about $I$ gives a common start $\tfrac32x^2-x^3$. Exact coefficient multiplication in \texttt{locality.py} gives
+\[
+ D(T\|L)-D_{\rm loc}=\tfrac{19}4x^4-\tfrac{95}4x^5+\tfrac{1819}{20}x^6+O(x^7).
+\]
+The plotted points use direct diagonalization.
+
 \end{document}
