@@ -1,0 +1,179 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={When must arithmetic preparation preserve the timing sectors?},
+pdfsubject={Symmetry of the pulsed states, neutral clocks, and collective stationary tests},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}TIMING SECTORS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Timing sector distinguishability\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{f47e68c}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/f47e68cf115d8e1aa2274eaf7f7f13e20d3ef0da/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{P_{\rm eq}}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\refp}[1]{\bhi{internal-reference}{reference study}, p.~#1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\F}{\mathcal F}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Trn}{\operatorname{tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\diagT}{D_T}
+\newcommand{\opp}{P_{\ne}}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\tanp}[1]{\bhi{tangent}{calibration study}, p.~#1}
+\newcommand{\Sx}{S_T}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Tmin}{\mathcal T_*}
+\newcommand{\vN}{\operatorname{vN}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tz}{\tau_0}
+\begin{document}
+\color{ink}
+
+
+
+\pg{01}{Must arithmetic preparation preserve the timing sectors?}{ANSWER AND NEW CONSTRUCTION}
+The two timing bits used in the \bhi{inherited}{inclusion study} admit a symmetric sector and an antisymmetric one. Knowing which sector was prepared can decide whether the arithmetic clock retains the transition needed for a signed field response.
+
+\boxx{\tagline{Answer for the original bits}No. A phase operation on the original arithmetic triples preserves every state in the calibrated pulse family, all positions and every joint pulse arrow. Forgetting one fair control digit still lowers the best equal-prior sector discrimination probability from $1$ to $5/6$. This works at all pulse strengths and all replica counts.}
+
+\subh{A way to obtain the missing signal}
+Use four independent copies of that same pulse. Two carry the timing positions. The other two balance their modular weights. If the balancing records depend only on the number of excited timing bits, the two middle positions carry the same balancing record. Their exchange coherence then survives. If the balancing records identify which timing bit moved, the coherence vanishes.
+
+The first encoding has a precise property. Keeping the full original stationary preparation and the ordered positions losslessly forces the middle exchange, hence perfect sector discrimination. In fact its smallest algebra accessible from positions and the joint marks, within this clock, is exactly the middle clock algebra of the previous study.
+
+\subh{Why the comparison scale matters}
+For a pulse of strength $s$ the new sector signal is of order $s^2$. Its entropy cost on a fixed active clock is of order $s^4$. Independent groups can therefore miss the loss at the weak-pulse scale $s=H/\sqrt n$. A stationary observable summing over all pairs of the original $n$ records detects it at that same scale. We give a quantitative bound for position-preserving channels consistent across replicas.
+
+\boxx[alert]{\warn{Scope}The four-record encoding is an explicit alternative within the arithmetic preparation. It changes how timing bits are selected. The supplied states do not require that encoding, or that every observation preserve all their stationary information. No physical time scale or gravitational interpretation is used.}
+
+\pg{02}{What must remain distinguishable?}{THE TWO-BIT EXPERIMENT}
+Order the four timing positions as $00,01,10,11$. Denote their rank-one projections by $p_0,p_1,p_2,p_3$, and define
+\[
+      F=\ket{01}\bra{10}+\ket{10}\bra{01},\qquad
+      S=p_0+p_3+F,\qquad P_\pm=(I\pm S)/2 .
+\]
+$S$ exchanges the two timing bits. Conditioning the tracial reference on its two eigenspaces gives ordinary density matrices
+$\rho_+=P_+/3$ and $\rho_-=P_-$. Their supports are orthogonal. From the \inh{23}, erasing $F$ while keeping the positions gives the distributions
+\[
+                 (1/3,1/6,1/6,1/3),\qquad (0,1/2,1/2,0).
+\]
+We use $\td(\alpha,\beta)=\tfrac12\|\alpha-\beta\|_1$. With equal priors the optimal success is $(1+\td)/2$.
+
+\subh{A continuous test for any surviving fraction}
+A unital completely positive observation on $M_4$ that fixes the four projections acts by a scalar on each matrix unit. Indeed the projections are in its multiplicative domain, so left and right compression commute with the map. If the multiplier on $\ket{01}\bra{10}$ is $m$, then $|m|\le1$. After observation, the eigenvalues of the difference of the sector densities are
+\[
+          1/3,\quad 1/3,\quad (-1+2|m|)/3,\quad (-1-2|m|)/3 .
+\]
+Thus
+\[
+       \boxed{\ \td_{\rm out}=\tfrac13(1+\max(1,2|m|))\ }.             \tag{1}
+\]
+Perfect discrimination requires $|m|=1$. The value $m=-1$ reverses the coherence but still permits perfect discrimination by a changed test. Exact agreement with the marked preparation is stronger.
+
+\subh{A restriction to a subalgebra}
+A subalgebra containing the positions either contains the middle matrix unit or kills it under the trace preserving expectation. Hence the least such algebra retaining perfect discrimination is
+\[
+             \Tmin=\C p_0\oplus(p_1+p_2)M_4(p_1+p_2)\oplus\C p_3 .
+\]
+Recovering the outcome probabilities on tracial inputs alone is much weaker than recovering these two conditioned states.
+
+\pg{03}{The original pulse has an exact symmetry}{AN AMBIENT COUNTEREXAMPLE}
+Work in the finite arithmetic corner of \Fnd{modular}{19}. The reference on one triple is $\rho=\psi\otimes\tau\otimes\psi$, with trace $\tau$ on the middle arm and density $h$ proportional to $1/(x_1x_3)$ relative to product trace. Write $w_q$ for a compressed rational dilation. As in the \rout{2}, put
+\[
+ \begin{aligned}
+ J_q&=w_q\otimes w_q\otimes w_{1/q^2},\quad hJ_q=q J_qh,\qquad
+ r=\log x_1-\log x_2,\\
+ G_\epsilon&=\sum_{q>1}\lambda_q
+       \big(e^{\ii\epsilon r\log q}J_q+e^{-\ii\epsilon r\log q}J_q^*\big),
+       \qquad h_s=e^{\ii sG_\epsilon} h e^{-\ii sG_\epsilon}.
+ \end{aligned}                                                       \tag{2}
+\]
+Here $\epsilon=\pm1$ is fixed across identical preparations, $q$ runs over positive rationals above one, and $\lambda_q=\tau(w_q^*w_q)^2\tau(w_{q^2}^*w_{q^2})$. The sum converges in norm. We write $\rho_s$ for the state of density $h_s$. The position $r$ is unchanged by every $J_q$.
+
+\subh{Test the original timing transition}
+The spare of the \refp{5} moves arms one and three by opposite ratios $b=9/4$ and $1/b$, leaving arm two fixed. Denote its compressed matrix unit by $V_R$, including any matched position cut such as the isolated endpoints used previously. This move changes $r$ by $\log b$. The position sign
+\[
+        D=(-1)^{\lfloor r/\log b\rfloor}
+\]
+therefore obeys
+\[
+     D J_q D=J_q,\qquad D h_s D=h_s,\qquad D V_R D=-V_R .               \tag{3}
+\]
+These identities are independent of $s$ and $\epsilon$. In particular the full pulse has zero expectation on this off-diagonal label, even without isolating the endpoints. On the isolated endpoints the entire conditional bit stays tracial as proved in the \refp{6}.
+
+\boxx{\tagline{Key point}A joint pulse arrow keeps the real relative position fixed. The old timing arrow moves it. Equation (3) separates those two kinds of transitions using a position already present in the arithmetic model.}
+
+\pg{04}{A lossless preparation can lose the distinction}{NO ADDITIONAL PREPARED STATES}
+Average the identity and conjugation by the sign in (3),
+\[
+                E(Y)=\tfrac12(Y+DYD).
+\]
+This is a normal trace preserving conditional expectation. It fixes all positions and joint marks. It commutes with both original modular actions, and the state after the channel is exactly $\rho_s$ for every $s$. In particular every relative entropy between members of the prepared family is unchanged. On several independent triples use $E^{\otimes n}$. These maps commute with replica permutations and restrict consistently on dropping unused copies.
+
+On two timing labels this average erases $F$ and fixes the diagonal. By (1) the best equal-prior success falls to $5/6$. Yet the joint prepared states, even before restriction to the timing corner, agree exactly before and after the channel. Consequently exact sufficiency for the original pulse experiment does not entail sufficiency for its two sector-conditioned states.
+
+\subh{Where is the lost information?}
+One implementation uses a fair classical control bit and a controlled $D$. Before discarding that bit one can invert the operation and recover every state, including both sectors. For the original pulse family the joint output is already a product with the control, since each branch fixes the state. Discarding the control is lossless on that family. For a prepared coherent sector the control can instead be correlated with the record.
+
+On the isolated label there is a second implementation. Flip the sign on just its upper endpoint and take the identity off that endpoint. The pulse has no joint steps into or out of that position, so the construction again commutes with the full pulse. The real sign in (3) avoids needing this isolation argument.
+
+\boxx[alert]{\warn{Boundary}This is an exact channel on the arithmetic von Neumann algebra. It does not claim zero implementation height for an arbitrary real-position cut. It need not fix separate single-arm dilation arrows. Requiring those individual moves, their conditional outputs, or all externally entangled sector inputs to be recoverable would protect more data than the preparation (2).}
+
+The \inh{23} observed that the reduced timing bits alone stay tracial. Equation (3) strengthens that obstruction to a symmetry of the complete source, including all other arithmetic observables in its state.
+
+\end{document}
