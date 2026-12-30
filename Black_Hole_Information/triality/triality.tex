@@ -329,4 +329,75 @@ A reflection may be represented up to rotation by octonion conjugation $K$. From
 
 The exact action of p.~9 still exists. In particular its existence alone imposes no condition on the overall exchange rate or on the information lost in a silent observation.
 
+\pg{11}{The two preparations commute}{THE PIVOT EXCHANGE DIAGONALIZES BOTH}
+Return to the balanced input, before choosing any matching. A conditional expectation onto a subalgebra will mean a unital completely positive projection bimodular over that algebra. For a faithful state its existence preserving the state is equivalent to invariance under that state's modular flow. We construct the relevant expectations explicitly.
+
+Let $W=\sum_{j\ne h}X_{hj}$. It is the adjacency of swaps with the pivot. Let $J$ be adjacency of all one-exchange moves on the same words. Then
+\[
+        Z_hWZ_h=-W,\qquad J=W^2+W-rI .
+\]
+Indeed a path of two pivot swaps either returns, with $r$ possibilities, or swaps two opposite levels away from the pivot, with a unique intermediate word.
+
+\subh{Spectra on the three finite sectors}
+For $0\le k\le r-1$ the eigenvalues of $W$ are $\pm(r-k)$, each with multiplicity $d_k=\binom{2r-1}k-\binom{2r-1}{k-1}$, taking the second term as zero at $k=0$. Put
+\[
+    f_m(x)=\sum_{a=0}^m\binom ma^2x^a,\qquad
+                    \nu_k=(1-x)^k f_{r-k}(x).
+\]
+On the positive and negative members of a pair, respectively, the values of $n\rho$ are $\nu_k,\nu_{k+1}$. Those of $n\widetilde\rho$ are interchanged. Thus both states are polynomials in the single physical exchange $W$.
+
+\boxx{\tagline{Finite verification}The characteristic polynomials of $W$ for $r=1,2,3$ are respectively $t^2-1$, $(t^2-4)(t^2-1)^2$ and $(t^2-9)(t^2-4)^4(t^2-1)^5$. For each root $y$ form $P_y=\prod_{z\ne y}(W-zI)/(y-z)$ over distinct roots. Direct substitution gives $(n\rho-\nu_{r-|y|+\one_{y<0}}I)P_y=0$. The script \texttt{statistic.py} checks every coefficient over $\Q$ on the three word sets.}
+
+No construction of a pointer or a real form of the octonions is needed for this result.
+
+\pg{12}{A minimal sufficient statistic}{SIX OUTCOMES FOR TWENTY WORDS}
+Set $m=r-k$. The likelihood $\rho\widetilde\rho^{-1}$ takes reciprocal values at $W=\pm m$, with the positive side given by
+\[
+             R_m=\frac{f_m(x)}{(1-x)f_{m-1}(x)} .
+\]
+The $f_m$ are moments of $|1+\sqrt x\,e^{\ii t}|^2$ for uniform $t$ on a circle, by the binomial expansion. Strict Cauchy--Schwarz makes $f_m/f_{m-1}$ strictly increasing. Since $R_1=(1+x)/(1-x)>1$, all $2r$ values are distinct. For six records the table reads
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$W$ & Rank per sign & $n\rho$ at $+m$ & $n\rho$ at $-m$ & Joint rank\\
+\midrule
+$\pm3$ & 1 & $\nu_0$ & $\nu_1$ & 2\\
+$\pm2$ & 4 & $\nu_1$ & $\nu_2$ & 8\\
+$\pm1$ & 5 & $\nu_2$ & $\nu_3$ & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Necessity and recovery}
+Let $E$ be any conditional expectation onto $N$ preserving both states. With inner product $\langle A,B\rangle_\rho=\Tr(\rho A^*B)$ it is the orthogonal projection onto $N$ by bimodularity. The functional $B\mapsto\Tr(\widetilde\rho B)$ is represented by $d=\widetilde\rho\rho^{-1}$. Preservation implies $Ed=d$. Hence $N$ contains the spectral projections of $W$ by distinctness.
+
+Conversely $\Lh=\alg(W)$ admits a common trace-preserving expectation
+\[
+                 E_{\Lh}(A)=\sum_y\frac{\Tr(P_y A)}{\Tr P_y}P_y .
+\]
+Both states are fixed by its trace adjoint. After reading $y$, preparing $P_y/\Tr P_y$ recovers either density from its probabilities.
+
+\boxx{\tagline{Minimality}The algebra $\Lh$ is contained in every common expected algebra. The spectral readout is sufficient for this binary family, even though it need not preserve a general superposition of positions.}
+
+\pg{13}{The pivot inclusion is already sufficient}{ONE ORIGINAL POSITION AND ITS MODULAR TRANSLATES}
+Consider the smallest algebra containing the position $Q_h$ and invariant under the prepared modular group. Differentiating at zero gives
+\[
+  -\ii\,\frac{d}{dt}\Big|_{0}\big(\rho^{\ii t}Z_h\rho^{-\ii t}\big)Z_h
+       =\log\rho-\log\widetilde\rho .
+\]
+The right side separates all values of $W$ by p.~12. The algebra contains $W$. Conversely $\rho\in\Lh$, so $\alg(W,Z_h)$ is invariant. Therefore
+\[
+   \Nh=\alg\{\rho^{\ii t} Q_h\rho^{-\ii t}:t\in\R\}
+       =\alg(W,Z_h)
+       \simeq\bigoplus_{k=0}^{r-1}\big(M_2(\C)\otimes I_{d_k}\big).
+\]
+The last equality pairs the two signs by $Z_h$. They have the same multiplicity. This is a direct sum of alternatives. Three tensor factors would instead have a simple matrix algebra.
+
+\subh{Two ways to construct the expectation}
+Permutations fixing $h$ commute with $W,Z_h$. Their orbits on ordered pairs of words are determined by the two pivot bits and the distance. Equal pivot bits allow distances $0$ to $r-1$ and unequal bits allow $1$ to $r$. This gives $4r$ orbits. The invariant matrices thus have dimension $4r$ and equal $\Nh$. Adding global complementation pairs the orbits and gives exactly $\Lh$. Averaging over either group fixes both densities.
+
+More generally, any $\rho$-preserving expectation onto a subalgebra containing $Q_h$ also preserves $\widetilde\rho$ by bimodularity with $Z_h$. If all positions are included, compressing $W$ between individual words supplies every edge matrix unit. The graph is connected since pivot transpositions generate all permutations. Then the algebra is the whole matrix algebra.
+
+\boxx{\tagline{Positive answer for a restriction}If silence consists of restricting the original preparation to a modularly invariant region containing the pivot, sufficiency follows automatically. The open implication is whether an actual silent interaction implements such a restriction.}
+
 \end{document}
