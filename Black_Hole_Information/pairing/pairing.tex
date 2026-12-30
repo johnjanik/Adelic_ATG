@@ -427,4 +427,97 @@ The endpoints stay coherent, but the three logical factors are correlated.
 
 \boxx[alert]{\warn{Experimental distinction}The complete list of attempted sharp tests can distinguish words inside a successful cube. Erasing that list leaves the disturbance. The no-detection evolution on p.~10 is scalar on the active sector. It discloses no such information. The exact calculation in \texttt{paths.csv} checks every pair of words on all fifteen cubes.}
 
+\pg{17}{Which coherence can locality protect?}{A CONDITIONAL UNIQUENESS THEOREM BEFORE THE LOGARITHM}
+There is a way to derive the remaining condition on p.~14 from the available controls. Ask the apparatus to use the comparisons $D_{ij}$ alone on the words. These tell whether two levels differ. They cannot tell $00$ from $11$ or $01$ from $10$.
+
+\subh{An exact algebra of comparisons}
+On $\Om$ the list of all $D_{ij}$ determines the word up to complementation. Indeed comparison to the first bit fixes every other bit relative to it. The list of all $P_\pi$ gives the same information, since an edge is unequal exactly when it occurs in at least one accepting matching. Thus
+\[
+  \operatorname{alg}\{D_{ij}\}=\operatorname{alg}\{P_\pi\}
+        =\bigoplus_{\{A,A^c\}}\C I_2,\qquad
+  \operatorname{alg}\{D_{ij}\}'=\bigoplus_{\{A,A^c\}}M_2 .
+\]
+A device coupling a pointer to the word only by these comparisons has identical pointer operations on $A$ and $A^c$. This remains true with intermediate pointer operations, readouts and feedback. Every induced diagonal Kraus coefficient is identical on the two words. Trace preservation then gives the multiplier one on $\ket A\bra{A^c}$ after forgetting the result.
+
+\boxx{\tagline{Conditional theorem}For a permutation-covariant measurement using only these comparisons, returning a valid matching on every word, require each reported pair factor to admit a conditional expectation preserving its branch state. Then $g_3=1$ by the control algebra, $g_i=c^i$ by the inclusions, and $c=1$. Hence the update is uniquely $\Gamma$. This uses neither a transfer law nor a spectral assumption.}
+
+\subh{Why this does not settle the unrestricted problem}
+The marked positions include $Q_i$ themselves. They can distinguish a word from its complement. Even the full unordered count on a pair separates $00$ from $11$. A device can couple to level orientation or apply independent random signs after a successful match. Such signs change $c$ without violating the output factor inclusions. The restriction to equality tests has physical content.
+
+\pg{18}{Is selecting the matching lossless?}{A STRICT ENTROPY LOSS EVEN WITH THE FLAG}
+Compare the original global experiment $(\rho,I/20)$ to the retained outputs. With natural logarithms the relative entropy loss for $\Gamma$ is
+\[
+ \begin{aligned}
+ \Delta(x)&=D(\rho\|I/20)-D(\Gamma(\rho)\|I_{120}/120)\\
+ &=\frac1{20}\Tr(M\log M)
+       -\frac32\big((1+x)\log(1+x)+(1-x)\log(1-x)\big).
+ \end{aligned}
+\]
+The second term is three times the relative entropy of one logical pair. The matching labels have the same uniform distribution under both states.
+
+\subh{Proof of strictness}
+For each $\pi$ diagonalize $P_\pi M P_\pi$ on its range. In each eigenvector $v$ apply scalar Jensen to $f(y)=y\log y$ and the spectral measure of $M$,
+\[
+                 f(\langle v,Mv\rangle)\le\langle v,f(M)v\rangle.
+\]
+Sum over vectors and matchings and divide by 120. This gives the stated entropy comparison since $\sum P_\pi=6I$. Equality requires every such $v$ to be an eigenvector of $M$ itself. This contradicts the nonzero links between each cube and its complement for $x>0$.
+
+The other updates on p.~14 apply an additional unital Schur channel in each cube. They cannot increase relative entropy against the tracial reference. Thus $\Delta(x)>0$ is a lower bound on the loss throughout this class. No channel can recover both original states exactly, by data processing in the reverse direction.
+
+\boxx{\tagline{How much is lost?}The global distance-one matrix has nine neighbors per word. Expanding $f(1+y)$ gives $9x^2/2$ at second order globally and $3x^2/2$ on the product. Hence $\Delta(x)=3x^2+O(x^3)$ nats. At $x=0.2$ it is about $0.08761$ nats. This loss is compatible with exact transmission of every complementary qubit.}
+
+\pg{19}{What changes if the matching is forgotten?}{THE ORDER OF MEASUREMENT AND MODULAR EVOLUTION}
+Averaging the branch predictions after computing the modular flow gives the law on p.~12. Forgetting the matching first gives $\Lambda(\rho)$ on twenty words. Its logarithm generates a different evolution. The graph compares it with retaining the label, skipping the measurement and using the sharp searches on p.~16.
+
+\noindent\includegraphics[width=\linewidth]{alternatives.pdf}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Preparation at $x=0.2$ & Direct log entry & Success at $\pi/(2\beta)$\\
+\midrule
+Ideal, matching retained & 0 & 1\\
+Global count only & 0.009573 & 0.417451\\
+Matching forgotten & 0.004328 & 0.111949\\
+Sharp searches, matching retained & 0.003728 & 0.073979\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxx[alert]{\warn{Early arrivals}A nonzero direct entry $\gamma$ in a real symmetric generator gives endpoint probability $\gamma^2u^2+O(u^4)$. The ideal law starts at order six. The next page proves the distinction throughout $0<x<1$. The graph uses an enlarged test coherence to illustrate the matrix formulas.}
+
+\pg{20}{Exact tests for a direct transition}{SIGNED SPECTRAL WEIGHTS}
+Let $A_i$ indicate distance $i$ on the twenty words. After forgetting the outcome,
+\[
+           20\Lambda(\rho)=I+(x/3)A_1+(x^2/3)A_2+x^3 A_3 .
+\]
+On the cube after sharp searches the corresponding matrix, scaled by eight, has $B_i$ instead of $A_i$ and $7/13$ instead of $1/3$. For either space, the distance-three matrix is complementation and the distance-two matrix is its product with adjacency. In order of decreasing adjacency eigenvalue, complement signs alternate starting at $+1$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Space & Adjacency $\theta_k$ & Multiplicity $m_k$ & $a$\\
+\midrule
+Twenty words & $9,3,-1,-3$ & $1,5,9,5$ & $1/3$\\
+Eight-word cube & $3,1,-1,-3$ & $1,3,3,1$ & $7/13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row is the distance algebra in the \gen{12}. The second follows by diagonalizing three flips. Transitivity makes each spectral projection have constant diagonal. The direct log entry is therefore
+\[
+ \gamma=\frac{\sum_{k=0}^3(-1)^k m_k
+   \log(1+a\theta_k x+(-1)^k a\theta_k x^2+(-1)^k x^3)}
+                  {\sum_{k=0}^3m_k}.
+\]
+Both vanish at zero. For $F_b^\pm=13(1+x^2)\pm bx$ differentiation gives
+\[
+ \begin{aligned}
+ \gamma'_{\rm forgotten}
+   &=\frac{4x^2}{(1-x^2)(1+x^2)(3x^2-4x+3)},\\
+ \gamma'_{\rm sharp}
+   &=\frac{108x^2(351x^4+862x^2+351)}
+           {(1-x^2) F_{20}^+ F_{20}^- F_8^+ F_8^-}.
+ \end{aligned}
+\]
+All factors in the denominators are positive for $0<x<1$. The respective leading terms in $\gamma$ are $4x^3/9$ and $972x^3/2197$. The direct global entry before measuring anything also has positive derivative and starts at $4x^3$ by the \gen{12}.
+
 \end{document}

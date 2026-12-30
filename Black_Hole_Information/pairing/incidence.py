@@ -87,6 +87,16 @@ def graphs():
 
 def counts():
     assert len(pairs) == 15 and all(len(c) == 8 for c in cubes)
+    # Common position information of the unequal-level indicators.
+    # The signatures for (A, A^c) must agree, even for an adaptive sequence.
+    for i, a in enumerate(shell):
+        edges_a = tuple(valid(a, e) for e in edges)
+        cubes_a = tuple(i in c for c in cubes)
+        for j, b in enumerate(shell):
+            same = (a == b or not a & b)
+            assert (edges_a == tuple(valid(b, e) for e in edges)) == same
+            assert (cubes_a == tuple(j in c for c in cubes)) == same
+    print("Both families of tests distinguish exactly 10 complementary pairs.")
     rows = []
     for n in range(1, 5):
         pts = words(n)
