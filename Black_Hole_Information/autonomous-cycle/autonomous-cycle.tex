@@ -132,7 +132,7 @@ A different construction leaves the free flag generator on continuously. A trave
 
 \boxx[alert]{\warn{A strict limit}Exact loading followed by a nonempty time interval of perfectly free loaded evolution and then unloading is impossible in the finite arithmetic model. The obstruction extends to modular flows with dominated input states. Perfectly timed observations can miss this failure.}
 
-{\small\color{grey}Pages 2--5 identify the physical inputs. Pages 6--9 give the finite controller. Pages 10--15 prove the restrictions on timing and preparation. Pages 16--17 treat stationary correlations. Pages 18--25 test continuous motion. Page 26 gives the verdict and a further experiment.}
+{\small\color{grey}Pages 2--5 identify the physical inputs. Pages 6--9 give the finite controller. Pages 10--15 prove the restrictions on timing and preparation. Pages 16--17 treat stationary correlations. Pages 18--26 test continuous motion and its cost. Page 27 gives the verdict and a further experiment.}
 
 \pg{02}{Which state generates time?}{THE ORIGINAL ARITHMETIC DYNAMICS}
 One arm of the \window, pp.~4--5, has $0<u\le1$ and $y\in L_{\lfloor1/u\rfloor}\zh$ with $L_k=\operatorname{lcm}(1,\ldots,k)$. Write $\tau$ for normalized trace. Its position law is $du\,dy/V_0$ and that of the arithmetic state is $du\,dy/(Z_0u)$, with $dy$ normalized Haar measure. On three arms in state, trace, state order the density is $h\propto 1/(u_1u_3)$.
@@ -231,7 +231,7 @@ For independent unpulsed triples let $p$ be the probability of $P_2$, approximat
  p_{\rm in}=80p^8(2p)^4\simeq9.61927\,10^{-40},\qquad
  p_{\rm in}p_R\simeq9.04596\,10^{-46}.
 \]
-For identically pulsed inputs replace $p,2p$ by the unnormalized diagonal weights $a,d$ of the pulsed doubling block. The corresponding joint mass for one candidate is $80a^8d^4p_R$. With the conservative bounds of the \bhi{coherent-loading}{loading study} on both diagonal entries, $0.99618p$ to $2.03030p$, it lies between $5.39\,10^{-47}$ and $2.78\,10^{-43}$.
+For identically pulsed inputs replace $p,2p$ by the unnormalized diagonal weights $a,d$ of the pulsed doubling block. The corresponding joint mass for one candidate is $80a^8d^4p_R$. With the conservative bounds of the \loadref{19}, on both diagonal entries, $0.99618p$ to $2.03030p$, it lies between $5.39\,10^{-47}$ and $2.78\,10^{-43}$.
 
 \boxx{\tagline{What is counted}These are position probabilities under specified product laws. Acceptance of a cut does not prepare an arbitrary unknown quantum input, and a branch supported on $R$ can occupy either flag level. Pages 6--8 solve the latter problem coherently, conditional on entry.}
 
@@ -300,7 +300,7 @@ The bare exponential shifts $\ket j$ forward by one at $\Delta$. Conjugating giv
   e^{\ii\Delta K_*}(\ket j\otimes v)
    =\ket{j+1\bmod 8}\otimes E_{j+1}v .
 \]
-This equation holds for every column, including the closing edge. There are no switches after entry. At readings $2,3,4$ the state in the identified port space is $F^{j-2}WS$ applied to the input. The loaded joint sine runs from zero through $1/\sqrt2$ to one. The inverse acts by reading five. Reading six restores the original flag and zero memory.
+This equation holds for every column, including the closing edge. There are no switches after entry. At readings $2,3,4$ the state in the identified port space is $F^{j-2}WS$ applied to the input. The loaded joint sine runs from zero through $1/\sqrt2$ to one. The inverse flip acts at reading five. Reading six restores the original flag and zero memory.
 
 \boxx{\tagline{Readout is different from recurrence}At six the clock has advanced and the logical quarter-turn survives. At eight the entire operator is the identity. Reading six repeatedly requires a mechanism for extracting that output and restarting. The edge phases and their order have been written into the generator.}
 
@@ -560,7 +560,7 @@ Under $|u_j(s)|^2$ the occupation has binomial law with parameters $N,p(s)$. The
  \le \cos^{2N}\!\left(\frac{s-\beta}2\right)
  \le e^{-N(s-\beta)^2/4}.
 \]
-The middle step applies Jensen's inequality to the square root likelihood ratio. Its mean is the binary overlap $\cos((s-\beta)/2)$. The last step uses $\log\cos x\le-x^2/2$. Endpoints follow by continuity. Integrating the square roots over the whole real line for each cut bounds the total by $4\sqrt{8\pi/N}$.
+The middle step applies Jensen's inequality to the square root likelihood ratio. Under the cut distribution, its mean for interior angles is the binary overlap $\cos((s-\beta)/2)$. The last step uses $\log\cos x\le-x^2/2$. Endpoints follow by continuity. Integrating the square roots over the whole real line for each cut bounds the total by $4\sqrt{8\pi/N}$.
 
 \boxx{\tagline{Uniform statement}The error estimate holds in operator norm on the initial subspace, also tensored with a reference. Restoring the actual site prefixes preserves the bound. At angular distance at least $d$ from all cuts, replacing the prefixes by the single intended gate product adds at most $4e^{-Nd^2/8}$ by the two adjacent tails and the bound two on a unitary difference. At the endpoint this extra term is zero.}
 
@@ -578,7 +578,7 @@ In the prefix frame the potentials are now
 \[
              (c,c,c+b,c,c)=c+b\,\ind_{\rm middle}.
 \]
-Thus the incoming flag contributes the full free phase $e^{\ii c\theta}$ in every zone, even if $c$ was in superposition. The dark sector transfers exactly at the endpoint. Both bright inputs have the same residual error as the original bright input with $c=0$. For every normalized input $\xi$ tensored with memory zero and site zero the endpoint target at $\theta=\pi$ is
+Thus the incoming flag contributes the full free phase $e^{\ii c\theta}$ in every zone, even if $c$ was in superposition. The dark sector transfers exactly at the endpoint. Both bright inputs have the same residual error as the original bright input with $c=0$. For a normalized logical and flag input $\xi$, initialize the memory and chain at zero. The endpoint target at $\theta=\pi$ is
 \[
   \ii^N\ket N\otimes
       (U_{\pi/2}\otimes I_m\otimes e^{\ii\pi Q})\xi_{\rm ready},
@@ -636,5 +636,85 @@ For input norm at most two, matrix rounding costs at most $6/D_0$ by unitary per
               +\frac{2\cdot 2^{29}}{29!}\right)<1.1\,10^{-9}.
 \]
 The same estimate for every prefix keeps its input norm below two by induction. Integer norm enclosures include the final $\sqrt{1/2}$ rounding. The bright row with lower input therefore proves the equal-gap error is below $0.002868$.
+
+\pg{24}{Why the local sweep changes the spectrum}{AN EXACT TEST AT EVERY FINITE SIZE IN THE FAMILY}
+Compare the originally lower dark and bright chains. Their dimensionless generators are $J_x$ and $J_x+P$, with $P$ the nonempty middle interval of sites, excluding both ends. It contains at least two consecutive sites. These same two sectors occur with either memory choice.
+
+\subh{The shifts are strictly between zero and one}
+Consider $H(z)=J_x+zP$ for $0\le z\le1$. A tridiagonal real matrix with positive off-diagonal entries here has simple spectrum. The eigenvector recurrence fixes all components from the first, and no nonzero eigenvector can vanish at either end or at two consecutive sites. Hence every normalized eigenvector $v_l(z)$ satisfies
+\[
+          0<\lambda_l'(z)=\langle v_l(z),P v_l(z)\rangle<1 .
+\]
+Consequently $a_l=\lambda_l(1)-\lambda_l(0)\in(0,1)$. The shifts are algebraic since both endpoint matrices have algebraic entries. A rational $a_l$ in this interval gives irrational $q^{a_l}$ by $v_7(q)=1$. For algebraic irrational $a_l$, the Gelfond--Schneider theorem gives transcendental $q^{a_l}$. Either way the joint density has a ratio impossible in a finite original rational orbit, even after unitary conjugation.
+
+\subh{No perfect transfer at the nominal finish}
+Both matrices commute with site reflection, and each ordered eigenvector retains the same parity as $z$ varies by simplicity. For $J_x$ the time-$\pi$ propagator is $\ii^N$ times reflection. Exact transfer from the first to the last site for $J_x+P$, even up to an arbitrary phase, would therefore require every $e^{\ii\pi a_l}$ to coincide, since every eigenvector sees the first site. All shifts would be equal.
+
+Yet the centered second trace $\Tr(H^2)-(\Tr H)^2/(N+1)$ increases by
+\[
+             \rank P-\frac{(\rank P)^2}{N+1}>0
+\]
+because $J_x$ has zero diagonal. A common shift preserves that trace. Thus this family genuinely needs an approximation, even at the final reading.
+
+\pg{25}{What would the original pulse cost?}{STRENGTH, DURATION AND THE MEANING OF LOCALITY}
+The isolated pair gives $G=\lambda_q X$ with $\lambda_q\simeq4.94841\,10^{-6}$. This identifies a matrix direction and a strength in the pulse parameter $s$. The modular generator has gap $\Om\simeq0.04879016$ in its own parameter $t$. Nothing established here identifies the two parameters.
+
+\subh{A conditional speed limit}
+For comparison, impose a common unit and suppose the total coupling across the physical upper projection satisfies
+\[
+                   \|QK(t)(I-Q)\|\le g
+\]
+throughout a transfer. Arbitrary controls within either level are permitted. For a normalized evolving vector with $p=\|Q\psi\|^2$, the commutator with $Q$ gives
+\[
+                |\dot p|\le2g\sqrt{p(1-p)} .
+\]
+Integration of $\arcsin\sqrt p$ shows that a complete lower-to-upper transfer needs at least $\pi/(2g)$. The bound extends to initially entangled inputs with a definite lower flag. A single resonant $gX$ saturates it.
+
+Taking $g=\lambda_q$ in these units gives
+\[
+       \frac{\pi/(2\lambda_q)}{T_*}=\frac{\Om}{\lambda_q}
+                \in (9859.76836,9859.76837).
+\]
+One complete flip already exceeds the entire planned duration $2T_*$. On the 1,024-link chain the first controlled flip is on link 150, with coefficient
+\[
+                 \frac{\Om}{2}\sqrt{150(1025-150)}
+                    \simeq8.8379581.
+\]
+Its bright matrix element alone exceeds the hypothetical cap by over a million.
+
+\boxx[alert]{\warn{Scope of the comparison}The speed estimate is conditional on the total off-diagonal norm and a common unit. It is not a theorem equating pulse strength with modular time. Sparse support per term does not bound the interaction strength, supply the prepared chain or account for the work of making the new driving state.}
+
+\pg{26}{How costly is a nearly perfect interval?}{A DIMENSION-INDEPENDENT TEST OF PREPARATION}
+Let $E$ be a fixed wrong-level projection and take $f(0)=1$ in the setting of p.~11, with $\eta\le C\omega$. If $f(t)\le\epsilon$ throughout a fixed positive time interval, one cannot send $\epsilon$ to zero at bounded $C$, even by changing the algebra and driving state.
+
+\subh{A finite sample inequality}
+Choose distinct times $t_j$ in the interval. Set $z_j=\tanh(\pi t_j/2)$ and
+\[
+ B(z)=\prod_j\frac{z-z_j}{1-z_jz},\quad
+ A=\frac1{|B(0)|},\qquad L=\sum_j\frac1{|z_jB'(z_j)|}.
+\]
+Then $A\le\sqrt C+L\epsilon$. Indeed the commutant operator of p.~11 is positive and bounded by $C I$. Its vector on $\Omega_0$ has norm at most $\sqrt C$ since $\eta(I)=1$. The Tomita identity gives the same bound after $\Delta_\omega^{-1/2}$. The two corresponding bounds for $E$ are one. Spectral interpolation thus bounds the holomorphic function on the entire strip by $\sqrt C$.
+
+The change $z=\tanh(\pi t/2)$ maps the strip to the disk. Write $g$ for the resulting function. Integrate $g(z)/(zB(z))$ on circles of radius tending to one, dividing by $2\pi\ii$. The limiting absolute bound is $\sqrt C$ since $|B|=1$ on the boundary. The residue at zero has modulus $A$ and the others sum in modulus to at most $L\epsilon$. This proves the inequality. A compact subinterval has $z_j\le r<1$ so $A\ge r^{-m}$ for $m$ samples. Choose $m$ first to exceed $\sqrt C$, then hold those points fixed.
+
+\boxx{\tagline{Example}For $z_j=1/4,1/3,1/2$ one obtains $A=24$, $L=7615/24$. At $C=16$ some sample has error at least $96/1523$. These illustrate the bound at short times, distinct from the proposed quarter-turn.}
+
+If the preparation is a component of the driving state, $\omega=p\eta+(1-p)\nu$, one may take $C=1/p$. Vanishing uniform error thus forces that weight to vanish. A postmeasurement state after a noncommuting projection need not satisfy this decomposition with its observed success probability.
+
+The growing controller evades this restriction. On the normalized lower dark chain, a pure site-zero start requires $C=Z\langle0|e^{-\Om J_x}|0\rangle=Z\cosh(\Om/2)^N$ at minimum, by conjugating the domination inequality with the inverse square root density. Here $Z=\sum_{k=-N/2}^{N/2}q^k$. Already at 1,024 links $C>10^{12}$.
+
+\pg{27}{What does the arithmetic decide?}{VERDICT AND A TEST OF THE REMAINING ASSUMPTION}
+\subh{What follows from the original data}
+The calibration supplies a frequency and a bright projection. Arithmetic divisibility identifies components with a usable flag. Original product modular motion generated by $\log h$ fixes physical positions, so it cannot even turn a lower flag into an upper one. Independent pulsed densities $h_s$ can move positions, but their product flow factorizes. With a common initial auxiliary, its flag output is independent of the logical input. It cannot condition the flag on brightness.
+
+\subh{What a fixed interaction can do}
+The finite controller implements every required step at distinct readings using existing occupation capacity. A stationary encoding retains the corresponding conditional states. The continuous model lets the flag accumulate the phase under its own gap, while an equal-gap memory preserves the original orientation. Its one-pass error can tend to zero. Each construction needs specified couplings, an entry condition and a readout convention.
+
+\boxx{\tagline{Conclusion}An autonomous execution is possible on a supplied sector. Intrinsic selection of the source, interaction and start has not followed from the arithmetic states. An exact open interval of perfect loading is ruled out under the hypotheses on pp.~10--11. Even uniform approximation on a fixed interval requires increasing domination constants by p.~26. The synchronized full return obstruction on p.~12 is separate and already applies to discrete readings.}
+
+\subh{A sharper next experiment}
+Can the original arithmetic interaction supply a moving excitation that carries its own start record, with both the total flip coupling and its preparation cost controlled? Allow a distinct outgoing record and a finite tolerance. Test the unconditional fraction of incoming records, the joint sine at the end of the loaded interval, the returned flag against its free evolution and the channel on a reference-entangled input. These tests distinguish a real transfer from a stationary collection of correlations.
+
+{\small\color{grey}Baseline \texttt{5815917}. The accompanying guide lists every program and input, including the frequency and start tests, stationary histories, two independent propagators and the integer certificate. Earlier background includes the \auto{9}, \loadref{20} and \localref{22}.}
 
 \end{document}
