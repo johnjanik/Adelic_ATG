@@ -54,6 +54,25 @@ def exact():
     print('All 64 choices of tagged sites checked. Exactly seven cover every exchange.')
 
 
+def witness():
+    C=sp.Matrix((distance==3).astype(int))
+    Z=sp.diag(*[1 if 0 in A else -1 for A in words])
+    I=sp.eye(20)
+    assert C**2==I and C.trace()==0 and Z*C*Z==-C
+    x=sp.Symbol('x',real=True)
+    D=(I+x**3*C)/20
+    assert (D+Z*D*Z)/2==I/20
+    assert sp.trace(D*C)==x**3 and sp.trace(Z*D*Z*C)==-x**3
+    assert sp.trace(D*(I+C)/2)==(1+x**3)/2
+    # Tracing out any one of the six sites removes every entry of C.
+    for j in sites:
+        for a,A in enumerate(words):
+            for b,B in enumerate(words):
+                if (j in A)==(j in B):
+                    assert C[a,b]==0
+    print('The complement test detects the cubic difference invisible on every proper subset.')
+
+
 def coupled():
     rng=np.random.default_rng(441)
     rows=[]
@@ -108,4 +127,5 @@ def coupled():
 
 if __name__=='__main__':
     exact()
+    witness()
     coupled()
