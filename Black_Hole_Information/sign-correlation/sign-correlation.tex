@@ -520,4 +520,66 @@ In \texttt{witness.csv} a real or imaginary component exceeds $0.1048$ for each 
 
 \boxx{\tagline{Calibration runs}For independent copies the probability of seeing no disagreement in $N$ runs is $(1-p)^N$. For miss probability at most $\delta$, $\lceil\log(1/\delta)/p\rceil$ runs suffice on a given failing clock. This scales as $O(\log(1/\delta))$ or $O(x^{-2}\log(1/\delta))$ in the two regimes. A finite sequence of agreements cannot certify exact preservation.}
 
+\pg{18}{What if we have yet to verify reversal?}{TWO DIRECT TESTS ON THE ORIGINAL PAIRS}
+Use any faithful joint calibration state $\rho$, including $\Xi$ or the full written pulse. Read $X_j$ projectively at the beginning and end of the motion. The mean product of the two readings, averaged over sites, is
+\[
+ R_\rho(t)=\frac1r\sum_j \av\Tr(\rho X_j U^*X_j U),\qquad
+ 1-R_\rho(t)=\frac1{2r}\sum_j
+                 \|[X_j,U]\sqrt\rho\|_{\HS}^2 .
+\]
+The signed sum of the two postmeasurement states is $(X_j\rho+\rho X_j)/2$, proving the first identity. The first reading can disturb a coherent state. For clean motion and $\rho=W(\sigma\otimes b)W^*$ the expression simplifies to $\sum_j\av\Tr(\sigma D_j V^* D_j V)/r$. It equals $\CC/x$ for uniform $\sigma$. Other faithful inputs have the same equality criterion.
+
+\subh{Perfect repetition already forces clean reversal}
+Faithfulness makes $R_\rho=1$ equivalent to commuting with every original $X_j$. If it holds throughout, all the $U(t)$ lie in
+\[
+        \B(\HH)\otimes(\rr\cap\D_X),
+\]
+where $\D_X$ is the diagonal in the joint exchange basis. Apply the restriction lemma on p.~12 to this intersection. The projected densities there are obtained directly from the written states because trace projections onto nested algebras compose. Between different addresses the auxiliary matrix shifts $s$ by a nonzero vector and has zero diagonal. The restriction therefore eliminates every cross-list entry. The common factors cancel as on p.~10. Thus $U=G^{\ii t}\otimes I$, which conversely passes the test. Even zero initial curvature suffices by p.~8 with $S=X_j$.
+
+\boxx{\tagline{No first reading}With the clock fixed, prepare just pair $j$ pulsed and everything else tracial, $\Lambda_j=(I+xX_j)/(n2^r)$. Then $\sum_j\Tr(X_j U\Lambda_j U^*)/r=xR_{I/(n2^r)}$. This is an alternative single-readout calibration. Varying which pair is pulsed is an experimental choice.}
+
+\pg{19}{Why total exchange can miss a change}{TWO STATIONARY CALIBRATIONS WITHOUT CLEAN REVERSAL}
+The cost test of p.~6 uses clean reversal. To see why, allow all matrices within each fixed Hamming weight of the auxiliary $X$ labels, so $\rr=\{b\}'$. In the basis before writing, the two pinched states have independent blocks indexed by $s$. Their word partitions are
+\[
+                       \pi_s(A)=|s+f_A|.
+\]
+Indeed the written matrix element joins labels $s+f_A$ and $s+f_B$ with common factor $p_s=\bra s b\ket s$. It survives exactly when the weights coincide. The common factor cancels from the powers. Thus
+\[
+ W^*U(t)W=\sum_s V_s(t)\otimes\proj s,\qquad
+ V_s=T_{\pi_s}^{\ii t} L_{\pi_s}^{-\ii t},
+\]
+where the subscript denotes pinching by that partition.
+
+This expression preserves $\Xi$ in the written basis. It also preserves $\Lambda$ because $U$ commutes with the total exchange $\sum_jX_j$. Yet a two-bit difference of addresses joins distinct lists. Choose $s$ so that $s+f_A$ has a single one at one of these bits. Both shifted labels then have weight one, and a cross-list entry survives.
+
+\subh{The motion depends on the incoming spare label}
+No nonzero translation preserves every Hamming weight, so $H=0$. Were reversal clean, p.~12 would give the target. The surviving entry contradicts p.~9. By p.~18 individual signs must also fail. The following values use $r=5$, $x=1/5$ and $t=t_*$.
+\begin{center}
+\small\sffamily
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Auxiliary algebra & $R_\Xi$ & $\rel{U\Lambda U^*}{\Lambda}$ & Clean\\
+\midrule
+Exchange diagonal & 1 & 0 & Yes\\
+One full pair, four diagonals & 0.971008 & 0.005878 & Yes\\
+Full blocks by weight & 0.835055 & 0 & No\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\boxx[alert]{\warn{Scope of the example}The weight algebra can use joint operations across pairs. It illustrates the role of reversal. The counterexample on p.~4 already uses separate local factors and restores every auxiliary exactly.}
+
+\pg{20}{What the arithmetic data decide}{CONCLUSIONS AND A NEXT TEST}
+\subh{An intrinsic observable}
+The exchange $X$ is specified by a single spare pulse through $X=(2b_x-I)/x$. Its repeated reading tests the original physical site without an external phase label. Under coherent reversal, perfect repetition, zero cost on the unwritten product, zero initial loss curvature and the four-port motion are equivalent. A single symmetric experiment on the data also detects the required motion without assuming reversal. No positive initial distinguishability is required. In some successful processors the perturbation is invisible even before removing port coherence.
+
+\subh{A condition the preparation leaves open}
+Neither linear growth of the dyadic implementation height for the block projections nor exact preservation of the written calibration enforces this equality. Having both the trace and an arithmetic state available does not require every calibration input to be stationary under the same relative motion. A rule requiring preservation of the full pivot information on restriction would even conflict with the desired motion.
+
+For ordinary modular evolution the distinction persists. The full written state $\widetilde T=W(T\otimes b)W^*$ is stationary under its own powers, while $[\widetilde T,X_j]\ne0$. Conjugate back to get $[T,D_j]\otimes bX_j$, which is nonzero already between ready inputs of different signs. Consequently a repeated reading can disagree even in that stationary state. The clock selection results above concern the relative cocycle of p.~3.
+
+\boxx{\tagline{Next test}Can a physical implementation with an independently prepared spare pair, the same interaction in the presence and absence of a write, and an explicitly returned source of modular energy force zero net cost on the unwritten calibration? The task is to derive the balance from the allowed couplings. Declaring the unwritten input stationary would already assume the equality being tested.}
+
+{\small\color{grey}The \bhi{pointer-algebra}{pointer study}, pp.~9--11 and 18, supplies the reduction lemma, reversible family and initial sign test. The \bhi{control-trace}{control study} and \bhi{half-turn}{half-turn study} specify the pulse and completion. Links use revision \texttt{fee56af}. The accompanying guide identifies the exact checks and numerical tables. All results here concern this finite corner, these two writes and the stated processor class. No general spacetime dynamics follows.}
+
 \end{document}
