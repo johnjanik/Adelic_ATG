@@ -210,4 +210,100 @@ The columns in $\bar I$ force $D_{I,\bar I}=0$ by invertibility. Varying the por
 
 Finally a fixed autonomous environment forces ordinary composition of the channels by the overlap argument on pp.~13--14. A possible scalar phase in $U(t+s)=\zeta U(t)U(s)$ is one since $\det U(t)=e^{\ii t\Tr(\log P-\log Q)}$ and time is continuous. The identity $U(t+s)=U(t)Q^{\ii t}U(s)Q^{-\ii t}$ then gives $[P,Q]=0$ by differentiation. This proves the remaining implications.
 
+\pg{05}{A local failure with an exact price}{THE RATIO EXCEEDS THE FOUR-PORT VALUE}
+With the five-bit write give the processor the full first pair and the exchange diagonal at each other pair. This respects separate local factors. Restriction keeps a word entry exactly when the two addresses agree in the last four bits. In the exchange basis their difference is the shift on the spare labels. Undoing $W$ gives a common auxiliary factor and the scalar pair of p.~2 with $D$ equal to $F$ pinched by this partition (\signs{4}).
+
+Six blocks contain two words related by swapping opposite bits at the pivot and site 1. Each such block has $D=\left(\begin{smallmatrix}1&x\\x&1\end{smallmatrix}\right)$ and the two lists share exactly two ports. Eight words are isolated. Put
+\[
+     \alpha_*=\min\{u:P\le uQ\}=\|Q^{-1/2} P Q^{-1/2}\| .
+\]
+On a two-word block the nonzero eigenvalues of $Q^{-1/2}(P-cQ)Q^{-1/2}/x$ are those of
+\[
+   \frac4n D^{1/2} V^* Q^{-1} V D^{1/2}
+       =D^{1/2}(2D^{-1}+2I)D^{1/2}=2I+2D .
+\]
+Each common port contributes $D^{-1}$, and the two exclusive ports per word contribute $2I$. Thus $\alpha_*=a+2x^2>a$. There is exact reversal with a nonautonomous relative family at every pulse strength.
+
+\noindent\includegraphics[width=\linewidth]{order.pdf}
+
+The graph shows $\log_2(\alpha_*/a)$ for three choices in the five-bit family. At $x=1/5$ the single open pair gives $1.68$ against $1.60$, or $\log_2(21/20)=0.0703893$ excess bits per copy. Sharp ratios multiply under tensor products. This is an order comparison of positive states, with no asserted equality to the complete ATG price of a circuit.
+
+\pg{06}{What survives a binary measurement?}{REVERSING THE EXPERIMENT}
+Measure the projection $\Pi$ on the two states. The probabilities of its two outcomes are
+\[
+   p=(a/4,3c/4),\qquad q=(1/4,3/4),
+\]
+respectively. Indeed $\Tr \Pi Q=1/4$ by the equal port amplitudes and $P-cQ$ is supported there. This is exactly the binary experiment of $G/d,I/d$. Measuring $\Pi$ on that pair and preparing the normalized projection of each outcome are inverse channels on those two states.
+
+\boxx{\tagline{Exact recovery}A channel taking $p$ to $P$ and $q$ to $Q$ exists precisely when the original relative motion is autonomous.}
+
+Necessity follows from $p\le a q$ and positivity. Conversely the two output states conditional on success and failure of the binary test can be chosen as
+\[
+        \rho_+=\frac{P-cQ}{x},\qquad
+        \rho_-=\frac{aQ-P}{3x}.
+\]
+They have trace one and are positive under the bounds. Direct substitution proves recovery. This is recovery of the two preparations, distinct from performing a measurement on an arbitrary coherent input.
+
+\subh{A decision test and a continuity bound}
+Let $\nu=\Tr(P-aQ)_+=\max_{0\le Y\le I}\Tr Y(P-aQ)$. It is the improvement on always rejecting when a false acceptance is weighted by $a$. Write $P_0,Q_0$ for list pinching of $P,Q$. The compression on p.~4 is traceless and its positive trace is at most $\nu$. Its Hilbert--Schmidt norm is therefore at most $\sqrt2\,\nu$. Since $m_{AB}\ge1$ across lists, summing squared entries gives
+\[
+   \|P-P_0\|_{\HS}\le4\sqrt2\,\nu/x,\qquad
+   \|Q-Q_0\|_{\HS}\le2\sqrt2\,\nu/x.
+\]
+There are at most 16 port entries for $P$ per pair and four for $Q$. If $P,Q\ge\lambda I$ then the pinched states obey the same lower bound. The resolvent integral for the logarithm and Duhamel's formula now yield
+\[
+               \|U(t)-G^{\ii t}\|\le\frac{6\sqrt2\,|t|\nu}{x\lambda}.
+\]
+This estimate needs the spectral floor. It is not uniform as $\lambda$ tends to zero.
+
+\pg{07}{Can tensor comparison remove the excess?}{THE COST OF A MARKED REFERENCE}
+Write $D_{\rm full}=\rel{P}{Q}$ in nats and
+\[
+      D_{\rm bin}=\rel p q=\tfrac14(a\log a+3c\log c)>0.
+\]
+Measurement cannot increase relative entropy. Here the gap is strictly positive for every failure of the upper comparison.
+
+\subh{Why equality is decisive}
+On Hilbert--Schmidt space put $\Delta(Y)=QYP^{-1}$. For $E_+=\Pi$, $E_-=I-\Pi$ let $J:\C^2\to\HS$ take $e_i$ to $E_i\sqrt P/\sqrt{p_i}$. It is isometric, $J\sqrt p=\sqrt P$, and $J^*\Delta J=\diag(q_i/p_i)=\Delta_0$. The gap is the difference of the expectations of $-\log\Delta$ and $-\log\Delta_0$ in those two vectors. Expanding the resolvent square as in the \signs{7} gives
+\[
+ \int_0^\infty
+ \left\|(\Delta+u)^{1/2}\big[(\Delta+u)^{-1}J
+                -J(\Delta_0+u)^{-1}\big]\sqrt p\right\|_{\HS}^2\,du.
+\]
+At equality the bracket on $\sqrt p$ vanishes even at $u=0$ by continuity. Cancelling $\sqrt P$ gives $Q^{-1}P=a\Pi+c(I-\Pi)=G$. Hermiticity forces commutation and hence the bound on p.~4. Exact recovery on p.~6 proves the converse.
+
+\subh{Asymptotic reverse comparison}
+Suppose a channel takes $m$ binary samples to $n'$ joint copies with outputs $\rho,\sigma$ on $p^{\otimes m},q^{\otimes m}$. Require
+\[
+    \tfrac12\|\rho-P^{\otimes n'}\|_1=o(1),\qquad
+    \sigma\le e^{o(n')} Q^{\otimes n'} .
+\]
+Data processing, operator monotonicity of $\log$ and entropy continuity give
+\[
+   mD_{\rm bin}\ \ge\ \rel{\rho}{\sigma}
+      \ \ge\ \rel{\rho}{Q^{\otimes n'}}-o(n')
+      \ =\ n'D_{\rm full}-o(n') .
+\]
+Indeed the dimension has logarithm $n'\log d$, and the reference log norm is $O(n')$. Thus no sublinear overhead in this marked comparison removes the obstruction, even if arbitrary quantum channels are allowed.
+
+\pg{08}{The optimal reverse rate}{WHAT THE INFORMATION BOUND DOES AND DOES NOT PRICE}
+The infimum of $m/n'$ in the limit on p.~7 is $D_{\rm full}/D_{\rm bin}$ for unrestricted channels. The achievability argument even keeps the reference exact.
+
+\subh{A direct construction}
+Fix a rate strictly above this ratio. Under independent binary samples, accept if the summed log likelihood exceeds $m(D_{\rm bin}-\eps)$. Its acceptance probability tends to one on $p$ by the law of large numbers. On $q$ it is $\beta\le e^{-m(D_{\rm bin}-\eps)}$.
+
+For clarity put $N=n'$. In $P^{\otimes N}$ keep eigenvalues at most $e^{N(\Tr P\log P+\eps)}$, yielding a subnormalized $R$. Let $E$ be the spectral projection where $Q^{\otimes N}\ge e^{N(\Tr P\log Q-\eps)}$. Both cutoffs pass with probability tending to one on the original input. For the second use the law of large numbers for measuring $\log Q$ in $P$. Thus
+\[
+  \rho_N=ERE/\Tr(ERE)\longrightarrow P^{\otimes N}
+                 \quad\text{in trace distance},\qquad
+  \rho_N\le e^{N(D_{\rm full}+3\eps)}Q^{\otimes N}
+\]
+for large $N$. For the convergence, the discarded trace of $R$ tends to zero relative to the original, and $\|R-ERE\|_1\le2\sqrt{\Tr R(I-E)}$ by factoring through $\sqrt R$.
+
+Choose $\eps$ so that $\beta\rho_N\le Q^{\otimes N}$. Prepare $\rho_N$ on acceptance and $(Q^{\otimes N}-\beta\rho_N)/(1-\beta)$ otherwise. This gives the required rate.
+
+\boxx[alert]{\warn{Why mark the reference?}If both output errors need only vanish in ordinary trace distance, any growing number of binary samples can distinguish the hypotheses. One can then prepare either tensor power. The reference condition is substantive. Its use here tests a proposed reverse comparison and does not establish that ATG demands that comparison.}
+
+For the open pair at $x=1/5$ the infimum is $1.00985623$. Across the 438 failures it ranges from about $1.000184$ to $1.063022$. The unrestricted rate is a lower bound on more constrained arithmetic simulations. The preparation costs in the upper construction have not been bounded in ATG.
+
 \end{document}
