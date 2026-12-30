@@ -1,12 +1,12 @@
 """Reproducible finite checks for arithmetic inclusions and the exchange clock.
 
 Only Python, NumPy and SciPy are needed unless --plot is requested.
-The 4-bit partitions in the tables list their cells separated by a vertical bar.
+The partitions of four positions in the tables list their cells separated by a vertical bar.
 """
 import argparse
 import csv
 from itertools import product
-from math import cos, exp, log, pi, sqrt
+from math import exp, log, pi, sqrt
 
 import numpy as np
 from scipy.linalg import expm
@@ -193,3 +193,196 @@ def intersections():
         records[label] = (average, common, ordered)
     table("addresses.csv", "cells odd bipartite dimension ordered commuting defect", rows)
     return records
+
+
+def sector_path(chi, b, f1, f2):
+    """A pair of independent reflection probes, in their two spectral sectors."""
+    W1 = I4 if f1 == 1 else chi*XL
+    W2 = I4 if f2 == 1 else chi*XL
+    U = exchange(b)
+    gates = (W1 @ C, U, C @ U @ W2)
+    J = np.zeros((16, 16), complex)
+    for i, gate in enumerate(gates, 1):
+        link = H[i, i-1]*kron(np.outer(I4[i], I4[i-1]), gate)
+        J += link + adj(link)
+    d = expm(-a*J)/partition
+    check("reference normalization", np.trace(d), 16)
+    check("density after forgetting all timing", sum(
+        d[4*j:4*j+4, 4*j:4*j+4] for j in range(4))/4, I4)
+    return d
+
+
+def readout_check():
+    # Prepare |+> on each probe, apply a controlled Z, read out |- >.
+    # The idle and active means are zero and one, respectively.
+    plus, minus = (I+X)/2, (I-X)/2
+    for chi, b in product(signs, (1, -1, 1j, np.exp(0.37j))):
+        def W(probe):
+            return kron((I4+chi*XL)/2, I4)+kron((I4-chi*XL)/2, probe)
+        U = exchange(b)
+        circuit = (kron(C @ U, I4) @ W(kron(I, Z)) @ kron(U, I4)
+                   @ W(kron(Z, I)) @ kron(C, I4))
+        for r in (0, 0.15, 0.5, 1):
+            for x in (-0.41, 0.21):
+                signal = (I+x*X+0.22*Y-0.1*Z)/2
+                rho = kron(signal, r*P+(1-r)*Q, plus, plus)
+                actual = np.trace(conj(circuit, rho) @ kron(I4, minus, minus))
+                if b in signs or r == 0.5:
+                    check("coherent probe readout", actual, (1+x*np.real(b))/4)
+    rho = (I+0.3*X-0.25*Y+0.42*Z)/2
+    check("Pauli reset", sum(conj(U, rho) for U in (I, X, Y, Z))/4, I/2)
+
+
+def retained_checks(paths):
+    for (chi, b), ds in paths.items():
+        passed, single = [], []
+        for label, mask in masks.items():
+            block = ds*kron(mask, np.ones((4, 4)))
+            if all(np.max(abs(comm(block, kron(I4, Y1)))) < tol for Y1 in (S, B)):
+                passed.append(label)
+            if np.max(abs(comm(block, kron(I4, B)))) < tol:
+                single.append(label)
+        assert set(passed) == ({diag, middle} if b == 1 else {diag}), (chi, b, passed)
+        if b in signs:
+            assert end in single
+        else:
+            assert end not in single
+    # Conditional on one address, compare the entire coherent link at fixed t.
+    ell = K[2, 1]/K[1, 1]
+    kappa = np.arctanh(ell)
+    for (chi, b), ds in paths.items():
+        d = ds[0, 4:12, 4:12]
+        vals, u = np.linalg.eigh(d)
+        for t in (0.46, pi/(2*abs(kappa))):
+            motion = (u*vals**(1j*t)) @ adj(u)
+            O = kron(I, B)
+            delta = conj(motion, O)-O
+            check("middle discrepancy", np.linalg.norm(delta)**2/8,
+                  np.sin(kappa*t)**2*(1-b.real))
+
+
+def exhaustive(records, paths):
+    """All 15*15*16 covers and laws. Retain both probes and test a basis of every intersection."""
+    rows = []
+    tested = passes = live = 0
+    for rule in product(signs, repeat=4):
+        laws = "".join("+" if x == 1 else "-" for x in rule)
+        raw = np.stack([paths[x, b] for (x, _), b in zip(addresses, rule)])
+        for cell, (average, basis, ordered) in records.items():
+            # Project onto the timed address observations, keeping the probes.
+            d = np.einsum("xy,yfij->xfij", average, raw)
+            delta, moving = {}, {}
+            for i, j in links:
+                R = d[:, :, 4*i:4*i+4, 4*j:4*j+4]
+                # basis is a list of functions on ordered pairs with M4 values.
+                largest = np.max(abs(comm(R[None], basis[:, :, None])))
+                delta[i, j] = largest
+                scalar = np.trace(R, axis1=-2, axis2=-1)[:, :, None, None]*I4/4
+                moving[i, j] = np.max(abs(R-scalar)) > tol
+            for clock, mask in masks.items():
+                tested += 1
+                retained = [pair for pair in links if mask[pair]]
+                error = max([delta[p] for p in retained], default=0)
+                ok = error < tol
+                active = any(moving[p] for p in retained)
+                if ok:
+                    passes += 1
+                    live += int(active)
+                    rows.append([cell, clock, laws, len(basis), int(active)])
+                # Independent prediction from the visible moments and graph.
+                chi = np.array([x for x, _ in addresses])
+                zero = all(np.max(abs(average @ f)) < tol for f in
+                           (chi, np.array(rule), chi*rule))
+                predicted = (clock == diag or
+                             (clock == middle and min(rule) == 1 and not ordered)
+                             or (clock == end and zero))
+                assert ok == predicted, (cell, clock, rule, ok, predicted)
+                if ok:
+                    assert active == (clock == middle)
+    assert (tested, passes, live) == (3600, 257, 13)
+    table("compatible.csv", "address_cells clock_cells rule dimension moves_labels", rows)
+    return tested, passes, live
+
+
+def temperature_check(paths):
+    # Faithful equilibrium probabilities for the signs of each probe turn.
+    prob = {1: ap, -1: dp}
+    weights = np.array([prob[x]*prob[y] for x, y in addresses])
+    rows, guarantees = [], []
+    laws = {
+        "aligned": (1, 1, 1, 1),
+        "whole_twist": (-1, -1, 1, 1),
+        "reversed": (-1, -1, -1, -1),
+        "independent": (-1, 1, -1, 1),
+        "imaginary": (1j,)*4,
+        "quarter_turn": (1j, 1, 1j, 1),
+        "complex": (np.exp(0.37j), 1j, -1, 1),
+    }
+    for which, rule in laws.items():
+        raw = np.stack([paths[x, b] for (x, _), b in zip(addresses, rule)])
+        mx = np.mean(rule)
+        w = np.mean([x*b for (x, _), b in zip(addresses, rule)])
+        state = np.einsum("f,fij->ij", weights, raw.mean(axis=0))
+
+        def link(i, j):
+            return state[4*i:4*i+4, 4*j:4*j+4]*partition/K[i, j]
+
+        for i, j in ((1, 0), (2, 0), (3, 1)):
+            check("forbidden link", comm(link(i, j), S)[3, 1], ap)
+        check("last link", comm(link(3, 2), S)[1, 3], -ap)
+        check("middle moment", link(2, 1), exchange(mx))
+        check("endpoint witness", link(3, 0)[1:3, 0],
+              np.array([ap*dp*np.conj(w), dp**2*np.conj(mx)]))
+        r = {pair: ap for pair in links}
+        r[2, 1] = abs(1-mx)/sqrt(2)
+        r[3, 0] = dp*sqrt(ap**2*abs(w)**2+dp**2*abs(mx)**2)
+        accepted = []
+        for clock, mask in masks.items():
+            d = state*kron(mask, np.ones((4, 4)))
+            e, v = np.linalg.eigh(d)
+            assert e.min() > 0
+            logarithm = (v*np.log(e)) @ adj(v)
+            g = max(np.linalg.norm(comm(logarithm, kron(I4, O)))/4 for O in (B, S, P00))
+            bound = max((abs(K[pair])*r[pair] for pair in links if mask[pair]), default=0)
+            bound /= 2*sqrt(2)*exp(3*abs(a))
+            assert g+tol >= bound
+            if g < tol:
+                accepted.append(clock)
+            rows.append([which, clock, 0 if g < tol else g, bound, int(g < tol)])
+        desired = {diag}
+        if abs(mx-1) < tol:
+            desired.add(middle)
+        if abs(mx)+abs(w) < tol:
+            desired.add(end)
+        assert set(accepted) == desired
+    for i, j in links:
+        coeff = abs(K[i, j])/(2*sqrt(2)*exp(3*abs(a)))
+        floor = dp**2 if (i, j) == (3, 0) else (0 if (i, j) == (2, 1) else ap)
+        guarantees.append([str(i)+str(j), coeff, floor, floor*coeff])
+    table("speeds.csv", "law clock_cells g lower_bound passes", rows)
+    table("bounds.csv", "link coefficient witness_floor speed_floor", guarantees)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plot", action="store_true", help="render the vector figure")
+    args = parser.parse_args()
+    check_clocks()
+    readout_check()
+    records = intersections()
+    phases = (1, -1, 1j, np.exp(0.37j))
+    paths = {(chi, b): np.array([sector_path(chi, b, x, y) for x, y in addresses])
+             for chi, b in product(signs, phases)}
+    retained_checks(paths)
+    tested, passed, live = exhaustive(records, paths)
+    temperature_check(paths)
+    print("All checks passed with assertions enabled.")
+    print("15 clock partitions, 15 address partitions and 16 deterministic sign laws.")
+    print(f"{tested} cases, {passed} compatible, {live} compatible with label motion.")
+    print("7 hidden laws tested at all 15 clock cuts after tracing thermal probes.")
+    print("All numerical identities below absolute tolerance 3e-10.")
+    for test in sorted(residuals):
+        print("PASS", test)
+    if args.plot:
+        from figures import draw
+        draw()
