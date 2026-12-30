@@ -195,4 +195,129 @@ Use $\partial_\mu\arg c=\imag(c'/c)$. The same argument works with unbounded fre
 
 {\small\color{grey}Retuning a pulse or changing the observation time as the gap varies would add derivative terms. If a donor tracks the varied gap, its contribution must also be included.}
 
+\pg{06}{How the pulse supplies a moving signal}{ISOLATED ARITHMETIC PAIRS WITH THEIR TRUE WEIGHTS}
+On an isolated two-level orbit of lower mass $p_z$ and upper mass $zp_z$, absorb the address phase into the upper basis. There $V_z$ restricted to the lower event is $\ketbra10$, and $G=\lambda_z(\ketbra10+\ketbra01)$. Use the sensor $L_z=\ii\ketbra01$, extended by zero elsewhere. Rotation of $p_z\operatorname{diag}(1,z)$ by the original pulse gives
+\[
+ a_z=\langle L_z\rangle_{h_s}=\tfrac12p_z(z-1)\sin(2s\lambda_z),
+ \qquad \langle L_z\rangle_t=a_z e^{\ii\omega_z t},\quad\omega_z=\log z .
+\]
+The last equality uses the original free $\log h$ after preparation. The reference $h$ is idle and has zero mean. The pulsed state would be stationary for its own modular action. The nonequilibrium start is a real input here.
+
+\subh{Concrete cells}
+For $z=a/b$ reduced in $\{3/2,10/7,7/6,10/9\}$ use the rectangle
+\[
+ \begin{gathered}
+ 3/5<x_1,x_2<1/z,\quad 4/5<x_3<1,\qquad
+ \gcd(y_1,y_2)=b,\quad\max\{j:j^2\mid y_3\}=a .
+ \end{gathered}
+\]
+At $10/7$ also require $y_3/a^2$ even. Admitted numerators divide $a$, denominators divide $b$, and ratios lie between $\sqrt{4/5}$ and $5/3$. The divisor test leaves $1,z$. The extra evenness ensures the upper third coordinate meets its shell condition. From the \trigger{14},
+\[
+ p_z=\frac{\log(5/(3z))(1/z-3/5)\log(5/4)}
+            {V Z^2 (ab)^2\zeta(2)^2}
+            \begin{cases}1/3&z=10/7,\\1&\text{otherwise}.\end{cases}
+\]
+The finite factors exclude larger common divisors and further prime squares. A squarefree finite entry is even with conditional probability $1/3$.
+
+For the flag, use the isolated $q$ pair of the \localref{6}, with lower mass $4.58731548\,10^{-7}$. Its ready lower input is supplied. For the sensors all unselected records remain in the probability calculation.
+
+\pg{07}{A contact with no switching rule at all}{THE LIMIT OF A LINEAR EXCHANGE}
+As a first extension add a bright-controlled linear exchange to the original free generators. On the flag write $V=\ketbra10$ in the matched basis. Use $\overline L_z=n^{-1}\sum_j L_{z,j}$ and a real coupling $\gamma$,
+\[
+ H=\kb+\mu Q+\gamma\Pi\otimes
+        (V\otimes\overline L_z+V^*\otimes\overline L_z^*) .
+\]
+Here $\kb$ is the sum of free sensor logarithms. Independent preparations give an effective bright drive $g(e^{\ii\omega_z t}V+e^{-\ii\omega_z t}V^*)$ with $g=\gamma a_z$. Duhamel comparison on the free product sensor trajectory costs at most $|\gamma|t\sqrt{zp_z/n}$ in joint vector norm. Indeed both centered means have squared norm at most $zp_z/n$ on that trajectory, and the two flag outputs are orthogonal.
+
+Writing $\delta=\mu-\omega_z$, the rotating frame gives the constant matrix $\delta Q+g(V+V^*)$. For $g\ne0$ let $R=\sqrt{\delta^2+4g^2}$. At the first lower return $2\pi/R$ the bright phase and the largest prior transfer are
+\[
+       \theta=\pi(1+\delta/R),\qquad
+       P_{\max}=4g^2/R^2=1-(\theta/\pi-1)^2 .
+\]
+
+\noindent\includegraphics[width=\linewidth]{linear.pdf}
+
+A phase can survive without a timing curve. A first-return quarter-turn requires $\delta<0$ and $|g|=\sqrt3|\delta|/2$, with only $75\%$ transfer. Full transfer gives a half-turn. For $z=3/2$, $s=140$, $\gamma=1$ and $\mu=\Om$, the large-bank transfer is below $1.60\,10^{-9}$ and the return phase below $2.51\,10^{-9}$ radians. The extra joint exchange and unit strength are test choices.
+
+\pg{08}{A clock whose frequency matches the flag}{ARITHMETIC MULTIPLICATION AND THE DIRECTION OF MOTION}
+For two synchronized sensor preparations take the relative complex mean
+\[
+   Z(t)=\langle L_\alpha\rangle_t\,
+             \overline{\langle L_\beta\rangle_t}
+       =a_\alpha a_\beta e^{\ii\omega t},\qquad
+   \omega=\log(\alpha/\beta)>0 .
+\]
+For a single signal omit the second factor. Write $X=\real Z$, $Y=\imag Z$. Then $Y=-\dot X/\omega$. Thus the second component can be defined by the free modular derivation once its sign is fixed. Both components are interference observables. Neither is a bare position probability.
+
+\boxx{\tagline{Exact beat}There are at least two useful choices,
+\[
+ \frac{3/2}{10/7}=\frac{7/6}{10/9}=\frac{21}{20}.
+\]
+Hence $\omega=\Om$ without a fitted duration or a change of speed. Any common start phase corresponding to a time offset shifts the admission times. We take the input time of p.~6 as the common origin.}
+
+\subh{Which signals are actually nonzero?}
+At $s=140$ the first pair has positive means. The $3/2$ coherence has a positive zero near $279.827$, inside the possible calibration interval. The second pair stays positive throughout $6\le s\le3290$ and can therefore use the actual pulse strength $s_*$ that calibrates the doubling comparison.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Signal & Strength & Lower mass $p_z$ & Certified $a_z$ above\\
+\midrule
+$3/2$ & $140$ & $2.8472\,10^{-5}$ & $6.584\,10^{-6}$\\
+$10/7$ & $140$ & $1.5302\,10^{-7}$ & $1.568\,10^{-10}$\\
+$7/6$ & Whole interval & $7.5871\,10^{-6}$ & $3.096\,10^{-9}$\\
+$10/9$ & Whole interval & $2.1914\,10^{-6}$ & $1.164\,10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Masses are rounded. The positive bounds come from directed arithmetic integration and the sine estimate on p.~16 of the \bhi{resonant-trigger}{trigger study}. Availability of two frequencies does not specify how a receiver couples to them.
+
+\pg{09}{A static coupling that leaves the flag energy on}{A FLIP ATTACHED TO CROSSINGS OF A PHYSICAL CUT}
+On the matched flag let $\X=V+V^*$ and $W=D\otimes I+\Pi\otimes\X$. Thus $W=W^*=W^{-1}$. It acts coherently across every word. The bright projection can be expressed using the neutral pointer exchanges of the \localref{10}. These are available algebra elements. Deploying them is a control choice.
+
+Let $S$ be a projection on the sensor records. It marks when the empirical signal is in a specified region. The construction on p.~13 uses commuting observables on independent replicas. Define, with identities suppressed,
+\[
+ \Vi=(I-S)\otimes I+S\otimes W,\qquad
+ H(\mu)=\Vi\kb\Vi^*+\mu Q .
+\]
+This is one autonomous Hamiltonian. There is no switching schedule. In the two sensor sectors the diagonal blocks of $\kb$ are unchanged. Each off-diagonal block taking a record across the cut is multiplied by $W$. Its original scalar coefficient is unchanged.
+
+\subh{Where the phase enters}
+Put $C=\Pi\otimes(I-2Q)$. Since $\Vi^*Q\Vi=Q+SC$, the exact evolution in the conjugated frame has generator
+\[
+                         \kb+\mu(Q+SC).
+\]
+For a lower bright input the effective generator there is $\kb+\mu S$. For a lower dark input it is $\kb$. There is no inserted logical phase term in the physical frame. The difference is the physical energy of the flag.
+
+\boxx[alert]{\warn{Changing which terms are conjugated matters}Conjugating the entire free generator would instead give $\Vi(\kb+\mu Q)\Vi^*$. It differs from the displayed physical Hamiltonian by $\mu SC$. That change precisely compensates the flag cost in the conjugated frame. It can give the same macroscopic loads with zero phase at unloading.}
+
+All formulas can be restricted to the finite marked matrices with common address motion factored out. A normalized exponential defines a modular state for the joint generator there. The original product state has no such crossing term.
+
+\pg{10}{What the unloaded phase measures}{THE OCCUPATION INTEGRAL WITH BACK REACTION INCLUDED}
+Purify the sensor input and write $\xi_t=e^{\ii t\kb}\xi$. Let $g(t)$ be the ideal binary decision on the free mean signal, with $g(0)=0$. Define
+\[
+ a(t)=\|(S-g(t))\xi_t\|,\qquad
+ A(t)=\int_0^t g(s)\,\dd s .
+\]
+The square of $a(t)$ is a decision error on the freely evolving sensor. It is not assumed to be the error of the coupled system.
+
+\boxx{\tagline{Comparison theorem}On lower input with any logical vector $\chi$ and inert reference, the exact state under p.~9 is within
+\[
+            2a(0)+2a(t)+|\mu|\int_0^t a(s)\,\dd s
+\]
+in vector norm of
+\[
+        \xi_t\otimes W^{g(t)}
+           \big((D+e^{\ii\mu A(t)}\Pi)\chi\otimes\ket0\big).
+\]
+The statement includes the sensor records and is uniform over all 80 logical directions.}
+
+At entry replace $\Vi^*$ by identity, at cost at most $2a(0)$. In the conjugated frame replace $S$ by the scalar $g(s)$ along the comparison trajectory. The terms $Q$ and $C$ commute, giving the displayed phase. The exact and comparison generators differ by $\mu(S-g(s))C$, so the integral bound follows from Duhamel's formula and $\|C\|=1$. At exit, replacing $\Vi$ by $W^{g(t)}$ costs at most $2a(t)$. These steps estimate a single propagator. They never measure or reset a live sensor.
+
+\subh{Reading the answer}
+When $g(t)=1$, a balanced input of bright $b$ and dark $d$ has joint interference $\langle2\ketbra d b\otimes\X\rangle=e^{\ii\mu A(t)}$ in the comparison state. When $g(t)=0$ the same phase appears on the logical register alone. A vector error $e$ bounds each norm-one quadrature error by $2e$ and a forbidden population by $e^2$.
+
+For a fixed response over one cycle $\cl=2\pi/\omega$, an admitted arc of length $l$ radians gives the return angle $\theta=\mu l/\omega$. The arc, the flag energy and the clock frequency enter separately.
+
 \end{document}
