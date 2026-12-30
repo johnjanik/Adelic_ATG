@@ -2,11 +2,11 @@
 from fractions import Fraction as F
 from math import gcd,lcm
 from pulse import V, SCALE, primitive, show
-from arithmetic import Z,MASS
+from arithmetic import Z,MASS,joint,measure
 
 
-def check():
-    b=10**7
+def check(b):
+    print("Denominator",b)
     a=b+1
     q=F(a,b)
     assert gcd(a,2*b)==1 and 4*q*q<5
@@ -36,9 +36,20 @@ def check():
         return f'{float(t):.10g}'
     rel=(lo/MASS[1])**6,(hi/MASS[0])**6
     print('Conditional six-address fraction in the reference law, approximately',sci(rel[0]),sci(rel[1]))
-    assert F('1e-35')<lo<hi<F('1e-31')
+    assert 0<lo<hi<MASS[0]
+    def marked(back,i):
+        val=F(1)
+        for j,r in enumerate(joint(q)):
+            val*=measure(j!=1,[r]+([1/r] if back else []))[i]
+        return val
+    def marginal(i):
+        return (marked(False,i)-marked(True,1-i))/(V[1-i]*Z[1-i]**2)
+    ml,mu=marginal(0),marginal(1)
+    print('First marked mass in',*show((ml,mu),36))
+    assert mu>=ml>hi
     print('All three labels have positive, disjoint ranges on the common source.')
 
 
 if __name__=='__main__':
-    check()
+    check(20)
+    check(10**7)
