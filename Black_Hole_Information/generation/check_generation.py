@@ -210,3 +210,79 @@ def global_tests():
                     (direct, direct/x**3, t0, likelihood(t0), T, T*x**2, 1-likelihood(T))])
     save("global", "x odd gamma gamma_over_x3 paired_time global_success_at_paired_time "
          "late_time scaled_late_time global_late_error", rows)
+
+
+def marked():
+    # The endpoint moments force the four binomial weights at width*time=3*pi.
+    A = sp.Matrix([[1]*4]+[[(-1)**k*(2*k-3)**n for k in range(4)] for n in range(3)])
+    assert 8*A.inv()[:, 0] == sp.Matrix([1, 3, 3, 1])
+    # Locality on the four-record T code. X and Z act on an additional neutral doublet.
+    P = [np.eye(4)[:, [i]] for i in range(4)]
+    e = [kron(v, I) for v in P]
+    F = np.hstack([e[0], (e[1] @ Z+e[2] @ X)/sqrt(2),
+                   (e[1] @ Z-e[2] @ X)/sqrt(2), e[3] @ X @ Z])
+    check("incident basis unitary", F.T @ F, np.eye(8))
+    check("anticommutator", X @ Z + Z @ X, 0)
+    results = []
+    for r in (3, 7, 11, 27):
+        a, b = sqrt(r), r-1
+        L = hopping(a, b)
+        H = np.eye(4)+L
+        check("alternative spectrum", np.linalg.eigvalsh(H), [1-r, 0, 2, 1+r])
+        check("literal reversal", expm(-1j*pi*H/2), mirror)
+        for j in (1, 2):
+            check("vanishing early amplitude", np.linalg.matrix_power(H, j)[3, 0], 0)
+        check("third-order coefficient", np.linalg.matrix_power(H, 3)[3, 0], a*a*b)
+        K = (a/sqrt(2))*(kron(X, I, X)+kron(I, X, Z)) + (b/2)*(
+            kron(Z, I, I)-kron(I, Z, I))
+        check("two record arrows with matter", K, F @ kron(L, I) @ F.T)
+        check("transfer with matter", expm(-.5j*pi*(np.eye(8)+K)), F @ kron(mirror, I) @ F.T)
+        # Link gates of the previous circuit preserve all timing probabilities.
+        C = block_diag(I, X)
+        S = np.eye(4)[[0, 2, 1, 3]]
+        turn = np.eye(3)[[0, 2, 1]]
+        sx = kron(S, np.eye(9))
+        for sign in (1, -1):
+            plus = (np.eye(4)+sign*kron(X, I))/2
+            minus = np.eye(4)-plus
+            u = (kron(plus, np.eye(9))+kron(minus, turn, np.eye(3))) @ kron(C, np.eye(9))
+            v = kron(plus, np.eye(9))+kron(minus, np.eye(3), turn)
+            D = kron(C.T, np.eye(9)) @ sx @ v @ sx @ u
+            W = block_diag(np.eye(36), u, sx @ u, D)
+            marked_H = W @ kron(H, np.eye(36)) @ W.T
+            check("full matter mirror", expm(-1j*pi*marked_H/2),
+                  W @ kron(mirror, np.eye(36)) @ W.T)
+            # Test the restricted tilt for nonzero label motion.
+            for alpha in (-.06, .03):
+                Y = expm(-alpha*marked_H).reshape(4, 36, 4, 36)
+                K0 = expm(-alpha*H)
+                assert abs(K0[1, 2]) > .04
+                check("timed tilt", Y[1, :, 2, :], K0[1, 2]*sx)
+                check("untimed tilt", np.trace(Y, axis1=0, axis2=2), np.trace(K0)*np.eye(36))
+        def p(t):
+            return abs(expm(-1j*t*H)[3, 0])**2
+        results.append([r, a, b, (r*b/6)**2, r, p(pi/8), p(pi/4), p(pi/2)])
+    save("marked", "outer_frequency end_link center_link coefficient_order_six "
+         "width_time_over_pi probability_pi_8 probability_pi_4 probability_pi_2", results)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plot", action="store_true", help="redraw the vector illustrations")
+    args = parser.parse_args()
+    paired()
+    matching()
+    global_tests()
+    marked()
+    if args.plot:
+        from figures import draw
+        draw()
+    print("Exact shell identities, moment conditions and matching tests passed.")
+    print("Maximum absolute discrepancies in matrix identities")
+    for k, v in errors.items():
+        print(f"{k:38s}{v:.3e}")
+    print("All checks passed.")
+
+
+if __name__ == "__main__":
+    main()
