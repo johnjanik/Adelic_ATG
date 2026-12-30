@@ -294,4 +294,76 @@ With arbitrary reference vectors $\xi_A$ the operation followed by $W^*$ gives
 \]
 The register returns uncorrelated. This is an isometry on all inputs. The register is tracial during calibration with $\rho$ or $Z_0\rho Z_0$. Other input distributions need not give that marginal. The gate remains the same.
 
+\pg{10}{When a trace is necessary}{A CLEAN PROCESSOR WITH NO OTHER ACCESS TO THE DATA}
+Let a reversible write controlled by the word prepare a pure register state $u_A$. Suppose a fixed processor $U$ acts only on the register and pointer. It must allow the inverse write to restore the initial register and give the exact coherent action on p.~9. Immediately before the inverse write this means
+\[
+      U(u_A\otimes\ket0)=u_A\otimes y_{S_A}.
+\]
+For two different lists $S,T$ one has $\langle y_S,y_T\rangle=(1+|S\cap T|)/4\le 3/4$. Preservation of inner products gives
+\[
+      \langle u_A,u_B\rangle
+      =\langle u_A,u_B\rangle\langle y_{S_A},y_{S_B}\rangle .
+\]
+Thus the spans for distinct lists are mutually orthogonal. This argument needs only one prepared pointer column. Conversely, orthogonal spans suffice by controlling the appropriate unitary on each span.
+
+\boxx{\tagline{Necessity}If the write can depend only on the five comparisons $D_j$, complementary words give the same program. The ten rays must therefore be orthogonal and the calibration marginal is the normalized trace on their span. The same conclusion follows in dimension ten even without the comparison restriction, since all ten nonzero spans must be lines.}
+
+\subh{Stability for a slightly inaccurate processor}
+Assume vector error at most $\varepsilon$ in the displayed action for each word. For distinct lists the two inner products now differ by at most $2\varepsilon$. Consequently $|\langle u_A,u_B\rangle|\le 8\varepsilon$. Choose one representative per list and form their Gram matrix $K$. Cauchy--Schwarz bounds the dimension $d$ by
+\[
+       d\ge\frac{(\Tr K)^2}{\Tr K^2}
+           \ge\frac{10}{1+9(8\varepsilon)^2}.
+\]
+For a comparison-only write in dimension ten the marginal has the eigenvalues of $K/10$. Its trace distance from $I_{10}/10$ is at most $\sqrt{10}\|K-I\|_{\rm HS}/20\le12\varepsilon$. The error assumption concerns amplitudes with a coherent phase convention. Position probabilities alone do not give it.
+
+\pg{11}{A clean nontracial controller}{WHAT HAPPENS IF THE WRITE CAN SEE THE PIVOT?}
+Allow the write to use the neutral level projection $Q_0$ already present in the mark. After writing the list, write also a two-state record of the orientation. Take a matched spare pair with one upper level, initialized at its first word, and use
+\[
+ u_A=\ket{m_{S_A}}\otimes v_{A_0},\qquad
+ v_1=\binom10,\qquad v_0=\binom{3/5}{4/5}.
+\]
+A rational rotation on the pair, controlled by $I-Q_0$, does this. The two words have equal reference energy and their matrix units come from opposite arrows. The inverse rotation is available under the same control.
+
+\subh{The inactive degrees of freedom cancel in the clock}
+For the pulsed data the register marginal is
+\[
+ \Gamma=I_{10}/10\otimes B,\qquad
+ B=\tfrac12(\proj{v_1}+\proj{v_0})
+   =\frac1{25}\begin{pmatrix}17&6\\6&8\end{pmatrix}.
+\]
+The eigenvalues of $B$ are $4/5,1/5$, so $\tfrac12\|\Gamma-I_{20}/20\|_1=3/10$. In the two processor densities insert this same $B$ between the list and its four ports. The relative clock acts identically on the extra pair at every time. Reversing both writes restores it exactly. This example preserves even the final coherent isometry.
+
+\subh{Classification for an arbitrary pure write}
+Let $c_S=|\langle u_A,u_{A^c}\rangle|$ on list $S$. By p.~10 the only possible nonzero eigenvalues of $\Gamma$ are the positive members of
+\[
+                        (1+c_S)/20,\quad (1-c_S)/20
+                           \qquad\text{for each }S .
+\]
+These are the eigenvalues of the weighted two-vector Gram matrix. A trace on the support requires either $c_S=1$ for every list or $c_S=0$ for every list. Mixing ranks fails because each list has the same total mass.
+
+\boxx[alert]{\warn{Scope}The orientation record would be forbidden by a comparison-only write. Its availability in the larger arithmetic algebra is exactly the distinction being tested. It supplies no extra partner information.}
+
+\pg{12}{Can an initially tracial memory do the job?}{THE COST OF A CLEAN START}
+Suppose the independent initial register has density $B$ of rank $r$. Require exact recovery of its purification as well as the register, using the same reversible write, processor and inverse. Write $B=\sum_k b_k\proj{k}$ on its support and let $W_A$ denote the register write for data word $A$.
+
+Expanding a purification in its reference basis shows that for every $b_k>0$ the processor must send
+\[
+       W_A\ket k\otimes\ket0\ \longmapsto\
+       W_A\ket k\otimes y_{S_A}.
+\]
+Apply the inner-product argument on p.~10 to every pair of indices $k,l$. The subspaces $W_A\supp B$ belonging to different lists are orthogonal.
+
+\boxx{\tagline{Capacity}One needs $d\ge10r$. In particular an independent trace on the full initial register cannot itself serve as the blank for such a write. A pure blank achieves the smallest dimension. The trace in the construction is a marginal produced during the computation.}
+
+For a comparison-only write the register after writing is ten orthogonal copies of $B/10$. Its entropy in bits increases by $\log_2 10$. For an orientation-dependent write each list contains an equal mixture of two conjugates of $B$, giving at least this increase by concavity. The closed evolution is reversible. The increase is in a subsystem, and is no claim of unavoidable heat dissipation.
+
+\subh{Where an expectation actually works}
+For comparison-only writes identify each written support with the same $r$-dimensional space. The two processor densities have blocks
+\[
+      \tfrac1{10} B\otimes M_S/4,\qquad
+      \tfrac1{10} B\otimes I_4/4 .
+\]
+Pinch by list and on each diagonal block send $X$ to
+$I_r\otimes(\Tr(B\,\cdot\,)\otimes\id)(X)$. This conditional expectation preserves both densities by the product formula for their expectations. Inside this processor the extra memory is dispensable for the comparison. Page 5 shows exactly why this reasoning cannot discard the original coherent data on the full joint algebra.
+
 \end{document}
