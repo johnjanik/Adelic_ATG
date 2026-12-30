@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the twenty-two gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/routing/routing.pdf) · [Reproduce the routing and energy calculations](Black_Hole_Information/routing/README.md)
+[Read the twenty-three gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/overlap/overlap.pdf) · [Reproduce the modular overlap calculations](Black_Hole_Information/overlap/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -41,6 +41,8 @@ The [modular state study](Black_Hole_Information/tangent/tangent.pdf#page=4) hol
 The [internal phase reference study](Black_Hole_Information/internal-reference/internal-reference.pdf#page=8) uses a correlation between two arithmetic labels to recover the signed signal without identifying the digit. [Three identically prepared copies](Black_Hole_Information/internal-reference/internal-reference.pdf#page=18) supply an unchanged reference through permutation symmetry. Recovery requires a stable local comparison. If the phase [affects the entire apparatus](Black_Hole_Information/internal-reference/internal-reference.pdf#page=20), the signal disappears again.
 
 The [modular routing study](Black_Hole_Information/routing/routing.pdf#page=5) computes what the swap borrows and returns. A stationary supply cannot recover the original ratio-two slope. [Many weakly pulsed records](Black_Hole_Information/routing/routing.pdf#page=17) can supply coherence at finite total modular preparation cost in a scaling limit. A [relative modular flow](Black_Hole_Information/routing/routing.pdf#page=27) implements both passages, but the reduced arithmetic data leave the routing law undetermined.
+
+The [modular overlap study](Black_Hole_Information/overlap/overlap.pdf#page=8) relates disagreement between regional clocks to the loss of the signed signal. Sharing the sum of two marked transitions can force the aligned exchange. [Complete cells](Black_Hole_Information/overlap/overlap.pdf#page=6) can agree on all overlaps and still lose the signal. The missing step is to derive which observables the arithmetic regions share.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 

@@ -30,8 +30,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [Can arithmetic matter keep a signed modular signal?](tangent/tangent.pdf) | One existing digit can cancel the first derivative of an independently calibrated state change. A local detector using 3/2 retains over 97% of its entropy curvature. Exact preservation would recover all joint marks. | [Guide](tangent/README.md) |
 | [Can an unchanged record restore a signed signal?](internal-reference/internal-reference.pdf) | Two labels using one position twice recover the signed signal without identifying the hidden digit. Permutation symmetry supplies a reference. The preparation leaves the routing operation open. | [Guide](internal-reference/README.md) |
 | [Who powers the arithmetic exchange?](routing/routing.pdf) | Conserving routes can use coherence from many weakly pulsed records. A static path admits relative modular time. Its phase convention and rate remain choices. | [Guide](routing/README.md) |
+| [Can overlapping modular clocks fix the phase?](overlap/overlap.pdf) | Agreement on a shared sum of marked transitions selects the aligned exchange. Complete cells and consistent loops can still lose the entire signal. | [Guide](overlap/README.md) |
 
-**Next test** · Can a fixed local matter law [distinguish the two routing phases](routing/routing.pdf#page=28) while controlling the physical energy per interval? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
+**Next test** · Do the arithmetic inclusions themselves supply [the shared coherent transition and the timing restriction](overlap/overlap.pdf#page=22) before the interaction is chosen? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
 
 ## Reconstruction and information
 
