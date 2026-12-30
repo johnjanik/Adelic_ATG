@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the thirty-three gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/transfer-gap/transfer-gap.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the transfer calculations](Black_Hole_Information/transfer-gap/README.md)
+[Read the thirty-four gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/half-turn/half-turn.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the half-turn calculations](Black_Hole_Information/half-turn/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -63,6 +63,8 @@ The [silent detector study](Black_Hole_Information/silence/silence.pdf#page=5) c
 The [triality study](Black_Hole_Information/triality/triality.pdf#page=3) recovers an octonion product from five signed detector shifts and a marked start. [Two amplitude clocks and one operator clock](Black_Hole_Information/triality/triality.pdf#page=9) satisfy triality. The [pivot inclusion](Black_Hole_Information/triality/triality.pdf#page=13) preserves the two phase preparations. A silent interaction can still lose their distinction. With equality controls and independent retries, [an expectation onto the first accepted pair](Black_Hole_Information/triality/triality.pdf#page=17) forces undisturbed silence.
 
 The [partner transfer study](Black_Hole_Information/transfer-gap/transfer-gap.pdf#page=4) tests locality of the accepted pair immediately and after forgetting the waiting time. With nonzero hit coherences and independent identical attempts, adding [two original pivot centers](Black_Hole_Information/transfer-gap/transfer-gap.pdf#page=8) forces silent returns to preserve the full state. For the original six-record detector the same factor $4q-1$ controls an [octonion multiplication error](Black_Hole_Information/transfer-gap/transfer-gap.pdf#page=13) and the [leading modular frequency correction](Black_Hole_Information/transfer-gap/transfer-gap.pdf#page=16). The latter depends on which outcome information is discarded.
+
+The [modular half-turn study](Black_Hole_Information/half-turn/half-turn.pdf#page=3) derives common hit phases from a pulsed pointer with four available positions. [One reversible gate for all starts](Black_Hole_Information/half-turn/half-turn.pdf#page=5) selects equal amplitudes with the marked signed shifts. [The full joint clock](Black_Hole_Information/half-turn/half-turn.pdf#page=9) forbids this readout. Which state and algebra supply the clock remains open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
