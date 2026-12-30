@@ -425,4 +425,91 @@ In fact $\|[S_b,B]\|_{2,4}^2=1-\Rea b$, by applying $S_b-I$ to the symmetric uni
 
 \boxx[alert]{\warn{Logical order}For a known middle cut the single observable $B$ detects the phase. For an unknown cut the whole replica comparison removes an alternative coherence that passes the single-observable test. There is still an always compatible diagonal clock.}
 
+\pg{17}{Remove both private addresses}{THE COMMUTING CONSTRUCTION}
+Take the commuting choice on p.~13 with no private addresses on the timed side. Allow any phase $b$ of modulus one, depending on hidden data. Assume $\chi$ fair and write
+\[
+        m=\E b,\qquad w=\E(\chi b),\qquad
+        T_m=\ord+m\ket{10}\bra{01}+\bar m\ket{01}\bra{10}.
+\]
+All averages are at fixed public data. Use fixed independent probe turns as before. We prove a version that holds both with the probes retained and with them traced out in equilibrium.
+
+\subh{Four links still fail}
+When the probes are removed, replace $A_j,D_j$ by
+\[
+       a_j=(1+c_j)/2,\qquad d_j=(1-c_j)/2,
+        \qquad c_j=\langle\mathcal V_j\rangle_{\rm eq}.
+\]
+Assume $0<c_j<1$, as for a nontrivial thermal turn with positive finite occupation in the \ov{13}. Then $a_j>d_j>0$. Let $\bar R_{ij}$ denote the averaged coefficients after both removals. These are matrix elements of the restricted density before the clock cut, apart from $K_{ij}/Z_a$. The following four commutator entries survive.
+\[
+\begin{array}{cc}
+ ij & \bra{11}[\bar R_{ij},S]\ket{01}\\
+ \hline
+ 10 & a_1\\
+ 20 & a_1\\
+ 31 & a_2
+\end{array}
+\qquad
+      \bra{01}[\bar R_{32},S]\ket{11}=-a_2 .                           \tag{14}
+\]
+For instance, $R_{20}=S_b W_1 C$ sends $10$ to $11$ with coefficient $A_1$ and $01$ to $11$ with coefficient $\chi D_1$. Their mean difference is $a_1$. For $31$ use $C(A_2+\chi D_2 X_R(\bar b))$. For $32$, the $A_2$ term sends $11$ to $10$ and the other term lands on $11$. Averaging over probes commutes with multiplication by label observables, so the same failures hold with the probes retained.
+
+\subh{The middle link}
+Here $\bar R_{21}=T_m$ and $[T_m,B]\ket{00}$ has norm $|1-m|/\sqrt2$. Agreement forces $m=1$. Then $\E|1-b|^2=0$ and the phase is aligned almost surely. This is also sufficient for that link.
+
+\pg{18}{When a moving clock has no label signal}{THE EXCEPTIONAL ENDPOINT}
+In the notation on p.~10 extend $L_z=C^* X_R(\bar z) C$ by real linearity to all complex $z$. Expand the endpoint coefficient in the two probe turns. Because $\E\chi=0$, averaging the hidden addresses gives
+\[
+          \E R_{30}=A_2 A_1 I+D_2 A_1 L_w
+                                      +D_2D_1 L_m X_LX_R .
+\]
+The term $A_2D_1\chi X_LX_R$ has vanished. After taking the probe means, consider $P_{00}=\ket{00}\bra{00}\in\D$. The component of $\bar R_{30}\ket{00}$ orthogonal to $00$ is
+\[
+                 d_2 a_1\bar w\ket{01}+d_2d_1\bar m\ket{10}.            \tag{15}
+\]
+The two terms point in orthogonal directions. Agreement on $P_{00}$ therefore requires $w=m=0$. Conversely for these two vanishing moments the surviving coefficient is scalar on the labels, even before removing the probes. This proves sufficiency for that link.
+
+\subh{The complete classification after forgetting}
+The diagonal always passes. The table lists all further possibilities.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.35\linewidth}X@{}}
+\toprule
+\textbf{Condition} & \textbf{Additional clock partition} & \textbf{Action on labels}\\
+\midrule
+$m=1$ & $0\,|\,12\,|\,3$ & Nontrivial on ordered labels\\
+$m=w=0$ & $03\,|\,1\,|\,2$ & Trivial on all labels\\
+Otherwise & None & Trivial\\
+\bottomrule
+\end{tabularx}
+
+For a deterministic phase depending only on the one fair sign, $m+w=b(+1)$ and $m-w=b(-1)$. Hence $|m|^2+|w|^2=1$, excluding the second row. An independent extra binary digit used as the phase realizes it.
+
+\boxx{\tagline{Selection without reading a digit}In the commuting construction, if the regional relative motion is nontrivial on \emph{any} ordered label observable and agrees on the symmetric intersection, it forces exactly $\T_*$ and $b=1$ almost surely. The aligned middle link moves $Z_L$ because $S Z_L S=Z_R$.}
+
+\pg{19}{How stable is the classification?}{A FINITE TOLERANCE TEST}
+Use the experiment without addresses or probes. The reference on clock and labels is tracial. Let $d$ denote its second density relative to $\Tr/16$ after any allowed clock cut. For $Y\in\{B,S,P_{00}\}$ extend $Y$ trivially on the clock. Define the largest initial speed
+\[
+       g=\max_Y\|[\log d,Y]\|_{2,16},\qquad
+       c_{ij}=\frac{|K_{ij}|}{2\sqrt2\, e^{3|a|}} .
+\]
+For each retained link,
+\[
+       g\ \ge\ c_{ij}\,r_{ij},\qquad
+ \begin{array}{ll}
+  r_{10}=r_{20}=a_1, & r_{31}=r_{32}=a_2,\\
+  r_{21}=|1-m|/\sqrt2, &
+  r_{30}=d_2\sqrt{a_1^2|w|^2+d_1^2|m|^2}.
+ \end{array}                                                         \tag{16}
+\]
+The norm is normalized Hilbert--Schmidt. By (14), (15) and the middle calculation, a column of a tested commutator in block $ij$ has norm at least $|K_{ij}|r_{ij}/Z_a$. Its adjoint block contributes the same squared norm. Divide by $16$ and take the square root. Since $H$ is the restriction of three Pauli flips summed on symmetric tensors, its norm is $3$. Restriction is positive and unital on the density ratio here, so $\|d\|\le e^{3|a|}/Z_a$. The divided differences of $\log$ are at least $1/\|d\|$, proving (16).
+
+\subh{Implication for one fair digit}
+For a deterministic rule of that digit, $r_{30}\ge d_1d_2$. Below the minimum of the five corresponding positive bounds, a nondiagonal clock must be $\T_*$. Then
+\[
+        1-\Rea m\ \le\ |1-m|
+                             \ \le\ \sqrt2\,g/c_{21}.
+\]
+No lower bound uniform in the physical preparation follows. For example $|K_{30}|=|\sinh a|^3$ from the three-flip form, and $d_j$ vanishes with the probe turn. A faint endpoint can therefore be particularly hard to exclude.
+
+\boxx[alert]{\warn{Scope}These are one-sided bounds for exact position partitions with small modular disagreement. They do not assume that approximate inclusions are close to exact ones, or give a cost for resolving a small speed.}
+
 \end{document}
