@@ -296,4 +296,109 @@ Replace the lower address by an independent draw at the inverse, retaining the e
 \]
 \boxx{\tagline{Interpretation}This value is specific to the redraw experiment. The exact protocol needs a retained address or the bare lift. Fresh independent copies of the correct marginal law do not implement the same reversal.}
 
+\pg{09}{Why independent pulses cannot do it}{A READY INPUT AND THE ROLE OF THE PHYSICAL CUT}
+Take a fixed word $A$ and a product of matched lower addresses, with the pointer upper at the pivot. Independent matter pulses on separate triples act by a tensor product for any strength. Local waits, local ancillary records and independent local operations keep the output separable across the pointer sites.
+
+\subh{The physical load is entangled}
+Identify a hole with a missing upper site among the three partners. The desired bare load of the ready column is, up to the fixed pivot and spectators,
+\[
+         \ket\chi=\tfrac12(\ket{111}+\ket{011}+\ket{101}+\ket{110}).
+\]
+On one partner its reduced density is
+\[
+        \frac14\begin{pmatrix}1&1\\1&3\end{pmatrix},\qquad
+        \lambda_{\max}=\frac{2+\sqrt2}{4}.
+\]
+The largest squared overlap with a product across this cut is at most $\lambda_{\max}$. The same holds for separable mixtures by linearity. Thus even this single ready column has infidelity at least $(2-\sqrt2)/4$ under independent deterministic operations. For fixed address phases, local phase changes give the same Schmidt weights.
+
+\subh{What one joint acceptance can accomplish}
+A final projection retaining the four allowed patterns can itself create entanglement. In fact three equal superpositions, projected onto the listed strings, give exactly $\chi$ with probability $1/2$. This prepares one vector. A coherent interface also needs an inverse on the encoded degrees of freedom. Success revealing the input can spoil entanglement with a reference.
+
+\boxx[alert]{\warn{Scope}The next bound allows one joint acceptance test in the physical label basis after independent filters, with all four original input ports retained. It does not exclude repeated joint operations, a different encoding into an entangled subspace or a supplied entangled reference.}
+
+The distinction matters even for the unchanged data word. Allowing a fixed choice of the independent filters for that word only enlarges this class of attempts.
+
+\pg{10}{One final projection still falls short}{A SHARP CONDITION NUMBER BOUND}
+Fix one word. Let $K$ be the accepted four-by-four amplitude from one-upper inputs to the four patterns on p.~9. An exact load of the clock, up to a common success amplitude, requires $K^*K=bI$ and $K^*P_b K=b\proj{s_A}$, where $P_b$ selects the heavy row and $b>0$. The second identity forces that row to be $c(1,1,1,1)$ with $c\ne0$. We impose only this row shape below.
+
+\subh{The product constraint}
+Every light row $j$ changes the output at precisely one site relative to the heavy row. For input $a\ne j$ the bit there is always lower. The ratio to the heavy row is the same for all these inputs because all other factors cancel. Hence row $j$ has the form $c_j\one^T+d_j e_j^T$. On $v\perp\one$,
+\[
+          \|Kv\|^2=\sum_{j=1}^3|d_j|^2|v_j|^2.
+\]
+For $v=(3,-1,-1,-1)^T/\sqrt{12}$ this is $\sum|d_j|^2/12$. On the plane of partner differences the mean over an orthonormal basis is $\sum|d_j|^2/3$, since each partner has diagonal projection $2/3$. The largest squared singular value is at least four times the smallest. Minimizing over the common success probability gives
+\[
+       \inf_{b>0}\|K^*K/b-I\|\ \ge\ 3/5 .
+\]
+A singular $K$ has defect at least one. The bound is attained up to overall scaling by the heavy row $2\one^T$ and rows $4e_j^T-\one^T$, with squared singular values $4,16,16,16$. Use local matrices $\left(\begin{smallmatrix}1&1\\0&0\end{smallmatrix}\right)$ at zero and $\left(\begin{smallmatrix}-1&3\\2&2\end{smallmatrix}\right)$ elsewhere on the partners, scaled to contractions, followed by the stated test.
+
+\boxx{\tagline{Hidden outputs}With independent local auxiliaries take product basis slices of all discarded systems. An exact pure isometric channel has Kraus rank one, so every nonzero slice must be proportional to that isometry. Each product slice fails the same test. The numerical defect above applies to a single amplitude with the specified row.}
+
+\pg{11}{Can pulse states pay for the coherence?}{A BOUND EVEN WITH JOINT COVARIANT PROCESSING}
+Supply $n$ independent states $h_s$ to a device with a stationary ready input. Allow arbitrary joint processing covariant for the reference clocks, stationary extras and an invariant success event. Test the conditional output on the four labels against the desired pure load $\chi$. At $s=0$ the output is stationary. Its squared fidelity is at most $3/4$, the larger of the two sector masses. Its least possible trace distance is $\sqrt3/4$ by testing the off-diagonal bright--dark observable of the \auto{12}.
+
+\subh{A finite pulse cannot give exact success}
+Put $C=h^{-1/2}Gh^{1/2}$. The frequency sum on p.~14 gives
+\[
+       \|C-C^*\|\le\sum_r g(r)<\gamma=0.01461 .
+\]
+Indeed the finite sum through numerator 36 is below $0.007545$. Beyond it use $g(a/b)\le\sqrt{a/b}/(V_0^3a^4)$ and sum both directions to get at most $2/(36^2 V_0^3)$. Thus $-\gamma h\le\ii[G,h]\le\gamma h$ as forms. Conjugate by $e^{\ii sG}$ and integrate the differential inequalities for every positive test. This proves
+\[
+      e^{-\gamma |s|}h\le h_s\le e^{\gamma |s|}h .
+\]
+The same bounds with exponent $n\gamma |s|$ hold for the product and for every unnormalized output of the successful branch by positivity.
+
+Let $F_s$ denote its conditional squared fidelity. Apply the two bounds separately to the target projection and its complement. At zero the odds are at most $3$. Positive success at $s$ implies positive success at zero. Hence
+\[
+     \boxed{\qquad 1-F_s\ \ge\ \frac1{1+3e^{2n\gamma |s|}} .\qquad}
+\]
+\boxx[alert]{\warn{Consequences}At $|s|\le1$ even twelve extra pulse states leave infidelity above $0.1901$. Reaching $1\%$ requires at least 120. These are necessary counts in this model. Direct application of the noncovariant generator in a controlled gate is a different resource.}
+
+\pg{12}{A test for an unrestricted auxiliary input}{ANY FIXED COUPLING AND A FULL-SUPPORT ENVIRONMENT}
+There is a further alternative. Keep a neutral matrix system of dimension 80. Allow an arbitrary unitary $W$ coupling it to a finite von Neumann algebra with normalized trace $\tau_E$, faithful normal input $\omega$ and positive injective clock density $K$. Require the following echo to act as $U_{t\log2}$ on the system for every input and all $t$,
+\[
+        V(t)=W^*(I\otimes K^{\ii t})W .
+\]
+This model uses the entire tensor product. No extra occupation sectors are available outside the system and environment.
+
+\subh{Faithfulness forces an exact tensor factor}
+Fix $t$, put $U=U_{t\log2}$ and $Y=V(t)^*(X\otimes I)V(t)$. For $E=\id\otimes\omega$ the channel condition gives $E(Y)=U^*XU$ and $E(Y^*Y)=U^*X^*XU$. Thus
+\[
+ E\!\left((Y-U^*XU\otimes I)^*(Y-U^*XU\otimes I)\right)=0 .
+\]
+Faithfulness makes the difference zero. The commutant of all system matrices gives $V(t)=U_{t\log2}\otimes R(t)$. The residual unitaries form a strongly continuous group, hence $R(t)=K'^{\ii t}$ for a positive injective affiliated $K'$.
+
+\subh{A necessary zero of a complex moment}
+Equality of the generators and spectral calculus identify $I\otimes K$ up to unitary conjugacy with $(I+\Pi)\otimes K'$. Since the bright fraction is $1/4$, taking the product trace gives
+\[
+  \tau_E(K^z)=\frac{3+2^z}{4}\tau_E((K')^z),\qquad
+  z_0=\frac{\log3+\ii\pi}{\log2}.
+\]
+When $\tau_E(K^{\Re z_0})$ is finite, the real identity ensures integrability on both sides. The complex identity then requires $\tau_E(K^{z_0})=0$.
+
+\boxx{\tagline{Why this is a useful test}The conclusion uses no independence of the components of $W$ and no covariance constraint on it. It uses the full support of the input and asks for the entire clock. Neither condition is automatic in a restricted preparation.}
+
+\pg{13}{The window fails the moment test}{A STRICT NONZERO BOUND FOR THE ORIGINAL DENSITY}
+With $z=z_0$ from p.~12 and the unnormalized single-arm density $u^{-1}$, split the real integral at $1/n$. Since $2^z=-3$, summation by parts gives
+\[
+\begin{aligned}
+   (z-1)\int_{\rm window}u^{-z}\,du\,dy
+   &=\sum_{n\ge1}\frac{(n+1)^{z-1}-n^{z-1}}{L_n}\\
+   &=-1+\sum_{n\ge2}\left(\frac1{L_{n-1}}-\frac1{L_n}\right)n^{z-1}.
+\end{aligned}
+\]
+All orders are integrable since $L_n\ge2^n/(n+1)$. Indeed each $\binom nk$ divides $L_n$ by counting the prime powers in factorials. Each floor difference is zero or one, with at most $\lfloor\log_p n\rfloor$ terms. The largest binomial is at least the mean.
+
+\subh{No cancellation of the first two terms}
+The first two contributions are $-1$ and $-3/4$. For $n\ge3$, $n^{\Re z-1}\le(2/3)n$, since $\Re z<8/5$ and $3^{-2/5}<2/3$. The remaining absolute sum is bounded by
+\[
+ \frac23\left(\frac3{L_2}+\sum_{n\ge3}\frac1{L_n}\right)
+ \le \frac23\left(\frac32+\frac16+\frac34\right)=\frac{29}{18}.
+\]
+Here $\sum_{n\ge4}(n+1)2^{-n}=3/4$. The numerator has modulus at least $7/4-29/18=5/36$. Normalizing the density and trace multiplies by nonzero constants.
+
+Every finite tensor product of such windows has nonzero moment at $z_0$. Tracial arms, unitary pulse conjugations and full two-level factors with ratio two preserve this property since $1+2^{z_0}=-2$.
+
+\boxx[alert]{\warn{Boundary}These reservoirs cannot drive the p.~12 clock exactly. The positive construction on p.~7 starts on a proper occupation cut inside a larger bank. The inverse has room to move outside that cut. The moment argument also leaves open an isolated half-turn.}
+
 \end{document}
