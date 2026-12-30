@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={What survives unloading?},
+pdfsubject={The arithmetic phase, a variable gap test and a receiver without a fitted duration},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}PHASE AT RETURN\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}What survives unloading?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{61e9cb3}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/61e9cb3e506810a53896607f69032206d55b9b74/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\sg}{\mathsf s}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
+\newcommand{\cycle}[1]{\bhi{autonomous-cycle}{autonomous cycle}, p.~#1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\X}{X_q}
+\newcommand{\Vi}{\mathcal V}
+\newcommand{\trigger}[1]{\bhi{resonant-trigger}{trigger study}, p.~#1}
+\newcommand{\kb}{K_{\rm c}}
+\newcommand{\upf}{P_{\rm up}}
+\newcommand{\cl}{\mathcal T}
+\newcommand{\ang}{\vartheta}
+\newcommand{\hc}{H_{\rm c}}
+\newcommand{\co}{\mathcal C}
+\begin{document}
+\color{ink}
+
+
+\pg{01}{What survives unloading?}{ADELIC ATG AND THE ORIGIN OF THE LOGICAL PHASE}
+\boxx{\tagline{The original product dynamics fails.}A joint coupling can preserve an accumulated phase without a fitted duration. Arithmetic supplies a beat at exactly the flag frequency. Selecting a quarter of its cycle remains an additional physical choice.}
+
+The earlier five-period receiver chose its switching time from the quarter-turn it was supposed to produce (\trigger{23}). Here we keep the flag energy on, remove the diagonal compensation and ask what phase comes back. We test the answer by varying the flag gap while leaving the timing records and receiver alone.
+
+\noindent\includegraphics[width=\linewidth]{sectors.pdf}
+
+\subh{One signal, three physical predictions}
+Two arithmetic oscillations give a relative signal $X$ and a direction of motion $Y$. A contact that loads while $X$ is negative and falling gives $i$ at return. Opening for every negative $X$ gives $-1$. A narrower rule gives $e^{\ii\pi/4}$. All three use the same clock and flag. These are limiting predictions for a specified family of coupled systems.
+
+\subh{What can actually be tested?}
+At a clean return the derivative of the logical phase with respect to the flag gap equals the time integral of the flag occupation, under the hypotheses on p.~5. A phase inserted by hand can agree at one gap and fail this test. Even passing the test does not explain why the contact selected a particular interval.
+
+{\small\color{grey}Pages 2--5 give the original model and two obstructions. Pages 6--12 derive the phase in two coupled models. Pages 13--17 bound errors and resources. Pages 18--20 test the mechanism and separate its inputs from its consequences.}
+
+\pg{02}{Keep the original register fixed}{THE ARITHMETIC MODEL AND THE TEST AT RETURN}
+In the \window, pp.~4--5, $0<x\le1$ and $y\in L_{\lfloor1/x\rfloor}\zh$ with $L_k=\operatorname{lcm}(1,\ldots,k)$. Normalized trace $\tau$ and arithmetic state $\psi$ use $\dd x\,\dd y/V$ and $\dd x\,\dd y/(Zx)$ with Haar probability $\dd y$. The triple $\psi\otimes\tau\otimes\psi$ has density $h\propto1/(x_1x_3)$. For compressed rational multiplication $w_z$ set
+\[
+ \begin{aligned}
+ V_z&=e^{\ii\eps\ell\log z}w_z\otimes w_z\otimes w_{1/z^2},
+   \qquad hV_z=zV_zh,\quad \ell=\log(x_1/x_2),\\
+ b_z&=\tau(w_z^*w_z),\quad \lambda_z=b_z^2 b_{z^2},\qquad
+ G=\sum_{z\in\mathbb Q,\ z>1}\lambda_z(V_z+V_z^*),\\
+ h_s&=e^{\ii sG}he^{-\ii sG}.
+ \end{aligned}
+\]
+The shared sign $\eps=\pm1$ fixes the address phase. The original pulses and flows act independently on different triples. Use $e^{\ii tK}$ on vectors, $K=\log h$ for free motion. Pulse strength $s$ and modular time $t$ are distinct. All logarithms are natural.
+
+\subh{What the comparison specifies}
+For each six-bit word $A$ of weight three, one pointer excitation occupies $j\in C_A=\{0\}\cup\{j:A_j\ne A_0\}$. On these twenty four-port lists set
+\[
+ s_A=\tfrac12\sum_{j\in C_A}\ket j,\qquad
+ \Pi=\bigoplus_A\proj{s_A},\quad D=I-\Pi,\qquad
+ U_\theta=D+e^{\ii\theta}\Pi .
+\]
+The 80 logical inputs are neutral at matched addresses. The doubling comparison at $x_{\rm comp}=1/81$ selects $\Pi$ and $q=(1+3x_{\rm comp})/(1-x_{\rm comp})=21/20$, with $\Om=\log q$ (\loadref{3}, 20--22). We retain that calibration.
+
+\boxx{\tagline{Demand at unloading}For an initially lower flag the logical output should be $U_\theta$ with common auxiliary records independent of the logical input. It must work on coherent superpositions with an external reference. A physical phase can survive even if $\theta\ne\pi/2$.}
+
+\pg{03}{A quantitative test for an intrinsic coupling}{THE ORIGINAL INDEPENDENT TRIPLES}
+The logical target is a mixing of physical positions. Fix one word and partition its four sites into two pairs. Let $a$ and $b$ be the normalized uniform one-excitation vectors on the respective pairs, so $s_A=(a+b)/\sqrt2$. The two inputs
+\[
+                        \xi_\pm=(a\pm\ii b)/\sqrt2
+\]
+have identical reduced states on the first pair. The other pair distinguishes a vacuum from an excitation, so the cross term disappears under partial trace.
+
+\boxx{\tagline{Proposition}Any deterministic process unable to signal from the second pair to the first has worst-case output trace distance at least $|\sin\theta|/2$ from $U_\theta$. Thus the original independent dynamics incurs error at least $1/2$ for the quarter-turn.}
+
+Indeed on $\operatorname{span}\{a,b\}$ the gate, up to a common phase, is
+\[
+ \begin{pmatrix}
+ \cos(\theta/2)&\ii\sin(\theta/2)\\
+ \ii\sin(\theta/2)&\cos(\theta/2)
+ \end{pmatrix}.
+\]
+The ideal probabilities of finding the excitation on the first pair are $(1\mp\sin\theta)/2$. The actual probabilities agree. One of the two discrepancies is at least half their ideal separation. Trace distance dominates every such discrepancy. This proof allows a common auxiliary state, including entangled records independent of the input, provided there is no communication across the cut.
+
+\subh{Can changing the modular state supply the missing term?}
+If the full matrix algebra of each physical site is invariant under every joint modular time, its restriction there is inner. In finite dimensions choose the local implementing generators $K_j$. Differentiating on each site gives
+\[
+          [K-\textstyle\sum_j K_j,A_i]=0
+                   \qquad\text{for every local }A_i .
+\]
+On the complete tensor product the difference is scalar. With a remaining environment it acts only on that environment. The flow still factorizes. This argument requires invariance of the full site algebras. Invariance of a few observables or of a coarser inclusion alone is weaker.
+
+{\small\color{grey}A joint encoding, a decoder that communicates across sites, or an explicitly conditional success branch changes this experiment.}
+
+\pg{04}{Why a coherent supply can still lose the phase}{COVARIANCE AT UNLOADING}
+Let $K_{\rm free}$ generate the common wait on everything accessible to an unloader, including all energy donors and timing records that age with it. Write $\mathcal F_t(\rho)=e^{\ii tK_{\rm free}}\rho e^{-\ii tK_{\rm free}}$. Consider a fixed decoding channel $\mathcal R$ into the neutral logical register. Covariance means
+\[
+                 \mathcal R\mathcal F_t=\mathcal R .
+\]
+For a nontrivial output flow use the neutral block or remove the known free output motion. The pre-wait state $\rho$ is arbitrary.
+
+\boxx{\tagline{Obstruction}Every decoded probability is independent of the delay. The statement includes entangled supplies, an arbitrary loader and a decoder different from its inverse. A covariant success branch has the same success probability and normalized output at every delay.}
+
+The equality above proves the assertion directly. A total-energy conserving unitary followed by discarding the donors is one example. It explains the cancellation in the \trigger{20}. A reference that is refreshed after the wait, held outside the common flow or read against an external phase changes the covariance test.
+
+\subh{An approximate, two-delay experiment}
+Take a balanced bright and dark input. If the desired outputs at $t_1,t_2$ differ in phase by $\Delta\theta$, their trace distance is $|\sin(\Delta\theta/2)|$. Denote their respective errors by $e_1,e_2$ and set
+\[
+ \delta=\tfrac12\|\mathcal R\mathcal F_{t_2-t_1}-\mathcal R\|_\diamond .
+\]
+The triangle inequality, including any inert reference, gives
+\[
+               e_1+e_2+\delta\ \ge\ |\sin(\Delta\theta/2)|.
+\]
+At exact covariance, zero versus a quarter-turn forces one error at least $1/(2\sqrt2)$. Equal accuracy $\epsilon$ requires a covariance defect at least $1/\sqrt2-2\epsilon$.
+
+\boxx[alert]{\warn{Scope}A fixed unitary $U_{\pi/2}$ on the neutral register is itself compatible with covariance. The obstruction concerns transmitting elapsed time through the wait. A single successful logical gate does not show that time was transmitted.}
+
+\pg{05}{A phase test that does not assume the answer}{VARY THE GAP AND KEEP EVERY OTHER SETTING FIXED}
+Write $\mu$ for the physical flag gap, nominally $\Om$. On the bright branch suppose the Hamiltonian is $H(\mu)=\hc+\mu Q$, with $Q$ the upper projection. Keep $\hc$, input $\xi$ and observation time $T$ fixed. The dark comparison output $d$ is a unit vector independent of $\mu$, with the lower flag. Identify the two branch spaces by their physical records. Purify mixed inputs and put
+\[
+ U(t)=e^{\ii tH(\mu)},\quad c(\mu)=\langle d,U(T)\xi\rangle,\qquad
+ \tau_b=\int_0^T\|Q U(t)\xi\|^2\,\dd t .
+\]
+Here $c$ is the complex interference of the two logical branches after discarding the other systems. For a balanced input its real and imaginary parts are the two quadrature expectations.
+
+\boxx{\tagline{Dwell time identity}At every clean return $|c|=1$,
+\[
+                   \frac{\dd}{\dd\mu}\arg c=\tau_b .
+\]
+For any $c\ne0$ the absolute deviation is at most
+$\sqrt{1-|c|^2}\sqrt{\tau_b(T-\tau_b)}/|c|$. The derivative is local in the gap and does not require exact returns on a whole interval.}
+
+\subh{Proof}
+Differentiation of the propagator gives the positive operator
+\[
+       M=-\ii U(T)^*\partial_\mu U(T)
+             =\int_0^T U(t)^* Q U(t)\,\dd t,\qquad 0\le M\le T I.
+\]
+Its mean is $\tau_b$. Project $U(T)^*d$ onto the input line and its orthogonal complement. Cauchy--Schwarz then gives
+\[
+    |c'-\ii c\,\tau_b|\le
+      \sqrt{1-|c|^2}\,\|(M-\tau_b)\xi\|
+      \le\sqrt{1-|c|^2}\sqrt{\tau_b(T-\tau_b)} .
+\]
+Use $\partial_\mu\arg c=\imag(c'/c)$. The same argument works with unbounded free motion since the perturbation $Q$ is bounded.
+
+{\small\color{grey}Retuning a pulse or changing the observation time as the gap varies would add derivative terms. If a donor tracks the varied gap, its contribution must also be included.}
+
+\end{document}
