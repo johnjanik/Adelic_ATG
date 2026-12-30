@@ -376,6 +376,61 @@ def square():
     save("link", "multiplicity basis f g physical_link_norm forced_lower_bound", table)
 
 
+def symmetry():
+    # Average the first-motion rays over the six possible matchings.
+    rays = []
+    for p in permutations(range(3)):
+        rays.append(np.eye(3)[list(p)].ravel()/sqrt(3))
+    R = np.array(rays)
+    check("six matching average", R.mean(axis=0), np.ones(9)/(3*sqrt(3)))
+    B = R.T @ R/6
+    check("six matching moment", np.linalg.eigvalsh(B), [0]*4+[1/6]*4+[1/3])
+    check("leading symmetric direction", B @ np.ones(9), np.ones(9)/3)
+    # Even the ordered matter swap has a nonzero character. Test both
+    # the sharp lower bound and the balanced exception.
+    rng = np.random.default_rng(776)
+    rows = []
+    for name, S in (("spectator", np.eye(1)), ("ordered", np.eye(4)[[0, 2, 1, 3]]),
+                    ("ordered_and_probes", kron(np.eye(4)[[0, 2, 1, 3]], np.eye(9))),
+                    ("balanced", Z)):
+        d = len(S)
+        J = np.eye(d)
+        N = kron(I, S)
+        M = kron(X, S)
+        swap = block_diag(S, M, S)
+        for kind in ("straight", "mixed", "intertwined"):
+            if kind == "intertwined":
+                if np.trace(S):
+                    continue
+                # V^* M V = I tensor S. The path middle matrix commutes
+                # with the same action in path coordinates.
+                eigen, basis = np.linalg.eigh(M)
+                V = basis[:, [2, 0, 3, 1]]
+                check("balanced intertwiner", V.T @ M @ V, N)
+            elif kind == "mixed":
+                u = rng.normal(size=M.shape)+1j*rng.normal(size=M.shape)
+                V = np.linalg.qr(u)[0]
+            else:
+                V = np.eye(2*d)
+            W = block_diag(J, V, J)
+            H = W @ kron(path+np.eye(4), J) @ W.conj().T
+            defect = np.linalg.norm(H @ swap-swap @ H, 2)
+            incident = sqrt(3)*np.linalg.norm(M @ V-V @ N, 2)
+            if np.trace(S):
+                check("forced symmetry loss", incident, 2*sqrt(3))
+                assert defect >= 2*sqrt(3)-2e-12
+            if kind == "straight":
+                check("sharp symmetry loss", defect, 2*sqrt(3))
+            if kind == "intertwined":
+                check("balanced exception", defect, 0.)
+                for t in (.46, .7, 1.21):
+                    U = expm(-1j*t*H)
+                    check("balanced contrast", np.linalg.norm(U[d:2*d, :d]),
+                          np.linalg.norm(U[d:2*d, -d:]))
+            rows.append([name, d, int(np.trace(S)), kind, incident, defect])
+    save("symmetry", "matter dimension character basis incident_commutator full_commutator", rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot", action="store_true", help="redraw the vector illustrations")
@@ -386,6 +441,7 @@ def main():
     marked()
     return_law()
     square()
+    symmetry()
     if args.plot:
         from figures import draw
         draw()
