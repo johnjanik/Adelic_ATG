@@ -1,0 +1,164 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={The trace on the controls},
+pdfsubject={The arithmetic pointer, reversible records and quantum coherence},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CONTROL AND POINTER\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}The trace on the controls\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{002e9e7}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/002e9e7be0d589f2d2f774ce0159d7657841a0ed/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+\begin{document}
+\color{ink}
+
+
+
+
+
+\pg{01}{The trace on the controls}{CAN ONE PREPARATION SUPPLY TWO DIFFERENT ROLES?}
+The detector has twenty balanced input words. It needs to know only which three of five possible partners can respond. Two complementary words give the same list. Their arithmetic probabilities add to $1/10$ for each of the ten lists.
+
+\boxx{\tagline{A local answer}The neutral pointer exchanges and position measurements generate an algebra with exactly these ten alternatives. On that algebra the original pulsed preparation itself has uniform control weights and the arithmetic pointer state. The state can be restricted mathematically without measuring the list.}
+
+There is also a reversible realization. Five controlled swaps write the list on five spare records. The reduced register is exactly $I_{10}/10$. The processor acts on this register and the pointer. Reversing the swaps restores the spare records. The construction agrees with the desired gate on superpositions and on inputs entangled with a reference.
+
+\subh{What survives the readout?}
+During the operation the data and register are correlated. Reset removes the auxiliary list record. Silence then preserves the entire input. If the partner outcome is produced and ignored, the best possible worst-case trace distance from the input is $3/10$, including a reference. The aligned arithmetic readout attains the bound.
+
+\boxx[alert]{\warn{Limit of necessity}Uniform weights on the active labels do not force a trace on every physical memory. A larger, nontracial register gives the same relative clock. Nor is the relative clock on the full joint algebra the one just constructed. The existing assumptions allow the local mechanism without requiring every interaction to use it.}
+
+\subh{Reading guide}
+Pages 2--6 derive the local state and quantify what restriction loses. Pages 7--12 construct and classify reversible control records. Pages 13--15 test how much of the pointer state is determined. Pages 16--19 derive the disturbance bounds. Page 20 states the remaining selection problem.
+
+
+\pg{02}{Two roles in one arithmetic preparation}{FIX THE RECORDS BEFORE CHOOSING A CLOCK}
+Use the matched lower and upper levels of the ordinary arithmetic mark. Their partial isometry is $V$ and the upper projection is $Q$. On one record the pulsed level matrix has diagonal $\alpha,\delta$ and cross entry $z$. Put $x=|z|^2/(\alpha\delta)$ with $0<x<1$. Compression to fixed occupation cancels opposite phases. The reference on that sector is tracial (\gen{5}).
+
+\subh{Six data records and one spare position}
+Condition six identical records on three upper sites. A word $A$ specifies those sites. With $d(A,B)=|A\setminus B|$ the prepared density is $\rho=F/20$, $F_{AB}=x^{d(A,B)}$. An independent bank of six spares conditioned on one upper site gives $\tau_6=M/6$ with
+\[
+            M=(1-x)I_6+xJ_6,\qquad J_m=\one_m\one_m^* .
+\]
+Here $\one_m$ is the column of ones. Label the data pivot and the pointer start separately by 0. Define
+\[
+ S_A=\{j\in\{1,\ldots,5\}: A_j\ne A_0\},\qquad C_A=\{0\}\cup S_A ,
+\]
+where $A_j$ denotes the level bit. $S_A=S_B$ precisely when $B=A$ or $B=A^c$. Write $\Pi_C$ for the pointer position projection on a set $C$. The allowed corner is
+\[
+ R=\sum_A\proj A\otimes\Pi_{C_A},\qquad
+       \HH=R(\C^{20}\otimes\C^6),\qquad \dim\HH=80 .
+\]
+
+\subh{Two joint densities}
+The normalized compressions of $\rho\otimes\tau_6$ and $\rho\otimes I_6/6$ are respectively
+\[
+       T=\tfrac1{80}R(F\otimes M)R,\qquad
+       L=\tfrac1{80}R(F\otimes I_6)R .
+\]
+The corner has probability $4/6$ in both states. The controls are pulsed in both. No change to their density has been made. These two faithful densities define the full joint comparison of the \half{7}.
+
+
+\pg{03}{The pointer can recover its own controls}{A GENERATED ALGEBRA WITH TEN CENTRAL PROJECTIONS}
+Begin with the pointer positions and the accessible neutral movements from the start to the five ports. An exchange $V_jV_0^*+V_j^*V_0$ on the one-upper spare sector gives a matrix unit and its adjoint. Cutting on the two sides by position projections gives the operators
+\[
+       B_{j0}=R(I\otimes\ketbra j0)R,\qquad
+       B_{0j}=B_{j0}^*,\qquad B_{00}=R(I\otimes\proj0)R .
+\]
+Let $\N$ be the unital algebra generated by these operators. No density or time evolution is needed to define it.
+
+\subh{Recovering the list from return paths}
+On the ready subspace $B_{0j}B_{j0}$ is the indicator $D_j$ that $j$ is valid. Exactly three partners are valid. For a triple $S$ put
+\[
+       E_{S,00}=\prod_{j\in S}B_{0j}B_{j0},\qquad
+       E_{S,ab}=B_{a0} E_{S,00} B_{0b}
+                   \quad(a,b\in\{0\}\cup S).
+\]
+These are full four-by-four matrix units, repeated on the two complementary words of that list. The generators never mix data words and act identically on both orientations. This gives both inclusions in the equality
+\[
+         \boxed{\ \N=\bigoplus_S I_2\otimes M_4(\C),\qquad
+              \N'=\bigoplus_S M_2(\C)\otimes I_4 .\ }
+\]
+The commutant is taken in $\B(\HH)$. The central projections $P_S=\sum_a E_{S,aa}$ have rank eight. The algebra has dimension 160.
+
+\boxx{\tagline{A distinction from the previous study}The largest compatible algebra on p.~8 of the \bhi{half-turn}{half-turn study} retained the whole orientation matrix in each list. Here the pointer generators alone produce the smaller algebra acting identically on both orientations. This calculation identifies exactly what a local pointer can test.}
+
+
+\pg{04}{Uniform controls and a moving pointer}{THE LOCAL TRACE LAW WITHOUT REPLACING THE INPUT}
+Use the matrix trace in each abstract four-dimensional summand. Put $M_S=(1-x)I_4+xJ_4$ in the physical coordinates $0,S$ and $\tau_S=M_S/4$. The restricted densities are
+\[
+       T|_{\N}=\bigoplus_S \tfrac1{10}\tau_S,\qquad
+       L|_{\N}=\bigoplus_S \tfrac1{10}I_4/4 .
+\]
+Indeed an observable in $\N$ sees only the data diagonal in each orientation. Each word has weight $1/20$, and both words carry the identical compressed pointer density. The uniform weights are exactly the restriction of the normalized matrix trace on $\HH$ to the center, since $\Tr P_S=8$.
+
+\boxx{\tagline{What is forced}Every state on a commutative center is tracial. The content here is the specific equal weighting and the same conditional arithmetic matrix in all ten fibers. The formula works with arbitrary data coherences whenever the list probabilities are uniform and the spare is independent.}
+
+\subh{The relative modular action}
+The Connes cocycle, the product of the first density to power $\ii t$ and the second to power $-\ii t$, is $\bigoplus_S M_S^{\ii t}$. The control weights cancel. Hence nonuniform but positive list probabilities common to both states would also give this clock. A clock alone cannot establish the equal weights.
+
+Write $\Omega=\log((1+3x)/(1-x))$. At $t_*=\pi/\Omega$ the cocycle, up to one common scalar, has blocks
+\[
+        H_S=I_4-J_4/2,\qquad H_S\ket0=
+               y_S=\tfrac12\Big(\ket0-\sum_{j\in S}\ket j\Big).
+\]
+All hit phases agree. Requiring one reversible operation for all starting positions with the earlier signed shifts selects this nontrivial time modulo the period (\half{5}). A single ready position alone permits other times. The arithmetic state calibrates the motion. A ready input is still needed to see a transition.
+
+
+\end{document}
