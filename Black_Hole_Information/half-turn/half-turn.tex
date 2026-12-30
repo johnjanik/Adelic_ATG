@@ -315,4 +315,108 @@ All single pivot exchanges $X_{0j}$ disappear under the projection. The arithmet
 \boxx[alert]{\warn{Operational distinction}Computing an operator on the restricted algebra and realizing it without leaking a list are separate steps. Physically recording the list before an otherwise perfect silent return would already have destroyed the signal shown above.}
 
 
+\pg{12}{Two probes of the full clock}{USE THE LEADING VECTORS OF THE PHASE EXPERIMENT}
+Take one block of twenty words for the rest of this calculation. Let $e_+$ be the uniform unit vector and $e_-=Z_0e_+$. These are the simple top eigenvectors of $\rho$ and $\widetilde\rho$, respectively, by positivity and the constant row sum. They are coherent probes. We make no assumption that they can be isolated at zero preparation cost.
+
+For each sign write $\xi_+(A)=1$, $\xi_-(A)=Z_0(A)$. Define orthonormal pairs
+\[
+ r_\pm=\frac1{\sqrt{20}}\sum_A\xi_\pm(A)\ket{A,0},\qquad
+ p_\pm=\frac1{\sqrt{60}}\sum_A \xi_\pm(A)\sum_{j\in S_A}\ket{A,j}.
+\]
+Each plane reduces both $T$ and $L$. For
+\[
+ f=1+9x+9x^2+x^3,\qquad m=(1-x)(1+4x+x^2)
+\]
+set $(f_+,g_+)=(f,f-4x(1+x))$ and $(f_-,g_-)=(m,m)$. In the ordered bases $(r_\pm,p_\pm)$,
+\[
+ 80T_\pm=
+ \begin{pmatrix}f_\pm&\sqrt3 x f_\pm\\
+   \sqrt3 x f_\pm&3x f_\pm+(1-x)g_\pm\end{pmatrix},
+ \qquad 80L_\pm=\diag(f_\pm,g_\pm).
+\]
+
+\subh{Counting the entries}
+On the data the row sums, weighted by $\xi_\pm(B)/\xi_\pm(A)$, give $f_\pm$. The odd sum has coefficients $1,3,-3,-1$ by counting moves involving the pivot. The same-port term for a valid hit $j$ restricts the sum to $B$ where $j$ is also valid. At distances one and two there are four excluded words each. At either distance two of those keep the pivot bit and two reverse it. Thus only the even sum changes.
+
+The term $xJ_6$ in $M$ counts all three hits equally. Combining it with the same-port term gives the two displayed matrices. The reference unitary on a ready probe acts only by a scalar.
+
+
+\pg{13}{One probe agrees and one cannot}{AN EXACT MINIMUM OVER ALL MODULAR TIMES}
+Let $H$ act on each word's allowed positions as on p.~4, with the same port labels. Put $h_\pm=H r_\pm=(r_\pm-\sqrt3 p_\pm)/2$ and $u_\pm=U(t)r_\pm$. Use the trace distance of pure states
+\[
+          \td(v,w)=\tfrac12\|\proj v-\proj w\|_1
+                    =\sqrt{1-|\langle v,w\rangle|^2}.
+\]
+The odd plane is exactly the four-position clock up to multiplicity. Its return probability $q_-$ and distance from the target obey
+\[
+ q_-=\frac{5+3\cos(\Omega t)}8,\qquad
+        \td(u_-,h_-)^2=q_- -\tfrac14 .
+\]
+The odd probe therefore agrees at each half-turn.
+
+\subh{A different axis in the even plane}
+Set $c=1-x^2$, $g=f^2-fc+c^2$. For $80T_+$ the difference of diagonal entries is $4xc-2xf$ and the eigenvalue gap is $4x\sqrt g$. Write $\nu=\log(\lambda_{\max}/\lambda_{\min})$ for these two levels. Subtract half the trace and divide by half the gap to obtain an involution $B$. Up to phase,
+\[
+       u_+=\cos(\nu t/2)r_+ +\ii\sin(\nu t/2)B r_+ .
+\]
+Since $\langle h_+,B r_+\rangle=(c-2f)/(2\sqrt g)$, the squared overlap is
+\[
+       \tfrac14\cos^2(\nu t/2)+\tfrac{(2f-c)^2}{4g}\sin^2(\nu t/2).
+\]
+
+\boxx{\tagline{Exact distance floor}The second coefficient is larger since $f>c$. Its maximum is attained at $t=\pi/\nu$. Hence
+\[
+        \min_t\td(u_+,h_+)=B_*(x)=\frac{\sqrt3\,c}{2\sqrt g}.
+\]
+This is positive throughout $0<x<1$ and tends to $\sqrt3/2$ at weak coherence. It compares to the specified relative sign between silence and hits.}
+
+
+\pg{14}{Allow every hit phase to vary}{A BOUND INDEPENDENT OF A PHASE CONVENTION}
+Let $Y_0$ be any word-preserving isometry on the ready inputs with return probability $1/4$ on each word. Allow different hit phases for all words and all ports. Even equal hit probabilities are unnecessary here. Write
+\[
+     v_\pm=Y_0 e_\pm,\qquad
+     \epsilon=\max_{\pm}\td(u_\pm,v_\pm) .
+\]
+The ready event has probability $1/4$ on $v_-$ because distinct words are orthogonal. A single event probability differs by at most trace distance, so $q_--1/4\le\epsilon$. By p.~13, $\td(u_-,h_-)\le\sqrt\epsilon$.
+
+Word preservation gives $v_-=Z_0v_+$ and $h_-=Z_0 h_+$, where $Z_0$ now acts on the data alone. Therefore
+\[
+ B_*\le \td(u_+,h_+)\le\epsilon+\td(v_-,h_-)
+                       \le 2\epsilon+\sqrt{\epsilon}.
+\]
+Solving for $\epsilon$ gives a uniform lower bound
+\[
+           \boxed{\ \epsilon\ge
+            \left(\frac{\sqrt{1+8B_*(x)}-1}{4}\right)^2 .\ }
+\]
+
+\noindent\includegraphics[width=\linewidth]{floors.pdf}
+
+The two-probe bound tends to $0.206049386\ldots$ as $x\downarrow0$. It is a lower bound on the larger of the two errors. It does not give the exact optimum for arbitrary phase choices. Endpoints in the graph denote limits. The full clock cannot approximate the desired readout uniformly by waiting longer as the pulse weakens.
+
+
+\pg{15}{A finite test of clock placement}{SAME COHERENCE AND SAME TIME IN SIX DIFFERENT EXPERIMENTS}
+Use $x=0.2$, for which $\Omega=\log 2$ and $t_*=\pi/\log 2$. Compute $U(t_*)$ directly from the two $80$-dimensional densities. The reference target on each allowed four-position space is $(1-x)^{\ii t_*}H$ including the common phase. The first column of results is operator norm error on the entire corner. The second is the mean probability of changing the data word over uniform ready inputs.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Data used by the relative clock & Operator error & Word change\\
+\midrule
+Full pulsed data & 1.47924 & 0.230104\\
+Split by pivot bit & 1.01185 & 0.205532\\
+Two lists merged, rest separate & 0.65038 & 0.009855\\
+Split by partner list & 0 & 0\\
+Split by word & 0 & 0\\
+Full data with trace in both states & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The merged example joins the lists of words with upper sets $\{0,1,2\}$ and $\{0,1,3\}$, including their complements. The zeros follow from the factorization on p.~8. The finite experiment uses the same six pointer labels for every word, with repeated labels identified across words.
+
+\subh{The two coherent probes at this setting}
+The exact even-probe minimum is $0.295484$. At the odd clock's first half-turn the actual even error is $0.295954$. Even if the target can change all its hit phases, the two-probe bound is $0.043481$. These numbers are trace distances of pure probes, distinct from the position probabilities in the table.
+
+\boxx{\tagline{What has been ruled out}The no-go result concerns the relative unitary for the two specific joint states and the common pointer labels. Changing the comparison states, the accessible algebra or the coupling is a different construction. No restriction on an arbitrary Hamiltonian is inferred from these two clocks.}
+
+
 \end{document}
