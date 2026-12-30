@@ -491,4 +491,57 @@ The left endpoint models a permanent list copy and the right endpoint a clean re
 \subh{More than one copy}
 For $n$ separate words with the product conditional law of all $n$ public outcomes, the upper bound on fidelity factors as $(7/10)^n$, even for a collective instrument. The product arithmetic channel attains it since its Gram matrix has the corresponding constant normalized row sum. The optimum is $1-(7/10)^n$, already $0.51$ for two copies. This calculation concerns independent input slots. Retrying the same input after a silent result is a different experiment.
 
+\pg{19}{The exact cost of a sign error}{COHERENCE CAN CHANGE WHILE ALL THE COUNTS AGREE}
+For each list independently allow $\epsilon_S=\pm1$ and put
+\[
+        y^\epsilon_S=\tfrac12\Big(\ket0+
+                         \epsilon_S\sum_{j\in S}\ket j\Big).
+\]
+This is an allowed rational modification of the processor. It uses only the written list. Even the eight-position completion $(I+\epsilon_S\sum_{j\in S}L_j)/2$ is unitary. These are alternative operations, with no claim that they all follow the same calibrated orbit. They have the same statistics, exact reset and identical silent operation.
+
+\subh{A convex formula for the worst input}
+Let $v_S=\epsilon_S\mathbf 1_S\in\R^5$ be the signed incidence vector. Then
+\[
+       \boxed{\quad e(\Phi_\epsilon)=
+           \tfrac34-\tfrac14\min_{p\in\Delta_{10}}
+                           \left\|\sum_S p_S v_S\right\|^2 .\quad}
+\]
+Here $\Delta_{10}$ is the simplex of distributions on ten lists. To see this, let $G$ be the real Gram matrix of the twenty outputs. Purify an input and write it as $\sum_A\sqrt{t_A}\ket A\xi_A$, with unit reference vectors. The vectors $\ket A\xi_A$ are orthonormal. The difference of input and output on their span is
+\[
+          D_t(J_{20}-G)D_t,\qquad D_t=\diag(\sqrt{t_A}).
+\]
+It has trace zero and at most one positive eigenvalue, being a rank-one matrix minus a positive matrix. Half its trace norm equals its largest eigenvalue.
+
+Every entry of the difference is nonnegative. Take a nonnegative unit vector $b$ in its Rayleigh quotient and write $a=D_t b$. Then $\sum_A a_A\le1$ by Cauchy--Schwarz. The maximum over $t,b$ equals the maximum of $a^T(J_{20}-G)a$ over probability vectors. Indeed normalization can only increase the value, and every distribution is realized by $t=a$, $b_A=\sqrt{a_A}$.
+
+Grouping complementary words now gives the displayed formula. An optimizing input can use one representative of each list with amplitudes $\sqrt{p_S}$. No external reference is needed to witness this particular error.
+
+\pg{20}{A finite gap for real hit signs}{EXACT CERTIFICATES FOR ALL 1,024 CHOICES}
+For $w=\sum p_S v_S$ the optimality test is $v_T\cdot w\ge\|w\|^2$ for every $T$. Necessity follows by moving toward a single vertex. Sufficiency follows by expanding the squared norm about $w$. An optimum in five dimensions uses at most six affinely independent vertices by removing affine dependencies.
+
+\texttt{angles.py} groups the signs under permutations of the five sites and global sign. For each of the 18 classes it solves the equalities on candidate supports and checks the ten inequalities with exact rational arithmetic. The file \texttt{angles.csv} supplies one optimizing distribution per class.
+
+\begin{center}
+\small\sffamily
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Minimum $\|w\|^2$ & Error & Decimal error & Sign choices\\
+\midrule
+$9/5$ & $3/10$ & 0.3000 & 2\\
+$9/29$ & $39/58$ & 0.6724 & 10\\
+$1/5$ & $7/10$ & 0.7000 & 20\\
+$9/53$ & $75/106$ & 0.7075 & 20\\
+$9/77$ & $111/154$ & 0.7208 & 40\\
+$9/101$ & $147/202$ & 0.7277 & 60\\
+$1/13$ & $19/26$ & 0.7308 & 60\\
+$1/21$ & $31/42$ & 0.7381 & 120\\
+$0$ & $3/4$ & 0.7500 & 692\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The closest competitors use one sign on lists containing a chosen partner and the other on all remaining lists. For the chosen site 1 with negative sign, use weights $(11,4,7,7)/29$ on $123,145,234,235$ respectively. Then $w=(-15,3,3,3,3)/29$ and every vertex has dot product $9/29$ with it.
+
+\boxx[alert]{\warn{Interpretation}The clock gives the negative uniform sign. Both uniform choices give the same classical instrument. Every other choice in this family has error at least $39/58$. This discrete gap concerns one real sign for all hits of each list. Arbitrarily small complex phase changes need not have a gap.}
+
 \end{document}
