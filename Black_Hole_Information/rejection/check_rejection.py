@@ -330,6 +330,19 @@ def rotated_transfer():
         r = cut_rank(signed, (0, 1))
         assert r == (7 if f == 0 else 9)
         assert z*z+f*f == 1
+        if f == 0:
+            # Add the one-body terms 2(Q_W1 + Q_B1 - I) to the generator.
+            # The resulting terminal phase is a product on the whole input.
+            def phase(w):
+                return 1 if (w[0] == "1") != (w[2] == "1") else -1
+
+            assert all(phase(w) == 1 for w in codes["T"])
+            assert phase("0010") == -phase("0001")
+            changed = {k: v*phase("".join(pair[0] for pair in k[:4]))
+                       for k, v in signed.items()}
+            assert max(cut_rank(changed, side) for side in cuts) == 7
+            assert all(k[0][0] == k[0][1] and k[2][0] == k[2][1]
+                       for k in changed if changed[k] != signed[k])
         rows.append([str(t), str(z), str(f), float(f*f), r, log2(r)])
     save("rotation.csv", "tan_theta z f transition_probability base bits", rows)
 
@@ -380,6 +393,12 @@ def rotated_transfer():
             check("rotated middle transition", probability(R, 2, 1), 0)
             for i in (1, 2):
                 check("rotated endpoint to middle", probability(R, i, 0), 1.5*s*s*c*c)
+            if tick == 2:
+                # On T count changed matter blocks at an intermediate time.
+                base = lambda g: 1+sum(
+                    np.linalg.norm((g-np.eye(144))[36*i:36*i+36, 36*j:36*j+36]) > 1e-9
+                    for i, j in product(range(4), repeat=2))
+                assert base(U) == 17 and base(R) == 15
             if tick == 8:
                 check("rotated mirror diagonal 1", R[36:72, 36:72], S4)
                 check("rotated mirror diagonal 2", R[72:108, 72:108], -S4)
@@ -394,7 +413,7 @@ def rotated_transfer():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--plot", action="store_true", help="also redraw cuts.pdf")
+    p.add_argument("--plot", action="store_true", help="also redraw both figures")
     args = p.parse_args()
     cube_tests()
     print("Exact balancing examples", prices())

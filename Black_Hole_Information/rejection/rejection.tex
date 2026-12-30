@@ -273,4 +273,55 @@ For the original $C$ propagator, select working indices $0,1,3$ and their nine m
 
 \boxx[alert]{\warn{Accounting}A uniform bound of eight on these cut ranks would discard even the original shared path. The generic ranks are complex linear algebra. ATG prices here apply to rational representatives at a specified instant. Pricing a generator, a circuit of incremental gates, or an approximation to a continuous path requires a further definition.}
 
+\pg{11}{An orthogonal rejected state at the same price}{A ONE-SITE POTENTIAL ON EACH OF TWO RECORDS}
+Let $n_i$ be the upper-level projection on record $i$, zero on its remainder. On every selected word of $T$ the first working bit and the first balancing bit are complementary. Consequently
+\[
+        J=2(n_1+n_3-I),\qquad J\Pi_T=0 .
+\]
+Add $J$ to the rotated generator on p.~6. It commutes with that generator, both reference clocks and all position projections. It changes no selected dynamics. The regional calculation on p.~4 applies because the new rejected term acts only on the clock.
+
+At $t_*$ the extra action is the product
+\[
+              e^{-\ii t_* J}=-(I-2n_1)(I-2n_3).
+\]
+Multiplication by local invertible rational maps preserves the tensor price in both directions. The price is still $\log_2 7$. Both $0010$ and $0001$ are rejected. The first has phase $+1$, the second $-1$. Hence, on these two equal-energy inputs,
+\[
+    \frac{\ket{0010}+\ket{0001}}{\sqrt2}\ \longmapsto\
+    \frac{\ket{0010}-\ket{0001}}{\sqrt2}.
+\]
+Their equal superpositions before and after are orthogonal. Even a stationary exchange observable detects the difference. Every individual position distribution is unchanged.
+
+\subh{What preservation would require}
+For a reducing rejected block, pointwise preservation of its observables means $\ad(V_R)=\mathrm{id}$ on the specified algebra. If $V_R$ belongs to it, this is exactly centrality. With all rejected matrices available it means a scalar phase. With $M_2\oplus\C$ per record it allows one phase for each block specifying which sites are in their remainder. Requiring this for all times means the generator is central, by differentiation. Literal idle action further fixes the phases.
+
+\boxx[alert]{\warn{Stronger preparation tests}The working projection in $J$ need not preserve a pulsed state. The next example preserves the whole original family of pulsed inputs under the extra operation.}
+
+\pg{12}{A phase invisible to every original pulse}{BUILD IT IN THE ARITHMETIC WINDOW}
+Use the \rout{2} and \bal{3}. On each arm $0<x\le1$ and $y\in L_{\lfloor 1/x\rfloor}\widehat{\Z}$, where $L_j=\operatorname{lcm}(1,\ldots,j)$. Within a triple write $d_i=1/x_i$. The density is proportional to $1/(x_1 x_3)$. The compressed joint arrow
+\[
+   J_q=w_q\otimes w_q\otimes w_{1/q^2}
+   \qquad\text{preserves}\qquad r=\log(x_1/x_2).
+\]
+Thus $N=1_{\{r<0\}}$ commutes with the density and with every joint arrow, its adjoint and their position weights. It commutes with every density obtained by the original pulse, including either sign and arbitrary strength. Let $N_i$ denote the corresponding projection on triple $i$.
+
+\subh{Explicit marks at ratio two}
+Take the lower working projection on the positive-measure set
+\[
+  2<d_1<d_2<9/4,\quad 1<d_3<6/5,\qquad
+      y_1,y_2\in2\widehat{\Z},\quad y_3\in48\widehat{\Z}.
+\]
+The upper endpoint exists. Its first two reciprocal coordinates halve and its third becomes $4d_3$ of depth four with $y_3/4\in12\widehat{\Z}$. A predecessor would have third coordinate $d_3/4<1$. Both endpoints have $r>0$. Exchanging arms one and three in the marks leaves the reference mass unchanged. The reflected lower value is $\log(d_2/d_3)>0$, and the upper value is smaller by $3\log 2$, hence negative. Keep the original pulse on every triple.
+
+\boxx{\tagline{The available control}On the binary levels $N$ reads zero on both working levels and reads the upper bit on a balancing triple. Split each remaining part by the same sign of $r$ into two scalar summands, both of positive measure. This is a finite refinement by arithmetic positions. The matched pair of levels still has the same reference ratio.}
+
+\pg{13}{Preserving a family of states leaves freedom}{TWO TESTS ON THE ORIGINAL ARITHMETIC RECORDS}
+On $C$ take $E=N_3(I-N_4)$. This selects balancing word $10$ on the binary levels. That word never occurs on $C$. Hence $E\Pi_C=0$, and adding $2E$ to $H$ multiplies the transfer by $I-2E$. This extra action commutes with every product pulse density by p.~12. It also fixes its compression to $R$, since $[E,R]=0$. Nevertheless the two rejected words of p.~11 receive opposite signs. The phase alone costs one shared bit, since $I-2E$ has two product terms and rank two across the balancing split.
+
+\subh{A strictly local phase below the threshold}
+Instead take $E=N_1$ on the first working record. It vanishes on both working levels. Its sign costs no shared bits, so the common clock still costs three. This time use the reflected lower and upper marks of p.~12 \emph{inside each working remainder}. The reflected lower mark misses the working lower mark by its first coordinate and the working upper mark by its second. The reflected upper mark has first reciprocal coordinate above four.
+
+Let $\widetilde V$ denote the reflected level shift there. The rejected exchange $\widetilde V\otimes\widetilde V^*$ on the two working records is neutral and changes sign under $I-2N_1$. In their matched coordinates the plus superposition of opposite levels again becomes the orthogonal minus state. This witness uses the ambient marked algebra. In the finite algebra with split scalar remainders the same sign is central.
+
+\boxx[alert]{\warn{Which state is fixed}The added dynamics fixes all the original pulsed states and commutes with the path, so it also fixes their evolved outputs. It need not fix arbitrary coherent preparations. The exchange witness on working remainders requires observing more than the two scalar remainder labels. The example on p.~11 already changes a binary coherence strictly below the threshold.}
+
 \end{document}
