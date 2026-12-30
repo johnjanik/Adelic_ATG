@@ -246,6 +246,11 @@ def detector():
     assert np.array_equal(np.rint(2*U), 2*U)
     flag = np.diag([0, 0, 1, 0])
     check("sector to position", conj(U.T, kron(flag, I)), kron(minus, I))
+    # A Gaussian dyadic readout needs no spare.
+    U4 = np.eye(4, dtype=complex)
+    U4[1:3, 1:3] = (1+1j)*G/2
+    check("complex dyadic detector unitary", adj(U4) @ U4, I4)
+    check("complex dyadic sector readout", conj(adj(U4), flag), minus)
     for state in (minus, plus, I4/4, kron(sample(0.6), sample(0.3, 0.7))):
         check("detector with mixed spare",
               np.trace(conj(U, kron(state, sample(0.4))) @ kron(flag, I)),
@@ -284,6 +289,69 @@ def collective_tests():
             assert bound <= actual+1e-12 and M2 <= M
             rows.append([n, ell, ell**2, mu, M, mu2, M2, bound, actual])
     table("collective.csv", "n ell m mean M mean_out M_out finite_bound TD", rows)
+
+
+def named_tests():
+    rows = []
+    p = base[0, 0]
+    for n in range(3, 9):
+        s = 1/sqrt(n)
+        rho = sample(s, 0.38)
+        a, z2 = rho[0, 0].real, abs(rho[0, 1])**2
+        raw = kron(*([rho]*n))
+        bits = np.arange(2**n)
+        masks = 1 << np.arange(n-1, -1, -1)
+        ones = ((bits[:, None] & masks) != 0).astype(int)
+        weight = ones.sum(axis=1)
+        stat = raw*(weight[:, None] == weight[None, :])
+        single = kron(V, np.eye(2**(n-1)))
+        other = sum(kron(*([I]*j+[V]+[I]*(n-j-1))) for j in range(1, n))
+        Y0 = (single @ adj(other)+other @ adj(single))/sqrt(n-1)
+        check("named odd symmetry", conj(np.diag(1-2*ones[:, 0]), Y0), -Y0)
+
+        for kind, flag in (("first", ones[:, 0]),
+                           ("conditional", ones[:, 0]*ones[:, -1]),
+                           ("phase", ones @ (np.arange(n)*0.72))):
+            if kind == "phase":
+                f = np.exp(1j*flag)
+                channel = np.outer(f, f.conj())
+            else:
+                channel = (flag[:, None] == flag[None, :]).astype(float)
+            out = stat*channel
+
+            def deficits(prob):
+                loss_matrix = np.zeros((n, n))
+                law = prob**(n-weight)*(1-prob)**weight
+                for i in range(n):
+                    for j in range(i):
+                        lower = bits[(ones[:, i]+ones[:, j]) == 0]
+                        diff = 1-channel[lower+masks[i], lower+masks[j]].real
+                        value = np.dot(law[lower], diff)/prob**2
+                        loss_matrix[i, j] = loss_matrix[j, i] = value
+                return loss_matrix
+
+            loss0, losss = deficits(p), deficits(a)
+            means = loss0.sum(axis=1)/(n-1)
+            triangle = (2*(n-1)/(n-2)*(means[:, None]+means[None, :])
+                        + 2*sqrt(p*(1-p)/(n-2)))
+            assert np.all(p*loss0 <= triangle+1e-12)
+            for i, j, k in product(range(n), repeat=3):
+                if len({i, j, k}) < 3:
+                    continue
+                lower = bits[(ones[:, i]+ones[:, j]+ones[:, k]) == 0]
+                x, y, z = (lower+masks[h] for h in (i, j, k))
+                lhs = 1-channel[x, y].real
+                rhs = 2*(2-channel[x, z].real-channel[z, y].real)
+                assert np.all(lhs <= rhs+1e-12)
+            measured = np.trace((stat-out) @ Y0)
+            check("named loss with spectators", measured,
+                  2*z2*losss[0].sum()/sqrt(n-1))
+            delta = td(stat, out)
+            if kind == "first":
+                check("named pair dephased", means[0], 1)
+                assert delta <= abs(rho[0, 1])+1e-12
+            rows.append([n, kind, means[0], loss0.max(), measured.real/s, delta, delta/s])
+    table("named.csv", "n channel mean_first max_pair scaled_moment TD scaled_TD", rows)
 
 
 def scaling():
@@ -347,6 +415,7 @@ if __name__ == "__main__":
     code_tests()
     detector()
     collective_tests()
+    named_tests()
     scaling()
     field_check()
     if options.plot:
