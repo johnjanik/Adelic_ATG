@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the thirty-one gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/silence/silence.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the detector calculations](Black_Hole_Information/silence/README.md)
+[Read the thirty-two gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/triality/triality.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the triality calculations](Black_Hole_Information/triality/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -59,6 +59,8 @@ The [clock generation study](Black_Hole_Information/generation/generation.pdf#pa
 The [pairing study](Black_Hole_Information/pairing/pairing.pdf#page=5) derives disjointness when every active two-record region admits a conditional expectation preserving the pulsed state. A [symmetric measurement](Black_Hole_Information/pairing/pairing.pdf#page=9) selects valid partners without naming them in advance. Retaining the matching through the modular calculation gives perfect delayed transfer on each complementary qubit. The measurement [loses information](Black_Hole_Information/pairing/pairing.pdf#page=18) about the full state.
 
 The [silent detector study](Black_Hole_Information/silence/silence.pdf#page=5) constructs a reversible equality comparison with eight arithmetic pointer positions. [One hidden bit](Black_Hole_Information/silence/silence.pdf#page=15) can record the orientation while leaving every position probability unchanged. For detectors that preserve position words, [one exchange measurement](Black_Hole_Information/silence/silence.pdf#page=17) certifies the entire silent update. At a common silence probability, [one relative entropy comparison](Black_Hole_Information/silence/silence.pdf#page=21) detects hidden records independently of reversible phases.
+
+The [triality study](Black_Hole_Information/triality/triality.pdf#page=3) recovers an octonion product from five signed detector shifts and a marked start. [Two amplitude clocks and one operator clock](Black_Hole_Information/triality/triality.pdf#page=9) satisfy triality. The [pivot inclusion](Black_Hole_Information/triality/triality.pdf#page=13) preserves the two phase preparations. A silent interaction can still lose their distinction. With equality controls and independent retries, [an expectation onto the first accepted pair](Black_Hole_Information/triality/triality.pdf#page=17) forces undisturbed silence.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
