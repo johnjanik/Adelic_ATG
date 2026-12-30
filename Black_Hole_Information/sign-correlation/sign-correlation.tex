@@ -109,7 +109,7 @@ There is also a static test. Flip the phase at a uniformly random data site, for
 
 \boxx{\tagline{Why this matters}A stationary ensemble can contain records that change over time. The distinction survives arithmetic locality, coherent reversal and the marked choice of modular time. The preparation defines an exact test of this distinction. Requiring a perfect score still needs justification.}
 
-{\small Pages 2--6 give the experiment and the entropy balance. Pages 7--12 prove the selection theorem and bound how much information the processor can keep. Pages 13--16 quantify weak pulses. Pages 17--20 separate the assumptions and give reproducible checks.}
+{\small Pages 2--6 give the experiment and the entropy balance. Pages 7--13 prove the selection theorem and bound how much information the processor can keep. Pages 14--17 quantify weak pulses. Pages 18--20 separate the assumptions and give reproducible checks.}
 
 \pg{02}{The pulse and its ten partner lists}{THE FINITE ARITHMETIC DETECTOR}
 Take six copies of the same two-level pulse, with diagonal masses $\alpha,\delta$ and off-diagonal entry $z$. Condition on three upper sites. For a three-element word $A\subset\{0,\ldots,5\}$ let $A_i$ denote its bit at $i$. Put
@@ -282,7 +282,7 @@ For a clean motion put $K_V=V'(0)/\ii$, so $K=W(K_V\otimes I)W^*$. The uniform s
 \]
 Since $D_j$ commutes with $W$, zero curvature is equivalent to $\ell_{D_j}=0$ for every $j$. This forces perfect memory at all times. Ordinary first derivatives of the score vanish even on failing motions.
 
-\boxx[alert]{\warn{Which equality?}The entropy comparison here removes port coherence \emph{inside the processor}. Demanding preservation of the entire original experiment when restricting to the processor is a different condition, quantified on p.~12.}
+\boxx[alert]{\warn{Which equality?}The entropy comparison here removes port coherence \emph{inside the processor}. Demanding preservation of the entire original experiment when restricting to the processor is a different condition, quantified on p.~13.}
 
 \pg{09}{One experiment with no retained site label}{A STATIC TEST FOR ALL THE PROCESSORS ON PAGE 3}
 Flip the phase at one uniformly random original data site. Average the six output states before computing relative entropy. The perturbation is local, commutes with $W$ and can be applied before restriction. Put
@@ -337,5 +337,70 @@ Finally assume 4. By p.~8 each experiment $P'=SPS$ with $S=D_j$ has equality. Th
 All these signs together separate $B$ from both orientations in $I$. Both rows of the transformed column must vanish. This proves 2 and completes the theorem.
 
 \boxx{\tagline{Apply it to the counterexample}The pivot swap on p.~4 has a nonzero block $D_{AB}$ since its translation belongs to the first full pair. Therefore $\Gamma>0$ and $\kappa>0$ for every allowed $x$. This proves a genuine failure throughout a punctured neighborhood of zero time, independently of numerical precision.}
+
+\pg{11}{How many sites must the test reach?}{SHARP THRESHOLDS FOR THE TWO WRITES}
+Choose a probability vector $w$ on the six sites and apply exactly one flip, still forgetting its site. Now
+\[
+       m_{AB}=\sum_i w_i(-1)^{A_i+B_i}.
+\]
+The preceding argument applies whenever $|m_{AB}|<1$ across distinct lists. The number of sites here counts the support of the choice across runs.
+
+\subh{Five individual pairs need five available sites}
+Two words on different lists differ on two or four sites. A support of size at least five meets both the difference and its complement. Both signs occur with positive weight, proving the sufficient condition.
+
+If sites $i,j$ are both missed, let $h$ be the five-bit address change obtained by toggling those two data bits, dropping bit 0. Use the coset processor with $H=\{0,h\}$ as on p.~4. Balance implies that any different words in one block differ exactly at $i,j$. Such words occur by taking opposite bits there, and have different lists. Every tested sign is constant on that block, so $P'=P$, $Q'=Q$ and $\Gamma=0$ even though the motion fails. This is a blind spot even with the site label supplied.
+
+\subh{Four comparisons need only one site}
+For $r=4$ the two orientations have identical addresses. For $I=\{A,A^c\}$ and $B$ outside $I$, put $d=d(A,B)$. In the notation of p.~9,
+\[
+ D_{II}=\begin{pmatrix}1&x^3\\ x^3&1\end{pmatrix}\otimes b_I,\qquad
+ D_{I,B}=\binom{x^d}{x^{3-d}}\otimes Y ,
+\]
+where $b_I=E_{\rr}(Z^{f_A} b Z^{f_A})>0$ and $Y=E_{\rr}(Z^{f_A}b Z^{f_B})$. If $Y\ne0$ both components of $D_{II}^{-1}D_{I,B}$ are nonzero. Their scalar coefficients are
+\[
+ \frac{x^d-x^{6-d}}{1-x^6},\qquad
+ \frac{x^{3-d}-x^{3+d}}{1-x^6}.
+\]
+Page 10 would make this column a $J$ eigenvector of eigenvalue $m_{AB}$, which is impossible. Thus any nonempty choice works, including a single fixed pivot. This proof also covers auxiliary algebras with complex matrix entries.
+
+\pg{12}{A census of reversible motions}{WHY THE PIVOT ALONE CAN MISS A CHANGE}
+For a clean motion set $H=\{h:Z^h\in\rr\}\le\F_2^r$. The \pointer{10} proves that $V(t)=T_H^{\ii t}L_H^{-\ii t}$, with pinching by the cosets $f_A+H$. Conversely every subgroup occurs by allowing full matrices inside each auxiliary coset $s+H$.
+
+To recall the reduction, the joint entry of $U$ from $(B,c)$ to $(A,a)$ is $V_{Aa,Bc}Z^{f_A+f_B}$. Hence $U$ belongs to the coset block algebra. Restricting states to an algebra containing their entire cocycle leaves it unchanged (\pointer{9}). Within a coset of representative $h_0$ each write factors into $Z^{h_0}$ and an allowed controlled translation. The common restricted auxiliary density cancels from the powers after undoing the controlled translations.
+
+\subh{Counting and testing the blocks}
+The images of the two addresses have sizes 10 and 20, each more than half its ambient space. Every difference occurs. Successful groups must therefore be zero for four bits or contained in $\{0,11111\}$ for five. The counts below sum the binary subspace numbers $\prod_{i<k}(2^r-2^i)/(2^k-2^i)$ over ranks $k$, starting the product at $i=0$.
+\begin{center}
+\small\sffamily
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Write & Groups & Pivot passes & Mixture passes & Sign preserved\\
+\midrule
+Four comparisons & 67 & 1 & 1 & 1\\
+Five individual bits & 374 & 68 & 2 & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For the scalar pair $T_H,L_H$, a word sign passes precisely when constant in every block with more than one list. Sufficiency follows by cancellation in single-list blocks. Necessity follows from the column test of p.~10 within each coset. For a single orientation the entry is positive. For a double orientation both coefficients on p.~11 are positive.
+
+In the five-bit write pivot equality is even parity of the address difference. All 67 subgroups in the even hyperplane pass. The complement subgroup also passes. Any other odd vector changes the pivot and the list. Thus the pivot gives 66 false positives, including $\langle00011\rangle$. These counts describe subgroup choices and carry no probability interpretation.
+
+\pg{13}{How much pivot information can remain?}{THE PROCESSOR AND THE FULL REVERSIBLE SYSTEM}
+Compare a pivot flip to the original pulse by $\rel{B_0 T B_0}{T}$. This is also the full written distinguishability because $B_0$ commutes with $W$ and the common auxiliary factor cancels.
+
+\boxx{\tagline{Bounds}For every successful processor and every $0<x<1$,
+\[
+ \rel{B_0 P B_0}{P}\le 2x^3\atanh(x^3)
+       < 2x\atanh x\le \rel{B_0 T B_0}{T}.
+\]}
+
+By p.~9, pinching the input by list before the write leaves both outputs of this experiment unchanged. Within each list the two orientations have normalized density $(I+x^3 X)/2$, and the pointer factor is common. The flip changes $x^3$ to $-x^3$. Diagonalization and data processing give the upper bound, attained with the four-bit write and the scalar auxiliary algebra.
+
+For the lower bound pair the 80 inputs at equal port, opposite pivot and distance one. At port $j>0$ swap sites 0 and $j$. At port 0 the possible pivot swaps give a regular bipartite graph of degree three, hence a perfect matching by Hall's theorem. Pinching to these forty pairs leaves a common qubit comparison at $x$, proving the bound.
+
+\noindent\includegraphics[width=\linewidth]{pivot.pdf}
+
+At $x=1/5$ the original cost is $0.11268169$ nats and the cap is $0.000128003$ nats, about $0.114\%$ of the original. For small $x$ the original cost is $3x^2+O(x^3)$ by counting 120 ordered first-order pivot edges with a common port in the trace formula. Thus the retained fraction is at most $(2/3)x^4+O(x^5)$. Keeping the entire original pivot experiment inside the processor would rule out the target.
 
 \end{document}
