@@ -1,7 +1,7 @@
 """Vector figures for the coherent loading study. Requires ReportLab."""
 import numpy as np
 from pathlib import Path
-from math import log10
+import csv
 import reportlab
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics
@@ -136,8 +136,29 @@ def flags():
     g.finish()
 
 
+def gap():
+    with open('orbit.csv', newline='') as inp:
+        vals=[float(row['coherence_upper']) for row in csv.DictReader(inp)]
+    g=Chart('gap.pdf','Uniform bounds on the coherence and doubling target',152)
+    g.text(0,137,'How far is the original pulse from doubling resonance?',navy,13,True)
+    x=lambda v:142+315*v/.21
+    for v in [0,.05,.10,.15,.20]:
+        g.segment(x(v),25,x(v),121,rust if v==.2 else grid,1.4 if v==.2 else .6)
+        g.text(x(v),10,f'{v:g}',rust if v==.2 else grey,10,True,'center')
+    for i,(label,b,c) in enumerate([('Doubling target',.2,rust),('Prime union bound',.186,grey),
+                                     ('Cutoff 8',vals[1],blue),('Cutoff 48',vals[-1],teal)]):
+        y=110-i*25
+        g.text(1,y-3,label,navy,10,True)
+        if i:
+            g.segment(x(0),y,x(b),y,c,5)
+        g.dot(x(b),y,c)
+        g.text(x(b)-9,y+6,['0.200','0.186','0.142401','0.116752'][i],c,10,True,'right')
+    g.finish()
+
+
 if __name__=='__main__':
     install()
     circuit()
     mapping()
     flags()
+    gap()
