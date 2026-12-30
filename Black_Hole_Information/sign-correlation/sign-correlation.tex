@@ -229,4 +229,113 @@ A nonpivot site is a partner with probability $3/5$, and each individual bit is 
 
 \boxx[alert]{\warn{Two different experiments}Stationarity of the written input says nothing about the cost on an independently prepared unwritten input. For the example on p.~4 this second cost is $0.00587769$ nats at the half-turn. Of this, $0.00544159$ nats is mutual information. These are relative modular costs. No identification with a physical energy or an ATG height is assumed.}
 
+\pg{07}{When does removing coherence lose nothing?}{A FINITE MODULAR EQUALITY LEMMA}
+Let $A,B$ be faithful matrices of trace one, and let $A_0=\pin(A)$, $B_0=\pin(B)$ for a block pinching. Then
+\[
+ \rel{A}{B}-\rel{A_0}{B_0}\ge0.
+\]
+Equality holds precisely when $B^{\ii t}A^{-\ii t}=B_0^{\ii t}A_0^{-\ii t}$ for every real $t$. In particular equality implies $AB^{-1}=A_0 B_0^{-1}$. We give the finite argument to make the order of these products explicit.
+
+\subh{Compress the relative modular operator}
+On Hilbert--Schmidt space let $\Delta(Y)=BYA^{-1}$. On the block diagonal space put $\Delta_0(Y)=B_0 YA_0^{-1}$. The map
+\[
+      \mathcal J(Y\sqrt{A_0})=Y\sqrt A
+           \qquad (Y\ \text{block diagonal})
+\]
+is isometric since $\Tr A Y^*Y=\Tr A_0Y^*Y$. Similarly
+$\mathcal J^*\Delta\mathcal J=\Delta_0$ by testing the form $\Tr Y^*BY$. Write $\xi=\sqrt{A_0}$. Relative entropy is the expectation of $-\log\Delta$ in $\mathcal J\xi$, by commuting left and right multiplication.
+
+The resolvent integral for $-\log$ expresses the gap as
+\[
+ \int_0^\infty
+ \left\|(\Delta+u)^{1/2}\left[
+ (\Delta+u)^{-1}\mathcal J-\mathcal J(\Delta_0+u)^{-1}
+ \right]\xi\right\|_{\HS}^2\,du .
+\]
+Expand the square and use the compression identity. The scalar terms from the two logarithms cancel.
+
+\subh{Read off the equality case}
+A zero gap forces the bracket on $\xi$ to vanish for all $u>0$. Equating residues at each eigenvalue gives $g(\Delta)\mathcal J\xi=\mathcal J g(\Delta_0)\xi$ for every function on the joint finite spectra. Imaginary powers give the asserted cocycle equality after cancelling $\sqrt A$. Conversely these powers separate the spectral projections by independence of the exponentials. Power $-1$ gives $B^{-1}A=B_0^{-1}A_0$ and taking adjoints gives the stated ratio.
+
+\pg{08}{An initial derivative tests all times}{NO GENERATOR APPROXIMATION TO THE COCYCLE}
+Let $K=\log P-\log Q$. For any self-adjoint unitary $S$ commuting with physical port projections define the loss
+\[
+ \ell_S=\rel{SPS}{P}-\rel{SQS}{Q}
+        =\Tr P(K-SKS)\ \ge0 .
+\]
+The logarithm of $Q$ is block diagonal, so $Q$ can be replaced by $P$ inside traces against it and its conjugate by $S$. The lemma applies since $\pin(SPS)=SQS$.
+
+\boxx{\tagline{Equivalence}For the two processor states of p.~3,
+\[
+ \ell_S=0\quad\Longleftrightarrow\quad
+ [U(t),S]=0\ \text{for all }t
+ \quad\Longleftrightarrow\quad [K,S]=0 .
+\]}
+Indeed equality is $P^{\ii t}S P^{-\ii t}=Q^{\ii t}S Q^{-\ii t}$, or commutation with $U(-t)^*$. Differentiation gives $[\ii K,S]=0$. The trace formula closes the cycle. The last implication uses positivity of the pinching gap. Generally $U(t)$ cannot be replaced by $\exp(\ii t K)$.
+
+\subh{How fast does the original correlation fall?}
+For a clean motion put $K_V=V'(0)/\ii$, so $K=W(K_V\otimes I)W^*$. The uniform score has the exact form
+\[
+ 1-\frac{\CC(t)}x=\frac{1}{2nr}\sum_j\|[D_j,V(t)]\|_{\HS}^2
+   =\kappa t^2+O(t^3),\qquad
+ \kappa=\frac{1}{2nr}\sum_j\|[D_j,K_V]\|_{\HS}^2 .
+\]
+Since $D_j$ commutes with $W$, zero curvature is equivalent to $\ell_{D_j}=0$ for every $j$. This forces perfect memory at all times. Ordinary first derivatives of the score vanish even on failing motions.
+
+\boxx[alert]{\warn{Which equality?}The entropy comparison here removes port coherence \emph{inside the processor}. Demanding preservation of the entire original experiment when restricting to the processor is a different condition, quantified on p.~12.}
+
+\pg{09}{One experiment with no retained site label}{A STATIC TEST FOR ALL THE PROCESSORS ON PAGE 3}
+Flip the phase at one uniformly random original data site. Average the six output states before computing relative entropy. The perturbation is local, commutes with $W$ and can be applied before restriction. Put
+\[
+ P'=\tfrac16\sum_{i=0}^5 B_i P B_i,\qquad Q'=\pin(P'),\qquad
+ \Gamma=\rel{P'}{P}-\rel{Q'}{Q}.
+\]
+Write the ready block of $nP$ as the positive definite operator matrix $D$,
+\[
+       D_{AB}=F_{AB} E_{\rr}(Z^{f_A} b Z^{f_B}),\quad
+       nP_{Aa,Bc}=M_{ac}D_{AB},\quad nQ_{Aa,Bc}=\delta_{ac}D_{AB}.
+\]
+The prime on $D$ multiplies each entry by $m_{AB}=1-2d(A,B)/3$, as $2d$ sites differ. The subscript pair on $D_{AB}$ distinguishes it from the single sign $D_j$.
+
+\boxx{\tagline{Selection theorem}The following are equivalent for every unital auxiliary matrix algebra $\rr$ and $0<x<1$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item The single unlabelled comparison has $\Gamma=0$.
+\item $D_{AB}=0$ whenever $C_A\ne C_B$.
+\item $U(t)=G^{\ii t}\otimes I$ for all $t$.
+\item $[K,D_j]=0$ for every address sign.
+\end{enumerate}
+Each condition implies clean reversal. Under clean reversal they are equivalent to $\kappa=0$ and to $\CC(t)=x$ for all $t$.}
+
+\subh{Why the ratio must respect the lists}
+If $\Gamma=0$ then $P'P^{-1}=Q'Q^{-1}$ is port diagonal by p.~7. Let $I_a$ be the words admitting $a$, and $R_a$ the corresponding port block of the ratio. Comparing the $(a,0)$ blocks of $P'$ and $(Q'Q^{-1})P$ gives
+\[
+                D'_{I_a,:}=R_aD_{I_a,:}.
+\]
+We divide by $x$ for $a\ne0$. Thus $R=D'D^{-1}$ has no entry from a row admitting $a$ to a column lacking $a$. All lists have the same size, so $R$ is block diagonal by list.
+
+\pg{10}{Why averaging preserves the test}{THE TWO ORIENTATIONS OF A LIST}
+Fix $I=\{A,A^c\}$ and $J=\diag(1,-1)\otimes I_{\mK}$ on its two orientations. For $B$ outside this list one has
+\[
+ D'_{II}=J D_{II}J,\qquad D'_{I,B}=m_{AB}J D_{I,B},\qquad
+                         m_{AB}\in\{-1/3,1/3\}.
+\]
+Indeed complementing one word negates the average of its six signs against another. Block diagonality of $R$ forces
+\[
+       D'_{I,B}=D'_{II}D_{II}^{-1}D_{I,B},\qquad
+       (D_{II} J D_{II}^{-1})D_{I,B}=m_{AB}D_{I,B}.
+\]
+The left multiplier squares to the identity. Since $m_{AB}^2=1/9$, the column vanishes. This proves $1\Rightarrow2$ without treating $\Gamma$ as the average of six losses.
+
+\subh{Cancellation and the converse}
+With no entries between lists, $nP$ on a list is $D_{II}\otimes M_{C_A}$ after reordering. The corresponding $nQ$ is $D_{II}\otimes I_4$. The data and auxiliary factor cancels in the relative powers. This proves 3 and hence 4. The primed states have the same pointer factors, so their relative entropy comparison loses nothing. This gives $2\Rightarrow1$.
+
+Finally assume 4. By p.~8 each experiment $P'=SPS$ with $S=D_j$ has equality. The ratio argument of p.~9 still applies. For a column $B$ off the list it gives
+\[
+       S_I D_{II}^{-1}D_{I,B}=D_{II}^{-1}D_{I,B} S_B .
+\]
+All these signs together separate $B$ from both orientations in $I$. Both rows of the transformed column must vanish. This proves 2 and completes the theorem.
+
+\boxx{\tagline{Apply it to the counterexample}The pivot swap on p.~4 has a nonzero block $D_{AB}$ since its translation belongs to the first full pair. Therefore $\Gamma>0$ and $\kappa>0$ for every allowed $x$. This proves a genuine failure throughout a punctured neighborhood of zero time, independently of numerical precision.}
+
 \end{document}
