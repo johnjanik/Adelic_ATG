@@ -1,7 +1,7 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage{amsmath,amssymb,mathpazo}
 \usepackage[scaled=.91]{helvet}
 \usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
 \definecolor{ink}{HTML}{142D42}
@@ -33,104 +33,29 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
 \newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
 \newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
-\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
 \newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/b9e8ed4be756ab3749b5aad1cf8e3e3ba6aa5bc4/#1}{\textsf{\small #2}}}
-\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
 
 \newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
 \newcommand{\E}{\mathbb E}
-\newcommand{\one}{\mathbf 1}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
 \newcommand{\Ad}{\operatorname{Ad}}
-\newcommand{\A}{\mathcal A}
-\newcommand{\HH}{\mathcal H}
-\newcommand{\K}{\mathcal K}
-\newcommand{\F}{\mathcal F}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\N}{\mathbb N}
-\newcommand{\shl}{\widehat{\Z}}
-\newcommand{\Om}{\Omega}
-\newcommand{\U}{\mathcal U}
-\newcommand{\lcm}{\operatorname{lcm}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\vN}{\mathrm{vN}}
-\newcommand{\ip}[1]{\langle #1\rangle}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\tr}{\operatorname{tr}}
 \newcommand{\diag}{\operatorname{diag}}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\bket}[1]{\lvert #1\rangle}
-\newcommand{\Br}[1]{\langle #1\rvert}
-\newcommand{\ad}{\operatorname{Ad}}
-\newcommand{\Pj}{\mathsf P}
-\newcommand{\ddg}{\mathrm{d}\Gamma}
 \newcommand{\D}{\mathcal D}
 \newcommand{\B}{\mathcal B}
-\newcommand{\suppo}{\operatorname{supp}}
-\newcommand{\TV}{\mathrm{TV}}
-\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
-\newcommand{\nn}[1]{\left\|#1\right\|}
-\newcommand{\iso}{P_{\rm iso}}
-\newcommand{\ar}{\mathcal J}
-\newcommand{\Ma}{\mathcal M}
-\newcommand{\Gam}{\Gamma}
-\newcommand{\vct}[1]{\lvert #1\rangle}
-\newcommand{\diagop}{\mathop{\rm diag}}
-\newcommand{\state}{\varphi}
-\newcommand{\cJ}{\mathcal J}
-\newcommand{\cN}{\mathcal N}
-\newcommand{\cR}{\mathcal R}
-\newcommand{\cM}{\mathcal M}
-\newcommand{\cV}{\mathcal V}
-\newcommand{\cS}{\mathcal S}
-\newcommand{\HS}{\mathrm{HS}}
-\newcommand{\bprev}[1]{\bhi{conserved}{conservation study}, p.~#1}
-\newcommand{\al}{\mathcal J}
-\newcommand{\ML}{\mathcal L}
-\newcommand{\Loss}{\mathcal I}
-\newcommand{\MD}{\operatorname{MD}}
-\newcommand{\Ent}{D}
-\newcommand{\et}{\varepsilon}
-\newcommand{\st}{\mathsf S}
-\newcommand{\op}{\mathrm{op}}
-\newcommand{\pr}{\mathsf P}
-\newcommand{\fine}{\mathsf F}
-\newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\VS}{V_{\rm s}}
-\newcommand{\VR}{V_{\rm r}}
-\newcommand{\FR}{F_{\rm r}}
-\newcommand{\xc}{X_\chi}
-\newcommand{\SW}{\mathsf{Swap}}
-\newcommand{\CZ}{\mathsf C}
-\newcommand{\rk}{\operatorname{rank}}
-\newcommand{\act}{\mathrm{act}}
-\newcommand{\Wt}{\mathcal W}
-\newcommand{\trn}{\operatorname{tr}_{4}}
-\newcommand{\actv}{p_{\rm a}}
-\newcommand{\Ient}{\mathcal I}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
-\newcommand{\old}[1]{\bhi{internal-reference}{phase reference study}, p.~#1}
 \newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\wt}[1]{\widetilde{#1}}
-\newcommand{\Adx}{\operatorname{Ad}}
-\newcommand{\Dt}{\mathcal D}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cO}{\mathcal O}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\Etr}{\operatorname{E}}
-\newcommand{\unit}{\mathbb T}
-\newcommand{\Had}{H_{\rm hop}}
 \newcommand{\ord}{P_{\rm eq}}
-\newcommand{\opp}{P_{\rm op}}
 \newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
-\newcommand{\Trc}{\operatorname{Tr}_{C}}
 \newcommand{\Rea}{\operatorname{Re}}
 \begin{document}
 \color{ink}
@@ -157,9 +82,9 @@ Here $v$ is the retained fraction of the signed response, $\kappa$ is computed f
 \textbf{What the two regions share} & \textbf{Effect of exact agreement}\\
 \midrule
 Complete independent cells & Both phase conventions survive.\\
-All ordered labels without the clock & Neither nontrivial exchange survives.\\
+Full label algebra without the clock & Neither nontrivial exchange survives.\\
 Unordered positions & Both survive.\\
-A common coherent transition & Only the aligned exchange survives.\\
+The marked sum $B$ without the clock & Only the aligned exchange survives.\\
 Locally chosen transition axes & Loop tests leave a choice at each site.\\
 \bottomrule
 \end{tabularx}
@@ -169,7 +94,7 @@ The result concerns the finite arithmetic records of the \bhi{routing}{routing s
 \pg{02}{Which two phases are in question?}{THE ARITHMETIC RECORDS}
 Use the finite corner of \Fnd{modular}{19}. The input state on a triple is $\psi\otimes\tau\otimes\psi$, with the trace on the middle arm. For compressed rational multiplication $w_q$ the joint mark $J_q=w_q\otimes w_q\otimes w_{1/q^2}$ has modular frequency $\log q$ for this state. The simultaneous arithmetic clock with $\psi$ on every arm fixes it.
 
-Take the selected transition $V_S$ of ratio two from the \rout{3}. In the conserving contact a supply partial isometry $U$ of the same frequency gives $V_L=V_S\otimes U^*$, with frequency zero. Its two endpoints have equal reference weight. The other neutral label $R$ can be obtained by moving the two equal-weight arms of a spare in opposite directions, as in the \bhi{internal-reference}{reference study}, pp.~5--6. Conditional on the active sectors the reference label density is $I_{LR}/4$. Our comparisons are on these sectors.
+Take the selected transition $V_S$ of ratio two from the \rout{3}. On the matched pair the signal density is $\diag(1,2)/3$. In the conserving contact a supply partial isometry $U$ of the same frequency gives $V_L=V_S\otimes U^*$, with frequency zero. Its two endpoints have equal reference weight. The other neutral label $R$ can be obtained by moving the two equal-weight arms of a spare in opposite directions, as in the \bhi{internal-reference}{reference study}, pp.~5--6. Conditional on the active sectors the reference label density is $I_{LR}/4$. Our comparisons are on these sectors.
 
 \subh{One position, two possible exchanges}
 Let $V=\ket1\bra0$, $X=V+V^*$ and $Z=\diag(1,-1)$ on a label. The lower signal endpoint carries a sign $\chi=\pm1$ acting by $X_L\mapsto\chi X_L$. In the original example $\chi=+1$ when $4\mid y_2$ and $-1$ otherwise. Conditional on the lower cell, $y_2$ is Haar on $2\widehat\Z$, independent of the real clock $r=\log x_1-\log x_2$. We keep the twist on both field contacts fixed.
@@ -179,7 +104,7 @@ Consider the family of self-adjoint exchanges, $|b|=1$,
   S_b=\ord+b\ket{10}\bra{01}+\bar b\ket{01}\bra{10},\qquad
   \ord=\ket{00}\bra{00}+\ket{11}\bra{11}.                               \tag{1}
 \]
-For a sign $b$, $S_b=D_b S_1 D_b^*$ with $D_b=\diag(1,b)_L$. The aligned law uses $b=1$. Twisting the entire original apparatus gives $b=\chi$. Each law sends the same position labels to the same destinations and preserves both reference clocks. They differ in the relative phase of the amplitude being exchanged.
+For every such $b$, $S_b=D_b S_1 D_b^*$ with $D_b=\diag(1,b)_L$. The aligned law uses $b=1$. Twisting the entire original apparatus gives $b=\chi$. Each law sends the same position labels to the same destinations and preserves both reference clocks. They differ in the relative phase of the amplitude being exchanged.
 
 A complex $b$ in (1) will also let us test whether a compatibility criterion fixes a whole circle of possible phases.
 
@@ -205,7 +130,7 @@ Indeed each single control has zero mean. The product eliminates $\chi^2$ and re
 
 \boxx{\tagline{Visibility}For phase choices varying with a hidden position, set $m=\E[b]$ and $v=\Rea m$, at fixed allowed address data. The signed slope in the $x$ direction is multiplied by $v$ when that tangent is independent of the hidden choice. The aligned law has $v=1$. The fair common twist of the whole apparatus has $v=0$.}
 
-We compare the same activated trial with either rule. The activation, supply and timing weights multiply the raw field slope separately. Our visibility does not include those probabilities.
+We compare the same activated trial with either rule. Activation, the supply coherence and the timing weights also enter the raw field slope. Our visibility does not include those probabilities.
 
 \pg{04}{The relative modular flow of a routing region}{A FOUR-LEVEL TIMING STATE}
 Use a tracial timing register with levels $0,1,2,3$ and a faithful equilibrium object state $\rho$ on records and probes. Write
@@ -243,7 +168,7 @@ Take unital algebras $\cA,\cB$ in one experiment and write $\cO=\cA\cap\cB$. Res
  u_M(t)=h_{a,M}^{\ii t}h_{0,M}^{-\ii t},\qquad
  \alpha_t^M=\Ad(u_M(t)).
 \]
-The densities are taken with respect to a common trace within $M$. In a matrix subalgebra they can be obtained using the trace preserving projection onto that algebra, with a consistent normalization. Scalar factors cancel in the adjoint action.
+The actions compare two modular flows on the observable algebra. We use $\sigma_t^h(Y)=h^{\ii t}Yh^{-\ii t}$ and densities relative to a common trace within $M$. In a matrix subalgebra they can be obtained using the trace preserving projection onto that algebra, with a consistent normalization. Scalar factors cancel in the adjoint action.
 
 \subh{First restrict both states}
 The two restrictions to $\cO$ are identical by transitivity. Computing a new modular motion from those two densities gives the same answer by either route, for \emph{every} choice of the dynamics. This observation imposes no phase constraint.
@@ -269,7 +194,7 @@ At each independently prepared location put one copy of the active cell (3), wit
 \]
 on every finite region $I$. Intervals of consecutive cells suffice. The central hidden addresses can be kept locally, or integrated out in each cell first. Choose one convention consistently.
 
-The cocycle is the product of the local cocycles. In its action on an observable of $I\cap J$ the factors outside the intersection cancel exactly. This proves (6) for all pairs of regions, all times and all replicas. It also gives precisely the motion of the restricted pair on the intersection. The argument works unchanged for translated intervals containing arbitrarily many common cells.
+The cocycle is the product of the local cocycles. In its action on an observable of $I\cap J$ the factors outside the intersection cancel exactly. This proves (6) for all pairs of regions, all times and all replicas. It also gives precisely the motion of the restricted pair on the intersection. The argument works unchanged for translated intervals containing arbitrarily many common cells. One can also extend the active example by identical idle dynamics on inactive classical sectors and by independent spectator factors.
 
 \boxx{\tagline{Counterexample}Use $b=1$ throughout one such family and $b=\chi$ throughout a second. Both families obey all these overlap equations. They have the same equilibrium arithmetic records and the same state restrictions after discarding the clocks. Their signed slopes differ by the full signal.}
 
@@ -394,7 +319,7 @@ The choices below all use the same two states. Compare the middle region to a re
 \textbf{Shared label observables} & \textbf{Test by commutation with $S_b$}\\
 \midrule
 Unordered positions & The projections on $00$, $11$ and the span of $01,10$ commute for every $b$.\\[2pt]
-Ordered positions & $S_b Z_L S_b^*=Z_R$. No phase works.\\[2pt]
+Ordered positions & $S_b Z_L S_b^*=Z_R$. No phase works with the digit retained.\\[2pt]
 The swap $S$ alone & Both real signs pass because $S$ and $S_{-1}$ commute.\\[2pt]
 The transition $B$ & It connects the equal and unequal sectors. Only $b=1$ passes.\\[2pt]
 All of $\D$ & It contains $B$. It is the largest label algebra fixed by the aligned middle motion.\\
@@ -406,7 +331,7 @@ Replace $G_2$ by any unitary $U$ implementing the same exchange of ordered posit
 \[
                    U\in\D'=\operatorname{span}\{I,S\}.
 \]
-The vanishing diagonal element on $01$ then forces $U=e^{\ii\theta}S$. The overall link phase cancels from the second control and can be absorbed by a change of timing basis. This strengthens the criterion beyond (1) for an address retained in the comparison.
+The zero diagonal entry on $01$ then forces $U=e^{\ii\theta}S$. The overall link phase cancels from the second control and can be absorbed by a change of timing basis. This strengthens the criterion beyond (1) for an address retained in the comparison.
 
 \subh{Keep more timing information on the shared side}
 For either sign $S_b\in\D$. Thus the algebra $M_2(T)\otimes\D$ contains the entire middle density. Its regional motion agrees with the larger one for both signs, also for real mixtures. Sharing the same labels \emph{and} the clock can remove the constraint.
@@ -458,7 +383,7 @@ The diagonal entries are independent of the exchange. Restricting to levels $2,3
 \]
 This determines $w_0$ for calibrated $a\ne0$, $c_f<1$ because the factor in parentheses is nonnegative. The gap also determines the magnitude of the log eigenvalue ratio, observable as a relative modular frequency against the trace.
 
-\boxx{\tagline{Two candidates}At a fair sign, $b=1$ gives $w_0=0$ and $b=\chi$ gives $w_0=1$. The two spectra differ without an absolute phase convention for the clock. Compatibility imposes no preferred numerical value for this frequency.}
+\boxx{\tagline{Two candidates}At a fair sign, $b=1$ gives $w_0=0$ and $b=\chi$ gives $w_0=1$. The spectra differ independently of the phase of the clock basis. Compatibility imposes no preferred numerical value for this frequency.}
 
 \pg{14}{The same restricted flows can hide opposite signals}{AN EXACT OBSTRUCTION}
 The last link sees $w_0$ where the signed response sees $v=\E b$. For a fair $\chi$,
@@ -571,7 +496,7 @@ Suppose neutral labels at vertices of a connected finite graph have locally chos
 \]
 
 \subh{Realize all link tests with one pair of states}
-Take a classical edge register of strictly positive weights, a tracial clock $T$ and the product label trace. In branch $ij$ use density $I+\ell X_T\otimes S_{b_{ij}}^{ij}$ relative to this reference, acting trivially elsewhere. Use the full algebra as one region. A region without the clock generated by $\sum_i X_i(u_i)$ has identical states. The summands outside the active edge commute with its exchange. Thus (6) on this one sum is equivalent to (16) on every edge.
+Take a classical edge register of strictly positive weights, a tracial clock $T$ and the product label trace. In branch $ij$ use density $I+\ell X_T\otimes S_{b_{ij}}^{ij}$ relative to this reference, acting trivially elsewhere. Use the full algebra as one region, with $\ell\ne0$. A region without the clock generated by $\sum_i X_i(u_i)$ has identical states. The summands outside the active edge commute with its exchange. Thus (6) on this one sum is equivalent to (16) on every edge.
 
 One can also give the second region private data. Add a tracial flag as on p.~10, with one value per permutation of the labels. Conjugate the ordinary permutations by $\bigotimes_i\diag(1,u_i)$ and encode $Y$ by these controlled conjugations. The intersection with the first region is exactly their fixed label algebra. It contains the sum. If (16) holds, every active exchange is a conjugated transposition, so the entire intersection passes.
 
@@ -604,5 +529,67 @@ $\Delta^2=\E|b(x,y)b(y,z)-b(x,z)|^2$. By averaging the last variable there exist
 Indeed multiplying by the unit scalar $\overline{b(y,z_0)}$ preserves the residual norm. In particular exact consistency forces this form almost everywhere. Its mean is $|\E u|^2$, which vanishes for a fair sign. The approximate estimate yields $|\E b-|\E u|^2|\le\Delta$ by Cauchy--Schwarz.
 
 \boxx{\tagline{What this requires}A signal paired with a supply and an independent spare give two roles. Replicating that apparatus can keep the two roles separate as in the graph on p.~18. It supplies neither the third comparable link nor the receiving-only dependence in (17). Independent pre-existing digits at both ends already realize $b(x,y)=\chi(x)\chi(y)$.}
+
+\pg{20}{What the finite experiment measures}{REPRODUCIBLE CHECKS}
+Choose $a=0.4$. Then $\ell=-0.632214$, $\kappa=-0.745095$ and $t_*=2.108183$. We use signs and vary the mean from $-1$ to $1$. The two calculations evolve each branch separately or average the density before computing the modular flow.
+
+\noindent\includegraphics[width=\linewidth]{comparison.pdf}
+
+Both tests vanish at full alignment. At $v=0.9$ the squared discrepancies are $0.1$ and $0.0294305$. At $v=0.99$ they are $0.01$ and $0.00033946$. Forgetting first need not decrease the discrepancy everywhere, as the negative half of the plot shows. Modular evolution of a restricted state is nonlinear in that state.
+
+\subh{Independent check on the complete path}
+Use $N_f=1/2$, $\phi=\pi/3$, giving $c_f=4/7$. For the finite calculation each probe is a qubit with tracial equilibrium state and real rotation of cosine $c_f$. This reproduces the equilibrium turn average in (12). The $64$-dimensional path is built link by link. The frequency column uses the log eigenvalue ratio of the last two clock levels.
+
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Routing rule} & \textbf{Clock gap} & \textbf{Frequency} & \textbf{Ratio (14)}\\
+\midrule
+Aligned & 0.169334 & 0.341962 & $1$\\
+Independent second digit & 0.169334 & 0.341962 & $0$\\
+Reversed & 0.169334 & 0.341962 & $-1$\\
+Whole apparatus twisted & 0.191267 & 0.387304 & $0$\\
+\bottomrule
+\end{tabularx}
+
+For the separate readout check the input probe is $\ket0$ and the test is $\ket1\bra1$, giving $f=1-c_f^2$ in (2). These finite probes test the algebraic identities. They do not simulate a thermal field at all energies.
+
+\pg{21}{Would modular sufficiency force this test?}{A STRONGER REQUIREMENT}
+The distinction between a common relative motion and a lossless reduction matters here. Suppose an inclusion $\cO\subset M$ has a conditional expectation $E:M\to\cO$ preserving both regional states. Then every $Y\in M$ satisfies
+\[
+       \omega_j(Y)=\omega_j|_\cO(EY),\qquad j=0,a .
+\]
+If their restrictions to $\cO$ coincide, the two states agree on \emph{all} of $M$. The same conclusion holds for any single channel recovering both states from identical reduced inputs.
+
+\subh{Apply this to the proposed coherent intersection}
+For the first region on p.~10 the states differ whenever $\ell\ne0$. The mean of $M_0$ changes from zero to $\ell/2$, even after forgetting the digit. On the untimed intersection the states coincide for every exchange. Thus such a lossless reduction is impossible even in the aligned example where the relative motions agree exactly. It cannot explain why that intersection should be privileged.
+
+The loss can be quantified. In a retained fibre the middle density has four eigenvalues $1+\ell$ and four $1-\ell$ relative to the normalized trace. Its relative entropy against the trace is
+\[
+      \tfrac12\big[(1+\ell)\log(1+\ell)
+                   +(1-\ell)\log(1-\ell)\big].
+\]
+This is positive for $\ell\ne0$ independently of $b$, and falls to zero on every untimed intersection considered here. The corresponding full timing cost was computed in the \rout{27}.
+
+\subh{A reduction that does preserve the pair}
+In the two-level experiment with either real sign, averaging by conjugation with $I_T\otimes S$ fixes both densities. The average is a conditional expectation onto $M_2(T)\otimes\D$. It preserves the pair for every real mixture as well. The larger shared region retains all the timing information needed to distinguish the two states, and both original phase laws pass.
+
+\boxx{\tagline{Consequence}Lossless restriction and compatibility of the adjoint motions answer different questions. Strengthening the requirement to a common recovery channel either rules out the proposed untimed test or permits both phase laws in the timed example.}
+
+\pg{22}{What remains to be derived from arithmetic?}{CONCLUSION}
+\boxx{\tagline{Answer}Compatibility of relative modular flows alone does not select the marked phase in the current arithmetic model. It becomes decisive on a specific coherent intersection. The choice of which observables occur in that intersection carries physical information.}
+
+\subh{What was established}
+\textbf{1.\ Agreement for every region in a cover.} The complete arithmetic cells on p.~6 allow all interval overlaps and all replica counts for both phase laws. A stronger negative example on p.~14 gives identical restricted pairs on every subalgebra of a large fixed observable algebra, despite different pulsed signals.
+
+\textbf{2.\ A sufficient overlap.} The region retaining the exchange coherence of the timing register and an untimed region can agree on the sum of the two marked flips only for the aligned exchange. The explicit pair on p.~10 realizes that intersection. The timing state calibrates the discrepancy. No choice of a particular hidden digit value is needed.
+
+\textbf{3.\ Consistency of locally identified axes.} Three interchangeable comparisons would settle a law controlled at one end. Of the sixteen deterministic sign laws on two independent fair binary addresses, exactly $b(x,y)=1$ and $b(x,y)=xy$ satisfy every triangle. Their signed visibilities are one and zero. The second possibility is available even on a complete graph.
+
+\subh{A test for the arithmetic geometry}
+Start from inclusions specified before the interaction, using the same signals, supplies and spares on every replica. Compute the untimed intersection with the algebra retaining just the $1,2$ timing coherence. Does it contain an operator connecting the equal and unequal occupation sectors with the relative coefficients of the marked $B$? Is the timing restriction itself determined by those inclusions?
+
+A positive derivation would justify using (8) or (10) without inserting the phase into the overlap by hand. A construction that provides only unordered position events cannot do so. The interaction scale, the physical cost of comparing modular times and the relation of these finite regions to an emergent spacetime net remain open.
+
+{\small\textbf{Sources and checks.} The linked predecessor studies use Adelic ATG revision \texttt{b9e8ed4}. The finite cocycle formula (4) is used in the convention of the \rout{27}. All selection and obstruction arguments are given here. The companion \texttt{check\_overlap.py} tests the finite identities, the flag projections on all $256$ matrix units and the binary laws in \texttt{triangles.csv}.}
 
 \end{document}
