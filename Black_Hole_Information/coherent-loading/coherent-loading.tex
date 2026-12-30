@@ -401,4 +401,73 @@ Every finite tensor product of such windows has nonzero moment at $z_0$. Tracial
 
 \boxx[alert]{\warn{Boundary}These reservoirs cannot drive the p.~12 clock exactly. The positive construction on p.~7 starts on a proper occupation cut inside a larger bank. The inverse has room to move outside that cut. The moment argument also leaves open an isolated half-turn.}
 
+\pg{14}{How the pulse changes the two-level state}{A CONVERGENT FREQUENCY EXPANSION}
+We now estimate $x$ for the original pulse. The local expansion will locate an exact alternative resonance. Pages 17--19 use a different argument to exclude doubling for \emph{all} strengths.
+
+For $q=a/b>1$ reduced, $w_q$ requires $u\le b/a$ and $b\mid y$. The one-arm trace is at most $1/(V_0a)$. The square move has bound $1/(V_0a^2)$, so $\lambda_q\le1/(V_0^3a^4)$. On the rational multiplicative group put $f(1)=g(1)=0$ and
+\[
+       f(r)=\lambda_{\max(r,1/r)}(\sqrt r+1/\sqrt r),
+       \qquad g(r)=f(r)\frac{|r-1|}{r+1}.
+\]
+For an arrow $J$ with $hJ=rJh$, conjugating by $h^{-1/2}$ on the left and $h^{1/2}$ on the right multiplies it by $r^{-1/2}$. The sum $T_0=\sum f$ is finite. Thus $C=h^{-1/2}Gh^{1/2}$ extends boundedly. Intertwining first on finite sums and then by norm convergence gives
+\[
+ h^{-1/2}h_s h^{-1/2}
+  =e^{\ii s C}e^{-\ii sC^*}
+  =\sum_{m\ge0}\frac{(\ii s)^m}{m!}M_m,\quad
+ M_0=I,\quad M_{m+1}=CM_m-M_m C^* .
+\]
+The identity can also be read as a form identity using
+$h^{-1/2}e^{\ii sG}=e^{\ii sC}h^{-1/2}$.
+
+\subh{A smaller error at the measured frequency}
+At frequency $r$ the norm of $M_1=C-C^*$ is at most $g(r)$. Each further step multiplies frequencies and adds the two absolute coefficient bounds. Inductively the norm at $r$ in $M_m$ is at most
+\[
+       (f^{*(m-1)}*g)(r)\le D_0 T_0^{m-1},
+       \qquad D_0=\sup g,\quad m\ge1 .
+\]
+Here $*$ is multiplicative convolution. At second order retain the smaller value $B_0=(f*g)(2)=(f*g)(1/2)$. This controls the actual off-diagonal term, since only the inverse marked frequency can return through $V_2$.
+
+\pg{15}{Bounding the arithmetic coefficients}{DIRECTED INTEGRATION ON THE ORIGINAL WINDOW}
+Set $v=1/u$. An arm required to admit the extra move $r=a/b$ has $v\ge\max(1,r)$ and finite index
+\[
+   \operatorname{lcm}\!\left(L_{\lfloor v\rfloor},
+      bL_{\lfloor v/r\rfloor}/\gcd(a,L_{\lfloor v/r\rfloor})\right).
+\]
+For several moves take the least common multiple. Integrate $dv/v$ for a state and $dv/v^2$ for trace on constant-index cells and divide by this index. The three arms use state, trace, state. To obtain the first source require the forward move and subtract the mass admitting both forward and backward moves.
+
+\subh{Reproducible enclosures}
+We use the \direc{5} with depth 56 for each transformed reciprocal. The omitted mass is bounded by $4/(56\,2^{56})$ from $L_n\ge 2^{n-1}$. For this inequality each $(n)\binom{n-1}k$ divides $L_n$ by factorial valuations, and their mean is $2^{n-1}$. Apply the tail at the smallest dilation including identity, pulling back the target window. The product Haar measure is invariant and the state integral gains at most a factor one. Logarithms are rounded outwards after reduction to $[1,2]$ and 26 terms of the inverse hyperbolic tangent series.
+
+For $N=36$ sum both directions through numerator $N$. The omitted $f$ mass is at most $3/(V_0^3N^2)$ by $\sum_{b<a}\sqrt{a/b}\le2a$. One omitted term is at most $u_*=(\sqrt{N+1}+1)/(V_0^3(N+1)^4)$. Add $2u_*T_0$ for the convolution tail. The resulting outward bounds are
+\[
+     T_0<0.056,\qquad D_0<0.0023,\qquad B_0<0.000016 .
+\]
+\subh{A lower bound without complex cancellation}
+For $\phi=\mathbb E_\mu e^{-\ii\eps\ell\log2}$ use the forward cells of width $1/4$ in $[2,14)^2\times[1,4)$. No predecessor is possible there. Bound $1+\cos(\ell\log2)$ below by $\max(0,2-(\log2\max|\ell|)^2/2)$ on each cell and by zero outside. Divide by the full first mass and subtract one. This gives $\Re\phi>0.9613$ and the trace calculation gives $0.00024882239357931<\lambda_2<0.00024882239357932$.
+
+\pg{16}{The small pulse is strictly tunable}{A TWO-SIDED BOUND AND A DERIVATIVE TEST}
+Write $A=a/p$, $D'=d/(2p)$ and $u_s=z/(\sqrt2 p s)$ for the entries from p.~3. These are the diagonal averages and the scaled off-diagonal average of p.~14 on the matched source. At $s=0$ the diagonal values are one. Only $J_2^*$ contributes to the linear term of $z$, so
+\[
+ u_0=\ii\lambda_2\phi/\sqrt2,\qquad
+  0.000169<|u_0|<0.000176 .
+\]
+No first-order term contributes to either diagonal. Put $r=|s|$, and use the rounded upper bounds $T_0,D_0,B_0$ on p.~15. Bounding the ratios of successive terms of the majorant series gives, for $0<r\le1$,
+\[
+\begin{aligned}
+ \max(|A-1|,|D'-1|)&\le d_0=\frac{r^2 D_0 T_0}{2(1-rT_0/3)},\\
+ |u_s-u_0|&\le e_0=\frac{r B_0}{2}
+                   +\frac{r^2 D_0 T_0^2}{6(1-rT_0/4)},\\
+ \max(|s\partial_s A|,|s\partial_s D'|)
+   &\le\frac{r^2D_0T_0}{1-rT_0/2},\\
+ |s\partial_s u_s|&\le\frac{rB_0}2+
+          \frac{r^2 D_0 T_0^2}{3(1-3rT_0/8)} .
+\end{aligned}
+\]
+Use $x/s^2=|u_s|^2/(AD')$. Its bounds are the squares of $(0.000169-e_0)/(1+d_0)$ and $(0.000176+e_0)/(1-d_0)$. Taking a logarithmic derivative and bounding the three terms yields
+\[
+ \boxed{\,2.54\,10^{-8}<x/s^2<3.44\,10^{-8},
+              \qquad |s\,\partial_s\log x-2|<0.14 .\,}
+\]
+\boxx{\tagline{Consequence}The coherence increases strictly with magnitude on each sign of the pulse in this interval. The two settings for a target need not be presumed equal in magnitude. On $|s|\le6$ the first two remainder estimates still give $x<2.663\,10^{-6}$.}
+
 \end{document}
