@@ -334,4 +334,101 @@ For the unconditioned timing algebra with reference weights multiply (8) by $1/2
 
 At $a=0$ all clocks agree without testing anything. Small $a$ makes the optimal modular observation time long. It has no calibrated duration in seconds.
 
+\pg{09}{Forget the digit before computing the flow}{A SECOND EXPERIMENT}
+An observer who never keeps the hidden coordinate can still compare the two motions. Within the timing block the reference is tracial. The other density becomes
+\[
+  h_m=I+\ell X_T\otimes T_m,\qquad
+  T_m=\ord+m\ket{10}\bra{01}+\bar m\ket{01}\bra{10}.                    \tag{9}
+\]
+Use $\Ad(h_m^{\ii t})$, since the observer has access only to this restricted pair. Even for signs this differs from averaging (7).
+
+\subh{Exact and approximate selection}
+For $a\ne0$, agreement on $B$ for all times is equivalent to $[h_m,I_T\otimes B]=0$ by functional calculus. The calculation with $u,w$ gives
+\[
+   \|[h_m,I_T\otimes B]\|_{2,8}=|\ell|\,|1-m|/\sqrt2.
+\]
+Thus $m=1$ and the original exchange was aligned almost surely. This works for complex phases as well as signs. For the initial speed $g=\|[\log h_m,I_T\otimes B]\|_{2,8}$ we obtain
+\[
+ \frac{|\ell|\,|1-m|}{\sqrt2(1+|\ell|)}
+     \le g\le \frac{|\ell|\,|1-m|}{\sqrt2(1-|\ell|)}.                   \tag{10}
+\]
+In an eigenbasis of $h_m$, every matrix entry of the density commutator is multiplied by a divided difference of $\log$ on $[1-|\ell|,1+|\ell|]$. The two endpoint derivatives give these bounds.
+
+\subh{The complete curve for real $m$}
+In each clock sector $X_T=\delta=\pm1$ the two vectors connected by $B$ have weights $1+\delta\ell$ and $1+\delta\ell m$. The squared discrepancy with normalized trace is
+\[
+     \eps_{\rm red}^2(t)=\sum_{\delta=\pm1}
+        \sin^2\!\left(\frac{t}{2}\log
+                   \frac{1+\delta\ell}{1+\delta\ell m}\right).          \tag{11}
+\]
+At $t_*$ both arguments have absolute value at most $\pi/2$. Each absolute value decreases strictly as $m$ rises to one. Thus a single observation still identifies the signed visibility for signs. Close to alignment the squared discrepancy now scales quadratically in $1-m$, where (8) scaled linearly.
+
+\pg{10}{A pair of regions with that exact overlap}{AN EXPLICIT CONSTRUCTION}
+Work first on $T,L,R$ in the middle block. Add a spare tracial two-level flag $F$ as on p.~2, with projections $F_0,F_1$. Put $S=S_1$. In $M_2\otimes M_4\otimes M_2$ use the reference trace and density $h_m\otimes I_F$. Take
+\[
+ \begin{aligned}
+ \cA &= M_2(T)\otimes M_4(LR)\otimes I_F,\\
+ \cB &= I_T\otimes\{Y\otimes F_0+SYS^*\otimes F_1:Y\in M_4\}.
+ \end{aligned}
+\]
+Both regions are factors. The second uses a controlled permutation, an operation on equal-weight labels. Equality of the two flag blocks is precisely the intersection condition. Hence
+\[
+      \cO= I_T\otimes\D\otimes I_F,\qquad
+      \D=\{S\}'\cap M_4\simeq M_3\oplus\C .
+\]
+The summands are the symmetric and antisymmetric subspaces. In particular $B\in\D$.
+
+\subh{Even the trace projections commute}
+The projection onto $\cA$ averages the flag. For $\cB$ average $T$, take the two diagonal flag blocks $Y_0,Y_1$, form $(Y_0+SY_1S^*)/2$ and embed the result in $\cB$. In either order the composite averages $T,F$ then symmetrizes $Y\mapsto(Y+SYS^*)/2$. Thus the product of the two trace preserving conditional expectations is the trace projection onto $\cO$.
+
+\subh{The stronger modular test}
+Averaging $T$ makes both states on $\cB$ tracial. If (6) holds then p.~9 gives $m=1$ for $a\ne0$. Conversely $S$ commutes with every element of $\D$. At $m=1$ (7) fixes the entire intersection pointwise. The same proof works before forgetting the digit, fibre by fibre.
+
+\boxx{\tagline{All clock outcomes}Replace $M_2(T)$ in $\cA$ by the three summands on p.~7 and use $I_4$ in $\cB$. The same flag construction has the same shared label algebra. The two extra blocks contribute zero discrepancy, so this unital version selects the identical phase.}
+
+\pg{11}{How much of the overlap is necessary?}{SHARP BOUNDARIES}
+The choices below all use the same two states. Compare the middle region to a region without timing information. Its relative motion is trivial. Assume $a\ne0$ and first keep each hidden address.
+
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+\textbf{Shared label observables} & \textbf{Test by commutation with $S_b$}\\
+\midrule
+Unordered positions & The projections on $00$, $11$ and the span of $01,10$ commute for every $b$.\\[2pt]
+Ordered positions & $S_b Z_L S_b^*=Z_R$. No phase works.\\[2pt]
+The swap $S$ alone & Both real signs pass because $S$ and $S_{-1}$ commute.\\[2pt]
+The transition $B$ & It connects the equal and unequal sectors. Only $b=1$ passes.\\[2pt]
+All of $\D$ & It contains $B$. It is the largest label algebra fixed by the aligned middle motion.\\
+\bottomrule
+\end{tabularx}
+
+\subh{Allow arbitrary phases on all four paths}
+Replace $G_2$ by any unitary $U$ implementing the same exchange of ordered positions up to phases. The off-diagonal blocks of the restricted density are $\ell U$ and $\ell U^*$. Agreement on $\D$ forces
+\[
+                   U\in\D'=\operatorname{span}\{I,S\}.
+\]
+The vanishing diagonal element on $01$ then forces $U=e^{\ii\theta}S$. The overall link phase cancels from the second control and can be absorbed by a change of timing basis. This strengthens the criterion beyond (1) for an address retained in the comparison.
+
+\subh{Keep more timing information on the shared side}
+For either sign $S_b\in\D$. Thus the algebra $M_2(T)\otimes\D$ contains the entire middle density. Its regional motion agrees with the larger one for both signs, also for real mixtures. Sharing the same labels \emph{and} the clock can remove the constraint.
+
+\boxx[alert]{\warn{A different full-clock test}Comparing (4) itself to a region without timing on $B$ requires $[G_j,B]=0$ on every link. Already on the field vacuum $G_1=C$ and $C X_L C^*=X_LX_R$, while $C X_R C^*=X_R$. Even the aligned route fails this demand.}
+
+\pg{12}{Is the shared transition canonical?}{THE GEOMETRIC CHOICE}
+The arithmetic marks give explicit partial isometries. After choosing the supply and polar settings one can write $X_L$ and $X_R$ and form $B$ algebraically. If the two legs are identified by their marked matrix units, $S$ is the ordinary flip. Its fixed algebra gives a natural candidate for an unordered pair of records.
+
+But the signal combined with a supply and the spare neutral transition are distinct constructions. Replication of a preparation gives copies of the whole preparation. It need not give a region containing exactly the symmetric comparisons of those two internal labels while excluding the timing register. Even when two identical factors have an ordinary flip, the existence of that flip does not determine which subalgebras occur as spatial intersections.
+
+\subh{Change the identification without moving positions}
+For $|\zeta|=1$ conjugate by $D_\zeta=\diag(1,\zeta)_L$. This preserves the label trace, both neutral clocks and all ordered positions. It sends
+\[
+    S\mapsto S_\zeta,\qquad B\mapsto B_\zeta
+       =\tfrac12(\zeta V_L+\bar\zeta V_L^*+X_R),\qquad
+    \D\mapsto \D_\zeta=\{S_\zeta\}'\cap M_4 .
+\]
+Use $S_\zeta$ in the flag construction. The same trace identities hold, and (8) now has $1-\Rea(b\bar\zeta)$ in each fibre. This cover selects $b=\zeta$. One may even choose $\zeta=\chi$ on a retained arithmetic coordinate. Demanding the test for two distinct exact identifications at once excludes every exchange in (1).
+
+\boxx{\tagline{What is missing}Changing the identification does change marked coherent data. We do not claim it is a symmetry fixing every rational arrow. The obstruction with \emph{fixed} marks is already the complete-cell construction on p.~6. It never changes the identification of any shared observable.}
+
+The distinction parallels the treatment of replicated modular inclusions in \Fnd{replicas}{34} and of compatible preparations in \Fnd{compatibility}{44}. A trace projection can exist and commute with another projection even when the two perturbed regional motions disagree. In particular the trace projection onto $\D$ that drops $T$ does not preserve the full density (9) for $\ell\ne0$.
+
 \end{document}
