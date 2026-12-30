@@ -315,6 +315,83 @@ def parity_test():
         assert round(np.linalg.det(test)) % 2 == 1
 
 
+def rotated_transfer():
+    # T has four different balancing words. Keep every input including failures.
+    # The extra operator on the matter site has blocks z*S-I and -z*S-I.
+    rows = []
+    for n in [0, 1, 2, 4, 10, 100, 10000, None]:
+        t = F(n, n+1) if n is not None else F(1)
+        z, f = 2*t/(1+t*t), (1-t*t)/(1+t*t)
+        signed = coeffs(B, A)
+        for j in (1, 2):
+            v, w = codes["T"][j], codes["T"][3-j]
+            signed[unit(w, v)+("S",)] = f
+            signed[unit(v, v)+("S",)] = z if j == 1 else -z
+        r = cut_rank(signed, (0, 1))
+        assert r == (7 if f == 0 else 9)
+        assert z*z+f*f == 1
+        rows.append([str(t), str(z), str(f), float(f*f), r, log2(r)])
+    save("rotation.csv", "tan_theta z f transition_probability base bits", rows)
+
+    L = I4.copy()
+    L[1:3, 1:3] = np.array([[1, 1], [-1, 1]])/sqrt(2)
+    rotate = kron(L, Id)
+    clock = np.diag([.18, .27, .27, .28])
+    rng = np.random.default_rng(81)
+    chi = rng.standard_normal(36)+1j*rng.standard_normal(36)
+    state = kron(clock, np.outer(chi, chi.conj())/np.vdot(chi, chi))
+    data = []
+    for sign in (1, -1):
+        h, mirror = clock_path(sign)
+        h = h+np.eye(144)
+        other = rotate @ h @ rotate.T
+        ordered = kron(I4, X, I, I3, I3)
+        S4 = kron(S, I3, I3)
+        check("isospectral paths", np.linalg.eigvalsh(h), np.linalg.eigvalsh(other))
+        check("rotated middle generator link", other[36:72, 72:108], 0)
+        check("rotated middle generator diagonal", other[36:72, 36:72], Id+2*S4)
+        for a in (.25, -.4):
+            k = expm(-a*other).reshape(4, 36, 4, 36)
+            untimed = np.trace(k, axis1=0, axis2=2)
+            check("rotated untimed ratio", untimed, np.eye(36)*np.trace(untimed)/36)
+            mask = I4.copy()
+            mask[1, 2] = mask[2, 1] = 1
+            d = (k*mask[:, None, :, None]).reshape(144, 144)
+            for y in np.eye(16).reshape(16, 4, 4):
+                test = kron(I4, (y+S@y@S)/2, I3, I3)
+                check("rotated agreement", d @ test-test @ d, 0)
+            assert np.linalg.norm(d @ ordered-ordered @ d) > .1
+        for tick in range(9):
+            time = tick*np.pi/16
+            U, R = (expm(-1j*time*K) for K in (h, other))
+            check("conjugated evolution", R, rotate @ U @ rotate.T)
+            outputs = [(g @ state @ g.T.conj()).reshape(4, 36, 4, 36) for g in (U, R)]
+            partials = [np.trace(y, axis1=0, axis2=2) for y in outputs]
+            check("matter state", *partials)
+            for i in (0, 3):
+                check("endpoint blocks", outputs[0][i, :, i, :], outputs[1][i, :, i, :])
+            def probability(g, i, j):
+                b = g[36*i:36*i+36, 36*j:36*j+36]
+                return float(np.linalg.norm(b, "fro")**2/36)
+            s, c = np.sin(time), np.cos(time)
+            for g in (U, R):
+                check("endpoint transfer", probability(g, 3, 0), s**6)
+            check("middle transition", probability(U, 2, 1), s**2*(2*c*c-s*s)**2)
+            check("rotated middle transition", probability(R, 2, 1), 0)
+            for i in (1, 2):
+                check("rotated endpoint to middle", probability(R, i, 0), 1.5*s*s*c*c)
+            if tick == 8:
+                check("rotated mirror diagonal 1", R[36:72, 36:72], S4)
+                check("rotated mirror diagonal 2", R[72:108, 72:108], -S4)
+                for i in range(4):
+                    check("all final position blocks", outputs[0][i, :, i, :], outputs[1][i, :, i, :])
+            if sign == 1:
+                data.append([tick, probability(U, 3, 0), probability(U, 2, 1),
+                             probability(R, 2, 1), probability(R, 1, 0),
+                             np.max(abs(partials[0]-partials[1]))])
+    save("paths.csv", "time_pi_over_16 p30 p21_original p21_rotated p10_rotated matter_max_error", data)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--plot", action="store_true", help="also redraw cuts.pdf")
@@ -324,6 +401,7 @@ def main():
     print("Normalized availability signs", sign_tests())
     modular_tests()
     physical_signs()
+    rotated_transfer()
     parity_test()
     if args.plot:
         from figures import draw
