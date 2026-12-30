@@ -399,4 +399,132 @@ The bounded perturbation series is analytic in $\kappa$ at every finite time. Th
 \]
 The placement determines $B$. The original arithmetic weights alone give no numerical lower bound for this receiver at unit strength.}
 
+\pg{14}{How strongly does the source couple?}{ENCLOSURES FROM THE ORIGINAL MEASURES}
+Let $\mu_r=\psi(w_r^*w_r)$. The inverse source has arithmetic weight $\mu_r/r$ for $r>1$. The two orientations on a triple therefore have combined weight
+\[
+       I_r=\mu_r h_r\mu_{r^2}\,(1+r)/r^2 .
+\]
+Distinct arrow labels are orthogonal in the identity-coefficient state. The phases in $G$ cancel in the return terms. Hence
+\[
+ \sigma^2=\sum_{r>1}\lambda_r^2 I_r,\qquad
+ \|G\|\le2\sum_{r>1}\lambda_r < 0.022374 .
+\]
+For reduced $r=a/b>1$ the source needs $x\le b/a$ and $b\mid y$. Thus $h_r\le 1/(Va)$, $\lambda_r\le1/(V^3a^4)$ and $I_r\le2/(Va)$. After numerator cutoff $N$, the variance and norm tails are bounded by $2/(7V^7N^7)$ and $1/(V^3N^2)$ respectively.
+
+\boxx{\tagline{Computed variance}Integrating the shell and divisibility constraints with directed bounds through $N=64$ gives
+\[
+    5.106237007346\,10^{-7}\ \le\ \sigma^2\
+            \le 5.106259572201\,10^{-7}.
+\]
+The norm sum uses $N=256$. The calculation includes all rational labels in the tail estimates.}
+
+\subh{A separate check on the speed-one weight}
+Bound the probability of any incident edge by the sum through $N=64$, less than $0.030063$, plus a tail. Exclude $x_1$ or $x_3$ below $1/K$ with $K=10$, at cost at most $8/(K2^K Z)$. Then $b\ge a/K$ for either orientation. On a restricted state arm divisibility by $n$ costs at most $\log(K)/(Zn)$. Sum the terms $1/(a^3 b)$ and $1/(a^2b^2)$ from the two orientations with common factor $\log^2 K/(VZ^2)$. Integral comparison bounds the sum without that factor by
+\[
+       \frac{\log K+K+(K+K^2)/N}{2N^2}.
+\]
+The total omitted incidence is below $0.016864$. All isolated sites carry speed one in the homogeneous choice. Other sites can add further mass there.
+
+\pg{15}{The launch has bounded energy}{NO GROWTH WITH THE FLIGHT DISTANCE}
+Take the Hamiltonian of p.~9. Since $\GL$ is bounded, $\Omega$ belongs to the domain of $H$ and $U(t)$ preserves that domain. The expectation of $H$ is initially zero by the arithmetic identity coefficient. Conservation of the full energy gives
+\[
+    c_-\langle P\rangle_t\le\langle H_0\rangle_t
+       =-\kappa\langle\Psi_t,\GL\Psi_t\rangle\le|\kappa|M .
+\]
+There is no energy accumulation proportional to flight time. A scalar shift making $H$ positive changes none of the predictions. This bound concerns the state prepared in the chosen representation. It does not assign a cost to manufacturing the contact.
+
+\subh{A sharper estimate for a short initialization}
+Comparison with a start $d$ earlier gives
+\[
+ \|\Psi_d-\Omega\|\le d\|H\Omega\|=d|\kappa|\sigma.
+\]
+Expand the contact expectation about $\Omega$. The two linear terms cost at most $2\sigma\|\Psi_d-\Omega\|$, and the quadratic term costs at most $M\|\Psi_d-\Omega\|^2$. Thus
+\[
+ \boxed{\displaystyle
+ \langle P\rangle_d\le E_d=
+ \frac1{c_-}\min\{|\kappa|M,\ (2\kappa^2d+|\kappa|^3 M d^2)\sigma^2\}.}
+\]
+The same norm estimate bounds the trace distance of the two pure global states. Equal subsequent evolution preserves that distance. In particular every fixed receiver contrast is at most $\min(1,d|\kappa|\sigma)$.
+
+\boxx{\tagline{Why the background matters}If the starting state were invariant for the full Hamiltonian, these two trials would be identical. The free vacuum supplies a specific nonequilibrium preparation for the permanently coupled source. It has zero initial translation energy. Conservation permits outgoing energy because the interaction expectation changes in the opposite direction.}
+
+For unit coupling, $d=2$ and $H_0=P$ the upper bound on $\langle P\rangle_d$ is $2.089\,10^{-6}$ in the selected translation units. The following pages turn this into a modular information bound.
+
+\pg{16}{The modular cost on the receiving side}{AN ENTROPY IDENTITY FOR A LOCAL UNITARY}
+Put $D=L+c_+d$, so $\Psi=\Psi_d=W_d\Omega$ with $W_d$ in the algebras of both $R=(0,\infty)$ and $B=(-\infty,D)$. Write $S_R,S_B$ for Araki relative entropies of the state of $\Psi$ against the vacuum in these two half-lines. For the selected vacuum current net,
+\[
+                    \boxed{S_R+S_B=2\pi D\,\langle\Psi,P\Psi\rangle.}
+\]
+In particular $S_R\le 2\pi D E_d$. These are relative entropies on the ambient field, distinct from the arithmetic entropy of selecting an address.
+
+\subh{Proof with unbounded modular logarithms}
+Write $K_j=-\log\Delta_j$ for the vacuum modular generators. On either half-line the relative Tomita map sends $XW_d\Omega$ to $X^*\Omega$ and is $W_d$ times the vacuum Tomita map. Thus $S_j$ is the expectation of $K_j$ in $\Psi$. Its negative spectral tail is integrable since $\|\Delta_j^{1/2}\Psi\|^2=1$.
+
+The half-line dilation formula and duality give, with $V_s$ the dilation of positions by $e^s$,
+\[
+ e^{\ii u K_R}=V_{2\pi u},\qquad
+ e^{-\ii u K_B}=T(D)V_{2\pi u}T(-D)
+            =T(D(1-e^{2\pi u}))V_{2\pi u}.
+\]
+The expectation of their difference divided by $\ii u$ tends to $2\pi D\langle P\rangle_\Psi$. Move the translation difference onto the bra and use $\Psi\in\operatorname{Dom}P$, which follows from $H_0\ge c_- P$ and strong commutation.
+
+For clarity, average the imaginary part of the difference at $u=ts$ against $e^{-s}\dd s/t$ on $s>0$. For small $t>0$ the bound by a constant times $s e^{-s/2}\|P\Psi\|$ justifies the same limit. Spectrally the average sums the expectations of $k/(1+t^2k^2)$ for both generators. Monotone convergence on positive tails and domination on negative tails prove finiteness and the displayed identity without assuming differentiability under dilations.
+
+\pg{17}{Arrival versus a reliable initialization flag}{FALSE POSITIVES, INDEPENDENT READS AND TIMING INFORMATION}
+Every receiver on p.~12 lies in the right half-line at age $d$. Let $p$ be its probability for an early start and $f$ for the late trial. With all records counted, data processing gives
+\[
+ d_{\rm bin}(p\Vert f)\le S_R\le 2\pi D E_d,\qquad
+ p\log(1/f)\le 2\pi D E_d+h_2(p).
+\]
+Here binary entropy and divergence use natural logarithms. At bounded cost, $f$ cannot go to zero while $p$ stays bounded below. Vacuum faithfulness alone already rules out $f=0$ for a nonzero local effect.
+
+\subh{One budget across all velocity receivers}
+Take any finite set of distinct occupied speeds and one such measurement per speed. Their algebras commute and their vacuum law is a product. Relative entropy of the joint outcomes against that product is at least the sum of the marginal divergences, even when early outcomes are correlated. Classical Pinsker bounds and p.~16 give
+\[
+                 \sum_v (p_v-f_v)^2\le\pi D E_d.
+\]
+Pass through finite subsets for countably many tests. Nonzero contrast on every occupied speed is consistent with arbitrarily weak signals near a spectral endpoint.
+
+\subh{An unknown start among many alternatives}
+Suppose $n$ equiprobable candidate records have cost at most $S$ each relative to a common background on the whole receiving algebra. Any single decision has success at most $(S+\log2)/\log n$ for $n>1$. Indeed its mutual information is bounded by the average relative entropy to that background, and Fano's inequality gives the result. Distinguishing a fixed pair of starts is a much weaker task than reading arbitrarily many time bins.
+
+\boxx[alert]{\warn{Scope}The many-bin statement requires the same bound on the full observation region for every alternative. The two-age estimate on p.~16 depends on $d$. It cannot silently be used as a constant for an observation window that grows with the number of candidate ages.}
+
+\pg{18}{How much could one trial tell us?}{A NUMERICAL LIMIT USING THE COMPLETE ARITHMETIC EXCHANGE}
+Use length $L=1$, strength $|\kappa|=1$ and delay $d=2$ in the chosen translation units. These are test settings. The arithmetic calibration of a different modular quarter-turn does not fix them.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Upper bound & Common translation & Multiple speeds\\
+\midrule
+Translation energy at $d$ & $2.089\,10^{-6}$ & $2.137\,10^{-6}$\\
+Right entropy in nats & $3.937\,10^{-5}$ & $4.087\,10^{-5}$\\
+Probability difference & $0.001430$ & $0.001430$\\
+Equal-prior success & $0.500715$ & $0.500715$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two rows use the stronger global distance estimate on p.~15. These numbers are ceilings. No value in the table is a measured arrival probability or a positive lower estimate on detector sensitivity.
+
+\subh{Even a collective decision has a cost}
+For pure states the optimal probability difference is $\sqrt{1-|\langle\Omega,\Psi_d\rangle|^2}$. Write $z=d^2\kappa^2\sigma^2<1$ here. The squared overlap is at least $1-z$. With $n$ independently initialized trials the overlap multiplies, so an equal-prior decision with success $\gamma>1/2$ requires
+\[
+           n\ge
+         \frac{\log[1-(2\gamma-1)^2]}{\log(1-z)} .
+\]
+The following integers round the necessary bounds up using the directed variance estimate on p.~14.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Target success & $60\%$ & $75\%$ & $90\%$ & $99\%$\\
+\midrule
+Trials at least & 19,987 & 140,848 & 500,196 & 1,580,866\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxx{\tagline{Interpretation}The lower bounds on trials permit an arbitrary joint measurement, even outside the downstream laboratory. A receiver using a single arithmetic effect may need many more trials. The calculation concerns fresh independent runs, not repeated access to the same excitation.}
+
 \end{document}
