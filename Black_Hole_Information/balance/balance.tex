@@ -194,4 +194,77 @@ Testing the marked phase without correction gives error $|1-m|/2$. Thus a fixed 
 
 \boxx{\tagline{Assumption}The environment starts in the same state for the two alternatives. We examine separately on pp.~15--18 what happens when the original pulsed addresses already differ.}
 
+\pg{07}{One time-independent path for each rule}{AUTONOMOUS MATTER INTERACTION}
+Use the prior two logical labels $L,R$, two independent probes, and a common position sign $\chi=\pm1$. Their logical reference is tracial. For a finite example, each probe has a fixed vacuum and two further positions exchanged by a reflection $\mathcal V_j$. Use the tracial equilibrium on those three levels. Prepare the probe in the first of the two exchanged positions and read the second. This preparation is an explicit resource common to both tests.
+
+Let $C_L$ flip $R$ controlled by the upper level of $L$, let $S$ swap $L,R$, and let $W_j$ apply $\mathcal V_j$ when $\chi X_L$ is negative. Following the \rout{23}, put
+\[
+ G_1=W_1 C_L,\quad G_2=S,\quad G_3=C_L^*S^*W_2,\qquad
+ U_j=G_j\cdots G_1,\quad U_0=I .
+\]
+For either four-word selection let $\Pi=\sum_j\proj{c_j}$. With identity factors suppressed define
+\[
+ H=\Pi+\sum_{j=1}^3\sqrt{j(4-j)}
+       \left(\ket{c_j}\bra{c_{j-1}}\otimes G_j+\text{adjoint}\right).  \tag{6}
+\]
+On the complement it vanishes. Each link preserves both reference clocks. Here and below, a generator commuting with the reference is also available as a relative modular generator up to sign and scale by choosing a density ratio proportional to $e^{-aH}$, $a\ne0$. This furnishes a state pair. The data have not selected that pair or a laboratory rate.
+
+\subh{Exact propagation}
+Write $h_4$ for the bare four-site path with zero diagonal and weights $\sqrt3,2,\sqrt3$, and $k(t)=e^{-\ii t h_4}$. Conjugation by the block diagonal of the $U_j$ gives
+\[
+     (e^{-\ii tH})_{ij}= e^{-\ii t} k_{ij}(t)U_iU_j^*
+                      \quad\text{on the four words}.                \tag{7}
+\]
+The matrix $h_4$ is the sum of three Pauli flips restricted to symmetric tensors in the occupation basis. Its eigenvalues are $-3,-1,1,3$. At $t_*=\pi/2$ each flip contributes $-\ii X$. The added $\Pi$ cancels the resulting phase $\ii$ exactly. The transfer reverses the order of the four words, applies the endpoint circuit or its inverse on the endpoints and applies $S$ on both middle words.
+
+\pg{08}{A record during the trip and a signal at the end}{WHAT THE TWO PATHS ACTUALLY DO}
+Start from the common endpoint $00\,11$, with identical matter inputs. By (7) the probabilities of positions $j$ are $\binom3j\sin^{2j}t\cos^{2(3-j)}t$. At $t=\pi/4$ each middle alternative has probability $3/8$. Conditional on their union the alternatives have equal priors. The balancing pair gives $D_B=0$ for $C$ and $D_B=1$ for $T$. All conditional matter states at each fixed position agree across paths, since $U_j$ is the same. At $t_*$ the output is the common endpoint $11\,00$. There is no persistent middle record in $B$ on this uninterrupted endpoint transfer.
+
+\subh{Now use the actual pulsed products}
+Write the unnormalized working and reflected matrices from the \tim{8} as
+\[
+           R_s=\begin{pmatrix}a&z\\ \bar z&d\end{pmatrix},
+           \qquad L_s=\diag(u,v).
+\]
+Selecting four words in $R_s^{\otimes 2}\otimes L_s^{\otimes 2}$ gives diagonal masses $(a^2v^2,ad\,uv,ad\,uv,d^2u^2)$. For $C$ add the off-diagonal entry $uv|z|^2$ and its adjoint between the middle words. For $T$ these entries vanish. Both activations are $M_s=(av+du)^2$.
+
+Use $R$ tracial, $\langle X_L\rangle=x$ independently of the sign, and the probes on p.~7. On the endpoint trip the two turns are controlled by $\chi X_L,\chi X_R$ after encoding. Their joint negative probability is $(1+x)/4$ since conjugation by $C_L$ takes $X_L X_R$ to $X_L$ and the two single means vanish. The two controlled turns commute in that frame and are involutions. The reverse circuit is identical. The unconditioned probability of both reads is
+\[
+              (a^2v^2+d^2u^2)\sin^6t\,\frac{1+x}{4}.                 \tag{8}
+\]
+Each output from a middle input leaves at least one probe idle, including both sides of the middle cross term for each final position. Inactive words stay idle. Thus (8) is identical at every time. At $t_*$ even all active diagonal clock blocks with the entire matter output coincide after restriction to working positions. These statements concern the measured outputs. The full records need not agree.
+
+\pg{09}{Can locality force the common word?}{A DIRECT LINK VERSUS SEVERAL LOCAL STEPS}
+In (6) the central working transition changes both $W_1$ and $W_2$. For $C$ the balancing position is fixed. For $T$ this link changes both balancing positions as well. In either path the other two links change two clock positions each.
+
+\subh{A sufficient restriction on instantaneous motion}
+Suppose each summand of a generator changes at most two clock records in the marked binary basis. Permit arbitrary dependence on unchanged positions and any matter operation. Then
+\[
+        \bra{10,\bp}H\ket{01,\ap}=0 .
+\]
+Each summand must leave at least one of the four changed letters fixed. Thus an exact path on the four product words with a nonzero direct middle coupling requires shared compensation in this class. More generally, if $H=H_{\rm allowed}+E$ under this rule, the norm of the tagged central block is at most $\|E\|$. The path (6) needs at least $2$ in the chosen units. This tests the derivative at time zero.
+
+\subh{Even two-record gates can write the record}
+On the balancing pair put $K=\ket{\ap}\bra{\bp}+\ket{\bp}\bra{\ap}$, extended by zero. Write $Z=I-2P_{W_1}Q_{B_1}$ for a controlled sign on two records. Then $ZKZ=(I-2P_{W_1})K$, so
+\[
+      e^{-\ii\pi K/4}\,Z\,e^{\ii\pi K/4}\,Z
+                   =e^{-\ii(\pi/2)P_{W_1}K}.                         \tag{9}
+\]
+All four steps preserve the reference. The first middle word of $C$ goes to $-\ii\ket{01,\bp}$, while the second stays put. The phase is known and has no effect on distinguishability. Each step uses just two records and the product has an exact inverse. This is a controlled sequence. It does not assert that a two-body autonomous generator implements the specific path (6).
+
+\boxx[alert]{\warn{Interpretation}An instantaneous limit on how many positions a term changes, together with the exact four-word path, would select the common middle word. A finite interaction supported in one laboratory or a sequence of local gates permits a record. Neither modular conservation nor the comparison principle here has supplied that instantaneous limit.}
+
+\pg{10}{What arithmetic cost is being compared?}{A COMPLETE FINITE TRANSFER WITH SPECIFIED SITES}
+Use five unit-price sites. Each clock triple contributes its finite algebra $M_2\oplus\C$, including the inactive remainder. Put all logical labels, signs and probes at a fifth site. The amplitude tensor of an operator keeps its input and output indices together at each site. It includes every unused word. The matched continuous addresses carry the identity in these coordinates.
+
+We use the dyadic modular comparison and common equality tensor of \Fnd{comparison}{8}, p.~2, with the cut argument of the \prev{Black_Hole_Information/resources/bhi-10.pdf}{resource study} as specified below. A shared binary label is charged one bit per equality wire. The rate is the infimum of bits per copy for the specified amplitude. At a bipartition of sites a flattening of rational rank $r$ costs at least $\log_2 r$. Indeed merging sites permits more local maps and the equality wire flattens to an ordinary identity matrix.
+
+\subh{How we give the upper bounds}
+A sum of $r$ rational product terms costs at most $\log_2 r$ at the rate level. For a fixed block one can clear denominators, using projective representatives, and use the local column maps on the shared labels. Rational scalar changes are immaterial in the rate comparison, as detailed on p.~12. Coefficients of a fixed block give linear height under repetition.
+
+\subh{The two writers themselves}
+On each triple use the independent matrices $I,P,Q,V,V^*$, with the reflected units on $B$. The remainder is what makes $I,P,Q$ independent. In (3), $R_B-I$ has four product terms, two opposite shifts and two negative projections. Each $D_i$ factors across the working sites. Hence $F_i$ is a sum of five products, including the global identity. Across $B_1$ versus the rest the five local factors are independent and so are their partners. Both writers therefore cost exactly $\log_2 5$ shared amplitude bits. Their operator heights in this basis of positions are zero as they are permutations.
+
+\boxx{\tagline{Accounting}The same writer price is a comparison of two specified gates. It does not imply that doing nothing costs $\log_2 5$. The next pages compute the whole autonomous transfer separately. Creating the marks, the initial probes, or the continuous global pulse is outside both finite tensor prices.}
+
 \end{document}
