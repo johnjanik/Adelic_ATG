@@ -1,0 +1,193 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={The arithmetic modular half-turn},
+pdfsubject={Four-position clocks, phase alignment and the obstruction from the full joint state},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MODULAR HALF-TURN\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}The arithmetic modular half-turn\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{3c49fbe}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/3c49fbed66855b6ea2074a0b4bed037f62bd27e7/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\color{ink}
+
+
+
+
+\pg{01}{The arithmetic modular half-turn}{DOES PREPARATION FIX THE AMPLITUDES AND THE HIT PHASES?}
+There is a way to obtain both from the original pulse. For each data word, keep the ready position and its three valid partner positions. On this four-position space the prepared state has one distinguished line and a threefold degenerate complement. Their modular phase difference first reaches $\pi$ at a time fixed by the observed coherence $x$.
+
+\boxx{\tagline{Conditional selection theorem}Use the relative modular motion of the pulsed pointer against its trace on these four positions. Require the responses from all eight possible starts to be columns of one reversible operation with the original signed shifts. The only nontrivial solution has return probability $q=1/4$. Each valid hit has amplitude $-1/2$ in the ready frame, independent of the data word.}
+
+The phase alignment follows from the opposite arrows of identical pulsed records. Unitarity of the eight columns fixes the time modulo the period. No optimization of entropy, denominator or octonion symmetry enters this argument.
+
+\subh{The choice of clock remains consequential}
+Keeping a pulsed state on both data and pointer produces a second test. In the full coherent corner the corresponding relative modular motion can never preserve every word and reach all three valid partners. On the largest algebra of the specified kind that permits such a readout, a word can still interfere with its complement. Coherence between different partner lists is excluded from that clock.
+
+\boxx[alert]{\warn{Answer on intrinsic necessity}The construction is available from the arithmetic data. The present comparison principles do not require using it. An invertible local change of the amplitude tensor relates the equal gate to a different rational gate even when rejected words are included. A neutral sign can separately reverse the hit phases on half the words.}
+
+\subh{Reading guide}
+Pages 2--6 derive the readout. Pages 7--11 locate its algebra. Pages 12--15 test two coherent inputs and the cost of actually reading the partner list. Pages 16--20 compare the arithmetic alternatives and state what remains open.
+
+
+\pg{02}{One data word and four pointer positions}{USE THE SAME ARITHMETIC MARK ON EACH RECORD}
+On matched levels let $P,Q$ denote the lower and upper projections with $P+Q=I$, and $V$ the marked partial isometry from $P$ to $Q$. The ordinary triple uses $J_2=w_2\otimes w_2\otimes w_{1/4}$, $P=J_2^*J_2(I-J_2J_2^*)$ and $V=J_2P$ (\sil{3}). Opposite arrows give
+\[
+ X_{ij}=V_i V_j^*+V_i^*V_j,\qquad D_{ij}=X_{ij}^2=Q_i P_j+P_i Q_j .
+\]
+They conserve the arithmetic reference energy. On one pulsed record write the two-level matrix with diagonals $\alpha,\delta$ and off-diagonal $z_0$. Set $x=|z_0|^2/(\alpha\delta)$ with $0<x<1$. On six data records condition on three upper levels. For upper sets $A,B$ and $d(A,B)=|A\setminus B|$ the normalized density is
+\[
+             \rho_{AB}=x^{d(A,B)}/20,\qquad
+             \widetilde\rho=Z_0\rho Z_0,\qquad Z_0=2Q_0-I .
+\]
+Each exchange replaces $\alpha\delta$ by $|z_0|^2$ (\gen{5}). The marked pivot is site 0. Its three opposite sites form $S_A$. The available pointer labels are $C_A=\{0\}\cup S_A$, with 0 the ready port. Write $D_j=D_{0j}$.
+
+\noindent\includegraphics[width=\linewidth]{masks.pdf}
+
+There are ten possible lists. Knowing $S_A$ and the pivot bit determines $A$. Consequently the only other word with the same list is $A^c$. The pointer labels are distinct from the data sites. In the figure R denotes the ready position.
+
+
+\pg{03}{A clock with a single nonzero gap}{CONDITION BEFORE TAKING A MODULAR LOGARITHM}
+Use independently pulsed spare records with the same mark and condition their levels on one upper position. For $m$ spares the diagonal entries before normalization are $\delta\alpha^{m-1}$. Every off-diagonal entry is $|z_0|^2\alpha^{m-2}$. The reference is tracial there. Thus
+\[
+ \tau_m=\frac{(1-x)I_m+xJ_m}{m},\qquad J_m=\one_m\one_m^* ,
+\]
+where $\one_m$ is the column of ones. Six positions suffice for a specified start. Eight will allow the signed shifts of the previous detector. Either way, on compression and normalization to $C_A$ the pointer state is $\tau_4$.
+
+\subh{The same matrix already appears within the data}
+The word $A$ and the three words obtained by swapping its pivot with one opposite site are pairwise one exchange apart. Their normalized compression of $\rho$ is again $\tau_4$. Different such subspaces overlap. The spare register allows the data word to remain in place during a controlled operation.
+
+\subh{The distinguished line}
+Let $s=\one_4/2$ and $P_s=\proj s$. The two eigenvalues are $(1+3x)/4$ on $s$ and $(1-x)/4$ on its orthogonal complement. For the reference density $I_4/4$ the relative modular unitary is
+\[
+ \begin{aligned}
+ u_t&=\tau_4^{\ii t}(I_4/4)^{-\ii t}
+      =(1-x)^{\ii t}\big[I+(e^{\ii\Omega t}-1)P_s\big],\\
+ \Omega&=\log\frac{1+3x}{1-x}.
+ \end{aligned}
+\]
+All lists have the same scalar factor. It may be dropped globally.
+
+\boxx{\tagline{Where the phase comes from}The product of an arrow amplitude and its complex conjugate gives the positive number $|z_0|^2$. This fixes the relative phases of the line $s$ in the original position coordinates. A word-dependent basis change on the spare would change this comparison.}
+
+
+\pg{04}{What a single start tells us}{THE FIRST NONTRIVIAL INVOLUTION OF THE MODULAR CIRCLE}
+Write $\theta=\Omega t$ and $\zeta=e^{\ii\theta}$. On the ready vector the unitary of p.~3 gives
+\[
+ \ket0\longmapsto a\ket0+b\sum_{j\in S_A}\ket j,\qquad
+ a=\frac{3+\zeta}{4},\quad b=\frac{\zeta-1}{4},\quad
+ q=|a|^2=\frac{5+3\cos\theta}{8}.
+\]
+In particular each hit has the same complex amplitude on every word admitting that hit. The normalized reference time and pulse coherence are common to all lists. With no time choice, $q$ ranges from $1/4$ to $1$.
+
+\subh{A distinguished time exists}
+In the circle modulo a common scalar there is exactly one nonidentity element of order two. At the first positive occurrence
+\[
+ t_*=\frac{\pi}{\Omega},\qquad H=I-2P_s,\qquad
+              H\ket0=\tfrac12\ket0-\tfrac12\sum_{j\in S_A}\ket j .
+\]
+The ready amplitude is positive. The negative sign is common to all hits. With the output retained the branch operators on the data are
+\[
+               M_0=\tfrac12 I,\qquad M_j=-\tfrac12D_j .
+\]
+Their squared effects sum to $I$ because $\sum D_j=3I$. Silence preserves the complete conditional state, even on inputs entangled with another system. The conditional product tests for immediate and delayed hits in the \gap{4} pass for identical fresh retries.
+
+\boxx[alert]{\warn{What the clock does not do}A state giving a modular flow does not specify an event at which to read it. At $\theta=\pi/2$ one obtains $q=5/8$, still with aligned phases. Also the state defining the clock and the initialized ready vector play different roles. Applying the flow to the defining density alone would leave it stationary.}
+
+Here $\Omega\sim4x$ and $t_*\sim\pi/(4x)$. With the original weak mark $x\sim2.9410\,10^{-8}s_{\rm pulse}^2$ numerically (\gen{6}), the first readout time diverges in the weak-pulse limit.
+
+
+\pg{05}{Can eight columns describe one gate?}{A TIME SELECTION FROM REVERSIBILITY}
+Use the real signed shifts of the \sil{5}. For three-bit labels $r$ write
+\[
+ L_j e_r=(-1)^{m_j\cdot r}e_{r\oplus j},\qquad
+                (m_1,\ldots,m_5)=(1,3,6,7,4).
+\]
+They are skew orthogonal and pairwise anticommute. For a fixed list $S$ let $K_S=\sum_{j\in S}L_j$. Then $K_S^2=-3I$. For start $r$, carry the ready and partner labels into the four orthogonal signed positions $e_r,L_j e_r$ with $j\in S$. This transports the modular column of p.~4 in the marked convention. The sign of a shift depends on its port and start, never on the orientation of the data.
+
+\boxx{\tagline{Theorem}If the responses at the same modular time from every starting position are columns of one unitary, then $\theta=0$ or $\pi$ modulo $2\pi$. The unique nontrivial readout is the equal-amplitude one.}
+
+Indeed the columns specify $U_S=aI+bK_S$ on the entire pointer. Thus
+\[
+ U_S^*U_S=I+2\ii\,\Im(\bar a b)K_S,\qquad
+ \bar a b=\frac{\cos\theta-1}{8}+\frac{\ii\sin\theta}{4}.
+\]
+The second term in the first equation vanishes exactly at the two stated phases. At $\pi$ the assembled unitary is $(I-K_S)/2$. Its cube is $-I$.
+
+\noindent\includegraphics[width=\linewidth]{assembly.pdf}
+
+The columns are assembled from different four-position restrictions. One individual reflection $H$ is an involution. The assembled gate has order six. It agrees with each local reflection on that restriction's designated starting vector.
+
+
+\pg{06}{How much of the sign choice is necessary?}{ROBUSTNESS AND THE LIMITS OF ASSEMBLY}
+For the marked shifts of p.~5 the unitarity defect in operator norm satisfies
+\[
+      \varepsilon^2=\|U_S^*U_S-I\|^2
+             =\tfrac34\sin^2\theta
+             =\tfrac{16}3(1-q)(q-\tfrac14).
+\]
+Thus if the total hit probability is at least $\delta>0$, then
+$0\le q-1/4\le 3\varepsilon^2/(16\delta)$. The inactivity bound is needed because the identity also passes.
+
+\subh{Even the real signs can be left free}
+Keep the binary destinations. Allow any signs on the oriented steps. Pick a three-element list $S$ and $j\in S$ such that the other two shifts do not sum to $j$ in binary, for example $S=\{1,2,4\}$ and $j=1$. The columns starting at $r$ and $r\oplus j$ meet only in those two positions. Their inner product is
+\[
+                  \bar a b\,s_{r\oplus j,j}+
+                  \bar b a\,s_{r,j},\qquad s_{r,j}=\pm1.
+\]
+For a nontrivial response $\Re(\bar a b)<0$, forcing opposite signs. The imaginary part then forces the half-turn. The marked shifts prove simultaneous attainability. With unrestricted complex phase corrections, one can rephase $b$ relative to $a$ to make $\bar a b$ real at any chosen time. That additional freedom removes the selection.
+
+\subh{Connection to the preceding symmetry test}
+The assembled half-turn has the same sign on every occurrence of a given hit at a fixed start. For a uniform input it transmits $\tfrac34\log_2(5/3)$ bits. Two coherent uses with the marked reflection give the order-three octonion automorphism of the \gap{13}. Tracing out one outcome gives the signed residual $-71x^3/4+O(x^4)$ of the \gap{16}.
+
+\boxx[alert]{\warn{Scope}The time test uses a common operation on all starts. If the start is known and the apparatus may change with it, individual four-position gates work at every time. Real position signs by themselves also allow orientation-dependent signs. The common pulsed comparison supplies alignment.}
+
+
+\end{document}
