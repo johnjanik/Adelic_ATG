@@ -6,6 +6,9 @@ from functools import lru_cache
 from math import sinh, expm1, gcd, lcm, log, pi, sqrt, exp, sin, cos
 
 import numpy as np
+from scipy.linalg import expm
+from scipy.special import i0e, i1e
+from scipy.integrate import quad
 
 
 # Integer volume and logarithm enclosures adapted from the continuous and calibrated-state studies.
@@ -235,6 +238,324 @@ def coefficients():
     return a[5]
 
 
+I=np.eye(2)
+X=I[::-1]
+Y=np.array([[0.,-1j],[1j,0.]])
+Z=np.diag([1.,-1.])
+P=(I+Z)/2
+Q1=I-P
+V=(X-1j*Y)/2
+gamma=(I-Z/3)/2
+CZ=np.diag([1.,1.,1.,-1.])
+swap=np.eye(4)[[0,2,1,3]]
+
+
+def kron(*args):
+    a=args[0]
+    for b in args[1:]:
+        a=np.kron(a,b)
+    return a
+
+
+def adj(A):
+    return A.conj().T
+
+
+def act(U,r):
+    return U@r@adj(U)
+
+
+def check(a,b,tol=4.e-12):
+    np.testing.assert_allclose(a,b,atol=tol,rtol=0.)
+
+
+def tr(a):
+    return np.trace(a).real
+
+
+def charge(n):
+    return np.diag([n-i.bit_count() for i in range(2**n)])
+
+
+def rotation(phi):
+    return np.asarray([[cos(phi),-sin(phi)],[sin(phi),cos(phi)]])
+
+
+def routing():
+    xs=kron(X,I)
+    zs=kron(Z,I)
+    xr=kron(I,X)
+    base=kron(gamma,I/2)
+    K=log(2)*kron(P,I)
+    route=kron(X,Y)
+    rng=np.random.default_rng(652)
+    def measure(U):
+        d=tr(zs@act(U,zs))/4
+        v=tr(xr@act(adj(U),xs))/4
+        w=tr(K@(act(U,base)-base))
+        check(w,log(2)*(1-d)/6)
+        assert v*v+d*d<=1+1.e-13
+        return v,w
+    for j in range(512):
+        a=rng.normal(size=(4,4))+1j*rng.normal(size=(4,4))
+        U=np.linalg.qr(a)[0]
+        measure(U)
+    check(measure(swap),[1,log(2)/6])
+    rows=[]
+    phi=.53
+    c=cos(phi)
+    turn=rotation(phi)
+    idle=kron(P,P)
+    gamma1=(I+.32*X+.24*Y-.23*Z)/2
+    C=kron(P,I)+kron(Q1,X)
+    read=kron(np.eye(4),X,X)
+    E=kron(K,np.eye(4))
+    for j in range(33):
+        theta=j*pi/64
+        L=CZ@expm(.5j*theta*route)
+        v,w=measure(L)
+        check(v,sin(theta))
+        check(w,(1-cos(theta))*log(2)/6)
+        steps=[0,1-c,1-c*cos(theta),1-c*c*cos(theta),
+               1-c*(c+(1-c)*v**2)]
+        rows.append([j,v,w,*(e*log(2)/6 for e in steps[1:])])
+        for h in (-1,1):
+            sel=(np.eye(4)-h*xs)/2
+            w1=np.eye(16)+kron(sel,turn-I,I)
+            w2=np.eye(16)+kron(sel,I,turn-I)
+            gates=[kron(C,np.eye(4)),w1,kron(L,np.eye(4)),w2,
+                   kron(C@adj(L),np.eye(4))]
+            ref=tr(K@base)
+            state=kron(base,idle)
+            probe=kron(gamma1,I/2,idle)
+            for gate,cost in zip(gates,steps):
+                state=act(gate,state)
+                probe=act(gate,probe)
+                check(tr(state@E)-ref,log(2)/6*cost)
+            check(tr(read@probe),sin(2*phi)**2*(1+.32*v)/4)
+    save('ledger','angle_pi_over_64 visibility baseline_cost first outward second returned',rows)
+    print('512 general unitaries, 33 sharp costs and 66 coherent two-pass circuits passed')
+
+
+def harmonics():
+    # S, A, B of respective gaps 1, 1, 2 in units of log 2.
+    K=kron(P,I,I)+kron(I,P,I)+2*kron(I,I,P)
+    A=kron(V,V,adj(V))
+    b=(I-.6*Z)/2
+    for theta in np.linspace(-pi,pi,11):
+        U=expm(theta*(A-adj(A)))
+        check(act(U,K),K)
+        check(act(U,kron(gamma,gamma,b)),kron(gamma,gamma,b))
+        read=kron(X,X,I)
+        for state,slope in [(kron(gamma,gamma,X/2),-sin(theta)/3),
+                            (kron(X/2,gamma,b),0),(kron(gamma,X/2,b),0)]:
+            check(tr(read@act(U,state)),slope)
+    # S, R, B with a tracial R.
+    ZZ=kron(P,I,I)+kron(I,I,P)
+    F=kron(I,(I+X)/2,I)+kron(I,(I-X)/2,Z)
+    swapSB=np.eye(8).reshape(2,2,2,8).swapaxes(0,2).reshape(8,8)
+    L=swapSB@F
+    check(act(L,ZZ),ZZ)
+    check(act(adj(L),kron(X,I,I)),kron(I,X,X))
+    print('Matched-gap supplier and 11 three-record resonant rotations passed')
+
+
+def collect():
+    # Tensor order S, R, spares. Test each exact operator identity before averaging.
+    op=[kron(X,Z),kron(Y,Z),kron(I,X),kron(Z,X)]
+    U=expm(.413j*(kron(X,Y,X)+kron(Y,Y,Y))/2)
+    for x,y,z in ((.21,-.12,-.4),(-.32,.21,.76),(.3,.7,.03)):
+        s=(I+x*X+y*Y+z*Z)/2
+        c,l=cos(.413),sin(.413)
+        mat=[[c,0,l*x,0],[0,c,l*y,0],[-c*l*x,-c*l*y,c*c,l*l*z],[0,0,0,1]]
+        for a,b in zip(op,mat):
+            raw=act(adj(U),kron(a,I)).reshape(4,2,4,2)
+            check(np.einsum('ajbk,kj->ab',raw,s),sum(t*q for t,q in zip(op,b)))
+    for n in range(1,6):
+        d=2**n
+        eye=np.eye(d)
+        H=np.zeros((4*d,4*d),complex)
+        weights=np.linspace(.68,.97,n)
+        rho=np.eye(1)
+        mat=np.eye(3)
+        t=.7
+        for j,w in enumerate(weights):
+            def at(a):
+                return kron(np.eye(2**j),a,np.eye(2**(n-j-1)))
+            Hj=w*(kron(X,Y,at(X))+kron(Y,Y,at(Y)))/(2*sqrt(n))
+            H+=Hj
+            c,l=cos(t*w/sqrt(n)),sin(t*w/sqrt(n))
+            x,y=.25,.07
+            rho=kron(rho,(I+x*X+y*Y-.1*Z)/2)
+            mat=mat@np.array([[c,0,-c*l*x],[0,c,-c*l*y],[l*x,l*y,c*c]])
+            if j==0:
+                seq=np.eye(4*d)
+            seq=expm(1j*t*Hj)@seq
+        full=act(adj(seq),kron(op[0],eye))
+        check(tr(kron(op[2]/4,rho)@full),mat[2,0])
+        phase=np.diag([(-1)**(r*(s+b.bit_count())+b.bit_count()*(b.bit_count()+1)//2)
+                       for s in (0,1) for r in (0,1) for b in range(d)])
+        check(phase@H,H@phase)
+        check(act(phase,kron(X,I,eye)),kron(X,Z,eye))
+        K=kron(P,I,eye)+kron(I,I,charge(n))
+        B=pi*(np.eye(4*d)-phase)/2+t*H
+        check(K@B,B@K)
+        check(expm(1j*B),phase@expm(1j*t*H))
+        target=pi/(2*t)*kron(X,Y,eye)/2
+        v=tr(kron(op[2]/4,rho)@act(expm(-1j*t*H),kron(op[0],eye)))
+        bound=2*t*t*tr(kron(I/2,I/2,rho)@(H-target)@(H-target))
+        assert 1-v<=bound+1.e-12
+    print('One-step channel, finite products and collective Hamiltonians through five spares passed')
+
+
+def paired_contact():
+    """Project a direction statistic onto exactly one modular frequency."""
+    for n in (2,4,6):
+        d=2**n
+        eye=np.eye(d)
+        def at(A,j):
+            return kron(np.eye(2**j),A,np.eye(2**(n-1-j)))
+        a=sum(at(X,j) for j in range(n//2))
+        b=sum(at(Y,j) for j in range(n//2,n))
+        check(a@b,b@a)
+        vals,vectors=np.linalg.eigh(a@a+b@b)
+        F0=(a-1j*b)@act(vectors,np.diag([x**(-.5) if x>1.e-9 else 0 for x in vals]))
+        ch=charge(n)
+        freq=np.diag(ch)[None,:]-np.diag(ch)[:,None]
+        F=sum(F0*np.exp(2j*pi*m*(freq-1)/(2*n+1)) for m in range(2*n+1))/(2*n+1)
+        check(F,F0*(freq==1))
+        F=F0*(freq==1)
+        # Work in the exact charge blocks. Degenerate singular vectors can otherwise
+        # mix charges, magnifying roundoff near the endpoint of arccos.
+        partial=[np.zeros_like(F) for _ in range(2)]
+        for j in range(n):
+            block=np.ix_(np.diag(ch)==j,np.diag(ch)==j+1)
+            a0,s,b0=np.linalg.svd(F[block],full_matrices=False)
+            assert s[0]<=1+1.e-12
+            mask=s>1.e-10
+            for mat,h in zip(partial,(-1,1)):
+                mat[block]=(a0[:,mask]*np.exp(h*1j*np.arccos(s[mask].clip(0,1))))@b0[mask,:]
+        check(sum(partial)/2,F)
+        for U in partial:
+            L=kron(V,adj(U))
+            check(L@adj(L)@L,L)
+            check(kron(P,eye)@L+kron(I,ch)@L,L@(kron(P,eye)+kron(I,ch)))
+            if n==2:
+                path(U)
+    print('Fourier projections at 2, 4 and 6 spares, polar settings and 12 path evolutions passed')
+
+
+def path(U):
+    # Order S, spares, R, probe 1, probe 2. Compute a full unitary evolution.
+    d=len(U)
+    A=kron(V,adj(U))
+    row=A@adj(A)
+    col=adj(A)@A
+    T=row+col
+    Id=np.eye(2*d)
+    C=kron(Id-row,I)+kron(row,X)
+    S=kron(Id-T,I)+kron(col,P)+kron(row,Q1)+kron(A,adj(V))+kron(adj(A),V)
+    check(S@S,np.eye(4*d))
+    C=kron(C,I,I)
+    S=kron(S,I,I)
+    K=kron(P,np.eye(d),I,I,I)+kron(I,charge(2),I,I,I)
+    r=(I+.7*X-.35*Z)/2
+    inp=kron((I+.38*X+.11*Y-.26*Z)/2,r,r)
+    state=kron(inp,I/2,P,P)
+    phi=.51
+    obs=kron(Id,I,X,X)
+    ident=np.eye(16*d)
+    expected=sin(2*phi)**2*tr(inp@(T+A+adj(A)))/4
+    hop=np.diag([sqrt(3),2,sqrt(3)],1)
+    for h in (-1,1):
+        neg=(T-h*(A+adj(A)))/2
+        w1=ident+kron(neg,I,rotation(phi)-I,I)
+        w2=ident+kron(neg,I,I,rotation(phi)-I)
+        gates=[w1@C,S,adj(C)@adj(S)@w2]
+        H=np.zeros((64*d,64*d),complex)
+        for j,G in enumerate(gates):
+            check(G@K,K@G)
+            check(G@adj(G),ident)
+            a=slice((j+1)*16*d,(j+2)*16*d)
+            b=slice(j*16*d,(j+1)*16*d)
+            H[a,b]=hop[j,j+1]*G
+        H+=adj(H).copy()
+        for t in (.38,1.23,pi/2):
+            out=act(expm(-1j*t*H),kron(np.eye(4)/4,state))
+            check(tr(kron(np.eye(4),obs)@out),expected*sin(t)**6/2,1.e-11)
+
+
+def seqval(alpha,t):
+    q=(t*alpha)**2-t**4/16
+    z=sqrt(abs(q))
+    g=(sin(z) if q>0 else sinh(z))/z if z else 1.
+    return exp(-.75*t*t)*t*alpha*g
+
+
+def both(alpha):
+    a=alpha/sqrt(2)
+    z=a*a/4
+    return sqrt(pi/8)*a*(i0e(z)+i1e(z))
+
+
+def scaling(beta,info,ratio):
+    coeff=info/(2*beta**2)
+    rows=[]
+    for j in range(201):
+        alpha=j/40
+        t=pi/(2*max(pi/2,alpha))
+        v=seqval(alpha,t)
+        check(v,expm(np.array([[-t*t/2,-t*alpha],[t*alpha,-t*t]]))[1,0])
+        r=both(alpha)
+        if j%10==0:
+            a=alpha/sqrt(2)
+            check(r,quad(lambda x:x*exp(-.5*(x-a)**2)*i1e(a*x),0,np.inf,
+                         epsrel=1.e-12,epsabs=1.e-12)[0])
+        W=coeff*alpha*alpha
+        bound=sqrt(-expm1(-2*ratio*W))
+        cl=max(0,1-t*t)  # Trivial absolute-value bound for alpha below pi/2
+        assert max(v,r,cl)<=bound+1.e-13
+        rows.append([alpha,t,v,cl,r,W,bound])
+    save('supply','alpha duration sequential collective_lower paired cost upper',rows)
+    print(f'Preparation coefficient {coeff:.10f}, necessary cost at 50% {-log(.75)/(2*ratio):.8g}')
+    for alpha in (1,2,4):
+        _,t,v,cl,r,W,_=rows[40*alpha]
+        print(f'alpha {alpha}, sequential {v:.8g}, collective lower {cl:.8g}, paired {r:.8g}, cost {W:.8g}')
+    print(f'alpha 1 requires Ns^2 = {1/beta**2:.10g}')
+    # The following uses the exact two-site pulse, to test the scaling independently.
+    lam2=sum(weight(2,1))/(4*D)
+    p=3*arithmetic()[1]
+    u,r,law=clock(2,48)
+    w=np.exp(u-log(1.5))
+    d2=p*(w*w*law).sum()
+    values=[]
+    for n in (10**4,10**5,10**6,10**7,10**8,10**9):
+        s=1/(beta*sqrt(n))
+        l=np.sin(w/sqrt(n*d2))
+        c=np.cos(w/sqrt(n*d2))
+        x=np.sin(2*lam2*s)*np.cos(r*log(2))/3
+        y=np.sin(2*lam2*s)*np.sin(r*log(2))/3
+        avg=lambda a:p*(a*law).sum()
+        T=np.array([[1+avg(c-1),0,-avg(c*l*x)],[0,1+avg(c-1),-avg(c*l*y)],
+                    [avg(l*x),avg(l*y),1-avg(l*l)]])
+        v=np.linalg.matrix_power(T,n)[2,0]
+        values.append([n,s,v,seqval(1,1),abs(v-seqval(1,1))])
+    assert values[-1][-1]<2.e-6
+    save('limit','N s isolated_pulse limiting_coefficient error',values)
+    print(f'Isolated pulse limit at t = alpha = 1 is {seqval(1,1):.10g}')
+
+
 if __name__=="__main__":
-    coefficients()
-    information()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plot',action='store_true')
+    args=parser.parse_args()
+    beta=coefficients()
+    curvature,ratio=information()
+    routing()
+    harmonics()
+    collect()
+    paired_contact()
+    scaling(beta,curvature,ratio)
+    if args.plot:
+        from figures import draw
+        draw()
