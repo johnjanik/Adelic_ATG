@@ -35,8 +35,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [Must arithmetic preparation preserve the timing sectors?](timing/timing.pdf) | The original clock can lose sector information without changing any prepared state. Four records protect it under lossless comparison if the balancing records conceal which bit moved. | [Guide](timing/README.md) |
 | [Must balancing records forget the timing alternative?](balance/balance.pdf) | Reversible dynamics permits a perfect record. A transfer price gap depends on the rejected inputs. A finite arithmetic filter bounds the distinction remaining in unused positions. | [Guide](balance/README.md) |
 | [Does modular consistency limit the price of a clock transfer?](rejection/rejection.pdf) | A local phase changes a rejected state at no extra price. Even with idle rejection, seven labels suffice to keep the timing record and matter signal. An endpoint test can certify when nine are necessary. | [Guide](rejection/README.md) |
+| [Can the arithmetic pulse reveal which way the clock moved?](direction/direction.pdf) | The pulse distinguishes the endpoints. Synchronized copies recover directional contrast. A delayed transfer selects two orthogonal directions that can differ from the marked positions. | [Guide](direction/README.md) · [Experiment](direction/direction.html) |
 
-**Next test** · Does arithmetic preparation retain [which endpoint was used and an intermediate position](rejection/rejection.pdf#page=22) at a common time, with a nonzero difference between the two trials? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
+**Next test** · Can an interaction derived from the original pulse and marked arrows generate the [delayed transfer](direction/direction.pdf#page=17) and identify its two initial directions with the individual middle positions? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
 
 ## Reconstruction and information
 

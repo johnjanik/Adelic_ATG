@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the twenty-seven gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/rejection/rejection.pdf) · [Reproduce the rejected sector and price calculations](Black_Hole_Information/rejection/README.md)
+[Read the twenty-eight gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/direction/direction.pdf) · [Interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the directional calculations](Black_Hole_Information/direction/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -51,6 +51,8 @@ The [timing sector study](Black_Hole_Information/timing/timing.pdf#page=3) gives
 The [balancing record study](Black_Hole_Information/balance/balance.pdf#page=4) shows how one reversible exchange can record the timing alternative without changing the measured field signal. Sharing a balancing word [costs less](Black_Hole_Information/balance/balance.pdf#page=11) in a specified four-word transfer with fixed rejected inputs. A common phase on one rejected word removes that price difference. [Unreported arithmetic positions](Black_Hole_Information/balance/balance.pdf#page=15) can also reveal the alternative when the balancing words agree.
 
 The [rejected sector study](Black_Hole_Information/rejection/rejection.pdf#page=11) finds a local phase that changes rejected coherences at no extra shared price. A [seven-label clock](Black_Hole_Information/rejection/rejection.pdf#page=6) fixes rejected inputs and keeps a perfect record of the middle alternative while reproducing the original matter measurements. A [comparison from opposite endpoints](Black_Hole_Information/rejection/rejection.pdf#page=22) detects the missing middle transition and can certify when nine labels are necessary.
+
+The [direction study](Black_Hole_Information/direction/direction.pdf#page=7) finds a small arithmetic imbalance between the starting endpoints. Two copies sharing modular time [recover the mean squared contrast](Black_Hole_Information/direction/direction.pdf#page=15) without logging a starting word. Delayed endpoint arrival [forces two orthogonal directions](Black_Hole_Information/direction/direction.pdf#page=17). They may be coherent combinations of the original positions, as the [interactive clock](Black_Hole_Information/direction/direction.html) illustrates.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
