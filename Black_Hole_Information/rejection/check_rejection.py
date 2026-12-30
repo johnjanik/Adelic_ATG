@@ -318,7 +318,9 @@ def parity_test():
     for signs in product((-1, 1), repeat=12):
         test = a.copy()
         test[:4, :4][~np.eye(4, dtype=bool)] = signs
-        assert round(np.linalg.det(test)) % 2 == 1
+        # This row operation gives four pivots in the top block and
+        # zeroes its last column over F_2. The last row ends in one.
+        assert np.array_equal((test[:4]-test[4]) % 2, np.eye(4, 5, dtype=int))
 
 
 def rotated_transfer():
@@ -355,7 +357,8 @@ def rotated_transfer():
     L = I4.copy()
     L[1:3, 1:3] = np.array([[1, 1], [-1, 1]])/sqrt(2)
     rotate = kron(L, Id)
-    clock = np.diag([.18, .27, .27, .28])
+    # Conditional weights when bv : du = 2 : 3 in the product pulse.
+    clock = np.diag([.16, .24, .24, .36])
     rng = np.random.default_rng(81)
     chi = rng.standard_normal(36)+1j*rng.standard_normal(36)
     state = kron(clock, np.outer(chi, chi.conj())/np.vdot(chi, chi))
@@ -417,6 +420,50 @@ def rotated_transfer():
     save("paths.csv", "time_pi_over_16 p30 p21_original p21_rotated p10_rotated matter_max_error", data)
 
 
+def endpoint_test():
+    # Start separately at the two endpoints, with tracial matter in each.
+    # Use the full endpoint gate to pair the nontracial inputs as well.
+    rows = []
+    tick = .5*np.arccos(1/sqrt(3))
+    Z = kron(np.diag([0, 1, 0, 0]), Id)
+    for sign in (-1, 1):
+        h, mirror = clock_path(sign)
+        D = mirror[108:, :36]
+        e = np.eye(36, dtype=complex)[:, 1]
+        pair = [e, D @ e]
+        for tangent in (0., .5, .9, 1., 2.):
+            f = (1-tangent**2)/(1+tangent**2)
+            L = I4.copy()
+            L[1:3, 1:3] = np.array([[1., tangent], [-tangent, 1.]])/sqrt(1+tangent**2)
+            R = kron(L, Id)
+            H = R @ (h+np.eye(144)) @ R.T
+            end = expm(-1j*np.pi/2*H)
+            step = expm(-1j*tick*H)
+            bound = np.linalg.norm(Z-end.conj().T @ Z @ end, 2)
+            check("endpoint contrast norm", bound, abs(f))
+            for i, j in ((1, 2), (2, 1)):
+                block = end[36*i:36*i+36, 36*j:36*j+36]
+                check("endpoint contrast directions", np.linalg.norm(block, 2), bound)
+            def prob(i, j, psi=None):
+                a = step[36*i:36*i+36, 36*j:36*j+36]
+                if psi is not None:
+                    return float(np.linalg.norm(a @ psi)**2)
+                return float(np.linalg.norm(a, "fro")**2/36)
+            pmid = prob(1, 0)+prob(2, 0)
+            delta = prob(1, 0)-prob(1, 3)
+            check("endpoint visit", pmid, .5)
+            check("endpoint contrast", delta, f/(2*sqrt(3)))
+            check("paired matter contrast", prob(1, 0, pair[0])-prob(1, 3, pair[1]), delta)
+            assert abs(delta) <= pmid*bound+1e-12
+            if sign == 1:
+                # The exact contrast vanishes at tangent one.
+                if f == 0:
+                    delta = 0.
+                rows.append([tangent, f, prob(1, 0), prob(1, 3), delta, pmid,
+                             (delta/pmid)**2, f*f])
+    save("endpoints.csv", "tan_theta f p10 p13 contrast middle_mass lower_probability actual", rows)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--plot", action="store_true", help="also redraw both figures")
@@ -428,6 +475,7 @@ def main():
     physical_signs()
     rotated_transfer()
     parity_test()
+    endpoint_test()
     if args.plot:
         from figures import draw
         draw()

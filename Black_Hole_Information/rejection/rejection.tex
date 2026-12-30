@@ -77,7 +77,7 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \subh{Even imposing both conditions leaves a choice}
 The previous calculation compared two ways of balancing the four clock positions. If the operation had to reverse their order and leave rejected inputs untouched, the cheaper one erased the distinction between the two middle alternatives on the balancing pair.
 
-Here a second interaction preserves the entire measured matter evolution of the more expensive clock, including its nonzero field signal. It has the same spectrum, fixes all rejected inputs and costs only $\log_2 7$ bits at transfer. The balancing pair still distinguishes the two alternatives perfectly.
+Here a second interaction preserves the entire measured matter evolution of the more expensive clock, including its nonzero field signal. It has the same spectrum, fixes all rejected inputs and costs only $\log_2 7$ bits at transfer. The balancing pair still distinguishes the two alternatives perfectly. The table counts information in that pair at the middle positions with equal priors.
 
 \begin{tabularx}{\linewidth}{@{}Xccc@{}}
 \toprule
@@ -91,7 +91,7 @@ Separate, rotated & $\log_2 7$ & no & one bit\\
 \end{tabularx}
 
 \subh{A decisive experiment}
-Prepare just the first middle position and test for the second at transfer. The two separate clocks give probabilities one and zero. The original pulse supplied them with equal populations in both middle positions, concealing this difference from the matter probes.
+Prepare just the first middle position and test for the second at transfer. The two separate clocks give probabilities one and zero. Equal populations conceal this difference from the original matter probes. Pages 22--23 give a second test requiring only endpoint inputs and one intermediate position read.
 
 \boxx[alert]{\warn{Scope}Prices are asymptotic shared amplitude bits for one specified finite transfer with five sites. A price for the continuously operating apparatus would require a different accounting. The results concern the arithmetic model and the regional test defined on p.~3.}
 
@@ -108,7 +108,7 @@ The \bal{3} supplies four independent triples with matched lower and upper level
 \end{array}
 \qquad \ket{c_j}=\ket{w_j}\ket{\beta_j}.
 \]
-Every selected word has two upper levels, hence the same reference weight and modular energy in the matched coordinates. Put $\Pi=\sum_j\proj{c_j}$, $R=I-\Pi$. The selected reference is tracial. On the rejected sector distinguish three requirements,
+Every selected word has two upper levels, hence the same reference weight and modular energy in the matched coordinates. Put $\Pi=\sum_j\proj{c_j}$, $R=I-\Pi$. The selected reference is tracial. Three requirements on the rejected sector are worth separating.
 \begin{enumerate}
 \item no mixing between success and rejection, $[U,\Pi]=0$,
 \item preservation of all rejected observables in a specified algebra,
@@ -472,5 +472,96 @@ Two superpositions &21&2&$[17,19]$\\
 \end{tabular}
 \end{center}
 This completes the strict-threshold theorem. The exact rate with two superpositions remains open here. All interpolating tensors serve solely as comparison maps. They need not be unitary at the sampled arguments.
+
+\pg{21}{Do we price a matrix or its observable action?}{THE REMAINDER PHASES OF THE ARITHMETIC EXAMPLE}
+Return to the refined levels of p.~12 and the original reversals of p.~4. Each extra potential $2E$ vanishes on success and contributes $-2E$ to the transfer. The table gives $2^{\amp}$.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Potential projection & Shared $C$ & Separate $T$\\
+\midrule
+$0$ &8&9\\
+$N_1$ &8&9\\
+$N_1 N_2$ &9&10\\
+$N_3(I-N_4)$ &9& affects success\\
+\bottomrule
+\end{tabular}
+\end{center}
+The one-site sign is invertible locally. In each two-site example $E$ adds just one product. For the matching lower bound use the mixed cut separating $W_1B_1$ for $C$ and $W_1B_2$ for $T$. The latter has rank nine before modification since the active pairs are distinct on both sides. In each case a factor of $E$ on each side distinguishes two remainder pieces on one record. The old row and column spaces cannot do this, because only the identity touched these remainders. The new rank is larger by one.
+
+\subh{A difference that disappears on the declared algebra}
+The signs for $N_1,N_1N_2$ are central in the finite algebra. Thus the first three rows induce exactly the same automorphism there for a fixed clock. The last sign changes a binary exchange. Including matrix units across remainder pieces also exposes the working signs.
+
+The result depends on the object charged. On the full Hilbert space the density channel represented by $V\otimes\bar V$ with both copies grouped at each site has twice the amplitude price for these examples. The same cuts and product upper bounds square, using fixed-block interpolation where needed. Restricting inputs and outputs to the declared direct-sum algebra can remove information.
+
+\boxx[alert]{\warn{Operational qualification}The amplitude price is a tensor comparison. It does not give a circuit of local unitary operations supplied by the equilibrium state or a measure of communication, thermodynamic work or elapsed time.}
+
+\pg{22}{A test using only the two endpoints}{A GENERAL WITNESS FOR THE MISSING MIDDLE MOTION}
+Assume an autonomous unitary group on $T$ and matter, literally idle on rejection. At $t_*$ require perfect exchange of the endpoints, with some unitary $D$ from zero to three. The middle unitary at that time is arbitrary. No path graph, reality condition or matter swap is required.
+
+Prepare a density $\rho_0$ at endpoint zero. At endpoint three prepare $\rho_3=V_*\rho_0 V_*^*$, where $V_*=V(t_*)$. Tracial matter works without knowing $D$. At a common intermediate time let $p_{i|j}(t)$ be the probability of clock position $i$ from these preparations. Define
+\[
+   \Delta=p_{1|0}-p_{1|3},\qquad p=p_{1|0}+p_{2|0}.
+\]
+Denote the clock projections by $P_j$, and set $\sigma=V(t)\rho_0 V(t)^*$. Autonomy gives $[V(t),V_*]=0$, so
+\[
+           \Delta=\Tr\big[\sigma(P_1-V_*^* P_1 V_*)\big] .
+\]
+The difference is supported on the middle pair. Multiplying it by $V_*$ on the left gives a commutator with just two off-diagonal blocks. Thus
+\[
+ |\Delta|\le p\,\max(\|(V_*)_{12}\|,\|(V_*)_{21}\|)
+          =p\,\|(V_*)_{21}\|.                                        \tag{7}
+\]
+The two norms agree since their squares are the norms of $I-AA^*$ and $I-A^*A$ with $A=(V_*)_{11}$ square in finite dimension.
+
+\boxx{\tagline{Implication}Any nonzero endpoint contrast forces both middle directions to occur. With distinct balancing words the full rational transfer then costs at least $\log_2 9$ by (2). For $p>0$, some matter input in each direction transfers with probability at least $(|\Delta|/p)^2$. In the channel setting of (3) this bound holds for every matter input.}
+
+This comparison requires a record of which endpoint was used. Averaging the two trials before reading the clock can erase the witness.
+
+\pg{23}{When to read the clock}{A CONTRAST OF ALMOST TWENTY-NINE PERCENTAGE POINTS}
+For the family on p.~6, the original endpoint-three trial exchanges the middle probabilities of the endpoint-zero trial. The two middle amplitudes are in quadrature from either endpoint. The rotation therefore gives
+\[
+ \begin{aligned}
+     p(t)&=3\sin^2 t\cos^2 t,\\
+     \Delta_\theta(t)&= f\,p(t)\cos(2t),\qquad f=\cos(2\theta).
+ \end{aligned}
+\]
+The exact transition probability in each direction at $t_*$ is $f^2$. While the ratio $|\Delta|/p$ is most sensitive near an endpoint, few middle events occur there. To maximize the absolute contrast, maximize $|u|(1-u^2)$ for $u=\cos(2t)$. Take the earlier maximum,
+\[
+       t=\tfrac12\arccos(1/\sqrt3),\qquad
+       p=\tfrac12,\qquad \Delta_\theta=f/(2\sqrt3).
+\]
+
+\begin{center}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+$\tan\theta$ & $p_{1|0}$ & $p_{1|3}$ & $\Delta$ & $(\Delta/p)^2$\\
+\midrule
+$0$ & .394338 & .105662 & .288675 & $1/3$\\
+$1/2$ & .336603 & .163397 & .173205 & $.12$\\
+$1$ & .250000 & .250000 & .000000 & $0$\\
+$2$ & .163397 & .336603 & $-.173205$ & $.12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is a lower bound on the maximal transfer probability at $t_*$ using just the two counts on p.~22 and their total middle mass. At this sampling time it certifies a third of the true probability. The midpoint $t=\pi/4$ would give zero contrast for every rotation.
+
+\boxx{\tagline{What to retain}Inside a selected endpoint trial read only the working word $01$. Read $10$ as well to normalize the bound. With absolute error at most $\epsilon$ in each of the two $01$ probabilities, a measured difference larger than $2\epsilon$ in magnitude certifies nonzero contrast under the exact dynamical hypotheses.}
+
+\pg{24}{What the arithmetic data decide}{CONCLUSION AND VERIFICATION}
+\boxx{\tagline{Answer}Locality and the specified modular agreement impose neither preservation of all rejected quantum states nor a strict price below $\log_2 9$. A perfect timing record survives even if both requirements are imposed and the original matter measurements are retained. Requiring reversal of the named middle positions changes the answer in the family on p.~17.}
+
+\subh{Where the information resides}
+Three distinctions matter. A fixed probability on each rejected input says nothing about its phase relative to another rejected input. Agreement of the regional actions in (1) constrains the common observables. It does not require a separate copy to realize idle evolution on every rejected coherence. Finally the comparison in \Fnd{inclusions}{22}, pp.~15--19, tests maps and their arithmetic height given a source. A limit on the supply of shared labels is additional data.
+
+The next question is whether the preparation physically retains the input endpoint and an intermediate position with a trusted common time. Equations (2) and (7) then turn a measured contrast into a price obstruction for separate compensation. A derivation would also have to justify the available budget. The observed matter history alone cannot do either.
+
+\subh{Reproducing the calculations}
+The accompanying \texttt{check\_rejection.py} forms the $144$-dimensional active evolution for both hidden signs. It tests the ten-dimensional label intersection, compares matter outputs at conditional clock weights $(.16,.24,.24,.36)$ and checks endpoint contrast for tracial and paired pure matter. The largest absolute discrepancy in the numerical identities was below $2\cdot10^{-14}$ on the reference run.
+
+The arithmetic tests use rational cuts for 25 pairs of vectors, grouping the $32{,}768$ sign assignments by exact ranks. The script also enumerates failure cylinders, solves the replicated stationary constraints and checks the signed extensions. The continuous families are proved algebraically on the preceding pages. The accompanying guide lists the tables and rebuild commands.
+
+{\small\textbf{Scope.} Links to previous studies refer to Adelic ATG revision \texttt{9003f2f}. The results are finite arithmetic constructions. They do not establish a spacetime clock, a physical information budget or an entropy law for a black hole.}
 
 \end{document}
