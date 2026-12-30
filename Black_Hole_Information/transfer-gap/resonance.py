@@ -41,6 +41,11 @@ def exact():
         positive(sp.cancel(sp.diff(A, q)/A))
     assert sp.factor(F.subs(x, 0)-3*(q+2)*(4*q-1)) == 0
     assert sp.cancel(F.subs(q, (3*x-1)/2)+3*(1-x)**2*(7*x**3+27*x*x+17*x+9)/2) == 0
+    assert sp.factor(F.subs(x, 1)+8*(q-1)**2*(2*q+3)) == 0
+    assert sp.cancel(S.subs(q,0)+2*x*(x-1)**2*(x+1)*(x*x+4*x+1)
+                     *(3*x**3+x*x+4*x-6)/3) == 0
+    assert sp.cancel(S.subs(q,quarter)+x*(x-1)**2*(x+1)
+                     *(4*x**5+19*x**4+20*x**3+17*x**2-39*x-12)/2) == 0
     # For fixed q>1/4 there is exactly one root in x. Verify one sign change.
     B = sp.Poly(sp.cancel((1+y)**5*F.subs(x, y/(1+y))), y)
     assert sp.factor(B.nth(0)-3*(q+2)*(4*q-1)) == 0
@@ -89,6 +94,9 @@ def table():
         if b > y0:
             other = isolate(S.subs(x,b))
             assert 0 < other < p
+            reverse = [sp.log(z.subs({x:b,q:other})).evalf(40) for z in R]
+            assert reverse[0] < reverse[1] < 0 < reverse[2]
+            assert abs(sum(reverse)) < 1.e-24
             rev = f'{float(other):.12g}'
         info = (1-p)*sp.log(sp.Rational(5, 3), 2)
         rows.append([*[f'{float(z):.12g}' for z in (b,p,info,*rates)], rev])
