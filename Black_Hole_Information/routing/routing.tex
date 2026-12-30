@@ -572,4 +572,99 @@ Left multiplication by any unitary preserves the norm. The right factor generate
 \]
 For example $\alpha=\pi$ guarantees at least three quarters of the signed slope. The same lower bound applies to the ratio in (14) since that ratio uses the mean of the two visibilities up to $o(1)$. No concentration assumption on the collective generator enters.}
 
+\pg{20}{Can the field contact itself conserve the energy?}{A DIFFERENT IMPLEMENTATION}
+The previous routes keep the original contact on $S$. That gate fails to commute with $K_S$ for a nontrivial turn because its off-diagonal term is proportional to $\chi X_S$. A supply-independent implementation of that unitary on the whole input Hilbert space cannot commute with the enlarged generator either.
+
+There is a stronger alternative if the contact can use an opposite transition in a supply. We give an explicit implementation. It changes the arithmetic control of the gate while keeping the field turn and its hidden position phase. It is a separate protocol from pp.~14--19.
+
+\subh{Make a transition of the right frequency}
+Let $N$ be even. Use the same quarter-turned spare axes and weights $w_j$ of p.~14. Inactive matrix units are zero. On the two disjoint halves of the supply define the commuting observables
+\[
+      B_x=\frac{\sum_{j\le N/2}w_j X_j}{\sqrt{Nd_2/2}},\qquad
+      B_y=\frac{\sum_{j>N/2}w_j Y_j}{\sqrt{Nd_2/2}} .
+\]
+In joint functional calculus set $F_0=(B_x-\ii B_y)/\sqrt{B_x^2+B_y^2}$, with value zero at the origin. Write $\mathcal R_\varphi$ for the reference modular rotation of the spares at $\varphi/k$. On this algebra it takes $V_j$ to $e^{\ii\varphi}V_j$. Put
+\[
+           F=\int_0^{2\pi} e^{-\ii\varphi}\mathcal R_\varphi(F_0)
+                          \frac{\dd\varphi}{2\pi}.                     \tag{16}
+\]
+Then $\|F\|\le1$ and $\mathcal R_\varphi(F)=e^{\ii\varphi}F$. Only integer frequencies from $-N$ to $N$ occur, so $2N+1$ equally spaced samples implement this Fourier projection exactly as an algebraic sum.
+
+\boxx{\tagline{Access convention}Equation (16) defines a matrix from the marked operations. The protocol does not measure $B_x,B_y$, learn the hidden sign, or rotate an experimental clock through a continuum of phases. Implementing the resulting many-record matrix is a substantive control assumption.}
+
+\pg{21}{The coherence in the opposite transition}{A LIMIT COMPUTED FROM TWO REAL GAUSSIANS}
+For $s=H/\sqrt N$ and either orientation, let $\sigma_N$ be the product state of the spares. The following number determines the contrast of a fully conserving contact.
+\[
+  \lim_{N\to\infty}\sigma_N(F)=R(\alpha),\qquad
+  R(\alpha)=\E\frac{\alpha/\sqrt2+G_1}
+   {\sqrt{(\alpha/\sqrt2+G_1)^2+G_2^2}},                               \tag{17}
+\]
+where $G_1,G_2$ are independent standard real Gaussians.
+
+\subh{Proof}
+The rotation sends $X$ to $\cos\varphi\,X+\sin\varphi\,Y$ and $Y$ to $-\sin\varphi\,X+\cos\varphi\,Y$. For each $\varphi$ the two rotated sums commute and use independent halves. Their limiting means from p.~16 are
+\[
+            \frac{\alpha}{\sqrt2}(\cos\varphi,-\sin\varphi).
+\]
+Their variances tend to one since either rotated Pauli operator squares to the active projection. The summands before normalization are bounded by one. The triangular-array central limit theorem therefore gives independent Gaussians with these means.
+
+The direction function in $F_0$ is bounded and discontinuous only at a point with zero limiting probability. Rotational symmetry of the centered limit gives mean $e^{\ii\varphi}R(\alpha)$ for the rotated $F_0$. Bounded convergence in (16) proves (17).
+
+\subh{Positive contrast for every positive supply scale}
+For $G_2\ne0$ the function $x/\sqrt{x^2+G_2^2}$ is strictly increasing. Symmetry gives $R(0)=0$ and dominated convergence gives $R(\alpha)\uparrow1$. A convenient numerical representation with $a=\alpha/\sqrt2$ is
+\[
+      R(\alpha)=\sqrt{\pi/8}\,a e^{-a^2/4}
+       [I_0(a^2/4)+I_1(a^2/4)] .
+\]
+Here $I_j$ are modified Bessel functions. Equivalently integrate the two-dimensional Gaussian in polar coordinates to obtain $\int_0^\infty r e^{-(r^2+a^2)/2} I_1(ar)\dd r$. Series expansion and termwise Gaussian integration give the displayed expression.
+
+\pg{22}{Two records through one conserving contact}{THE LOGICAL PAIR}
+Write $F=U|F|$ in polar form. The support projections $P=U^*U$, $Q=UU^*$ are modular invariant, while $U$ has frequency $2$ in rational notation. Average the two partial isometries
+\[
+       U_\pm=U\exp(\pm\ii\arccos|F|),\qquad (U_++U_-)/2=F .
+\]
+Each has the same supports and frequency. These two settings are unrelated to the unknown input orientation.
+
+\subh{Pair a forward step with a return step}
+For either setting define matrix units from
+\[
+  V_L=V_S\otimes U_\pm^*,\quad
+  P_L=\ket0\bra0_S\otimes Q,\quad Q_L=\ket1\bra1_S\otimes P,\qquad
+  X_L=V_L+V_L^* .
+\]
+The two frequencies cancel exactly. $V_L^*V_L=P_L$ and $V_LV_L^*=Q_L$. All these operators preserve the actual modular generator. They also preserve the simultaneous marked clock, since every constituent joint arrow does. The original hidden position phase conjugates $X_L$ to $\chi X_L$ at each signal address.
+
+Encode this neutral logical pair into a correlation with $R$ using its controlled flip. Apply the original field turn controlled by $(P_L+Q_L-\chi X_L)/2$, swap $L,R$ at fixed addresses, use the same contact on a second field and undo the swap and encoding. Take idle action off the logical pair. Every step now commutes with the total arithmetic $K$. In particular the swap exchanges equal modular levels.
+
+\boxx{\tagline{Count the unavailable sector}At a fixed signal address the product mean is $f^2(\langle P_L+Q_L\rangle+\langle X_L\rangle)/4$. Take half the difference with a second run conjugated at the input by $Z_S$. This removes the availability term exactly without division by a success probability. Average the two polar settings. The result is
+\[
+           \tfrac{f^2}{4}\,2\Re\big[\ip{V_S}\,\overline{\sigma_N(F)}\big].
+\]}
+The extra settings use only known diagonal and invariant controls. They require repeated trials, without learning the source orientation or sign.
+
+\pg{23}{A static interaction for both passages}{NO PURE TIMING RECORD}
+The previous construction uses a prescribed order of operations. We can encode the order in one time-independent Hamiltonian. This gives an existence result and makes the remaining freedom explicit.
+
+Use two additional neutral arithmetic labels as a tracial four-level register. Let $C_L$ be the encoding, $S_{LR}$ the swap and $W_j$ the logical contact on probe $j$. On the available sector set
+\[
+    G_1=W_1 C_L,\qquad G_2=S_{LR},\qquad
+    G_3=C_L^*S_{LR}^*W_2 .
+\]
+If using the $Z_S$ setting, conjugate the full dynamics by that diagonal sign. The following bounded Hamiltonian is local to the same interval and conserves the arithmetic generator.
+\[
+ H_{\rm path}=\Omega\sum_{j=1}^3\sqrt{j(4-j)}
+         \left(\ket j\bra{j-1}\otimes G_j+
+               \ket{j-1}\bra j\otimes G_j^*\right).                  \tag{18}
+\]
+Here $\Omega>0$ is an arbitrary rate. Both contact terms use the same signal slot. The Hamiltonian may be shifted by a scalar to make it positive.
+
+\subh{Why a mixed register suffices}
+Conjugate the bare four-site hopping matrix by the diagonal blocks $I,G_1,G_2G_1,G_3G_2G_1$. This gives (18). The bare matrix is $\Omega$ times the sum of three Pauli flips restricted to symmetric tensors, so endpoint transfer has probability $\sin^6(\Omega t_{\rm lab})$. For a diagonal register input and discarded output, only endpoint-to-endpoint paths touch both probes. The other paths have one idle mean zero.
+
+The reverse endpoint path implements the inverse circuit. In the encoded frame the two controls commute, and both turns reverse, leaving the product unchanged. The two initial endpoint weights are $1/4$ each. Thus the field statistic on p.~22 is multiplied by
+\[
+                    \tfrac12\sin^6(\Omega t_{\rm lab}).
+\]
+Its period average is $5/32$. If the extra two labels each have independent availability $m$, multiply also by $m^2$. No pure clock preparation, chosen endpoint or perfect observation time is needed. The rate and the couplings in (18) are deliberately chosen.
+
 \end{document}
