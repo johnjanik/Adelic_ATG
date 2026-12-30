@@ -36,65 +36,42 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/f47e68cf115d8e1aa2274eaf7f7f13e20d3ef0da/#1}{\textsf{\small #2}}}
 
 \newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
 \newcommand{\E}{\mathbb E}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
-\newcommand{\Ad}{\operatorname{Ad}}
-\newcommand{\eps}{\varepsilon}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\D}{\mathcal D}
-\newcommand{\B}{\mathcal B}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 \newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\cA}{\mathcal A}
-\newcommand{\cB}{\mathcal B}
-\newcommand{\cO}{\mathcal O}
-\newcommand{\ord}{P_{\rm eq}}
 \newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
 \newcommand{\Rea}{\operatorname{Re}}
-\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
 \newcommand{\refp}[1]{\bhi{internal-reference}{reference study}, p.~#1}
-\newcommand{\M}{\mathcal M}
 \newcommand{\T}{\mathcal T}
-\newcommand{\U}{\mathcal U}
-\newcommand{\F}{\mathcal F}
-\newcommand{\N}{\mathcal N}
 \newcommand{\Ct}{\mathcal C}
 \newcommand{\id}{\mathrm{id}}
-\newcommand{\Trn}{\operatorname{tr}}
-\newcommand{\Fix}{\operatorname{Fix}}
-\newcommand{\diagT}{D_T}
-\newcommand{\opp}{P_{\ne}}
-\newcommand{\unit}{\mathbf 1}
 \newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
 \newcommand{\tanp}[1]{\bhi{tangent}{calibration study}, p.~#1}
-\newcommand{\Sx}{S_T}
 \newcommand{\td}{\operatorname{TD}}
 \newcommand{\A}{\mathcal A}
 \newcommand{\Tmin}{\mathcal T_*}
 \newcommand{\vN}{\operatorname{vN}}
-\newcommand{\HH}{\mathcal H}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\tz}{\tau_0}
 \begin{document}
 \color{ink}
 
 
 
 \pg{01}{Must arithmetic preparation preserve the timing sectors?}{ANSWER AND NEW CONSTRUCTION}
-The two timing bits used in the \bhi{inherited}{inclusion study} admit a symmetric sector and an antisymmetric one. Knowing which sector was prepared can decide whether the arithmetic clock retains the transition needed for a signed field response.
+The two timing bits used in the \bhi{inherited}{inclusion study} admit a symmetric sector and an antisymmetric one. Perfect discrimination of the sectors tests whether the timing algebra contains the exchange needed for the earlier modular agreement argument.
 
 \boxx{\tagline{Answer for the original bits}No. A phase operation on the original arithmetic triples preserves every state in the calibrated pulse family, all positions and every joint pulse arrow. Forgetting independent fair control digits still lowers the best equal-prior sector discrimination probability from $1$ to $5/6$. This works at all pulse strengths and all replica counts.}
 
 \subh{A way to obtain the missing signal}
-Use four independent copies of that same pulse. Two carry the timing positions. The other two balance their modular weights. If the balancing records depend only on the number of excited timing bits, the two middle positions carry the same balancing record. Their exchange coherence then survives. If the balancing records identify which timing bit moved, the coherence vanishes.
+Use four independent copies of that same pulse. Two carry the timing positions. The other two balance their modular weights. If the balancing records depend only on the number of excited timing bits, the two middle positions carry the same balancing record. Their exchange coherence then survives on the active edges computed here. If the balancing records identify which timing bit moved, the coherence vanishes.
 
-The first encoding has a precise property. Keeping the full original stationary preparation and the ordered positions losslessly forces the middle exchange, hence perfect sector discrimination. In fact its smallest algebra accessible from positions and the joint marks, within this clock, is exactly the middle clock algebra of the previous study.
+The first encoding has a precise property. Keeping the full original stationary preparation and the ordered positions losslessly forces the middle exchange, hence perfect sector discrimination. The part of this clock generated within the algebra of positions and joint arrows is exactly the middle clock algebra of the previous study.
 
 \subh{Why the comparison scale matters}
 For a pulse of strength $s$ the new sector signal is of order $s^2$. Its entropy cost on a fixed active clock is of order $s^4$. Independent groups can therefore miss the loss at the weak-pulse scale $s=H/\sqrt n$. A stationary observable summing over all pairs of the original $n$ records detects it at that same scale. We give a quantitative bound for position-preserving channels, even when their action on a pair depends on all other positions.
@@ -163,9 +140,9 @@ Average the identity and conjugation by the sign in (3),
 \[
                 E(Y)=\tfrac12(Y+DYD).
 \]
-This is a normal trace preserving conditional expectation. It fixes all positions and joint marks. It commutes with both original modular actions, and the state after the channel is exactly $\rho_s$ for every $s$. In particular every relative entropy between members of the prepared family is unchanged. On several independent triples use $E^{\otimes n}$. These maps commute with replica permutations and restrict consistently on dropping unused copies.
+This is a normal trace preserving conditional expectation. It fixes all positions and joint marks. It commutes with the reference modular flow and the simultaneous three-arm flow, and the state after the channel is exactly $\rho_s$ for every $s$. In particular every relative entropy between members of the prepared family is unchanged. On several independent triples use $E^{\otimes n}$. These maps commute with replica permutations and restrict consistently on dropping unused copies.
 
-On two timing labels this average erases $F$ and fixes the diagonal. By (1) the best equal-prior success falls to $5/6$. Yet the joint prepared states, even before restriction to the timing corner, agree exactly before and after the channel. Consequently exact sufficiency for the original pulse experiment does not entail sufficiency for its two sector-conditioned states.
+On two timing labels these independent averages erase $F$ and fix the diagonal. By (1) the best equal-prior success falls to $5/6$. Yet the joint prepared states, even before restriction to the timing corner, agree exactly before and after the channel. Consequently exact sufficiency for the original pulse experiment does not entail sufficiency for its two sector-conditioned states.
 
 \subh{Where is the lost information?}
 One implementation uses a fair classical control bit and a controlled $D$. Before discarding that bit one can invert the operation and recover every state, including both sectors. For the original pulse family the joint output is already a product with the control, since each branch fixes the state. Discarding the control is lossless on that family. For a prepared coherent sector the control can instead be correlated with the record.
@@ -253,7 +230,7 @@ The reflected edge changes $r$ by $-3\log q$. Its expectation against $\rho_s$ v
 \]
 Here $a_0=u_0=p$, $d_0=v_0=qp$. All four diagonal derivatives vanish. The trace of each matrix is its own acceptance probability.
 
-\boxx[alert]{\warn{What changes}We have used the original independently pulsed triples, with no dephasing operation on their states. The reflected transition requires access to the separately marked arms when constructing the full clock. It is not a joint pulse arrow.}
+\boxx[alert]{\warn{What changes}We have used the original independently pulsed triples, with no dephasing operation on their states. The reflected transition requires access to the separately marked arms when constructing the full clock, since the joint pulse arrows all conserve $r$.}
 
 \pg{09}{An exchange protected by the original pulse}{THE FOUR-WORD CONSTRUCTION}
 Write one word for the working levels and a second for the balancing levels. Choose the following four basis positions from the sixteen products of active endpoints in (7).
@@ -283,7 +260,7 @@ Indeed the four ordered positions lie in both algebras. Compressing an element o
 
 \boxx{\tagline{Result}A position-fixing observation that leaves the stationary preparation invariant must preserve $F$ and $P_\pm$ on this clock. Perfect discrimination follows by measuring the original projections. The source need never be conditioned on those sectors.}
 
-The intersection in (9) is the protected part of a proposed finite clock. It does not identify the whole ambient pulse algebra with a physical timing region. It identifies entries that must survive. A larger observation can retain additional data.
+The intersection in (9) is the protected part of a proposed finite clock. It identifies the entries that must survive, leaving the choice of a physical timing region open. A larger observation can retain additional data.
 
 \pg{10}{The signal is present in the unmodified states}{DIRECT COMPRESSION OF FOUR PULSED TRIPLES}
 Abbreviate $a=a_s$, $d=d_s$, $u=u_s$, $v=v_s$, $z=z_s$. Restrict the product $R_s^{\otimes2}\otimes L_s^{\otimes2}$ to the four positions (8). The unnormalized matrix is
@@ -308,7 +285,7 @@ On the normalized timing state $\Gamma_s$, the antisymmetric probability is
  \Pr_s(-)=t_s-c_s,\qquad
          t_s=\frac14-\frac{(av-du)^2}{4(av+du)^2}=\frac14+O(s^4).
 \]
-Replacing the clock by its diagonal predicts $t_s$ instead. The missing amount is $c_s$, and its unconditioned value is $M_s c_s=uv|z|^2$. The two opposite amplitudes multiply to an absolute square. Their phase cancels because the working records are independent copies of the same prepared state.
+Replacing the clock by its diagonal predicts $t_s$ instead. The missing amount is $c_s$, and its unconditioned value is $M_s c_s=uv|z|^2$. The two opposite amplitudes multiply to an absolute square. Their common phase cancels because the working records are independent copies of the same prepared state.
 
 \boxx{\tagline{The smallest sufficient clock}If $c_s>0$ even once, a subalgebra of $\Ct$ containing all positions and retaining $\Gamma_s$ under its trace expectation must contain the middle matrix unit. Conversely $\Tmin$ retains this entire family. No sector tilt was introduced.}
 
@@ -439,7 +416,7 @@ By Pinsker's inequality the trace distance of the complete outputs is at most th
 Each group sees only one exchange. The same $n$ raw records have order $n^2$ opposite products, each with mean of order $1/n$. They share records and cannot be counted as independent outcomes. We instead use the spectral measurement of a single self-adjoint sum and control its exact second moment.
 
 \pg{16}{A stationary test using all pairs}{THE RAW ARITHMETIC PREPARATION}
-Use the partial isometry $A$ from p.~5 on one fixed edge of mass $p$. Define
+Use the partial isometry $A$ from p.~5 on a fixed edge of mass $p>0$ with disjoint endpoints as on p.~8. Define
 \[
   W_n=\frac1n\sum_{i\ne j} A_i A_j^*
       =\frac{1}{n}\left[
@@ -483,14 +460,14 @@ The first derivative of the entire position law is zero, since no $J_q$ in (2) r
 for an integrable $g$. An $O(s^2)$ bound for one record would give only an order-one bound by a telescoping estimate on the product.
 
 \subh{Use the square roots of the probabilities}
-Write $d_s^2=\int(\sqrt{f_s}-1)^2\dd\pi$ for this paragraph only. Then
+Write $d_{\rm H}^2=\int(\sqrt{f_s}-1)^2\dd\pi$. Then
 \[
- \frac{d_s^2}{s^2}=\int \frac{|f_s-1|}{s^2}
+ \frac{d_{\rm H}^2}{s^2}=\int \frac{|f_s-1|}{s^2}
         \frac{|\sqrt{f_s}-1|}{\sqrt{f_s}+1}\,\dd\pi\longrightarrow0.
 \]
 The first factor converges in $L^1$ to $|g|$. The second is bounded by one and tends to zero in probability. Their integral tends to zero by truncating $|g|$. For $k$ independent positions the squared distance is
 \[
-          2-2(1-d_s^2/2)^k\le k d_s^2 .
+          2-2(1-d_{\rm H}^2/2)^k\le k d_{\rm H}^2 .
 \]
 At $s=s_n$ this tends to zero uniformly. The $L^1$ distance is at most twice the square-root distance by Cauchy--Schwarz. This proves the claim.
 
@@ -543,7 +520,7 @@ The middle entry is the two-slot product times the balancing position event $B$ 
 \]
 By (1) sector success tends to one. This gives no uniform control at arbitrarily rare addresses.
 
-\boxx[alert]{\warn{Scope}We require accuracy on the full stationary family in trace distance. Unrestricted ATG tensor comparison has yet to imply this accuracy. A low-height implementation of the spectral measurement of $W_n$ also remains open.}
+\boxx[alert]{\warn{Scope}We require accuracy in trace distance on the original stationary state at the stated scale. Unrestricted ATG tensor comparison has yet to imply this accuracy. A low-height implementation of the spectral measurement of $W_n$ also remains open.}
 
 \pg{20}{How strong is the bound in this arithmetic model?}{SCALES AND FAILURE MODES}
 For the first $3/2$ edge, $b_q^2\simeq3.0874\,10^{-10}$. At $H=1$ the lower bound coefficient in (19) is of order $10^{-16}$. Its positivity is mathematically significant for convergence to zero. A practical measurement at this scale would be difficult.
@@ -577,11 +554,11 @@ Conjugation by $I-2P_i$ negates $Y_i$ and commutes with both $\mathcal E_0$ and 
 \[
  D_n(f(Y_i))/s=\alpha_i\circ\mathcal E_0\circ(\id-\Phi_n)(f(Y_i)).
 \]
-Both signs of this last functional are dominated by
+Both signs of the functional on the right are dominated by
 $\Lambda_i=|\alpha_i|\circ\mathcal E_0\circ(\id+\Phi_n)$, where $|\alpha_i|$ uses the absolute value of the signed density. Its norm is uniformly bounded by trace-norm differentiability.
 
 \subh{A uniform bound on the tails}
-$\Lambda_i(Y_i^2)=O(1)$ uniformly. Indeed, the $n-1$ repeated indices yield projections $Q_iP_j+P_iQ_j$. The other $(n-1)(n-2)$ terms have the form $Q_i A_j^* A_k+P_i A_j A_k^*$. Even with arbitrary position multipliers each costs $O(s^2)$ in absolute integral, by (5) on $j,k$ and bounded mass on $i$. Divide by $n-1$.
+$\Lambda_i(Y_i^2)=O(1)$ uniformly. Indeed, the $n-1$ repeated indices yield projections $Q_iP_j+P_iQ_j$. The other $(n-1)(n-2)$ terms have the form $Q_i A_j^* A_k+P_i A_j A_k^*$. Even with arbitrary position multipliers each has absolute integral $O(s^2)$, by (5) on $j,k$ and bounded mass on $i$. Divide by $n-1$.
 
 Clip $Y_i$ to $[-R,R]$. The clipped part contributes at most $2R\delta_n/s$ to (20). The remainder is odd with magnitude bounded by $Y_i^2/R$, so it contributes $O(1/R)$. Take $n$ to infinity, then $R$ to infinity. This proves the claim.
 
@@ -630,5 +607,75 @@ Consequently the measured product is exactly the same on $\Gamma_s$ and $\diag\G
 This leaves the original leading signal intact conditional on clock activation.
 
 \boxx[alert]{\warn{Consequence}The new input contains a genuine sector signal that the original field product does not require. Preserving that readout alone cannot justify preservation of the timing sectors. This calculation does not cover arbitrary additional field or clock measurements.}
+
+\pg{24}{A direct sector measurement using positions}{WHAT IT TAKES TO READ THE NEW SIGNAL}
+The field product on p.~23 misses the distinction. Here is a separate experiment that measures it exactly. On the ordered middle span let
+\[
+                 G=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+A unitary acting by $G/\sqrt{2}$ there and fixing both endpoints takes the antisymmetric vector to the second middle position. It suffices to read whether the output is at level 2. All operations in this description are neutral for the reference modular time.
+
+\subh{Two choices of arithmetic coefficients}
+With complex entries, use $(1+\ii)G/2$ on the middle span. This changes only the overall phase on that block, and uses only dyadic real and imaginary parts. If $U$ is the resulting unitary, $U^*p_2U=P_-$. The complementary output measures $P_+$.
+
+With real dyadic entries, a four-level orthogonal rotation followed by a deterministic grouping of positions cannot do this exactly. The rank-one outcome must be the projection onto one row of the orthogonal matrix, and that row must have two entries of modulus $1/\sqrt2$.
+
+Use one extra neutral two-level record instead. Act as the identity on the endpoint sectors and as $G\otimes G/2$ on the middle span times this extra record. The resulting real orthogonal matrix $U'$ has only entries $0,1,\pm1/2$ and
+\[
+                   U'^*(p_2\otimes I)U'=P_-\otimes I .
+\]
+The identity of effects requires no pure initial state for the extra record. Two further independent working edges on their $01,10$ levels could supply it, with reference availability $2qp^2$.
+
+\boxx{\tagline{What was measured}On (10) this gives probability $t_s-c_s$ of level 2, changing to $t_s$ on full dephasing. On $\rho_+$ and $\rho_-$ the probabilities are zero and one. This computes the effects only. Recording the sector without disturbing states within it would require checking the state update separately.}
+
+These are finite matrix realizations on the specified active supports. They do not price the preparation, access to the supports or the full arithmetic controls. The existence of an exact detector does not require that it be used.
+
+\pg{25}{Checks with explicit matrices}{REPRODUCIBLE CALCULATIONS}
+The arithmetic calibration on p.~12 uses shell integrals. For a separate check of the matrix identities use $q=3/2$, $p=0.4$, unit coupling, and $X$ the binary flip. Take the working state
+\[
+ R_s=e^{\ii s X}\diag(0.4,0.6)e^{-\ii s X},\qquad L_s=R_0 .
+\]
+Each record already lies on a pair of endpoints in this test. The program also rotates $X$ by fixed position phases. This example has much larger signals than the arithmetic window.
+
+\subh{Two different tests at $s=1/\sqrt n$}
+The first column of bounds uses (15) before taking the limit. The second uses the full stationary input with complete position dephasing. In this example the output second moment is at most the input moment $M_n$, by (16). Thus $\langle W_n\rangle^2/(4M_n)$ is a finite lower bound.
+
+\begin{tabularx}{\linewidth}{@{}rXX@{}}
+\toprule
+$n$ & \textbf{Disjoint clocks}\newline upper bound on distance
+    & \textbf{Raw stationary input}\newline lower bound on distance\\
+\midrule
+4 & $0.004935$ & $0.000576$\\
+64 & $0.001729$ & $0.001349$\\
+1,024 & $0.000441$ & $0.001416$\\
+16,384 & $0.000110$ & $0.001420$\\
+$\infty$ & $0$ & $0.00142045\ldots$\\
+\bottomrule
+\end{tabularx}
+
+The entries are rounded. For this test $n$ times the disjoint relative entropy tends to $0.0004$, while $\beta=0.04$ and $M=0.2816$. The large-$n$ rows evaluate formulas. Direct diagonalization through eight records checks the moments, loss bounds and dependence on spectator positions. At eight records the actual stationary distance under complete dephasing is $0.0244973$.
+
+\subh{The field experiment}
+The program exponentiates the full $64\times64$ gated path with two binary probes initially at level zero, read at level one after controlled turns through $0.73$ radians in the real plane. It compares both hidden signs and both real exchange phases at four times. The transfer formula and equality at each final position hold to absolute error below $10^{-12}$. The script also checks the two direct sector measurements on p.~24.
+
+\pg{26}{What would fix the interaction phase?}{RETURN TO THE MODULAR INCLUSIONS}
+Take the two identical logical blocks of the \inh{8}, independently of the four timing records. Their complete replica exchange sends the first marked flip to the second. Its symmetric expectation gives the shared observable $B=(X_L+X_R)/2$. The timing sectors and the logical replica sectors refer to different systems.
+
+\subh{A conditional implication with the original pulse}
+Use the regions of the \inh{11}--13, with a separate clock algebra containing all four timing positions. Require agreement of the two regional relative modular actions on the full intersection under the hypotheses of the \inh{20}. These include nonzero interaction strength and independent probe turns with equilibrium means strictly between zero and one. Make the equilibrium comparison on the tracial clock. Use the same clock restriction for the pulsed trials.
+
+For clock (8), require the restriction to retain the prepared timing states exactly, as in p.~10, with $c_s>0$ for some trial. It must then contain $\Tmin$. The prior classification admits only one compatible clock containing that middle link. Consequently, whenever agreement is possible,
+\[
+              \T=\Tmin,\qquad b=1\ \text{almost surely},\qquad
+                         \Rea\E b=1 .
+\]
+In particular, for the construction exposing one private address of the earlier study agreement is possible. The pulse test here excludes the diagonal without assuming nontrivial label motion or independently supplying sector-conditioned inputs. The field product retains its leading signal on active trials by p.~23.
+
+\boxx[alert]{\warn{Answer to the intrinsic question}The original isolated clock has a symmetry that destroys the distinction without changing any prepared state. Four pulsed records can make the distinction compulsory for lossless comparison, but even the same records give a second neutral clock with exactly the same position law and no such requirement. The choice of how the balancing records are shared remains open.}
+
+\subh{Next test}
+Can a reversible arithmetic interaction implement the four stages while leaving no information in its balancing records about which of the two middle positions was occupied? A useful test would compare the two encodings of p.~11 at the same acceptance, arithmetic cost and field signal, with the full state of every unused record accounted for.
+
+{\small The source and numerical tables accompany \texttt{check\_timing.py}. Links to earlier results use Adelic ATG revision \texttt{f47e68c}.}
 
 \end{document}
