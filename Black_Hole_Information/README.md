@@ -34,8 +34,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [What do the arithmetic inclusions determine?](inherited/inherited.pdf) | Whole logical replicas supply the coherent comparison. Within the specified regions, agreement with nontrivial label motion fixes both the timing pair and the phase. A diagonal clock remains possible. | [Guide](inherited/README.md) |
 | [Must arithmetic preparation preserve the timing sectors?](timing/timing.pdf) | The original clock can lose sector information without changing any prepared state. Four records protect it under lossless comparison if the balancing records conceal which bit moved. | [Guide](timing/README.md) |
 | [Must balancing records forget the timing alternative?](balance/balance.pdf) | Reversible dynamics permits a perfect record. A transfer price gap depends on the rejected inputs. A finite arithmetic filter bounds the distinction remaining in unused positions. | [Guide](balance/README.md) |
+| [Does modular consistency limit the price of a clock transfer?](rejection/rejection.pdf) | A local phase changes a rejected state at no extra price. Even with idle rejection, seven labels suffice to keep the timing record and matter signal. An endpoint test can certify when nine are necessary. | [Guide](rejection/README.md) |
 
-**Next test** · Can the interaction itself fix the [action on rejected quantum inputs](balance/balance.pdf#page=13) and limit the full transfer to less than $\log_2 9$ shared amplitude bits while retaining the field signal? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
+**Next test** · Does arithmetic preparation retain [which endpoint was used and an intermediate position](rejection/rejection.pdf#page=22) at a common time, with a nonzero difference between the two trials? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
 
 ## Reconstruction and information
 
