@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can local interactions generate the 21/20 flip?},
+pdfsubject={Arithmetic source selection, local control and encoded coherence},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}LOCAL FLIP\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can local interactions generate the 21/20 flip?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{34a2bb3}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/34a2bb33bff444cfc0b12e95fe15641c05c9e10d/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pointer}[1]{\bhi{pointer-algebra}{pointer study}, p.~#1}
+\newcommand{\pin}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\av}{\operatorname{Re}}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\signs}[1]{\bhi{sign-correlation}{sign study}, p.~#1}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Dt}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SD}{\mathsf D}
+\newcommand{\mtx}{\mathsf M}
+\newcommand{\auto}[1]{\bhi{autonomous-clock}{autonomous clock study}, p.~#1}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\br}{\mathsf b}
+\newcommand{\enc}{\mathcal E}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\ph}{\varphi}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\data}{\mathsf a}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can local interactions generate the 21/20 flip?}{THE ANSWER IN THREE PARTS}
+\boxx{\tagline{Conditional construction}On a positive-measure arithmetic source, two forward matter pulses and position signs implement an exact local contact. Neutral exchanges make it respond to the uniform direction of the four ports. Repeating the load undoes it. The phase is accessible at every modular time on the joint code.}
+
+\noindent\includegraphics[width=\linewidth]{branches.pdf}
+
+\subh{What locality costs}
+Count one three-arm arithmetic record as one site. A switched interaction with terms on at most three sites suffices while keeping the permitted positions invariant throughout. A single static generator has a sharp four-site threshold in a symmetric word-preserving model. Pair interactions alone work with arbitrarily small excursions into forbidden positions. Their required integrated norm grows inversely with the permitted excursion amplitude.
+
+\subh{What the arithmetic does not enforce}
+An exact forward clock forces the lower occupation for the specified flip. Arithmetic identifies such a source but leaves a choice of how to obtain it. For any finite number of unrestricted records, there is a positive-probability event on which the available arrows cannot supply the factor seven in $21/20$. No deterministic load, reference wait and fixed inverse using these arrows can work at every time on this ensemble.
+
+\boxx[alert]{\warn{Two meanings of coherence}The original pointer alone has zero bright--dark visibility during a perfect load. Losing access to the flag then erases the phase. An experiment requiring full visibility on the original pointer throughout is incompatible with the controlled flip.}
+
+{\small\color{grey}The question comes from the \loadref{27}. The results concern arithmetic modular time and finite records. No spatial interaction range or physical speed is assumed.}
+
+\pg{02}{Which operations are available?}{MODEL AND CALIBRATION}
+On the \window, pp.~4--5, one arm has $0<u\le1$ and $y\in L_{\lfloor1/u\rfloor}\zh$, where $L_k=\operatorname{lcm}(1,\ldots,k)$. The normalized trace and arithmetic state use $du\,dy/V_0$ and $du\,dy/(Z_0u)$ respectively. Write $\tau$ for the trace. A triple in state, trace, state order has density $h\propto1/(u_1u_3)$.
+
+Let $w_r$ denote compressed rational multiplication. The original pulse of the \gen{2} acts independently on each triple by $e^{\ii sG}$, with
+\[
+\begin{aligned}
+ J_r&=w_r\otimes w_r\otimes w_{1/r^2},\qquad hJ_r=rJ_rh,\\
+ G&=\sum_{r\in\mathbb Q,\ r>1}\lambda_r
+       (e^{\ii\eps\ell\log r}J_r+e^{-\ii\eps\ell\log r}J_r^*),\\
+ \lambda_r&=\tau(w_r^*w_r)^2\tau(w_{r^2}^*w_{r^2}),\qquad
+ \ell=\log(u_1/u_2),\quad\eps=\pm1 .
+\end{aligned}
+\]
+The arrows preserve $\ell$. The free wait uses $h^{\ii t}$ with parameter $t$ distinct from the pulse strength $s$.
+
+\subh{The four ports}
+A six-bit word $A$ has three upper sites. The permitted one-upper positions of six more bits are $C_A=\{0\}\cup\{j:A_j\ne A_0\}$. These twelve bits use first doubling edges. Each list has $s_A=\sum_{j\in C_A}\ket j/2$ as its bright vector and a three-dimensional dark complement. Put
+\[
+   \Pi=\bigoplus_A\proj{s_A},\quad D=I-\Pi,\qquad
+   U_\theta=D+e^{\ii\theta}\Pi .
+\]
+All 80 input vectors are neutral relative to each other after matching their lower addresses.
+
+\boxx{\tagline{Calibration retained}We fix $x=1/81$ on the original doubling experiment. Then $q=(1+3x)/(1-x)=21/20$ and $\theta=t\log q$. The \loadref{22} proves existence of this setting. We use the recovered comparison group, with no assumption that a noncommuting relative cocycle itself forms a group.}
+
+\pg{03}{Measuring coherence during the wait}{AN OBSERVABLE ON THE ENCODED SYSTEM}
+Add one triple, called the flag. Use the first lower source $P=J_q^*J_q(I-J_qJ_q^*)$, its matched arrow $V=J_q P$ and upper range $Q=VV^*$. On $P+Q$, define
+\[
+   X=e^{\ii\eps\ell\log q}V+e^{-\ii\eps\ell\log q}V^*,\qquad
+   W=D\otimes I+\Pi\otimes X .
+\]
+Here $X^2=I$ and $W^*=W=W^{-1}$. The two flag levels have reference density ratio $q$. For any $v$ on the lower level,
+\[
+  (I\otimes h^{\ii t})W(\xi\otimes v)
+      =W(U_\theta\xi\otimes h^{\ii t}v) .
+\]
+The bright component acquires its phase by moving to the upper level. Reversing with $W$ at any chosen time returns the flag to its free state. The identity extends by linearity to arbitrary addresses and reference entanglement. A common free motion of the twelve input records is suppressed.
+
+\subh{An experiment without decoding}
+Take unit bright and dark vectors $b,d$. Use $(b+d)/\sqrt2$, optionally with orthogonal labels in an external reference incorporated into $b,d$. Measure the two quadratures of
+\[
+           O=2\ketbra d b\otimes X .
+\]
+For the loaded state after the wait, $\langle O\rangle=e^{\ii\theta}$. The Hermitian observables $(O+O^*)/2$ and $(O-O^*)/(2\ii)$ have norm one. Separate repetitions give the cosine and sine. In particular $t=\pi/(2\log q)\simeq32.19494$ gives sine $+1$. This detects the time direction missed at a half-turn.
+
+\boxx[alert]{\warn{Restricted observer}Replacing $X$ in $O$ by identity gives zero at all times because the occupied levels are orthogonal. Tracing out the flag gives $\Pi\rho\Pi+D\rho D$ on the input system. For the balanced pure input the trace distance to the ideal phased state is exactly $1/2$.}
+
+This loss occurs only upon restriction. No auxiliary outcome has to be read during the wait. For a fixed independent initial flag the final auxiliary output contains no new information about the input.
+
+\pg{04}{A sharp test of the initial occupation}{POINTER VISIBILITY VERSUS QUARTER-TURN ACCURACY}
+Allow any independent flag state $\sigma$ on the pair and put $w=\sigma(Q)$. We use half the diamond norm for channel distance and half the trace norm for state distance. Removing the free motion of the flag gives the exact identity
+\[
+  (I\otimes h^{-\ii t})W(I\otimes h^{\ii t})W
+        =U_\theta\otimes P+U_{-\theta}\otimes Q .
+\]
+The decoded channel is a mixture with reverse weight $w$. Its distance to the forward channel is $w|\sin\theta|$. In fact for a pure input with bright fraction $p$ the two possible outputs have overlap of modulus $|1-p+p e^{2\ii\theta}|$, minimized at $p=1/2$ even with a reference.
+
+\subh{The initial source is conditionally necessary}
+An exact forward quarter-turn forces $w=0$. At a half-turn either initial level works. For the reference pair $w=21/41$, so the error at a quarter-turn exceeds one half. If $X$ is extended by identity outside the pair, that exterior gives the idle channel. It too must have zero weight for exact quarter-turn action, by extremality of a unitary channel.
+
+For the balanced input the visibility on the original pointer during the wait is $|\sigma(X)|$. Cauchy--Schwarz between the two levels gives
+\[
+        \boxed{\quad \mathcal V\le 2\sqrt{w(1-w)},\qquad
+                        \delta_{\pi/2}=w .\quad}
+\]
+A flag vector $\sqrt{1-w}\,v+\sqrt w\,Xv$ attains the bound. It requires its own coherent preparation.
+
+\noindent\includegraphics[width=\linewidth]{trade.pdf}
+
+{\small\color{grey}The curve is an upper envelope. A diagonal mixture has zero visibility at every occupation. Exact joint phase visibility remains available on the lower input as shown on p.~3.}
+
+\end{document}
