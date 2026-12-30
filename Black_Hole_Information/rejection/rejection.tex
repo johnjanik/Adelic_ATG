@@ -114,7 +114,7 @@ Every selected word has two upper levels, hence the same reference weight and mo
 \item preservation of all rejected observables in a specified algebra,
 \item a literal idle extension, $UR=R$, with identity on matter understood.
 \end{enumerate}
-An action can satisfy the second requirement while multiplying separate central blocks by different phases. On the full matrix algebra of the rejected Hilbert space only one common phase is possible. Page 10 treats this distinction explicitly.
+An action can satisfy the second requirement while multiplying separate central blocks by different phases. On the full matrix algebra of the rejected Hilbert space only one common phase is possible. Page 11 treats this distinction explicitly.
 
 \subh{Locality has two roles}
 The records and matter can interact in one laboratory, independently of other laboratories. For arithmetic comparison each triple is a site, and the matter assembly is a fifth. ATG permits local linear maps on a specified shared input. The locality test in \Fnd{inclusions}{22}, pp.~15--19, determines the form of those maps. The amount of shared input is a separate question. Requiring the transfer operator itself to factor into five independent maps would exclude the coupled clocks being studied.
@@ -152,5 +152,125 @@ Write $K=e^{-a(I+h_4)}$. In $e^{-aH}$ the coefficient of the active clock unit $
 The number $K_{21}$ is nonzero for $a\ne0$, since every walk between adjacent sites has odd length and the exponential terms have the same sign. Before normalization the norm of the commutator with $X_L$ is $2|K_{21}|$. Thus the agreement is nontrivial. The same proof works after a clock-only potential supported on rejected inputs, commuting with the reference.
 
 \boxx{\tagline{Consequence}Both $C$ and $T$ pass (1), even with literal identity on the complement. The cost of $T$ already disproves a strict universal price bound.}
+
+\pg{05}{Count the changed matrix entries}{AN EXACT PRICE FOR ANY SEPARATELY BALANCED TRANSFER}
+Write $\amp$ for the asymptotic number of shared binary equality wires per copy of the amplitude tensor. At each site keep input and output indices together. Use rational coordinates, rescaling to integral representatives, and the dyadic comparison of \Fnd{comparison}{8}, p.~2. All five sites have unit price.
+
+\boxx{\tagline{Transfer theorem}Let $V$ be any rational unitary on $T$ and matter, extended by the identity on $R$. Write $V_{ij}$ for its matter blocks. Then
+\[
+ 2^{\amp(V)}=1+\#\{(i,j):V_{ij}\ne\delta_{ij} I_{\mc}\}.               \tag{2}
+\]
+Count a block once, regardless of its internal matter rank.}
+
+Indeed, put $E^W_{ij}=\ket{w_i}\bra{w_j}$ and $E^B_{ij}=\ket{\beta_i}\bra{\beta_j}$. The expansion
+\[
+ V=I+\sum_{i,j}E^W_{ij}\otimes E^B_{ij}\otimes(V_{ij}-\delta_{ij}I)
+\]
+is a sum of products over all five sites. Across the cut separating $W_1W_2$ from the rest, the surviving terms are independent on each side. The four distinct balancing words are essential. On both sides the identity has support on remainders, which no active matrix unit has.
+
+The cut rank bounds the rate below by its logarithm. The product expansion attains that rate by assigning a shared label to each term. For fixed rational blocks, clearing local denominators on powers costs linear logarithmic height. Strip the powers of two at one site and invert the remaining odd factor modulo $2^{cn}$ for the chosen precision on the integral target. This gives exactly the allowed large multiple error. See also the \bal{12}.
+
+\subh{What forces nine labels}
+If every input can leave its position, every column has a nonzero off-diagonal block. Unitarity then forbids $V_{jj}=I$ in each column. The identity and at least eight changed entries force $\amp\ge\log_2 9$. The original reversal attains equality. A transition of arbitrarily small positive probability counts for a fixed rational target under this comparison.
+
+\pg{06}{A cheaper clock keeps the timing record}{A SECOND AUTONOMOUS INTERACTION}
+Rotate the two complete middle words of $T$ by
+\[
+ L_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\
+                      -\sin\theta&\cos\theta\end{pmatrix},
+ \qquad H_\theta=L_\theta H L_\theta^* .
+\]
+Extend $L_\theta$ by the identity on everything else, acting trivially on matter. This defines a different Hamiltonian in the original position basis. We leave all preparations and measuring instruments fixed. No physical rotation gate has to be executed.
+
+The two words have identical reference and simultaneous modular weights. Hence the new generator remains neutral, has the same spectrum and vanishes on $R$. The rotation belongs to the timed algebra and commutes with the untimed one. The regional ratios on p.~3 are respectively conjugated and unchanged. Since $L_\theta$ commutes with all label operators, (1) and the ordered commutator norm survive.
+
+\subh{At the transfer time}
+The endpoints still exchange with matter operation $D$. The middle block is
+\[
+ L_\theta X L_\theta^*\otimes S
+       =\begin{pmatrix}z&f\\ f&-z\end{pmatrix}\otimes S,\qquad
+ z=\sin(2\theta),\quad f=\cos(2\theta).
+\]
+At $\theta=\pi/4$ the two middle words stay fixed with operations $+S$ and $-S$. Equation (2) counts four diagonal changes and two endpoint moves. The full transfer is rational and costs $\log_2 7$ bits. The two balancing words remain orthogonal, so a single balancing position distinguishes the alternatives perfectly.
+
+\boxx{\tagline{Instantaneous locality}At this angle the generator replaces the middle link by diagonal terms $+2S,-2S$ in addition to the common identity. Its remaining links join each endpoint to each middle position. Every one changes just two of the four records. Controls can still depend on the unchanged positions. This is the change limit in the \bal{9}, with the original path condition relaxed. It is weaker than a two-body Hamiltonian.}
+
+\pg{07}{Why the matter experiment cannot tell}{EQUALITY AT ALL TIMES FOR THE ORIGINAL PREPARATION}
+The independent pulsed records give the single-triple matrices
+\[
+         W_s=\begin{pmatrix}b&\xi\\\bar\xi&d\end{pmatrix},
+                 \qquad B_s=\diag(u,v)
+\]
+after restriction to the marked levels, before normalization. The original pulse conserves a real position difference which the reflected transition changes (p.~12). This forces its off-diagonal expectation to vanish at every pulse strength $s$.
+
+Compress $W_s^{\otimes2}\otimes B_s^{\otimes2}$ to $T$. The four balancing words are distinct, so the reduced clock matrix is
+\[
+       \Gamma_s=\diag(b^2v^2,\ bd\,uv,\ bd\,uv,\ d^2u^2).
+\]
+Its trace $(bv+du)^2$ gives the activation. The middle pair is maximally mixed conditional on occupying it. Consequently $L_\theta\Gamma_s L_\theta^*=\Gamma_s$.
+
+\subh{An identity of output channels}
+For any independent matter and reference state $\sigma$, write $V_t=e^{-\ii tH}$ and $V_t^\theta=e^{-\ii t H_\theta}$. On the selected block
+\[
+  V_t^\theta(\Gamma_s\otimes\sigma)V_t^{\theta *}
+       =L_\theta V_t(\Gamma_s\otimes\sigma)V_t^*L_\theta^* .
+\]
+Taking the clock trace removes this last rotation. Matched addresses can be traced first since every gate acts identically in those coordinates. The rejected contribution is unchanged, and cross terms with rejection vanish in the clock trace. The same cancellation works between successive matter instruments, or measurements that distinguish the endpoints and the middle pair as a whole.
+
+For the two probe reads in the \bal{8}, with $R'$ tracial and $\langle X_L\rangle=x$ independent of the sign, the common unconditioned probability is
+\[
+            (b^2v^2+d^2u^2)\,\frac{1+x}{4}\,\sin^6t .
+\]
+At $t_*$ even the matter output conditioned on each final clock word agrees, since the middle block of the original output is again proportional to the position identity. Conditioning on a particular \emph{initial} middle word changes the experiment.
+
+\pg{08}{A position test separates the clocks}{START WITH ONE NAMED INPUT}
+\noindent\includegraphics[width=\linewidth]{cuts.pdf}
+
+Put $s_t=\sin t$, $c_t=\cos t$. Expanding the three independent flips in the symmetric cube gives endpoint probability $s_t^6$ and original middle transition probability $s_t^2(2c_t^2-s_t^2)^2$. The middle submatrix of the propagator has equal scalar diagonal entries and equal off-diagonal multiples of $S$. Rotation through $\pi/4$ diagonalizes it for every $t$. In particular
+\[
+ \Pr(10\mid 01,\text{selected at input},t_*)=
+   \begin{cases}1&\text{original},\\0&\text{rotated}.\end{cases}
+\]
+Here the displayed bits are working positions. Simply keeping both input and output results suffices.
+
+From endpoint zero the original middle amplitudes have relative phase $\pm\ii$ and matter factors $U_1,SU_1$. Their interference has zero real part because $S$ is Hermitian. After the rotation each middle position has probability $3s_t^2 c_t^2/2$. At $t=\pi/4$ both probabilities are $3/8$, giving a full bit in the balancing pair conditional on a middle outcome.
+
+\boxx[alert]{\warn{Precision matters}At $\tan\theta=10000/10001$ the transfer probability $f^2$ is about $10^{-8}$ and the exact rate is still $\log_2 9$. At $\tan\theta=1$ it drops to $\log_2 7$. This statement takes tensor powers at fixed target. It gives no discontinuity claim for a fixed experimental tolerance.}
+
+\pg{09}{Seven is sharp for this matter channel}{PERFECT ENDPOINT EXCHANGE AND UNRESOLVED MIDDLE INPUTS}
+Stay on $T$ with literal idle extension. Require the exact exchange with $D$ on the two endpoints. Given a maximally mixed middle clock, require the matter output channel $Y\mapsto SYS^*$ for every matter input $Y$. These are stronger requirements than a single field probability. The example on p.~6 meets them.
+
+Unitarity leaves a separate two-position unitary on the middle. Its four blocks $V_{ij}$ give the Kraus operators $V_{ij}/\sqrt{2}$ after averaging the input and forgetting the output position. Vectorize matrices as vectors $|A\rangle\!\rangle$. The Choi matrix identity is
+\[
+  \tfrac12\sum_{i,j=1,2}|V_{ij}\rangle\!\rangle\langle\!\langle V_{ij}|
+       = |S\rangle\!\rangle\langle\!\langle S| .
+\]
+Positivity forces each vector into the line through $S$. Thus the middle unitary has the form $A\otimes S$ with $A$ a two by two unitary. Since $S$ is nonscalar, both diagonal blocks differ from $I$. The two off-diagonal blocks are either both zero or both nonzero. By (2), for rational transfers,
+\[
+    2^{\amp}=\begin{cases}
+       7& A\text{ diagonal},\\
+       9& A\text{ with a nonzero off-diagonal entry}.
+    \end{cases}                                                     \tag{3}
+\]
+The seven-label minimum is attained even with the spectrum and matter history on pp.~6--7. No optimality over all adelic interactions is claimed.
+
+\subh{What if the rejected words receive arbitrary signs?}
+For the exact reversal on $T$, the working cut still costs at least nine labels. In the diagonal part retain the four working words and one remainder word, and do the same on the balancing side. Order columns by the matched words. The first four diagonal entries are zero and every other entry is $\pm1$, with matter identity suppressed. Modulo two, subtract the last row from every other row to obtain rank five. The four shifts separately give rank four. This argument allows a distinct sign on each rejected word and requires no factorization of those signs.
+
+\pg{10}{Does the budget hold throughout the trip?}{THE DIFFERENCE BETWEEN ONE TRANSFER AND ALL PROPAGATORS}
+The support proof of (2) also gives the ordinary complex matrix rank of the working cut, without a rationality requirement. It yields a stronger conclusion for the complete time history.
+
+\boxx{\tagline{A bound at intermediate times}Suppose an autonomous finite clock on $T$ is literally idle on $R$ for all times. From endpoint zero it can visit both middle positions, and at some $t_*$ it moves every endpoint-zero state perfectly to endpoint three with a unitary matter operation. Its working cut has rank at least $15$ except at isolated times.}
+
+Write $V(t)=\exp(-\ii tH)$. Every block is analytic in $t$. The blocks from zero to the three other positions are nonzero functions by assumption. Their reverses are nonzero functions by $V(-t)=V(t)^*$. Also
+\[
+      V_{i0}(t+t_*)=V_{i3}(t)V_{30}(t_*),\qquad i=1,2 .
+\]
+This gives four further directed moves including the reverses. Outside a discrete set all ten moves occur simultaneously. Unitarity gives four diagonal changes. The identity adds one. The rotated clock attains fifteen by p.~8. The original clock has both middle moves as well, giving seventeen.
+
+\subh{Even the common clock exceeds eight}
+For the original $C$ propagator, select working indices $0,1,3$ and their nine matrix units. The three matching balancing words are distinct. At generic times the six moves and three diagonal changes are nonzero by the symmetric cube formula. These nine rows are independent after separating the identity using a working remainder. A balancing remainder makes the identity independent too. Thus the working cut alone has rank at least ten.
+
+\boxx[alert]{\warn{Accounting}A uniform bound of eight on these cut ranks would discard even the original shared path. The generic ranks are complex linear algebra. ATG prices here apply to rational representatives at a specified instant. Pricing a generator, a circuit of incremental gates, or an approximation to a continuous path requires a further definition.}
 
 \end{document}
