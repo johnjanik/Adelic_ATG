@@ -209,4 +209,99 @@ In each experiment require a state-preserving conditional expectation onto the a
 \boxx{\tagline{Claim}These two tests confine any silent record to a single position. If silence also preserves the modular inclusions for two distinct original pivots, the silent operation is $R\mapsto qR$. The proof on pp.~5--8 uses only one central projection of each original algebra.}
 
 
+\pg{05}{A rectangle of four compatible words}{THE RANDOM WAIT EXPOSES TWO SIMULTANEOUS RECORDS}
+Conditional on a particular first partner, the number of failures has law $(1-q)q^k$ because no position changes. Independent retries multiply each coherence by the same entry $C_{uw}$ at each failure. The immediate and eventual states are therefore
+\[
+ H^j\circ R_j,\qquad H^j\circ T\circ R_j,\qquad
+ T_{uw}=\sum_{k\ge0}(1-q)q^k C_{uw}^k=\frac{1-q}{1-qC_{uw}} .
+\]
+Here $u,w$ are compatible words. Both states have the same uniform diagonal. If both factor, their entrywise ratio factors as $T=A\otimes B$ with unit diagonals, since all entries of the immediate state are nonzero. The factors can be read off from the two coordinate slices of $T$.
+
+\noindent\includegraphics[width=\linewidth]{rectangle.pdf}
+
+Choose any two spectator words $b,c$. Write $\alpha=1/A_{01}$ and $\beta=1/B_{bc}$. These are entrywise reciprocals. On each edge
+\[
+ \Re(1/T_{uw})-1=\frac{q}{1-q}(1-\Re C_{uw})\ge0
+\]
+with equality only at $C_{uw}=1$. On the four words in row order use the alternating vector $v=(1,-1,-1,1)$. The constant matrix contributes zero. Substituting $qC_{uw}=1-(1-q)/T_{uw}$ gives
+\[
+ 0\le v^*Cv=-\frac{4(1-q)}q\,(\Re\alpha-1)(\Re\beta-1)\le0 .
+\]
+
+\boxx{\tagline{Dichotomy on one hit support}Either the silent vector is unchanged by the pair flip, for every spectator, or the silent vector depends only on the pair orientation. In the second case there are exactly two distinct vectors. Complex phases are included.}
+
+
+\pg{06}{Gluing the hit supports}{THE ONLY REMAINING RECORD IS ONE BIT OF ONE SITE}
+Call $j$ active if flipping the valid pair $(h,j)$ changes its silent vector. By p.~5 this then occurs for every spectator. On that support write the two vectors as $v^j_+,v^j_-$ according to the pivot sign. For an inactive $j$ the transposition $(h,j)$ leaves the vector unchanged on every word, including the ones with equal bits.
+
+\subh{No active partner}
+The star of transpositions generates all permutations of the $2r$ sites. Its action is transitive on balanced words, so the silent vectors are identical.
+
+\subh{One active partner}
+If only $j$ is active, the other star transpositions generate every permutation fixing $j$. Balanced words with fixed $j$ bit form one orbit. Consequently only the $j$ bit can appear in the silent vector.
+
+\subh{At least two active partners}
+Any two active supports overlap for each pivot sign since $r\ge2$. Their two ordered vectors therefore agree, say $v_+,v_-$.
+
+Suppose $k$ were inactive. Choose distinct active $j,\ell$ and set $h,\ell$ up and $j,k$ down. Fill the other sites to balance. This word has vector $v_+$ by the support of $j$. Swap $h,k$. The new word has vector $v_-$ by the support of $\ell$. Inactivity of $k$ makes them equal, contradicting activity. All partners are thus active and the vector depends only on $h$.
+
+\boxx{\tagline{Classification}Under the two accepted-pair tests every possible Gram matrix comes from vectors $u_+,u_-$ at a single site $i$, allowing equality. Conversely any such assignment passes both tests with ideal hits. On each hit support the site is either in the pair or among the spectators, so even the entire waiting multiplier acts on only one side.}
+
+No invariance under relabeling or assumption of identical amplitudes on complementary words entered the proof. For $r=1$ there is no spectator test.
+
+
+\pg{07}{How much a single site can hide}{A SHARP LOSS AND THE LIMIT OF ONE PIVOT}
+Write $c$ for the Gram entry from the up group to the down group at site $i$. All within-group entries are one. Removing a diagonal phase makes the cross entry $|c|$. Thus $\sigma$ is unitarily equivalent to
+\[
+          \tfrac{1+|c|}{2}\rho+\tfrac{1-|c|}{2}Z_i\rho Z_i .
+\]
+The input and its flip exchange the eigenvalues $\lambda_0,\lambda_1$ on the span of $e,Z_i e$. On its orthogonal complement each is bounded above by $\lambda_1$. Hence
+\[
+ \boxed{\ \lambda_0-\lambda_{\max}(\sigma)
+               =\tfrac12(1-|c|)(\lambda_0-\lambda_1).\ }
+\]
+Coincident rays preserve the peak, while coincident vectors preserve every matrix element. A hidden orthogonal bit maximizes the loss in this class.
+
+\subh{A sharp counterexample at the search pivot}
+For $i=h$, use ideal hits and on a return copy the pivot sign to a neutral memory. This is the $c=0$ case, realizable with the two signed arrows (\sil{15}). Every immediate and eventual pair test passes. The silent density belongs to $\Nh$, as does the density for general complex $c$, since $\rho,Z_h$ and the phase conjugation lie in that algebra. The original averaging expectation is still available.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Six records, $x=0.2$ & Peak & Loss\\
+\midrule
+Unchanged or pure phase & 0.1584 & 0\\
+$|c|=1/2$ & 0.1372 & 0.0212\\
+Orthogonal silent record & 0.1160 & 0.0424\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxx[alert]{\warn{Why the second pivot matters}An expectation onto the original algebra at the leaking site sees no obstruction. The other pivot contains a central projection that tests how the two sign groups mix.}
+
+
+\pg{08}{Two original centers close the exception}{THE EXTRA EXPECTATIONS NEED ONLY HOLD AFTER SILENCE}
+For each original pivot $j$, the projection
+\[
+    P_j^{\rm top}=\proj e+\proj{Z_je}
+\]
+is central in $\Nm_j$. Indeed $W_j^2$ is $rI$ plus the adjacency of exchanges away from $j$. Its top eigenspace consists of the constants on each of the two connected $j$ slices. The projection also commutes with $Z_j$. On four and six records these are the original modular orbit algebras (\tri{13}).
+
+A $\sigma$-preserving conditional expectation onto $\Nm_j$ forces $[\sigma,P_j^{\rm top}]=0$. Apply bimodularity on either side of an arbitrary observable and move the central projection across the image. Two distinct $j$ guarantee one different from the site $i$ of p.~6.
+
+\subh{Test the constant vector on the upper slice of that pivot}
+The $i$ up and down populations there are $a=\binom{2r-2}{r-2}$ and $b=\binom{2r-2}{r-1}$, with $a<b$. The total mass of entries of $\rho$ from the first group to the second is
+\[
+ L=\frac an\sum_{d=1}^{r-1}\binom{r-2}{d-1}\binom rd x^d>0 .
+\]
+Each exchange must drop $i$ and keep $j$. The original row sums on the slice agree. Their average changes in the two groups are $(c-1)L/a$ and $(\bar c-1)L/b$. Commutation requires equality. Taking real parts forces $c=1$.
+
+\boxx{\tagline{Conclusion}The two pair tests and two original centers force exact scalar silence. It even suffices to test the two central commutators. Projecting the normalized slice constant onto the normalized contrast of the two groups after applying $\sigma$ gives the bound
+\[
+ \|[\sigma,P_j^{\rm top}]\|_{\rm op}\ \ge\
+ \frac{\sqrt{ab}}{a+b}\,L(1/a-1/b)(1-\Re c).
+\]
+With exact pair tests and fixed $r$, errors $o(x)$ in both centers force $c\to1$ in the weak pulse limit.}
+
+
 \end{document}
