@@ -89,10 +89,25 @@ def autonomous():
         t=ratio*pi/nu
         actual=expm(1j*t*H)
         assert norm(actual-V@expm(1j*t*H0)@V.conj().T,2)<3e-12
+        # Direct output from a balanced bright-dark input. Keep the two flag
+        # levels accessible. Test real and imaginary parts of the coherence.
+        b=np.ones(4)/2
+        dark=np.array([1.,-1.,0.,0.])/np.sqrt(2)
+        lo=np.array([1.,0.])
+        sensor=np.array([1.,-2j,3j,-1.])/np.sqrt(15)
+        free=expm(1j*t*S)
+        z=np.vdot(free@sensor,phase@free@phase.conj().T@sensor)
+        state=kron(sensor,kron((b+dark)/np.sqrt(2),kron(lo,beta)))
+        final=kron(I(4),expm(-1j*t*A))@actual@state
+        O=2*kron(I(4),kron(np.outer(dark,b),kron(X,I(L))))
+        upper=kron(I(4),kron(I(4),kron(Q,I(L))))
+        assert abs(2*np.vdot(final,upper@final)-(1-z.real)/2)<1e-12
+        assert abs(np.vdot(final,O@final)-np.cos(pi/4)*(1-z)/2)<1e-12
         if ratio==1.:
             assert norm(actual[:d,-d:]-(I(d)-2*B)@expm(1j*t*A))<2e-12
         if ratio==2.:
             assert norm(actual[-d:,-d:]-expm(1j*t*A))<2e-12
+    print('Joint phase and population identity at five times with noncommuting sensor effects passed.')
     # A common conserving reversal cancels the elapsed phase of the loaded flag.
     W=I(d)-2*B
     t=pi/(2*omega)

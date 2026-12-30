@@ -146,11 +146,11 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 The bright part of an unknown input should move a flag from its lower arithmetic address to its matched upper address. The dark part should leave it alone. Someone holding the logical system and flag must still see interference after discarding the timing and supply records. A detector that always announces the right population can fail this test completely.
 
 \subh{A quantitative construction}
-Under one fixed generator, $6{,}172{,}221$ independent arithmetic timing records suffice for a false flip probability and a missed flip probability each below $10^{-4}$ at the first peak. A coherent supply occupying 314 energy levels makes the joint vector error below $0.02$ there, including an arbitrary reference. These are sufficient sizes for a particular preparation. The actual moving source has a separate signal bound.
+Under one fixed generator, $6{,}172{,}221$ independent arithmetic timing records suffice for a false flip probability and a missed flip probability each below $2.5\,10^{-5}$ at the first peak. A coherent supply occupying 314 energy levels retains over $99.9925\%$ of the interference there. The reduced error is below $0.000050$ on lower inputs with any reference. These are sufficient sizes for a particular preparation. The actual moving source has a separate signal bound.
 
 \boxx[alert]{\warn{What remains to be derived}The original product pulse supplies neither the contact between records nor this initialization. The construction loads a flag. A conserving reversal with the same supply cancels the free phase needed by the longer computation.}
 
-{\small\color{grey}The test and obstruction occupy pp.~2--5. Pages 6--12 construct the receiver. Pages 13--15 replace the ideal supply by arithmetic records. Pages 16--19 address a travelling input, cost and reversal.}
+{\small\color{grey}The test and obstruction occupy pp.~2--5. Pages 6--13 construct the receiver. Pages 14--16 replace the ideal supply by arithmetic records. Pages 17--20 address a travelling input, cost and reversal.}
 
 \pg{02}{Two arithmetic frequencies}{THE ORIGINAL MEASURE, PULSE AND CALIBRATION}
 On the \window, pp.~4--5, a position satisfies
@@ -312,5 +312,132 @@ Replace $\Vi_f^*$ on entry by the corresponding scalar phase on $B$, propagate f
                               b(0)+b(t).
 \]
 This holds for arbitrary register inputs with a reference independent of the prepared signals. The proof uses no joint measurement or independence of successive times. Replacing $R$ by the desired flag flip adds the error on p.~6.
+
+\pg{09}{Keeping false initializations rare}{A THRESHOLD ON THE ORIGINAL LOWER PROBABILITY}
+In the arithmetic clock choose $f(a)=3z^2-2z^3$ for $z$ equal to $16a/p-21$ clipped to $[0,1]$. Thus $f=0$ up to $21p/16$ and $f=1$ from $22p/16$ onward. Take $n$ independent records. At any fixed time the spectral law of $nA_n$ under free evolution is binomial with mean $nm(t)$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Trial and interval & Free mean & Desired action\\
+\midrule
+Idle, all times & $20p/16$ & Identity\\
+Active, $0\le t/T\le0.5$ & $\le20p/16$ & Identity\\
+Active, $0.8\le t/T\le1.2$ & $\ge23p/16$ & Flip on bright\\
+Active, $1.5\le t/T\le2$ & $\le20p/16$ & Identity\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The active bounds repeat every $2T$ by p.~7. With $d(a\Vert b)$ the binary relative entropy, the Chernoff exponents for leaving the appropriate constant part of the response satisfy
+\[
+ \begin{aligned}
+ c_0&=d(21p/16\Vert20p/16)>2.1638254036\,10^{-6},\\
+ c_1&=d(22p/16\Vert23p/16)>1.9414292682\,10^{-6}.
+ \end{aligned}
+\]
+Indeed $d(a\Vert b)=a\log(a/b)+(1-a)\log((1-a)/(1-b))$ increases as $b$ moves away from $a$ on either side. Within the desired part the scalar phase is exact. Elsewhere its error is at most two, so with $c=\min(c_0,c_1)$,
+\[
+                         b(0)+b(t)\le4e^{-nc/2}.
+\]
+
+\boxx{\tagline{Guaranteed at $n=6{,}172{,}221$}The timing vector error is below $0.01$. On the guarded supply the comparison operation has zero wrong population. Projecting the vector difference onto that outcome and squaring bounds each false or missed flip probability by $10^{-4}$. Dark inputs are unchanged exactly.}
+
+The guarantee concerns a read at any specified time in the indicated intervals. Repeated monitoring would change the experiment. The autonomous dynamics returns to the initial register action each period.
+
+\pg{10}{During the turn and after the peak}{UNIFORM COHERENCE AND THE STRENGTH OF THE CONTACT}
+\noindent\includegraphics[width=\linewidth]{waves.pdf}
+
+For $m=314$ occupied supply levels, p.~9 gives joint vector error below $0.02$ on the constant intervals against the ideal flag action, with all free motions retained. Thus each norm-one quadrature differs by less than $0.04$. This bound includes the timing records. The visibility on p.~6 isolates just the supply.
+
+\subh{A uniform estimate through the transition}
+For the threshold function, $\operatorname{Lip}(f)=24/p$. The variance of $A_n$ is at most $1.5p/n$. Spectral calculus on the free vector therefore gives
+\[
+       b(0)+b(t)\le 2e^{-nc_0/2}+
+                     \frac{24\pi}{p}\sqrt{\frac{1.5p}{n}} .
+\]
+Taking $242{,}731{,}898{,}005$ records suffices for timing vector error below $0.01$ at every time. The target during the transition is the partial unitary on p.~8. Small errors at the two endpoints alone would leave open a temporary loss of coherence.
+
+\subh{How large is the interaction?}
+One off-diagonal timing term changes $A_n$ by $1/n$. Its magnitude is $\nu/2$, and conjugation changes its phase by at most $\pi\operatorname{Lip}(f)/n$. The diagonal and the unselected sectors commute with $A_n$. Summing the bounds gives
+\[
+                 \|H_f-H_0\|\le12\pi\nu/p<10{,}878 .
+\]
+This bound is uniform in the count. The interaction still consults the collective count, and the preparation entropy of the $6{,}172{,}221$ active records against idle on p.~7 is about $879.19$ nats.
+
+\pg{11}{A receiver that reads one record per term}{AN EXACT ALTERNATIVE TO THE THRESHOLD}
+Take $f(a)=2a/p$ in the same Hamiltonian. Then $Z_f$ factors as a product of $Z=e^{\ii\theta P}$, $\theta=2\pi/(np)$. The interaction is
+\[
+          H_f-H_0=\sum_j (ZKZ^*-K)_j\otimes B .
+\]
+Each term uses one timing record and the same register with its supply. Their norms sum to $n\nu|\sin(\theta/2)|\le\pi\nu/p<907$. The register operation $B$ can still involve many sites.
+
+\subh{Trace out all the timing records}
+The $B$ block evolves under the conjugated sensor generator and its complement under the original one. In the register interaction picture the diagonal blocks stay fixed. The $B$ to $I-B$ cross term $B\rho(I-B)$ acquires a multiplier $z^n$ with
+\[
+          z=\operatorname{Tr}(\sigma e^{-\ii tK}Z e^{\ii tK} Z^*).
+\]
+Here $\sigma$ includes the unchanged complement of the pair. Multiplying the two-dimensional matrices of p.~7 and adding its weight gives, with $\Delta=1-\cos\phi$ and $h'=p\sin^2(\theta/2)$,
+\[
+ \begin{aligned}
+ z_a&=1-\tfrac52 h'\Delta+\tfrac{\ii p}{4}\sin\theta\,\Delta,\\
+ z_i&=1-\tfrac52 h'\Delta-\tfrac{\ii}{2}h'\sin\phi .
+ \end{aligned}
+\]
+In the large bank limit $z_a^n\to e^{\ii\alpha}$ for $\alpha=\pi\sin^2(\phi/2)$, and $z_i^n\to1$.
+
+\boxx{\tagline{Exact error with a reference}For either target phase $\alpha$ the half diamond distance from the register channel of $e^{\ii\alpha B}$ is $|z^n-e^{\ii\alpha}|/2$. Indeed for a purified input with $B$ weight $a$ the trace distance is $|z^n-e^{\ii\alpha}|\sqrt{a(1-a)}$ by the two off-diagonal blocks. It is largest at $a=1/2$.}
+
+For an initially lower bright input on the guarded supply, $W_R$ maps the input entirely upstairs. The upper probability is exactly $(1-\real z^n)/2$.
+
+\pg{12}{How many independent timing records?}{THE ADDITIVE RECEIVER AT FINITE SIZE}
+\noindent\includegraphics[width=\linewidth]{sensitivity.pdf}
+
+At finite $n$ the sensor retains information about $B$. The two sensor histories have overlap $z^n$ on a purification. The loss of contrast is present even with a perfect population exchange.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Records & Peak miss & Idle false at $T$ & Uniform bound\\
+\midrule
+$100{,}000$ & $0.148032$ & $0.148049$ & $0.176136$\\
+$2{,}000{,}000$ & $0.008702$ & $0.008703$ & $0.008782$\\
+$6{,}172{,}221$ & $0.002836$ & $0.002837$ & $0.002846$\\
+$200{,}000{,}000$ & $0.00008777$ & $0.00008779$ & $0.00008781$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Proof of the last column}
+Use $|z^n-e^{\ii\alpha}|\le n|z-e^{\ii\alpha/n}|$ by telescoping contractions. For the active input, replace $\sin\theta$ by $\theta$ at cost at most $\theta^3/6$ before multiplying by $p\Delta/4$. The linear term then equals $\ii\alpha/n$. The exponential remainder is bounded by $\alpha^2/(2n^2)$. For idle, $\alpha=0$ and the real and imaginary deviations together have modulus at most $5h'$ since $25\Delta^2+\sin^2\phi\le100$. Both satisfy
+\[
+ \tfrac12|z^n-e^{\ii\alpha}|\le
+ \tfrac12\left(\frac{5\pi^2}{np}+\frac{\pi\theta^2}{6}+
+                         \frac{\pi^2}{2n}\right).
+\]
+This controls the reduced register including the bank at every time, with the sensor traced out. To compare to the ideal partial flag operation on p.~6 add at most $\eta_m$. The threshold proof bounds the stronger joint vector error but uses a different interaction.
+
+\pg{13}{An interference prediction for the whole device}{COMBINING THE SUPPLY AND THE RECEIVER}
+The cross term of p.~11 has a simple extension to every response $f$. Write $U=e^{\ii t\tk}$ and let $\xi$ purify the sensor preparation. Define
+\[
+       z_f=\langle\xi,U^*Z_fU Z_f^*\xi\rangle .
+\]
+The dark input rides entirely on the free sensor branch. A bright input has an unflipped amplitude proportional to $(U+Z_fU Z_f^*)\xi/2$ and a shifted, flipped amplitude proportional to $(U-Z_fU Z_f^*)\xi/2$. Thus for the guarded supply and a lower flag, in the register interaction picture,
+\[
+ \boxed{\quad P_{\rm up|bright}=\frac{1-\real z_f}{2},\qquad
+          \langle O\rangle_{\rm balanced}=v_m\,\frac{1-z_f}{2} .\quad}
+\]
+In particular, $\real\langle O\rangle=v_m P_{\rm up|bright}$. An incoherent donor can have precisely the same upper probability and zero interference.
+
+\subh{A stronger estimate after discarding the sensors}
+On the constant intervals of p.~9 put $u_j=e^{\ii\pi f(m(j))}$ for $j=0,t$, $L_t=U^*Z_fU-u_t I$ and $L_0=Z_f-u_0 I$. Here $u_j$ are scalar phases only. Each remainder vanishes outside a tail of probability at most $a=e^{-nc}$ and has norm at most two. Hence
+\[
+ |\langle L_j\rangle|\le2a,\qquad
+ |\langle L_tL_0^*\rangle|\le
+ \|L_t^*\xi\|\|L_0^*\xi\|\le4a .
+\]
+Expansion gives $|z_f-u_t\overline{u_0}|\le8a$, without any commutation requirement between the two tail projections. The half diamond bound on the register is $4a$ by the block argument of p.~11.
+
+\boxx{\tagline{Full result at the first peak}For $n=6{,}172{,}221$ and $m=314$ this bounds each wrong population by $0.000025$. The real interference exceeds $0.999925$. The reduced trace distance to the ideal load, uniform on lower inputs with any reference, is below $0.000050$ by adding $(1-v_m)/2$. The joint vector bound of p.~10 still applies.}
 
 \end{document}

@@ -45,9 +45,18 @@ def certificate():
         uniform=max(ceil(2*ln(4/tol,1)/d0),
                     ceil((2*PI[1]*24/lo/tol)**2*3*hi/2))
         entropy=upper(n*hi*ln(r,1)/4,6)
-        rows.append([float(tol),n,uniform,entropy])
+        reg=tol**2/4  # 4 exp(-n c) <= tol^2/4.
+        if tol==F(1,100):
+            angle=PI[1]/315
+            visibility=1-angle**2/2
+            assert n==6172221 and reg==F(1,40000)
+            assert (1-reg)*visibility>F('.999925')
+            assert reg+(1-visibility)/2<F('.000050')
+            print('Lower-input interference above',lower((1-reg)*visibility),
+                  'reduced error below',upper(reg+(1-visibility)/2))
+        rows.append([float(tol),n,uniform,entropy,upper(reg)])
         print('Vector tolerance',float(tol),'plateaus',n,'throughout',uniform,'nats on plateaus below',entropy)
-    write('counts','vector_tolerance endpoint_count all_times_count restricted_nats_upper',rows)
+    write('counts','vector_tolerance endpoint_count all_times_count restricted_nats_upper reduced_plateau_bound',rows)
     return (lo+hi)/2
 
 
