@@ -37,39 +37,21 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 
 \newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
 \newcommand{\C}{\mathbb C}
-\newcommand{\E}{\mathbb E}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
 \newcommand{\diag}{\operatorname{diag}}
-\newcommand{\D}{\mathcal D}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
-\newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
-\newcommand{\Rea}{\operatorname{Re}}
-\newcommand{\refp}[1]{\bhi{internal-reference}{reference study}, p.~#1}
-\newcommand{\T}{\mathcal T}
-\newcommand{\Ct}{\mathcal C}
-\newcommand{\id}{\mathrm{id}}
 \newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
-\newcommand{\tanp}[1]{\bhi{tangent}{calibration study}, p.~#1}
 \newcommand{\td}{\operatorname{TD}}
-\newcommand{\A}{\mathcal A}
-\newcommand{\Tmin}{\mathcal T_*}
-\newcommand{\vN}{\operatorname{vN}}
 \newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
-\newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\op}{\operatorname{op}}
-\newcommand{\rank}{\operatorname{rank}}
-\newcommand{\supp}{\operatorname{supp}}
 \newcommand{\proj}[1]{\ket{#1}\bra{#1}}
 \newcommand{\bp}{\mathsf b}
 \newcommand{\ap}{\mathsf a}
 \newcommand{\mc}{\mathcal M}
-\newcommand{\bk}{\mathcal K}
-\newcommand{\TrB}{\operatorname{Tr}_{B}}
 \begin{document}
 \color{ink}
 
@@ -90,7 +72,7 @@ The two alternatives are the middle timing positions $01$ and $10$. They have eq
 \boxx[alert]{\warn{What would suffice}Exact transmission of the coherent working superposition, after separating out the known matter operation and ignoring all unused records, forbids a distinguishing record under the hypotheses on p.~6. The measured field product alone does not test this transmission.}
 
 \pg{02}{The record and the question it answers}{DEFINE THE EXPERIMENT BEFORE TRACING ANYTHING OUT}
-Use two working triples $W_1,W_2$ and two balancing triples $B_1,B_2$. Each has levels 0 and 1 and a remainder. In a four-stage path the working word is the binary position $j=0,1,2,3$. Write $\ap=01$ and $\bp=10$ on the balancing pair. Below each colored box gives a balancing word.
+Use two working triples $W_1,W_2$ and two balancing triples $B_1,B_2$. Each has levels 0 and 1 and a remainder. In a four-stage path the working word is the binary position $j=0,1,2,3$. Write $\ap=01$ and $\bp=10$ on the balancing pair. Each colored box below gives a balancing word.
 
 \noindent\includegraphics[width=\linewidth]{exchange.pdf}
 
@@ -232,7 +214,7 @@ Use $R$ tracial, $\langle X_L\rangle=x$ independently of the sign, and the probe
 \[
               (a^2v^2+d^2u^2)\sin^6t\,\frac{1+x}{4}.                 \tag{8}
 \]
-Each output from a middle input leaves at least one probe idle, including both sides of the middle cross term for each final position. Inactive words stay idle. Thus (8) is identical at every time. At $t_*$ even all active diagonal clock blocks with the entire matter output coincide after restriction to working positions. These statements concern the measured outputs. The full records need not agree.
+Each output from a middle input leaves at least one probe idle, including both sides of the middle cross term for each final position. Inactive words stay idle. Thus (8) is identical at every time. At $t_*$ the two selections also give identical matter output matrices at each active working position. Indeed the mirror sends each input to a different final position, so the middle cross term drops out of every such block. These statements concern the measured outputs. The full records need not agree.
 
 \pg{09}{Can locality force the common word?}{A DIRECT LINK VERSUS SEVERAL LOCAL STEPS}
 In (6) the central working transition changes both $W_1$ and $W_2$. For $C$ the balancing position is fixed. For $T$ this link changes both balancing positions as well. In either path the other two links change two clock positions each.
@@ -257,7 +239,7 @@ All four steps preserve the reference. The first middle word of $C$ goes to $-\i
 \pg{10}{What arithmetic cost is being compared?}{A COMPLETE FINITE TRANSFER WITH SPECIFIED SITES}
 Use five unit-price sites. Each clock triple contributes its finite algebra $M_2\oplus\C$, including the inactive remainder. Put all logical labels, signs and probes at a fifth site. The amplitude tensor of an operator keeps its input and output indices together at each site. It includes every unused word. The matched continuous addresses carry the identity in these coordinates.
 
-We use the dyadic modular comparison and common equality tensor of \Fnd{comparison}{8}, p.~2, with the cut argument of the \prev{Black_Hole_Information/resources/bhi-10.pdf}{resource study} as specified below. A shared binary label is charged one bit per equality wire. The rate is the infimum of bits per copy for the specified amplitude. At a bipartition of sites a flattening of rational rank $r$ costs at least $\log_2 r$. Indeed merging sites permits more local maps and the equality wire flattens to an ordinary identity matrix.
+We use the dyadic modular comparison and common equality tensor of \Fnd{comparison}{8}, p.~2, with the cut argument of the \prev{Black_Hole_Information/resources/bhi-10.pdf}{resource study}, p.~3. A shared binary label is charged one bit per equality wire. The rate is the infimum of bits per copy for the specified amplitude. At a bipartition of sites a flattening of rational rank $r$ costs at least $\log_2 r$. Indeed merging sites permits more local maps and the equality wire flattens to an ordinary identity matrix.
 
 \subh{How we give the upper bounds}
 A sum of $r$ rational product terms costs at most $\log_2 r$ at the rate level. For a fixed block one can clear denominators, using projective representatives, and use the local column maps on the shared labels. Rational scalar changes are immaterial in the rate comparison, as detailed on p.~12. Coefficients of a fixed block give linear height under repetition.
@@ -323,7 +305,7 @@ The two modified generators still have the same spectrum as each other. The extr
 \subh{Two exact rank certificates}
 For $C$, (11) adds a product term to p.~12. In the table on p.~11 this term inserts a two in the formerly empty row $11$, column $00$. Hence the diagonal rank rises to four, giving total rank nine across the cut. The nine-label upper bound is attained in rate.
 
-For $T$, the original working cut still has rank nine. The new diagonal term adds a multiple of an existing column to another in the active permutation table. For the upper bound the three terms $[1100]+[1001]+2[1010]$ are the linear coefficient of
+For $T$, the original working cut still has rank nine. The new diagonal term adds a multiple of an existing row to another in the active permutation table. For the upper bound the three terms $[1100]+[1001]+2[1010]$ are the linear coefficient of
 \[
          [1]\otimes([0]+t[1])\otimes([0]+2t[1])\otimes([0]+t[1]).
 \]
@@ -347,7 +329,7 @@ With the identity completion, sharing is strictly cheaper in the four-word famil
 If both indices of the reversible density transformation are retained locally, the tensor is $U\otimes\overline U$ with sites regrouped. The cut ranks square. Taking two copies of the product decompositions or the interpolation bounds gives the matching upper rates. All entries in the table on p.~13 then double.
 
 \subh{Operator height and motion of the individual arms}
-All four complete transfers have the same operator height. In the finite position basis, including one remainder per record, they are real orthogonal with dyadic entries. The controlled turns have denominators dividing two, and the endpoint product has an entry of denominator four. For example, choosing a probe input in each exchanged pair gives two factors of $1/2$ for the two separate turns. The outer label permutations preserve this denominator. Hence the real operator norm is one and the largest finite entry norm is four at two and one at odd primes. The log operator height is $\log 4$ in natural units. The Euclidean coefficient height adds $\tfrac12\log N$ in dimension $N$, as in \Fnd{measured}{20}, p.~17.
+All four complete transfers have the same operator height. In the finite position basis, including one remainder per record, they are real orthogonal with dyadic entries. The controlled turns have denominators dividing two, and the endpoint product has an entry of denominator four. For example, choosing a probe input in each exchanged pair gives two factors of $1/2$ for the two separate turns. The outer label permutations preserve this denominator. Hence the real operator norm is one and the largest finite entry norm is four at two and one at odd primes. The log operator height for these position bases is $\log 4$ in natural units. The Euclidean coefficient height adds $\tfrac12\log N$ in dimension $N$, as in \Fnd{measured}{20}, p.~17.
 
 There is a difference if one counts scalar dilations separately along each direct link. Put $h(q)=\log\max(a,b)$ for $q=a/b$ reduced. One working or reflected move uses $4h(q)$ summed across the three arms, by \Fnd{measured}{20}, p.~6. The successive numbers of changed triples are $(2,2,2)$ for $C$ and $(2,4,2)$ for $T$. The sums are $24h(q)$ and $32h(q)$. This accounts for one traversal using those specific arrows. It is a different quantity from the tensor rate of (10).
 
@@ -477,7 +459,8 @@ By p.~19 the bad mass on either level is at most $(9/4)\rho(\mathrm{bad})$ befor
  D_{\rm addr}
      &\le e_0+e_1 \le \frac{27}{8}\frac{\rho(\mathrm{bad})}{p_A}\\
      &\le \frac{27}{8}\,\zeta(2)\,\frac{96}{5m^2}
-                    \ <\ \frac{107}{m^2}.                           \end{aligned}\tag{17}
+                    \ <\ \frac{107}{m^2}.
+\end{aligned}\tag{17}
 \]
 The balancing records in $C$ still have identical states. This bound covers their joint state with the working addresses for the middle alternatives in (12).
 
@@ -495,5 +478,57 @@ $m$ & \textbf{Candidate ratios tested} & \textbf{Bound (17)} & \textbf{With fini
 \end{tabularx}
 
 \boxx[alert]{\warn{Scope}These are sufficient test counts and upper bounds, with no claim of optimal complexity. The selector can be used for either path, so high address precision does not force sharing. For $T$ the different balancing words still give perfect discrimination for every cutoff.}
+
+\pg{21}{Can the original pulse certify forgetting?}{CORRELATIONS WITH AND WITHOUT THE BALANCING PAIR}
+Return to $C$ with its original pulse and the known matter operation removed. The conditional clock has middle entry $c_s=uv|z|^2/M_s$ by p.~8. Consider neutral rotations controlled by the working positions on the two middle balancing levels, acting only on the labels, with all addresses transported unchanged. Let $m$ be the overlap of the resulting two balancing vectors starting from $\ap$.
+
+On restriction to the working labels the middle entry becomes $m c_s$ up to conjugation. The populations are unchanged and the other coherences were zero. Consequently the trace distance from the original working state is exactly
+\[
+             \delta_s=c_s|1-m|,\qquad D_B=\sqrt{1-|m|^2}.
+\]
+For $c_s>0$ this gives the sharp implication
+\[
+        D_B\le\sqrt{1-(1-\delta_s/c_s)_+^2}.                          \tag{18}
+\]
+Real rotations realize equality for $0\le\delta_s\le c_s$. The calculation uses the product of the original pulse matrices and label-only rotations. It does not require pure working addresses. It bounds the balancing pair, leaving the separate address test on p.~15 necessary.
+
+\subh{The distinction between a working and a logical exchange}
+Retaining the calibrated working state exactly would rule out a label tag in this experiment. As $s\to0$ on a calibrated edge where $c_s$ is quadratic, an error $o(s^2)$ on that conditional state would suffice. At the other extreme, the change from $F_1$ has size $c_s$ and leaves a perfect record. The selected contribution to the unconditional error, retaining a common failure symbol, is $M_s c_s$.
+
+If instead the comparison may decode with the balancing records, the inverse of the writer restores every logical input. The transported clock sector still contains its exchange. Even exact modular agreement of regions transported by the same neutral conjugation is unchanged, since both restricted states and the intersection are carried along.
+
+\boxx[alert]{\warn{Connection with the earlier result}The \tim{26} fixes the phase under specified overlap and clock assumptions. To deduce no record, one must also identify the exchange with a working observable accessible after omitting the balancing records. Neither the product statistic (8) nor reversibility gives that identification.}
+
+\pg{22}{How the calculations were checked}{REPRODUCTION AND LIMITS}
+The script \texttt{check\_balance.py} tests the finite representations and the arithmetic estimates separately.
+
+\subh{Matter and timing}
+For each fixed hidden sign the matter factor has dimension $2^2\cdot3^2=36$. The program forms the three link matrices separately and exponentiates the $144$-dimensional active path. It checks the mirror at $\pi/2$, inversion to numerical precision, and (8) at five times and three input polarizations. It keeps all $3^4$ clock labels in the source, including the remainder at each site. The complement is checked as a separate invariant block. Its factorization is exact.
+
+For these matrix checks the normalized working pair is
+$e^{0.49\ii X}\diag(0.4,0.6)e^{-0.49\ii X}$, and the balancing pair has diagonal $(0.4,0.6)$. Each has active probability $0.7$. The resulting four-word activation is $0.0573800$. This numerical test is separate from the arithmetic estimates of p.~18. Both signs give the same product measurement to within $10^{-12}$ of (8).
+
+\subh{Tensor prices}
+The program represents each operator as a sparse rational sum in local independent matrices. On the matter site $I,S,D$ are independent. The first two are independent on labels, and $D$ moves a probe. Exact rational matrix ranks test every cut against the stated upper bounds. A search for triples of neighboring binary words verifies each interpolation identity on all sixteen diagonal coordinates. No approximate numerical rank enters the prices.
+
+\subh{Haar calculations}
+With $w=1/x$ the shell density is $\dd w/w^2$ for the trace and $\dd w/w$ for the state, before normalization. For each required dilation $a/b$ the finite index is $bL_j/\gcd(a,L_j)$ at target depth $j=\lfloor bw/a\rfloor$. Split at every depth change and combine all indices by least common multiple. The calculation follows the \tim{12}. Cutoffs 48 and 64 agree at the displayed precision.
+
+On the exact two- and three-vertex matrices (14), the program checks the log odds coefficient (15) by direct exponentiation. The finite-cutoff table uses divisibility bounds. These bounds are conservative and make no claim about the thermodynamic cost of implementing a test.
+
+\pg{23}{What does reversibility require?}{CONCLUSION}
+\boxx{\tagline{Answer}The two balancing levels at the same energy can store a full bit identifying the timing alternative. That bit can be written and undone reversibly while retaining every measured working position and matter statistic. A direct four-stage interaction can also generate the record during propagation. Energy conservation fixes the total occupation and leaves room for this information.}
+
+\subh{Three conclusions depend on what is held fixed}
+\textbf{If the same coherent signal must remain on the working pair,} the complete complementary state must be independent of the alternative under the common-input hypotheses on p.~6. For the actual pulsed input, (18) quantifies how accurately a working measurement must be retained to exclude a record written on the balancing labels.
+
+\textbf{If one minimizes the full transfer rate in the four-word family with the inactive sector fixed,} the common word wins by $\log_2(9/8)$ shared bits. This uses a specific arithmetic comparison. The phase experiment on p.~13 shows why the statement of what happens to unused inputs matters. We have no deduction that physical dynamics minimizes that rate.
+
+\textbf{If every unused arithmetic coordinate matters,} equal balancing positions alone are insufficient. The full ratio-two addresses carry a detectable second-order distinction. Pages 18--20 give an exact smaller example and a sequence of finite filters with an explicit uniform bound.
+
+\subh{A next test for the program}
+Can the local arithmetic interaction itself constrain the action on the rejected quantum sector and bound the shared amplitude rate strictly below $\log_2 9$ while allowing the common transfer? A useful comparison would hold the matter readout, phase convention, accepted records and actual operation on the complement fixed. It should also allow other neutral implementations beyond these four-word paths. A rate gap surviving that enlargement would be stronger evidence for a selection principle.
+
+{\small\textbf{Sources and scope.} The preceding studies are pinned to Adelic ATG revision \texttt{08ce54f}. See the \tim{11}, \inh{20}, \rout{23}, and the \bhi{conversion}{conversion study}, p.~5. Results concern modular energy in specified finite arithmetic regions. No physical time calibration, universal dynamics or gravitational interpretation is assumed.}
 
 \end{document}
