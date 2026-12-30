@@ -419,4 +419,102 @@ The exact even-probe minimum is $0.295484$. At the odd clock's first half-turn t
 \boxx{\tagline{What has been ruled out}The no-go result concerns the relative unitary for the two specific joint states and the common pointer labels. Changing the comparison states, the accessible algebra or the coupling is a different construction. No restriction on an arbitrary Hamiltonian is inferred from these two clocks.}
 
 
+\pg{16}{Can tensor comparison select the angle?}{AN EXACT EQUIVALENCE ON THE FULL REVERSIBLE GATE}
+Hold the prepared sector, pointer and marked positions fixed. Write $P_{\rm bal}$ for the balanced data projection. Keep one site for each data record and one site for the entire pointer, with input and output paired there. Use rational representatives and the asymptotic modular comparison of \pri, p.~2. For $a^2+3b^2=1$ and $b\ne0$ consider
+\[
+ G(a,b)=(I-P_{\rm bal})\otimes I+
+            P_{\rm bal}\Big(aI\otimes I+b\sum_j D_j\otimes L_j\Big),
+\]
+where the projection acts on data. This orthogonal operation is the identity off the balanced sector. All operators conserve the reference energy.
+
+\subh{An invertible local transformation}
+Let $a',b'$ be another rational solution with $b'\ne0$. On the pointer matrix space define a rational linear map by
+\[
+           I\longmapsto I,\qquad L_j\longmapsto
+                   \frac{b'}b L_j+\frac{a'-a}{3b} I .
+\]
+These six matrices are independent by their distinct actions on a starting position. Extend the map by the identity on a rational complement. It is invertible. Since $\sum_j P_{\rm bal}D_j=3P_{\rm bal}$, applying it at that site alone carries $G(a,b)$ exactly to $G(a',b')$. The rejected sector is unchanged.
+
+\boxx{\tagline{Counterexample}The assembled half-turn $(a,b)=(1/2,-1/2)$ and the rational detector $(1/7,4/7)$ of the \sil{8} are equivalent in this comparison. Their return probabilities are $1/4$ and $1/49$. Both are scalar on silence. Every allowed hit of a fixed detector has the same amplitude for every compatible word.}
+
+Fixed rational maps on tensor powers need only linear logarithmic height at prescribed exponential precision. The dyadic comparison permits them after rescaling and rounding. This equivalence compares tensors, with no assertion that the local change of coordinates is itself a physical unitary.
+
+
+\pg{17}{A sharper arithmetic property of the half-turn}{COHERENT POWERS VERSUS INDEPENDENT TENSOR COPIES}
+Write $a=A/D$, $b=B/D$ with $A,B,D$ coprime integers, $B\ne0$, $D>0$. For one fixed partner list use the same pulse repeatedly without resetting its pointer. Let $D_n$ be the least common positive denominator of $(aI+bK_S)^n$. Write $D_{\rm odd}$ for the odd part of $D$.
+
+\boxx{\tagline{Height law}For every $n\ge1$,
+\[
+ D_n\in\{D_{\rm odd}^n,2D_{\rm odd}^n\},\qquad
+        \lim_{n\to\infty}\frac{\log_2 D_n}{n}=\log_2 D_{\rm odd}.
+\]
+The only nontrivial rational setting with zero growth is $q=1/4$.}
+
+\subh{Proof at the odd primes}
+The relation $A^2+3B^2=D^2$ implies $\gcd(A,D)=1$. Even a shared factor 3 would imply $3\mid B$ by reducing the squares modulo nine. Let $N=AI+BK_S$. Then $N^2=2AN-D^2 I$. At each odd prime dividing $D$ the coefficient of $I$ in $N^n$ is $(2A)^{n-1}A$ modulo that prime and hence is a unit. The diagonal entries therefore retain the entire odd denominator.
+
+\subh{Proof at two}
+Each power has rational coefficients on $I,K_S$ and is orthogonal. Its reduced integer triple again obeys the same norm equation, since these two matrices have disjoint unit entries up to signs. An even denominator forces both numerators odd. A square comparison modulo eight permits only one factor of two. If the original odd part is one, $D=1$ is impossible for $B\ne0$ and $D=2$ forces $|A|=|B|=1$.
+
+For independent tensor copies the primitive common denominator is $D^n$, even for the half-turn. ATG allows linear logarithmic growth. Requiring zero growth under coherent reuse would impose a different comparison. The script \texttt{price.py} checks all 140 positive primitive triples through $D=500$ for 60 steps.
+
+
+\pg{18}{What the amplitude rank sees about phase}{A SHARP TEST WHEN EACH HIT READS ONLY ITS TWO SITES}
+Use the active sector, and assume common nonzero real return amplitude $a$ and nonzero hit magnitude $|b|$. The hit sign at $j$ can depend on its two opposite bits, hence on the pivot orientation. Normalize away one fixed sign per port. Write $s_j=\pm1$ for the remaining sign on the lower orientation.
+
+Let $B$ be the ten by five matrix $B_{Sj}=\one_{\{j\in S\}}$ and $D_s=\diag(s_1,\ldots,s_5)$. Across the cut grouping all data against the pointer, the amplitude coefficient matrix is
+\[
+           \begin{pmatrix}a\one&bB\\a\one&bBD_s\end{pmatrix}.
+\]
+This formula holds for the ready outputs and for the full active operation with pointer basis $I,L_1,\ldots,L_5$. The ten lists occur once per orientation.
+
+\subh{A common linear dependence}
+Counting triples gives $B^TB=3I_5+3J_5$, so $B$ has rank five. Each row sums to three. In the upper ten rows the only column relation up to scale is $3b$ times the first column minus $a$ times the sum of the other columns. It holds on the lower ten exactly when $Bs=B\one$, hence $s=\one$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Two-site comparison & Active rank & With identity on rejects\\
+\midrule
+Aligned signs & 5 & 6\\
+Any orientation-dependent signs & 6 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+An idle word adds the row $(1,0,0,0,0,0)$, removing the common dependence. At unit separation the active two-site costs are $\log_2 5$ and $\log_2 6$ bits by \pri, p.~2. The rank increase costs $\log_2(6/5)$ bits per copy.
+
+\boxx[alert]{\warn{Scope}The rank test fixes signs only up to a single fixed convention at each hit port. It prices one grouped cut. A minimum for this cut is neither an asserted optimum for all seven sites nor a consequence of ATG admissibility.}
+
+
+\pg{19}{An admissible change of hit phases}{WHY THE PUBLIC EVENT LAW CANNOT FINISH THE SELECTION}
+On the balanced sector put $K=\sum_j D_j\otimes L_j$. Compare the two real gates
+\[
+              G_+=\tfrac12(I-K),\qquad
+              G_-=\tfrac12(I-Z_0 K).
+\]
+As $Z_0$ commutes with the controls, both skew parts square to $-3I$. On a valid pair $Z_0D_j=Q_0-Q_j$. This is the original signed return path, so even the alternative needs only a two-record sign and the shared pointer. Both gates use the same rational denominator, satisfy the zero rate on p.~17 and can be extended by the identity.
+
+\subh{Which observations separate them?}
+Each has $q=1/4$ with the same three equiprobable hits. The port probabilities agree for all original position inputs and starts. Silence in either case has exactly the same Kraus operator. The alternative adds the reversible pivot sign to every hit, preserves each successful pair's product with its spectators and preserves the relative entropy of the flagged phase comparison.
+
+The same sign changes the reduced clock when no flag is kept. For $G_+$ the leading rates are $x(1,2,3)$, with optimal octonion derivation correction $71x^3/12+O(x^4)$. For $G_-$ the rates start at $x^2(1,1/2,-3)$ and the correction is $x^2/2+O(x^3)$ (\gap{21}). Reversing the common sign of all hits leaves these reduced densities unchanged.
+
+\boxx{\tagline{The operational distinction}On a fixed list the two complementary data words select identical pointer states for $G_+$. For $G_-$ their pointer overlap is $1/4-3/4=-1/2$. A conditional pulse acting identically on both orientations as on p.~8 excludes $G_-$. Classical position probabilities alone cannot detect the sign change.}
+
+An additional diagonal control after the half-turn can therefore destroy the alignment while passing the return and hit probability tests. The arithmetic program needs a reason for the interaction to end with the common modular response.
+
+
+\pg{20}{What is selected and what remains open}{CONCLUSIONS FOR THE ADELIC ATG PROGRAM}
+\subh{A construction with no fitted angle}
+The same ratio $x$ measured on one opposite pair fixes the gap of a four-position modular clock. The unique nonidentity involution gives four equal amplitudes. Requiring consistent columns of one marked real detector makes this the only possible transferring modular time. The identical pulse on the spare provides a phase convention common to every compatible word. Neither $G_2$ symmetry nor a chosen minimum information cost was used to find the time.
+
+\subh{The unresolved physical choice}
+The relative clock works when the data retain only within-list coherences in its defining algebra, or when the trace supplies the data part of the comparison. The full joint pulsed comparison forbids the desired readout even on its ready inputs. These statements concern the specified relative states and port identification. They do not classify all arithmetic interactions.
+
+The gate inferred from a restricted clock can act on a coherent data state. A physical record of the restriction would be costly. Existing tensor comparison allows other rational rotations and the signed path remains available. Thus the equal amplitudes and their alignment are a conditional prediction of a particular mechanism.
+
+\boxx{\tagline{Next question}Can the arithmetic preparation determine a relative clock that uses the trace on the controls and the pulsed state on the moving pointer, while keeping the control data coherent? A useful test would derive that assignment from the interaction or from a common state-preserving inclusion. It must avoid a permanent record of the list and exclude a final orientation-dependent phase.}
+
+{\small\textbf{Sources and checks.} See \pri, p.~2, for the dyadic preorder, the \gen{5}--6 for the measured pulse, the \sil{5}, 9--12 for the marked shifts and the \gap{13}, 16, 21 for the preceding symmetry tests. Links refer to commit \texttt{3c49fbe}. The guide lists the exact calculations and independent numerical checks. The finite model establishes no spacetime or particle identification.}
+
 \end{document}
