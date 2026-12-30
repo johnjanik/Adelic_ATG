@@ -123,7 +123,7 @@ Two copies of the three-pair amplitude evolution and its action on eight operato
 \subh{What can force silence}
 With repeated, independent attempts using only level comparisons, a state-preserving expectation onto the newly identified pair forces scalar evolution on every preceding failure. We give sharp orders of accuracy for that test. An orientation-sensitive interaction evades the conclusion while preserving the accepted pair inclusions.
 
-\boxx[alert]{\warn{Reading path}Pages 2--10 construct and test the exceptional algebra. Pages 11--19 treat sufficiency and partner detection directly. Pages 20--23 connect the arithmetic clock to the octonion calculation. The proofs use finite marked sectors and distinguish exact statements from weak-pulse limits.}
+\boxx[alert]{\warn{Reading path}Pages 2--10 construct and test the exceptional algebra. Pages 11--19 treat sufficiency and partner detection directly. Pages 20--23 test the arithmetic clock. Page 24 gives a one-eigenvalue test for hidden information. The proofs use finite marked sectors and distinguish exact statements from weak-pulse limits.}
 
 \pg{02}{What we inherit from the arithmetic pulse}{MARKED LEVELS AND THE SEARCH FOR A PARTNER}
 On an ordinary triple let $J_2=w_2\otimes w_2\otimes w_{1/4}$ be compressed dilation. Write $P=J_2^*J_2(I-J_2J_2^*)$, $V=J_2P$ and $Q=VV^*$. Identify the matched positions and label the two levels $0,1$. Work in $P+Q=I$. For $i\ne j$ opposite arrows give the exchange and its support
@@ -580,5 +580,73 @@ The distance of this generator to the closest derivation, varying the orthogonal
 \noindent\includegraphics[width=\linewidth]{detuning.pdf}
 
 At $x=0.2$ the frequencies are approximately $0.40547,0.65059,0.76648$. The smallest correction is about $0.09652$. In the weak-pulse regime it is $6x^2+O(x^3)$, of order $s^4$. Altering these frequencies would change the original modular clock.
+
+\pg{23}{Does approximate symmetry protect silence?}{TEST THE SAME CLOCK WITH A HIDDEN BIT}
+For the silent channel $\Phi_p$ of p.~14 with $0<p\le1$, the input and output have the very same sufficient algebra and the same real space on p.~20. Their plane frequencies are related by
+\[
+          t_m=\tanh(\omega_m/2),\qquad
+              \omega_m(p)=2\atanh(p t_m).
+\]
+From the strict mismatch on p.~22,
+\[
+      t_3 < \frac{t_1+t_2}{1+t_1t_2}
+             \le \frac{t_1+t_2}{1+p^2 t_1t_2}.
+\]
+Multiplying by $p$ and using hyperbolic addition proves $\omega_3(p)<\omega_1(p)+\omega_2(p)$ throughout. The mismatch is $18p x^2+O(x^3)$ at fixed $p$. Every positive retention factor gives the same leading frequency ratios, even if much of the phase information has been lost.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ at $x=0.2$ & $\omega_1(p)$ & $\omega_2(p)$ & $\omega_3(p)$ & Quiet $D$ in nats\\
+\midrule
+1 & 0.40547 & 0.65059 & 0.76648 & 0.18255\\
+0.75 & 0.30228 & 0.48046 & 0.56267 & 0.10103\\
+0.50 & 0.20067 & 0.31691 & 0.36967 & 0.04441\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Absolute scale has to survive}
+At $p=0$ the two preparations become identical. Then these rotations vanish and the minimal algebra for the binary experiment collapses to scalars. An exact zero derivation would therefore pass a symmetry test while discarding all of the desired signal. Even taking the leading nonzero frequency ratios would leave $p$ undetermined.
+
+\boxx{\tagline{A different test}The input modular spectral width on all words is $\log(\nu_0/\nu_r)=\sum_{m=1}^r\omega_m$. It measures an absolute separation in the original modular parameter. The next result works for arbitrary word-preserving quiet operations even when the output has no three-plane decomposition.}
+
+\pg{24}{One spectral edge tests the hidden record}{A CERTIFICATE WITHOUT ANY TRIALITY ASSUMPTION}
+Let $\sigma$ be the state conditioned on silence at common probability $q>0$. Write $\sigma_{AB}=\rho_{AB}G_{AB}$, where $G$ is the Gram matrix of normalized hidden vectors, choosing conjugates as needed. Let $\lambda_0>\lambda_1$ be the largest two distinct eigenvalues of $\rho$, and put
+\[
+ g=1-\lambda_1/\lambda_0=1-e^{-\omega_r},\qquad
+ b(R)=\log\frac{\lambda_{\max}(R)}{\lambda_{\min}(R)} .
+\]
+The top input vector is the uniform vector $e$ by the constant row sum and strict positivity. It is simple. For $G_{AB}=\langle u_A,u_B\rangle$, define $T\ket A=\ket A\otimes u_A$. Then $\sigma=T^*(\rho\otimes I)T$. The bound $\rho\le\lambda_1 I+(\lambda_0-\lambda_1)\proj e$ gives
+\[
+ g\big(1-\lambda_{\max}(G)/n\big)
+ \le 1-\frac{\lambda_{\max}(\sigma)}{\lambda_0}
+ \le b(\rho)-b(\sigma).
+\]
+Indeed $T^*(\proj e\otimes I)T=G/n$, the smallest eigenvalue cannot decrease, and $-\log z\ge1-z$.
+
+\boxx{\tagline{Exact equivalence}Preserving just the top eigenvalue, or just the full modular width, forces $\lambda_{\max}(G)=n=\Tr G$. Thus all hidden vectors lie on one ray. Conversely a diagonal unitary preserves both numbers. By the \sil{21} these conditions are equivalent to sufficiency for the two preparations. They permit a reversible phase.}
+
+\subh{A uniform bound}
+Take a top unit eigenvector $v$ of $\sum_A\proj{u_A}/n$. The sum of squared pure-state trace distances to $v$ is $n-\lambda_{\max}(G)$. The triangle inequality yields
+\[
+       \max_{A,B}\td(\proj{u_A},\proj{u_B})^2
+            \le \frac{2n}{g}\big[b(\rho)-b(\sigma)\big].
+\]
+Here $g\sim2rx$. A width loss $o(x)$ suffices. The exchange test of the \sil{17} also checks the residual phase.
+
+\pg{25}{What is intrinsic, and what is still open?}{CONCLUSIONS AND SOURCES}
+\subh{Algebra}
+In the minimal real detector the five shifts, their joint anticommutant and a marked start determine an octonion table. The associated chain gives four inputs for a Tits construction. The physical pointer marks break most of the product symmetry. The exceptional Jordan algebra cannot be inserted as a Jordan subalgebra of ordinary observables. The paired modular motion has an exact triality as a relation of two amplitudes and an operator. The canonical pivot frequencies fail the stronger derivation test at order $x^2$.
+
+\subh{Information}
+The original modular orbit of the pivot contains the minimal sufficient statistic for the phase comparison. A restriction to a state-preserving region containing that pivot keeps all the information. Allowing an arithmetic interaction before restriction gives an explicit family of counterexamples, even with the same expected subalgebras. Successful partner information is compatible with perfect silent sufficiency. The sharp entropy bound quantifies its unavoidable cost on hits.
+
+\subh{A next question}
+Under equality controls, locality of the newly accepted pair forces scalar silence. Can the physical apparatus enforce identical conditional amplitudes on complementary input words through the arithmetic coupling itself? Invariance of probabilities under reversal is weaker. A compensating transformation on a neutral memory can keep that symmetry while recording which orientation occurred.
+
+\boxx{\tagline{Independent check}A proposal for the missing dynamics can now be tested against the single spectral edge on p.~24, without solving for its environment. This is a diagnostic of the interaction. No condition of extremal spectral width has been added to ATG.}
+
+{\small\textbf{Sources and reproducibility.} \Baez, \emph{The Octonions}, \S\S2, 3 and 4, for composition, triality and compact exceptional groups. \BS, \emph{Magic Squares and Matrix Models of Lie Algebras}, Theorems 3.1, 4.1 and 4.4, for Tits and triality brackets. The earlier \gen{5}, \pair{14} and \sil{21} are pinned to \texttt{f06f1b6}. The guide lists exact scripts and numerical checks. The finite-sector tests give no physical spacetime identification, exceptional gauge group or gravitational coupling.}
 
 \end{document}
