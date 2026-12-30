@@ -184,6 +184,8 @@ Keep the binary destinations. Allow any signs on the oriented steps. Pick a thre
 \]
 For a nontrivial response $\Re(\bar a b)<0$, forcing opposite signs. The imaginary part then forces the half-turn. The marked shifts prove simultaneous attainability. With unrestricted complex phase corrections, one can rephase $b$ relative to $a$ to make $\bar a b$ real at any chosen time. That additional freedom removes the selection.
 
+In particular, transporting all columns with unsigned permutations alone would fail. At the half-turn the overlap in the displayed example would be $-1/2$. Only two of the ten lists admit the unsigned columns at every start. Using the marked signs is a genuine part of the construction. Their source is the earlier detector.
+
 \subh{Connection to the preceding symmetry test}
 The assembled half-turn has the same sign on every occurrence of a given hit at a fixed start. For a uniform input it transmits $\tfrac34\log_2(5/3)$ bits. Two coherent uses with the marked reflection give the order-three octonion automorphism of the \gap{13}. Tracing out one outcome gives the signed residual $-71x^3/4+O(x^4)$ of the \gap{16}.
 
@@ -229,7 +231,7 @@ Require every partner in $S_A$ to have nonzero amplitude. No condition is impose
 The first factor retains both orientations of the same list.}
 
 \subh{Sufficiency and the origin of the phases}
-Inside a block $B$ with common list $S$, the position projection is constant. In the same physical port coordinates for each word,
+Inside a block $B$ with common list $S$ and $C=\{0\}\cup S$, the position projection is constant. In the same physical port coordinates for each word,
 \[
     80T_B=F_B\otimes M_{C},\qquad
     80L_B=F_B\otimes I_4,\qquad M_C=(1-x)I_4+xJ_4 .
@@ -456,7 +458,7 @@ The relation $A^2+3B^2=D^2$ implies $\gcd(A,D)=1$. Even a shared factor 3 would 
 \subh{Proof at two}
 Each power has rational coefficients on $I,K_S$ and is orthogonal. Its reduced integer triple again obeys the same norm equation, since these two matrices have disjoint unit entries up to signs. An even denominator forces both numerators odd. A square comparison modulo eight permits only one factor of two. If the original odd part is one, $D=1$ is impossible for $B\ne0$ and $D=2$ forces $|A|=|B|=1$.
 
-For independent tensor copies the primitive common denominator is $D^n$, even for the half-turn. ATG allows linear logarithmic growth. Requiring zero growth under coherent reuse would impose a different comparison. The script \texttt{price.py} checks all 140 positive primitive triples through $D=500$ for 60 steps.
+For independent tensor copies the least common denominator is $D^n$, even for the half-turn. ATG allows linear logarithmic growth. Requiring zero growth under coherent reuse would impose a different comparison. The script \texttt{price.py} checks all 140 positive primitive triples through $D=500$ for 60 steps.
 
 
 \pg{18}{What the amplitude rank sees about phase}{A SHARP TEST WHEN EACH HIT READS ONLY ITS TWO SITES}

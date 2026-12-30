@@ -59,12 +59,17 @@ def assembly():
     masks = {ports(A)[1:] for A in words()}
     assert len(masks) == 10
     I = L[0]
-    rows = []
+    rows, unsigned = [], []
     for S in sorted(masks):
         K = sum(L[j] for j in S)
         W = I-K
         assert (K.T == -K).all() and (K@K == -3*I).all()
         assert (W.T@W == 4*I).all() and (W@W@W == -8*I).all()
+        # Direct unsigned relabeling of the ready port at every origin.
+        T = I-sum(abs(L[j]) for j in S)
+        works = (T.T@T == 4*I).all()
+        assert works == (S[0]^S[1]^S[2] == 0)
+        unsigned.append(works)
         for r in range(8):
             E = np.column_stack([L[j][:,r] for j in (0,)+S])
             H2 = 2*I-E@np.ones((4,4),dtype=int)@E.T
@@ -77,6 +82,8 @@ def assembly():
             rows.append([''.join(map(str,S)),j,len(overlap),int(len(overlap)==2)])
     for j in range(1,6):
         assert sum(w[3] for w in rows if w[1] == j) >= 1
+    assert sum(unsigned) == 2
+    print('Only two lists admit the unsigned half-turn simultaneously at all starts.')
     write('supports','partners shift common_positions separates_two',rows)
     print('All 80 start and triple columns reproduced. One common order-six lift per triple.')
 
