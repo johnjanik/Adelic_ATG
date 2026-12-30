@@ -519,4 +519,87 @@ For target vector tolerance $\eta\le1$, take bank sizes $\lceil24 C_z/\eta^2\rce
 
 A direct $q$ reference on the lower event of p.~3 can use $A=\overline L_q$ in place of the product. The same estimate with one bank gives about $8.31\,10^{22}$ records at this tolerance across the calibration interval.
 
+\pg{17}{Can the earlier travelling signal drive this receiver?}{COMMON TRANSLATION IN THE SELECTED CURRENT MODEL}
+Use the right-moving net of the \mov{9}--13, with $T(x)=e^{\ii xP_{\rm tr}}$, nonnegative generator and free vacuum $\Omega_{\rm vac}$. Place the arithmetic contact in $(0,L)$. Write $G_r$ for the image of $\lambda_r(V_r+V_r^*)$. Take
+\[
+ H=P_{\rm tr}+\kappa F,\quad U(t)=e^{\ii tH},
+ \qquad F=G_r\ \text{or the full local }G .
+\]
+The early trial enters in $U(d)\Omega_{\rm vac}$ and the late trial in $\Omega_{\rm vac}$. Both evolve with the same contact on. For $F=G_r$ the emission proof there applies unchanged to this bounded, nonscalar, centered local term. For every $\kappa\ne0$ and $d>L$ some downstream effect distinguishes the two trials.
+
+\subh{Testing just the dominant term even for the full source}
+Let $E_x=(I+T(x)G_r T(-x)/M_r)/2$ with $M_r=2\lambda_r$ and $x>L$. Write $\delta$ for its early probability minus its late probability. Bounded perturbation expansion at $\kappa=0$ gives
+\[
+ \delta'(0)=\frac1{M_r}\int_{x-d}^{x}\imag
+        \langle F\Omega_{\rm vac},T(u)G_r\Omega_{\rm vac}\rangle\,\dd u .
+\]
+Indeed the first variation integrates $-\ii$ times the vacuum commutator of $F$ with the backwards free translates of $E_x$.
+
+The imaginary part vanishes for $|u|\ge L$ by locality. It cannot vanish identically. Otherwise the Fourier measure of this real function's underlying matrix coefficient would be conjugate symmetric. It is supported on positive momentum with no vacuum atom, and has nonzero total mass $\|G_r\Omega_{\rm vac}\|^2$ by orthogonality of the arithmetic labels. These properties contradict symmetry.
+
+For any $d>2L$ choose $x-d$ in $(-L,L)$ so the tail integral is nonzero. The finite-time response is real analytic in $\kappa$ by the norm-convergent interaction series. Thus this translated arithmetic detector works outside a discrete exceptional set. Complement it if necessary to give positive contrast. Neither argument gives a numerical lower bound uniform over all placements.
+
+\pg{18}{A fixed contact at the receiving end}{FROM DISTINGUISHABILITY TO A COHERENT TRIGGER}
+Choose a local effect with positive contrast on p.~17. Give its interval a strict margin beyond $L$. Averaging over a narrow smooth distribution of nearby translations preserves a positive contrast $\delta$ by continuity in the two states. Call the resulting effect $E$ and its vacuum probability $p_0$. It has bounded translation derivative, since differentiating the smooth weight gives a bound by the integral of its absolute derivative.
+
+\subh{A receiver at a fixed distance}
+Place the sensor at $E_b=T(b)ET(-b)$ for a flight time $b>d$. Downstream, the forward translates of $E$ commute with the source. The perturbation identity gives $U(s)EU(s)^*=T(s)ET(-s)$ for $s\ge0$. Consequently for $0\le t\le b$ the late free sensor probability is $p_0$. The early one is $p_0$ for $0\le t\le b-d$ and $p_0+\delta$ at $t=b$. Here free means before coupling the register, with the source still present.
+
+Use p.~8 with $n$ independent lines, $\tk=\sum H_j$ and $E_b$ in each. Choose smooth $f$ equal to zero below $p_0+\delta/3$ and one above $p_0+2\delta/3$ on $[0,1]$. The commuting copies of the bounded effect have product spectral law under free propagation. Hoeffding's inequality bounds each wrong tail by $e^{-2n\delta^2/9}$. Hence
+\[
+       \text{timing vector error}\ \le 4e^{-n\delta^2/9}.
+\]
+This applies at arrival and on all the stated early or late background intervals. With the guarded supply each wrong probability is at most $4e^{-2n\delta^2/9}$ by p.~13.
+
+\subh{The receiver is local in the line coordinate}
+The commutator of $\tk$ with $A_n$ is bounded uniformly by the one-effect derivative bound. Extend $e^{\ii\pi f}-1$ smoothly with compact support off $[0,1]$. Fourier inversion and $\|[\tk,e^{\ii u A_n}]\|\le |u|\|[\tk,A_n]\|$ bound the added interaction uniformly in $n$ and $b$. It acts at the receiver and across the copies. It is an extra coupling. The spatial construction uses the selected translation dynamics, with no identification of translation time and arithmetic modular time derived here.
+
+\pg{19}{One moving signal is very weak}{NECESSARY COST BEFORE CHOOSING ANY RECEIVER}
+Set $F=G_r$, $|\kappa|=1$ and $d=2$ in the translation units of p.~17. Write $\mu_z=\psi(w_z^*w_z)$. Orthogonality of arithmetic labels and the two orientations give (\mov{14})
+\[
+ \sigma_r^2=\|G_r\Omega_{\rm vac}\|^2
+   =\lambda_r^2\mu_r h_r^{(0)}\mu_{r^2}\frac{1+r}{r^2}
+   \simeq4.93447521\,10^{-7}.
+\]
+The norm distance between the initial vectors is at most $\epsilon=d|\kappa|\sigma_r<0.001404917$ by integrating the generator on the free vacuum. Their squared overlap is thus at least $1-\epsilon^2$. A common receiver on $n$ independent starts, including any identically prepared flag, supply and reference, cannot increase trace distance. Testing on one bright input gives
+\[
+     P_{\rm false}+P_{\rm miss}
+       \ge 1-\sqrt{1-(1-\epsilon^2)^n}.
+\]
+For a single start at least one error exceeds $0.49929754$. Even a global measurement is subject to this bound.
+
+\begin{center}
+\begin{tabular}{@{}rr@{}}
+\toprule
+Target for each error & Necessary independent starts\\
+\midrule
+$0.10$ & $517{,}609$\\
+$0.05$ & $841{,}392$\\
+$0.01$ & $1{,}635{,}900$\\
+$0.001$ & $2{,}795{,}895$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For target $e<1/2$, take the ceiling of $\log(4e(1-e))/\log(1-\epsilon^2)$ with a directed upper bound for $\epsilon^2$. Repeating a measurement on the same source would not give these independent starts.
+
+\boxx[alert]{\warn{Two different experiments}The necessary counts here use a moving source. The explicit sufficient counts of pp.~9--13 use the prepared modular pairs. They cannot be combined into a numerical interval for a single experiment. For the lines on p.~18, the sufficient count still depends on the actual receiver contrast $\delta$.}
+
+\pg{20}{Which clock does the loaded flag follow?}{A REVERSAL TEST AND THE LIMIT OF THE RESULT}
+The construction realizes a calibrated flip in the register interaction picture. Returning to the original frame rotates the off-diagonal flag term. For a lower input the measured complex interference of p.~13 acquires the factor $e^{\ii\Om t}$. Its phase is referenced to the initial supply, including the time spent in transit. Defining the phase to begin at an unknown arrival would require a further timing relation.
+
+\subh{Why this does not finish the autonomous cycle}
+The \cycle{3} calls for loading, waiting $T_*=\pi/(2\Om)\simeq32.19494$ and unloading with a common lower flag to obtain $D+\ii\Pi$. With the conserving supply the same inverse on the same freely evolving bank gives
+\[
+          W_R e^{\ii t\fk} W_R = e^{\ii t\fk}.
+\]
+The bank exactly compensates the energy of the raised flag. Even an arbitrarily broad supply does not remove this identity. For the periodic receiver, the timing rotations at $2T\simeq15.49624$ are scalar on each selected pair, so the conjugation in the propagator cancels exactly then. The register returns to free motion. This device is a reversible trigger with no permanent latch.
+
+\subh{What Adelic ATG contributes}
+The dominant term gives a measurable timing signal. Arithmetic multiplication supplies exact resonances and the full pulsed state gives compatible phase resources. A neutral local representation of the bright projection is available from the \localref{10} by multiplying its signed mixer by the pivot sign and dividing by four. None of these identities couples the original independent triples or fixes the preparation, the static contact or the cost of its collective operations.
+
+\boxx{\tagline{Next test}Can the same preparation supply a second, independently evolving phase reference whose relative phase starts at arrival, so that unloading leaves $D+\ii\Pi$ on the logical input? An acceptable mechanism must account for any energy difference, retain the interference with a reference and control early activations under its own dynamics.}
+
+{\small\color{grey}The baseline is \texttt{8113f8b}. The accompanying guide distinguishes directed numerical bounds from sample matrix checks and lists all source files.}
+
 \end{document}
