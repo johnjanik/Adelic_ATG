@@ -100,12 +100,14 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \subh{What the detector must protect}
 A partner search asks which two levels differ. A successful test may reveal the partner. It must leave the two alternatives $01$ and $10$ coherent. Until a partner is found, even learning which partners were possible can spoil the experiment. We require a silent outcome of the form $R\mapsto qR$ on the remaining sector, including correlations with a reference.
 
-\subh{Three results before the modular logarithm}
+\subh{What can be derived}
 \textbf{Construction, pp.~2--8.} Eight arithmetic pointer positions suffice. Signed shifts cancel competing two-step paths. A rational rotation gives the exact desired state upon success, averaging $103/48$ trials to choose a full matching of six records.
 
 \textbf{Conditional necessity, pp.~9--13.} In a specified real pointer model the successful outputs and the absence of other ports force the cancellation. Eight is the sharp minimum there. Spare records can supply the positions if their initial values are read.
 
 \textbf{Distinction, pp.~14--20.} Spectra and position statistics can agree at all durations while the modular transfer rate changes by a quarter in the weak-pulse limit. A single mean exchange on the prepared state detects every departure from scalar silence for a detector that leaves position words intact.
+
+\textbf{One modular comparison, pp.~21--24.} Preserving the relative entropy of a single pivot phase flip rules out every hidden record at a common silence probability. It leaves a reversible phase undetermined.
 
 \boxx[alert]{\warn{Boundary}The measurement, the coupling to spare records and the choice of which outcomes to retain are separate operations. Time in the detector is distinct from the subsequent modular parameter.}
 
@@ -557,5 +559,121 @@ Indeed $r$ paths of length two return. The other $r(r-1)$ paths exchange two non
 For a sample mean at small fixed relative accuracy $\epsilon$, a sufficient number of independent silent shots at fixed confidence is of order $\epsilon^{-2}x^{-2}$ by the bounded variance. The ideal standard error has this same sample scaling. For a vanishing relative error one needs increasing precision. The weak-pulse scaling for a fixed relative error is $s^{-4}$, even before accounting for sector acceptance and quiet frequency.
 
 \boxx[alert]{\warn{Price of certification}This is a sampling estimate for the stated observable. It gives no universal lower bound on collective measurements and no claim of feasible observation on the original unconditioned triples. The small coefficient of $s^2$ in $x$ is material.}
+
+\pg{21}{A modular test for orientation alone}{ONE POSITION OR ONE PHASE PERTURBATION}
+Assume each word survives silence with the same probability $q>0$. Divide out $q$ and write the normalized channel as $\Phi$ with isometry $V_0\ket A=\ket A\otimes u_A$ as on p.~18. Let $\sigma=\Phi(\rho)$, and $Z_h=2Q_h-I$. Both densities are faithful since $\Phi$ is unital. Use $D(R\|S)=\Tr R(\log R-\log S)$ in nats.
+
+\boxx{\tagline{Theorem}For the pulsed sector at $0<x<1$, the following three statements are equivalent. Each rules out even a partial orientation record in the purifying environment.}
+
+\textbf{1. No information.} All $u_A$ lie on one ray. Equivalently $\Phi$ is conjugation by a diagonal unitary on the marked words.
+
+\textbf{2. One modular orbit.} For all $t$ in a neighborhood of zero the actual conditional state satisfies
+\[
+     \Phi^*(\sigma^{\ii t} Q_h\sigma^{-\ii t})
+                =\rho^{\ii t}Q_h\rho^{-\ii t}.
+\]
+This is equality of observables, hence a statement about all test inputs.
+
+\textbf{3. One entropy comparison.} A single pivot phase flip loses no relative entropy under the same operation,
+\[
+       D(\rho\|Z_h\rho Z_h)=D(\sigma\|Z_h\sigma Z_h).
+\]
+Indeed $\Phi(Z_h\rho Z_h)=Z_h\sigma Z_h$ by word preservation. The phase flip itself is the signed opposite-arrow sum on p.~14.
+
+\subh{What the equivalence leaves free}
+If $u_A=e^{\ii\varphi_A}u$, then $\Phi$ is conjugation by $\diag(e^{\ii\varphi_A})$. It follows immediately that both modular tests pass. A pivot phase flip itself passes them while changing $x_0$ to $-x$. The exchange test on p.~17 detects that change. The distinction between an undetectable orientation and an undisturbed amplitude is essential.
+
+\pg{22}{Why the pivot reaches every word}{PROOF FOR THE MODULAR ORBIT}
+Let $J$ be adjacency for all exchanges of one upper and one lower level, including those away from the pivot. By permutation symmetry each adjacent entry of $\log\rho$ is the same number $\ell_1$. We first show $\ell_1>0$.
+
+\subh{An exact finite spectral calculation}
+The simultaneous eigenvalues of $J$ and $n\rho$ for $0\le k\le r$ are
+\[
+       \theta_k=(r-k)^2-k,\qquad
+       \nu_k=(1-x)^k\sum_{j=0}^{r-k}\binom{r-k}j^2 x^j .
+\]
+For these three finite matrices one can verify the formula as follows. Enumerate the $r$-subsets of $2r$ sites. Form $J_{AB}=\one_{|A\setminus B|=1}$ and $M_{AB}=x^{|A\setminus B|}$. The eigenvalues with multiplicities are
+\[
+\begin{array}{c|l|l}
+ r &\theta_k & m_k\\ \hline
+ 1 &1,-1 & 1,1\\
+ 2 &4,0,-2 & 1,3,2\\
+ 3 &9,3,-1,-3 & 1,5,9,5 .
+\end{array}
+\]
+Multiplying $(M-\nu_k I)\prod_{j\ne k}(J-\theta_j I)$ gives zero coefficient by coefficient (\texttt{phase.py}). Both $\theta_k$ and $\log\nu_k$ strictly decrease. Since $\sum m_k\theta_k=0$, strict positive covariance gives
+\[
+       nr^2\ell_1=\Tr(J\log\rho)=\sum_k m_k\theta_k\log\nu_k>0 .
+\]
+
+\subh{Use the projection identity}
+Write $P_t$ and $P'_t$ for the input and output modular translates of $Q_h$. If $V_0^*(P'_t\otimes I)V_0=P_t$, then $(P'_t\otimes I)V_0=V_0P_t$ by expanding the squared norm of the difference on any vector. Differentiate at zero. For every pivot edge, the two $Q_h$ eigenvalues differ, so
+\[
+                  (\log\sigma)_{AB}u_B=(\log\rho)_{AB}u_A .
+\]
+The right side is nonzero. Connectivity of the pivot graph proves collinearity everywhere, as required.
+
+\pg{23}{Why one relative entropy suffices}{FINITE PROOF OF THE EQUALITY CONDITION}
+Here is the needed part of the modular proof of equality in data processing. Let $R=\rho$, $S=Z_h\rho Z_h$, with images $R',S'$ under $\Phi$. On Hilbert--Schmidt matrices define
+\[
+ \Delta X=SXR^{-1},\quad \Delta'Y=S'Y(R')^{-1},\quad
+ T(Y\sqrt{R'})=\Phi^*(Y)\sqrt R .
+\]
+Schwarz for the unital completely positive map $\Phi^*$ gives $T^*T\le I$ by applying it to $Y^*Y$ and tracing against $R$. Applying it to $YY^*$ and tracing against $S$ gives $T^*\Delta T\le\Delta'$. Set $\xi=\sqrt R$, $\xi'=\sqrt{R'}$. Then $T\xi'=\xi$, $T^*\xi=\xi'$ by norm equality.
+
+\subh{Equality of resolvents on one vector}
+For $t>0$ use the variational formula
+\[
+ \langle\xi,(\Delta+tI)^{-1}\xi\rangle=
+   \max_z \big(2\Re\langle \xi,z\rangle-\langle z,(\Delta+tI)z\rangle\big).
+\]
+Substituting $z=T(\Delta'+tI)^{-1}\xi'$ bounds this below by the corresponding primed quantity. The integral of the difference over $t>0$ is $D(R\|S)-D(R'\|S')$ by the resolvent formula for $-\log$ and $D(R\|S)=-\langle\xi,\log\Delta\,\xi\rangle$. Zero loss forces equality for every $t$. Uniqueness of the maximizer yields
+\[
+       T(\Delta'+tI)^{-1}\xi'=(\Delta+tI)^{-1}\xi .
+\]
+Equating residues at the finitely many poles transfers the identity to each spectral projection and thus to imaginary powers. Cancelling $\sqrt R$ gives
+\[
+        \Phi^*((S')^{\ii v}(R')^{-\ii v})=S^{\ii v}R^{-\ii v}.
+\]
+
+Both sides represent unitaries. A compression that is unitary intertwines the isometry, by the same norm argument as on p.~22. Differentiate at $v=0$. On each pivot edge the entry of $\log S-\log R$ is $-2\ell_1\ne0$, forcing $u_A,u_B$ onto one ray. This completes the proof.
+
+\pg{24}{How sensitive is the entropy test?}{PHASE-INDEPENDENT LOSS IN THE WEAK-PULSE LIMIT}
+Write $F=Z_h$ for the diagonal matrix of pivot signs. Let $C_{AB}=\langle u_B,u_A\rangle$ and let $\circ$ denote entrywise multiplication. Then
+\[
+    n\rho=I+xJ+O(x^2),\qquad
+    n\sigma=I+x(C\circ J)+O(x^2).
+\]
+For a density $H=(I+xB+O(x^2))/n$ expand $\log(nH)$ to second order. The traces of the second-order log terms cancel under conjugation by $F$. The leading term is
+\[
+      D(H\|FHF)=\frac{x^2}{2n}\Tr(B-FBF)^2+O(x^3).
+\]
+Conjugating flips the signs on exactly the pivot edges of $J$. There are $nr$ directed edges. The input entropy cost is $2rx^2+O(x^3)$. Its fractional loss obeys
+\[
+  \boxed{\ 1-\frac{D(\sigma\|F\sigma F)}{D(\rho\|F\rho F)}
+       =\left\langle 1-|C_{AB}|^2\right\rangle_{A\sim B}+O(x)\ } .
+\]
+The remainder is uniform over the allowed Gram matrices, since their entries have modulus at most one in fixed dimension. The average is the mean squared trace distance of the purifying records on neighboring words.
+
+\subh{A quantitative criterion for weak pulses}
+There are finitely many edges. By connectivity and the triangle inequality, vanishing fractional loss is equivalent in this limit to vanishing maximum trace distance of the records. The absolute loss must be $o(x^2)=o(s^4)$ in nats. This is a statement about the value of a statistical comparison, separate from the sampling estimate on p.~20.
+
+\boxx{\tagline{Example}At $r=3$ and $x=10^{-5}$ the input cost is about $6.00\,10^{-10}$ nats. The silent bit of p.~15 loses all of it. A diagonal phase loses none, even if it reverses the sign of the entire measured exchange.}
+
+\pg{25}{What does the arithmetic require?}{THE LOGICAL BOUNDARY}
+\subh{What follows from the marked pulse}
+Opposite dilations give the equality projector, its signed refinement and the phase flip used in the entropy test. The prepared coherence makes the exchange test sensitive on every pivot edge. There is a reversible construction within this algebra, starting from measured spare arithmetic records. The construction fixes the successful state without fitting its subsequent clock.
+
+\subh{What follows if the detector has specified properties}
+For a real signed pointer with resolved positions, the successful port laws on p.~9 force the cancellation. For general word-preserving instruments, one preserved exchange forces scalar silence. With a constant silent probability, preserving the entropy of one phase flip forces the hidden state to be independent of the word, allowing a diagonal phase.
+
+If the quiet dilation vectors can be taken real in a common fixed basis and vary continuously from identical vectors at zero duration, this last freedom disappears on any connected interval with positive common quiet probability and zero entropy loss throughout. Collinear real unit vectors differ by signs, and a continuous sign cannot change. Complex phases do not obey that argument.
+
+\subh{What remains open}
+The product pulse alone gives no monitoring interaction. The full reference centralizer admits both devices of p.~15. Even preservation of the pulsed state by the entire unreported operation would be too strong here. A complete word-preserving instrument that fixes $\rho$ must have identical full dilation vectors, since every $\rho_{AB}$ is nonzero. It cannot reveal a partner. This explains why one must distinguish a conditional test on silence from losslessness of the whole measurement.
+
+\boxx{\tagline{Next test}Can an independently justified arithmetic inclusion make the silent branch sufficient for the two preparations $\rho$ and $Z_h\rho Z_h$, while allowing successful branches to identify a partner? The two preparations and their scale already come from the same marked arrows.}
+
+{\small\textbf{Scope.} The calculation concerns the finite levels of the original arithmetic window, with ordinary independent records and a retained outcome. No identification of modular time with physical time or derivation of spacetime follows. Prior studies are pinned to revision \texttt{740ae74}. The accompanying guide gives all checks and reproduction steps.}
 
 \end{document}
