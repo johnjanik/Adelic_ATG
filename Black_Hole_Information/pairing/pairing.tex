@@ -261,4 +261,93 @@ For the singular values, a word outside the cube has one full pair, one empty pa
 
 \boxx{\tagline{Scale}The disturbance vanishes with $x$. The dynamical error need not. At the first paired transfer time and $x\to0^+$, the global flow starting at one endpoint puts $34/75$ of its probability outside the cube. The limiting adjacency of the \gen{14} gives both endpoint probabilities $4/25$. Only three of the nine equally likely words in each middle layer lie in the cube.}
 
+\pg{09}{A measurement with no preferred matching}{A CANONICAL OPTION ON THE GLOBAL SECTOR}
+Let $\pi$ run over all fifteen partitions of the six records into pairs. A word of weight three permits any bijection from its three upper sites to the three lower sites. Thus exactly six matchings accept it. The diagonal projections of p.~3 satisfy
+\[
+                \sum_{\pi}P_\pi=6 I_\Om .
+\]
+\noindent\includegraphics[width=\linewidth]{matchings.pdf}
+
+Use the positive square roots of the effects $P_\pi/6$. In the Schrödinger picture the channel with the matching retained is
+\[
+        \Gamma(R)=\bigoplus_\pi\frac{P_\pi R P_\pi}{6}.
+\]
+Every block is represented on its eight-word range. The construction commutes with relabeling the sites and the matchings together. It leaves every word intact, with a uniform choice among compatible outcomes. For the global state $\rho$, each outcome has probability $1/15$.
+
+\boxx{\tagline{What is selected}All shots in $\Om$ produce a matching. The procedure needs no choice of which endpoint to use later. The original six-record test still has mass $20(ad)^3$, about $1.3870\,10^{-19}$ near zero pulse on the full arithmetic window.}
+
+\pg{10}{Can two-record operations produce this law?}{SELECT ONE UNEQUAL PAIR AT A TIME}
+At a stage with $2r$ active records and $r$ excitations, exactly $r^2$ unordered pairs have different levels. Thus
+\[
+       \sum_e D_e = r^2 I,\qquad K_e=D_e/r,\qquad
+                         \sum_e K_e^*K_e=I
+\]
+on that stage. Record the selected edge and remove its two sites from subsequent tests, keeping their quantum state. The untested sites have one fewer excitation. Each ordering of three disjoint pairs gives operator $P_\pi/(3\cdot2\cdot1)$. Adding the six ordered branches as probabilities gives exactly the channel of p.~9.
+
+\subh{Why the absence of a detection matters}
+One realization monitors every remaining pair at the same strength. Take detection operators $L_e=\sqrt\kappa D_e$ with $\kappa>0$ and no Hamiltonian. The no-detection operator up to time $v$ is
+\[
+     \exp\!\left(-\tfrac v2\sum_e L_e^*L_e\right)
+                     = e^{-\kappa r^2 v/2}I
+\]
+on the active sector. The branch for the first detection at edge $e$, after integrating over its waiting time, is
+\[
+        \int_0^\infty \kappa e^{-\kappa r^2 v}D_e R D_e\,\dd v
+                 = \frac{D_e R D_e}{r^2}.
+\]
+This calculation specifies a normalized instrument directly. The waiting time carries no orientation information. The strength cancels, and the monitoring time is separate from the later modular parameter.
+
+\boxx[alert]{\warn{Local in what sense?}Each detector addresses two records and uses only their commuting arithmetic positions. A network monitoring all candidate edges still requires pair access, classical removal of used sites and a retained matching. Strict ATG locality on six independent sites would exclude such an operation. Finite-range spatial access has not been assumed or derived.}
+
+\pg{11}{A finite protocol with rational amplitudes}{APPROXIMATE THE MEASUREMENT BY WEAK TESTS}
+At stages $r=3,2$ visit all candidate edges once in a fixed order. For an integer $q>1$, use the two Kraus operators
+\[
+ K_{\rm yes}=sD_e,\qquad K_{\rm no}=I-D_e+aD_e,\qquad
+ a=\frac{q^2-1}{q^2+1},\quad s=\frac{2q}{q^2+1}.
+\]
+They come from a rational rotation of a ready bit since $a^2+s^2=1$. Stop at the first yes. A whole sweep without a yes has operator $a^{r^2}I$. Repeat for at most $L$ sweeps. Take the last remaining pair directly.
+
+\subh{Bound the disturbance, including a reference}
+On a compatible word $w$, let $j_e(w)$ count earlier valid edges in the sweep. After summing repeated empty sweeps the eventual amplitude at a valid edge is
+\[
+        a^{j_e(w)}\left(\sum_{h=0}^{r^2-1}a^{2h}\right)^{-1/2}.
+\]
+It lies between $a^{r^2-1}/r$ and $a^{1-r^2}/r$. For each word the vector of edge amplitudes differs from the ideal vector by norm at most $a^{1-r^2}-1$. The isometry keeps the word, so different columns have orthogonal errors. Its operator norm error obeys the same bound. Purifying the input gives this bound on output trace distance, including a reference.
+
+Errors add over the two stages. Stopping early with a rejection flag adds at most $\sum_{r=2,3} a^{2r^2L}$, since empty sweeps have scalar amplitudes. For $L=q^2$ the computed values are
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & Sweeps per stage & Sum of stage norm errors & Rejection bound\\
+\midrule
+16 & 256 & 0.02891 & $1.13\,10^{-7}$\\
+64 & 4096 & 0.00181 & $1.13\,10^{-7}$\\
+128 & 16384 & 0.00046 & $1.13\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These error entries round upward. Taking $L/q^2\to\infty$ also makes rejection vanish. Approximating the instrument alone gives no uniform guarantee for long modular times as $x\to0$.
+
+\pg{12}{The matching determines a modular clock}{FORM THE STATE WITH ITS OUTCOME STILL PRESENT}
+In the direct sum of the fifteen marked blocks, the output reference is $I_{120}/120$. The prepared density is
+\[
+      \Gamma(\rho)\simeq\bigoplus_{\pi}\frac1{15}\rho_x^{\otimes3}.
+\]
+It is faithful. The matching is a central observable of this algebra. Within every branch, there is exactly one excitation in every pair. The modular generator, up to a common scalar, is
+\[
+                   H_\pi=\beta\sum_{e\in\pi} X_e,\qquad
+                   X_{ij}=V_i V_j^*+V_i^*V_j.
+\]
+This follows by taking $\log(2\rho_x)=\beta X-\log(\cosh\beta)I$ on each pair. The endpoint-conditioned motion lives in the four normalized reversal layers. Counting available flips gives the links $\sqrt3,2,\sqrt3$ in units of $\beta$, as in the \gen{7}. Its first two directions from opposite ends are orthogonal.
+
+\subh{Predict every position}
+Initialize any word $A\in\Om$ with its conditional distribution of matching labels. Write $t=\beta u$, $i=d(A,B)$. The number of matchings admitting both $A$ and $B$ is $i!(3-i)!$. They must match $A\setminus B$ to $B\setminus A$, and $A\cap B$ to the complement of $A\cup B$. Thus
+\[
+       \boxed{\Pr(B\mid A,u)
+          =\frac{\sin^{2i}t\cos^{6-2i}t}{\binom3i}.}
+\]
+There are $\binom3i^2$ possible targets at distance $i$. Their aggregate is binomial. In particular the complementary word has probability $\sin^6 t$ and is reached with certainty at $u=\pi/(2\beta)$.
+
+\boxx{\tagline{A common prediction}No pairing label need be reported at the end. The label must still distinguish the blocks when the state and its modular action are formed. The twenty-word scalar symmetry obstruction of the \gen{13} applies to a smaller algebra.}
+
 \end{document}
