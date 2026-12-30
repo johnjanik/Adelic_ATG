@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Who powers the arithmetic exchange?},
+pdfsubject={Modular energy, the hidden sign and a supply of coherent arithmetic records},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MODULAR ROUTING\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Who powers the exchange?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{2d76d17}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/2d76d174af6db1c3e2bb5b1d440bdeb6ebce33e2/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\shl}{\widehat{\Z}}
+\newcommand{\Om}{\Omega}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bket}[1]{\lvert #1\rangle}
+\newcommand{\Br}[1]{\langle #1\rvert}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\Pj}{\mathsf P}
+\newcommand{\ddg}{\mathrm{d}\Gamma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cyc}{\mathcal K_{\rm cyc}}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\iso}{P_{\rm iso}}
+\newcommand{\ar}{\mathcal J}
+\newcommand{\Ma}{\mathcal M}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\vct}[1]{\lvert #1\rangle}
+\newcommand{\diagop}{\mathop{\rm diag}}
+\newcommand{\state}{\varphi}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bprev}[1]{\bhi{conserved}{conservation study}, p.~#1}
+\newcommand{\al}{\mathcal J}
+\newcommand{\ML}{\mathcal L}
+\newcommand{\Loss}{\mathcal I}
+\newcommand{\MD}{\operatorname{MD}}
+\newcommand{\Ent}{D}
+\newcommand{\et}{\varepsilon}
+\newcommand{\st}{\mathsf S}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\fine}{\mathsf F}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\VS}{V_{\rm s}}
+\newcommand{\VR}{V_{\rm r}}
+\newcommand{\FR}{F_{\rm r}}
+\newcommand{\xc}{X_\chi}
+\newcommand{\SW}{\mathsf{Swap}}
+\newcommand{\CZ}{\mathsf C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\Wt}{\mathcal W}
+\newcommand{\trn}{\operatorname{tr}_{4}}
+\newcommand{\actv}{p_{\rm a}}
+\newcommand{\Ient}{\mathcal I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\old}[1]{\bhi{internal-reference}{phase reference study}, p.~#1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\begin{document}
+\color{ink}
+
+\pg{01}{Who powers the arithmetic exchange?}{FINDINGS}
+The \bhi{internal-reference}{phase reference study} sent two labels through one position. Their common hidden sign canceled in the product. But swapping a biased signal with a tracial reference moved the modular state. Can arithmetic matter itself do that job?
+
+\boxx{\tagline{Answer}The marked operations allow local routing. Exact conservation of the actual modular generator, with only stationary auxiliary records, forbids recovery of the original signed derivative through this contact. There is a constructive escape using many weakly pulsed arithmetic records. The preparation does not require that interaction.}
+
+\subh{Three calculations}
+\tagline{Cost of the exchange}On one active pair the direct swap raises the baseline expectation of $-\log\rho$ by $(\log 2)/6$. We give a sharp cost curve for partial recovery and follow the energy through the return trip. Swapping two equally biased records costs zero but loses the original signed signal.
+
+\tagline{Source of a phase}A stationary supply with arbitrarily large mean energy cannot replace a coherent one. We bound the recoverable signal by how well a supply can be distinguished from its modular rotation. An arithmetic symmetry makes the bound substantially stronger for the actual pulse.
+
+\tagline{Using the same preparation}With $N$ additional full triples pulsed at strength $s$, a nonzero fraction of the original slope requires $Ns^2$ bounded away from zero. We attain this order with exchanges conserving the joint modular generator. At fixed $N$ the obstruction remains. This is a comparison between opposite clock orientations at a separately calibrated strength.
+
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
+\toprule
+\textbf{Pages} & \textbf{Question}\\
+\midrule
+2--7 & How does the second label reach the same address?\\
+8--12 & What can stationary and coherent supplies do?\\
+13--17 & Can the original weak pulses provide the resource?\\
+18 onward & What is the price, and which choices remain?\\
+\bottomrule
+\end{tabularx}
+
+\pg{02}{Fix the source and distinguish the clocks}{THE ARITHMETIC EXPERIMENT}
+On the finite corner of \Fnd{modular}{19} the position window is
+\[
+  0<x\le1,\qquad y\in L_{\lfloor 1/x\rfloor}\widehat\Z,\qquad
+               L_j=\lcm(1,\ldots,j).
+\]
+The trace $\tau$ and arithmetic state $\psi$ integrate the identity coefficient against $\dd x\dd y/V$ and $\dd x\dd y/(Zx)$ respectively, using probability Haar measure on $\widehat\Z$. Set $\rho=\psi\otimes\tau\otimes\psi$. Its density relative to the product trace is $h=(V/Z)^2/(x_1x_3)$. For compressed rational multiplication $w_q$ put
+\[
+ P_q=w_q^*w_q,\qquad J_q=w_q\otimes w_q\otimes w_{1/q^2},\qquad
+ \lambda_q=\tau(P_q)^2\tau(P_{q^2}).
+\]
+The simultaneous $\psi$ clock on all three arms fixes $J_q$ by the product formula. The actual state clock satisfies $hJ_q=q J_q h$. Write $K=-\log h$. The flow is $\sigma_t(A)=e^{-\ii tK}A e^{\ii tK}$. On several triples $K$ adds.
+
+\subh{The same independently calibrated input}
+The address variable $r=\log x_1-\log x_2$ commutes with the joint marks. Use
+\[
+  G_\pm=\sum_{q>1}\lambda_q
+   (e^{\pm\ii r\log q}J_q+e^{\mp\ii r\log q}J_q^*),\qquad
+  h_s^\pm=e^{\ii sG_\pm}h e^{-\ii sG_\pm}.                            \tag{1}
+\]
+Here $q$ ranges over positive rationals and the sum converges in norm. We compare the two orientations at the same $s$, as in the \bhi{tangent}{calibration study}. Contact gains, tests and routing gates are independent of the unknown orientation.
+
+\boxx{\tagline{Units}We quote changes of $K$ in natural logarithms. For a unitary $U$ acting on its reference state, $\Delta\langle K\rangle=D(U\rho U^*\Vert\rho)$ whenever finite. This identity follows by entropy invariance. It does not identify $K$ with a physical Hamiltonian, the generator of spatial translations or an ATG height.}
+
+\pg{03}{The two labels and the hidden position}{THE ORIGINAL SIGNAL}
+Write $E=P_2-P_3$, $F=P_4-P_9$, $P=E\otimes E\otimes4F$, $Q=2E\otimes2E\otimes F$ with images of cells denoted by multiplication. The signal label $S$ has levels $P,Q$ and matrix unit $V_S=J_2P=\ket1\bra0$ on each matched pair. Let $X,Y,Z$ be the ordinary Pauli matrices, with $Y=\ii(V_S-V_S^*)$ and $Z=P-Q$ here. Put $k=\log2$. Up to a scalar, on the pair
+\[
+   \gamma=\diag(1,2)/3,\qquad K_S=k\ket0\bra0,\qquad
+   \actv=\rho(P+Q)=3\delta\simeq0.00055292016 .
+\]
+From (1), the normalized conditional label density and its two derivatives obey
+\[
+   \gamma_s^\pm(r)=\gamma+\frac{s\lambda_2}{3}
+   \big[\pm\sin(kr)X-\cos(kr)Y\big]+O(s^2).                            \tag{2}
+\]
+Only a step of ratio two returns against $V_S^*$ in the trace. The diagonal and the address law have zero first derivative. These identities apply to the full pulse, tested in the pair algebra. At baseline $r=u-v$, where $u=\log(3x_1)$ and $v=\log(3x_2)$ on the lower endpoint are independent on $(0,d)$, $d=\log(3/2)$, with densities $1/d$ and $e^v/(e^d-1)$. Write $\nu$ for the law of $r$.
+
+\subh{A neutral reference}
+Use the maximally mixed label $R$ of the \old{5}. Opposite $9/4$ dilations of arms one and three leave $h$ fixed. Their paired mass is $m_0\simeq0.00871294$ and their label has zero derivative under (1). An isolated subprojection gives an exactly stationary label of mass $m\ge0.00219817$ at every $s$. Set $K_R=0$. We condition on availability and later restore its probability.
+
+A fair hidden sign $\chi$ multiplies the measured $X_S$. One realization uses divisibility by four on arm two of the lower endpoint. The equipment may use the clock but cannot resolve that sign. Within a trial the hidden contact is the same on both passes.
+
+\pg{04}{How much of the second label reaches the contact?}{A MEASURABLE ROUTING TEST}
+The contact has two control projections $P_a^\chi=(I+a\chi X_S)/2$, $a=\pm1$. It applies a field turn on the negative outcome. A label may be disturbed, but its underlying pair address stays in place. First apply the controlled flip $C=\ket0\bra0_S\otimes I_R+\ket1\bra1_S\otimes X_R$. This commutes with $K_S+K_R$. If the input has Bloch vector $(x,y,z)$, the encoded density is
+\[
+         \Gamma=\tfrac14(I+zZ_S+xX_S X_R+yY_S X_R).
+\]
+Use the contact, apply a known label unitary $L$ without moving the address, use the same contact again on a fresh field, then optionally undo $L,C$. Put $B=L^*X_S L$. For sequential projective readings of the controls the probabilities are
+\[
+   p_{ab}^\chi=\Tr\left(\Gamma P_a^\chi\,\tfrac{I+b\chi B}{2}\,P_a^\chi\right).
+\]
+The original field gates are coherent. Tracing the labels removes interference at the last control, but a general joint field observable can retain interference at the first. We justify the product test for those gates on p.~7.
+
+\subh{A normalized coefficient}
+Writing $\trn=\Tr/4$, the product mean and its derivative in the $x$ direction satisfy
+\[
+  \sum ab\,p_{ab}^\chi=\tfrac12\Tr\Gamma\{X_S,B\},\qquad
+  v(L)=\partial_x\sum ab\,p_{ab}^\chi=\trn(X_R B).                     \tag{3}
+\]
+This follows by summing the two projections with their signs. It holds for either sign separately. With a supply, compress $B$ against its initial state before taking this trace.
+
+\boxx{\tagline{What is measured}An exact route has $B=X_R$ and $v=1$. Smaller $|v|$ measures a fraction of the original $X$ slope. A nonzero signal from a changing supply alone does not count. For this reason we first vary the signal at fixed supply, then verify the full experiment with identically pulsed spares.}
+
+\end{document}
