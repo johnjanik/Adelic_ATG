@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the twenty-three gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/overlap/overlap.pdf) · [Reproduce the modular overlap calculations](Black_Hole_Information/overlap/README.md)
+[Read the twenty-four gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/inherited/inherited.pdf) · [Reproduce the arithmetic inclusion calculations](Black_Hole_Information/inherited/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -43,6 +43,8 @@ The [internal phase reference study](Black_Hole_Information/internal-reference/i
 The [modular routing study](Black_Hole_Information/routing/routing.pdf#page=5) computes what the swap borrows and returns. A stationary supply cannot recover the original ratio-two slope. [Many weakly pulsed records](Black_Hole_Information/routing/routing.pdf#page=17) can supply coherence at finite total modular preparation cost in a scaling limit. A [relative modular flow](Black_Hole_Information/routing/routing.pdf#page=27) implements both passages, but the reduced arithmetic data leave the routing law undetermined.
 
 The [modular overlap study](Black_Hole_Information/overlap/overlap.pdf#page=8) relates disagreement between regional clocks to the loss of the signed signal. Sharing the sum of two marked transitions can force the aligned exchange. [Complete cells](Black_Hole_Information/overlap/overlap.pdf#page=6) can agree on all overlaps and still lose the signal. The missing step is to derive which observables the arithmetic regions share.
+
+The [arithmetic inclusion study](Black_Hole_Information/inherited/inherited.pdf#page=8) builds the shared transition by replicating the complete logical signal block. Two identical timing bits give the middle clock pair from their first-arm flows. In this model [agreement that moves a label](Black_Hole_Information/inherited/inherited.pdf#page=20) forces that pair and the aligned exchange. The original pulses still permit a diagonal clock that moves no labels.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 

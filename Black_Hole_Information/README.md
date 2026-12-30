@@ -31,8 +31,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [Can an unchanged record restore a signed signal?](internal-reference/internal-reference.pdf) | Two labels using one position twice recover the signed signal without identifying the hidden digit. Permutation symmetry supplies a reference. The preparation leaves the routing operation open. | [Guide](internal-reference/README.md) |
 | [Who powers the arithmetic exchange?](routing/routing.pdf) | Conserving routes can use coherence from many weakly pulsed records. A static path admits relative modular time. Its phase convention and rate remain choices. | [Guide](routing/README.md) |
 | [Can overlapping modular clocks fix the phase?](overlap/overlap.pdf) | Agreement on a shared sum of marked transitions selects the aligned exchange. Complete cells and consistent loops can still lose the entire signal. | [Guide](overlap/README.md) |
+| [What do the arithmetic inclusions determine?](inherited/inherited.pdf) | Whole logical replicas supply the coherent comparison. Within the specified regions, agreement with nontrivial label motion fixes both the timing pair and the phase. A diagonal clock remains possible. | [Guide](inherited/README.md) |
 
-**Next test** · Do the arithmetic inclusions themselves supply [the shared coherent transition and the timing restriction](overlap/overlap.pdf#page=22) before the interaction is chosen? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
+**Next test** · Can the arithmetic preparation itself require [distinguishability of the two timing sectors](inherited/inherited.pdf#page=23) while keeping identical logical replicas and a nonzero field signal? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
 
 ## Reconstruction and information
 
