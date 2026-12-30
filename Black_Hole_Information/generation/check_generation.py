@@ -127,3 +127,86 @@ def matching():
         assert 1-p <= 6/n
         rows.append([k, n, p, 1-p])
     save("matching", "bits_after_leading_one buckets no_ties rejected", rows)
+
+
+# The space of all weight-three words. Each point is its set of occupied sites.
+shell = list(map(frozenset, combinations(range(6), 3)))
+dist = np.array([[len(x-y) for y in shell] for x in shell])
+sizes = [1, 5, 9, 5]
+
+
+def modes(x):
+    return [(1+x)*(1+8*x+x*x), (1-x)*(1+4*x+x*x),
+            (1-x)**2*(1+x), (1-x)**3]
+
+
+def full_identities():
+    A = [sp.Matrix((dist == j).astype(int)) for j in range(4)]
+    z = sp.symbols("z")
+    M = sum((z**j*mat for j, mat in enumerate(A)), sp.zeros(20))
+    vals = [9, 3, -1, -3]
+    layers = sp.zeros(20, 4)
+    for i, k in enumerate(dist[0]):
+        layers[i, k] = sp.Rational(1, comb(3, k))
+    assert layers.T*layers == sp.eye(4)
+    assert layers.T*A[1]*layers == sp.Matrix([[0, 3, 0, 0], [3, 4, 4, 0],
+                                              [0, 4, 4, 3], [0, 0, 3, 0]])
+    for k, val in enumerate(vals):
+        E = sp.eye(20)
+        for other in vals:
+            if other != val:
+                E = E*(A[1]-other*sp.eye(20))/(val-other)
+        assert E*E == E and E.trace() == sizes[k]
+        assert E[0, 0] == sp.Rational(sizes[k], 20)
+        assert A[3]*E == (-1)**k*E
+        assert (M*E-modes(z)[k]*E).expand().is_zero_matrix
+    logs = [sp.log(v) for v in modes(z)]
+    deriv = sum((-1)**j*w*sp.diff(a, z) for j, (a, w) in enumerate(zip(logs, sizes)))/20
+    assert sp.factor(deriv-12*z**2/((1-z*z)*(1+4*z+z*z)*(1+8*z+z*z))) == 0
+    gaps = [logs[i]-logs[i+1] for i in range(3)]
+    jets = sp.Matrix([[g.diff(z, n).subs(z, 0)/sp.factorial(n) for n in (1, 2, 3)]
+                      for g in gaps])
+    assert jets.det() != 0 and jets[:, 0] == sp.Matrix([6, 4, 2])
+    poly = sum((-1)**(i+j)*sizes[i]*sizes[j]*sp.chebyshevt(abs(vals[i]-vals[j])//2, z)
+               for i, j in product(range(4), repeat=2))/400
+    assert sp.factor(poly.diff(z)) == -3*(z-1)**2*(2*z+1)**2*(4*z+1)/10
+    assert poly.subs(z, -sp.Rational(1, 4)) == sp.Rational(625, 1024)
+    a, b = sp.symbols("a b")
+    assert sp.expand(25*(a+b)**2-5*(a**2+b**2)-10*(2*a+b)*(a+2*b)) == 0
+
+
+def global_tests():
+    full_identities()
+    mp.mp.dps = 70
+    rows = []
+    for text in (".2", ".05", ".01", ".001", ".0001", ".00001", ".00000003"):
+        x = mp.mpf(text)
+        lam = [mp.log(v) for v in modes(x)]
+        g1, g2, g3 = [lam[i]-lam[i+1] for i in range(3)]
+        d = g2-2*g3
+        direct = sum((-1)**j*m*l for j, (m, l) in enumerate(zip(sizes, lam)))/20
+        assert d < 0 < direct and abs(g1-3*g3-4*d-20*direct) < mp.mpf("1e-59")
+        # Choose an odd integer nearest g3/|d|.
+        integer = 2*int(mp.floor(g3/(2*abs(d))))+1
+        assert abs(integer-g3/abs(d)) <= 1
+        T = mp.pi*integer/g3
+
+        def likelihood(t):
+            return abs(sum((-1)**j*m*mp.exp(-1j*t*l)
+                           for j, (m, l) in enumerate(zip(sizes, lam)))/20)**2
+        t0 = mp.pi/g3
+        assert abs(t0-mp.pi/(2*mp.atanh(x))) < mp.mpf("1e-50")
+        if x >= mp.mpf(".001"):
+            H = hermitian_log(float(x)**dist)
+            check("global complement coefficient", H[-1, 0], float(direct))
+            check("global spectrum", np.linalg.eigvalsh(H),
+                  np.repeat(list(map(float, lam)), sizes)[::-1])
+            check("global common sample", abs(expm(-1j*.8*H)[-1, 0])**2,
+                  float(likelihood(mp.mpf(".8"))))
+        if x < mp.mpf(".001"):
+            assert abs(direct/x**3-4) < .01
+            assert abs(T*x**2-mp.pi/6) < .002 and 1-likelihood(T) < 1000*x*x
+        rows.append([text, integer]+[mp.nstr(v, 15) for v in
+                    (direct, direct/x**3, t0, likelihood(t0), T, T*x**2, 1-likelihood(T))])
+    save("global", "x odd gamma gamma_over_x3 paired_time global_success_at_paired_time "
+         "late_time scaled_late_time global_late_error", rows)
