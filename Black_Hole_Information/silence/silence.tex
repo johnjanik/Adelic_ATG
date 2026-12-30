@@ -292,4 +292,59 @@ At fixed cutoff and for a fixed pointer block, the joint operations have finite 
 
 \boxx[alert]{\warn{Access}Neither the supply of active triples nor the initial pointer read is included in the trial count. A sum of controlled two-record terms with a common pointer is an interaction. It is outside strict product maps on independent sites. A spatial implementation and a minimum ATG resource cost remain open.}
 
+\pg{09}{When must two-step paths cancel?}{A CONDITIONAL RIGIDITY THEOREM}
+The signed shifts look like a special choice. We can derive their anticommutation within the following class of detectors. At the first stage a word allows a set $S$ of three of the five candidate partners. Every such $S$ occurs. Keep the data word fixed and assume the following.
+
+\subh{A real pointer with no unresolved states}
+There are $m$ positions. Every position $b$ may be the known starting point. On that word the pointer group is
+\[
+              U_S(t)=e^{tG_S},\qquad G_S=\sum_{j\in S} L_j.
+\]
+Here $L_j$ are real skew signed permutations. Each sends $b$ to one different position $p_j(b)$ with sign $\pm1$. The five destinations are distinct at every $b$. Skewness makes $p_j$ a fixed-point-free involution. No diagonal generator or additional memory has been included.
+
+\subh{Conditions on successful readings}
+At all sufficiently small positive durations every movement from $b$ must go to $p_j(b)$ for some $j\in S$. Call these positions the allowed ports. In addition, require either one of the following tests.
+
+\textbf{Coherent hits.} For fixed $j,b$ the amplitude at $p_j(b)$ is independent of the other partners in $S$ containing $j$. Equal probabilities for that hit across those lists also suffice, since the small-time leading sign is fixed.
+
+\textbf{Reciprocal probabilities.} For each list $S$ and any two positions the forward and reverse transition probabilities at the same duration agree.
+
+\boxx{\tagline{Theorem}Under either test the five generators must anticommute. Hence the return is $\cos(\sqrt3\,t)I$ at every duration, without imposing a return law. The pointer needs at least eight positions. The first test follows from demanding a single undisturbed successful operation per partner within this model.}
+
+\pg{10}{The second derivative fixes the return}{PROOF OF THE RIGIDITY THEOREM}
+Fix $b$ and $c\ne b$. Put $C_{ik}=L_iL_k+L_kL_i$ for $i\ne k$. The quadratic coefficient, multiplied by two, is
+\[
+            (G_S^2)_{cb}=\sum_{\{i,k\}\subset S}(C_{ik})_{cb}.
+\]
+The ten triples and ten pairs of a five-element set have a square containment matrix $N_{S,e}=\one_{e\subset S}$. Its determinant has magnitude $48$ by integer elimination (\texttt{ports.py}). Thus these ten sums determine all ten entries.
+
+\subh{First test}
+If $c$ is never a port, all the sums vanish. If $c=p_j(b)$, coherent hits and the forbidden movements make the right side $\alpha\one_{j\in S}$ for some $\alpha$ independent of $S$. The unique solution is
+\[
+                 (C_{ik})_{cb}=\tfrac{\alpha}{2}\one_{j\in\{i,k\}} .
+\]
+But $(C_{jk})_{p_j(b),b}=0$. Indeed $p_jp_k(b)=p_j(b)$ would mean $p_k(b)=b$, while $p_kp_j(b)=p_j(b)$ would fix the destination. Both are impossible. Thus $\alpha=0$.
+
+\subh{Second test}
+For an allowed movement write $g=(G_S)_{cb}=\pm1$ and $d=(G_S^2)_{cb}$. The two amplitudes are $\pm gt+dt^2/2+O(t^3)$ by skewness. The forward probability minus the reverse probability is $2gdt^3+O(t^4)$. Reciprocity forces $d=0$. All forbidden movements already have $d=0$. Again invert $N$.
+
+\boxx{\tagline{Conclusion}The diagonal entries of $C_{ik}$ vanish because the two destinations from any start differ. Hence $C_{ik}=0$ as a matrix. The rotation formula on p.~6 follows for every subset, including the later stages when the same shifts are reused.}
+
+\pg{11}{Why eight positions appear}{THE MINIMUM AND THE OCTONION TABLE}
+Every start has five distinct destinations, so $m\ge6$. Complexify and form the commuting involutions $\ii L_1L_2,\ii L_3L_4$. The first generator exchanges the two signs of the first involution while leaving the second sign fixed. The third does the reverse. All four joint eigenspaces have equal dimension. Thus $4\mid m$ and $m\ge8$. Page 5 attains this bound.
+
+\subh{Classification at the minimum}
+Anticommutation makes the underlying permutations commute. They generate an elementary abelian two-group. Each orbit has size a power of two at least six. At $m=8$ the action is transitive. A stabilizer in a transitive abelian permutation group fixes every point, hence is trivial. In suitable labels the five permutations translate $\mathbb F_2^3$ by distinct nonzero shifts.
+
+Compare their signs with the corresponding five masks on p.~5. The ratios multiply to $+1$ on every square and backtrack. The signed permutations with these ratios are commuting involutions and define an action of $\mathbb F_2^5$. Elements acting trivially on positions have constant sign by transitivity. This sign character on the kernel extends to the whole group by extending a binary basis. Absorb it by a sign change on each generator. Products along paths from $0$ now depend only on the endpoint. Rephasing each position by that product removes the remaining ratios.
+
+\subh{An algebraic coincidence with precise limits}
+Extend to all seven masks. Define $e_0=1$ and $e_a e_b=L_a e_b$ on the basis for $a>0$. The positive cyclic triples are
+\[
+       (123),\ (145),\ (167),\ (246),\ (275),\ (365),\ (374).
+\]
+This is an octonion multiplication table. Indeed left multiplication by $v$ is $M=v_0 I+\sum_{j=1}^7v_jL_j$ and $M^TM=\|v\|^2I$ for real $v$.
+
+\boxx[alert]{\warn{Scope}Only five shifts enter the test. The completion uses labels and signs. The detector assumptions do not select a physical $G_2$ symmetry, a manifold or a spacetime dimension. Other detector models have different size bounds.}
+
 \end{document}
