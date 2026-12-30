@@ -176,4 +176,83 @@ On the isolated label there is a second implementation. Flip the sign on just it
 
 The \inh{23} observed that the reduced timing bits alone stay tracial. Equation (3) strengthens that obstruction to a symmetry of the complete source, including all other arithmetic observables in its state.
 
+\pg{05}{Which transitions does the source protect?}{LOSSLESS OBSERVATION WITH POSITIONS}
+Let $\D$ be the position algebra on the triple. In the measured crossed product it is maximal abelian. Indeed a nonidentity rational dilation moves the positive real coordinate, so the corresponding Fourier coefficient of any operator commuting with positions vanishes. The same holds for products of triples. Write $\A=\vN(\D,\{J_q:q>1\})$.
+
+Consider a normal unital completely positive map $\Phi$ on this algebra's ambient finite corner, fixing $\D$ pointwise. We say that it preserves a family of states when $\rho_s\circ\Phi=\rho_s$ for all strengths in question. This includes a trace preserving conditional expectation onto a sufficient subalgebra containing the positions. Our theorem does not assume that arbitrary observations satisfy it.
+
+\subh{Position multipliers}
+Let $V$ be any partial position shift with initial projection $P$ and final projection $Q$. Because projections in $\D$ are fixed, the Schwarz equality puts $\D$ in the multiplicative domain of $\Phi$. Thus $\Phi(V)=Q\Phi(V)P$ and the identity $Vf=(VfV^*)V$ for positions $f$ implies that $V^*\Phi(V)$ commutes with $\D$. Hence
+\[
+              \Phi(V)=V c,\qquad c\in P\D,\quad |c|\le1 .              \tag{4}
+\]
+Here $V$ is a normalizing partial isometry, so its conjugation transports the position functions on the two supports. This proof applies also to a product of such shifts with position phases.
+
+\subh{Differentiate the calibrated pulse}
+Take $V=J_qP$ with $P\le J_q^*J_q$, $q>1$, and set
+$A=-\ii e^{\ii\epsilon r\log q}V$. For every position $f$ supported on $P$,
+\[
+   \rho_s(A f)=s\lambda_q(q-1)\rho(Pf)+O(s^2)\|f\|_\infty .             \tag{5}
+\]
+In the derivative $\Tr(\ii[G_\epsilon,h]Af)$ only $J_q^*$ can return to the diagonal. Its two terms have weights $q$ and $1$, respectively. The phase cancels. The estimate is uniform by the trace-norm Taylor expansion for a bounded generator.
+
+If the state is fixed for strengths accumulating at zero, apply (5) to $(1-c)f$. Faithfulness gives $c=1$ almost everywhere. The rephasing of $V$ merely simplifies the proof. It is a position multiplier and requires no orientation-dependent choice by $\Phi$.
+
+\pg{06}{Stationarity already detects opposite steps}{A SECOND-ORDER IMPLICATION}
+On $n$ identical records let $\mathcal E_0$ denote the expectation onto the fixed algebra of the simultaneous reference modular action. In the finite tracial representation it is the time average of the inner rotations by $(h^{\otimes n})^{\ii t}$. The trace preserving projection is obtained by the mean ergodic theorem in $L^2$, then by normal extension. Define
+\[
+             \omega_{s,n}=\rho_s^{\otimes n}\circ\mathcal E_0 .
+\]
+Each $A_i$ of p.~5 has frequency $\log q$. The opposite product $A_i A_j^*$ has frequency zero and survives without an external phase reference.
+
+\subh{A fixed stationary family}
+Let $p=\rho(P)>0$, $\mu$ be the normalized reference position measure on $P$ and $b_q=p(q-1)\lambda_q$. For a position function $f$ on the initial support of $A_i A_j^*$,
+\[
+   \omega_{s,n}(A_i A_j^* f)
+       =s^2 b_q^2\int f\,\dd\nu_{ij}+O_n(|s|^3)\|f\|_\infty .           \tag{6}
+\]
+Here $\nu_{ij}$ uses independent $\mu$ on the two lower addresses, transporting the second to $Q$, and the reference measure on all spectator triples. To see this, (5) is a total variation estimate on a complex measure. Take its product with the conjugate measure transported to the upper level. The spectator measures converge in total variation with error $O_n(|s|)$. This proves (6) for arbitrary bounded joint $f$.
+
+\boxx{\tagline{Theorem}If a position-fixing channel preserves $\omega_{s,n}$ for strengths accumulating at zero, it fixes every $V_i V_j^*$ for $i\ne j$. Indeed (4) and (6) force its multiplier to be one. The measure $\nu_{ij}$ is faithful on the initial support. Removing the position phases yields the claim.}
+
+It also fixes every product of this operator with spectator positions. The statement needs neither individual timing-sector states as inputs nor preservation of a chosen tilt of the swap. Nonstationary individual shifts need not be fixed if only the stationary family is protected.
+
+\pg{07}{Where the protected algebra ends}{THE MINIMAL ARITHMETIC CONTENT}
+Taking $P=J_q^*J_q$ on p.~5 shows that a lossless position-fixing channel for the original pulse fixes every $J_q$. Each shift and its adjoint have fixed initial projections and hence belong to the multiplicative domain. The channel consequently fixes all of $\A$. Conversely $h_s$ is affiliated with $\A$ by (2). The trace preserving expectation onto $\A$ preserves every $\rho_s$. For an unbounded density this follows first for bounded spectral truncations and then in trace norm.
+
+Thus $\A$ is the least position-containing algebra for this form of exact preservation. The argument extends to any fixed replica number by testing one slot and all other position functions. This is related to the stronger channel recovery result for entropy curvature in the \tanp{12}--16. Our version uses pointwise position preservation and has the direct stationary consequence (6).
+
+\subh{The corresponding stationary upper bound}
+Let $\A_n^0$ denote the fixed algebra of simultaneous modular time inside $\A^{\otimes n}$. Its trace preserving expectation retains the stationary family. Indeed the density is obtained by averaging an affiliated density of $\A^{\otimes n}$, using trace-norm truncation if needed. This gives an upper bound on the least sufficient algebra for that family. We need only the lower bound on opposite products proved on p.~6.
+
+\subh{An exact obstruction to larger claims}
+Every position function of each $r_j$ is central in $\A^{\otimes n}$. An operator that moves even one of these relative coordinates is therefore outside this algebra. Its matrix entries between distinct values of that coordinate are removed by the expectation. The original label $V_R$ and the exchange $V_R\otimes V_R^*$ both move such coordinates, even though their total modular frequencies vanish. The opposite changes occur in different copies.
+
+\boxx{\tagline{Consequence}The original pulse distinguishes two notions of neutrality. A balanced product of its own joint arrows is visible at second order. A pair of transitions moving distinct conserved relative positions can be invisible at every order. Both have zero total frequency.}
+
+This separation suggests constructing the middle timing transition from the first kind, while using the second kind of arithmetic move to balance the individual clock levels.
+
+\pg{08}{Choose two working records and two balancing records}{A NEW CLOCK USING THE SAME INPUT}
+Use $q>1$ and select a disjoint pair of endpoints on a joint $q$-chain. For example let
+\[
+    P=J_q^*J_q(I-J_qJ_q^*),\qquad V=J_q P,\qquad Q=VV^* .
+\]
+A point in $P$ has a successor and no predecessor, so $P$ and $Q$ are disjoint. Write $p=\rho(P)>0$. The two reference masses are $p,qp$. Use this edge on each of two independent working triples.
+
+\subh{An equally weighted edge with no coherence}
+On a third and a fourth triple exchange the roles of arms one and three in the \emph{choice of matrix units only}. The pulse remains (2) on all four triples. Denote the reflected edge by $\widetilde V$, obtained by applying this exchange to $V$. Its dilation acts by
+\[
+                (x_1,x_2,x_3)\longmapsto(q^{-2}x_1,qx_2,qx_3).
+\]
+The first and third arms have identical reference states, so the two masses are again $p,qp$ and the modular frequency is $\log q$. Both the original and reflected edges also have zero frequency for the simultaneous three-arm $\psi$ clock.
+
+The reflected edge changes $r$ by $-3\log q$. Its expectation against $\rho_s$ vanishes exactly by (3) with a sign of period $6\log q$. This conclusion also holds against position multiples of that edge, with no restriction to an isolated subset. In the two label algebras the ordinary unnormalized matrices are therefore
+\[
+    R_s=\begin{pmatrix}a_s& z_s\\\bar z_s&d_s\end{pmatrix},\qquad
+    L_s=\begin{pmatrix}u_s&0\\0&v_s\end{pmatrix}.                      \tag{7}
+\]
+Here $a_0=u_0=p$, $d_0=v_0=qp$. All four diagonal derivatives vanish. The trace of each matrix is its own acceptance probability.
+
+\boxx[alert]{\warn{What changes}We have used the original independently pulsed triples, with no dephasing operation on their states. The reflected transition requires access to the separately marked arms when constructing the full clock. It is not a joint pulse arrow.}
+
 \end{document}
