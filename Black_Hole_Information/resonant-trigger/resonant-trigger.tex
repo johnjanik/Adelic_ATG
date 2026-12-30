@@ -33,7 +33,7 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
 \newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
 \newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
-\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8113f8b5e2d1fd6c1080ee370f215c0012594359/#1}{\textsf{\small #2}}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/085fb55c96d121e091914e616017d2d2ef908ba2/#1}{\textsf{\small #2}}}
 
 \newcommand{\C}{\mathbb C}
 \newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
@@ -127,7 +127,7 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \newcommand{\vv}{\upsilon}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\e}{\mathrm e}
-\newcommand{\mov}[1]{\bhi{moving-source}{moving source study}, p.~#1}
+\newcommand{\mov}[1]{\textsf{\small moving source study}, p.~#1}
 \newcommand{\fk}{K_{\rm reg}}
 \newcommand{\tk}{K_{\rm sig}}
 \newcommand{\fb}{K_{\rm bank}}
@@ -138,7 +138,7 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 
 
 \pg{01}{Can a 3/2 signal trigger the 21/20 flip?}{ADELIC ATG AND AUTONOMOUS INITIALIZATION}
-\boxx{\tagline{Yes with a receiver and a coherent energy supply.}The dominant exchange can tell a fixed receiver when to act. Its modular frequencies alone cannot supply the required phase under conservation of the original modular energy. The missing resource is visible even with perfect timing.}
+\boxx{\tagline{Yes, given a suitable receiver.}The dominant exchange can tell a fixed receiver when to act. Its modular frequencies alone cannot supply the required phase under conservation of the original modular energy. Either a coherent energy supply or the contact itself must provide a suitable phase in the constructions below.}
 
 \noindent\includegraphics[width=\linewidth]{split.pdf}
 
@@ -148,9 +148,9 @@ The bright part of an unknown input should move a flag from its lower arithmetic
 \subh{A quantitative construction}
 Under one fixed generator, $6{,}172{,}221$ independent arithmetic timing records suffice for a false flip probability and a missed flip probability each below $2.5\,10^{-5}$ at the first peak. A coherent supply occupying 314 energy levels retains over $99.9925\%$ of the interference there. The reduced error is below $0.000050$ on lower inputs with any reference. These are sufficient sizes for a particular preparation. The actual moving source has a separate signal bound.
 
-\boxx[alert]{\warn{What remains to be derived}The original product pulse supplies neither the contact between records nor this initialization. The construction loads a flag. A conserving reversal with the same supply cancels the free phase needed by the longer computation.}
+\boxx[alert]{\warn{What remains to be derived}The original product pulse supplies neither the contact between records nor this initialization. Reversing with the same conserving supply cancels the free phase. A second design completes a quarter-turn in five periods by building the phase into the interaction.}
 
-{\small\color{grey}The test and obstruction occupy pp.~2--5. Pages 6--13 construct the receiver. Pages 14--16 replace the ideal supply by arithmetic records. Pages 17--20 address a travelling input, cost and reversal.}
+{\small\color{grey}The test and obstruction occupy pp.~2--5. Pages 6--13 construct the receiver. Pages 14--16 replace the ideal supply by arithmetic records. Pages 17--20 address a travelling input and reversal. Pages 21--24 give the five-period design. Page 25 bounds repeated false alarms.}
 
 \pg{02}{Two arithmetic frequencies}{THE ORIGINAL MEASURE, PULSE AND CALIBRATION}
 On the \window, pp.~4--5, a position satisfies
@@ -343,7 +343,7 @@ Indeed $d(a\Vert b)=a\log(a/b)+(1-a)\log((1-a)/(1-b))$ increases as $b$ moves aw
 
 \boxx{\tagline{Guaranteed at $n=6{,}172{,}221$}The timing vector error is below $0.01$. On the guarded supply the comparison operation has zero wrong population. Projecting the vector difference onto that outcome and squaring bounds each false or missed flip probability by $10^{-4}$. Dark inputs are unchanged exactly.}
 
-The guarantee concerns a read at any specified time in the indicated intervals. Repeated monitoring would change the experiment. The autonomous dynamics returns to the initial register action each period.
+The guarantee concerns a read at any specified time in the indicated intervals. Page 25 treats repeated checks. The autonomous dynamics returns to the initial register action each period.
 
 \pg{10}{During the turn and after the peak}{UNIFORM COHERENCE AND THE STRENGTH OF THE CONTACT}
 \noindent\includegraphics[width=\linewidth]{waves.pdf}
@@ -535,7 +535,7 @@ Let $E_x=(I+T(x)G_r T(-x)/M_r)/2$ with $M_r=2\lambda_r$ and $x>L$. Write $\delta
 \]
 Indeed the first variation integrates $-\ii$ times the vacuum commutator of $F$ with the backwards free translates of $E_x$.
 
-The imaginary part vanishes for $|u|\ge L$ by locality. It cannot vanish identically. Otherwise the Fourier measure of this real function's underlying matrix coefficient would be conjugate symmetric. It is supported on positive momentum with no vacuum atom, and has nonzero total mass $\|G_r\Omega_{\rm vac}\|^2$ by orthogonality of the arithmetic labels. These properties contradict symmetry.
+The imaginary part vanishes for $|u|\ge L$ by locality. It cannot vanish identically. Otherwise the matrix coefficient would be real and its Fourier measure conjugate symmetric. It is supported on positive momentum with no vacuum atom, and has nonzero total mass $\|G_r\Omega_{\rm vac}\|^2$ by orthogonality of the arithmetic labels. These properties contradict symmetry.
 
 For any $d>2L$ choose $x-d$ in $(-L,L)$ so the tail integral is nonzero. The finite-time response is real analytic in $\kappa$ by the norm-convergent interaction series. Thus this translated arithmetic detector works outside a discrete exceptional set. Complement it if necessary to give positive contrast. Neither argument gives a numerical lower bound uniform over all placements.
 
@@ -598,8 +598,122 @@ The bank exactly compensates the energy of the raised flag. Even an arbitrarily 
 \subh{What Adelic ATG contributes}
 The dominant term gives a measurable timing signal. Arithmetic multiplication supplies exact resonances and the full pulsed state gives compatible phase resources. A neutral local representation of the bright projection is available from the \localref{10} by multiplying its signed mixer by the pivot sign and dividing by four. None of these identities couples the original independent triples or fixes the preparation, the static contact or the cost of its collective operations.
 
-\boxx{\tagline{Next test}Can the same preparation supply a second, independently evolving phase reference whose relative phase starts at arrival, so that unloading leaves $D+\ii\Pi$ on the logical input? An acceptable mechanism must account for any energy difference, retain the interference with a reference and control early activations under its own dynamics.}
+\boxx{\tagline{A different physical assumption}If only the total static Hamiltonian must be conserved, a contact can itself specify how the flag changes modular energy. The following construction tests whether that freedom permits autonomous unloading with a measurable phase.}
 
-{\small\color{grey}The baseline is \texttt{8113f8b}. The accompanying guide distinguishes directed numerical bounds from sample matrix checks and lists all source files.}
+
+{\small\color{grey}The baseline is \texttt{8113f8b}. The source archive includes \texttt{moving-source.pdf} and all other cited studies. Linked earlier editions use \texttt{085fb55}.}
+
+\pg{21}{Putting the phase in the contact}{AN AUTONOMOUS ALTERNATIVE WITH NO DONOR BANK}
+Keep the arithmetic timing data of p.~7. Drop separate conservation of the free flag energy. Use $B_X=\Pi\otimes(I-\X)/2$ in the controlled unitary $\Vi_f$ of p.~8. Write $F=f(A_n)$, $0\le f\le1$, and suppress tensor identities. Define
+\[
+ \begin{aligned}
+ C&=\Pi\otimes(I-2Q),\qquad R_0=I\otimes Q,\\
+ H_{\rm in}&=\tk+\Om(R_0+F C),\\
+ H_{\rm dir}&=\Vi_f H_{\rm in}\Vi_f^* .
+ \end{aligned}
+\]
+This is one fixed Hamiltonian. The same address phase that defines $\X$ is now present explicitly in the interaction. $H_{\rm dir}$ generally fails to commute with $R_0$. On the finite timing algebra it defines a faithful modular density by normalized exponentiation. Selecting it is an extra physical input.
+
+\subh{What changes the energy?}
+Relative to the original timing generator and flag the contact consists of
+\[
+ \begin{aligned}
+ H_{\rm dir}-\tk-\Om R_0
+   &=(Z_f\tk Z_f^*-\tk)\otimes B_X + C_f,\\
+ C_f&=\Om\big[\Vi_f(R_0+FC)\Vi_f^*-R_0\big].
+ \end{aligned}
+\]
+On the dark sector both corrections vanish. The operator $R_0+FC$ is a positive contraction because on the bright sector its two diagonal entries are $F$ and $1-F$. Consequently $\|C_f\|\le\Om$. At response zero it vanishes. At response one, $\Vi_f=W$ on that spectral subspace and $W(R_0+C)W=R_0$, so $C_f$ vanishes again.
+
+\boxx{\tagline{Why include the correction?}Between turns the flag has its calibrated energy splitting. In the frame before conjugation a lower bright component accumulates phase at rate $\Om F$ and a lower dark one has zero rate. The diagonal correction permits an exact comparison to this clock even though $F$ and $\tk$ do not commute.}
+
+The flip would still require this additional coupling on independent triples. The contact contains the phase convention that the frequency argument on p.~4 found missing.
+
+\pg{22}{How a response curve determines the elapsed phase}{A UNIFORM ESTIMATE INCLUDING THE TRANSITIONS}
+Let $\xi_t$ be the freely evolved timing purification. Put $w(t)=f(m(t))$ with $w(0)=0$ in both trials and define
+\[
+ A(t)=\int_0^t w(s)\,\dd s,\qquad
+ V(t)=e^{\ii\pi w(t) B_X},\qquad
+ L(t)=e^{\ii\Om(tR_0+A(t)C)} .
+\]
+Here $A(t)$ is an integrated response. It has time units, while $A_n$ is an empirical probability. The comparison output for an arbitrary register vector $\chi$ including a reference is
+\[
+                          \xi_t\otimes V(t)L(t)\chi .
+\]
+For lower input, $L(t)$ gives bright phase $\Om A(t)$ with a common lower flag. Then $V(t)$ loads it when $w=1$ and leaves it lower when $w=0$. The balanced interference at a loaded plateau is $e^{\ii\Om A(t)}$. The dark branch is fixed throughout in the free sensor picture.
+
+\subh{Proof with back reaction included}
+Write $b_F(s)=\|(F-w(s))\xi_s\|$. At entry and exit replace the conjugating unitaries by their scalar-response versions. Spectral calculus costs at most $\pi b_F(0)$ and $\pi b_F(t)$. In between, compare $H_{\rm in}$ with the time-dependent generator $\tk+\Om(R_0+w(s) C)$ used only in the estimate. Duhamel's formula on its product trajectory costs at most $\Om\int_0^t b_F(s)\,\dd s$, since $\|C\|=1$.
+
+\boxx{\tagline{Uniform vector bound}For either input of p.~7 the distance between the exact and comparison vectors is at most
+\[
+     \pi[b_F(0)+b_F(t)]+\Om\int_0^t b_F(s)\,\dd s
+       \ \le\ (2\pi+\Om t)\operatorname{Lip}(f)\sqrt{1.5p/n}.
+\]
+The estimate includes the timing records, both flag levels and any reference.}
+
+The proof requires independence only for the initial timing preparation. In the exact evolution the timing records can become correlated with the register. The estimate bounds the effect of those correlations without repeatedly resetting any record.
+
+\pg{23}{Why five periods suffice and four fall short}{A CALIBRATED RESPONSE TO THE ORIGINAL LOWER PROBABILITY}
+Take a nondecreasing $f$ with values in $[0,1]$ and $f(5p/4)=0$. This gives idle silence in the mean. The active probability exceeds $5p/4$ for just half a period. Therefore the integrated response per period is at most $T$. An unloaded quarter-turn at a whole number of periods needs
+\[
+ 4T\simeq30.99248 < T_*=\frac{\pi}{2\Om}\simeq32.19494
+                                      < 5T\simeq38.74060 .
+\]
+Five is minimal within this mean dynamics with rate $\Om f$, a monotone response, idle silence and decoding at a period boundary.
+
+\subh{An explicit static profile that attains the target}
+Use the inverse of the rising part of $m_a$ as a function of the measured probability $a$. Define $[x]_l^u=\min(u,\max(l,x))$ and set
+\[
+ \begin{aligned}
+ \tau(a)&=\nu^{-1}\arccos[5-4a/p]_{-1}^1,\qquad
+ t_c=T-T_*/10,\qquad h=T/16,\\
+ z(a)&=\left[\frac{\tau(a)-t_c+h}{2h}\right]_0^1,
+             \qquad f(a)=3z(a)^2-2z(a)^3 .
+ \end{aligned}
+\]
+No external time enters $H_{\rm dir}$. The numerical center is $4.528627$. The rising transition lies between $4.044369$ and $5.012885$, strictly inside $(T/2,2T/3)$. On that interval $\sin(\nu t)\ge\sqrt3/2$, so
+\[
+           \operatorname{Lip}(f)\le\frac{96}{\pi\sqrt3\,p}<18/p .
+\]
+The apparent singularities of the inverse cosine are in the constant parts of the response.
+
+On $[0,T]$, $\tau(m_a(t))=t$. Reflection about $t_c$ sends the cubic step to its complement in the transition. Its area there is exactly $h$. The integral on the first half-period is $T-t_c$. The falling half contributes the same. Thus each period adds $2(T-t_c)=T_*/5$ of bright time. At $10T$ the flag is lower and the logical action is $D+\ii\Pi$ in the comparison evolution.
+
+\pg{24}{What would the two experiments show?}{AN OPERATIONAL DECISION FOR ADELIC ATG}
+\noindent\includegraphics[width=\linewidth]{periods.pdf}
+
+For the direct contact the bound on p.~22 is below $5919/\sqrt n$ throughout $0\le t\le10T$. At $400$ billion timing records the sharper bound is below $0.00936$ in joint vector norm. Squaring bounds false or missed populations by $0.000088$ on the respective constant intervals, including idle throughout. The final active decoded state is within trace distance $0.00936$ of the quarter-turn on any lower input with a reference. These sufficient counts are deliberately conservative.
+
+\subh{What separates the two receivers?}
+With a conserving donor, interference is measurable on the joint logical system and flag. A common conserving reversal undoes the elapsed phase. With the direct contact, after $k$ periods the ideal balanced logical coherence with the flag returned is $e^{\ii k\pi/10}$ for $0\le k\le5$. Measuring its sine at $k=5$ distinguishes the designs. Each design repeats its loads. Neither implements a single permanent initialization.
+
+\boxx{\tagline{Conclusion}A dominant $3/2$ signal can autonomously trigger a coherent $21/20$ flip in a supplied receiver. The original product dynamics does not force it. The second design pays for the elapsed logical phase through an explicit interaction and a response calibrated using the target quarter-turn.}
+
+\subh{Next test}
+Can one obtain the required change in modular energy from bounded local terms in the original matter dynamics, with a measurable relative phase at unloading and a bound on false activations, without specifying the response curve from the desired output?
+
+\pg{25}{What if the flag is checked repeatedly?}{FALSE ALARMS AND THE DISTURBANCE CAUSED BY WATCHING}
+The preceding rates are for an unmonitored evolution read at a chosen time. Suppose instead that an observer checks for premature loads at $k$ specified quiet times, stopping on any upper result. Use ideal projective tests of the flag alone. No independence of these tests is assumed.
+
+\subh{A bound for any of the receivers}
+In the interaction picture of the entire exact evolution let $P_j$ project onto a lower result at check $j$. For a purified initial vector $\xi$, put
+\[
+ \epsilon_j=\|(I-P_j)\xi\|^2,\qquad S=\sum_j\epsilon_j .
+\]
+These are the single-read error probabilities without any earlier checks. Set $v_0=\xi$, $v_j=P_jv_{j-1}$ and $d_j=v_{j-1}-v_j$. The probability of any premature detection is $F=1-\|v_k\|^2=\sum_j\|d_j\|^2$. Since $P_jd_j=0$,
+\[
+ \begin{aligned}
+ F+\|\xi-v_k\|^2
+ &=2\real\sum_j\langle(I-P_j)\xi,d_j\rangle\\
+ &\le2\sqrt{SF}.
+ \end{aligned}
+\]
+It follows that $F\le4S$ and $\|\xi-v_k\|\le\sqrt S$. Conditional on silence, the trace distance of the normalized pure state from $\xi$ is the distance to the line through $v_k$, hence at most $\sqrt S$. The same bound holds after subsequent common evolution and discarding inaccessible systems.
+
+\boxx{\tagline{One hundred checks}Take $8{,}544{,}272$ timing records for the conserving threshold receiver. The single-read vector bound is $0.001$, so p.~13 gives $\epsilon_j\le2.5\,10^{-7}$ for every lower input in the quiet intervals. A hundred such checks before arrival have false-alarm probability at most $10^{-4}$. Conditional on silence they add at most $0.005$ in trace distance to the eventual load.}
+
+\subh{What the observer must leave alone}
+Testing the flag during a genuine load can distinguish bright from dark and destroy their interference. The optional quiet checks are an additional measurement protocol. The autonomous receiver runs without them. The finite bound gives no assurance for an unlimited observation time or a detector that keeps a record of the successful branch.
 
 \end{document}
