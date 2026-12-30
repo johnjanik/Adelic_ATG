@@ -111,6 +111,37 @@ def compare():
                                   r/(r+alpha**2) if marked else 1.)
 
 
+def extra_bit():
+    # Silence defined as exact return of the visible position. An unobserved
+    # neutral two-state memory, initially 0, defeats a one-time position test.
+    for r in (1, 2, 3):
+        W = words(r)
+        amp = sqrt(r/6)
+        n = len(W)
+        K = assembly(r, 0, False)
+        A = np.kron(K, np.diag([1., -1.]))
+        M = np.kron(I, [[0., -1.], [1., 0.]])
+        Z = np.diag([1. if 0 in w else -1. for w in W])
+        G = [A+amp*np.kron(B, M) for B in (np.eye(n), Z)]
+        freq = sqrt(r+amp**2)
+        angle = np.arccos(1/sqrt(8))/freq
+        UU = []
+        for k, H in enumerate(G):
+            check("memory square", H@H, -freq**2*np.eye(16*n))
+            U = expm(angle*H)
+            UU.append(U)
+            t = U.reshape(n, 8, 2, n, 8, 2)
+            for start in range(8):
+                v = np.stack([t[i, start, :, i, start, 0] for i in range(n)])
+                z = np.diag(Z)
+                check("return with hidden bit", v@v.T,
+                      (1+np.outer(z, z))/8 if k else .25)
+                check("memory hit at first port", t[:, start ^ 1, 0, :, start, 0],
+                      sqrt(.75/r)*ports[1][start ^ 1, start]*
+                      np.diag([float((0 in w) != (1 in w)) for w in W]))
+        check("all memory position laws", UU[0]**2, UU[1]**2)
+
+
 def full_clock():
     # Hit at pivot, then remove that pair and recurse. For this fixed matching
     # the first pivot of each surviving list is the even-numbered site.
@@ -169,6 +200,7 @@ def main():
     args = parser.parse_args()
     arrows()
     compare()
+    extra_bit()
     full_clock()
     quiet_tradeoff()
     if args.plot:
