@@ -396,4 +396,66 @@ For three pairs this is $(3x-x^3)/2$. The one-read contrast tends to zero for fi
 
 \boxx{\tagline{Consequence}A faithful spare state and a specified algebra of possible comparisons do not constitute a ready measurement record. The two-read scheme pays for that record explicitly. This bound does not apply to an initially pure flag, an additional measured system or an unrestricted sequence of observations.}
 
+\pg{14}{Identical readings can hide a sign}{TWO DETECTORS ON THE SAME EIGHT POSITIONS}
+The same opposite arrows give the pivot sign
+\[
+             Z_h=\frac1r\sum_j Z_{hj}=2Q_h-I
+\]
+on the balanced sector. Use the last two spare shifts from p.~5. For real $\alpha>0$ compare two skew generators
+\[
+      G_B=K+\frac{\alpha}{\sqrt2}(I\otimes L_6+B\otimes L_7),
+                        \qquad B=I\ \text{or}\ Z_h .
+\]
+Both square to $-\omega^2I$ with $\omega^2=r+\alpha^2$. Their spectra agree, since the generators are real skew. Put $A=\cos(\omega\theta)$, $C=\sin(\omega\theta)/\omega$. Every pointer position probability from every start agrees for every duration. Each partner hit still has amplitude $\pm C D_j$.
+
+Count displacements $0,6,7$ as a single quiet outcome. Its probability is $q=A^2+\alpha^2 C^2$. Correcting known starting signs, its normalized pointer vector when $q>0$ is
+\[
+       v_\pm=\frac{A\ket0+\alpha C(\ket6\pm\ket7)/\sqrt2}{\sqrt q}.
+\]
+For $B=I$ both orientations use $v_+$. For $B=Z_h$ the two vectors have overlap $A^2/q$ and trace distance $\sqrt{1-A^4/q^2}$.
+
+\noindent\includegraphics[width=\linewidth]{hidden.pdf}
+
+At $A=0$ a coherent measurement distinguishes the orientations perfectly in the second apparatus. A measurement in the position basis alone misses this sign. Keeping only the quiet flag and tracing out the pointer loses the coherence. If only displacement zero counts as silence, both return amplitudes here are scalar. The next example addresses that convention.
+
+\pg{15}{Even an exact visible return can leak}{ONE ADDITIONAL NEUTRAL DEGREE OF FREEDOM}
+Attach a two-state memory with its own equal-energy positions, initially read as $\ket0$. Take $Z=\diag(1,-1)$ and $L$ from p.~4 on that bit. Keep all eight visible positions and all the old partner ports. Compare
+\[
+     H_B=K\otimes Z+\alpha B\otimes I_8\otimes L,\qquad
+                    B=I\ \text{or}\ Z_h .
+\]
+Because $ZL+LZ=0$ and $B$ commutes with the controls, $H_B^2=-(r+\alpha^2)I$. The same $A,C$ as on p.~14 apply. The two real skew generators have the same spectrum. The two terms move different coordinates, so even the full position transition probabilities with the memory read in its original basis coincide for every duration.
+
+\subh{Define silence by unchanged visible position}
+Every partner hit leaves the memory unchanged with the same data operator as before. At a visible return the memory has unnormalized vector
+\[
+                       A\ket0\ \pm\ \alpha C\ket1 .
+\]
+The sign can be fixed or can depend on the pivot. Choose $\alpha^2=r/6$ and $\omega\theta=\arccos(1/\sqrt8)$. Then
+\[
+             A^2=\alpha^2 C^2=1/8,\qquad q=1/4,\qquad
+                    C^2=3/(4r).
+\]
+The second device writes the orthogonal states $(\ket0\pm\ket1)/\sqrt2$ whenever the visible pointer returns. The first writes one fixed state. Both give the very same successful operations and the same effect $I/4$ for silence.
+
+\boxx[alert]{\warn{What would exclude this example?}If the entire apparatus, including any purification and unobserved records, must return to a single known ray, it cannot store a distinguishable orientation. A word-dependent phase is still possible. The measured pointer alone does not certify either condition. Both generators here conserve the reference energy and use the same neutral memory.}
+
+\pg{16}{The hidden sign changes modular time}{DISCARD THE QUIET RECORD AND REPEAT}
+Use independent trials with no feedback on hidden phases. For a pair of words differing at the pivot, the unnormalized quiet overlap on p.~14 is $A^2$ in the leaking device. For the fixed-sign device it is $q$. For a common eventual hit the two coefficients are therefore
+\[
+      \sum_{k\ge0}C^2(A^2)^k=\frac{1}{r+\alpha^2},\qquad
+      \sum_{k\ge0}C^2 q^k=\frac1r
+\]
+when $C\ne0$. For equal pivot bits there is no loss. Take $\alpha^2=r/3$ at each stage. The relative coherence is $3/4$. The example on p.~15 has zero quiet overlap at its chosen duration, giving the very same ratio.
+
+\subh{Test all three pairs, including the last}
+On a fixed matching each reversed pair changes its pivot exactly once. With all three stages tested, each conditional branch becomes $\rho_{3x/4}^{\otimes3}$. The weight stays $1/15$ and each logical factor still admits a state-preserving expectation by averaging its spectators.
+\[
+             \beta'=\atanh(3x/4),\qquad p'(u)=\sin^6(\beta' u).
+\]
+
+\noindent\includegraphics[width=\linewidth]{transfer.pdf}
+
+As $s\to0$ through nonzero values, $\beta'/\beta\to3/4$. At the first ideal transfer time the probability tends to $\sin^6(3\pi/8)\simeq0.621859$. The first perfect transfer takes $4/3$ as long in the limit. Omitting the last test would protect that last factor and produce unequal rates. This change concerns the modular dynamics of the retained state.
+
 \end{document}
