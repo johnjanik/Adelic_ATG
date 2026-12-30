@@ -88,7 +88,7 @@ Write $X_L,X_R$ for the marked flips of two logical labels. Let $p_j$ be the fou
 The clock keeps every position and exactly one off-diagonal pair.
 
 \subh{A converse that does not specify the clock cut}
-Consider the four-stage route with its two independent probes. Retain the hidden address and require agreement on all symmetric label observables. Among the fifteen clock subalgebras containing the four positions, exactly two can pass for the aligned exchange. They are the diagonal and $\T_*$. For any other phase only the diagonal passes.
+Consider the four-stage route with its two independent probes. Retain the hidden address and require agreement on all symmetric label observables. Among the fifteen clock subalgebras containing the four positions, exactly two can pass for the aligned exchange at nonzero timing strength. They are the diagonal and $\T_*$. For any other phase only the diagonal passes.
 
 Consequently any surviving clock coherence forces \emph{both} the middle pair and the aligned phase in that experiment. Agreement on $B$ alone is weaker. It can also leave a coherence between the endpoints.
 
@@ -109,7 +109,7 @@ Use the ratio-two signal $V_S$ and either polar setting $U$ of the supply in the
 \[
              V_L=V_S\otimes U^*,\qquad X_L=V_L+V_L^*
 \]
-has zero total frequency. Its source and range have the same reference weight. On the logical matrix algebra the normalized state is the trace. Flow on just the \emph{first arm of the signal}, holding the supply still, still acts by $2^{-\ii t}$ on $V_L$. All endpoint cuts on that signal are positions.
+has zero total frequency. Its source and range have the same reference weight. On the logical matrix algebra the normalized state is the trace. Flow on just the \emph{first arm of the signal}, leaving the supply untouched, acts by $2^{-\ii t}$ on $V_L$. All endpoint cuts on that signal are positions.
 
 \subh{The original spare}
 The \refp{5} uses $r=9/4$ and $V_R=v\otimes I\otimes v^*$, with $v=w_r A$ on disjoint endpoint cells. One can also cut down to the isolated sector on p.~6 there. Its two arms cancel in total frequency, but flow on its first arm acts by $r^{-\ii t}$. The position cuts commute with that flow.
@@ -175,6 +175,8 @@ The largest algebra that does not move any of these three events is
 \]
 Indeed, a matrix commutes with every event precisely when all its entries between different events vanish. The center of $\T_*$ is exactly $\U_T$. Thus the replica quotient on \emph{positions} and the synchronized subclock recover the same three blocks. A transition within the middle event is invisible to the unordered count.
 
+\noindent\includegraphics[width=\linewidth]{timing.pdf}
+
 \subh{Which operation follows from the quotient?}
 There is a precise maximality condition. Among subalgebras $K$ satisfying $\diagT\subseteq K\subseteq M_4$ and $\U_T\subseteq Z(K)$, the only choices are $\diagT$ and $\T_*$. A single nonzero off-diagonal entry of $K$ can be isolated by the position projections on its two sides. Centrality forces it to connect $01$ with $10$. Taking its adjoint and including the diagonal gives (1).
 
@@ -212,7 +214,7 @@ Use $H_{\rm arm}=\omega_1 Q\otimes I+\omega_2 I\otimes Q$. The average of its ad
 Integrate $1-\cos u\le u^2/2$ to get the bound. Any fixed nonzero mismatch destroys the desired coherence in the infinite-time average. These estimates concern modular parameters only.
 
 \pg{07}{What happens with the original two labels?}{AN OBSTRUCTION FROM THE ARM FREQUENCIES}
-For the signal and the original spare on p.~2 the equal-time first-arm flow sees two different frequencies. The middle entries of the resulting label generator are $\log 2$ and $\log(9/4)$ in some order. Their difference has magnitude $\log(9/8)$. This mismatch affects the proposed symmetric intersection itself.
+For the signal and the original spare on p.~2 the equal-time first-arm flow sees two different frequencies. Their difference has magnitude $\log(9/8)$. This mismatch affects the proposed symmetric intersection itself.
 
 Write $S$ for the ordinary flip in the marked label bases and
 \[
@@ -227,6 +229,8 @@ The flow carries $S$ through all $S_z$ with $|z|=1$. Thus the largest subalgebra
            \opp=I-\ord.                                                \tag{5}
 \]
 Indeed the Fourier coefficients of the family give $\ord$ and both matrix units connecting $01,10$. These generate the full matrix algebra on the unequal levels, acting by scalars on the equal sector. Taking the commutant proves (5). The right side is invariant.
+
+\noindent\includegraphics[width=\linewidth]{frequencies.pdf}
 
 \subh{The missing transition}
 $B$ is entirely off-diagonal between those two sectors. Its trace projection onto (5) vanishes. With $\|Y\|_2^2=\Tr(Y^*Y)/4$, the distance is exactly $1/\sqrt2$. Equivalently, any algebra containing $B$ and invariant under these first-arm rotations contains both $V_L$ and $V_R$ separately. Average the orbit of $B$ at each of its four distinct signed frequencies to isolate the individual terms. They generate all of $M_4$, including the ordered positions.
@@ -251,7 +255,7 @@ For every marked matrix unit, $\gamma j_1(V)=j_2(V)$ by construction. A phase-tw
 This construction changes the supply of the spare relative to the isolated $9/4$ label. If that original label must be used, (6) is still available via a marked matrix-algebra identification. That identification is additional to the permutation of identical full records. One cannot exchange the roles just by permuting two triples of different internal structure.
 
 \pg{09}{Can that replica serve as a reference?}{ACTIVATION AND PREPARATION}
-Write $\delta$ for the equilibrium mass of the lower ratio-two signal endpoint. Its upper endpoint has mass $2\delta$. If the supply partial isometry $U$ has initial projection $P_U$ of mass $p$, its final projection $Q_U$ has mass $2p$ by its eigenoperator relation. Equivalently take the trace of $hUU^*=2UhU^*$ with $h$ the supply density, interpreting the right side under the trace.
+Write $\delta$ for the equilibrium mass of the lower ratio-two signal endpoint. Its upper endpoint has mass $2\delta$. If the supply partial isometry $U$ has initial projection $P_U$ of mass $p$, its final projection $Q_U$ has mass $2p$ by its eigenoperator relation. Indeed $hU=2Uh$ for the supply density $h$, so $\Tr(hUU^*)=2\Tr(hU^*U)$ with the appropriate trace.
 
 The two logical levels are the lower signal with $Q_U$ and the upper signal with $P_U$. For independent signal and supply their masses are
 \[
@@ -299,7 +303,7 @@ This includes both competing laws $b=1$ and $b=\chi$ at fixed address. The deriv
 \boxx{\tagline{Scope}The replica can serve as a reference for the sign experiment even when its two populations change. The formula is conditional on the active sectors. A varying acceptance rate must still be included in unconditioned statistics. The equilibrium pair used for modular comparisons below is independent of these pulsed trials.}
 
 \pg{11}{A genuine intersection without an auxiliary flag}{TWO WHOLE ARITHMETIC COPIES}
-In each logical block retain its label and a fair sign on matched addresses. The lower signal endpoint of the \rout{3} has $y_2$ uniform in $2\widehat\Z$. The two events $4\mid y_2$ and $4\nmid y_2$ give a fair sign at fixed real clock. Copy its value to the upper endpoint by the matched partial isometry, so it commutes with the label matrix units. The supply is independent. The resulting algebra is $\N=\C^2\otimes M_2$ with its normalized trace. Two copies have independent addresses $x,y$.
+In each logical block retain its label and a fair sign on matched addresses. The lower signal endpoint of the \rout{3} has $y_2$ uniform in $2\widehat\Z$. The two events $4\mid y_2$ and $4\nmid y_2$ give a fair sign at fixed real clock. Copy its value to the upper endpoint by the matched partial isometry, so it commutes with the label matrix units. The supply is independent. Use identical public settings in both copies. The resulting algebra is $\N=\C^2\otimes M_2$ with its normalized trace. Two copies have independent addresses $x,y$.
 
 A label observable on both copies is a matrix-valued function $F(x,y)\in M_4$. The full copy exchange is $\gamma F(x,y)=S F(y,x)S$. Write $\F$ for the probe algebra. Before specifying a path, choose the following two regions inside the register, the two blocks and the probes.
 \[
@@ -349,7 +353,7 @@ The one-address intersection on p.~11 is exact. Its reference conditional expect
 \[
        E_x E_\gamma(xI)=xI/2,\qquad E_\gamma E_x(xI)=(x+y)I/2 .
 \]
-The discrepancy has normalized trace norm in $L^2$ equal to $1/2$. This is maximal for the commutator of two orthogonal projections. Indeed relative to one projection the commutator has only the two off-diagonal blocks of the other, up to sign. Their squared norm is $\|A-A^2\|\le1/4$ for the diagonal compression $0\le A\le I$.
+The discrepancy has normalized $L^2$ norm equal to $1/2$. This is maximal for the commutator of two orthogonal projections. Indeed relative to one projection the commutator has only the two off-diagonal blocks of the other, up to sign. Their squared norm is $\|A-A^2\|\le1/4$ for the diagonal compression $0\le A\le I$.
 
 \subh{Classify commuting expectations}
 The projections commute exactly when $E_{\mathcal P}$ commutes with $\gamma$. Since $\gamma$ preserves the reference inner product, this is equivalent to invariance of the partition algebra under address reversal. Thus reversal must permute the cells. The graph on p.~12 then consists only of single vertices with loops and pairs exchanged with each other.
@@ -382,7 +386,7 @@ Let $\diagT\subseteq\T\subseteq M_4$. Whenever any entry $ij$ is present, multip
 Restriction of (12) to the timed region of (9) deletes the entries between different blocks. It also conditionally averages any forgotten addresses. Denote the resulting density ratio by $d_{\T}$. The reference still commutes with it. The relative motion in that region is $\Ad(d_{\T}^{\ii t})$. The untimed region has identical states because the diagonal $R_{ii}$ are identities.
 
 \pg{15}{Only the middle coherence can survive}{THE CLOCK CLASSIFICATION THEOREM}
-Retain the first private sign, assume $b$ determined there and keep the two probes. The intersection in (10) is $\D$. For the relative actions to agree on it at every modular time we need and suffice to have $[d_{\T},\D]=0$, by functional calculus. As all the $K_{ij}$ are nonzero, each retained off-diagonal coefficient must commute with $\D$ separately.
+Retain the first private sign, assume $b$ determined there and keep the two probes. The intersection in (10) is $\D$. By functional calculus the regional actions agree there at every modular time exactly when $[d_{\T},\D]=0$. As all the $K_{ij}$ are nonzero, each retained off-diagonal coefficient must commute with $\D$ separately.
 
 \subh{Four links fail on the vacuum}
 Because $S\in\D$, it suffices for rejection to show that one coefficient does not commute with $S$. The joint vacuum evaluates the coefficients as follows. The last column names a vector on which the two orders differ.
@@ -411,7 +415,7 @@ For signs $b=\pm1$, $L_b=bX_R$. Conjugating both gates to the input frame gives 
       R_{30}=(A_2+\chi b D_2 X_R)
                        (A_1+\chi D_1 X_LX_R).
 \]
-Both factors commute with $B$. The partition $\{0,3\},\{1\},\{2\}$ therefore passes the test on $B$ even when $b=\chi$ erases the signed response. The ordered reference flip $X_R$ commutes with $B$ but not with $S$. The latter is why p.~15 can rule out this alternative.
+Both factors commute with $B$. The partition $\{0,3\},\{1\},\{2\}$ therefore passes the test on $B$ even when $b=\chi$ erases the signed response. The individual reference flip $X_R$ commutes with $B$ but not with $S$. The latter is why p.~15 can rule out this alternative.
 
 \subh{A direct readout once the cut is determined}
 In the middle block set $\ell=K_{12}/K_{11}$, $\kappa=\operatorname{arctanh}\ell$. Reflection gives $K_{11}=K_{22}$ and strict positivity gives $0<|\ell|<1$. Relative to the normalized trace, the restricted density is $I+\ell X_T\otimes S_b$ where $X_T$ exchanges levels one and two. Its logarithm is scalar plus $\kappa X_T\otimes S_b$.
@@ -511,5 +515,116 @@ For a deterministic rule of that digit, $r_{30}\ge d_1d_2$. Below the minimum of
 No lower bound uniform in the physical preparation follows. For example $|K_{30}|=|\sinh a|^3$ from the three-flip form, and $d_j$ vanishes with the probe turn. A faint endpoint can therefore be particularly hard to exclude.
 
 \boxx[alert]{\warn{Scope}These are one-sided bounds for exact position partitions with small modular disagreement. They do not assume that approximate inclusions are close to exact ones, or give a cost for resolving a small speed.}
+
+\pg{20}{What survives an arbitrary address partition?}{A JOINT CLASSIFICATION}
+Consider any finite partition $\mathcal P$ as on p.~12, with identical independent records. The exchange phase may depend on both private addresses and other hidden randomness. Assume the same fixed turns with $0<c_j<1$ on all cells. On each cell $i$ put
+\[
+          u_i=\E[\chi\mid i],\qquad m_i=\E[b\mid i],
+               \qquad w_i=\E[\chi b\mid i].
+\]
+The conditional sign need not be fair. Use the full intersection (11).
+
+\subh{Theorem}
+For every clock algebra retaining all positions, either with the probes present or averaged in equilibrium, the complete list of compatible possibilities is as follows.
+\begin{enumerate}
+\item The diagonal always works.
+\item The middle partition works exactly when $b=1$ almost surely and each component of the address graph has an odd cycle.
+\item The endpoint partition works exactly when $u_i=m_i=w_i=0$ on every cell. In this case it acts trivially on all labels.
+\end{enumerate}
+
+\subh{Proof}
+The constant $S,B,P_{00}$ are always available in the intersection. Apply (14) cell by cell. The first two entries become $a_1-u_i d_1\ge c_1>0$, and the other two are unchanged. On the middle link $B$ forces $m_i=1$ for every cell, hence $b=1$ almost surely. The resulting $S$ commutes with the entire intersection precisely if the values on all cells are symmetric. Equation (11) gives the stated graph condition.
+
+At the endpoint the expression in (15) acquires the extra term $a_2d_1u_i\ket{11}$. The three orthogonal directions force all three conditional moments to vanish. Conversely the endpoint coefficient is then independent of the labels on every cell, also with the probes retained. The two exceptional partitions cannot occur together. This proves the list.
+
+\boxx{\tagline{Consequence}An agreed motion of ordered labels forces alignment even if the exact partition of the private addresses is unknown. The statement quantifies over clock algebras tensored with the visible address and label algebras as in (9). It does not classify entangled embeddings of clock and matter factors.}
+
+\pg{21}{All 3,600 finite comparisons}{REPRODUCIBLE EXPERIMENT}
+Use two independent fair signs $x,y$, with $\chi=x$. Test all fifteen partitions of their four ordered pairs, all fifteen timing partitions and all sixteen functions $b(x,y)\in\{-1,1\}$. These are exact counts in this finite model.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Outcome} & \textbf{Cases} & \textbf{Label motion}\\
+\midrule
+Agreement with a diagonal clock & 240 & No\\
+Agreement with the endpoint coherence & 4 & No\\
+Agreement with the middle coherence & 13 & Yes\\
+Failure of agreement & 3,343 & \\
+\bottomrule
+\end{tabularx}
+
+\subh{Derive the counts}
+The diagonal gives $15\cdot16$ cases. The endpoint requires each cell to carry a balanced pair $(x,b)$ with all four combinations equally likely, since its three nonconstant sign moments vanish. Only the indiscrete partition works. For each $x$, the two choices of $y$ must give opposite values of $b$, giving four laws.
+
+The middle requires the constant positive law. In the address graph the two equal pairs give loops. A bipartite component can only arise when $(-,+)$ and $(+,-)$ are separate singleton cells. The two equal pairs may then be placed together or separately. Thus exactly $15-2=13$ partitions work. There are $257$ agreements in all. The counts do not define a probability distribution on physical theories.
+
+\subh{Independent matrix test}
+For each partition the program intersects the ranges of two projections in the 64-dimensional space of address-dependent label matrices. It exponentiates the gated interaction in the four sectors of two independent reflection probes. Testing commutation against the computed intersection basis gives the table without using the graph formula. A separate check averages the probes with equilibrium probabilities $11/14,3/14$ for their two signs, so $c_1=c_2=4/7$.
+
+At $a=0.4$ equation (16) excludes all five unwanted links for a deterministic law of one fair sign when $g<0.00033886$. At the aligned middle cut $g=0$. Replacing $b=1$ by $b=\chi$ there gives $g=0.393787$. These numbers depend on the specified timing and probe strengths.
+
+\pg{22}{A timing algebra generated by two measurements}{A MINIMAL CONSTRUCTION}
+We can remove the choice of a continuous subclock from the timing construction. Keep the ordered positions $\diagT$ of the two identical bits. Let $\D_T=\{S_T\}'\cap M_4$ be their full replica fixed algebra. Its center is generated by the two projections
+\[
+          P_+=(I+S_T)/2,\qquad P_-=(I-S_T)/2
+\]
+of ranks three and one. This is a basis-independent sector measurement on the two copies. There is no choice of the sign of a unitary implementer in this description. The rank-one central projection is unique.
+
+\subh{The least algebra and the largest algebra coincide}
+One identity relates a generated algebra, a commutant and a modular fixed algebra.
+\[
+ \boxed{\quad \diagT\vee Z(\D_T)
+       = (\diagT\cap\D_T)'\cap M_4
+       =\Fix(\beta)=\T_* .\quad}                                      \tag{17}
+\]
+Indeed $\diagT\cap\D_T$ is precisely the algebra of unordered positions on p.~5. The center of $\D_T$ and $\diagT$ commute with these positions. Conversely
+\[
+         p_2 S_T p_1=\ket{10}\bra{01}=V\otimes V^* .
+\]
+This matrix unit and its adjoint generate the entire missing part of $\T_*$. Thus (17) gives the smallest algebra containing the two specified measurements, and the largest algebra preserving the unordered events pointwise under its unitaries.
+
+\subh{Which rational steps enter?}
+The unit above is a balanced product of the identical marked transitions. Its first-arm frequencies cancel exactly. Rephasing the common mark leaves the product unchanged. Keeping both individual steps $V\otimes I$ and $I\otimes V$ would generate the full timing algebra, which fails p.~15. Keeping only their simultaneous neutral products gives the intermediate algebra.
+
+\boxx{\tagline{The distinction}The unordered position expectation already exists on diagonal data. Its three events do not by themselves include the antisymmetric projection. Equation (17) uses the center of the full matrix replica inclusion. This is precisely the additional observable content needed to pass from four to six matrix units.}
+
+\pg{23}{Does the original state test the missing sector?}{MODULAR SUFFICIENCY ON THE CLOCK}
+Condition the original tracial clock state on the central projections of p.~22. This gives $\rho_+=P_+/3$ and $\rho_-=P_-$. They have orthogonal supports. Every clock algebra containing the positions and the middle pair can discriminate them perfectly. Any other position-containing algebra erases their only off-diagonal pair and leaves the two probability vectors
+\[
+          (1/3,1/6,1/6,1/3),\qquad(0,1/2,1/2,0).
+\]
+The trace distance (half the trace norm of the difference) drops from $1$ to $2/3$. With equal priors, choosing the more likely sector at each position gives optimal success $5/6$. Thus even among clock algebras that keep other coherences, preserving this single discrimination task forces the middle pair.
+
+\subh{A faithful version}
+Take the sector tilt $h_\theta=e^{\theta S_T}/Z_\theta$ relative to normalized trace, where $Z_\theta=(3e^\theta+e^{-\theta})/4$. Put $r=e^\theta/Z_\theta$, $s=e^{-\theta}/Z_\theta$. The loss of relative entropy against the trace when the middle pair is missing is
+\[
+       \Delta_\theta=
+        \frac{r\log r+s\log s-(r+s)\log((r+s)/2)}{4}.                   \tag{18}
+\]
+The two eigenvalues $r,s$ in the middle block are replaced by their common mean. Strict convexity gives $\Delta_\theta>0$ for every $\theta\ne0$. If the middle pair survives there is no loss. Hence $\T_*$ is also the least position-containing algebra sufficient for this faithful pair. When both states are already in the retained blocks, the block projection preserves them.
+
+\subh{What the original pulses prepare}
+For the isolated timing bits used on p.~4 the earlier pulse fixes their conditional states exactly. Their product is $I_4/4$ at every pulse strength. A diagonal reduction retains that whole family. Even the probability of the antisymmetric event on diagonal inputs can be simulated by assigning probability $1/2$ to each unequal position and zero to each equal one. This reproduces no conditional coherence.
+
+\boxx[alert]{\warn{Remaining gap}Conditioning on the central sectors or tilting their weights is mathematically defined by the replica inclusion. The original pulsed family does not require recovery of those conditional states. Invoking sufficiency for them changes the experiment being protected.}
+
+\pg{24}{What follows without a new axiom?}{CONCLUSION}
+\boxx{\tagline{Construction}Given two identical timing bits and a true replica of the logical signal block, the existing arithmetic operations generate both required algebras. The symmetric inclusion gives $B$ by averaging one marked flip. The timing algebra is determined by the joint first-arm clock, by the commutant of unordered positions, or by adjoining the replica center to ordered positions.}
+
+\subh{A precise implication}
+In the comparison (9) with independent records and the probe assumptions on p.~20, impose agreement of the two regional relative modular actions. Suppose the timed action moves at least one label observable. Then
+\[
+        \T=\T_*,\qquad b=1\ \text{almost surely},\qquad
+        v=\Rea\E b=1.
+\]
+This implication holds for all finite partitions of the two private addresses. It uses the entire shared intersection. It does not require prior knowledge of the active clock link, an external phase reference or identification of the hidden digit.
+
+\subh{Why this is still conditional}
+The earlier $9/4$ spare is not a copy of the signal with its supply. Replacing it by a full replica has a cost. The neutral total clock does not force joint first-arm comparison. The original isolated timing bits can remain diagonal through every pulse. Even within the replicated construction the diagonal clock satisfies agreement for \emph{every} phase. If one insists instead on both individual timing flips, the full-clock comparison fails for \emph{every} phase. The present data do not make the successful regional comparison compulsory.
+
+\subh{Next test}
+Can the same local arithmetic preparation make the symmetric and antisymmetric timing sectors distinguishable in the \emph{original} family of experiments, while retaining identical logical replicas and a nonzero field signal? The quantitative targets are the loss of $1/3$ in trace distance on p.~23 and the positive entropy deficit (18). A derivation must explain why the corresponding conditional information can be accessed and must survive.
+
+{\small\textbf{Scope and sources.} Inputs are pinned to Adelic ATG revision \texttt{202b40c}. See \Fnd{inclusions}{22}, \Fnd{selection}{23}, \Fnd{replicas}{34}, the \bhi{internal-reference}{reference}, \bhi{routing}{routing} and \bhi{overlap}{overlap} studies. All finite proofs are given here. The companion \texttt{check\_inherited.py} independently tests the intersections and the gated paths. No spacetime interpretation of a finite modular parameter is assumed.}
 
 \end{document}

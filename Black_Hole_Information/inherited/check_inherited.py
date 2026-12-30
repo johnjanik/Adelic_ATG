@@ -363,11 +363,44 @@ def temperature_check(paths):
     table("bounds.csv", "link coefficient witness_floor speed_floor", guarantees)
 
 
+
+def sector_measurement():
+    # Generate the algebra of the two sector projections and the four positions.
+    plus, minus = (I4+S)/2, (I4-S)/2
+    tests = [np.diag(x) for x in I4]
+    span = tests + [p @ minus @ q for p in tests for q in tests]
+    assert np.linalg.matrix_rank(np.stack(span).reshape(-1, 16)) == 6
+    assert all(np.array_equal(m*masks[middle], m) for m in span)
+    check("balanced product", tests[2] @ S @ tests[1], kron(V, V.T))
+    rows = []
+
+    def entropy(h):
+        eigen = np.linalg.eigvalsh(h)
+        return np.dot(eigen, np.log(eigen))/4
+
+    for cut, mask in masks.items():
+        trace_distance = np.abs(np.linalg.eigvalsh((plus/3-minus)*mask)).sum()/2
+        keep = bool(mask[1, 2])
+        check("sector distance", trace_distance, 1 if keep else 2/3)
+        check("tracial timing data", I4*mask, I4)
+        for theta in (-1.0, 0.0, 0.1, 0.4, 1.0):
+            normalizer = (3*exp(theta)+exp(-theta))/4
+            r, s = exp(theta)/normalizer, exp(-theta)/normalizer
+            loss = (r*log(r)+s*log(s)-(r+s)*log((r+s)/2))/4
+            h = expm(theta*S)/normalizer
+            delta = entropy(h)-entropy(h*mask)
+            check("sector entropy loss", delta, 0 if keep else loss)
+            rows.append([cut, theta, int(keep), trace_distance, (1+trace_distance)/2,
+                         0 if abs(delta) < tol else delta])
+    table("sectors.csv", "clock_cells theta middle_kept distance success entropy_loss", rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot", action="store_true", help="render the vector figure")
     args = parser.parse_args()
     check_clocks()
+    sector_measurement()
     readout_check()
     records = intersections()
     phases = (1, -1, 1j, np.exp(0.37j))
