@@ -404,4 +404,77 @@ Erasing that off-diagonal block attains the bound. The required coherence is pre
 \subh{Why relative modular theory alone is insufficient}
 The map $Y\mapsto P^{\ii t}YQ^{-\ii t}$ is a unitary group on Hilbert--Schmidt space for all pairs, and takes $I$ to $U(t)$. This evolves a matrix amplitude. The requested channel acts on arbitrary density matrices as $U(t)\rho U(t)^*$. The fixed-input distinction is essential in applying the next theorem.
 
+\pg{13}{The obstruction on the full finite factor}{A RESULT BEYOND THE DETECTOR}
+Let $M$ be any finite factor with normalized trace $\tau$, including the original $\mathrm{II}_1$ window. Take faithful densities $P,Q$ affiliated with $M$ with $\tau(P)=\tau(Q)=1$. They may be unbounded. For $U_t=P^{\ii t}Q^{-\ii t}$, suppose the action on every observable is implemented by a strongly continuous group $R_t$ in $M\ \overline\otimes\ N$ with a fixed independent normal state $\omega$ on $N$,
+\[
+       (\id\otimes\omega)\big(R_t^*(X\otimes I)R_t\big)=U_t^*XU_t
+       \qquad (X\in M).
+\]
+Then $P,Q$ strongly commute. Conversely strong commutation gives an implementation with trivial environment.
+
+\subh{Why the action must compose}
+Represent $\omega$ by a vector $\eta_0$ in a normal representation and let $J_0\xi=\xi\otimes\eta_0$. Set $J_t=R_t J_0 U_t^*$. Then $J_t^*(X\otimes I)J_t=X$. Expanding the squared norm of the difference gives
+\[
+         (X\otimes I)J_t=J_t X .
+\]
+Every environment component of $J_t$ is a slice of $R_t$ times $U_t^*$, hence belongs to $M$. By the identity it also belongs to $M'$. The center is scalar, so $J_t\xi=\xi\otimes\eta_t$ for continuous unit vectors $\eta_t$. Preservation of inner products by $R_t$ gives
+\[
+   \langle\eta_0,\eta_s\rangle I
+      =\langle\eta_t,\eta_{t+s}\rangle U_t^*U_{t+s}U_s^* .
+\]
+For small $s$ the left overlap is nonzero. The matrix is scalar, and subdividing $s$ extends ordinary channel composition to all times.
+
+\subh{Why a scalar phase cannot evade commutation}
+For fixed $s$ the cocycle law makes $Q^{\ii t}U_s Q^{-\ii t}$ a scalar multiple of $U_s$. This scalar is a continuous character $e^{\ii t\mu}$. Uniqueness of the generator gives $U_s^* Q U_s=e^\mu Q$. Taking the trace forces $\mu=0$. Thus every $P^{\ii s}$ commutes with every $Q^{\ii t}$, which is strong commutation. No determinant, finite matrix truncation or bounded logarithm is needed.
+
+\pg{14}{How fast must the environment change?}{A CHANNEL ERROR BOUND WITHOUT A CHOSEN CLOCK STATE}
+Return to finite system dimension $d$. On $0\le t\le T$ suppose the reduced channels of one $R_t$ with one initial environment have diamond distance at most $\delta$ from $\Ad U_t$. Our distance includes the factor $1/2$. Allow any reference, purify the environment, and put $\|Y\|_{2,d}^2=\Tr(Y^*Y)/d$ for maps from the system.
+
+\subh{From one entangled input to an overlap bound}
+On the normalized maximally entangled input, the probability of the ideal output projection is at least $1-\delta$. Projecting the full output onto that line and normalizing the remaining vector gives unit vectors $\eta_t$ with
+\[
+ \|R_t J_0-J_t U_t\|_{2,d}\le\eps=\sqrt{2\delta},
+             \qquad J_t\xi=\xi\otimes\eta_t .
+\]
+Indeed the squared distance of the purifications is at most $2-2\sqrt{1-\delta}$. The normalized matrix norm is exactly the vector norm on this input. For $s,t,s+t$ in the interval,
+\[
+   \|R_t J_s-J_{t+s}U_{t+s}U_s^*\|_{2,d}\le2\eps
+\]
+by using the group law at $s$ and $s+t$. Write $c_s=\langle\eta_0,\eta_s\rangle$, $b_{ts}=\langle\eta_t,\eta_{t+s}\rangle$. Taking the same inner products as on p.~13 costs at most $3\eps$, since the other factors are isometries. Hence
+\[
+ \begin{aligned}
+   \|c_s I-b_{ts} U_t^*U_{t+s}U_s^*\|_{2,d}&\le3\eps,\\
+    |c_s|\,f(t,s)&\le 3\eps,\qquad
+    f(t,s)=\sqrt{1-\big|\tr_d(U_t^*U_{t+s}U_s^*)\big|^2}.
+ \end{aligned}
+\]
+Here $\tr_d=\Tr/d$. The second inequality minimizes the first norm over complex $b_{ts}$ by orthogonal projection.
+
+\boxx{\tagline{Consequence}At any failed composition test the environment vectors have to become nearly orthogonal as the error vanishes. Only one maximally entangled test input at each of three times was used. The norm estimates do not grow with the dimension of the environment.}
+
+\pg{15}{A lower bound on spectral width}{A NONZERO COMMUTATOR SETS THE SCALE}
+Write $A=\log P$, $B=\log Q$ and $a_0=\diam\operatorname{spec} A$. Choose $0<t<T$ with
+\[
+       \gamma(t)=\|[A,e^{-\ii tB}]\|_{2,d}>0 .
+\]
+For noncommuting densities such a $t$ exists in every interval starting at zero, by differentiation. In an eigenbasis of $A$ with eigenvalues $a_j$ take the probability distribution $|(e^{-\ii tB})_{jk}|^2/d$ on pairs. The difference $Y=a_j-a_k$ has mean zero and second moment $\gamma(t)^2$. By cyclicity the trace on p.~14 equals its characteristic function at $s$ up to conjugation.
+
+For an independent copy $Y'$ and $2sa_0\le\pi$,
+\[
+ f(t,s)^2=\mathbb E[1-\cos(s(Y-Y'))]
+       \ge 4s^2\gamma(t)^2/\pi^2 .
+\]
+This uses $1-\cos u\ge2u^2/\pi^2$ for $|u|\le\pi$.
+
+\subh{Apply the bound to one simulator}
+Suppose $R_s=e^{\ii sH}$ has spectral width $W$. Center the spectrum by a scalar phase. For $sW\le1$, the real part of the normalized matrix overlap of $J_0$ and $R_sJ_0$ is at least $1-(sW)^2/8\ge7/8$. The approximation of p.~14 implies $|c_s|\ge7/8-\eps$, since $|\tr_d U_s|\le1$. Put
+\[
+ s=\min\{1/W,\;\pi/(2a_0),\;T-t\},\qquad h=2s\gamma(t)/\pi .
+\]
+The first entry is interpreted as infinity at $W=0$. Combining the two bounds gives
+\[
+      \boxed{\qquad \delta\ \ge\ \tfrac12\left(\frac{7h}{8(3+h)}\right)^2 .\qquad}
+\]
+Thus $W$ must grow at least as $\delta^{-1/2}$ for a fixed failing pair and time interval. This is a constraint on the total autonomous generator, including interactions. The same proof with $W$ replaced by twice the initial energy standard deviation on the purified maximally entangled trial uses only a finite second moment.
+
 \end{document}
