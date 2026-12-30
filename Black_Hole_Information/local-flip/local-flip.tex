@@ -298,4 +298,98 @@ On any positive-measure subcylinder specified by real positions and finitely man
 
 \boxx[alert]{\warn{Preparation is an operation}Unitary conjugation of a faithful normal state on a fixed finite supply keeps it faithful. It cannot place the entire output on a proper lower projection. Conditioning, fresh trials or an existing restricted sector change this resource question.}
 
+\pg{09}{A local contact from forward pulses}{USING AN ISOLATED PAIR WITHOUT A CONTROLLED GENERATOR}
+Here locality counts arithmetic triples. A $k$-site Hamiltonian is a sum of terms, each supported on at most $k$ triples before restricting to the code. Coefficients may be switched when stated. We allow marked position phases and neutral exchanges of two doubling levels on their matched addresses. These are specified operations in the arithmetic algebra. Their deployment and timing are control assumptions. There is no imposed spatial graph.
+
+\subh{First control only on the physical pivot}
+Write $n_0$ for the pivot occupation in the one-upper pointer bank. On the isolated pair let $a=\lambda_q$ and
+\[
+ B=e^{\ii\pi G/(4a)}=(I+\ii X)/\sqrt2,\qquad
+ C=I-2(I-n_0)\otimes Q .
+\]
+The position sign $C$ involves only the pivot and the flag. It takes value $-1$ when the pivot is empty and the flag is upper. Suppress identities on the other factors. The product
+\[
+  W_0=e^{-\ii\pi n_0/2}\,B C B C
+          =(I-n_0)\otimes I+n_0\otimes X
+\]
+uses two forward pulses. On an empty pivot, the sign reverses $X$ so that the pulses cancel. On an occupied pivot, $B^2=\ii X$ and the last phase removes $\ii$. This is a self-adjoint unitary. Repeating the same operation gives its inverse.
+
+\subh{A neutral mixer suffices}
+Suppose a word-preserving operation $R$ on the allowed positions has $R e_0=s_A$ on every list. The desired contact is
+\[
+              (R\otimes I)W_0(R^*\otimes I)=W .
+\]
+The load uses $R^*$ first. Reversing the order without tracking the bright line could select a different phase convention.
+
+\boxx{\tagline{Scale}Here $a\simeq4.94840876\,10^{-6}$. The total raw pulse strength for one pivot contact is $\pi/(2a)\simeq317434.63$. This is unrelated to the preparation strength giving $x=1/81$ or to the subsequent modular wait. The calculation does not presume that these three settings are naturally synchronized.}
+
+\pg{10}{A single static interaction suffices}{A FOUR-SITE HAMILTONIAN WITH NO BRIGHT PROJECTOR AS A GATE}
+Let $a_j$ denote the upper projection of data site $j$ and let $Y_{jk}=V_{2,j}V_{2,k}^*+V_{2,k}V_{2,j}^*$ exchange an excitation of pointer sites $j,k$. Each $V_{2,j}$ is the bare first doubling arrow. Write $s=1-2a_0$ here for a sign. Define on the physical tensor product
+\[
+  L=sI+\sum_{j=1}^5(a_j-a_0)Y_{0j}
+      +\sum_{1\le j<k\le5}(a_j+a_k-I)Y_{jk}.
+\]
+Each product expands into terms on at most three triples. Signed differences are essential. On an edge between an allowed and a forbidden site the coefficient vanishes. On two different allowed sites it is exactly $s$. Thus $L$ preserves each list and has matrix $sJ_4=4s\proj{s_A}$ there, with $J_4$ the matrix of ones.
+
+\subh{Couple these exchanges to the raw flag pulse}
+Let the controlled dynamics be $e^{-\ii t_{\rm c}K}$ with
+\[
+             K=\tfrac14 L\otimes(aI-G),\qquad a=\lambda_q .
+\]
+This sum of at most four-site terms is symmetric among nonpivot labels. On the isolated flag pair it becomes $2as\Pi\otimes P_-$ with $P_-=(I-X)/2$. At $t_{\rm c}=\pi/(2a)$,
+\[
+ e^{-\ii t_{\rm c}K}=I-2\Pi\otimes P_-=W .
+\]
+For either pivot orientation the signed half-turn is $-1$ on the selected subspace. There is no orientation record after the pulse. The powers agree at the endpoint although the two paths during the pulse have opposite signs. Dark vectors remain fixed in the contact frame throughout.
+
+\boxx[alert]{\warn{What has been constructed}This static Hamiltonian uses the same $G$ as the preparation, now coupled to the exchange terms and accompanied by a neutral term. Independent application of $G$ omits these couplings. A static loading pulse, a free wait and a second pulse are three stages. The formula alone supplies no autonomous switching mechanism.}
+
+\pg{11}{Why three sites cannot do this statically}{A PARITY OBSTRUCTION IN THE SYMMETRIC MODEL}
+Assume a single time-independent Hamiltonian preserving every word and its allowed one-upper list times the entire two-level flag at all times. Fix matched addresses, with no extra working levels. Require invariance under permutations of the three partners on each list. The endpoint is exactly $W$ up to one global phase. Absorb the duration and subtract the scalar phase so that $e^{-\ii\pi H}=W$.
+
+\subh{What the support of a term permits}
+Changing pointer position $k$ to $j$ already uses both pointer sites. In a three-site term, any nonscalar flag part of that matrix element must therefore be independent of the data. For each pair some list contains exactly one of $j,k$. Invariance on that list forces this nonscalar part to vanish, since the data-dependent terms act as identity on the flag. Only a scalar hopping entry survives.
+
+Since $H$ commutes with $W$, the line $s_A\otimes\ket-$ is an eigenline, where $X\ket-=-\ket-$. Projecting its eigenvalue equation at each port onto $\ket+$ shows that each diagonal flag block preserves the two signs. Hence $H$ splits as
+\[
+     H_\pm=\begin{pmatrix}
+     d_\pm & u\one^T\\ \bar u\one & (b_\pm-v)I_3+vJ_3
+     \end{pmatrix}.
+\]
+Here $\one$ is the three-vector of ones. The two blocks share $u,v$, with $v$ real by symmetry. The uniform eigenvector of $H_-$ makes $u$ real too.
+
+\subh{The impossible congruence}
+The uniform eigenvalue $\mu$ of $H_-$ is odd. Its other eigenvalues $\mu-4u$ and $\mu-u-3v$ (twice) are even. Thus $U=4u$ and $12v=4(u+3v)-U$ are odd integers. All eigenvalues of $H_+$ are even. Write $b_+-v=2k$ and $d=b_++2v=2k+3v$. The symmetric two-dimensional block has even eigenvalues $2l,2m$ and coupling $\sqrt3u$. Its characteristic polynomial at $d$ gives
+\[
+              (4d-8l)(4d-8m)=-3U^2 .
+\]
+The left side is $1$ modulo eight and the right side is $5$. This contradiction proves the four-site threshold under the assumptions above. It allows no inference about an asymmetric logarithm, unused working levels or an endpoint specified only on lower inputs.
+
+\pg{12}{Switching reduces the support to three}{A SIGN CORRECTION AND A SINGLE NEUTRAL ROTATION}
+For the pivot contact on p.~9 it remains to generate $R$. Define the skew-adjoint neutral exchange
+\[
+     T=\sum_{j=1}^5 (a_j-a_0)
+         (V_{2,j}V_{2,0}^*-V_{2,0}V_{2,j}^*).
+\]
+This is a sum of three-site terms, with the data factors expanded separately. On each word, $a_j-a_0$ is zero at every excluded site and is $s=1-2a_0$ at each allowed partner. No transitions out of the list occur. The Hamiltonian $\ii T$ gives the rotation $e^{t_{\rm c}T}$.
+
+\subh{Avoiding a relative sign between complementary words}
+Use a two-site position phase $D_0=e^{\ii\pi a_0(I-n_0)}$ before and after the rotation. On the allowed list $D_0$ fixes the pivot and multiplies all other positions by $s$. Thus
+\[
+    D_0 T D_0
+    =\sqrt3\big(\ketbra{u_A}{0}-\ketbra{0}{u_A}\big),
+    \qquad
+    u_A=\tfrac1{\sqrt3}\sum_{j\in C_A\setminus\{0\}}\ket j .
+\]
+It follows that
+\[
+   R = D_0 e^{\pi T/(3\sqrt3)} D_0,\qquad
+   Re_0=\tfrac12 e_0+\tfrac{\sqrt3}{2}u_A=s_A .
+\]
+Combine with $W_0$ as on p.~9. The full load, free wait and unload now use only three-site sums or smaller. The inverse rotation can equally be made by changing the sign of the pivot basis vector around the same positive rotation.
+
+\boxx{\tagline{What the sign corrects}Omitting $D_0$ leaves equal probabilities for each partner on every word, but changes their amplitude signs on half the words. The two versions use the same three-site contact scale and reversible operations. Testing the pivot probabilities on separate words cannot certify coherent alignment.}
+
+The construction keeps the original allowed subspace invariant throughout. Individual summands need not preserve it separately. This assumes simultaneous application of the indicated sum, with calibrated relative coefficients.
+
 \end{document}
