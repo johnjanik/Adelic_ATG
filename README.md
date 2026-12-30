@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the twenty-five gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/timing/timing.pdf) · [Reproduce the timing sector calculations](Black_Hole_Information/timing/README.md)
+[Read the twenty-six gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/balance/balance.pdf) · [Reproduce the balancing record calculations](Black_Hole_Information/balance/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -47,6 +47,8 @@ The [modular overlap study](Black_Hole_Information/overlap/overlap.pdf#page=8) r
 The [arithmetic inclusion study](Black_Hole_Information/inherited/inherited.pdf#page=8) builds the shared transition by replicating the complete logical signal block. Two identical timing bits give the middle clock pair from their first-arm flows. In this model [agreement that moves a label](Black_Hole_Information/inherited/inherited.pdf#page=20) forces that pair and the aligned exchange. The original pulses still permit a diagonal clock that moves no labels.
 
 The [timing sector study](Black_Hole_Information/timing/timing.pdf#page=3) gives a phase operation that preserves every prepared state while reducing the best sector discrimination probability from 1 to 5/6. In a [four-record clock](Black_Hole_Information/timing/timing.pdf#page=9), preserving the stationary preparation and positions protects the distinction if the balancing records leave the two middle alternatives indistinguishable. A [collective test](Black_Hole_Information/timing/timing.pdf#page=19) quantifies the accuracy needed. The same inputs also admit a clock that loses this information.
+
+The [balancing record study](Black_Hole_Information/balance/balance.pdf#page=4) shows how one reversible exchange can record the timing alternative without changing the measured field signal. Sharing a balancing word [costs less](Black_Hole_Information/balance/balance.pdf#page=11) in a specified four-word transfer with fixed rejected inputs. A common phase on one rejected word removes that price difference. [Unreported arithmetic positions](Black_Hole_Information/balance/balance.pdf#page=15) can also reveal the alternative when the balancing words agree.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
