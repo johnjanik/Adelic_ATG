@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which way did the clock move? · Adelic ATG</title>
+<style>
+:root{--ink:#122e43;--teal:#006d67;--rust:#ae431c;--muted:#50636f;--line:#d3e0e1;--soft:#f1f7f6;--blue:#414e94}
+*{box-sizing:border-box}
+body{margin:0;background:#fafbf9;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:26px 32px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+header span,.kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+header span+span{color:var(--muted);letter-spacing:.04em;text-align:right}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif}
+h1{font-size:clamp(30px,4vw,47px);line-height:1.14;margin:23px 0 10px;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.27}
+.lead{max-width:850px;margin-bottom:23px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(241px,29%) 1fr;gap:24px}
+aside,article{background:white;border:1px solid var(--line);border-radius:12px;padding:21px}
+aside{background:var(--soft)}
+.group{display:grid;gap:7px;margin:11px 0 24px}
+button{background:white;border:1px solid #adbfbe;color:var(--ink);text-align:left;border-radius:7px;padding:9px 12px;font:600 14px/1.4 system-ui;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+:focus-visible{outline:3px solid #e59146;outline-offset:3px}
+label{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:14px;font-weight:600;margin-top:15px}
+output{font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+input{width:100%;margin:9px 0 0;accent-color:var(--teal);cursor:pointer}
+#read{accent-color:var(--rust)}
+#readVal{color:var(--rust)}
+.small{color:var(--muted);font-size:13px;line-height:1.5}
+aside .small{margin-top:16px}
+article{min-width:0}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 21px;margin:12px 0 6px;font-size:13px;font-weight:650}
+.line span:before{content:"";display:inline-block;width:25px;height:0;border-top:3px solid var(--teal);margin-right:7px;vertical-align:middle}
+.line .second:before{border-color:var(--blue);border-style:dashed;border-width:3px 0 0}
+svg{width:100%;display:block;overflow:visible}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:12px 0}
+.readouts div{display:grid;gap:3px;border-top:1px solid var(--line);padding-top:10px}
+strong{font-variant-numeric:tabular-nums;font-size:clamp(18px,2.2vw,26px);line-height:1.3}
+#delta{color:var(--teal)}
+#verdict{background:var(--soft);padding:10px 13px;margin-top:13px;border-left:3px solid var(--teal);font-size:14px}
+.bottom{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.bottom .readouts{margin:0}
+.bottom p{margin-top:7px}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:22px;font-size:14px}
+details p{margin-top:10px;max-width:900px}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+@media(max-width:760px){main{padding:16px}.grid,.bottom{grid-template-columns:1fr;gap:15px}
+aside,article{padding:15px}.group{margin-bottom:10px}.readouts{gap:8px}
+.readouts .small{font-size:12px}.line{font-size:12px}.lead{font-size:15px}
+svg text{font-size:21px}header span{font-size:10px}.readouts strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Adelic ATG &nbsp; / &nbsp; Black hole information</span><span>Four-position clock</span></header>
+<h1>Which way did the clock move?</h1>
+<p class="lead">Start at 00 or 11 and ask how often the clock reaches 01. Different interactions can deliver the same endpoint and matter signal. The intermediate positions tell a different story.</p>
+<div class="grid">
+<aside>
+<div class="kicker">Choose an interaction</div>
+<div class="group">
+<button data-params="0,0">Original reversal</button>
+<button data-params="45,0">Seven-label clock</button>
+<button data-params="45,90">Complex rotation</button>
+</div>
+<label for="angle">Middle rotation θ <output id="angleVal"></output></label>
+<input id="angle" type="range" min="0" max="90" step="1" value="45">
+<label for="phase">Relative phase φ <output id="phaseVal"></output></label>
+<input id="phase" type="range" min="-90" max="90" value="0">
+<label for="read">Readout time <output id="readVal"></output></label>
+<input id="read" type="range" min="0" max="1000" step=".001" value="304.087">
+<p class="small">Time runs from the start to perfect endpoint exchange. The default readout maximizes the original contrast to the displayed precision. Differences are in percentage points (pp).</p>
+</aside>
+<article>
+<h2>Difference between the two starting points</h2>
+<div class="line"><span>Marked position 01</span><span class="second">Direction from the first motion</span></div>
+<svg id="plot" viewBox="0 0 640 246" role="img" aria-label="Two curves of probability difference over one transfer, with a marker at the readout time"></svg>
+<p class="small" style="text-align:center">Fraction of transfer time</p>
+<div class="readouts">
+<div><span class="small">01 from 00</span><strong id="from0"></strong></div>
+<div><span class="small">01 from 11</span><strong id="from3"></strong></div>
+<div><span class="small">Difference</span><strong id="delta"></strong></div>
+</div>
+<p id="verdict" aria-live="polite"></p>
+</article>
+</div>
+<section class="bottom">
+<div><h2>Across the full period</h2><p class="small">Independent copies share one modular time. Here r is the starting endpoint imbalance.</p></div>
+<div class="readouts">
+<div><span class="small">Signed product / r²</span><strong id="signed"></strong><span class="small">Endpoints × marked middle</span></div>
+<div><span class="small">Mean square of Δ</span><strong id="mean"></strong><span class="small">All marked direction signals</span></div>
+<div><span class="small">Product for first motion / r²</span><strong>0.082031</strong><span class="small">Endpoints × coherent middle</span></div>
+</div>
+</section>
+<details><summary>How to read the two measurements</summary>
+<p>For tracial matter the marked contrast Δ is the probability of 01 starting at 00 minus the probability of 01 starting at 11. In the other measurement the projector follows the first transition from endpoint 00. This can require observing a superposition of the two middle words together with their energy-balancing records.</p>
+<p>The middle rotation has first row (cos θ, exp(iφ) sin θ) and second row (−exp(−iφ) sin θ, cos θ). For this circuit f = cos(2θ) and g = sin(2θ) sin φ / 2. At fraction u of the transfer time the middle probability is p = 3 sin²(πu)/4. The marked contrast is p[f cos(πu) + g sin(πu)]. The first-motion contrast is p cos(πu). The averages below the plot use a whole period, twice the range shown.</p>
+<p>The signed product divided by r² is 21f/256. The mean square is 9(f² + 5g²)/256. A zero signed product can hide a sine component. The mean square detects either component. Prices of the named transfers refer to rational amplitudes, four separately balanced clock sites and one matter site, with rejected inputs fixed. The sliders make no ATG price claim for arbitrary complex entries.</p>
+</details>
+</main>
+<script>
+const get=id=>document.getElementById(id), pi=Math.PI;
+const buttons=Array.from(document.querySelectorAll("button"));
+const clean=v=>Math.abs(v)<1e-12?0:v;
+const pct=v=>(100*clean(v)).toFixed(2)+"%";
+const X=u=>60+562*u,Y=d=>111-240*d;
+const line=(x,y,a,b,color,width=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+const label=(x,y,t,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#50636f" font-size="16">'+t+'</text>';
+const mark=(x,y,color)=>'<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+color+'" stroke="white" stroke-width="1.8"/>';
+function update(){
+ const a=+get("angle").value,b=+get("phase").value,u=get("read").value/1000;
+ get("angleVal").value=a+"°";get("phaseVal").value=b+"°";get("readVal").value=(100*u).toFixed(1)+"%";
+ buttons.forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.params===a+","+b)));
+ const f=clean(Math.cos(a*pi/90)),g=clean(.5*Math.sin(a*pi/90)*Math.sin(b*pi/180));
+ const p=v=>.75*Math.sin(pi*v)**2;
+ const marked=v=>p(v)*(f*Math.cos(pi*v)+g*Math.sin(pi*v));
+ const blue=v=>p(v)*Math.cos(pi*v);
+ const curve=(fun,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3.5" stroke-dasharray="'+dash+'" points="'+
+   Array.from({length:241},(_,i)=>X(i/240).toFixed(2)+","+Y(fun(i/240)).toFixed(2)).join(" ")+'"/>';
+ let plot="";
+ for(let j=-2;j<=2;j++){
+    const d=j*.2;
+    plot+=line(60,Y(d),622,Y(d),j?"#d3e0e1":"#8fa3a4")+label(48,Y(d)+5,d.toFixed(1),"end");
+ }
+ for(const v of [0,.25,.5,.75,1])plot+=line(X(v),15,X(v),207,"#d3e0e1")+label(X(v),232,Math.round(100*v)+"%");
+ plot+=curve(marked,"#006d67","none")+curve(blue,"#414e94","8,6")+line(X(u),11,X(u),210,"#ae431c",1.8);
+ get("plot").innerHTML=plot+mark(X(u),Y(blue(u)),"#414e94")+mark(X(u),Y(marked(u)),"#006d67");
+ get("from0").textContent=pct((p(u)+marked(u))/2);get("from3").textContent=pct((p(u)-marked(u))/2);
+ get("delta").textContent=(100*clean(marked(u))).toFixed(2)+" pp";
+ get("signed").textContent=(21*f/256).toFixed(6);get("mean").textContent=(9*(f*f+5*g*g)/256).toFixed(6);
+ get("verdict").textContent=f===0&&g===0?"The two starts give the same marked probabilities at every time. A joint measurement of the two middle words still reveals direction.":
+ f===0?"The signed product is zero. The positive mean square reveals a directional component shifted in phase.":
+ a===0?"The first motion selects 01 itself. The two curves coincide. At the midpoint, even this clock has zero contrast.":
+ "A nonzero mean square certifies a marked directional difference somewhere during the motion. One readout can miss it.";
+}
+for(const id of ["angle","phase","read"])get(id).addEventListener("input",update);
+buttons.forEach(el=>el.addEventListener("click",()=>{const [a,b]=el.dataset.params.split(",");get("angle").value=a;get("phase").value=b;update()}));
+update();
+</script>
+</body>
+</html>
