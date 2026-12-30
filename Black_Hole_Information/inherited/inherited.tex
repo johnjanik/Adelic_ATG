@@ -344,4 +344,85 @@ On a connected component an odd cycle forces $F_i\in\D$ and all values equal. Wi
 
 For the first address alone every vertex has a loop and all vertices are connected. For both addresses the unequal pair gives a separate bipartite component. These choices are both invariant under the unperturbed total modular motion. State preservation alone does not decide between them.
 
+\pg{13}{Do the two reference expectations commute?}{A FURTHER CONSISTENCY TEST}
+The one-address intersection on p.~11 is exact. Its reference conditional expectations do \emph{not} commute. On label and address variables let $E_{\mathcal P}$ average over each cell of the visible partition, and let $E_\gamma=(\id+\gamma)/2$. Averaging the timing and probe factors on the untimed side makes no difference to this calculation. For the first-address partition,
+\[
+       E_x E_\gamma(xI)=xI/2,\qquad E_\gamma E_x(xI)=(x+y)I/2 .
+\]
+The discrepancy has normalized trace norm in $L^2$ equal to $1/2$. This is maximal for the commutator of two orthogonal projections. Indeed relative to one projection the commutator has only the two off-diagonal blocks of the other, up to sign. Their squared norm is $\|A-A^2\|\le1/4$ for the diagonal compression $0\le A\le I$.
+
+\subh{Classify commuting expectations}
+The projections commute exactly when $E_{\mathcal P}$ commutes with $\gamma$. Since $\gamma$ preserves the reference inner product, this is equivalent to invariance of the partition algebra under address reversal. Thus reversal must permute the cells. The graph on p.~12 then consists only of single vertices with loops and pairs exchanged with each other.
+
+Every exchanged pair allows a full ordered label algebra. To retain just symmetric label values with commuting expectations, every cell must therefore be fixed setwise under reversal. In that case the address observation is a function of the unordered pair. The largest such observation is the unordered pair itself. To obtain exactly the \emph{constant} $\D$ as well, one must omit both private addresses.
+
+\boxx{\tagline{Consequence}No commuting choice retaining the first sign as a function can avoid retaining the second, since applying reversal sends one to the other. A working commuting choice omits both. The action of the hidden sign at the contact is then represented through a restricted state. Its modular motion has to be computed after averaging.}
+
+The expectations in this argument belong to the original reference geometry. Requiring one reduction to preserve the perturbed clock state as well would be a different requirement, with the obstruction in the \ov{21}.
+
+\pg{14}{Classify all possible clock restrictions}{START WITH THE ENTIRE INTERACTION}
+We now test compatibility without assuming the middle cut. Use the path of the \rout{23}. Put $A_j=(I+\mathcal V_j)/2$, $D_j=(I-\mathcal V_j)/2$ for two independent probe turns. Assume each turn is nonscalar, has a fixed vacuum, and preserves its faithful equilibrium state. Set
+\[
+ \begin{aligned}
+ W_j&=A_j+\chi D_j X_L,\\
+ G_1&=W_1 C,\qquad G_2=S_b,\qquad G_3=C^*S_b^*W_2,\\
+ U_0&=I,\qquad U_i=G_i\cdots G_1,\qquad R_{ij}=U_i U_j^* .
+ \end{aligned}
+\]
+Products on disjoint factors are understood. Let $H$ be the real symmetric four-site hopping matrix with successive links $\sqrt3,2,\sqrt3$ and zero diagonal. For real $a\ne0$ put $K=e^{-aH}$, $Z_a=\Tr(K)/4$. Against the product reference state of the clock trace, label trace, addresses and thermal probes, the second state has commuting density ratio
+\[
+                     d_a= Z_a^{-1}\sum_{i,j} K_{ij}
+                                  \ket i\bra j\otimes R_{ij}.          \tag{12}
+\]
+Indeed this is $K\otimes I$ conjugated by the block diagonal of $U_i$ and normalized. It is strictly positive and bounded. No $K_{ij}$ vanishes. In the exponential series all walks from $j$ to $i$ have the same parity, every edge weight is positive and at least one such walk exists.
+
+\subh{All unital clock algebras retaining the positions}
+Let $\diagT\subseteq\T\subseteq M_4$. Whenever any entry $ij$ is present, multiplication by $p_i,p_j$ isolates its matrix unit. Closure under adjoint and product makes the retained pairs an equivalence relation. Conversely each partition gives the direct sum of its full blocks. There are fifteen partitions of four positions.
+
+Restriction of (12) to the timed region of (9) deletes the entries between different blocks. It also conditionally averages any forgotten addresses. Denote the resulting density ratio by $d_{\T}$. The reference still commutes with it. The relative motion in that region is $\Ad(d_{\T}^{\ii t})$. The untimed region has identical states because the diagonal $R_{ii}$ are identities.
+
+\pg{15}{Only the middle coherence can survive}{THE CLOCK CLASSIFICATION THEOREM}
+Retain the first private sign, assume $b$ determined there and keep the two probes. The intersection in (10) is $\D$. For the relative actions to agree on it at every modular time we need and suffice to have $[d_{\T},\D]=0$, by functional calculus. As all the $K_{ij}$ are nonzero, each retained off-diagonal coefficient must commute with $\D$ separately.
+
+\subh{Four links fail on the vacuum}
+Because $S\in\D$, it suffices for rejection to show that one coefficient does not commute with $S$. The joint vacuum evaluates the coefficients as follows. The last column names a vector on which the two orders differ.
+\[
+\begin{array}{ccl}
+  ij & R_{ij}\text{ on the vacuum} & \text{witness for }[R_{ij},S]\ne0\\
+  \hline
+  10 & C       & \ket{01}\\
+  20 & S_b C   & \ket{01}\\
+  31 & C       & \ket{01}\\
+  32 & C S_b   & \ket{11}
+\end{array}
+\]
+For example $S_b C S\ket{01}=\ket{11}$, whereas $S S_b C\ket{01}=b\ket{01}$. On the last link $C S_b\ket{11}=\ket{10}$, which is not symmetric.
+
+\subh{The endpoint and the middle}
+On the vacuum of probe 1 alone, $R_{30}=A_2+\chi D_2 L_b$. Since $D_2\ne0$ and $L_b\ket{00}=\bar b\ket{01}$, this coefficient also fails to commute with $S$. The only remaining link is $R_{21}=S_b$. It commutes with $\D$ exactly at $b=1$. Indeed $B\in\D$ and commutation on $\ket{00}$ already requires $S_b(\ket{01}+\ket{10})=\ket{01}+\ket{10}$. Conversely $S$ commutes with all of $\D$ by definition.
+
+\boxx{\tagline{Theorem}For $b=1$ almost surely, the exact compatible clock algebras are $\diagT$ and $\T_*$. If $b\ne1$ on a set of positive weight, only $\diagT$ is compatible. Thus the existence of even one off-diagonal clock entry determines both the surviving pair and the exchange phase in this experiment.}
+
+\pg{16}{Why the entire replica algebra matters}{ONE OBSERVABLE VERSUS THE INTERSECTION}
+In the preceding theorem only $S$ and $B$ were needed. Their joint availability is a consequence of using the fixed label algebra of whole replicas. Requiring agreement on $B$ alone changes the problem when the timing restriction is unknown.
+
+For signs $b=\pm1$, $L_b=bX_R$. Conjugating both gates to the input frame gives the endpoint coefficient
+\[
+      R_{30}=(A_2+\chi b D_2 X_R)
+                       (A_1+\chi D_1 X_LX_R).
+\]
+Both factors commute with $B$. The partition $\{0,3\},\{1\},\{2\}$ therefore passes the test on $B$ even when $b=\chi$ erases the signed response. The ordered reference flip $X_R$ commutes with $B$ but not with $S$. The latter is why p.~15 can rule out this alternative.
+
+\subh{A direct readout once the cut is determined}
+In the middle block set $\ell=K_{12}/K_{11}$, $\kappa=\operatorname{arctanh}\ell$. Reflection gives $K_{11}=K_{22}$ and strict positivity gives $0<|\ell|<1$. Relative to the normalized trace, the restricted density is $I+\ell X_T\otimes S_b$ where $X_T$ exchanges levels one and two. Its logarithm is scalar plus $\kappa X_T\otimes S_b$.
+
+From the \ov{8}, or directly by subtracting the two adjoint actions, the normalized squared discrepancy on $B$ is
+\[
+       \E\,\|\alpha_t(B)-B\|_{2,8}^2
+                =\sin^2(\kappa t)(1-\Rea\E b).                         \tag{13}
+\]
+In fact $\|[S_b,B]\|_{2,4}^2=1-\Rea b$, by applying $S_b-I$ to the symmetric unit vector in the $01,10$ subspace. The tracial norm uses $\Tr/n$ on dimension $n$. Equation (13) applies with addresses retained in the motion and then averaged in the norm.
+
+\boxx[alert]{\warn{Logical order}For a known middle cut the single observable $B$ detects the phase. For an unknown cut the whole replica comparison removes an alternative coherence that passes the single-observable test. There is still an always compatible diagonal clock.}
+
 \end{document}
