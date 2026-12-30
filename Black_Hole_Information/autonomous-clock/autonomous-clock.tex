@@ -477,4 +477,83 @@ The first entry is interpreted as infinity at $W=0$. Combining the two bounds gi
 \]
 Thus $W$ must grow at least as $\delta^{-1/2}$ for a fixed failing pair and time interval. This is a constraint on the total autonomous generator, including interactions. The same proof with $W$ replaced by twice the initial energy standard deviation on the purified maximally entangled trial uses only a finite second moment.
 
+\pg{16}{One finite group attains the scaling}{A CONSTRUCTION FOR NONCOMMUTING PAIRS}
+Subtract the smallest eigenvalue of $A$ from both $A$ and $B$. This leaves $U(t)$ unchanged. Write $A=\sum_{j=0}^m\omega_j E_j$ for its distinct levels, with $\omega_0=0$. Use one register for each positive level, with entries $0,\ldots,L+1$ and generator
+\[
+      H_C=\sum_{j=1}^m\omega_j N_j,\qquad N_j\ket k=k_j\ket k.
+\]
+Let $S_j$ shift register $j$ forward cyclically by one and $S_0=I$. Define the fixed controlled translation and the autonomous group
+\[
+ D_C=\sum_{j=0}^m E_j\otimes S_j,\qquad
+ R_t=D_C^*\big(e^{-\ii t B}\otimes e^{\ii tH_C}\big)D_C .
+\]
+The spectral width is $\diam\operatorname{spec} B+(L+1)\sum_{j>0}\omega_j$. Its Hamiltonian is fixed once $P,Q,L$ have been specified. The construction uses no change of gates between time samples.
+
+\subh{The independently prepared time reference}
+Start all registers in the product $\eta$ of the same real unit vector
+\[
+    v_k=\sqrt{\frac{2}{L+1}}\sin\frac{\pi k}{L+1},
+                  \qquad 0\le k\le L+1 .
+\]
+Both endpoints vanish. Consequently no occupied entry wraps when shifted one step in either direction. For the input $\psi\otimes\eta$, moving the output shift through the clock phases gives exactly
+\[
+ R_t(\psi\otimes\eta)=\sum_{j,k}
+     E_j U(t)E_k\psi\otimes e^{\ii tH_C} S_j^* S_k\eta .
+\]
+The phase from shifting back through $H_C$ is $e^{\ii t\omega_j}$, which supplies the first unitary factor of $U$.
+
+\boxx{\tagline{What the environment remembers}Terms with the same incoming and outgoing level leave the register profile unchanged. Other transitions translate it by at most one step per affected axis. A broad coherent profile reduces the distinguishability of these records while increasing the available spectral width.}
+
+\pg{17}{Why the channel error is quadratic}{A UNIFORM BOUND INCLUDING REFERENCE SYSTEMS}
+Put $\lambda=\cos(\pi/(L+1))$. The one-step overlap of $v$ is $\lambda$, by the sine addition formula. For $\eta_t=e^{\ii tH_C}\eta$, project the output of p.~16 onto $\eta_t$. The resulting system operator is
+\[
+ \begin{aligned}
+  K_t&=C_0 U(t) C_0+(1-\lambda^2)\sum_{j>0} E_j U(t) E_j,\\
+  C_0&=E_0+\lambda(I-E_0).
+ \end{aligned}
+\]
+Indeed the overlap is one for equal indices, $\lambda$ when just one index is zero and $\lambda^2$ for distinct positive indices. Therefore
+\[
+      \|K_t-U(t)\|\le 2(1-\lambda)+(1-\lambda^2)\le4(1-\lambda).
+\]
+
+\subh{Discard the reference at the end}
+The channel has a main term $K_t\rho K_t^*$ and a completely positive remainder from the orthogonal output components. On any input with a spectator, the trace norm difference of the main term from the target is at most $2\|K_t-U(t)\|$, by adding and subtracting one mixed term. The remainder has trace at most $\|I-K_t^*K_t\|\le2\|K_t-U(t)\|$. Thus
+\[
+       \delta\le 8(1-\lambda)\le\frac{4\pi^2}{(L+1)^2}
+\]
+uniformly in time. No outcome is selected. The error in the coherent isometry itself is at most $\sqrt{8(1-\lambda)}$ by taking the squared vector distance using $U(t)^*K_t$.
+
+\boxx{\tagline{Matching exponents}For every fixed noncommuting pair and positive time horizon, the minimum spectral width for diamond distance $\delta$ is $\Theta(\delta^{-1/2})$ as $\delta\downarrow0$. Page 15 supplies the lower bound. This upper bound uses $(L+2)^m$ clock levels and makes no claim to optimal dimension.}
+
+This simulator is itself modular for a finite engineered state proportional to the exponential of its generator. Matching that generator to the original arithmetic flow requires a further step.
+
+\pg{18}{A numerical test on the original corner}{WHAT THE BOUNDS MEASURE}
+Use the scalar reversible family from the \pointer{10}. For each subgroup $H\le\F_2^r$ keep $D_{AB}=F_{AB}$ exactly when $f_r(A)+f_r(B)\in H$ and set the other entries to zero. Undoing $W$ gives precisely this motion tensored with the identity. We test all 67 four-bit and 374 five-bit choices. The counts are of subgroups and carry no probability interpretation.
+
+At $x=1/5$ the quarter-turn $t=t_*/2$ gives $\gamma(t)$ from about $0.01490$ to $0.16639$ over the 438 failing cases. It vanishes for the three successful choices. For the one open pair $\gamma=0.08518027$ and $A$ has eight distinct levels. The following graph uses its seven time registers.
+
+\noindent\includegraphics[width=\linewidth]{scales.pdf}
+
+\subh{A calculation without the product matrix}
+Let $p_{jk}=\|E_j U(t)E_k\|_{\HS}^2/d$. Projecting the joint output of a normalized maximally entangled input onto its ideal output gives the environment vector $\sum p_{jk} e^{\ii tH_C}S_j^*S_k\eta$. Its squared norm is the entanglement fidelity. The overlaps factor into one-register overlaps at displacements zero, one and two. Thus this test uses the full input dimension without allocating the exponentially larger product in the number of gaps.
+
+At $L=64$ the infidelity at the quarter-turn is about $6.99\cdot10^{-5}$ while the uniform diamond distance bound is $0.00935$ rounded up. Infidelity is a lower bound on distance at that time. The curves are checks of one construction. The general lower bound comes from p.~15.
+
+\pg{19}{Rounding a simulator into arithmetic arrows}{A FINITE HORIZON AND A SPECIFIED PRICE}
+The spectrum on p.~16 may have irrational exponential ratios. On $[0,T]$ one can round the \emph{whole} generator while keeping its eigenvectors. Subtract its lowest energy. For each level $y\in[0,W]$ write $y=k\log 2+r$, $0\le r<\log2$. For even $L$ set $N=L^2$ and take the nearest integer $m_y$ to $Ne^{-r}$. Then
+\[
+    N/2\le m_y\le N,\quad w_y=2^k N/m_y,\qquad
+          |\log w_y-y|\le 1/N .
+\]
+The derivative of $\log$ on $[N/2,N]$ proves the last bound. The added channel distance is at most $T/N$ by the unitary norm estimate. This step gives no uniform approximation on the entire real line.
+
+\subh{Implement the ratios in the arithmetic window}
+Use $K=\lceil W/\log2\rceil$ doubling coordinates. An energy label uses $K-k$ doubles and $k$ unshifted sources. One more coordinate uses the arrow $m_y/N$ with source interval $(1/2,3/4)$ and finite cylinder $6N\widehat{\mathbb Z}$. The range stays above real height $1/4$ and in $6\widehat{\mathbb Z}$. To separate all $M=d(L+2)^m$ eigenvector labels, add $\lceil\log_2 M\rceil$ pairs of doubling coordinates, taking $01$ or $10$ in each pair. Their weight is common. Products have disjoint ranges and common source as on p.~10. Their weights are proportional to $w_y$.
+
+\subh{A sharp exponent for the marked ratios}
+For each reduced ratio $u/v$ charge $\log_2\max(u,v)$ bits. The largest charge is at most $K+\log_2 N$, by cancelling common powers of two in $w_y/w_{y'}$. Conversely any finite generator realized by rational energy ratios has maximal charge at least its spectral width divided by $\log2$. Hence this maximum is $\Theta(\delta^{-1/2})$ at optimum for a fixed failing pair and fixed interval.
+
+\boxx[alert]{\warn{Price convention}This counts rational spectral labels. It excludes the coherent initial program, the change to the simulator eigenbasis and the cost of reaching a small arithmetic corner. No full operational ATG upper bound is inferred.}
+
 \end{document}
