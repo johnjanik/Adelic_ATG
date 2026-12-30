@@ -1,0 +1,187 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the arithmetic pulse make a silent equality detector?},
+pdfsubject={Opposite arrows, a finite arithmetic detector and a test for hidden records},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}SILENT DETECTION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}When does silence reveal orientation?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{740ae74}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/740ae74b7f98b0216d6d5455ac0c0520623abfaf/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\bp}{\mathsf b}
+\newcommand{\ap}{\mathsf a}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\bal}[1]{\bhi{balance}{balancing study}, p.~#1}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\amp}{c_{\rm amp}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gates}{\mathcal G}
+\newcommand{\prior}[1]{\bhi{rejection}{transfer study}, p.~#1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tst}{t_*}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Eij}{\mathcal E}
+\newcommand{\Om}{\Omega}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\onep}{\mathbf 1}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\begin{document}
+\color{ink}
+
+
+
+
+\pg{01}{Can an equality detector keep silence?}{RESULTS AND SCOPE}
+\boxx{\tagline{Answer}The marked pulse supplies the equality projection. Its opposite arrows also supply a reversible detector whose silence preserves every superposition on the active count sector. The same arithmetic operations allow a detector with a perfect hidden orientation record. The preparation alone does not choose between them.}
+
+\subh{What the detector must protect}
+A partner search asks which two levels differ. A successful test may reveal the partner. It must leave the two alternatives $01$ and $10$ coherent. Until a partner is found, even learning which partners were possible can spoil the experiment. We require a silent outcome of the form $R\mapsto qR$ on the remaining sector, including correlations with a reference.
+
+\subh{Three results before the modular logarithm}
+\textbf{Construction, pp.~2--8.} Eight arithmetic pointer positions suffice. Signed shifts cancel competing two-step paths. A rational rotation gives the exact desired state upon success, averaging $103/48$ trials to choose a full matching of six records.
+
+\textbf{Conditional necessity, pp.~9--13.} In a specified real pointer model the successful outputs and the absence of other ports force the cancellation. Eight is the sharp minimum there. Spare records can supply the positions if their initial values are read.
+
+\textbf{Distinction, pp.~14--20.} Spectra and position statistics can agree at all durations while the modular transfer rate changes by a quarter in the weak-pulse limit. A single mean exchange on the prepared state detects every departure from scalar silence for a detector that leaves position words intact.
+
+\boxx[alert]{\warn{Boundary}The measurement, the coupling to spare records and the choice of which outcomes to retain are separate operations. Time in the detector is distinct from the subsequent modular parameter.}
+
+\pg{02}{What is already in the pulse?}{THE ORIGINAL MARKS AND THE ACTIVE SECTOR}
+Use the ordinary triples of the \gen{2}. Write $w_q$ for compressed rational multiplication on an arm, $\tau$ for its normalized trace and $x_i$ for real coordinates. With $h\propto1/(x_1x_3)$ and $\ell=\log(x_1/x_2)$,
+\[
+\begin{aligned}
+ J_q&=w_q\otimes w_q\otimes w_{1/q^2}, & hJ_q&=qJ_qh,\\
+ \lambda_q&=\tau(w_q^*w_q)^2\tau(w_{q^2}^*w_{q^2}), &
+ h_s&=e^{\ii s G}h e^{-\ii s G},\\
+ G&=\sum_{q\in\Q,\,q>1}\lambda_q
+            (e^{\ii\varepsilon\ell\log q}J_q+\text{adjoint}).
+\end{aligned}
+\]
+The sign $\varepsilon=\pm1$ is shared. Mark $P=J_2^*J_2(I-J_2J_2^*)$, $V=J_2P$ and $Q=VV^*$. Identify matched addresses via $V$. The lower and upper levels are the bits $0,1$. Equality here concerns these bits.
+
+\subh{Identical independent inputs}
+On the two levels, sum the unreported addresses. As in the \gen{5}, write the unnormalized density and coherence as
+\[
+ R_s=\begin{pmatrix}a&z\\\bar z&d\end{pmatrix},\qquad
+ x=\frac{|z|^2}{ad},\qquad \beta=\atanh x .
+\]
+Condition $2r$ copies on $r$ upper levels. On words $A,B$ listing the upper sites, the conditional density is
+\[
+    \rho_{AB}=\frac{x^{|A\setminus B|}}{n},\qquad n=\binom{2r}{r}.
+\]
+Indeed each exchange replaces $ad$ by $|z|^2$. The mass is $n(ad)^r$. The reference is tracial on this sector. Use $r=3,2,1$ and $0<x<1$.
+
+\boxx{\tagline{Signal}The \gen{6} proves nonvanishing near zero for $s\ne0$ and estimates $x/s^2\to 2.9410\,10^{-8}$ for these bare marks. At $s=0$ the tests based on a nonzero exchange lose their signal.}
+
+\pg{03}{Both questions live in the same algebra}{TWO ORDERS OF OPPOSITE DILATION}
+Work inside the selected levels, so $P+Q=I$. On distinct records let
+\[
+    T_{ij}=V_i V_j^*,\qquad X_{ij}=T_{ij}+T_{ij}^* .
+\]
+The modular frequencies of the two factors cancel under the common reference flow. Each path preserves the matched addresses. Since $T_{ij}^2=0$,
+\[
+\begin{aligned}
+   D_{ij}=X_{ij}^2&=T_{ij}T_{ij}^*+T_{ij}^*T_{ij}=Q_iP_j+P_iQ_j,\\
+   Z_{ij}&=T_{ij}T_{ij}^*-T_{ij}^*T_{ij}=Q_i-Q_j .
+\end{aligned}
+\]
+Thus $D_{ij}$ tests unequal levels and $I-D_{ij}$ tests equality. The difference $Z_{ij}$ also reads which level is upper. Both operations cost zero net reference frequency.
+
+\subh{The equality test survives the pulse phase}
+Extract frequency $\log 2$ by averaging $e^{-\ii t\log 2}h^{\ii t}G h^{-\ii t}$ over long intervals. Since $\ell$ is conserved and the marked frequencies are distinct, the surviving term restricted on the right by $P$ is
+\[
+       B=\lambda_2 e^{\ii\varepsilon\ell\log 2}V .
+\]
+One may take this mean in the reference state Hilbert space by the mean ergodic theorem, or first truncate the pulse. The diagonal phases commute with the supports. Consequently
+\[
+             (B_i B_j^*+B_i^*B_j)^2=\lambda_2^4 D_{ij}.
+\]
+The signed difference of the two return products recovers $\lambda_2^4 Z_{ij}$ as well.
+
+\boxx[alert]{\warn{Generation has two meanings}This is an identity in the algebra generated using marked operations. Applying the original pulse separately to initially independent records is a product evolution. By itself it cannot correlate a fresh pointer with their equality.}
+
+\pg{04}{A single comparison can be coherent}{A TWO-LEVEL POINTER AND A LOCAL CONVERSE}
+Write $X=X_{ij}$ and $D=D_{ij}$. On a ready pointer $\ket0$ let
+\[
+        L=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+        U=\exp(\theta X\otimes L).
+\]
+The return and move amplitudes are $I-D+\cos\theta\,D$ and $\sin\theta\,X$. Apply the involution $I-D+X$ on a move. This restores the original levels, giving $\sin\theta\,D$. Both outcomes depend only on equality. A neutral pointer can implement $L$ by opposite arrows between two words of the same weight.
+
+\subh{One exchange fixes the local ambiguity}
+The unital algebra of $T_{ij}$ is $\C I_{\rm equal}\oplus M_2$ on the marked bits. The first summand acts as a common scalar on $00,11$. In particular $D$ is the central support of the exchange. Hence there is a distinguished binary observable once one chooses to read this center. The arrows themselves also generate the matrix units inside the second summand.
+
+Suppose every Kraus operator belongs to this algebra and leaves each word in place. Stack all amplitudes, including unobserved indices, in a vector $v_w$ for each word $w$. For a complete instrument $\|v_w\|=1$.
+
+On the unequal pair the input is $\rho_x=(I+xX)/2$. After the outcome is ignored the measured exchange becomes
+\[
+              x\,\Re\langle v_{01},v_{10}\rangle .
+\]
+Equality to $x>0$ forces $v_{01}=v_{10}$. Together with $v_{00}=v_{11}$ this proves that every branch depends only on equality. Conversely such an instrument preserves this exchange.
+
+\boxx[alert]{\warn{Why several partners are harder}The single return amplitude above depends on whether this particular candidate would work. It can disturb a superposition of different partner lists. The sharp search of the \pair{16} retains only $7/13$ of the one-pair coherence after averaging the failures. We need a return proportional to identity across the entire count sector.}
+
+\end{document}
