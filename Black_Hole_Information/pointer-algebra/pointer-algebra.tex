@@ -265,6 +265,8 @@ Since $a>c>0$, $(K_{SR}K_{SR}^*-c^2Q_S)/(a^2-c^2)$ is the even projection on $S$
 \]
 The orientation split is a consequence of the arithmetic state. It was not chosen as input.}
 
+If the port movements are already included, the same closure follows using $\ml$ instead. The bridge calculation uses only the ready block, which is unchanged. The reference with the positions alone fixes those positions and generates no movements.
+
 \pg{09}{Why full modular invariance obstructs transfer}{A REDUCTION LEMMA FOR THE RELATIVE CLOCK}
 Let $D,B$ be faithful densities and $u_t=D^{\ii t}B^{-\ii t}$. If a subalgebra contains $u_t$ for all real $t$, restricting both states to that subalgebra leaves the entire cocycle unchanged.
 
@@ -284,7 +286,7 @@ To recall the obstruction, let $Y=T^{\ii t}L^{-\ii t}J$. The ready subspace redu
 \]
 in the common six-port space. Since every entry of $F$ is nonzero and $M>0$, all the $y_A$ coincide. Only port 0 belongs to every list.
 
-\boxx[alert]{\warn{Scope}Even invariance for just the full pulsed state suffices for this obstruction. It is a different requirement from an inclusion expected inside the processor after restriction.}
+\boxx[alert]{\warn{Scope}Even invariance for just the full pulsed state suffices for this obstruction. Invariance for the full reference alone also rules out the exact target in an algebra containing the positions. Indeed $P_j U_{\mA}(t_*)P_0$ would give $B_{j0}\otimes I$ up to scalar by clean reversal and the target column. Page 8 would then force the same joint closure.}
 
 \pg{10}{Every continuously reversible clock}{A CLASSIFICATION ON THE WHOLE PROCESSOR FAMILY}
 Let $\mA=\B(\HH)\otimes\rr$ and let $H$ consist of exactly the binary translations available as operators on the auxiliary space,
@@ -364,6 +366,8 @@ The central positive factor $E_0(Q\otimes I)$ is invertible. A nonzero kernel pr
 
 The first inclusion makes the modular action of $b$ preserve $\rr$. It fixes its finite center pointwise by continuity. Thus $[b,Z^h]=0$, impossible for $h\ne0$ since the unique highest-weight label is shifted. This proves the theorem. Only one state during storage was used.
 
+\boxx[alert]{\warn{A common expectation would fail}Asking the same map onto $I\otimes\rr$ to preserve \emph{both} processor states would imply $\ta=\laa$, since their auxiliary marginals coincide. Their within-word pointer entries differ. The test above concerns a fixed observable algebra with state-dependent expectations.}
+
 \pg{13}{What separate replica exchanges add}{A LARGEST ALGEBRA UNDER SITE LOCALITY}
 Impose the two-copy test that exchanging any one auxiliary site between replicas leaves $\rr\otimes\rr$ invariant. This is an algebraic locality test. It does not assert that swapping a single site in two correlated joint states preserves those states.
 
@@ -384,6 +388,13 @@ If every site must contribute a nonscalar observable, only this choice survives.
 
 \pg{14}{Which copy of the record must survive?}{WHY THE ASSIGNMENT IS STILL CONDITIONAL}
 For the full processor $\rr=\B(\mK)$ the entire transported auxiliary factor $W(I\otimes\B(\mK))W^*$ is expected for both joint states separately. Conjugate the usual product-state expectations by $W$. The two expectations need not be the same. The transported factor is untouched by the relative clock and the auxiliary returns exactly on every input. Yet $H=E$ and p.~9 forbids the desired transfer.
+
+In fact, if $W\in\mA$ then bimodularity gives
+\[
+      \ta=W[T\otimes E_{\rr}(b)]W^*,\qquad
+      \laa=W[L\otimes E_{\rr}(b)]W^* .
+\]
+The common auxiliary factor cancels. Keeping the write available in the ambient system, outside the middle algebra, is essential for the successful processors of p.~13.
 
 \subh{A counterexample with a single full auxiliary site}
 Take the full matrix factor at site $j$ and the exchange diagonal at every other site. This is a product algebra, stable under separate replica exchanges and expected for the initial auxiliary density. It is precisely $\rr_H$ with $H=\{0,e_j\}$. All the other original exchange projections are central in the processor. The transported exchange projections for \emph{every} site are present and commute with both restricted densities, by the formula on p.~10. Their joint algebra has state-preserving expectations for each state.
@@ -466,7 +477,7 @@ At $d=1$ the lower bound tends to $1/96$. At $d=2$ the error at $t_*$ is of orde
 
 \noindent\includegraphics[width=\linewidth]{scaling.pdf}
 
-Of 441 subgroups, three succeed, 408 first fail at one exchange and 30 at two. The 30 use five bits and no coordinate translation. Every nonzero product subgroup contains a single-bit translation, so none of these 30 is a product. The plot uses five-bit generators $00001$ and $00111$.
+Of 441 subgroups, three succeed, 408 first fail at one exchange and 30 at two. The 30 use five bits and contain no single-bit translation. Every nonzero product subgroup contains a single-bit translation, so none of these 30 is a product. The plot uses five-bit generators $00001$ and $00111$.
 
 \pg{18}{One correlation tests the motion}{WHAT THE AUXILIARY MARGINAL CANNOT REVEAL}
 Use uniform calibration inputs $(A,a)$ in the 80-dimensional basis and keep their initial classical labels. For a clean motion put $P_t(B,c|A,a)=|V(t)_{Bc,Aa}|^2$. After storage and motion but before reversal, the output auxiliary density for that input is
@@ -522,7 +533,7 @@ This is the component orthogonal to the restored purification. It vanishes exact
 The top exchange event is specified by the initial auxiliary density. The local pointer algebra is generated by modular orbits of physical position measurements after restricting to data and pointer. Clean reversal plus stability of the original top event determines the response even at a single specified time. No measurement outcome needs to be retained.
 
 \subh{Locality can turn this into a largest algebra}
-If the same auxiliary algebra is expected before and during storage, the continuous clean response is unique. If each auxiliary site also admits its own replica exchange, the largest processor uses the separate exchange diagonals. All choices inside the resulting product classification give the same relative clock. These are conditional theorems within the original two phase writes, with the processor containing the full data and pointer matrix algebra.
+If the same auxiliary algebra is expected before and during storage, the continuous clean response is unique. If each auxiliary site also admits its own replica exchange, the largest processor uses the separate exchange diagonals. All choices inside the resulting product classification give the same relative clock. Both original phase writes still qualify. These theorems assume the processor contains the full data and pointer matrix algebra.
 
 \subh{What has not been derived}
 Exact coherent restoration does not force the same physical measurement to be expected at an intermediate stage. Even one full auxiliary site permits a different reversible clock. The transported measurements can survive while the original signs lose their correlation with the inputs. A global state-preserving inclusion containing the pointer positions forces the obstructed clock.
