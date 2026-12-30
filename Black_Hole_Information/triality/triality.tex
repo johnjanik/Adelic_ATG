@@ -520,4 +520,65 @@ Read the entire comparison list on failure alone. Put $t=1-q$. The eventual Gram
 \]
 Since $\|J'\|_1=8$, the error is $\frac43t(1-t)x^2+O(x^3)$ despite maximal quiet loss. This proves sharpness in order. These are errors of the accepted product state, distinct from errors in the phase-flip entropy.
 
+\pg{20}{An eight-dimensional space in the inclusion}{RETURN TO THE ORIGINAL SIX RECORDS}
+There is an eight-dimensional real representation even before imposing a matching or choosing an eight-position pointer. Give the self-adjoint part of $\Nh$ the real Hilbert--Schmidt inner product. For $r=3$ form
+\[
+   \mathcal V_h=
+   \{B\in Z(\Nh)_{\rm sa}:\Tr B=0\}
+             \ \oplus\ \ii[\log\rho,(\Nh)_{\rm sa}].
+\]
+The first term is the traceless center. The second denotes the image of a linear commutator map. Both spaces are fixed by the arithmetic data once the pivot is marked. This particular direct sum is a construction to test. It does not exhaust the stationary observables.
+
+\subh{What the modular motion does}
+There are three central blocks, each with two likelihood signs. Each off-diagonal complex entry between opposite signs gives a real plane of dimension two, repeated identically over the multiplicity space. Thus the dimension is $2+3\cdot2=8$. The center is stationary. The planes rotate at the angular frequencies
+\[
+\begin{aligned}
+ \omega_1&=\log\frac{1+x}{1-x},\\
+ \omega_2&=\log\frac{1+4x+x^2}{(1-x)(1+x)},\\
+ \omega_3&=\log\frac{1+9x+9x^2+x^3}{(1-x)(1+4x+x^2)} .
+\end{aligned}
+\]
+These are exactly $\log R_m$ on p.~12. The flip interchanges both likelihood signs, so it reverses each of the three rotations. The three central projections have ordinary ranks $10,8,2$ in this order.
+
+\boxx{\tagline{Two uses of eight dimensions}On p.~9 the amplitude clock acts on a real pointer after a choice of logical coordinates. Here the clock is the adjoint action on a space of observables in the sufficient algebra. We can compare their rotation spectra without identifying the spaces as arithmetic records. The second space has no given octonion multiplication.}
+
+\pg{21}{Which eight-dimensional clocks preserve a product?}{A BASIS-INDEPENDENT TEST FOR A DERIVATION}
+Let a real skew generator $B$ in dimension eight have two stationary directions and three strictly positive rotation frequencies $\lambda_1\le\lambda_2\le\lambda_3$. Allow any orthogonal identification with the normed octonions.
+
+\boxx{\tagline{Criterion}The motion preserves some octonion product exactly if and only if $\lambda_3=\lambda_1+\lambda_2$. This statement concerns multiplication with a fixed unit throughout the flow. Triality may hold with distinct actions even when this equality fails.}
+
+\subh{Necessity}
+An octonion derivation makes $(B,B,B)$ an infinitesimal triality. The middle projection from triality is an isomorphism, just as the first is. For example use the cyclic form on p.~7 and conjugate the inputs back. A rotation bringing $B$ to the three-plane form of p.~9 lifts to conjugation of this triple. The two zero directions let us choose the conjugating matrix to have positive determinant.
+
+In that normal form take $b_i=\lambda_i/2$. The companions must have the signed sums of the $b_i$ as spectrum by uniqueness of the lift and p.~9. Since they too have zero frequencies, one signed sum vanishes. This gives the stated equality.
+
+\subh{Sufficiency}
+Let $S_i$ send $e_{2i}$ to $e_{2i+1}$ and $e_{2i+1}$ to $-e_{2i}$ and vanish elsewhere. The Fano table on p.~4 gives the same nonzero derivation defect for all three $S_i$,
+\[
+        B(vw)-(Bv)w-v(Bw)\quad\text{at }B=S_i .
+\]
+For example the value on $e_2,e_4$ is $e_7$ in each case. The full tensor equality is checked on all 64 basis inputs in \texttt{defect.py}. Therefore $\lambda_1S_1+\lambda_2S_2-\lambda_3S_3$ is a derivation when the relation holds. Its frequencies are the required ones.
+
+This test even allows changing the unit and the multiplication table by an isometry. Failure therefore rules out every norm-compatible identification of this generator with an octonion derivation.
+
+\pg{22}{The first correction breaks exact symmetry}{THE COMPUTABLE FREQUENCY MISMATCH}
+At small coherence the intrinsic frequencies of p.~20 satisfy
+\[
+                (\omega_1,\omega_2,\omega_3)
+                       =2x(1,2,3)+O(x^2).
+\]
+Thus the rescaled leading motion fits a derivation. At finite $0<x<1$ the frequency mismatch is
+\[
+       \Delta=\omega_1+\omega_2-\omega_3
+             =\log\frac{f_2^2}{(1-x)f_3}=18x^2+O(x^3).
+\]
+Its sign is exact since $f_2^2-(1-x)f_3=2x^2(9+8x+x^2)>0$.
+
+\subh{Optimal correction in operator norm}
+The distance of this generator to the closest derivation, varying the orthogonal identification freely, is $\Delta/3$. Indeed the ordered frequencies move by at most the operator norm error by the Hermitian eigenvalue bound applied after multiplication by $\ii$. Every derivation has at least two zero modes, since it is skew and fixes the unit. The sum relation of p.~21 also holds for vanishing frequencies by the same signed-sum argument. Thus the error is at least $\Delta/3$. Decrease the two smaller frequencies by $\Delta/3$ and increase the largest by $\Delta/3$ in the same planes. This attains equality, since $0<\Delta<\omega_1$.
+
+\noindent\includegraphics[width=\linewidth]{detuning.pdf}
+
+At $x=0.2$ the frequencies are approximately $0.40547,0.65059,0.76648$. The smallest correction is about $0.09652$. In the weak-pulse regime it is $6x^2+O(x^3)$, of order $s^4$. Altering these frequencies would change the original modular clock.
+
 \end{document}
