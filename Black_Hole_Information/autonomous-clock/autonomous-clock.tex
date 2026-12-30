@@ -254,7 +254,7 @@ There are at most 16 port entries for $P$ per pair and four for $Q$. If $P,Q\ge\
 \[
                \|U(t)-G^{\ii t}\|\le\frac{6\sqrt2\,|t|\nu}{x\lambda}.
 \]
-This estimate needs the spectral floor. It is not uniform as $\lambda$ tends to zero.
+The estimate needs the spectral floor and can be loose. In a 160-dimensional complex check with $x=1/5$ the half-turn error is $0.00025046$ against a bound of $0.09825$. For larger deviations the trivial bound of two can be stronger.
 
 \pg{07}{Can tensor comparison remove the excess?}{THE COST OF A MARKED REFERENCE}
 Write $D_{\rm full}=\rel{P}{Q}$ in nats and
@@ -298,7 +298,7 @@ For clarity put $N=n'$. In $P^{\otimes N}$ keep eigenvalues at most $e^{N(\Tr P\
                  \quad\text{in trace distance},\qquad
   \rho_N\le e^{N(D_{\rm full}+3\eps)}Q^{\otimes N}
 \]
-for large $N$. For the convergence, the discarded trace of $R$ tends to zero relative to the original, and $\|R-ERE\|_1\le2\sqrt{\Tr R(I-E)}$ by factoring through $\sqrt R$.
+for large $N$. For the convergence, $\Tr(P^{\otimes N}-R)$ tends to zero, and $\|R-ERE\|_1\le2\sqrt{\Tr R(I-E)}$ by factoring through $\sqrt R$.
 
 Choose $\eps$ so that $\beta\rho_N\le Q^{\otimes N}$. Prepare $\rho_N$ on acceptance and $(Q^{\otimes N}-\beta\rho_N)/(1-\beta)$ otherwise. This gives the required rate.
 
@@ -426,6 +426,8 @@ For small $s$ the left overlap is nonzero. The matrix is scalar, and subdividing
 
 \subh{Why a scalar phase cannot evade commutation}
 For fixed $s$ the cocycle law makes $Q^{\ii t}U_s Q^{-\ii t}$ a scalar multiple of $U_s$. This scalar is a continuous character $e^{\ii t\mu}$. Uniqueness of the generator gives $U_s^* Q U_s=e^\mu Q$. Taking the trace forces $\mu=0$. Thus every $P^{\ii s}$ commutes with every $Q^{\ii t}$, which is strong commutation. No determinant, finite matrix truncation or bounded logarithm is needed.
+
+{\small\color{grey}This is a factor version of the continuous program overlap argument in the \signs{21}. It concerns inner joint implementations with a normal product input. A time-dependent environment input or a selected measurement outcome falls outside the theorem.}
 
 \pg{14}{How fast must the environment change?}{A CHANNEL ERROR BOUND WITHOUT A CHOSEN CLOCK STATE}
 Return to finite system dimension $d$. On $0\le t\le T$ suppose the reduced channels of one $R_t$ with one initial environment have diamond distance at most $\delta$ from $\Ad U_t$. Our distance includes the factor $1/2$. Allow any reference, purify the environment, and put $\|Y\|_{2,d}^2=\Tr(Y^*Y)/d$ for maps from the system.
@@ -555,5 +557,72 @@ Use $K=\lceil W/\log2\rceil$ doubling coordinates. An energy label uses $K-k$ do
 For each reduced ratio $u/v$ charge $\log_2\max(u,v)$ bits. The largest charge is at most $K+\log_2 N$, by cancelling common powers of two in $w_y/w_{y'}$. Conversely any finite generator realized by rational energy ratios has maximal charge at least its spectral width divided by $\log2$. Hence this maximum is $\Theta(\delta^{-1/2})$ at optimum for a fixed failing pair and fixed interval.
 
 \boxx[alert]{\warn{Price convention}This counts rational spectral labels. It excludes the coherent initial program, the change to the simulator eigenbasis and the cost of reaching a small arithmetic corner. No full operational ATG upper bound is inferred.}
+
+\pg{20}{How much fresh arithmetic state is needed?}{A LOWER BOUND FROM THE TWO ORIGINAL MEASURES}
+Now count only independent, unconditioned window states. Allow arbitrary autonomous unitaries in the joint finite algebra, any tracial spectators and no free pure auxiliary. Let $\omega$ be the initial environment state with $\omega\ge b\tau_E$ for its normalized trace $\tau_E$. For times $s,t,s+t$ write
+\[
+  d_0=\min_{|\zeta|=1}\|U_{t+s}-\zeta U_tU_s\|_{2,d}.
+\]
+Then any such implementation with diamond distance at most $\delta$ throughout satisfies $\delta\ge b\,d_0^2/18$.
+
+\subh{Proof by separating the trace component}
+Failure probability on the maximally entangled trial is a positive linear functional of the environment state. It is at most $\delta$ for $\omega$, hence at most $\delta/b$ for $\tau_E$. Set $Y_t=(\tr_d\otimes\id)((U_t^*\otimes I)R_t)$. This is a contraction. Projecting the entangled trial onto its ideal output gives success $\tau_E(Y_t^*Y_t)$ for the trace component. Extend the polar part of $Y_t$ to an environment unitary $Z_t$, possible in a finite factor. With $\|X\|_2^2=(\tr_d\otimes\tau_E)(X^*X)$,
+\[
+ \|R_t-U_t\otimes Z_t\|_2^2
+     =2-2\tau_E(|Y_t|)\le2\delta/b.
+\]
+The group law and unitary invariance give joint distance at most $3\sqrt{2\delta/b}$ between the factored candidates at $t+s$ and the product at $t,s$. Their distance is at least $d_0$, since the trace of the relative environment unitary has modulus at most one.
+
+\subh{Apply the arithmetic density}
+Write $V_0=\int_{\mathcal W}d\lambda\,dy$ and $Z_0=\int_{\mathcal W}d\lambda\,dy/\lambda$. The normalized density is $V_0/(Z_0\lambda)$, bounded below by $b_0=V_0/Z_0\simeq0.62195418$. With $k$ fresh copies, take $b=b_0^k$ and obtain, for $d_0>0$,
+\[
+           k\ge\frac{\log(d_0^2/(18\delta))}{\log(1/b_0)} .
+\]
+Even arbitrarily large spectral width cannot remove this floor at fixed $k$. A pure initial program as on p.~16 has no such positive trace fraction.
+
+{\small\color{grey}The constants use $V_0=\sum_{j\ge1}1/[j(j+1)L_j]$ and $Z_0=\sum_{j\ge1}\log(1+1/j)/L_j$ from the window sections. Here $L_j=\operatorname{lcm}(1,\ldots,j)$. The accompanying calculation bounds both tails after 76 terms.}
+
+\pg{21}{Concentrating the available bias}{MATCHING THE ORDER WHEN JOINT COUPLINGS ARE FREE}
+The same window supplies a biased bit without any conditioning. Put $r_0=1-V_0/2$ and take the position event $\lambda>r_0$. Since $r_0>1/2$, the full integral finite section is allowed there. The normalized trace is $1/2$, while the arithmetic probability is
+\[
+               p_0=\log(1/r_0)/Z_0\simeq0.37002533.
+\]
+In the finite factor join this projection and its complement by a partial isometry, available by equality of traces. Their matrix units form a unital two-level algebra. Since the event commutes with the density, off-diagonal expectations vanish. Thus $k$ independent windows restrict to independent classical bits in this chosen basis.
+
+\subh{A reversible preparation with no discarded outcome}
+Choose $p_0<u<1/2$. The strings with at most $ku$ rare bits number at most $2^{k h_2(u)}$, where $h_2$ is binary entropy in bits. Their total probability is at least $1-\exp[-2k(u-p_0)^2]$ by Hoeffding's inequality. A reversible permutation can place all those strings into the subspace with the first $j$ bits zero provided
+\[
+          j\le k(1-h_2(u)).
+\]
+Take $j=\lceil m\log_2(L+2)\rceil$. Map the zero string to the program of p.~16 by a fixed basis change within the first $j$ bits. Extend the simulator by identity on the unused levels. Conjugate the entire group by this preparation and its inverse. This is still one group. Tracing over the output records gives the intended simulator on every typical string. Atypical strings add at most their probability to the diamond distance.
+
+Choose $L$ of order $\delta^{-1/2}$ for half the error budget and $k$ large enough for the remaining half. Both the counting and probability bounds require only $O(\log(1/\delta))$ records.
+
+\boxx{\tagline{Matching orders, different resources}Together with p.~20 this gives $\Theta(\log(1/\delta))$ unconditioned window copies for a fixed noncommuting target. The partial isometry, permutation and program rotation are freely chosen in this model. They need not commute with the native modular flow. This argument does not turn a stationary preparation into coherence by covariant operations alone.}
+
+\pg{22}{Which part has emerged?}{CONCLUSIONS FOR ADELIC ATG}
+\subh{A clock the preparation actually determines}
+The extremal comparison of the two states recovers the uniform lines and their gap. In the commuting sector this is the given relative motion on every input. At $x=1/5$ it is also available from the native doubling mark through a fixed coherent encoding. The arithmetic action is stationary on the original position algebra. Moving the pointer requires a different measured projection.
+
+\subh{Why the general answer remains negative}
+The open-pair example passes continuous reversal and violates the upper comparison. Neither a hidden time register nor a state-independent unitary encoding can realize that relative family exactly by a single autonomous group. The exact obstruction extends to the full finite factor under the implementation hypotheses on p.~13. The finite detector supplies the sharper order criterion.
+
+\subh{The price of an approximation}
+For the same example at $x=1/5$, two quarter-turns give $d_0\simeq0.17334026$. The trace-only error floor is $0.00166927$. Bounds for the model of pp.~20--21 over a half-turn are shown below. The constructive counts allow arbitrary couplings, and are far from optimized.
+\begin{center}\small\sffamily
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Diamond distance & Copies necessary & Copies sufficient & Program bits\\
+\midrule
+$10^{-3}$ & 2 & 2,528 & 61\\
+$10^{-6}$ & 16 & 4,226 & 96\\
+$10^{-9}$ & 31 & 5,914 & 131\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\boxx{\tagline{Next test}Can the original matter pulse coherently map a physical ready record into the resonant four-port code and back, with the same phase for every partner and no input-dependent record left behind? The stationary obstruction on p.~12 gives a quantitative test of any proposed coupling.}
+
+{\small\color{grey}The \window, pp.~4--5, gives the trace, state and arrow frequencies. The \bhi{half-turn}{half-turn study}, \bhi{pointer-algebra}{pointer study} and \bhi{sign-correlation}{sign study} define the finite experiment. Links use revision \texttt{5ad7c22}. The guide records the numerical checks. The calibrated pulse value is an example. These results do not set a physical unit of time or derive a spacetime dynamics.}
 
 \end{document}
