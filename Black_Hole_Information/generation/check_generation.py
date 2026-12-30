@@ -315,6 +315,67 @@ def return_law():
     save("offsets", "lowest center multiplicity highest", rows)
 
 
+def square():
+    # Place the ratio-two real phase on a second link, evaluated on the
+    # reflected first record. A common phase at a matched address gauges out.
+    shift = 3*np.log(2)**2
+    rows = []
+    for kind, angle in (("independent", 0.), ("cross_phase", shift),
+                        ("inverted", -shift), ("sign", pi)):
+        phase = np.exp(1j*angle)
+        H = np.diag([0, 2, -2, 0]).astype(complex)
+        H[1, 0] = H[2, 0] = H[3, 1] = 1
+        H[3, 2] = phase
+        H = H+np.tril(H, -1).conj().T
+        q = (H@H)[3, 0]
+        check("two paths with a phase", q, 1+phase)
+        check("fourth order probability", abs(q/2)**2, np.cos(angle/2)**2)
+        rows.append([kind, angle, abs(q/2)**2])
+    save("square", "phase_rule radians fourth_order_for_unit_links", rows)
+    W = block_diag(1., np.array([[1, 1], [1, -1]])/sqrt(2), 1.)
+    for r in (3, 7, 11):
+        K = sqrt(r/2)*(kron(X, I)+kron(Z, X))+(r-1)/2*(kron(Z, I)-kron(I, Z))
+        check("signed square", K, W @ hopping(sqrt(r), r-1) @ W.T)
+        for t in (.2, .56, .9, 1.1):
+            V = expm(-1j*t*K)
+            check("square contrast", abs(V[1, 0]), abs(V[1, 3]))
+
+    # sharp operator-norm lower bound on the link between the marked words
+    rng = np.random.default_rng(490)
+    table = []
+    for m in (1, 2, 5, 9):
+        J = np.eye(m)
+        for kind in ("aligned", "balanced", "complex", "mixed"):
+            if kind == "mixed":
+                x = rng.normal(size=(2*m, 2*m))+1j*rng.normal(size=(2*m, 2*m))
+                W = np.linalg.qr(x)[0]
+            else:
+                C = {"aligned": I, "balanced": np.array([[1, 1], [1, -1]])/sqrt(2),
+                     "complex": (I+1j*X)/sqrt(2)}[kind]
+                W = kron(C, J)
+            Pi = W[:m, :].conj().T @ W[:m, :]
+            M = np.trace(Pi.reshape(2, m, 2, m), axis1=1, axis2=3)/m
+            f, g = (M[0, 0]-M[1, 1]).real, 2*M[0, 1].imag
+            H = W @ kron(2*X, J) @ W.conj().T
+            link = np.linalg.norm(H[:m, m:], 2)
+            bound = 2*np.hypot(f, g)
+            assert link+1e-12 >= bound
+            if m == 1 or kind != "mixed":
+                check("sharp middle link", link, bound)
+            B = block_diag(J, W, J)
+            K = B @ kron(path+np.eye(4), J) @ B.conj().T
+            V = expm(-1j*pi*K/2)
+            check("middle terminal", V[m:3*m, m:3*m], H/2)
+            for t in (.31, .78, .99):
+                V = expm(-1j*t*K)
+                diff = (np.linalg.norm(V[m:2*m, :m])**2-np.linalg.norm(V[m:2*m, -m:])**2)/m
+                mid = 3*(np.sin(t)*np.cos(t))**2
+                check("contrast from the middle", diff, mid*(f*np.cos(2*t)+g*np.sin(2*t)))
+                assert abs(diff) <= mid*link/2+1e-12
+            table.append([m, kind, f, g, link, bound])
+    save("link", "multiplicity basis f g physical_link_norm forced_lower_bound", table)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot", action="store_true", help="redraw the vector illustrations")
@@ -324,6 +385,7 @@ def main():
     global_tests()
     marked()
     return_law()
+    square()
     if args.plot:
         from figures import draw
         draw()
