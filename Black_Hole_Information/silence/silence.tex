@@ -347,4 +347,53 @@ This is an octonion multiplication table. Indeed left multiplication by $v$ is $
 
 \boxx[alert]{\warn{Scope}Only five shifts enter the test. The completion uses labels and signs. The detector assumptions do not select a physical $G_2$ symmetry, a manifold or a spacetime dimension. Other detector models have different size bounds.}
 
+\pg{12}{Where do the pointer positions come from?}{READ INDEPENDENT SPARE ARITHMETIC TRIPLES}
+Pass independent spares through the same pulse. Read $P,Q$ or neither on each spare. Keep the active ones in order, with their initial bits. After $m$ active spares with $k$ upper levels, there are $\binom mk$ words at this reference energy. Stop as soon as this reaches eight. Select any eight containing the actual word by a fixed rule. Use their matrix units from p.~5, with generator zero on the rest.
+
+\subh{A stopping calculation}
+An active bit is upper with probability $t=d/(a+d)$. Write $v=1-t$. The number of available words cannot decrease after another sample. The probability of still waiting after $m$ active spares is therefore a binomial sum over $k$ with $\binom mk<8$. For $m<5$ all counts fail. For $5\le m\le7$ the four extreme counts $0,1,m-1,m$ fail. From eight onward only the two constant words fail. Summing tails gives
+\[
+ \E M=5+\sum_{m=5}^{7}\big[t^m+v^m+
+        m(tv^{m-1}+vt^{m-1})\big]+\frac{t^8}{v}+\frac{v^8}{t}.
+\]
+The gaps between active samples have mean $1/(a+d)$ and are independent of the active bits. The mean number of raw spares is $\E M/(a+d)$.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Pointer mark & Mean active & Mean raw & Success on five raw\\
+\midrule
+$2$ & $9131/1458$ & $6760.5$ & $3.37\,10^{-16}$\\
+$3/2$ & $554887/93750$ & $378.2$ & $5.41\,10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses the zero-pulse limit $a=p_q$, $d=qp_q$ and the mass bounds of the \pair{23}. The second mark changes only the spare records. Its availability illustrates the cost of a choice among existing arrows.
+
+\boxx[alert]{\warn{Resource assumption}This finite-mean procedure has no fixed worst-case sample bound. It uses initial measurements, storage and conditional control. The data need no prior matching, and no data bit is read by this preparation.}
+
+\pg{13}{Why an initial pointer reading matters}{A FAITHFUL FINITE POINTER AND ONE FINAL READ}
+Suppose a finite pointer in a faithful state $\eta$ starts independently of the data. Only a final pointer measurement is allowed. A joint unitary leaving every input word in place must act as
+\[
+                       U=\sum_w\proj w\otimes U_w .
+\]
+Indeed for each distinct output word the transition block has zero mean squared norm against $\eta$, hence vanishes. The diagonal blocks are then unitary.
+
+For any nonzero positive pointer effect $F$,
+\[
+        \Pr(F\mid w)=\Tr(F U_w\eta U_w^*)
+                     \ \ge\ \lambda_{\min}(\eta)\Tr F>0 .
+\]
+No such outcome can be forbidden on even one word. This excludes an exact informative comparison by this route. A tracial pointer gives the same state for every word. Reading its initial position as on p.~6 allows the comparison of two readings even at equilibrium.
+
+\subh{How informative could the pulse alone be?}
+Consider an illustrative pointer of $m$ already neutral pairs in $\rho_x^{\otimes m}$, with $m$ odd. Maximize the trace distance $\td=\|\cdot\|_1/2$ between two unitary conjugates. For a projection of fixed rank the maximal and minimal expectations are the sums of the largest and smallest eigenvalues at that rank. Their difference peaks at half dimension and opposite eigenvalue orders attain it. The eigenvalues here are binomial weights per word. Thus
+\[
+ \td_{\max}=1-2\Pr\!\left\{\mathrm{Bin}\!\left(m,\frac{1+x}{2}\right)
+                     \le\frac{m-1}{2}\right\}.
+\]
+For three pairs this is $(3x-x^3)/2$. The one-read contrast tends to zero for fixed $m$ as the pulse weakens.
+
+\boxx{\tagline{Consequence}A faithful spare state and a specified algebra of possible comparisons do not constitute a ready measurement record. The two-read scheme pays for that record explicitly. This bound does not apply to an initially pure flag, an additional measured system or an unrestricted sequence of observations.}
+
 \end{document}
