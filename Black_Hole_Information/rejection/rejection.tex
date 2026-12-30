@@ -324,4 +324,63 @@ Let $\widetilde V$ denote the reflected level shift there. The rejected exchange
 
 \boxx[alert]{\warn{Which state is fixed}The added dynamics fixes all the original pulsed states and commutes with the path, so it also fixes their evolved outputs. It need not fix arbitrary coherent preparations. The exchange witness on working remainders requires observing more than the two scalar remainder labels. The example on p.~11 already changes a binary coherence strictly below the threshold.}
 
+\pg{14}{What stationary tests can enforce}{COMPARING FAILURES WITH AN INDEPENDENT IDLE DYNAMICS}
+Suppose a second region presents an independently fixed idle evolution on the binary rejected sector. Require agreement there for every stationary matrix unit, including all matter matrices, at all times. This adds a comparison beyond (1). Let $N_{\mathrm{tot}}=\sum_i n_i$ be total occupation. Its modular energy gaps are multiples of $\log q$ up to clock orientation.
+
+All word projections are tested. On each word all matter matrices are tested. These conditions reduce a rejected generator to a scalar on each word. Stationary matrix units between any two words of the same weight force equal scalars. The possibilities are exactly five numbers $E_0,\ldots,E_4$, since every occupation has a rejected representative in both codes.
+
+\subh{Two copies reduce five parameters to two}
+Use independent dynamics in the two copies and allow all rejected-pair transitions stationary under the sum clock. Compare weights $(n,n)$ with $(n-1,n+1)$ to get
+\[
+      2E_n=E_{n-1}+E_{n+1}\quad(1\le n\le3)
+      \quad\Longrightarrow\quad E_n=\alpha+\gamma n .
+\]
+Conversely their sum on any number of copies depends only on total occupation. No number of copies with this comparison detects $\gamma$. The direct calculation on the twelve word variables has constraint rank ten in both cases.
+
+For example, $2(N_{\mathrm{tot}}-2I)$ is a sum of one-site potentials up to a scalar and vanishes on both active codes. At transfer its sign is a product, leaving each price unchanged. A superposition of rejected words $0000$ and $0001$ changes to the opposite phase. Observing it requires access to a nonstationary coherence.
+
+\boxx{\tagline{What closes the gap}One further comparison on a rejected matrix unit joining two unequal occupations forces $\gamma=0$ if imposed at every time. An independently clocked compensator could test such a unit jointly. A compensator receiving the same unknown drift would leave it invisible. Even then a common phase is free under adjoint tests.}
+
+\pg{15}{Local position tests for a guaranteed failure}{HOW MANY DIGITS HAVE TO BE FIXED?}
+First require agreement with idle on every rejected binary word projection and its matter matrices. The remaining action at a fixed time is a phase $z_w$ per word. Choose $k$ sites and specify their bits so that no selected word agrees. Throughout that cylinder, compare with idle on the free one-bit flips, including their position restrictions. These tests can change occupation.
+
+\noindent\includegraphics[width=\linewidth]{failures.pdf}
+
+Join rejected words related by a tested flip. The action agrees exactly when $z_w$ is constant on each connected component. An error at most $\delta$ in operator norm on each matrix unit gives $|z_w-z_{w'}|\le\delta$ on edges and at most the component diameter times $\delta$ throughout. The preliminary diagonal tests here are exact.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Code and $k$ & Cylinders & Edges & Component sizes & Max.\ diameter\\
+\midrule
+$C,\ 2$ &5 &14 &$10,1,1$&4\\
+$C,\ 3$ &16 &16 &$12$&6\\
+$T,\ 2$ &4 &16 &$12$&4\\
+$T,\ 3$ &16 &16 &$12$&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the count, list the $2^k\binom4k$ partial assignments, discard those admitting any active completion, and take the union of the cube edges of the rest. No one-digit test succeeds. A remainder guarantees failure on its own and permits testing the remaining binary sites in its block. Cross-block phases still require a larger observable algebra.
+
+\pg{16}{Local controls and the two missed words}{WHEN A DEGREE LIMIT ACTUALLY HELPS}
+The two-digit tests miss $0001$ and $1101$ on $C$. This lets us quantify how much control over independent positions a hidden diagonal potential needs.
+
+\subh{A conditional result for a generator}
+Let the added real diagonal potential $P$ vanish on the selected words, and impose the two-digit adjoint tests for all times. All ten covered failures have a common value $c$. Write $x=W_1,y=W_2,b=B_1,d=B_2$. On the face $d=0$ only $1100$ is active. Hence $P=c(1-xy(1-b))$ there. Degree at most two forces $c=0$.
+
+With $c=0$, the only possibilities on the full binary cube are
+\[
+       P=(1-b)d\,[\,u(1-x)(1-y)+vxy\,] .
+\]
+The coefficients $u,v$ are its values on the two missed words. Multilinear polynomials on bits have unique coefficients, by evaluating on successive supports. The degree-four term is $-(u+v)xybd$. If it vanishes, we obtain
+\[
+           P=u(1-x-y)(1-b)d.                                         \tag{4}
+\]
+This has degree three unless $u=0$. Thus sums of terms depending on at most two positions suffice to rule out this residual effect under the stated tests. Three-position controls already permit it. These are degrees of the added diagonal generator. Counting only the number of positions that actually change would allow every diagonal potential.
+
+\subh{Independence from the price question}
+Even complete agreement with an idle comparison on the rejected matrices provides no strict budget. The original $T$ reversal has literal identity there and costs nine labels. Arbitrarily many independent copies with grouped sites retain (1) on product comparisons and have rate $m\log_2 9$ for a block of $m$ transfers by multiplicativity of the witness cut and the explicit product decomposition.
+
+\boxx[alert]{\warn{Fixed geometry}Replication scales the size of the laboratory. For the fixed four-position clock the single nine-label transfer already settles the proposed strict inequality. A finite alphabet limits possible dimensions without supplying a rule to use the least expensive admissible dynamics.}
+
 \end{document}

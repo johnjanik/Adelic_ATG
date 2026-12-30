@@ -91,6 +91,12 @@ def cube_tests():
             design = [[int(all(w[i] == "1" for i in s)) for s in terms]
                       for w in binary if w not in ("0001", "1101")]
             assert len(terms)-Matrix(design).rank() == degree-2
+            if name == "C":
+                # Permit an unknown common scalar on the covered component.
+                baseline = Matrix([int(w not in code) for w in binary
+                                   if w not in ("0001", "1101")])
+                rank = Matrix(design).row_join(baseline).rank()
+                assert len(terms)+1-rank == 2*(degree-2)
     save("failures.csv", "clock width cells edges component_sizes max_finite_distance uncovered", rows)
 
 
