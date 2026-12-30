@@ -38,8 +38,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [Can the arithmetic pulse reveal which way the clock moved?](direction/direction.pdf) | The pulse distinguishes the endpoints. Synchronized copies recover directional contrast. A delayed transfer selects two orthogonal directions that can differ from the marked positions. | [Guide](direction/README.md) · [Experiment](direction/direction.html) |
 | [Can the arithmetic pulse generate the four-stage clock?](generation/generation.pdf) | Three specified pairs generate the delayed transfer and its relative spectrum. The original reflected clock has conserved positions, and a total occupation test on six ordinary records gives a different modular flow. | [Guide](generation/README.md) |
 | [Can arithmetic locality select three neutral pairs?](pairing/pairing.pdf) | A state-preserving expectation onto each active two-record region forces disjoint pairs. A symmetric measurement retains the delayed transfer with no preferred matching but loses part of the original state information. | [Guide](pairing/README.md) |
+| [Can an equality detector keep silence?](silence/silence.pdf) | Opposite arrows generate a reversible detector, yet the same position laws can conceal a perfect orientation record. One exchange tests scalar silence. A pivot phase flip tests loss of information. | [Guide](silence/README.md) |
 
-**Next test** · Can a local arithmetic detector couple only to [equality of levels](pairing/pairing.pdf#page=17) while its no-detection evolution stays scalar on every remaining count sector? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
+**Next test** · Can an arithmetic inclusion require [lossless comparison for the pivot phase flip](silence/silence.pdf#page=21) conditional on silence while allowing successful detections to identify a partner? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
 
 ## Reconstruction and information
 
