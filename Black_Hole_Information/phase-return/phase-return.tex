@@ -92,7 +92,7 @@ At a clean return the derivative of the logical phase with respect to the flag g
 In the \window, pp.~4--5, $0<x\le1$ and $y\in L_{\lfloor1/x\rfloor}\zh$ with $L_k=\operatorname{lcm}(1,\ldots,k)$. Normalized trace $\tau$ and arithmetic state $\psi$ use $\dd x\,\dd y/V$ and $\dd x\,\dd y/(Zx)$ with Haar probability $\dd y$. The triple $\psi\otimes\tau\otimes\psi$ has density $h\propto1/(x_1x_3)$. For compressed rational multiplication $w_z$ set
 \[
  \begin{aligned}
- V_z&=e^{\ii\eps\ell\log z}w_z\otimes w_z\otimes w_{1/z^2},
+ V_z&=e^{\ii\eps\ell\log z}(w_z\otimes w_z\otimes w_{1/z^2}),
    \qquad hV_z=zV_zh,\quad \ell=\log(x_1/x_2),\\
  b_z&=\tau(w_z^*w_z),\quad \lambda_z=b_z^2 b_{z^2},\qquad
  G=\sum_{z\in\mathbb Q,\ z>1}\lambda_z(V_z+V_z^*),\\
@@ -138,7 +138,7 @@ If the full matrix algebra of each physical site is invariant under every joint 
 \]
 On the complete tensor product the difference is scalar. With a remaining environment it acts only on that environment. The flow still factorizes. This argument requires invariance of the full site algebras. Invariance of a few observables or of a coarser inclusion alone is weaker.
 
-{\small\color{grey}A joint encoding, a decoder that communicates across sites, or an explicitly conditional success branch changes this experiment.}
+Independent controls stay local under sums of generators, commutators, pulse sequences and limits of the resulting channels. Multiplying two site operators into a joint Hamiltonian is an additional operation. A joint encoding or conditional success branch also changes this experiment.
 
 \pg{04}{Why a coherent supply can still lose the phase}{COVARIANCE AT UNLOADING}
 Let $K_{\rm free}$ generate the common wait on everything accessible to an unloader, including all energy donors and timing records that age with it. Write $\mathcal F_t(\rho)=e^{\ii tK_{\rm free}}\rho e^{-\ii tK_{\rm free}}$. Consider a fixed decoding channel $\mathcal R$ into the neutral logical register. Covariance means
@@ -222,14 +222,14 @@ The finite factors exclude larger common divisors and further prime squares. A s
 For the flag, use the isolated $q$ pair of the \localref{6}, with lower mass $4.58731548\,10^{-7}$. Its ready lower input is supplied. For the sensors all unselected records remain in the probability calculation.
 
 \pg{07}{A contact with no switching rule at all}{THE LIMIT OF A LINEAR EXCHANGE}
-As a first extension add a bright-controlled linear exchange to the original free generators. On the flag write $V=\ketbra10$ in the matched basis. Use $\overline L_z=n^{-1}\sum_j L_{z,j}$ and a real coupling $\gamma$,
+As a first extension add a bright-controlled linear exchange to the original free generators. On the flag write $V_{\!f}=\ketbra10$ in the matched basis. Use $\overline L_z=n^{-1}\sum_j L_{z,j}$ and a real coupling $\gamma$,
 \[
  H=\kb+\mu Q+\gamma\Pi\otimes
-        (V\otimes\overline L_z+V^*\otimes\overline L_z^*) .
+        (V_{\!f}\otimes\overline L_z+V_{\!f}^*\otimes\overline L_z^*) .
 \]
-Here $\kb$ is the sum of free sensor logarithms. Independent preparations give an effective bright drive $g(e^{\ii\omega_z t}V+e^{-\ii\omega_z t}V^*)$ with $g=\gamma a_z$. Duhamel comparison on the free product sensor trajectory costs at most $|\gamma|t\sqrt{zp_z/n}$ in joint vector norm. Indeed both centered means have squared norm at most $zp_z/n$ on that trajectory, and the two flag outputs are orthogonal.
+Here $\kb$ is the sum of free sensor logarithms. Independent preparations give an effective bright drive $g(e^{\ii\omega_z t}V_{\!f}+e^{-\ii\omega_z t}V_{\!f}^*)$ with $g=\gamma a_z$. Duhamel comparison on the free product sensor trajectory costs at most $|\gamma|t\sqrt{zp_z/n}$ in joint vector norm. Indeed both centered means have squared norm at most $zp_z/n$ on that trajectory, and the two flag outputs are orthogonal.
 
-Writing $\delta=\mu-\omega_z$, the rotating frame gives the constant matrix $\delta Q+g(V+V^*)$. For $g\ne0$ let $R=\sqrt{\delta^2+4g^2}$. At the first lower return $2\pi/R$ the bright phase and the largest prior transfer are
+Writing $\delta=\mu-\omega_z$, the rotating frame gives the constant matrix $\delta Q+g(V_{\!f}+V_{\!f}^*)$. For $g\ne0$ let $R=\sqrt{\delta^2+4g^2}$. At the first lower return $2\pi/R$ the bright phase and the largest prior transfer are
 \[
        \theta=\pi(1+\delta/R),\qquad
        P_{\max}=4g^2/R^2=1-(\theta/\pi-1)^2 .
@@ -274,7 +274,7 @@ $10/9$ & Whole interval & $2.1914\,10^{-6}$ & $1.164\,10^{-10}$\\
 Masses are rounded. The positive bounds come from directed arithmetic integration and the sine estimate on p.~16 of the \bhi{resonant-trigger}{trigger study}. Availability of two frequencies does not specify how a receiver couples to them.
 
 \pg{09}{A static coupling that leaves the flag energy on}{A FLIP ATTACHED TO CROSSINGS OF A PHYSICAL CUT}
-On the matched flag let $\X=V+V^*$ and $W=D\otimes I+\Pi\otimes\X$. Thus $W=W^*=W^{-1}$. It acts coherently across every word. The bright projection can be expressed using the neutral pointer exchanges of the \localref{10}. These are available algebra elements. Deploying them is a control choice.
+On the matched flag let $\X=V_{\!f}+V_{\!f}^*$ and $W=D\otimes I+\Pi\otimes\X$. Thus $W=W^*=W^{-1}$. It acts coherently across every word. The bright projection can be expressed using the neutral pointer exchanges of the \localref{10}. These are available algebra elements. Deploying them is a control choice.
 
 Let $S$ be a projection on the sensor records. It marks when the empirical signal is in a specified region. The construction on p.~13 uses commuting observables on independent replicas. Define, with identities suppressed,
 \[
@@ -396,7 +396,7 @@ For a single contiguous arc, a wrong decision on that event requires the true an
 \]
 for the final joint vector error. The same bound applies at earlier observations outside the bands. If a required clock is absent, the vector error is at most $(4+2\pi)\eta$ throughout the period. No probability bound simultaneously covering a continuum of measurements is used.
 
-\boxx{\tagline{At $\epsilon=10^{-4}$}The joint vector error is below $0.001201$ at return. False or missed populations at the indicated reads are below $1.441\,10^{-6}$. For a balanced input the decoded sine is at least $1-E_{\rm sharp}^2$ since its target is the maximal eigenstate of a norm-one quadrature with eigenvalue one.}
+\boxx{\tagline{At $\epsilon=10^{-4}$}The joint vector error is below $0.001201$ at return. False or missed populations at the indicated reads are below $1.441\,10^{-6}$. At return the dark record $d$ is exact. The bright record $b$ obeys $\|b-\ii d\|\le E_{\rm sharp}$. Thus the balanced decoded sine $\imag\langle d,b\rangle$ is at least $1-E_{\rm sharp}^2/2$.}
 
 \subh{What this costs in unrestricted originals}
 \begin{center}
@@ -431,5 +431,110 @@ Outside bands of angular half-width $h+3\epsilon$, the transformed $Q$ agrees wi
 \]
 
 \boxx{\tagline{Uniform example}Taking $\epsilon=10^{-6}$ and $h=10^{-3}$ radians gives joint vector error below $0.008725$ at every time. The uniform-strength pair of p.~14 now uses about $5.49\,10^{28}$ records.}
+
+\pg{16}{A lower bound when one signal can be missing}{NECESSARY PREPARATION FOR A SPECIFIED EXPERIMENT}
+Suppose a bright input should load in the middle of the admitted arc only when both signals are present. Compare the active trial with a trial in which the $z$ group alone was left in its unpulsed reference. Allow an arbitrary common receiver on the marked records, including any independent supplies. The inactive complement is treated as one null outcome in this experiment, as on p.~13. A receiver that also consults other orbits faces a different bound.
+
+\subh{One marked sensor}
+Write $p=p_z$, $m=(1+z)p$ and $u=s\lambda_z$. The two normalized states have a common null block of weight $1-m$. Their other blocks are $A=p\operatorname{diag}(1,z)$ and $B=e^{\ii u\sigma_x}Ae^{-\ii u\sigma_x}$. The root fidelity is
+\[
+ f=1-m+\sqrt{m^2-p^2(z-1)^2\sin^2 u}.
+\]
+Indeed $(\Tr\sqrt{\sqrt A B\sqrt A})^2=\Tr(AB)+2\sqrt{\det A\det B}$ for two levels. Rationalizing the square-root difference gives
+\[
+       1-f\le c=\frac{p(z-1)^2}{1+z}\min(1,s^2\lambda_z^2).
+\]
+
+\subh{A necessary number of these sensors}
+For $N$ independent copies the root fidelities multiply. Trace distance is bounded by the distance of purifications with overlap $f^N$. Thus two errors at most $e<1/2$ require
+\[
+ 1-2e\le \sqrt{1-f^{2N}},\qquad
+ N\ \ge\ \frac{1-c}{2c}\log\frac1{4e(1-e)} .
+\]
+We used $-\log(1-c)\le c/(1-c)$. The bound counts both measured components together.
+
+\boxx{\tagline{At one percent per error}With $s=140$, at least $918{,}113$ of the $3/2$ sensors and $24{,}382{,}647{,}994{,}092$ of the $10/7$ sensors are necessary when either bank can be missing. For $10/9$ on the whole calibration interval the corresponding necessary bound is $1{,}831{,}855{,}389$.}
+
+This test concerns missing signals at loading. The much larger upper counts on p.~14 guarantee coherent evolution with a different error criterion.
+
+\pg{17}{Why the exact switch is a collective interaction}{SITE SUPPORT BEFORE RESTRICTION TO A TYPICAL INPUT}
+A $k$-site generator is a sum of terms each using at most $k$ arithmetic triples. Consider the sharp quadrant-II cut of p.~13. Vary the $n=n_\alpha$ real-component records over their two selected eigenstates. Fix their imaginary group at $+1/2$. If present, fix the second complex estimate at a positive real value $1/2$ with imaginary part zero using its null sectors. Both guards pass. If $j$ real-component results are positive, then $S=1$ precisely for $j<n/2$.
+
+\subh{One physical matrix element}
+Fix a bright logical input. Change one real sensor from negative to positive and the lower flag to upper. In this basis $\log h$ has off-diagonal magnitude $\omega_\alpha/2$ on the pair. By p.~9 the transition occurs exactly when the other $n-1$ sensors have $m-1$ positives, $m=\lceil n/2\rceil$. Normalize the entry by the common complex amplitude. On the other bits it is a single Hamming layer indicator.
+
+A $k$-site implementation uses the changed sensor and the flag in any contributing term. The remaining dependence is a multilinear polynomial of degree at most $k-2$. Averaging over permutations gives an ordinary polynomial in the number of positives of the same degree, since degree-$d$ monomials average to $\binom jd/\binom{n-1}d$. It vanishes at $n-1$ integers and is one at the remaining point. Therefore $k\ge n+1$ for exact implementation.
+
+\subh{The size of the interaction}
+Compress $H(\mu)-\kb-\mu Q$ between layers $m-1$ and $m$ on a bright input with $\X=-1$. The crossing factor $W-I$ is $-2$. Each lower string has $n-m+1$ upward neighbors and each upper string has $m$ downward neighbors. Uniform layer vectors give
+\[
+             \|H(\mu)-\kb-\mu Q\|\ge
+                \omega_\alpha\sqrt{m(n-m+1)} .
+\]
+This uses atypical strings. It does not exclude an efficient approximation on prepared inputs.
+
+\boxx{\tagline{Smooth alternative}For fixed $h$ on p.~15 the interaction norm is at most $\pi\sum_z\omega_z(4+2/h)/\underline a_z$. The guard slope is $4/\underline a_z$ and the angular contribution at most $2/(h\underline a_z)$. Each changed sensor shifts one mean by $1/n_z$. Multiply the phase change by $\omega_z/2$ and sum over both groups.}
+
+\pg{18}{A finite experiment with a strong input}{A CHECK OF THE DYNAMICS ON PURE TIMING PAIRS}
+To separate switching losses from rare arithmetic preparations, take a single harmonic at $\omega=\mu=1$ in rescaled units, with $n$ pure positive $X$ eigenstates in each of two groups. Take odd $n$, no radial guard and the sign rule $X<0,Y>0$. These pure timing states are a separate resource. The original unrestricted pulsed records of p.~6 have much smaller means.
+
+In each permutation-symmetric group label a state by its positive count $j$ in the measured basis. Up to a scalar, the free generator has entries $-\sqrt{(j+1)(n-j)}/2$ between neighbors, by counting the bit changes. With the sum denoted by $K$ and the quadrant projection by $S$, the input $\xi$ satisfies $S\xi=0$. Propagate
+\[
+     d_t=e^{\ii t K}\xi,\qquad b_t=e^{\ii t(K+S)}\xi .
+\]
+The exact upper probability is $\|S b_t\|^2$ and the decoded interference is $\langle d_t,(I-S)b_t\rangle$. The reduction has $(n+1)^2$ components per branch and retains the disturbance of the sensors by the flag.
+
+\noindent\includegraphics[width=\linewidth]{finite.pdf}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ per group & Upper at $3\pi/4$ & Upper at $2\pi$ & Decoded sine\\
+\midrule
+7 & 0.957354 & 0.014415 & 0.844491\\
+31 & 0.998951 & 0.000528 & 0.967217\\
+127 & 0.999938 & 0.000031 & 0.992095\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $n=127$ the joint vector error at return is still $0.12574$ and the upper probability at the first switch is $0.49997$. A good final flag count alone can hide both effects.
+
+\pg{19}{An exact quarter in the linear response}{A SYMMETRY THAT SURVIVES AT FINITE ODD SIZE}
+The pure experiment on p.~18 gives an exact check without taking a limit. Keep the clock frequency one, let the probe gap $\mu$ vary and observe at $T=2\pi$. At $\mu=0$ the physical flow is $\Vi e^{\ii tK}\Vi^*$. Its free part returns to a scalar at $T$, and $S\xi=0$. Thus $c(0)=1$ and the instantaneous upper probability is $\langle d_t,S d_t\rangle$.
+
+In the free sensor law the two groups are independent binomial samples. Their positive probabilities are $(1+\cos t)/2$ and $(1+\sin t)/2$. At $t+\pi/2$ the two signed empirical means have the law of $(-Y,X)$ at $t$. Equal odd group sizes exclude ties. The successive four rotated quadrant tests partition all outcomes. Therefore
+\[
+ \sum_{j=0}^3 \langle d_{t+j\pi/2},S d_{t+j\pi/2}\rangle=1,
+ \qquad
+ \int_0^{2\pi}\langle d_t,S d_t\rangle\,\dd t=\frac{\pi}{2}.
+\]
+Applying p.~5 gives the exact finite-size derivative
+\[
+                     \boxed{\quad c'(0)=\ii\pi/2 .\quad}
+\]
+
+\subh{A check away from zero gap}
+At seven records per group and $\mu=1$, evaluation of the derivative of the matrix exponential gives phase slope $1.570982$ and dwell time $1.574120$. The measured contrast is $0.844491$. The small difference is allowed by the finite-contrast bound of p.~5. The script compares an independent quadrature of the population with that matrix derivative at 28 settings.
+
+\boxx[alert]{\warn{What the symmetry fixes}The result fixes a slope at zero gap for this preparation and this decision. It does not give exact unit visibility or an exact decoded quarter-turn at the physical gap for finite $n$. The two-frequency arithmetic preparation also need not have the fourfold sampling symmetry at finite size.}
+
+The same partition gives twice the slope when the receiver accepts the two negative quadrants. The choice of what to admit remains experimentally visible already in linear response.
+
+\pg{20}{What is intrinsic to the arithmetic?}{THE RESULT AND A TEST FOR THE NEXT INTERACTION}
+\subh{What is fixed}
+The original preparation contains oscillations whose difference frequency is exactly the calibrated flag gap. The modular derivative supplies a direction relative to a chosen real interference observable. For a contact with independent bare flag energy, the occupied time controls the returned phase through the gap derivative. These statements use no fit of a switching duration.
+
+\subh{What needs an independent explanation}
+The product dynamics cannot transfer the required information across the original pointer sites. A fixed covariant decoder after a common free wait loses all information about its duration on the neutral output. Attaching a flip to crossings of a sensor cut evades both restrictions by introducing an interaction. Keeping the bare energy on then makes the returned phase computable.
+
+The negative-and-falling rule gives a quarter-turn at the arithmetic beat. The angle is specified implicitly by selecting one sign sector. The same arithmetic preparations, the same direction convention and the same free gap allow other choices. An autonomous clock, a measurable phase and a preferred quarter-turn are three distinct claims.
+
+\boxx{\tagline{Decision}The arithmetic supplies a clock and permits a phase-preserving construction. On the stated original register it gives no intrinsic interaction selecting that construction. The needed selection is still open even if a receiver may use the full pulsed states.}
+
+\subh{A sharper next experiment}
+Can a sum of terms with bounded site support and a uniform interaction strength approximate the phase and the upper-level history on the \emph{prepared} sensor states? Keep the coupling fixed while varying the gap. Test the dwell identity, the unloaded coherence with a reference, the missing-bank background and the disturbance during the turn. A working candidate would still need an independent reason for the region of the orbit it accepts.
+
+{\small\color{grey}Research baseline \texttt{61e9cb3}. The companion guide lists all scripts, numerical tables and the earlier arithmetic inputs. Claims about the original product model assume the physical site assignment on p.~2. The coupled examples do not derive a spacetime interaction or a common physical time unit.}
 
 \end{document}
