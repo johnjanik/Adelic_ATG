@@ -108,6 +108,31 @@ def matching():
         counts[len(a & b)] += 1
     assert counts == {2: 6, 4: 9}
 
+    # Compare paired evolutions as states on the same twenty words.
+    # Every one of the 20 vertices is connected to the shared starting point
+    # by steps within a single matching. Compressing the global adjacency onto
+    # any cube gives its own flip matrix.
+    maps = []
+    for perm in ports:
+        V = np.zeros((20, 8))
+        for j, word in enumerate(product((0, 1), repeat=3)):
+            y = frozenset(k if word[k] else 3+perm[k] for k in range(3))
+            V[shell.index(y), j] = 1
+        check("pair and shell generators", V.T @ (dist == 1) @ V, hypercube)
+        assert np.count_nonzero((np.eye(20)-V @ V.T) @ (dist == 1) @ V)
+        maps.append(V)
+    assert np.min(sum(V @ V.T for V in maps).diagonal()) >= 1
+    for t in (.11, pi/4, .92, pi/2):
+        v = expm(-1j*t*hypercube)[:, 0]
+        for a, b in combinations(range(6), 2):
+            u, w = maps[a] @ v, maps[b] @ v
+            h = sum(i == j for i, j in zip(ports[a], ports[b]))
+            check("matched overlap", u.conj() @ w, 1-(3-h)*(np.cos(t)*np.sin(t))**2)
+            if h == 0 and t == pi/4:
+                D = np.outer(u, u.conj())-np.outer(w, w.conj())
+                check("midpoint trace distance", np.linalg.norm(D, "nuc")/2, sqrt(15)/4)
+                check("midpoint position distance", sum(abs(D.diagonal()))/2, .75)
+
     def match(left, right, reverse):
         out = [None]*3
         order = np.argsort(right)
