@@ -1,0 +1,156 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Does modular consistency limit the price of a clock transfer?},
+pdfsubject={Rejected inputs, arithmetic locality and the seven-label alternative},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}REJECTED INPUTS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Arithmetic locality and transfer cost\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{9003f2f}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/9003f2fb5e0b662a027076dce12d9cc94782f155/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\bp}{\mathsf b}
+\newcommand{\ap}{\mathsf a}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\bal}[1]{\bhi{balance}{balancing study}, p.~#1}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\amp}{c_{\rm amp}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gates}{\mathcal G}
+\begin{document}
+\color{ink}
+
+
+
+\pg{01}{Does modular consistency limit the price of a clock transfer?}{THE REJECTED SECTOR AND THE NINE-LABEL THRESHOLD}
+\boxx{\tagline{Answer}No. In the marked arithmetic model, a local phase can change a rejected quantum state into an orthogonal state while the shared transfer price stays at three bits. Conversely, a transfer that fixes every rejected input can cost exactly $\log_2 9$ bits. Both examples satisfy the same regional modular agreement with nontrivial motion of ordered matter labels.}
+
+\subh{Even imposing both conditions leaves a choice}
+The previous calculation compared two ways of balancing the four clock positions. If the operation had to reverse their order and leave rejected inputs untouched, the cheaper one erased the distinction between the two middle alternatives on the balancing pair.
+
+Here a second interaction preserves the entire measured matter evolution of the more expensive clock, including its nonzero field signal. It has the same spectrum, fixes all rejected inputs and costs only $\log_2 7$ bits at transfer. The balancing pair still distinguishes the two alternatives perfectly.
+
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+\textbf{Transfer with idle complement} & \textbf{Rate in bits} &
+\textbf{Middle move} & \textbf{Record}\\
+\midrule
+Shared, original & $3$ & yes & none\\
+Separate, original & $\log_2 9$ & yes & one bit\\
+Separate, rotated & $\log_2 7$ & no & one bit\\
+\bottomrule
+\end{tabularx}
+
+\subh{A decisive experiment}
+Prepare just the first middle position and test for the second at transfer. The two separate clocks give probabilities one and zero. The original pulse supplied them with equal populations in both middle positions, concealing this difference from the matter probes.
+
+\boxx[alert]{\warn{Scope}Prices are asymptotic shared amplitude bits for one specified finite transfer with five sites. A price for the continuously operating apparatus would require a different accounting. The results concern the arithmetic model and the regional test defined on p.~3.}
+
+\pg{02}{Which sector, which clock and which locality?}{SPECIFY THE DATA OF THE COMPARISON}
+The \bal{3} supplies four independent triples with matched lower and upper levels of reference weight ratio $q>1$. The working triples use the joint arrow of ratio $q$, the balancing triples its reflection exchanging arms one and three. Each finite level algebra is $M_2\oplus\C$, with one remainder. Write the record order as $W_1,W_2,B_1,B_2$ and group the two bits of each kind. Let $\ket{c_j}$ denote the selected clock words.
+
+\[
+\begin{array}{c|c|cc}
+ j &\text{working }w_j&\text{shared }C:\ \beta_j&\text{separate }T:\ \beta_j\\ \hline
+ 0&00&11&11\\
+ 1&01&01&10\\
+ 2&10&01&01\\
+ 3&11&00&00
+\end{array}
+\qquad \ket{c_j}=\ket{w_j}\ket{\beta_j}.
+\]
+Every selected word has two upper levels, hence the same reference weight and modular energy in the matched coordinates. Put $\Pi=\sum_j\proj{c_j}$, $R=I-\Pi$. The selected reference is tracial. On the rejected sector distinguish three requirements,
+\begin{enumerate}
+\item no mixing between success and rejection, $[U,\Pi]=0$,
+\item preservation of all rejected observables in a specified algebra,
+\item a literal idle extension, $UR=R$, with identity on matter understood.
+\end{enumerate}
+An action can satisfy the second requirement while multiplying separate central blocks by different phases. On the full matrix algebra of the rejected Hilbert space only one common phase is possible. Page 10 treats this distinction explicitly.
+
+\subh{Locality has two roles}
+The records and matter can interact in one laboratory, independently of other laboratories. For arithmetic comparison each triple is a site, and the matter assembly is a fifth. ATG permits local linear maps on a specified shared input. The locality test in \Fnd{inclusions}{22}, pp.~15--19, determines the form of those maps. The amount of shared input is a separate question. Requiring the transfer operator itself to factor into five independent maps would exclude the coupled clocks being studied.
+
+\pg{03}{Test agreement on the actual intersection}{THE TWO REGIONAL RELATIVE MODULAR ACTIONS}
+Use the commuting reference construction of the \inh{11}--13. Matter includes two ordered logical labels $L,R'$ with swap $S$, two private addresses, and two probes. Denote the symmetric label algebra by $\D=\{S\}'\subset M_4$. The timed region sees ordered labels and probes but omits the two private addresses. Use a common clock algebra retaining all positions, the endpoint projections as separate scalar blocks, and the full remaining clock corner within the finite algebra. Both clocks have exactly the same endpoints.
+
+The untimed region sees the two complete replicas, including their addresses, invariant under their simultaneous exchange. It sees no clock or probes. The intersection consists of the constant label matrices in $\D$. Indeed membership in the timed region eliminates address dependence, while membership in the untimed one eliminates clock and probe dependence and forces symmetry. The reference expectations commute because averaging both addresses commutes with exchange. On the four selected words the timed clock keeps the entire middle pair.
+
+\subh{Form the regional states first}
+For a bounded generator $H$ commuting with the reference density $h_0$, take $h_a=h_0 e^{-aH}/Z_a$, $a\ne0$. Both regional algebras are reference invariant. Their restricted density ratios are the corresponding reference expectations of $e^{-aH}/Z_a$. Denote these by $d_{\A},d_{\B}$. Each commutes with its restricted reference. In the convention of the \ov{5} require
+\[
+        \ad(d_{\A}^{\ii t})(Y)=\ad(d_{\B}^{\ii t})(Y),
+             \qquad Y\in\D,\quad t\in\mathbb R.                      \tag{1}
+\]
+The examples have $d_{\B}$ scalar and $d_{\A}$ commuting with $\D$. Nevertheless $d_{\A}$ moves some ordered label operators. Equation (1) also holds on tensor products of these comparisons and on common complete cells of product regions, by factorization.
+
+\boxx[alert]{\warn{What is assumed}Equation (1) is a consistency test on specified regions. It does not follow just from having two restrictions of the same pair of states. It does not compare every rejected observable with a separate laboratory whose evolution is prescribed to be idle.}
+
+\pg{04}{The original interaction passes the test}{A NONTRIVIAL MOVING LABEL AT BOTH PRICES}
+Use the marked interaction of the \bal{7}. Let $C_L$ flip $R'$ conditional on $L$ being upper. Let $F_j$ apply the $j$th probe reflection on the negative outcome of $\chi X_L$, with the same hidden sign $\chi$ at both visits. Each probe has two exchanged levels and a fixed vacuum. The three link gates and their products are
+\[
+ G_1=F_1C_L,\quad G_2=S,\quad G_3=C_L^*S^*F_2,\qquad
+ U_j=G_j\cdots G_1,\quad U_0=I .
+\]
+On the selected positions let $h_4$ be the zero-diagonal path matrix with successive couplings $\sqrt3,2,\sqrt3$. Put $H=0$ on the rejected sector. On the active block set
+\[
+ H=\diag(U_j)[(I+h_4)\otimes I]\diag(U_j)^*.
+\]
+All links are neutral for the reference and the simultaneous three-arm modular action. At $t_*=\pi/2$ the propagator reverses the four positions. This follows from the sum of three flips on symmetric tensors, with the identity shift canceling the phase $\ii$. The endpoint circuit $D=U_3$ is an involution, since the two controlled reflections commute in the encoded frame. Each middle input undergoes $S$.
+
+\subh{Restrict the actual exponential}
+Write $K=e^{-a(I+h_4)}$. In $e^{-aH}$ the coefficient of the active clock unit $ij$ is $K_{ij}U_iU_j^*$. All its diagonal coefficients are scalar on matter. Thus the untimed ratio is scalar. The timed restriction deletes every off-diagonal entry except the two middle ones. Their coefficients are $K_{21} S$ and its adjoint. All terms commute with $\D$.
+
+The number $K_{21}$ is nonzero for $a\ne0$, since every walk between adjacent sites has odd length and the exponential terms have the same sign. Before normalization the norm of the commutator with $X_L$ is $2|K_{21}|$. Thus the agreement is nontrivial. The same proof works after a clock-only potential supported on rejected inputs, commuting with the reference.
+
+\boxx{\tagline{Consequence}Both $C$ and $T$ pass (1), even with literal identity on the complement. The cost of $T$ already disproves a strict universal price bound.}
+
+\end{document}
