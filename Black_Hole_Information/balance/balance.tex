@@ -450,4 +450,50 @@ Two-vertex subset $A$ & $4.45605\,10^{-6}$ & $6.30841\,10^{-21}$\\
 
 The numerical value of $\kappa$ is $1.64316\,10^{-5}$. The lower coefficient on p.~17 is $1.71091\,10^{-9}$. The low acceptance on $A$ is an example, with no optimality claim. The ideal test uses all primes. Its exact implementation cost is outside the finite gate calculation.
 
+\pg{19}{A finite selector with uniform error}{NO TEST OF INFINITELY MANY PRIMES IS NEEDED FOR APPROXIMATION}
+Let $F$ impose the real intervals of p.~16, the window conditions $2\mid y_1,y_2$, and $48\mid y_3$ with $9\nmid y_3$. Drop the ideal condition. For $m\ge1$ remove from $F$ every point allowing an extra joint ratio $t=a/b\ne1,2$ in lowest terms with $b\le m$. Denote the surviving projection by $P_m$. All of $A$ survives, so $\rho(P_m)\ge p_A$. The upper edge exists and no predecessor by $1/2$ is possible.
+
+Only $\sqrt{5/6}<a/b<9/4$ matters. The test is a finite set of rational interval and divisibility checks, since all three target depths in the window are bounded. Call a point bad if it survives and still has a third vertex.
+
+\subh{Probability of an untested move}
+A move requires $b\mid y_1,y_2$ and $a^2\mid y_3$. Thus $3\nmid a$. Under the reference conditioned on $F$ the probability of these necessary conditions for such $a$ is
+\[
+       \frac{\gcd(2,b)^2\gcd(48,a^2)}{b^2a^2}\le\frac{16}{b^2a^2}.
+\]
+The restriction at three is independent of divisibility by $a^2$. For even $b$, $a$ is odd and coprime to six. For odd $b$ the second gcd is at most sixteen. There are at most $2b$ candidate numerators for $b\ge2$. A union bound over $b>m$ gives
+\[
+    \frac{\rho(\mathrm{bad})}{\rho(F)}
+       \le\frac{192}{5}\sum_{b>m} b^{-3}\le\frac{96}{5m^2}.           \tag{16}
+\]
+\subh{Why the bound is uniform in pulse strength}
+Almost every orbit here is finite. The first two finite coordinates have a finite common divisor almost surely, by summability of the common-prime probabilities and finite valuations. The real intervals then bound all numerators. In its orbit matrix the reference weights relative to the lower point are the ratios $t<9/4$. Unitary conjugation makes each diagonal entry a convex combination of these weights. Thus the pulsed mass on the bad lower points, and separately on their upper partners, is at most $(9/4)\rho(\mathrm{bad})$. On $A$ both entries are at least one in the same units.
+
+\pg{20}{How much information can escape the filter?}{ALL UNUSED TIMING ADDRESSES}
+Identify the endpoints of $P_m$ as on p.~15. Write $e_0,e_1$ for the conditional bad masses in their normalized lower and upper states. On all good points the orbit has just the two vertices, so both states have exactly the same normalized good part. There are no cross terms from good to bad, as these sets belong to disjoint orbits. The two swapped products in the address test therefore share a positive component of mass $(1-e_0)(1-e_1)$.
+
+By p.~19 the bad mass on either level is at most $(9/4)\rho(\mathrm{bad})$ before normalization. A sharper normalization uses the fact that the two good-sector weights relative to the lower measure are $g_0,g_1\in[1,2]$, with $g_0+g_1=3$. Thus $1/g_0+1/g_1\le3/2$. Since $\rho(F)=\zeta(2)p_A$, we obtain
+\[
+\begin{aligned}
+ D_{\rm addr}
+     &\le e_0+e_1 \le \frac{27}{8}\frac{\rho(\mathrm{bad})}{p_A}\\
+     &\le \frac{27}{8}\,\zeta(2)\,\frac{96}{5m^2}
+                    \ <\ \frac{107}{m^2}.                           \end{aligned}\tag{17}
+\]
+The balancing records in $C$ still have identical states. This bound covers their joint state with the working addresses for the middle alternatives in (12).
+
+\subh{Numerical upper bounds}
+One can sum the gcd expression in (16) for $m<b\le1024$ and use the tail bound only beyond 1024. The results below are rounded up.
+
+\begin{tabularx}{\linewidth}{@{}rXrr@{}}
+\toprule
+$m$ & \textbf{Candidate ratios tested} & \textbf{Bound (17)} & \textbf{With finite sum}\\
+\midrule
+16 & 77 & $0.4180$ & $0.01643$\\
+64 & 1,260 & $0.02613$ & $0.001093$\\
+128 & 5,012 & $0.006531$ & $0.000349$\\
+\bottomrule
+\end{tabularx}
+
+\boxx[alert]{\warn{Scope}These are sufficient test counts and upper bounds, with no claim of optimal complexity. The selector can be used for either path, so high address precision does not force sharing. For $T$ the different balancing words still give perfect discrimination for every cutoff.}
+
 \end{document}

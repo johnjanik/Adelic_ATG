@@ -374,14 +374,40 @@ def addresses():
     return kappa, coeff
 
 
+def cutoff():
+    """A union bound for extra vertices. Split off the first 1024 denominators."""
+    Lmax = 1024
+    sums, tests = [0.]*(Lmax+1), [0]*(Lmax+1)
+    for b in range(1, Lmax+1):
+        for a in range(1, (9*b)//4+1):
+            if (6*a*a <= 5*b*b or 4*a >= 9*b or gcd(a, b) != 1 or a % 3 == 0
+                    or (b == 1 and a in (1, 2))):
+                continue
+            factor = gcd(b, 2)**2*gcd(a*a, 48)
+            assert factor <= 16
+            sums[b] += factor/(a*a*b*b)
+            tests[b] += 1
+        assert tests[b] <= 2*b and sums[b] <= 38.4/b**3
+    const = (27/8)*(pi*pi/6)
+    assert const*19.2 < 107
+    rows = []
+    for m in [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]:
+        simple = 107/m**2
+        refined = const*(sum(sums[m+1:])+19.2/Lmax**2)
+        assert refined < simple
+        rows.append([m, sum(tests[:m+1]), simple, refined, min(1, refined)])
+    save("cutoff.csv", "m candidates simple numerical_tail_bound TD_upper", rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plot", action="store_true", help="redraw exchange.pdf")
+    parser.add_argument("--plot", action="store_true", help="redraw both figures")
     flags = parser.parse_args()
     print(price_tests(), "exact price certificates")
     physical_tests()
     writer_tests()
     kappa, lower = addresses()
+    cutoff()
     if flags.plot:
         from figures import draw
         draw()
