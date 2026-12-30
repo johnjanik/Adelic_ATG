@@ -320,4 +320,116 @@ When $g(t)=1$, a balanced input of bright $b$ and dark $d$ has joint interferenc
 
 For a fixed response over one cycle $\cl=2\pi/\omega$, an admitted arc of length $l$ radians gives the return angle $\theta=\mu l/\omega$. The arc, the flag energy and the clock frequency enter separately.
 
+\pg{11}{What selects a quarter of the orbit?}{SIGN INFORMATION, A DIRECTION AND ONE EXTRA CHOICE}
+Suppose the active receiver uses only the signs of $X,Y$ from p.~8. It is silent in a neighborhood of the common start, on both sides of the period boundary, and distinguishes rising from falling when $X<0$. Disregard the instantaneous zeros. Then it must reject quadrants I and IV. Of the other two it must accept precisely one. The admitted length is necessarily $\pi/2$.
+
+For the falling choice $X<0,\ Y>0$, loading occurs in $(\cl/4,\cl/2)$. The other choice has the same duration. At the arithmetic beat $\omega=\Om$, one period lasts about $128.779753$ and the accumulated phase at $\mu=\Om$ is $\pi/2$. No numerical duration is used in the decision. The time for the readout is the measured period.
+
+\noindent\includegraphics[width=\linewidth]{probe.pdf}
+
+\subh{A test of the selection claim}
+Keeping the very same sources and $W$, accepting both negative quadrants gives $\theta=\pi$ at the matched gap. Keeping the falling requirement and adding $X+Y<0$ on quadrant II gives the arc $(3\pi/4,\pi)$ and $\theta=\pi/4$. The latter still distinguishes the direction, uses no absolute amplitude scale and starts and finishes silent.
+
+\boxx[alert]{\warn{The distinction}The frequency equality is arithmetic. Equal quarters follow from restricting the decision to the two signs and requiring directional selectivity. The signal also has magnitudes. The original arithmetic dynamics does not tell a receiver to ignore them.}
+
+{\small\color{grey}The graph varies only the flag gap $\mu$ in p.~9. Compensation means conjugating the whole free generator as on p.~9. In that case the compensating energy varies with the gap too.}
+
+\pg{12}{Can the dominant frequency suffice alone?}{EXACT RETURN, RECURRENCE AND A READOUT CHOICE}
+Repeat exactly the negative-and-falling rule with just $r=3/2$ as the signal on p.~6. In the limiting sharp model with the calibrated flag, the phase acquired each period is
+\[
+       \theta_r=\frac{\pi}{2}\frac{\log(21/20)}{\log(3/2)}
+                       \simeq0.18901604387 .
+\]
+It is a surviving, nonzero phase. It is not a quarter-turn.
+
+\subh{Why no number of whole periods gives equality}
+If $k\theta_r=\pi/2\bmod 2\pi$, then $q^k=r^{1+4j}$ for some integer $j$. Taking the valuation at seven gives $k=0$, which cannot solve the equation. The same argument proves $\log q/\log r$ irrational. Integer multiples of the return phase are therefore dense modulo $2\pi$.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Tolerance in radians & First period count & Signed error\\
+\midrule
+$10^{-1}$ & 8 & $-0.05866798$\\
+$10^{-2}$ & 108 & $-0.00661951$\\
+$10^{-3}$ & 241 & $-0.00022690$\\
+$10^{-4}$ & 27,765 & $-0.00006983$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The search in \texttt{estimate.py} encloses each angular residual by rational bounds on logarithms and $\pi$. It checks that the chosen multiple of $2\pi$ is the nearest and that every earlier period violates the requested tolerance.
+
+\boxx{\tagline{What recurrence costs}These are ideal limiting phases. For any fixed finite count the comparison estimate extends by integrating over all the periods. Its integral error budget grows linearly with the count. No finite bank has been certified here for arbitrarily late recurrences.}
+
+Picking period 241 because it approaches a desired value moves the target information into the readout choice. The exact arithmetic beat on p.~8 avoids that search. The decision about which part of its orbit to accept still has to be made.
+
+\pg{13}{How the receiver uses the original probabilities}{A COHERENT DECISION WITH INDEPENDENT SENSOR RECORDS}
+For each signal $z$, use two groups of $n_z$ independent preparations. Let $\widehat c_z,\widehat s_z$ be the empirical means of $\real L_z$ and $\imag L_z$ in separate groups, taking Hermitian real and imaginary parts. The operators all commute across these groups. Define
+\[
+ \widehat z=\widehat c_z+\ii\widehat s_z,\qquad
+ \widehat Z=\widehat\alpha\,\widehat\beta^{\,*}.
+\]
+Here $\widehat\alpha$ denotes $\widehat z$ for $z=\alpha$. The second factor is omitted in the single-frequency example. The spectral projection $S$ tests the chosen signs of $\widehat Z$ and requires $|\widehat z|>\underline a_z/2$ on each signal, for certified lower amplitudes $\underline a_z$ from p.~8. This last test suppresses idle noise. It changes no ideal active arc. No classical record of the outcome is created.
+
+\subh{Sizing the two groups}
+Each measured component has spectrum in $\{-1/2,0,1/2\}$. Its square is one quarter of the selected pair projection. Both reference and pulse preserve the mass of that pair. The variance is therefore at most $v_z=(1+z)p_z/4$. For $0<\epsilon\le0.01$, put
+\[
+      d_z=\epsilon\underline a_z/2,\qquad
+      n_z=\left\lceil\frac{80(v_z+d_z/3)}{d_z^2}\right\rceil .
+\]
+Use upper variance and lower mean enclosures. Bernstein's inequality for independent, centered variables bounded by one gives
+\[
+ \Pr\{|\widehat c_z-\langle\widehat c_z\rangle|>d_z\}
+ \le 2\exp\!\left[-\frac{n_z d_z^2}{2(v_z+d_z/3)}\right]\le 2e^{-40},
+\]
+and similarly for $\widehat s_z$. For any fixed time, all four empirical components lie within these tolerances except on spectral mass at most $8e^{-40}$. Its square root is below $\eta=6\,10^{-9}$.
+
+\boxx{\tagline{Idle test}If either required signal is in its reference state, the guard rejects it on the good event. Thus $a(t)\le\eta$ at every free time. The comparison on p.~10 handles the coupled evolution.}
+
+\pg{14}{How accurately does the phase return?}{A FINITE PROBABILITY BOUND WITH NO TIMED SWITCH}
+On the good event on p.~13 each complex observation differs from its active mean by at most $\epsilon a_z$. Thus the guard passes and the relative product error is at most $2\epsilon+\epsilon^2$. The angular displacement is bounded by $\arcsin(2\epsilon+\epsilon^2)<3\epsilon$ by the tangent to the disk of possible values. The inequality follows from the cubic lower bound on sine.
+
+For a single contiguous arc, a wrong decision on that event requires the true angle to lie within $3\epsilon$ of one of the two endpoints. The total exceptional length is at most $12\epsilon$. Hence $a(t)\le\eta$ outside these bands and $a(t)\le1$ everywhere. Integrating p.~10 over one period, with $\mu=\omega=\Om$, gives
+\[
+       E_{\rm sharp}\le (4+2\pi)\eta+12\epsilon
+\]
+for the final joint vector error. The same bound applies at earlier observations outside the bands. If a required clock is absent, the vector error is at most $(4+2\pi)\eta$ throughout the period. No probability bound simultaneously covering a continuum of measurements is used.
+
+\boxx{\tagline{At $\epsilon=10^{-4}$}The joint vector error is below $0.001201$ at return. False or missed populations at the indicated reads are below $1.441\,10^{-6}$. For a balanced input the decoded sine is at least $1-E_{\rm sharp}^2$ since its target is the maximal eigenstate of a norm-one quadrature with eigenvalue one.}
+
+\subh{What this costs in unrestricted originals}
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Signal & Preparation & Sufficient records, rounded\\
+\midrule
+$3/2$ and $10/7$ & $s=140$ & $2.42\,10^{23}$\\
+$7/6$ and $10/9$ & All $6\le s\le3290$ & $5.49\,10^{24}$\\
+$21/20$ alone & All $6\le s\le3290$ & $3.25\,10^{28}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These counts include both sensor groups per signal. They exclude finding the ready flag and implementing the interaction. They are sufficient bounds for this measurement design. The comparison does not imply operational efficiency.
+
+\pg{15}{Can coherence survive during switching?}{A LIMIT OF THE SHARP TEST AND A SMOOTH REPLACEMENT}
+For a sharp switch and a lower bright input that starts strictly outside $S$, the conjugated state stays downstairs. In the physical frame its lower and upper sensor components lie in orthogonal sectors $I-S$ and $S$. After tracing out the sensors the flag is diagonal. Any continuous crossing from below to above probability $1/2$ passes through a maximally mixed flag. Its distance from every pure flag is then $1/2$. Excellent endpoints can coexist with poor intermediate coherence.
+
+\subh{Smooth the decision without changing the bare gap}
+Let $d$ be signed angular distance to the admission boundary, positive inside. Put $f_h=[1/2+d/(2h)]_0^1$ with clipping to $[0,1]$. Let $F$ be this function of $\arg\widehat Z$ times one continuous guard per signal. Each guard rises linearly from zero at $\underline a_z/4$ to one at $\underline a_z/2$. At zero amplitude define $F=0$. Replace $\Vi$ on p.~9 by
+\[
+    \Vi_F=e^{\ii\pi F B},\qquad B=\Pi\otimes(I-\X)/2 .
+\]
+The Hamiltonian remains $\Vi_F\kb\Vi_F^*+\mu Q$. No diagonal correction is added. In the comparison output of p.~10 replace the last flip by $e^{\ii\pi f_h(\omega t)B}$ and retain the same integral of the sharp ideal decision.
+
+\subh{A uniform bound}
+Outside bands of angular half-width $h+3\epsilon$, the transformed $Q$ agrees with its desired sharp value on the good event. The difference of two projections has norm at most one everywhere. At observation the smooth angle error costs at most $3\pi\epsilon/(2h)$ on that event. At entry the ideal decision is off. Provided $h+3\epsilon<\pi/4$ for quadrant II, the same proof gives throughout the matched period
+\[
+       E_{\rm smooth}\le(4+2\pi)\eta+4(h+3\epsilon)
+                                +\frac{3\pi\epsilon}{2h}.
+\]
+
+\boxx{\tagline{Uniform example}Taking $\epsilon=10^{-6}$ and $h=10^{-3}$ radians gives joint vector error below $0.008725$ at every time. The uniform-strength pair of p.~14 now uses about $5.49\,10^{28}$ records.}
+
 \end{document}
