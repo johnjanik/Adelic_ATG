@@ -1,0 +1,193 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Octonions, the magic square and the information in silence},
+pdfsubject={Marked triality, sufficient pivot algebras and the cost of identifying a partner},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}TRIALITY\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Triality and the information in silence\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{f06f1b6}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/f06f1b6338691b6a5c4e5fe5637fbbe268dd864a/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\bp}{\mathsf b}
+\newcommand{\ap}{\mathsf a}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\bal}[1]{\bhi{balance}{balancing study}, p.~#1}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\amp}{c_{\rm amp}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gates}{\mathcal G}
+\newcommand{\prior}[1]{\bhi{rejection}{transfer study}, p.~#1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tst}{t_*}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Eij}{\mathcal E}
+\newcommand{\Om}{\Omega}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\onep}{\mathbf 1}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\HHq}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Tri}{\operatorname{tri}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\alg}{\operatorname{alg}}
+\newcommand{\spn}{\mathfrak{so}}
+\newcommand{\Lh}{\mathcal L_h}
+\newcommand{\Nh}{\mathcal N_h}
+\newcommand{\BS}{\href{https://arxiv.org/abs/math/0203010}{Barton and Sudbery}}
+\newcommand{\Baez}{\href{https://arxiv.org/abs/math/0105155}{Baez}}
+\begin{document}
+\color{ink}
+
+
+
+
+\pg{01}{Octonions, the magic square and the information in silence}{TWO QUESTIONS ABOUT THE SAME DETECTOR}
+\boxx{\tagline{Main result}The smallest modular algebra containing a single marked position is sufficient for both preparations. Its six exchange outcomes on twenty words retain exactly their likelihood ratio. An actual silent interaction can preserve these same algebra inclusions and still erase the distinction.}
+
+\subh{What the five observed shifts determine}
+In the real eight-position model, five anticommuting shifts determine the missing plane. Once the initial position supplies a unit they give an octonion product and a distinguished chain
+\[
+                      \R\subset\C\subset\HHq\subset\OO .
+\]
+We construct all sixteen compact Tits brackets from this chain. The square needs an additional construction. It does not select an exceptional force or turn the observable algebra into the Albert algebra.
+
+\subh{Where triality works}
+Two copies of the three-pair amplitude evolution and its action on eight operators satisfy octonion triality exactly. Three identical calibrated amplitude clocks cannot do this. A second eight-dimensional space, extracted from the sufficient algebra itself, approaches an octonion derivation at leading order. The exact mismatch is positive at every nonzero coherence.
+
+\subh{What can force silence}
+With repeated, independent attempts using only level comparisons, a state-preserving expectation onto the newly identified pair forces scalar evolution on every preceding failure. We give sharp orders of accuracy for that test. An orientation-sensitive interaction evades the conclusion while preserving the accepted pair inclusions.
+
+\boxx[alert]{\warn{Reading path}Pages 2--10 construct and test the exceptional algebra. Pages 11--19 treat sufficiency and partner detection directly. Pages 20--23 connect the arithmetic clock to the octonion calculation. The proofs use finite marked sectors and distinguish exact statements from weak-pulse limits.}
+
+\pg{02}{What we inherit from the arithmetic pulse}{MARKED LEVELS AND THE SEARCH FOR A PARTNER}
+On an ordinary triple let $J_2=w_2\otimes w_2\otimes w_{1/4}$ be compressed dilation. Write $P=J_2^*J_2(I-J_2J_2^*)$, $V=J_2P$ and $Q=VV^*$. Identify the matched positions and label the two levels $0,1$. Work in $P+Q=I$. For $i\ne j$ opposite arrows give the exchange and its support
+\[
+ X_{ij}=V_iV_j^*+V_i^*V_j,\qquad D_{ij}=X_{ij}^2=Q_iP_j+P_iQ_j .
+\]
+The difference of the two return paths is $Q_i-Q_j$. Both orders have zero total reference frequency (\sil{3}).
+
+\subh{Two preparations}
+Condition $2r$ identical pulsed records on $r$ upper levels, $r=1,2,3$. A word $A$ lists the upper positions. If the one-record level density has diagonal $a,d$ and coherence $z$, put $x=|z|^2/(ad)$. Each exchange replaces $ad$ by $|z|^2$. The two states of interest on $n=\binom{2r}r$ words are
+\[
+  \rho_{AB}=\frac{x^{|A\setminus B|}}n,\qquad
+  \widetilde\rho=Z_h\rho Z_h,\qquad Z_h=2Q_h-I=\frac1r\sum_{j\ne h}(Q_h-Q_j).
+\]
+The pivot is $h$. We take $0<x<1$. The reference is tracial on this sector. The \gen{6} gives $x\sim 2.9410\,10^{-8}s^2$ numerically at weak pulse strength $s$ for the bare marks.
+
+\subh{The previous detector}
+For $r=3$ there are five candidate partners. A word has exactly three valid ones. The detector uses a real pointer and a generator $\sum_{j=1}^5 D_{hj}\otimes L_j$. In the resolved signed model of the \sil{9}, the allowed port laws force skew orthogonal, pairwise anticommuting $L_j$. Eight positions suffice and are minimal there. We start with those five maps. Choosing that apparatus already goes beyond applying the product pulse.
+
+\pg{03}{Five shifts recover the missing plane}{NO MULTIPLICATION TABLE AS INPUT}
+Let $H=\R^8$ and $U=\Span\{L_1,\ldots,L_5\}$. We use only the first five rows of the detector table. In binary labels $b=0,\ldots,7$ these act by
+\[
+        L_j e_b=(-1)^{m_j\cdot b}e_{b\oplus j},\qquad
+                       (m_1,\ldots,m_5)=(1,3,6,7,4).
+\]
+The dot product and addition are binary. Consider two spaces of real matrices
+\[
+ E=\{T:TL_j=-L_jT\ \forall j\},\qquad
+ C=\{T:TL_j=L_jT\ \forall j\}.
+\]
+Row reduction in 64 unknowns for each system gives
+\[
+ E=\Span(L_6,L_7),\qquad C=\Span(I,L_1L_2L_3L_4L_5).
+\]
+Here $L_6,L_7$ are the shifts with masks $5,2$. They are recovered as solutions, without assuming skewness. The span is independent of their basis. The finite calculation in \texttt{frame.py} checks the ranks and compares the output with the withheld rows.
+
+\subh{A unit turns the action into multiplication}
+Set $\mathcal P=\R I\oplus U\oplus E$. Give matrices the inner product $\Tr(S^TT)/8$. Direct multiplication on the eight basis elements gives
+\[
+             S^TT+T^TS=2\langle S,T\rangle I\qquad(S,T\in\mathcal P).
+\]
+For a chosen unit vector $u$ the evaluation $T\mapsto Tu$ is an isometry onto $H$. Write $M_u(v)$ for its inverse. Define
+\[
+               v*_u w=M_u(v)w .
+\]
+Then $u$ is a two-sided unit and $\|v*_u w\|=\|v\|\|w\|$. This proves the normed division property and fixes the product with these left multipliers. By the real Hurwitz theorem it is octonionic. The initial pointer reading supplies one possible $u$. Without this choice the space of multipliers is still defined.
+
+\pg{04}{A distinguished quaternion subalgebra}{THE FOUR INPUTS OF THE MAGIC SQUARE}
+Take $u=e_0$. The positive cyclic multiplication triples from p.~3 are
+\[
+             (123),\ (145),\ (167),\ (246),\ (275),\ (365),\ (374).
+\]
+Each line in the diagram is a triple, with the circle also counted as a line.
+
+\noindent\includegraphics[width=\linewidth]{fano.pdf}
+
+\subh{The construction does not need an ordered missing pair}
+For any unit $u$, the plane $Eu$ is perpendicular to $u$. Choose orthonormal $a,b$ in this plane. The product $c=a*_u b$ is a unit orthogonal to $u,a,b$. Reversing orientation changes its sign. In fact bilinearity, $a^2=b^2=-u$ and $ab=-ba$ make the line $\R c$ independent of the basis. Alternativity gives
+\[
+      \R u\ \subset\ \R u+\R c\ \subset\
+                \R u+\R c+Eu\ \subset\ H .
+\]
+These are copies of the real, complex, quaternion and octonion algebras. For $e_0$ we get $c=e_1$ from $e_6e_7$. For every position unit $e_b$ the selected line is $\R L_1e_b$, with its sign depending on the start.
+
+\boxx{\tagline{Consequence}The active five-dimensional space remembers which two directions were unused. It distinguishes one of the five active rays. A symmetric measurement of partners can therefore have a microscopic realization with fewer symmetries than its recorded outcome law.}
+
+\end{document}
