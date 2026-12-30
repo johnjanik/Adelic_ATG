@@ -448,4 +448,76 @@ Use the same $q,p$ for all three accepted pairs, testing even the last one. The 
 
 \boxx[alert]{\warn{Which agreement would be stronger?}For a word-preserving conditional channel $\Phi$ with common silence probability, write $\sigma=\Phi(\rho)$. Equality of $\Phi^*(\sigma^{\ii t}Q_h\sigma^{-\ii t})$ with $\rho^{\ii t}Q_h\rho^{-\ii t}$ for all small $t$ is equivalent to sufficiency for the two states (\sil{21}). Mere existence of the same state-preserving inclusions on either side falls short of this equation.}
 
+\pg{17}{A positive result using only comparisons}{ONE PAIR INCLUSION AT THE FIRST DETECTION}
+Consider independent identical attempts with the effects of p.~15. Assume that every interaction leaves the position word unchanged and uses the data only through equality comparisons. In a dilation this means all amplitudes agree on $A,A^c$. Keep the first successful partner and discard the waiting history, with no feedback on hidden phases.
+
+\boxx{\tagline{Theorem}Suppose that, conditional on each possible first partner, the full algebra of that pair admits a conditional expectation preserving the resulting pulsed state. Then the single-attempt silent operation is exactly $R\mapsto qR$. Only the first accepted pair is tested. No symmetry of the search order, modular frequency, or full matching law is assumed.}
+
+\subh{Proof from the complementary words}
+On branch $j$, label a word by the selected pair bit $a$ and a spectator word $B$ with $r-1$ upper levels. Put $N=\binom{2r-2}{r-1}$. The conditional density on these $2N$ words is
+\[
+    (\tau_j)_{aB,bC}=\frac{x^{[a\ne b]+|B\setminus C|}}{2N}
+                                        G_{aB,bC} .
+\]
+Here $G$ is a Gram matrix of unit vectors for the total recorded and unreported histories. The effect of eventual hit $j$ is $D_{hj}/r$. Complementary words have identical vectors by hypothesis.
+
+Write $X$ for the pair flip and $F$ for spectator complementation, with $F=I$ for no spectators. It follows that
+\[
+ \langle X\otimes F\rangle=x^r,\quad
+ |\langle X\otimes I\rangle|\le x,\quad
+ |\langle I\otimes F\rangle|\le x^{r-1}.
+\]
+The conditional expectation onto $M_2\otimes I$ maps $I\otimes B$ to a scalar by bimodularity, so the state factors. The first expectation then equals the product of the other two. This forces $|\langle X\otimes I\rangle|=x$. On the next page we use the repeated dynamics to convert this equality to scalar silence.
+
+\pg{18}{How the hit constrains every failure}{A STABILITY ESTIMATE FOR THE QUIET RECORD}
+For a pivot edge $A,B$ with partner $j$, let $c_{AB}$ be the overlap of the normalized silent vectors $v_A,v_B$, and $d_{AB}$ the normalized overlap on an immediate hit. The geometric sum over histories gives
+\[
+   G_{AB}=\frac{(1-q)d_{AB}}{1-qc_{AB}},\qquad
+   1-|G_{AB}|\ge\frac{q}{1+q}(1-\Re c_{AB}).
+\]
+Use $|d_{AB}|\le1$ and $|1-qc_{AB}|\ge1-q\Re c_{AB}$ for the inequality. Write $a_j=\langle X\otimes I\rangle_{\tau_j}/x$, the mean real part of $G_{AB}$ on the $N$ edges using partner $j$. Thus $|a_j|=1$ forces $c_{AB}=1$ on every such edge. Combining all partners gives identical silent vectors by connectivity. This proves the theorem, including preservation of phases and entanglement with external records.
+
+\subh{Approximate factorization}
+Define the trace norm error, without a factor $1/2$, by
+\[
+   \epsilon_j=\|\tau_j-\tau_{j,\rm pair}\otimes\tau_{j,\rm rest}\|_1 .
+\]
+Testing against $X\otimes F$ in p.~17 gives $\epsilon_j\ge x^r(1-|a_j|)$. Average uniformly over partners. All have the same number of edges. The mean relative exchange loss on silence satisfies
+\[
+ \boxed{ \delta=\langle1-\Re c_{AB}\rangle_{A\sim B}
+             \le \frac{1+q}{q}\frac{\overline\epsilon}{x^r}. }
+\]
+At $r=3$ the squared trace distance between any two pure quiet records is at most $65\delta$ by the resistance bound of the \sil{18}.
+
+\boxx[alert]{\warn{Sharp power for general hits}Record the whole comparison list on both failure and success. This distinguishes words up to complementation. Then $\tau_j=(I+x^r X\otimes F)/(2N)$, giving maximally mixed marginals for $r\ge2$ and $\epsilon_j=x^r$. Every pivot edge has zero quiet overlap. Thus a bound merely of order $x^r$ cannot exclude a persistent record.}
+
+\pg{19}{Better precision for undisturbed hits}{THE FOUR SPECTATORS GIVE AN EXTRA TEST}
+At $r=3$ assume each immediate hit has the positive projection update, so $d_{AB}=1$ on its support. Then every history overlap in that branch obeys
+\[
+         \Re G_{AB}\ge \frac{1-q}{1+q}.
+\]
+Indeed $\Re(1-z)^{-1}\ge 1/(1+q)$ for $|z|\le q$. This holds for any two compatible words, including spectator neighbors.
+
+\subh{Exploit complementation on four sites}
+On the six weight-two spectator words let $J'$ be adjacency for one exchange and $U=J'/4$. The operator $U$ has norm one. For fixed spectator $B$, its neighbors are mapped to themselves as a set under complementation. Since the history vectors agree on $(1,C)$ and $(0,C^c)$, summing those neighbors gives
+\[
+      \langle X\otimes U\rangle=x\langle I\otimes U\rangle,\qquad
+      \langle I\otimes U\rangle\ge x(1-q)/(1+q).
+\]
+Product-state error on this observable therefore implies
+\[
+       \epsilon_j\ge x^2\frac{1-q}{1+q}(1-a_j),\qquad
+       \boxed{\delta\le\frac{(1+q)^2}{q(1-q)}
+                           \frac{\overline\epsilon}{x^2}.}
+\]
+For fixed $0<q<1$, $o(x^2)$ accuracy now suffices. With four records the p.~18 bound already has this power.
+
+\subh{Sharpness at six records}
+Read the entire comparison list on failure alone. Put $t=1-q$. The eventual Gram entries equal one on identical and complementary words and $t$ elsewhere. Subtracting the two marginals' product gives
+\[
+  \tau_j-\tau_{j,\rm pair}\otimes\tau_{j,\rm rest}
+   =\frac{X}{12}\otimes\big[t(1-t)x^2J'+(1-t^2)x^3F\big].
+\]
+Since $\|J'\|_1=8$, the error is $\frac43t(1-t)x^2+O(x^3)$ despite maximal quiet loss. This proves sharpness in order. These are errors of the accepted product state, distinct from errors in the phase-flip entropy.
+
 \end{document}
