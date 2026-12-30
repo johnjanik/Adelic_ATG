@@ -1,5 +1,7 @@
 """Worst-case disturbance with a reference. Exact channel mixtures and direct tests."""
 from fractions import Fraction as F
+from collections import Counter
+from itertools import product
 import numpy as np
 import sympy as sp
 from encoder import labels,words,partners,write
@@ -33,6 +35,33 @@ def channels():
     return np.array(G,dtype=float)
 
 
+def phases():
+    # Each list either keeps the hit sign or reverses all three hit signs.
+    # Entanglement fidelity relative to the identity for the ignored outcome.
+    B=np.array([[int(j in S) for j in range(1,6)] for S in labels])
+    counts=Counter()
+    for signs in product((-1,1),repeat=10):
+        t=np.array(signs)@B
+        counts[F(1,4)+F(int(t@t),400)]+=1
+    assert counts[F(7,10)]==2 and counts[F(1,4)]==12
+    assert sorted(counts)[-2]==F(11,20)
+    rows=[[v,counts[v],1-v] for v in sorted(counts)]
+    write('phases','fidelity sign_assignments error_lower_bound',rows)
+    # Mark a plus if the complement of the hit list is an edge of the five-cycle.
+    def sign(S):
+        i,j=sorted(set(range(1,6))-set(S))
+        return 1 if j-i in (1,4) else -1
+    for signs in ([sign(partners(A)) for A in words],
+                  [1 if 0 in A else -1 for A in words]):
+        D=sp.Matrix([[signs[i]*int(j in partners(A)) for j in range(1,6)]
+                     for i,A in enumerate(words)])
+        assert sp.ones(1,20)*D==sp.zeros(1,5)
+        G=(sp.ones(20)+D*D.T)/4
+        assert sum(m*abs(e) for e,m in
+                   (G-sp.ones(20)).eigenvals().items())/40==F(3,4)
+    print('1024 list sign patterns checked. Both the cycle and pivot twists give error 3/4.')
+
+
 def tests(G):
     rng=np.random.default_rng(53)
     rows=[]
@@ -54,3 +83,4 @@ def tests(G):
 
 if __name__=='__main__':
     tests(channels())
+    phases()
