@@ -287,4 +287,88 @@ The matrix elements $\Tr(\eta\,\mathcal V^* A)$ and $\Tr(\eta\, A\mathcal V)$ ar
 \]
 The formula holds for each common sign. Thus at constant $v$ the unconditional signed slope is $m\,v\,\delta\lambda_2\int\sin(kr) f(r)^2\,\nu(\dd r)$, including the probability of both labels. The integral is strictly negative since $\nu'(-r)=e^r\nu'(r)$ for $0<r<d$.
 
+\pg{08}{A stationary energy supply cannot do the job}{A BOUND FOR ANY NUMBER OF PASSES}
+Let the known operations conserve the total reference generator $K_S+K_R+K_B$. The supply $B$ now has initial state $\sigma$, which need not be its equilibrium state $\omega$. The only unknown contacts act at the signal position. Each negative-sign contact is the positive one conjugated by $Z_S$. Fields are neutral for this comparison, and the records are discarded. Condition on the allowed addresses and take the sign fair and independent of the reduced inputs.
+
+Let $M$ be the total modular rotation for $\pi/k$. On $S$ this is $Z_S$ up to a scalar. On $R$ it acts trivially. Denote its action on supply states by $\sigma\mapsto\sigma'$. More generally any symmetry with these actions that fixes the known gates will do.
+
+\subh{Push the rotation through the circuit}
+Conjugating all positive contacts by $M$ gives the negative circuit, since the known interleavings commute with $M$. The final conjugation disappears upon disposal. Let $T$ be a signal tangent odd under $Z_S$ and $\Phi_+$ the positive output channel. Including any invariant ancillary inputs in the channel, the averaged output tangent is
+\[
+             \tfrac12\Phi_+\big(T\otimes(\sigma-\sigma')\big).
+\]
+Trace norm contraction bounds the ratio of output to input tangent norms by
+\[
+       \mathfrak a(\sigma)=\tfrac12\|\sigma-\sigma'\|_1 .               \tag{8}
+\]
+The same proof works for normal states using the predual norm and modular automorphisms. The known encoding $C$ commutes with $M$. For the projective product measurement this gives $|v|\le\mathfrak a(\sigma)$.
+
+\boxx{\tagline{Consequence}Every stationary supply gives zero for the original $X$ and $Y$ tangents, at any mean energy and for any number of stationary copies. A uniform guarantee over unknown common signs must pass the fair average.}
+
+For an invariant equilibrium state $\omega$, the triangle inequality and Pinsker give $\mathfrak a(\sigma)\le\sqrt{2D(\sigma\Vert\omega)}$. If the supply is itself produced by an inner rotation, its preparation costs at least $v^2/2$ in baseline modular energy.
+
+\pg{09}{Routing by an exchange of equal gaps}{WHAT THE ORIGINAL MARKS GENERATE}
+Take a second independent active $2$-edge $A$ instead of a tracial label. It has the same $K_A=k\ket0\bra0_A$ at every address. Use the ordinary label exchange $S_{SA}$. It fixes both addresses and commutes with $K_S+K_A$. The time-independent Hamiltonian
+\[
+       H_{\rm ex}=a(I-S_{SA}),\qquad
+       e^{-\ii t H_{\rm ex}}=e^{-\ii at}
+                   (\cos(at)I+\ii\sin(at)S_{SA})
+\]
+routes both labels through the same position at separation $\pi/(2a)$ for any $a>0$. Indeed the evolution then equals $S_{SA}$. The scalar $a$ sets an interaction rate, independent of the modular parameter.
+
+\subh{A route built from tensor products of the exchange}
+The off-diagonal part of the swap is $V_S V_A^*+V_S^*V_A$. This is the zero-frequency part of the product of the two restricted untimed marks $\lambda_2 X_S,\lambda_2 X_A$, divided by $\lambda_2^2$. Take the long modular time average to remove the same-direction terms. Adding the two equal-level projectors completes the swap. These diagonal terms fix relative phases. They belong to the algebra and are a design choice. Even the construction with $a=\lambda_2^2$ requires a decision to implement this Hamiltonian.
+
+\subh{Why this alone fails}
+A passive diagonal $A$ gives $\ip{X_S X_A}=0$ for any state on $S$. The earlier encoding $C$ would flip a biased second level conditionally. It no longer conserves the joint modular generator. If both independent edges are pulsed as in (2), their product has order $s^2$. More generally (8) applies separately to each single-edge tangent, since both are odd at the same half period.
+
+\boxx[alert]{\warn{A distinction for the full pulse}A transition of ratio $q$ transforms by $e^{\ii\pi\log q/k}$. In an invariant-supply circuit with the above sign average, any single input frequency other than $q=4^j$ is invisible. Indeed the averaged channel is invariant under $M$, which interchanges the two signs. Even harmonics deserve a separate test.}
+
+\pg{10}{A surviving signal at twice the gap}{AN EXACT RESONANCE OF THE FULL PULSE}
+Add a third independent active label $B$ of ratio four. To see it in (1), put $E_4=P_4-P_5$, $F_{16}=P_{16}-P_{25}$ and use
+\[
+       P^{(4)}=E_4\otimes E_4\otimes16F_{16},\qquad
+       V_B=J_4 P^{(4)} .
+\]
+The images are disjoint from the sources since $4E_4$ and $16F_{16}$ have real coordinates greater than $1/2$. The active mass is $p_4=5\rho(P^{(4)})>0$. Its normalized baseline is $\diag(1,4)/5$, with $K_B=2k\ket0\bra0_B$ up to a scalar. Its $X$ coefficient has orientation difference of derivatives
+\[
+                    \Delta x_B(r_B)=\tfrac{12}{5}\lambda_4\sin(2kr_B)
+\]
+by the same returning-arrow calculation as (2).
+
+\subh{Convert one coherence into two}
+Before the two passes rotate by $\exp[\theta(A-A^*)]$ where
+\[
+       A=V_S V_A V_B^*=\ket{110}\bra{001}.
+\]
+Here $V_A$ denotes the raising matrix on the second ratio-two edge. The product $2\cdot2/4=1$ implies exact conservation of both clocks. It also gives equal baseline weights for the two configurations. Use the matched swap on p.~9 between passes.
+
+The $00,11$ coherence of $S,A$ receives the off-diagonal entry of $B$ times $\sin\theta$ times the population difference $1/9-4/9$. This follows by following $001$ into $110$ and $110$ into $001$ with opposite rotation signs. Hence
+\[
+        \Delta\ip{X_S X_A}=-\tfrac13\sin\theta\,\Delta x_B(r_B).
+\]
+The ratio-two tangents contribute zero by (8). The joint field product measures this change times $f(r)^2/4$, since the routed controls commute. The two independent clocks have laws of the form on p.~3, with $d_B=\log(5/4)$ for $B$. Thus the average of $\sin(2kr_B)$ is strictly negative. Multiply by $\actv^2 p_4$ for the unconditional slope.
+
+\boxx{\tagline{Meaning}A conserving comparison can see the original full pulse through a different harmonic. This does not restore the erased ratio-two tangent.}
+
+\pg{11}{One coherent record supplies a sharp test}{THE TWO-LEVEL SUPPLY}
+Return to the encoded signal and tracial $R$. Give the apparatus one additional $2$-edge $B$ with $K_B=k\ket0\bra0_B$ and state $\sigma=(I+x_B X_B+y_B Y_B+z_B Z_B)/2$. Write $P_\pm^R=(I\pm X_R)/2$ and take
+\[
+        F=P_+^R+P_-^R Z_B,\qquad L=S_{SB} F .
+\]
+Both stages commute with $K_S+K_B$. The first controls a diagonal sign on $B$ using the neutral $R$. The second exchanges equal gaps, without moving either address. Consequently
+\[
+        L^* X_S L=X_R X_B,\qquad v=x_B.
+\]
+These two controls commute with the first $X_S$ measurement in its input frame. The parity readout of $R$ is attenuated by $x_B$. With a known azimuth one can first rotate $B$ about $Z_B$, attaining $|v|=\sqrt{x_B^2+y_B^2}$. This equals (8) for the qubit, so the bound is sharp. A supply in the positive $X_B$ eigenstate restores the full contact on that subspace after undoing $L$.
+
+\subh{What prepares the supply?}
+For a unitary rotation of $\gamma$ the Bloch radius stays $1/3$. On this orbit the least modular energy increase for visibility $|v|\le1/3$ is
+\[
+       W_B^{\min}(v)=\frac{k}{6}\left(1-\sqrt{1-9v^2}\right).             \tag{9}
+\]
+Indeed minimization takes $z_B=-\sqrt{1/9-v^2}$. A unitary commuting with $K_B$ cannot make this rotation from $\gamma$. Changing populations alone would leave $v=0$.
+
+\boxx[alert]{\warn{A fixed coherent bias would be extra input}The exact $X_B$ eigenstate is pure and cannot come from a unitary on the faithful two-level state alone. We next ask how far the independently calibrated arithmetic pulse itself can take us, without inserting such a state.}
+
 \end{document}
