@@ -400,4 +400,52 @@ More generally, any $\rho$-preserving expectation onto a subalgebra containing $
 
 \boxx{\tagline{Positive answer for a restriction}If silence consists of restricting the original preparation to a modularly invariant region containing the pivot, sufficiency follows automatically. The open implication is whether an actual silent interaction implements such a restriction.}
 
+\pg{14}{An interaction can change the experiment}{THE SAME INCLUSIONS AFTER A SILENT LEAK}
+For $0\le p\le1$ use an independent neutral bit and the word-preserving channel
+\[
+        \Phi_p(R)=\tfrac{1+p}2R+\tfrac{1-p}2 Z_h R Z_h .
+\]
+A dilation writes $\sqrt{(1+p)/2}\ket0\pm\sqrt{(1-p)/2}\ket1$ according to the pivot sign. At $p=0$ the records are orthogonal. This uses the original signed arrows. The \sil{15} realizes perfect recording on a visible return without changing the hit operators.
+
+\subh{What remains the same}
+The channel fixes every position, preserves the reference trace, and commutes with both group expectations on p.~13. Global complementation changes the sign of $Z_h$, which cancels in conjugation. The same squares commute under independent replication. Both output densities are still in $\Lh$ and the expectations still preserve them. These algebras are modularly invariant for both new states.
+
+Write $\omega_m=\log R_m$, $t_m=\tanh(\omega_m/2)$. In the two signs of $W$ with $|W|=m$ the normalized input probabilities are $(1\pm t_m)/2$ and are swapped by the flip. The channel replaces $t_m$ by $p t_m$. For every $p>0$ all likelihoods are still distinct, so the two minimal algebras themselves are unchanged. Yet each block's relative entropy falls from $2t_m\atanh t_m$ to $2pt_m\atanh(pt_m)$ for $p<1$. The block weights are unchanged.
+
+\boxx[alert]{\warn{An even more local example}Independent random signs on each record multiplying its off-diagonal entries by $c\in(0,1)$ replace $x$ on the balanced sector by $c^2x$, and likewise for its flip. This single product channel commutes with the expectations for every pivot. The prepared rates change. The channels intertwine the algebra projections, without intertwining the actual modular clocks.}
+
+\pg{15}{What a partner reading must lose}{A SHARP ONE-ATTEMPT ENTROPY BOUND}
+Let the effects of one attempt be $qI$ for silence and $(1-q)D_{hj}/r$ for each hit, $0<q<1$. Both preparations have the same outcome weights, $q$ and $(1-q)/(2r-1)$. Use the relative entropy in nats $D_{\rm in}=D(\rho\|\widetilde\rho)$. For a classical outcome flag and arbitrary remaining quantum outputs,
+\[
+ \boxed{D_{\rm flag}\le qD_{\rm in}+(1-q)\,2x\atanh x.}
+\]
+Indeed the Kraus operators for hit $j$ vanish off $D_{hj}$. Dividing out the common effect coefficient gives a channel on that support. Its normalized input there is the unequal pair $(I+xX)/2$ times the balanced spectator density. Only the pair is flipped. Its cost is $D_{\rm hit}=2x\atanh x$. Data processing on each branch and direct summation give the bound. Scalar silence and the positive square roots of the hit effects attain it.
+
+\noindent\includegraphics[width=\linewidth]{tradeoff.pdf}
+
+For $r\ge2$ the input cost strictly exceeds $D_{\rm hit}$ since $t_1=x$ and some $t_m>x$ on p.~14. Also $D_{\rm in}=2rx^2+O(x^3)$ by the pivot-edge expansion of the \sil{24}. Hence $D_{\rm hit}/D_{\rm in}\to1/r$. The plot uses limiting endpoint values.
+
+\boxx{\tagline{A possible criterion}Attaining the sharp bound forces sufficiency on silence and on each compressed hit family because every deficit is nonnegative. Requiring global losslessness would exclude an informative partner flag here. Maximizing retained entropy has yet to be derived as an arithmetic requirement.}
+
+\pg{16}{Even the reported pair can look local}{A COUNTEREXAMPLE WITH A WORKING PARTNER SEARCH}
+Repeat independent identical attempts with fresh records until a hit. On silence use $q\Phi_p$ of p.~14. Use hit operators $\sqrt{(1-q)/r}\,D_{hj}$. The eventual map for partner $j$ is
+\[
+          R\longmapsto\frac{1-q}{r}\sum_{k\ge0}q^k
+                             D_{hj}\Phi_p^k(R)D_{hj}.
+\]
+It gives each compatible partner probability $1/r$ on every word. Tracing out the waiting record, entries between opposite pivot levels are multiplied relative to the ideal branch by
+\[
+                         c=\frac{1-q}{1-qp}.
+\]
+On the hit block the two normalized densities are therefore
+\[
+         \frac{I\pm cxX}{2}\ \otimes\ \rho_{\rm rest}.
+\]
+The spectator state is the original balanced preparation with two fewer sites. A single expectation onto the full pair factor, obtained by evaluating the spectator at $\rho_{\rm rest}$, preserves both densities.
+
+\subh{A check against triality}
+Use the same $q,p$ for all three accepted pairs, testing even the last one. The resulting three conditional factors have common rate $\atanh(cx)$. All three local expectations exist. The triality identity on p.~9 continues to hold, with that reduced rate. At $p=0,q=1/4$ this recovers the factor $3/4$ in weak-pulse rate even though the input pivot distinction is completely lost in a silent attempt.
+
+\boxx[alert]{\warn{Which agreement would be stronger?}For a word-preserving conditional channel $\Phi$ with common silence probability, write $\sigma=\Phi(\rho)$. Equality of $\Phi^*(\sigma^{\ii t}Q_h\sigma^{-\ii t})$ with $\rho^{\ii t}Q_h\rho^{-\ii t}$ for all small $t$ is equivalent to sufficiency for the two states (\sil{21}). Mere existence of the same state-preserving inclusions on either side falls short of this equation.}
+
 \end{document}
