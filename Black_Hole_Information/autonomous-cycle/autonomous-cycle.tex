@@ -322,4 +322,128 @@ Changing just the frequency $4\Om$ to $12\Om$ on the same Fourier vector changes
 
 The comparison experiment specifies which sign would pass the test. Knowledge of the clock spectrum, reversibility and output position probabilities alone cannot establish that the interaction passes it.
 
+\pg{10}{Why a perfect waiting interval fails}{A FIXED PHYSICAL TEST IN FINITE ARITHMETIC ORBITS}
+Suppose a single time-independent unitary group starts with a bright input on the lower flag. Require a nonempty open interval of loaded evolution with the bright flag certainly upper. Require also that the flag return lower. Use the same physical upper-level projection at all times. No assumption about the duration of either control operation is needed.
+
+\boxx{\tagline{Proposition}These requirements are incompatible for any fixed finite-dimensional generator, and for a finite product of the original joint-arrow systems with a generator acting within their orbits. Even an exact interval of perfect occupation alone precludes a different initial occupation.}
+
+\subh{Proof on each orbit}
+For the wrong-level projection $E=I-Q$ the function
+\[
+      f(t)=\Tr(\eta\,e^{-\ii tK}E e^{\ii tK})
+          =\sum_{a,b} c_{ab}e^{\ii t(k_b-k_a)}
+\]
+is nonnegative for a state $\eta$ and a finite sum of exponentials for finite $K$. A zero interval implies $f\equiv0$ by analyticity. This contradicts the initial value one.
+
+For almost every arithmetic address the divisibility tests $a^2\mid y_3$, $b\mid y_1,y_2$ restrict the reduced arrow $a/b$ to finitely many choices. Indeed the probabilities of another prime square or common prime are summable and individual valuations are finite almost surely. Finite products still have finite orbits. In the orbit representation of the \localref{18} the probability is an integral of nonnegative finite-block probabilities. Vanishing at each of countably many dense times in the interval forces simultaneous vanishing there almost everywhere. Continuity and the same finite proof finish the argument.
+
+\boxx[alert]{\warn{Scope}The observable is fixed in the physical algebra. A clock-conditioned statement about the flag, an approximate plateau or a finite set of observations makes a different demand. The result does not forbid an exact unitary at one prescribed endpoint.}
+
+\pg{11}{An obstruction from modular theory itself}{A FAITHFUL STATE AND A DOMINATED PREPARATION}
+Let $\omega$ be a faithful normal state on a von Neumann algebra $M$. Let the normal input $\eta$ satisfy $\eta\le C\omega$ for some finite $C$. For any bounded $E\in M$, a constant value of
+\[
+                    f(t)=\eta(\sigma_t^\omega(E))
+\]
+on a real open interval implies that same value for all real $t$. The claim applies equally with $-t$. It includes all inputs on a finite block with faithful driving state.
+
+\subh{Proof}
+Use the cyclic separating vector $\Omega_0$ of $\omega$ and modular operator $\Delta_\omega$. The form $(X\Omega_0,Y\Omega_0)\mapsto\eta(X^*Y)$ is positive and bounded by $C$ on unit vectors by Cauchy--Schwarz and domination. Its representing positive operator $B'$ commutes with $M$, by moving left multiplication from one slot to the other. Hence
+\[
+ f(t)=\langle B'\Omega_0,\Delta_\omega^{\ii t}E\Omega_0\rangle .
+\]
+The Tomita operators of $M$ and $M'$ imply
+\[
+ E\Omega_0\in\operatorname{Dom}\Delta_\omega^{1/2},\qquad
+ B'\Omega_0\in\operatorname{Dom}\Delta_\omega^{-1/2}.
+\]
+In the spectral integral for $\log\Delta_\omega$, $B'\Omega_0$ controls the negative tail and $E\Omega_0$ controls the positive tail. Cauchy--Schwarz gives exponential integrability to order $1/2$. The coefficient is holomorphic on $|\operatorname{Im}t|<1/2$. Subtract the constant and apply the identity theorem.
+
+\boxx{\tagline{Consequence}Moving to an infinite algebra while keeping a uniformly dominated preparation cannot produce a literal free plateau with loading and unloading. For a single state any finite domination constant suffices. Normality alone does not supply that bound.}
+
+This proof uses the standard-form identities $S=J\Delta_\omega^{1/2}$ and $S'=J\Delta_\omega^{-1/2}$. It makes no assumption of a pure point spectrum or a particular factor type.
+
+\pg{12}{Can every auxiliary return at readout?}{A RATIONAL SPECTRUM RESTRICTS SYNCHRONIZATION}
+Consider one finite block with generator $K$ whose differences of eigenvalues are logarithms of positive rational numbers. Suppose $w$ equal ticks of length $\delta$ realize the free quarter-turn, $w\delta=\pi/(2\Om)$. Require the following for some $L>w$.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item At tick $L$ the initial logical and auxiliary sector returns onto itself by $U_{\pi/2}\otimes V$ for an auxiliary unitary $V$.
+\item For $w+1$ consecutive readings, including both ends of the wait, bright and dark inputs with the same allowed auxiliary have opposite definite physical flag levels.
+\end{itemize}
+
+\boxx{\tagline{Theorem}These conditions are incompatible if the initial flag is part of the common auxiliary. The result permits arbitrary intermediate entanglement and imposes no orthogonal clock requirement.}
+
+\subh{Proof by the valuation at seven}
+Choose an eigenvector of $V$ and use it with a bright and a dark unit vector. The two product inputs are eigenvectors of $e^{\ii L\delta K}$ whose eigenphase ratio is $\ii$. For any energy in the spectral support of the first and any energy in that of the second, their ratio of density weights $r$ satisfies
+\[
+        e^{\ii L\delta\log r}=\ii
+        \quad\Longrightarrow\quad r^L=q^{w(1+4k)},\quad k\in\mathbb Z .
+\]
+Since $v_7(q)=1$ and $r$ is rational, $r=q^a$ for an integer $a$ and $La\equiv w\bmod 4w$. Thus $d=\gcd(L,4w)$ divides $w$.
+
+Within either eigenvector the same argument gives $La\equiv0\bmod 4w$. All its frequencies therefore agree in phase after $d$ ticks. Each input returns to its own ray at every multiple of $d$. One of the proposed loaded readings is such a multiple because $d\le w$. There the physical flags must coincide, a contradiction.
+
+{\small\color{grey}For a single prepared auxiliary returned exactly up to phase, take its span as the auxiliary sector. A different final clock position, as on p.~8, evades the first condition.}
+
+\pg{13}{Where could eight frequencies come from?}{A SECOND ARITHMETIC TEST ON THE ORIGINAL CUT}
+Suppose the vectors at ticks zero through seven are orthogonal, the eighth step after entry returns it up to phase, and the step size is $\Delta=\pi/(4\Om)$. All supported step eigenvalues are eighth roots of the same phase. Their masses must be equal, since the other seven Fourier coefficients vanish by orthogonality. Each of the eight roots occurs.
+
+On a rational-ratio block, any two supported eigenvalues $k,k'$ of $K$ obey $e^{8\ii\Delta(k-k')}=1$. Thus
+\[
+              e^{k-k'}=q^a,\qquad a\in\mathbb Z .
+\]
+All eight residue classes of $a$ modulo eight must occur relative to one energy. Their valuations at seven span at least seven units.
+
+\subh{The original supply can fail this test}
+The twelve matched doubling records can all satisfy the invariant seven-adic condition on p.~4 with positive probability. For example, take $u_1,u_2\in(0.4,0.45)$ and $u_3\in(0.81,0.9)$ with $y_1,y_2$ even, $48\mid y_3$ and none divisible by seven. Doubling works because $y_3/4$ is divisible by $L_4=12$. The inverse is excluded by $4u_3>1$. The seven-adic test is unchanged by doubling.
+
+On that entire product of orbits the twelve records contribute zero span. An isolated $q$ flag adds just one unit. Conjugating the reference density by pulses or any orbit-preserving unitary leaves these eigenvalues unchanged. This rules out the eight orthogonal readings with recurrence on this part of the original supply.
+
+\boxx{\tagline{What arithmetic does allow}Three additional selected pairs of ratios $q,q^2,q^4$ would give relative weights $q^0,\ldots,q^7$ by binary addition of exponents. For each ratio $r=a/b>1$, choose $u_1,u_2$ small enough to move, $u_3>r^{-2}$ to exclude the inverse, and sufficient finite divisibility. This gives positive measure for each first pair. The spectral list alone supplies neither its Fourier basis nor its initialized reading.}
+
+\pg{14}{How far from equilibrium is a start?}{A SHARP RELATIVE ENTROPY BOUND FOR READABLE CLOCKS}
+Let $\omega=e^K/Z$ on a finite block and $T=e^{\ii\delta K}$. Suppose a starting subspace has $N$ mutually orthogonal translates by $I,T,\ldots,T^{N-1}$ and $T^N$ acts there by one scalar phase. For every state $\eta$ supported on that subspace,
+\[
+ \boxed{\quad\rel{\eta}{\omega}\ \ge\ \log N+\log c_N,\qquad
+ c_N=\frac{\sinh(N\gamma/2)}{N\sinh(\gamma/2)},\quad
+ \gamma=\frac{2\pi}{N\delta}.\quad}
+\]
+The second term measures the extra cost imposed by the energy spacings. The dimension of an unobserved degeneracy is unrestricted.
+
+\subh{Proof}
+Diagonalize $\eta=\sum_a p_a\proj{v_a}$. Let $P_j$ be the projections of $T$ at the $N$ roots of the return phase. Fourier inversion of $\langle v_a,T^\ell v_b\rangle$ for $0\le\ell<N$ gives $\langle v_a,P_j v_b\rangle=\delta_{ab}/N$. Thus the $u_{ja}=\sqrt N P_jv_a$ are orthonormal over both indices.
+
+For fixed $a$, sample an energy from each $u_{ja}$ independently. Sort the resulting $N$ numbers into $k_1<\cdots<k_N$. Distinct step phases ensure adjacent gaps at least $\gamma$. After subtracting the mean, this list majorizes the centered equally spaced list of gap $\gamma$. Indeed the difference of the two lists is nondecreasing with sum zero. Convexity gives
+\[
+                 \sum_j e^{k_j}\ge N c_N \exp\left(N^{-1}\sum_j k_j\right).
+\]
+Average, apply Jensen's inequality and sum over $a$. Orthonormality and $[P_j,K]=0$ imply
+\[
+ Z\ge\sum_{j,a}\langle u_{ja},e^K u_{ja}\rangle
+     \ge Nc_N\sum_a\exp\langle v_a,Kv_a\rangle .
+\]
+Insert this into $\rel{\eta}{\omega}=\sum_a p_a(\log p_a-\langle v_a,Kv_a\rangle)+\log Z$ and use the scalar Gibbs inequality. The proof covers mixed starts as well as pure ones.
+
+\pg{15}{A modular state cannot start itself}{SATURATION AND THE ROLE OF A PREPARED INPUT}
+For equally spaced energies with a Fourier clock and a maximally mixed internal system the estimate on p.~14 is sharp. At reading zero each internal basis vector has equal weight on every frequency. All inequalities in the proof are equalities, also after conjugation by the prefix operator $B$ of p.~8.
+
+For the eight-reading controller $\gamma=\Om$. The entropy costs in nats are
+\[
+\begin{aligned}
+ \log c_8 &\simeq 0.0062407224,\\
+ \log 8+\log c_8 &\simeq 2.0856822641,\\
+ \log 16+\log c_8 &\simeq 2.7788294447 .
+\end{aligned}
+\]
+The last line fixes $m=0$ and mixes uniformly on the other internal directions of this particular controller. The extra $\log 2$ comes from halving that degeneracy. It is not a universal penalty for all realizations. The equilibrium probability of the joint entry test $j=0,m=0$ in this block is $1/16$. This is a different ensemble from the product reference supply on p.~5.
+
+\subh{Where a first reading could come from}
+The state generating modular flow is invariant. More generally, for a channel or a single success operation $\Phi$ intertwining the input and output dynamics, any invariant input $\nu$ satisfies
+\[
+             \alpha^{\rm out}_{t,*}\Phi(\nu)
+                =\Phi(\alpha^{\rm in}_{t,*}\nu)=\Phi(\nu).
+\]
+A nonzero branch remains invariant after normalization. The statement for a success operation requires covariance of that branch itself. An outcome that moves under time translation can evade this argument.
+
+\boxx[alert]{\warn{Circular preparation}The static label $R$ can route existing pairs. It cannot by itself launch an ordered sequence from the stationary state. Conditioning on a clock position that moves under the flow breaks the hypothesis above. That conditioning, or a supplied incoming excitation, must be accounted for separately.}
+
 \end{document}
