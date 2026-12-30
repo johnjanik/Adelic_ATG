@@ -181,7 +181,7 @@ The probability is $8/20$ on $\Om$, or $(2ad)^3$ on the six unconditioned triple
 \boxx[alert]{\warn{Two distinct assertions}The projection is canonical given the three site inclusions. The trace expectation that forms this restricted state need not preserve the entire pulsed state. Demanding such preservation changes the answer.}
 
 \pg{05}{Can disjointness be deduced without naming sites?}{A TEST USING THE PULSED STATE BEFORE ITS LOGARITHM}
-On $\Om$ take any unital matrix algebra $\K$ containing all positions. Call a pair $e$ active if $\K$ contains its full neutral algebra $\A_e$ acting with identity on spectators, restricted to $\Om$. Say this region admits the pulsed state if a conditional expectation $E_e:\K\to\A_e$ preserves $\omega(Y)=\Tr(\rho Y)$. We can test the requirement directly.
+On $\Om$ take any unital matrix algebra $\K$ containing all positions. Call a pair $e$ active if $\K$ contains its full neutral algebra $\A_e$ acting with identity on spectators, restricted to $\Om$. Say this region admits the pulsed state if a conditional expectation $E_e:\K\to\A_e$ preserves $\omega(Y)=\Tr(\rho Y)$. This is the finite state-preserving inclusion test. The reference trace always admits the trace projection.
 
 \subh{The central count has to commute}
 For $B\in\K$, bimodularity of the expectation gives
@@ -234,7 +234,7 @@ Reference invariance alone permits the full neutral algebra. Even imposing invar
 commutes with the swaps and with total occupation, and is a sum of two-record terms. It changes $N_e$. This is weaker than applying the strict product-map criterion to an acceptance filter on p.~3.
 
 \subh{If the larger regions are the ones tested}
-Group the sites into one pair and a four-record cell, with the pair chosen across the two endpoint triples. Conserve only the count in each cell. This gives a genuine pair of commuting regional algebras, with reference and pulsed expectations onto each cell by the same conditional product argument as on p.~6. It has a twelve-word endpoint block. Replicating these whole cells gives compatible products on overlaps, as in the \ov{6}. Its internal two-record regions fail the stronger test. The original data must specify which regions are being compared.
+Group the sites into one pair and a four-record cell, with the pair chosen across the two endpoint triples. Conserve only the count in each cell. This gives a genuine pair of commuting regional algebras, with reference and pulsed expectations onto each cell by the same conditional product argument as on p.~6. It has a twelve-word endpoint block. Replicating these whole cells gives compatible products on overlaps, as in the \ov{6}. The four-record cell's internal two-record regions fail the stronger test. The original data must specify which regions are being compared.
 
 \subh{A check using relative modular actions}
 For two intersecting edges $ij,jk$, form each restricted motion first and compare on $Q_j$. On unequal levels the reference is scalar and the relative action is conjugation by $e^{\ii t X}$, $t=\beta u$. The two images of $Q_j$ have operator norm difference
@@ -439,7 +439,7 @@ On $\Om$ the list of all $D_{ij}$ determines the word up to complementation. Ind
 \]
 A device coupling a pointer to the word only by these comparisons has identical pointer operations on $A$ and $A^c$. This remains true with intermediate pointer operations, readouts and feedback. Every induced diagonal Kraus coefficient is identical on the two words. Trace preservation then gives the multiplier one on $\ket A\bra{A^c}$ after forgetting the result.
 
-\boxx{\tagline{Conditional theorem}For a permutation-covariant measurement using only these comparisons, returning a valid matching on every word, require each reported pair factor to admit a conditional expectation preserving its branch state. Then $g_3=1$ by the control algebra, $g_i=c^i$ by the inclusions, and $c=1$. Hence the update is uniquely $\Gamma$. This uses neither a transfer law nor a spectral assumption.}
+\boxx{\tagline{Conditional theorem}For a permutation-covariant measurement keeping every word and using only these comparisons, returning a valid matching on every word, require each reported pair factor to admit a conditional expectation preserving its branch state. Then $g_3=1$ by the control algebra, $g_i=c^i$ by the inclusions, and $c=1$. Hence the update is uniquely $\Gamma$. This uses neither a transfer law nor a spectral assumption.}
 
 \subh{Why this does not settle the unrestricted problem}
 The marked positions include $Q_i$ themselves. They can distinguish a word from its complement. Even the full unordered count on a pair separates $00$ from $11$. A device can couple to level orientation or apply independent random signs after a successful match. Such signs change $c$ without violating the output factor inclusions. The restriction to equality tests has physical content.
@@ -519,5 +519,86 @@ Both vanish at zero. For $F_b^\pm=13(1+x^2)\pm bx$ differentiation gives
  \end{aligned}
 \]
 All factors in the denominators are positive for $0<x<1$. The respective leading terms in $\gamma$ are $4x^3/9$ and $972x^3/2197$. The direct global entry before measuring anything also has positive derivative and starts at $4x^3$ by the \gen{12}.
+
+\pg{21}{How much shared arithmetic input does it take?}{AN EXACT AMPLITUDE PRICE FOR THE COHERENT RECORD}
+Use the dyadic amplitude comparison of the \prior{5}. Treat each of the six binary records as a site and the output matching register as a seventh. Group each record's input and output indices together. Use rational tensors up to one overall scalar, and unit site prices. Put
+\[
+        f_A=\sum_{\pi:A\in P_\pi}\ket{\pi},
+        \qquad T=\sum_{A\in\Om}\proj A\otimes f_A .
+\]
+Here $A\in P_\pi$ means the word lies in the range. Each $f_A$ has squared length six. Thus $T/\sqrt6$ is the isometry of p.~13, extended by zero on the other words. The displayed integer product expansion gives twenty shared labels.
+
+\subh{A cut that attains the bound}
+Flatten the first five sites against the last record and the flag. There are twenty relevant five-bit rows, each with a unique completing bit. For each choice of the bit there are ten compatible words, one per complementary pair. The ten incidence vectors have Gram matrix $4I+2J$, where $J$ is all ones. Indeed each has six matches and each distinct pair shares two. Thus they are independent. The two completing bits lie in independent column spaces, giving rank twenty.
+
+For a total isometry include an orthogonal rejection vector $r$ of squared length six, for instance the sum of six extra basis labels. The integer representative becomes
+\[
+         T_{\rm all}=I\otimes r+\sum_{A\in\Om}\proj A\otimes(f_A-r).
+\]
+The previous twenty rows stay independent after projection to the matching labels. One additional row from an uncompletable string has only a rejection component. Thus the rank and product length are both 21.
+
+\boxx{\tagline{Exact rates}The two costs are $\log_2 20$ and $\log_2 21$ shared amplitude bits per use. The lower bounds use flattening-rank monotonicity in \Fnd{comparison}{8}, p.~2, with the five-versus-two grouping. Ranks multiply under powers. The fixed integer decompositions have at most linear logarithmic height. These are prices of specified tensors. They do not price elapsed time, detector construction or the probability of obtaining the input.}
+
+\pg{22}{Can distinct arithmetic frequencies select pairs?}{A SECOND CONSTRUCTION FROM THE SAME PULSE}
+Choose three rational marks $q_1,q_2,q_3>1$ and use two copies of each, with the joint dilations $J_q$ of the \tim{5}. The full reference modular frequency of the level shift on a record of type $a$ is $\log q_a$. Thus common modular time has generator on the labels, up to a scalar,
+\[
+                     \sum_{a=1}^3 (\log q_a) N_a ,
+\]
+where $N_a$ counts the two upper levels of that type. If the $q_a$ are multiplicatively independent, two words have equal energy exactly when all three counts agree. This follows by exponentiating the equality of energies. Even the absence of nonzero relations with exponents from $-2$ to $2$ suffices.
+
+\subh{A single reference flow now suffices}
+The fixed algebra has 27 count blocks. Eight have dimension one, twelve dimension two, six dimension four and just one dimension eight. That unique largest block has one excitation of each type. The reference rotations identify the partners through their frequencies, even if the records are shuffled. The stationary projection leaves this entire block intact and removes its links to all other counts before the prepared logarithm is taken.
+
+Examples are $(2,3,5)$ and $(2,3/2,5/4)$. Unique factorization applied first to 5, then 3 and then 2 proves independence for both triples. In contrast, $(2,3,6)$ has $2\cdot3=6$ and the target count $(1,1,1)$ collides with $(0,0,2)$ and $(2,2,0)$.
+
+\boxx[alert]{\warn{What changed}These are choices of observed marks inside the existing pulse. The original six identical ratio-two records have only one frequency. Neither the use of three distinct types nor their multiplicity two follows from the reference state alone. Moreover the three resulting exchange rates generally differ.}
+
+\pg{23}{How different are the three rates?}{EXCHANGE RATES ON THE ORIGINAL WINDOW}
+For each $q$, take its full first edge $P_q=J_q^*J_q(I-J_qJ_q^*)$, of reference mass $p_q$. Here use the position phase in the pulse to form the marked shift
+\[
+          A_q=-\ii e^{\ii\varepsilon\ell\log q}J_qP_q,
+          \qquad \ell=\log(x_1/x_2).
+\]
+This explicit phase choice differs from the bare shift on p.~2. It leaves the positions and frequencies unchanged. The derivative in the \tim{5} gives
+\[
+ z_q(s)=\rho_s(A_q)=s\lambda_q(q-1)p_q+O(s^2),\quad
+ \lambda_q=\tau(w_q^*w_q)^2\tau(w_{q^2}^*w_{q^2}).
+\]
+Here $w_q$ is compressed dilation and $\tau$ the single-arm normalized trace. Since the reference diagonal is $(p_q,q p_q)$,
+\[
+        \lim_{s\to0}\frac{\beta_q(s)}{s^2}
+                  =\lambda_q^2(q-1)^2/q .
+\]
+Directed Haar intervals in \texttt{marks.csv} separate all three rates within either family. The following values are rounded.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$q$ & Lower level mass $p_q$ & Leading rate\\
+\midrule
+$2$   & $3.088\,10^{-4}$ & $3.096\,10^{-8}$\\
+$3$   & $2.354\,10^{-8}$ & $2.711\,10^{-16}$\\
+$5$   & $1.685\,10^{-18}$ & $1.492\,10^{-36}$\\
+$3/2$ & $6.260\,10^{-3}$ & $5.252\,10^{-6}$\\
+$5/4$ & $1.333\,10^{-3}$ & $7.686\,10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxx{\tagline{Surviving signal}The transition probability is $\prod_a\sin^2(\beta_{q_a}u)$. It still has sixth-order onset and orthogonal first directions. Perfect transfer at one time needs each rate times that time to be an odd multiple of $\pi/2$. Unequal rates rule out the single $\sin^6$ law here. The first positive zero and the coefficient at the origin would otherwise force all rates to equal the largest.}
+
+\pg{24}{What has become intrinsic?}{LOGICAL DEPENDENCIES AND A NEXT TEST}
+
+\subh{Given three named sites and two replicas}
+The two-copy locality identities single out the one-per-pair filter among neutral filters accepting the endpoints. Marked replica centers and positions generate its natural algebra. The unique largest block is already central before the prepared logarithm. The input is the site structure of the tensor and the demand that the filter itself obey strict locality.
+
+\subh{Given six identical ordinary records}
+Requiring pulsed-state expectations onto every active two-record exchange forces the active edges to be disjoint. Full participation yields a perfect matching. An unordered set of six records still supplies no invariant choice between the six matchings through prescribed endpoints. The original global state even forbids a proper modularly invariant algebra containing all positions on the twenty-word sector.
+
+\subh{Given a symmetric measurement task}
+There is a single covariant update using only equality tests that always reports a valid matching and admits all three output pair inclusions. Its existence and uniqueness require no specified path, spectral fit or chosen matching. The measurement protects every complementary qubit. It loses some of the remaining stationary information. Requiring lossless comparison on the entire global family would exclude this procedure.
+
+\boxx{\tagline{Next test}Can a local arithmetic detector built from the available opposite arrows and its own prepared pointer couple only to equality of two positions, while keeping the no-detection evolution scalar on every remaining count sector? The sharp-retry example agrees with every position probability and fails the coherence test. A microscopic derivation must distinguish these two mechanisms.}
+
+{\small\textbf{Scope and checks.} The model is finite on the marked levels. The conclusions do not assert a physical time calibration, a spatially local field theory or a black-hole entropy law. The prior sources are pinned to Adelic ATG revision \texttt{51d88b9}. The accompanying guide lists the exact graph, filter, instrument and tensor-rank enumerations, directed bounds, numerical modular checks and figure scripts.}
 
 \end{document}
