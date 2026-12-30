@@ -501,4 +501,69 @@ where $S$ is von Neumann entropy. The unique minimizing distribution is $g$. For
 
 \boxx[alert]{\warn{What remains undetermined}Entropy minimization here assumes the controller and the faithful recovery of the initial state. Replace $F$ by $F^*$ throughout the edges. All three tests on p.~16 are unchanged, as are the spectrum and the costs. The logical quarter-turn reverses. Energy agreement alone cannot enforce the directed free wait.}
 
+\pg{18}{Leave the free flag generator on}{A LOCAL CONTROLLER WITH NO PROGRAMMED PHASE GATE}
+Supply a memory bit in zero and a chain of $N+1$ two-level records with one excitation initially at site zero. Keep the original one-upper pointer list and an accepted flag. For even $N\ge16$ write $\theta=\Om t$ and $p(\theta)=\sin^2(\theta/2)$. Divide sites $j=0,\ldots,N$ into five consecutive zones by the four cuts $j/N=p(\beta)$ at
+\[
+             \beta=\pi/8,\ \pi/4,\ 3\pi/4,\ 7\pi/8 .
+\]
+As $j$ increases, attach gates $S,W,W,S$ respectively to the links crossing these boundaries. Set every other link label $E_j=I$. The fixed generator is
+\[
+ \frac{K_N}{\Om}= I\otimes Q+
+   \sum_{j=1}^N\frac{\sqrt{j(N+1-j)}}2
+       \left(\ketbra j{j-1}\otimes E_j+\ketbra{j-1}j\otimes E_j^*\right).
+\]
+The physical gap acts at all times. There is no inserted $F$ or directed phase on $\Pi$. The locations of the two flips set the nominal residence time upstairs for bright amplitude.
+
+\subh{What locality means here}
+A hop uses two neighboring records. The swap also uses the flag and memory. For $W=I+\Pi\otimes(X-I)$ use the exchange identity of the \localref{10}. With data occupations $a_j$, pointer exchanges $Y_{jk}=V_{2,j}V_{2,k}^*+V_{2,k}V_{2,j}^*$ and $s=I-2a_0$, it gives
+\[
+ \Pi=\tfrac{s}{4}\left(sI+\sum_{j=1}^5(a_j-a_0)Y_{0j}
+             +\sum_{1\le j<k\le5}(a_j+a_k-I)Y_{jk}\right)
+\]
+on the allowed lists. Each coefficient vanishes across the allowed boundary and equals $s$ on distinct allowed ports. Thus four records per term realize the bright projector. Adding one flag and two chain sites gives at most seven per interaction.
+
+{\small\color{grey}This counts support on prepared pairs. It excludes global first-success routing, offers no bound on the number of coupled neighbors of the data and presupposes the chain and its initial excitation.}
+
+\pg{19}{An exact reduction to four scalar chains}{WHY THE BRIGHT PHASE SURVIVES}
+Let $A_j$ be the product of the link gates from zero through site $j$. By zone the five prefixes are $I,S,WS,S,I$. Conjugate $K_N/\Om$ by the inverse of $B_N=\sum_j\proj j\otimes A_j$. All link gates disappear. The diagonal becomes $A_j^*Q A_j$. For initial memory zero, flag $c$ and brightness $b$ the resulting matrix is
+\[
+  H_{cb}=J_x+\diag(v_{cb}(j)),\qquad
+   v_{cb}\text{ by zone}=(c,0,b,0,c).
+\]
+Here $J_x$ has zero diagonal and the real hopping entries on p.~18. The four input sectors stay orthogonal in this representation, with the same matrix for every word, port degeneracy and matched address.
+
+\noindent\includegraphics[width=\linewidth]{sweep.pdf}
+
+{\small\color{grey}Zone probabilities from the actual evolution for an initially lower bright flag. The smooth transitions include amplitude on both sides of each link.}
+
+\subh{The intended trajectory}
+For the bare spin chain the amplitudes starting at zero are
+\[
+ u_j(\theta)=\sqrt{\binom Nj}\,\ii^j
+             \cos^{N-j}(\theta/2)\sin^j(\theta/2).
+\]
+Indeed $J_x$ is the restriction of half the sum of $N$ bit flips to symmetric tensors, in the normalized occupation basis. Replace the site potential provisionally by the scalar $v_{cb}(\theta)$ from the zone of the angle. At $\theta=\pi$, the phase from the first and last zones is $e^{\ii c\pi/4}$ and the central zone gives $\ii^b$. The target is the last site, common factor $\ii^N$, zero memory and $U_{\pi/2}$ on the input, with just $e^{\ii\pi Q/4}$ on the original flag.
+
+\pg{20}{How well does the travelling clock work?}{UNIFORM CONTROL THROUGHOUT ONE FORWARD SWEEP}
+Write $f_{cb}(\theta)=\int_0^\theta v_{cb}(s)\,ds$. In the prefix coordinates of p.~19 compare each scalar solution with $e^{\ii f_{cb}(\theta)}u(\theta)$. For $0\le\theta\le\pi$, Duhamel's formula bounds the vector error by
+\[
+ \int_0^\theta
+  \left\|\left(\diag(v_{cb}(j))-v_{cb}(s)I\right)u(s)\right\|ds .
+\]
+At a cut $\beta$ the jump is at most one. By the triangle inequality its contribution to the integrand is at most the square root of the probability that $j/N$ and $p(s)$ are on opposite sides of $p(\beta)$.
+
+\subh{A binomial estimate}
+Under $|u_j(s)|^2$ the occupation has binomial law with parameters $N,p(s)$. The one-sided Chernoff inequality, with $D_{\rm bin}$ the binary relative entropy, gives
+\[
+ \Pr(\text{opposite sides})
+ \le e^{-N D_{\rm bin}(p(\beta)\Vert p(s))}
+ \le \cos^{2N}\!\left(\frac{s-\beta}2\right)
+ \le e^{-N(s-\beta)^2/4}.
+\]
+The middle step applies Jensen's inequality to the square root likelihood ratio. Its mean is the binary overlap $\cos((s-\beta)/2)$. The last step uses $\log\cos x\le-x^2/2$. Endpoints follow by continuity. Integrating the square roots over the whole real line for each cut bounds the total by $4\sqrt{8\pi/N}$.
+
+\boxx{\tagline{Uniform statement}The error estimate holds in operator norm on the initial subspace, also tensored with a reference. Restoring the actual site prefixes preserves the bound. At angular distance at least $d$ from all cuts, replacing the prefixes by the single intended gate product adds at most $4e^{-Nd^2/8}$ by the two adjacent tails and the bound two on a unitary difference. At the endpoint this extra term is zero.}
+
+Thus a continuously loaded interval can be approximated on closed subintervals away from switching regions. The estimate has no uniformity over repeated excursions or over arbitrarily many cycles.
+
 \end{document}
