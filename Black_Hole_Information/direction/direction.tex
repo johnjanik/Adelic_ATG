@@ -235,4 +235,80 @@ Conversely this algebra contains every $\Gamma_r$. It is the smallest such suffi
 
 \boxx{\tagline{A canonical orientation of the input}The logarithmic derivative $\partial_r\log\Gamma_r|_0=2(P_0-P_3)$ selects a signed endpoint observable. It equals the second-order pulse response of the log density divided by $\kappa$. It is a statistic of the preparation. No independent bit containing its value has been written.}
 
+\pg{08}{How much does locality add?}{ORDERED BITS VERSUS A JOINT OBSERVATION}
+Suppose the observation is a product of trace-preserving quantum channels on the four binary records, returning the same local systems. Require it to preserve (2) as a state embedded in the four-site space, at zero and at a nonzero bias. Each working marginal is
+\[
+     D_r=\tfrac12[(1+r)[0]+(1-r)[1]],\qquad [j]=\proj j,
+\]
+and the balancing marginals are $D_{-r}$. Each channel fixes two linearly independent diagonal matrices. It therefore fixes both local point masses. The output bits still give every input position exactly. The argument also works if each single-record output depends only on its own input marginal by a fixed local channel.
+
+\subh{A precision requirement}
+For a local channel $\Phi$ with trace distance errors $\epsilon_0,\epsilon_r$ on these two inputs, contractivity and the triangle inequality give
+\[
+  \td(\Phi([0]),\Phi([1]))\ge 1-\frac{2(\epsilon_0+\epsilon_r)}{|r|}.
+\]
+Indeed $D_r-D_0=r([0]-[1])/2$. Independent bit flips of probability $\eta\le1/2$ give equality with $\epsilon_0=0$, $\epsilon_r=\eta|r|$. Thus errors $o(s^2)$ suffice for asymptotically lossless discrimination on the local levels.
+
+\subh{A joint observation can merge the middle}
+On the full four-record arithmetic experiment let $\gamma$ exchange the two working triples and also the two balancing triples. The expectation $(I+\gamma)/2$ preserves the reference and all independent identical pulses, commutes with their common modular actions and fixes the selection. On $T$ it sends $P_1,P_2$ to $P_m/2$. Applying the same expectation independently to whole four-record cells is compatible with replicating those cells.
+
+\boxx[alert]{\warn{Locality of the device}This last expectation mixes the named sites. The separate-site conclusion presupposes the specified local input-output maps. A tensor comparison with a shared resource does not automatically remove communication or mixing from the physical dynamics. Even preserving every input bit imposes no requirement to write a history.}
+
+\pg{09}{Two interactions with the same preparation}{KEEP THE POSITION BASIS FIXED}
+Use the \prior{4} circuit with swap $S$ of two logical matter labels. A controlled flip $C_L$ copies the upper bit into the other by addition modulo two. Each $F_j$ applies a probe reflection on the negative eigenspace of $\chi X_L$ for the same hidden sign $\chi$. One probe has a fixed vacuum and two exchanged positions. The matter dimension at a fixed sign is $m=36$. Put
+\[
+  U_0=I,\quad U_1=F_1 C_L,\quad U_2=SU_1,\quad
+  U_3=C_L^* S^* F_2 U_2=D .
+\]
+Here $D$ is the endpoint involution. Let $h_4$ be the zero-diagonal path matrix with couplings $\sqrt3,2,\sqrt3$. Act on middle words only by
+\[
+ L_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\
+                   -\sin\theta&\cos\theta\end{pmatrix},\qquad
+ W_\theta=(L_\theta\otimes I)\diag(U_0,U_1,U_2,U_3),
+\]
+where $L_\theta$ fixes the endpoints. Define
+\[
+ H_\theta=W_\theta((I+h_4)\otimes I)W_\theta^*,
+ \qquad V(t)=e^{-\ii tH_\theta}.
+\]
+The generator is zero on rejected inputs. It commutes with the arithmetic reference and the simultaneous three-arm modular motion. This is a change of interaction, leaving every preparation and position fixed.
+
+\subh{A clock in the relative modular flow}
+With reference density $h_0$ for the assembled cell, use the tilted state proportional to $h_0 e^{-\alpha H_\theta}$ with $\alpha\ne0$. Commutation gives the relative modular cocycle $V(\alpha u)$ at parameter $u$, up to a scalar. The Heisenberg read at elapsed $t$ uses $V(t)^* A V(t)$. Taking a mean over the full period removes the choice of scale and orientation of $u$. The global tilted state is a specified interaction state. The original equilibrium flow alone is trivial on these neutral clock entries.
+
+\pg{10}{Why the modular test permits both}{THE SAME TWO REGIONS AND THE SAME MATTER OUTPUTS}
+Use the fixed regions of the \prior{3}. On the active block the timed region isolates the endpoint projections and keeps the middle matrix algebra, ordered labels and probes. It forgets private addresses. The untimed region keeps the two entire logical replicas invariant under their exchange and omits clock and probes. The intersection is the constant symmetric label algebra $\D=\{S\}'$. Both restrictions are formed by the reference expectations before taking logarithms.
+
+Let $K=e^{-\alpha(I+h_4)}$. At $\theta=0$ the timed ratio on the middle, up to normalization, is $K_{11}I+K_{12} X_m\otimes S$ with $X_m$ exchanging the two words. After rotation it is
+\[
+ K_{11}I+K_{12}
+  \begin{pmatrix}
+   \sin2\theta&\cos2\theta\\ \cos2\theta&-\sin2\theta
+  \end{pmatrix}\otimes S .
+\]
+The endpoints and rejected contributions are scalar on matter. Tracing out the clock removes the second term, leaving a scalar untimed ratio. Both relative actions therefore agree on $\D$. For $\alpha\ne0$ the timed commutator with the ordered flip $X_L$ has norm $2|K_{12}|$ before normalization. The odd walks between the middle sites all have the same sign in the exponential. Label motion is nonzero even at $\theta=\pi/4$.
+
+\subh{What the fixed preparation sees}
+The two equal middle masses make (2) invariant under $L_\theta$. The propagators are related by clock conjugation, so tracing out the clock removes the rotation for any independent matter input, including a reference. This persists between successive matter-only instruments. The original two-probe field signal and activation therefore agree at every time.
+
+\boxx[alert]{\warn{Quantifiers}These tests compare the specified regional actions and preparations. Requiring a specific trajectory of an ordered middle word at an intermediate time would distinguish the clocks. It is exactly that extra observation whose status is in question.}
+
+\pg{11}{The contrast in the original positions}{A COUNTEREXAMPLE EVEN WHEN ALL INPUT BITS SURVIVE}
+Put $f=\cos2\theta$, $c=\cos2t$ and $p(t)=3\sin^2t\cos^2t$. The function $p(t)$ is the total middle probability from either endpoint, distinct from the reference mass $p$ on p.~3. The symmetric cube of the single flip gives the endpoint-zero amplitudes before rotation, apart from a common phase,
+\[
+     \cos^3t,\quad -\ii\sqrt3\cos^2t\sin t,\quad
+      -\sqrt3\cos t\sin^2t,\quad \ii\sin^3t ,
+\]
+multiplied by $U_j$. The middle factors differ by the Hermitian swap $S$. Their cross term has zero real part for every matter input. Endpoint three reverses the probabilities. Hence
+\[
+ p_{1|0}=\tfrac12p(t)(1+fc),\qquad p_{1|3}=\tfrac12p(t)(1-fc),
+ \qquad \boxed{\Delta(t)=f p(t)c}.                                    \tag{5}
+\]
+The maximum absolute contrast is $|f|/(2\sqrt3)$ at $|c|=1/\sqrt3$.
+
+\subh{What moves at the terminal time}
+At $\Tst=\pi/2$ the endpoints exchange with $D$ and the middle acts by $L_\theta X_m L_\theta^*\otimes S$. At $\theta=\pi/4$ the two middle words remain in place with matter operations $+S,-S$. The interaction still visits both words with positive probabilities from either end. It passes the same regional test, yet $\Delta(t)=0$ for every time. Choosing the identity observation on all four inputs already respects the strongest local bit retention on p.~8.
+
+\boxx{\tagline{No hidden choice of readout time}For this rotated clock, each marked middle word has the same probability from the two endpoints. For the original reversal even a perfect measurement gives zero contrast at the midpoint. A nonzero signed average requires more care than the existence of intermediate positions.}
+
 \end{document}
