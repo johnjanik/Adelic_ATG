@@ -255,4 +255,116 @@ Here $a_0=u_0=p$, $d_0=v_0=qp$. All four diagonal derivatives vanish. The trace 
 
 \boxx[alert]{\warn{What changes}We have used the original independently pulsed triples, with no dephasing operation on their states. The reflected transition requires access to the separately marked arms when constructing the full clock. It is not a joint pulse arrow.}
 
+\pg{09}{An exchange protected by the original pulse}{THE FOUR-WORD CONSTRUCTION}
+Write one word for the working levels and a second for the balancing levels. Choose the following four basis positions from the sixteen products of active endpoints in (7).
+\[
+\begin{array}{c|cc|c}
+ \text{Clock}& \text{Working}&\text{Balancing}&\text{Total upper levels}\\
+ \hline
+ 0&00&11&2\\
+ 1&01&01&2\\
+ 2&10&01&2\\
+ 3&11&00&2
+\end{array}                                                          \tag{8}
+\]
+Use the tensor products of the chosen matrix units on these four words. They form a copy $\Ct$ of $M_4$ on the selected corner. Every link between the words is neutral for the actual reference modular flow because every upper level contributes the same $\log q$. At equilibrium all four weights are $q^2p^4$. Hence the conditional reference is the required trace, and the probability of this clock is $4q^2p^4$.
+
+\subh{The algebra seen by the prepared states}
+The $10\leftarrow01$ matrix unit is
+\[
+                  V\otimes V^*\otimes\widetilde P\otimes\widetilde Q,
+\]
+where the last two factors are position projections. It is protected by (6). Every other off-diagonal entry changes at least one reflected level and moves its conserved relative coordinate. Therefore
+\[
+                  \boxed{\ \Ct\cap\A^{\otimes4}
+                        =\Ct\cap\A_4^0=\Tmin\ }.                      \tag{9}
+\]
+Indeed the four ordered positions lie in both algebras. Compressing an element of the intersection on its left and right by two of them isolates the corresponding matrix unit whenever that entry is nonzero. This excludes hidden cancellations between different links.
+
+\boxx{\tagline{Result}A position-fixing observation that leaves the stationary preparation invariant must preserve $F$ and $P_\pm$ on this clock. Perfect discrimination follows by measuring the original projections. The source need never be conditioned on those sectors.}
+
+The intersection in (9) is the protected part of a proposed finite clock. It does not identify the whole ambient pulse algebra with a physical timing region. It identifies entries that must survive. A larger observation can retain additional data.
+
+\pg{10}{The signal is present in the unmodified states}{DIRECT COMPRESSION OF FOUR PULSED TRIPLES}
+Abbreviate $a=a_s$, $d=d_s$, $u=u_s$, $v=v_s$, $z=z_s$. Restrict the product $R_s^{\otimes2}\otimes L_s^{\otimes2}$ to the four positions (8). The unnormalized matrix is
+\[
+ \begin{pmatrix}
+ a^2v^2&0&0&0\\
+ 0&ad\,uv&|z|^2uv&0\\
+ 0&|z|^2uv&ad\,uv&0\\
+ 0&0&0&d^2u^2
+ \end{pmatrix}.
+\]
+The same matrix results from first taking the simultaneous stationary average because all matrix units of $\Ct$ have zero frequency. Define
+\[
+     M_s=(av+du)^2,\qquad t_s=\frac{ad\,uv}{M_s},\qquad
+     c_s=\frac{|z|^2uv}{M_s}.                                         \tag{10}
+\]
+$M_s$ is the activation probability, and the normalized middle entries are $t_s$ on the diagonal and $c_s$ off it. Faithfulness gives $0\le c_s<t_s$.
+
+\subh{A sector probability, with no orientation choice}
+On the normalized timing state $\Gamma_s$, the antisymmetric probability is
+\[
+ \Pr_s(-)=t_s-c_s,\qquad
+         t_s=\frac14-\frac{(av-du)^2}{4(av+du)^2}=\frac14+O(s^4).
+\]
+Replacing the clock by its diagonal predicts $t_s$ instead. The missing amount is $c_s$, and its unconditioned value is $M_s c_s=uv|z|^2$. The two opposite amplitudes multiply to an absolute square. Their phase cancels because the working records are independent copies of the same prepared state.
+
+\boxx{\tagline{The smallest sufficient clock}If $c_s>0$ even once, a subalgebra of $\Ct$ containing all positions and retaining $\Gamma_s$ under its trace expectation must contain the middle matrix unit. Conversely $\Tmin$ retains this entire family. No sector tilt was introduced.}
+
+Because the two individual timing marginals are diagonal, a one-bit readout cannot reveal this coherence. The joint measurement and the conditional states used to define sector distinguishability are different experiments.
+
+\pg{11}{Does energy balance force this encoding?}{AN EXACT COUNTEREXAMPLE WITH THE SAME RECORDS}
+Keep the same records, the same pulses and the same balancing budget. Suppose the working word remains visible and every clock word is a product of four levels with equal modular weight. The working counts range from zero to two. Two balancing bits are necessary in this binary model and two force the total count to equal two. The endpoint balancing words are then fixed as $11,00$. Each middle word can use either $01$ or $10$.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.29\linewidth}X@{}}
+\toprule
+\textbf{Balancing words for $01,10$} & \textbf{Number of choices} & \textbf{Intersection and response}\\
+\midrule
+Same word twice & 2 & $\Tmin$ and the coherence $c_s$\\
+Distinct words & 2 & Only positions, zero coherence\\
+\bottomrule
+\end{tabularx}
+
+In the second case every off-diagonal entry changes a reflected level. The argument of (9) leaves only the ordered positions. In (10) the two balancing strings now have zero cross entry. The four diagonal probabilities and the activation probability remain exactly the same for all $s$. This includes the usual independent compensations, in which the balancing string is the bitwise complement of the working string.
+
+\subh{Which symmetry would select the first row?}
+If the selected corner must be invariant under exchange of the \emph{two working triples alone}, their middle words must share the balancing string. Conversely this condition suffices. The working exchange induces the desired clock swap without acting on the other two triples.
+
+If instead the two working triples and their two individual companions are exchanged together, the middle balancing strings are interchanged as well. Invariance then forces the second row. Both operations are permutations of identical arithmetic inputs. If both separate exchanges are demanded on the same four-word selection, there is no such selection.
+
+\boxx[alert]{\warn{Conclusion}Arithmetic neutrality and permutation symmetry of the source leave open which systems are exchanged. The useful rule says that the compensating records remember the total count without distinguishing the two middle alternatives. The construction (8) realizes that rule. Ordinary replication does not demand it.}
+
+\pg{12}{How large is the effect?}{ARITHMETIC CALIBRATION}
+For the unmodified $V$ of p.~8 let
+$\phi_q=\E_{\mu} e^{\ii r\log q}$ on its lower endpoint. Equation (5) gives
+\[
+ z_s=\rho_s(V)=\ii s p(q-1)\lambda_q\,\E_\mu e^{-\ii\epsilon r\log q}
+                                +O(s^2).
+\]
+For either common orientation,
+\[
+       M_0=4q^2 p^4,\qquad c_s=C_qs^2+O(|s|^3),\qquad
+       C_q=\frac{(q-1)^2\lambda_q^2|\phi_q|^2}{4q}.                    \tag{11}
+\]
+An independently calibrated position phase can replace $|\phi_q|$ by one on a known orientation. The table uses the original marks throughout.
+
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Edge} & $p$ & $M_0$ & $C_q$\\
+\midrule
+First $3/2$ & $0.00626032$ & $1.38239\,10^{-8}$ & $1.28131\,10^{-6}$\\
+First $4/3$ & $0.00191648$ & $9.59309\,10^{-11}$ & $1.22584\,10^{-7}$\\
+First $2$ & $0.000308788$ & $1.45467\,10^{-13}$ & $7.35241\,10^{-9}$\\
+Earlier $2$ cell & $0.000184307$ & $1.84623\,10^{-14}$ & $7.63820\,10^{-9}$\\
+\bottomrule
+\end{tabularx}
+
+For the first $3/2$ edge, $M_0 C_q\simeq1.77\,10^{-14}$ is the coefficient of the missing probability per group of four independent raw triples. The comparison does not optimize over rational edges or adaptive grouping.
+
+\subh{How to reproduce the masses}
+In the window of \Fnd{modular}{19} set $w=1/x$, $L_j=\operatorname{lcm}(1,\ldots,j)$. A dilation $d=a/b$ in lowest terms requires $w\ge d$ and a divisibility index $bL_{\lfloor w/d\rfloor}/\gcd(a,L_{\lfloor w/d\rfloor})$. Take the least common multiple over all requested dilations including the identity. Divide the real measure by that index. Use $\dd w/w$ for $\psi$, $\dd w/w^2$ for $\tau$, and multiply by $w^{-\ii k}$ for the moment of $e^{\ii k\log x}$.
+
+Compute the product of the three forward-domain integrals, then subtract the product with both forward and reverse conditions imposed on every arm. This implements the first-edge cut. The estimator uses shells through $64$ and checks $48$ separately. The earlier cell uses the explicit law in the \rout{3}. Numbers are rounded numerical evaluations.
+
 \end{document}
