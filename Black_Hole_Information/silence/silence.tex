@@ -184,4 +184,112 @@ Equality to $x>0$ forces $v_{01}=v_{10}$. Together with $v_{00}=v_{11}$ this pro
 
 \boxx[alert]{\warn{Why several partners are harder}The single return amplitude above depends on whether this particular candidate would work. It can disturb a superposition of different partner lists. The sharp search of the \pair{16} retains only $7/13$ of the one-pair coherence after averaging the failures. We need a return proportional to identity across the entire count sector.}
 
+\pg{05}{Make all possible partners interfere}{AN EIGHT-POSITION ARITHMETIC POINTER}
+Choose one active site $h$ as pivot and number the $2r-1$ remaining sites. Set $D_j=D_{hj}$. Every balanced word has exactly $r$ opposite partners for $h$, whichever level it occupies. The $D_j$ commute and
+\[
+                         \sum_j D_j=rI.
+\]
+We will detect the partner by a displacement. Label eight pointer positions by the three-bit numbers $b=0,\ldots,7$ and use seven signed shifts
+\[
+ L_j\ket b=(-1)^{m_j\cdot b}\ket{b\oplus j},\qquad
+           (m_1,\ldots,m_7)=(1,3,6,7,4,5,2).
+\]
+Here $\oplus$ is bitwise addition and the dot product is over $\mathbb F_2$. The five possible partners use the first five shifts at $r=3$.
+
+\noindent\includegraphics[width=\linewidth]{paths.pdf}
+
+For each $j$ we have $m_j\cdot j=1$. For distinct $i,j$ the displayed masks give $m_i\cdot j+m_j\cdot i=1$. The first identity changes the sign on reversing a step. The second gives opposite signs around every square, as in the figure. Thus
+\[
+          L_j^T=-L_j,\qquad L_j^2=-I,\qquad
+          L_iL_j+L_jL_i=0\quad(i\ne j).
+\]
+\boxx{\tagline{Arithmetic realization}Use eight equal-count words on spare records. A swap of an upper and lower level is an opposite arrow. Products of these swaps with the initial word projection give every matrix unit between such words. The shifts use only real signs. Page 12 constructs the pointer without assuming a prior pairing.}
+
+\pg{06}{Why the silent evolution is scalar}{A REVERSIBLE INTERACTION AT EVERY DURATION}
+Use the real skew generator $K=\sum_jD_j\otimes L_j$. The distinct paths cancel exactly, before any measurement. The surviving paths give
+\[
+ K^2=-\sum_jD_j\otimes I=-rI,\qquad
+ e^{\theta K}=A I+C K,\quad
+ A=\cos(\sqrt r\,\theta),\quad C=\frac{\sin(\sqrt r\,\theta)}{\sqrt r}.
+\]
+Read the initial pointer position $b$. After the interaction read its new position $c$. For each displacement $y=b\oplus c$ the data operator is
+\[
+ \bra c e^{\theta K}\ket b=
+ \begin{cases}
+    A I & y=0,\\
+    C(-1)^{m_y\cdot b}D_y &1\le y\le 2r-1,\\
+    0 &\text{otherwise}.
+ \end{cases}
+\]
+The weight of a return is $A^2$ for every input. Neither its amplitude nor the returned pointer can distinguish any two words. The known sign of a hit is common to all compatible words. These statements hold on tensoring with the identity on any reference.
+
+\subh{Which modular flow is involved?}
+Every term of $K$ conserves the reference energy. On the finite sector write $h_0$ for its faithful equilibrium density. Since $[K,h_0]=0$ the density
+\[
+       h_\gamma=\mathcal Z^{-1}h_0 e^{-\ii\gamma K},\qquad
+       h_\gamma^{\ii u} h_0^{-\ii u}
+                    =\mathcal Z^{-\ii u}e^{\gamma u K}
+\]
+is positive and its relative modular unitary implements the rotation up to phase. Here $\mathcal Z$ normalizes the trace and $\gamma$ is real.
+
+\boxx[alert]{\warn{Choice of state}This embedding into relative modular theory works also for the counterexamples on pp.~14--15. It requires a chosen interacting density. Nothing in the independent pulses identifies $h_\gamma$ as the prepared state.}
+
+\pg{07}{From a successful move to the clock}{EXACT RECOVERY OF THE MATCHING INSTRUMENT}
+If $C\ne0$, repeat on returns using the known new pointer position. A first hit at $j$ after $k$ returns contributes $A^{2k}C^2D_j R D_j$ for input $R$. Summing this geometric series gives
+\[
+                \mathcal I_j(R)=D_j R D_j/r .
+\]
+At $\theta=\pi/(2\sqrt r)$ a single trial suffices. Even the full waiting record gives no extra information once the hit is specified.
+
+\subh{Keep each accepted pair intact}
+Stop testing the two selected sites. The remaining sites are again balanced. Repeat with a deterministic pivot from the remaining labels, for example the smallest one. The last two sites are automatically opposite. A final perfect matching $\pi$ determines a unique list of partners in this procedure. The three success weights multiply to $1/6$ and the distinct accepted projections commute. Thus
+\[
+   P_\pi=\prod_{\{i,j\}\in\pi}D_{ij},\qquad
+   \Gamma(R)=\bigoplus_{\pi}\frac{P_\pi R P_\pi}{6}.
+\]
+Each of the twenty words permits six such matchings. All fifteen matching projections have rank eight. The output channel is permutation covariant even though the internal pivot order used labels.
+
+\subh{Take the logarithm after retaining the matching}
+On a cube of accepted orientations each reversed pair contributes one factor of $x$ to the density on p.~2. Consequently
+\[
+   \Gamma(\rho)=\bigoplus_\pi\frac{\rho_x^{\otimes3}}{15},\qquad
+   \log\rho_x=\beta X-\log(2\cosh\beta)I .
+\]
+The logarithm separates into three commuting exchanges on each branch. At modular parameter $u$, evolution by $e^{-\ii u\log\Gamma(\rho)}$ reverses all three pairs from an endpoint with probability
+\[
+                 p(u)=\sin^6(\beta u).
+\]
+This realizes the channel of the \pair{9}. Discarding the matching before taking the logarithm gives a different prediction.
+
+\pg{08}{Exact accepted states at rational cost}{A FINITE ROTATION WITH A FLAGGED CUTOFF}
+The trigonometric choice with no returns need not have rational amplitudes. There is a simple alternative using the same signed shifts. Since $K^2=-rI$ on the balanced sector, take the Cayley transform
+\[
+       U=(2I+K)(2I-K)^{-1}
+          =\frac{4-r}{4+r}I+\frac4{4+r}K .
+\]
+This is orthogonal. Extend it by the identity outside the selected data and pointer sectors. The return probability and the probability per valid partner follow by squaring the two coefficients.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Pairs left & Return & Each valid hit & Mean trials & Test needed\\
+\midrule
+3 & $1/49$ & $16/49$ & $49/48$ & Yes\\
+2 & $1/9$ & $4/9$ & $9/8$ & Yes\\
+1 & $9/25$ & $16/25$ & $25/16$ & Optional\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Skip the final test. The mean number of rotations is $103/48$. With at most $L$ trials at each of the first two stages, mark an unfinished attempt as rejected. The accepted map, with its trace still included, is exactly
+\[
+              (1-49^{-L})(1-9^{-L})\,\Gamma .
+\]
+For $L=4$ the rejection probability is below $0.000153$. This is independent of pulse strength, of the input on the sector and of its reference. There is no approximation to the accepted modular rate.
+
+\subh{What this cost counts}
+At fixed cutoff and for a fixed pointer block, the joint operations have finite rational matrices. Clearing denominators uses at most $7^L9^L$ for the tested rotations along a history. This is a global matrix bound. The pointer is shared by the different candidate comparisons.
+
+\boxx[alert]{\warn{Access}Neither the supply of active triples nor the initial pointer read is included in the trial count. A sum of controlled two-record terms with a common pointer is an interaction. It is outside strict product maps on independent sites. A spatial implementation and a minimum ATG resource cost remain open.}
+
 \end{document}
