@@ -442,7 +442,7 @@ def paired_contact():
             check(kron(P,eye)@L+kron(I,ch)@L,L@(kron(P,eye)+kron(I,ch)))
             if n==2:
                 path(U)
-    print('Fourier projections at 2, 4 and 6 spares, polar settings and 12 path evolutions passed')
+    print('Fourier projections at 2, 4 and 6 spares, polar settings and 12 path evolutions and four relative modular clocks passed')
 
 
 def path(U):
@@ -480,6 +480,21 @@ def path(U):
             b=slice(j*16*d,(j+1)*16*d)
             H[a,b]=hop[j,j+1]*G
         H+=adj(H).copy()
+        # The finite probes have tracial equilibrium, separate from their test input.
+        eq=kron(gamma,gamma,gamma,I/2,I/2,I/2)
+        ref=kron(np.eye(4)/4,eq)
+        check(H@ref,ref@H)
+        a=.42*h
+        z=np.cosh(a)*np.cosh(2*a)
+        changed=ref@expm(-a*H)/z
+        check(np.einsum('aiaj->ij',changed.reshape(4,64,4,64)),eq)
+        def logs(r):
+            eig,u=np.linalg.eigh(r)
+            assert eig[0]>0
+            return act(u,np.diag(np.log(eig)))
+        diff=logs(changed)-logs(ref)
+        check(diff,-a*H-log(z)*np.eye(len(H)),1.e-10)
+        check(tr(changed@diff),a*np.tanh(a)+2*a*np.tanh(2*a)-log(z))
         for t in (.38,1.23,pi/2):
             out=act(expm(-1j*t*H),kron(np.eye(4)/4,state))
             check(tr(kron(np.eye(4),obs)@out),expected*sin(t)**6/2,1.e-11)

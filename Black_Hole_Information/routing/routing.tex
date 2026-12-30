@@ -131,7 +131,7 @@ The \bhi{internal-reference}{phase reference study} sent two labels through one 
 
 \tagline{Source of a phase}A stationary supply with arbitrarily large mean energy cannot replace a coherent one. We bound the recoverable signal by how well a supply can be distinguished from its modular rotation. An arithmetic symmetry makes the bound substantially stronger for the actual pulse.
 
-\tagline{Using the same preparation}With $N$ additional full triples pulsed at strength $s$, a nonzero fraction of the original slope requires $Ns^2$ bounded away from zero. We attain this order with exchanges conserving the joint modular generator. At fixed $N$ the obstruction remains. This is a comparison between opposite clock orientations at a separately calibrated strength.
+\tagline{Using the same preparation}With $N$ additional full triples pulsed at strength $s$, a nonzero fraction of the original slope requires $Ns^2$ bounded away from zero. We attain this order with exchanges conserving the joint modular generator. At fixed $N$ the obstruction remains. This compares opposite orientations at a calibrated strength. A modified contact can even conserve the total arithmetic generator during both field turns.
 
 \begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
 \toprule
@@ -140,7 +140,8 @@ The \bhi{internal-reference}{phase reference study} sent two labels through one 
 2--7 & How does the second label reach the same address?\\
 8--12 & What can stationary and coherent supplies do?\\
 13--17 & Can the original weak pulses provide the resource?\\
-18 onward & What is the price, and which choices remain?\\
+18--23 & Can one static interaction perform the comparison?\\
+24--28 & What is the cost, and which modular clock runs the route?\\
 \bottomrule
 \end{tabularx}
 
@@ -155,7 +156,7 @@ The trace $\tau$ and arithmetic state $\psi$ integrate the identity coefficient 
  P_q=w_q^*w_q,\qquad J_q=w_q\otimes w_q\otimes w_{1/q^2},\qquad
  \lambda_q=\tau(P_q)^2\tau(P_{q^2}).
 \]
-The simultaneous $\psi$ clock on all three arms fixes $J_q$ by the product formula. The actual state clock satisfies $hJ_q=q J_q h$. Write $K=-\log h$. The flow is $\sigma_t(A)=e^{-\ii tK}A e^{\ii tK}$. On several triples $K$ adds.
+The simultaneous $\psi$ clock on all three arms fixes $J_q$ by the product formula. The actual state clock satisfies $hJ_q=q J_q h$. Write $K=-\log h$. The flow is $\sigma_t(A)=e^{-\ii tK}A e^{\ii tK}$. On several triples $K$ adds. Throughout, conservation refers to this fixed reference generator, even when the incoming states have been pulsed.
 
 \subh{The same independently calibrated input}
 The address variable $r=\log x_1-\log x_2$ commutes with the joint marks. Use
@@ -288,7 +289,7 @@ The matrix elements $\Tr(\eta\,\mathcal V^* A)$ and $\Tr(\eta\, A\mathcal V)$ ar
 The formula holds for each common sign. Thus at constant $v$ the unconditional signed slope is $m\,v\,\delta\lambda_2\int\sin(kr) f(r)^2\,\nu(\dd r)$, including the probability of both labels. The integral is strictly negative since $\nu'(-r)=e^r\nu'(r)$ for $0<r<d$.
 
 \pg{08}{A stationary energy supply cannot do the job}{A BOUND FOR ANY NUMBER OF PASSES}
-Let the known operations conserve the total reference generator $K_S+K_R+K_B$. The supply $B$ now has initial state $\sigma$, which need not be its equilibrium state $\omega$. The only unknown contacts act at the signal position. Each negative-sign contact is the positive one conjugated by $Z_S$. Fields are neutral for this comparison, and the records are discarded. Condition on the allowed addresses and take the sign fair and independent of the reduced inputs.
+Let the known operations conserve the total reference generator $K_S+K_R+K_B$. Here $B$ denotes a supply, distinct from the control observable on p.~4. It has initial state $\sigma$, which need not be its equilibrium state $\omega$. The only unknown contacts act at the signal position. Each negative-sign contact is the positive one conjugated by $Z_S$. Fields are neutral for this comparison, and the records are discarded. Condition on the allowed addresses and take the sign fair and independent of the reduced inputs.
 
 Let $M$ be the total modular rotation for $\pi/k$. On $S$ this is $Z_S$ up to a scalar. On $R$ it acts trivially. Denote its action on supply states by $\sigma\mapsto\sigma'$. More generally any symmetry with these actions that fixes the known gates will do.
 
@@ -317,7 +318,7 @@ Take a second independent active $2$-edge $A$ instead of a tracial label. It has
 routes both labels through the same position at separation $\pi/(2a)$ for any $a>0$. Indeed the evolution then equals $S_{SA}$. The scalar $a$ sets an interaction rate, independent of the modular parameter.
 
 \subh{A route built from tensor products of the exchange}
-The off-diagonal part of the swap is $V_S V_A^*+V_S^*V_A$. This is the zero-frequency part of the product of the two restricted untimed marks $\lambda_2 X_S,\lambda_2 X_A$, divided by $\lambda_2^2$. Take the long modular time average to remove the same-direction terms. Adding the two equal-level projectors completes the swap. These diagonal terms fix relative phases. They belong to the algebra and are a design choice. Even the construction with $a=\lambda_2^2$ requires a decision to implement this Hamiltonian.
+On the matched cells the off-diagonal part of the swap is $V_S V_A^*+V_S^*V_A$. This is the zero-frequency part of the product of the two restricted untimed marks $\lambda_2 X_S,\lambda_2 X_A$, divided by $\lambda_2^2$. Take the long modular time average to remove the same-direction terms. Adding the two equal-level projectors completes the swap. These diagonal terms fix relative phases. They belong to the algebra and are a design choice. Even the construction with $a=\lambda_2^2$ requires a decision to implement this Hamiltonian.
 
 \subh{Why this alone fails}
 A passive diagonal $A$ gives $\ip{X_S X_A}=0$ for any state on $S$. The earlier encoding $C$ would flip a biased second level conditionally. It no longer conserves the joint modular generator. If both independent edges are pulsed as in (2), their product has order $s^2$. More generally (8) applies separately to each single-edge tangent, since both are odd at the same half period.
@@ -573,7 +574,7 @@ Left multiplication by any unitary preserves the norm. The right factor generate
 For example $\alpha=\pi$ guarantees at least three quarters of the signed slope. The same lower bound applies to the ratio in (14) since that ratio uses the mean of the two visibilities up to $o(1)$. No concentration assumption on the collective generator enters.}
 
 \pg{20}{Can the field contact itself conserve the energy?}{A DIFFERENT IMPLEMENTATION}
-The previous routes keep the original contact on $S$. That gate fails to commute with $K_S$ for a nontrivial turn because its off-diagonal term is proportional to $\chi X_S$. A supply-independent implementation of that unitary on the whole input Hilbert space cannot commute with the enlarged generator either.
+The previous routes keep the original contact on $S$. That gate fails to commute with $K_S$ for a nontrivial turn because its off-diagonal term is proportional to $\chi X_S$. Tensoring that unitary with the identity on a supply leaves the same obstruction.
 
 There is a stronger alternative if the contact can use an opposite transition in a supply. We give an explicit implementation. It changes the arithmetic control of the gate while keeping the field turn and its hidden position phase. It is a separate protocol from pp.~14--19.
 
@@ -658,6 +659,7 @@ If using the $Z_S$ setting, conjugate the full dynamics by that diagonal sign. T
 \]
 Here $\Omega>0$ is an arbitrary rate. Both contact terms use the same signal slot. The Hamiltonian may be shifted by a scalar to make it positive.
 
+\noindent\includegraphics[width=\linewidth]{clock.pdf}
 \subh{Why a mixed register suffices}
 Conjugate the bare four-site hopping matrix by the diagonal blocks $I,G_1,G_2G_1,G_3G_2G_1$. This gives (18). The bare matrix is $\Omega$ times the sum of three Pauli flips restricted to symmetric tensors, so endpoint transfer has probability $\sin^6(\Omega t_{\rm lab})$. For a diagonal register input and discarded output, only endpoint-to-endpoint paths touch both probes. The other paths have one idle mean zero.
 
@@ -666,5 +668,112 @@ The reverse endpoint path implements the inverse circuit. In the encoded frame t
                     \tfrac12\sin^6(\Omega t_{\rm lab}).
 \]
 Its period average is $5/32$. If the extra two labels each have independent availability $m$, multiply also by $m^2$. No pure clock preparation, chosen endpoint or perfect observation time is needed. The rate and the couplings in (18) are deliberately chosen.
+
+\pg{24}{The price of visibility}{TWO DIFFERENT COSTS}
+\noindent\includegraphics[width=\linewidth]{energy.pdf}
+
+\tagline{A}Equation (4) tests a two-label operation on the unperturbed state in units of $-\log\rho$. It prices the forward movement alone. The return trip can give this energy back.
+
+\tagline{B}The horizontal coordinate is $\alpha=\beta\sqrt N\,s$ at positive $s$. The sequential curve uses (13) at $t=\min(1,\pi/(2\alpha))$. The dashed curve is the positive part of the lower bound (15). The paired contact curve uses (17) with the centered measurement on p.~22. Indeed $\sigma_N(F)$ tends to a real number, so $2\Re[\ip{V_S}\overline{\sigma_N(F)}]/s$ tends to $R(\alpha)$ times the original $X$ derivative in each orientation. Thus (14) holds with $R(\alpha)$ in place of $v$.
+
+The lower plot measures fractions before the optional timing register of p.~23. Use of that register multiplies the field signal by its transfer factor and, if applicable, the extra eligibility probability. None of these coefficients includes an improvement from discarding failed trials.
+
+\pg{25}{A quantitative check on feasibility}{THE COEFFICIENT IS LARGE}
+The full curvature and its sign-changing part satisfy
+\[
+ \begin{aligned}
+      8.13012702 &<10^8\Ient<8.13012706,\\
+      1.0320241 &<10^9\Ient_-<1.0320244,\qquad
+                  0.01269382<\Ient_-/\Ient<0.01269384 .
+ \end{aligned}
+\]
+Equation (10) therefore requires more than $11.33$ units of supply preparation cost to recover half the original slope in the stated scaling limit. The explicit circuits have a much larger coefficient. Numerically $\beta\simeq3.84898\cdot10^{-6}$, so that
+\[
+       Ns^2\simeq6.75008\cdot10^{10}\alpha^2,\qquad
+       W\simeq2743.95\,\alpha^2.
+\]
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\alpha$ & Sequential & Collective guarantee & Paired contact & Supply cost\\
+\midrule
+1 & 0.40194 & --- & 0.41706 & 2,744\\
+2 & 0.63266 & 0.38315 & 0.71027 & 10,976\\
+4 & 0.89105 & 0.84579 & 0.92837 & 43,903\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dash means that (15) gives no positive guarantee there. These are limits for a model with a growing number of arithmetic triples per interval. Inequality (10) and the constructions leave a substantial gap in the optimum coefficient.
+
+\subh{Actual field sizes at unit gain}
+For the first rotation law, conditional on an available reference but including the signal probability, $S_0/m\simeq-1.10570\cdot10^{-16}$. The first probe's mean modular debit on an active pair is about $1.01936\cdot10^{-8}$. For the fifth law the corresponding numbers are $-6.69479\cdot10^{-36}$ and $3.98901\cdot10^{-28}$.
+
+The separate ratio-four test on p.~10 at $\theta=\pi/2$ has $p_4\simeq4.02861\cdot10^{-12}$, $\lambda_4\simeq6.94847\cdot10^{-13}$ and unconditional slopes $1.04808\cdot10^{-40}$ and $4.10138\cdot10^{-60}$. Their nonzero signs are analytic. Practical detection would be an entirely different question.
+
+\pg{26}{What the computations verify}{REPRODUCIBILITY}
+\subh{Arithmetic enclosures}
+Use shells $1/(j+1)<x\le1/j$ through $j=48$ as in the \bhi{tangent}{calibration study}, p.~19. For a reduced $q=a/b$ meeting target shell $l$, the finite source index is
+$\lcm(L_j,bL_l/\gcd(a,L_l))$. Integrate $\dd x$ and $\dd x/x$ on the overlap divided by that index. Bound the omitted raw volumes by $1/(49L_{49})$ and $2^{-47}$ respectively. With $\mu_q=\psi(P_q)$,
+\[
+           p_q^{\rm src}=\mu_q\,\tau(P_q)\,\mu_{q^2}/q^2 .
+\]
+The two orientations give the same curvatures because only opposite marks pair in the second derivative. In the inner rotation the coefficient of $s^2$ is $\sum_q\lambda_q^2p_q^{\rm src}(q-1)\log q$ by the double commutator with $K$. The summability bound on $\lambda_{a/b}\le V^{-3}a^{-4}$ also makes the logarithmic commutator series converge.
+
+The code uses integer rounding and the first 30 odd terms of twice the inverse hyperbolic tangent for logarithms after extracting powers of two. It sums 19,947 reduced ratios through $a=256$. Using $\tau(P_q)\le1/(Va)$ and $(q-1)/q^2\le1/4$ gives the same remaining upper bound for the full and restricted sums,
+\[
+        \frac{\log H+1/7}{14 V^7 H^7}\quad (H=256).
+\]
+It follows by integrating $x^{-8}\log x/(2V^7)$ beyond the cutoff.
+
+\subh{Independent checks}
+The program verifies 512 general routing unitaries, 66 actual two-probe circuits on finite test fields, the three-edge resonance, the finite transfer recurrence and the collective generator. It checks the Fourier and polar constructions through six spares, and exponentiates the entire path at both signs for two spares. Numerical quadratures of orders 24 and 48 agree to relative error below $10^{-10}$ for the field coefficients.
+
+\boxx{\tagline{Reproduce}Run \texttt{python3 -B check\_routing.py --plot}. The study guide gives the data columns and build instructions. The isolated-pulse convergence table tests a special finite experiment. The full-pulse limit uses the proof on pp.~15--17.}
+
+\pg{27}{Can Tomita--Takesaki theory supply the time?}{A RELATIVE MODULAR REALIZATION}
+On the active timing register take the reference state $\omega_0$ to be the arithmetic product, the register trace and the equilibrium thermal states of the finite probe modes. Use equal occupations within each rotated pair. The incoming displacements and the weak pulses are preparations relative to this reference. Work in the restricted mode algebra. No identification with the ambient half-line modular flow is assumed.
+
+The known conserving steps commute with the arithmetic generator. The field turns preserve the pair number, hence also the thermal state. Thus $J=H_{\rm path}/\Omega$ is in the centralizer of $\omega_0$. The flow of $\omega_0$ alone fixes the register projections, so it cannot advance the register.
+
+\subh{Two faithful states}
+With densities $h_0,h_a$ relative to the same semifinite trace define
+\[
+       h_a=h_0 e^{-aJ}/Z_a,\qquad Z_a=\omega_0(e^{-aJ}).
+\]
+For every real $a$ this gives a faithful normal state since $J$ is bounded. Commutation gives the following cocycle and relative automorphism.
+\[
+ [D\omega_a:D\omega_0]_t=Z_a^{-\ii t}e^{-\ii atJ},\qquad
+ \sigma_t^{\omega_a}\sigma_{-t}^{\omega_0}
+                  =\Ad(e^{-\ii atJ}).
+\]
+Here $\Ad(U)(A)=UAU^*$. With this convention the state evolves by the inverse unitary. The endpoint probabilities are even in time. Replace $\Omega t_{\rm lab}$ in (18)'s transfer law by $at$.
+
+\subh{What is visible without the register?}
+The diagonal block conjugation on p.~23 commutes with $h_0$. The bare hopping eigenvalues in units of $\Omega$ are $-3,-1,1,3$. Its register trace gives $Z_a=\cosh a\cosh(2a)$. Differentiating its logarithm yields
+\[
+ D(\omega_a\Vert\omega_0)
+    =a\tanh a+2a\tanh(2a)-\log Z_a .                                  \tag{19}
+\]
+Tracing out the register leaves exactly the original joint density on matter and fields. Each diagonal block contributes a scalar times that density because the accumulated gates commute with it.
+
+\boxx{\tagline{Freedom}A family of modular clocks gives the route with identical reduced data. The extra state specifies the interaction and its scale. Equation (19) is its relative entropy, separate from the modular cost of pulsing the records.}
+
+\pg{28}{What would make the route intrinsic?}{CONCLUSION}
+\boxx{\tagline{Finding}An arithmetic interaction can route the two records and use the coherence of the original pulses. There is even an implementation with exact conservation of total arithmetic modular energy. The present comparison principles do not select that interaction, its rate or its phase convention.}
+
+\subh{Two dynamics with equal energy tests}
+For a direct counterexample use the conserving path on p.~23. In the successful experiment the same hidden digit affects both contacts while the routing matrices retain their marked phases. In a second experiment conjugate the \emph{entire} untwisted path Hamiltonian by the original position sign $D_\chi$ from p.~4 of the \bhi{internal-reference}{phase reference study}. This gives the same twisted contact on each pass, but also twists the exchange.
+
+The extra position conjugation commutes with both arithmetic clocks and preserves all original positions. Both paths have the same spectrum, the same relative entropy (19), the same equilibrium field statistics and zero total arithmetic energy change. For the second path the whole apparatus has a single outer conjugation, which disappears when the labels are discarded. The inner one averages the input signal with $Z_S\gamma_s Z_S$. At each allowed clock the sign is fair at baseline and independent of the first-order conditional density. The centered statistic on p.~22 therefore loses the original derivative, even with coherent spares. Any remaining $O(s^2)$ input error is uniform after a channel by trace norm contraction.
+
+\subh{Which energy has been supplied?}
+The pulse is an allowed nonequilibrium preparation. Its modular cost pays for a phase-sensitive resource. Stationary records alone cannot create that resource by conserving operations. We have no derivation of the pulse from equilibrium, no bound on the ATG cost of arbitrary many-record controls and no identification of this ledger with physical work. The \bhi{local-response}{current field study}, pp.~19--21, treats a separate translation energy.
+
+\subh{Next test}
+Can the measured signal be obtained from a fixed, bounded number of interactions per spare without a prescribed occupation phase and a controlled physical energy per interval? A sharp comparison should distinguish the two path Hamiltonians above using independent arithmetic data.
+
+{\small\textbf{Inputs.} Adelic ATG revision \texttt{2d76d17}. The four-site path is a finite history Hamiltonian with the spin-chain transfer weights of Christandl, Datta, Ekert and Landahl, \source{quant-ph/0309131}{Perfect state transfer in quantum spin networks} (2004). Its transfer law was derived on p.~23.}
 
 \end{document}
