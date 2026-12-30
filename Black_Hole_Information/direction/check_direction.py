@@ -294,6 +294,64 @@ def history_cost():
     save("measurement.csv", "tan_theta time_fraction overlap P1 success_from_zero", rows)
 
 
+
+def calibrated_exchange():
+    # Recover binomial matrix moments and the two coherent middle spaces.
+    from sympy import Matrix
+    moments = Matrix([[1]*4]+[[(-1)**(k+1)*(2*k-2)**j for k in range(4)]
+                              for j in range(3)])
+    assert 8*moments.inv()[:, 0] == Matrix([1, 3, 3, 1])
+
+    rng = np.random.default_rng(713)
+    rows = []
+    W, _ = clock(1, 0.)
+    complex_turn = np.array([[1, 1j], [1j, 1]])/sqrt(2)
+    change = block_diag(Id, kron(complex_turn, Id), Id)
+    cases = [("original", W), ("rotated", clock(1, 1.)[0]),
+             ("complex", change @ W)]
+    for m in (1, 2, 5):
+        A = rng.normal(size=(2*m, 2*m))+1j*rng.normal(size=(2*m, 2*m))
+        cases.append((f"mixed_{m}", block_diag(np.eye(m), np.linalg.qr(A)[0], np.eye(m))))
+    for name, W in cases:
+        m = len(W)//4
+        Q = np.eye(m)
+        H = W @ kron(I4+ladder, Q) @ W.conj().T
+        Ein = [kron(word(j), Q) for j in range(4)]
+        P = [projector(a) for a in Ein]
+        Ps = P[1]+P[2]
+        check("endpoint delay", block(H, 3, 0), 0)
+        check("second-order delay", block(H@H, 3, 0), 0)
+        check("third-order amplitude", block(H@H@H, 3, 0), 6*block(W, 3, 3))
+        check("terminal mirror", expm(-1j*pi/2*H),
+              W @ kron(np.fliplr(I4), Q) @ W.conj().T)
+        U = np.hstack([Ein[0], Ps @ H @ Ein[0]/sqrt(3),
+                       Ps @ H @ W @ Ein[3]/sqrt(3), W @ Ein[3]])
+        check("reconstructed basis", U, W)
+        K = projector(W @ Ein[1])
+        M = (W.conj().T @ P[1] @ W)[m:3*m, m:3*m]
+        M = M.reshape(2, m, 2, m).trace(axis1=1, axis2=3)/m
+        f, g = (M[0, 0]-M[1, 1]).real, 2*M[0, 1].imag
+        if name == "complex":
+            check("complex cosine and sine", [f, g], [0., .5])
+        signed, squared = [], []
+        for j in range(16):
+            t = pi*j/16
+            V = expm(-1j*t*H)
+            c = np.cos(2*t)
+            p = .75*(1-c*c)
+            vals = probabilities(V)
+            delta = vals[1, 0]-vals[1, 3]
+            check("two quadratures", delta, p*(c*f+np.sin(2*t)*g))
+            check("terminal likelihood", vals[3, 0], np.sin(t)**6)
+            check("general incident motion", np.trace(K @ V @ (P[0]-P[3]) @ V.conj().T)/m,
+                  p*c)
+            signed.append(delta*c*(1-p/3))
+            squared.append(delta**2)
+        check("signed direction", np.mean(signed), 21*f/256)
+        check("unsigned direction", np.mean(squared), 9*(f**2+5*g**2)/256)
+        rows.append([name, m, f, g, np.mean(signed), np.mean(squared)])
+    save("calibrated.csv", "model matter_dim f g signed_over_r2 mean_square_contrast", rows)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot", action="store_true", help="redraw the vector figures")
@@ -302,6 +360,7 @@ def main():
     paths()
     arbitrary_groups()
     history_cost()
+    calibrated_exchange()
     if args.plot:
         from figures import draw
         draw()
