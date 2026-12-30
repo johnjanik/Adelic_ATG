@@ -83,6 +83,23 @@ def clean():
     print(n,'complex input and reference tests with program reset passed.')
 
 
+def matching():
+    # Rows of list[k] are the four processor coordinates of code m_{S_k}.
+    active=np.array([labels.index(route(partners(A))) for A in words])
+    projection=(active[:,None]==np.repeat(np.arange(10),4)[None,:]).astype(int)
+    assert (projection.sum(axis=1)==4).all()
+    assert (projection.sum(axis=0)==2).all()
+    # Every extremal input word against the processor law has match mass 1/10.
+    for row in projection:
+        assert F(int(row.sum()),40)==F(1,10)
+    coords=[(i,int(4*k+j)) for i,k in enumerate(active) for j in range(4)]
+    assert len(set(coords))==80 and all(projection[q]==1 for q in coords)
+    # On the incoherent reference with uniform data this lower bound is exact.
+    assert sum(abs(F(int(x),80)-F(1,800)) for x in projection.flat)/2==F(9,10)
+    print('The matching projection separates every processor slice by at least 9/10.')
+
+
 if __name__=='__main__':
     redundant()
     clean()
+    matching()
