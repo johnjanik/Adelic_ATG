@@ -350,4 +350,81 @@ There are $\binom3i^2$ possible targets at distance $i$. Their aggregate is bino
 
 \boxx{\tagline{A common prediction}No pairing label need be reported at the end. The label must still distinguish the blocks when the state and its modular action are formed. The twenty-word scalar symmetry obstruction of the \gen{13} applies to a smaller algebra.}
 
+\pg{13}{What information must survive until transfer?}{CLASSICAL OUTCOMES AND A COHERENT EXTENSION}
+Let $C\ket A=\ket{A^c}$. On every paired block the normalized evolution at $t=\pi/2$ acts as $\ii C$, with the scalar part of the logarithm suppressed. If the matching is read classically and then forgotten after transfer, the complete channel is
+\[
+        R\longmapsto C\Lambda(R)C^*,\qquad
+        \Lambda(R)=\tfrac16\sum_\pi P_\pi R P_\pi .
+\]
+For the ten unordered complementary pairs let $E_{\rm comp}$ delete entries between different pairs. By the incidence count of p.~12,
+\[
+                   \Lambda=\tfrac13\id+\tfrac23 E_{\rm comp}.
+\]
+Consequently the reversal is exact on a superposition of any word and its complement, including entanglement with an independent reference. Coherences between different complementary pairs shrink by a factor of three.
+
+\subh{Can the flag be returned coherently?}
+The isometry
+\[
+        W\psi=\bigoplus_\pi P_\pi\psi/\sqrt6
+\]
+is a coherent implementation of the record. Let $U(t)$ be the direct sum of the centered branch motions. Since $C$ commutes with every $P_\pi$,
+\[
+                     U(\pi/2)W=\ii W C .
+\]
+Thus an apparatus that keeps the amplitudes coherent may undo $W$ on its range at transfer and recover the entire input reversed. At intermediate times the image of $W$ need not be invariant. The check in \texttt{motion.csv} calculates the norm of $(I-WW^*)U(t)W$.
+
+\boxx[alert]{\warn{Which modular flow?}The density $W\rho W^*$ on the whole 120-dimensional space has rank twenty. Its restriction to the block algebra gives the faithful density on p.~12. Using that block action on coherent amplitudes is a particular extension. The abstract modular automorphism of the direct sum is insensitive to different scalar offsets on its blocks. A coherent readout needs the common phase convention.}
+
+\pg{14}{Classify the possible state updates}{WHEN LOCAL MODULAR INCLUSIONS RECOVER THE CLOCK}
+Allow any instrument with the following properties. It keeps each input word unchanged, reports a compatible matching with certainty, respects permutations of the six records and retains only the matching and the quantum word. Every Kraus operator for a branch is diagonal because a pure position input stays on its ray. Permutations fixing a word act transitively on its six valid matches. Thus each effect is $P_\pi/6$.
+
+The associated Gram matrix of the diagonal Kraus coefficients, multiplied by six on the cube, is positive with diagonal one. The stabilizer of a matching permutes its pairs and exchanges their ends. Entries depend only on cube distance $i$ and are real by symmetry. Write them $g_i$, with $g_0=1$. Then the conditional density is
+\[
+                  (\rho_{\rm out})_{vw}=\tfrac18 g_i x^i,\qquad
+                     i=d_{\rm cube}(v,w).
+\]
+It is faithful, since the input is faithful and every diagonal weight is positive.
+
+\subh{Impose modular inclusions within the branch}
+If each full logical pair algebra $M_2$ in the eight-word block admits an output-state-preserving conditional expectation, the density is a product. Indeed the expectation onto the first factor sends every spectator operator into its scalar center. Bimodularity factors the joint moments. Repeat for the other factors. Conversely a product state supplies the expectations by partial evaluation. Comparing entries gives
+\[
+               g_i=c^i,\qquad -1\le c\le1,\qquad
+               \rho_{\rm out}=\big((I+cxX)/2\big)^{\otimes3}.
+\]
+Independent random signs on the three logical levels realize every $c$. The rate becomes $\atanh(cx)$ with its sign.
+
+\boxx{\tagline{Conditional uniqueness}If even one complementary off-diagonal matrix unit is preserved when the outcome is forgotten, covariance gives $g_3=1$. Together with these inclusions this forces $c=1$. The Gram matrix is all ones, so the instrument is exactly $\Gamma$. Neither position probabilities nor the inclusions alone force this final coherence.}
+
+\pg{15}{A second characterization by delayed arrival}{THE CLOCK LAW AS A TEST OF THE INSTRUMENT}
+In the symmetric class of p.~14, delay plus a nonzero complement transition implies the same product structure, even without imposing a conditional expectation. Write $B_i$ for the matrix indicating Hamming distance $i$ on the three-bit cube. The logarithm of the branch density is also invariant under the cube symmetries. Thus it has the form
+\[
+                H=b_0I+b_1B_1+b_2B_2+b_3B_3 .
+\]
+For arrival probability $o(u^4)$ the endpoint entries of $H$ and $H^2$ must vanish. The first gives $b_3=0$. The second gives $6b_1b_2=0$, by counting the six intermediate words. If $b_1=0$ every remaining move preserves parity, so arrival is impossible. Therefore $b_2=0$ and
+\[
+                   H=b_0I+b_1(X_1+X_2+X_3).
+\]
+Exponentiation recovers $g_i=c^i$, with $\tanh b_1=cx$. Conversely every $c\ne0$ in this family gives exactly $\sin^6(u\,\atanh(cx))$.
+
+\subh{What is actually fixed?}
+The complete probability curve in the original modular units fixes $|c|=1$. A simultaneous sign reversal $c=-1$ leaves that curve unchanged, but multiplies the endpoint coherence by $-1$. Requiring this coherence unchanged fixes $c=1$. Requiring only the same probabilities on arithmetic positions permits $c=0$, where the branch state is tracial and there is no motion at all.
+
+\boxx[alert]{\warn{Logical direction}This converse can diagnose an apparatus. It cannot be used to deduce its operation by presupposing a delayed transfer. The pre-logarithm test on p.~14 requires genuine modular inclusions for the output and preservation of a complementary coherence. The next example keeps that coherence yet fails those inclusions.}
+
+\pg{16}{Why sharp searches for a partner fail}{THE SAME OUTCOMES WITH A DIFFERENT DENSITY}
+Try an apparently equivalent procedure. At $2r$ active sites, choose an edge uniformly at each attempt and sharply measure $D_e$. If it fails, keep the projected state and try again with replacement. When it succeeds, record the pair and proceed. Discard the failed attempts. For each word the first successful edge is uniform over its $r^2$ valid options. Hence the final matching probabilities agree with p.~9.
+
+\subh{Calculate the off-diagonal entry}
+Take two words at distance $i$ on the remaining constant-count space. Of the $r^2$ valid edges of each word, $(r-i)^2+i^2$ are valid on both. Thus the union of valid edges has size $r^2+2i(r-i)$. For a common successful edge the only histories contributing to the matrix entry are failures on both words followed by this success. Summing the geometric series gives weight
+\[
+        \frac{1}{r^2+2i(r-i)}\qquad\text{instead of}\qquad\frac1{r^2}.
+\]
+For a fixed final matching, the distance is the number of pairs reversed between the two words. At distance one or two on the original cube, the first attenuation is $9/13$. Of the six orders of the successes, one third leave the two remaining pairs both equal or both reversed, and two thirds leave exactly one reversed. The second attenuation averages to $1/3+(2/3)(4/6)=7/9$. The last pair has no loss. Consequently
+\[
+                  \boxed{(g_0,g_1,g_2,g_3)=(1,7/13,7/13,1).}
+\]
+The endpoints stay coherent, but the three logical factors are correlated.
+
+\boxx[alert]{\warn{Experimental distinction}The complete list of attempted sharp tests can distinguish words inside a successful cube. Erasing that list leaves the disturbance. The no-detection evolution on p.~10 is scalar on the active sector. It discloses no such information. The exact calculation in \texttt{paths.csv} checks every pair of words on all fifteen cubes.}
+
 \end{document}
