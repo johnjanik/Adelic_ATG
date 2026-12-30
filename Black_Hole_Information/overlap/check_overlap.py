@@ -191,3 +191,146 @@ def check_records(states):
         check("unconditioned witness", witness, v)
         rows.append([name, v, w, gap, np.log(vals[1]/vals[0]), witness.real or 0.0, dist])
     table("routes.csv", "law v w0 clock_gap frequency witness diagonal_frobenius", rows)
+
+
+def check_middle():
+    _, _, ell, kappa = clock(a0)
+    tstar = pi/(2*abs(kappa))
+    rows = []
+    for m in [*np.linspace(-1, 1, 201), 1j, np.exp(-0.2j), 0.4+0.3j, -0.2j]:
+        T = exchange(m)
+        h = np.eye(8) + ell*kron(X, T)
+        logh = hermitian_function(h, np.log)
+        speed = sqrt(norm2(comm(logh, B8)))
+        scale = abs(ell)*abs(1-m)/sqrt(2)
+        assert scale/(1+abs(ell))-1e-12 <= speed <= scale/(1-abs(ell))+1e-12
+        check("density commutator", norm2(comm(h, B8)), scale**2)
+        check("readout ratio", np.trace(h @ D1)/np.trace(h @ D0), np.real(m))
+        dim = 16 - np.linalg.matrix_rank(kron(T, I4)-kron(I4, T.T), tol=1e-10)
+        assert dim == (10 if np.isclose(abs(m), 1) else 8 if m == 0 else 6)
+        if np.iscomplexobj(m):
+            continue
+        for t in (0, tstar/3, tstar, 2*tstar):
+            observed = norm2(conj(expm(1j*t*logh), B8)-B8)
+            predicted = sum(np.sin(t/2*np.log((1+s*ell)/(1+s*ell*m)))**2 for s in signs)
+            check("reduced curve", observed, predicted)
+            # Average the discrepancies only after separately flowing each fibre.
+            before = 0
+            for b in signs:
+                U = expm(1j*t*kappa*kron(X, exchange(b)))
+                before += (1+b*m)/2 * norm2(conj(U, B8)-B8)
+            check("resolved curve", before, np.sin(kappa*t)**2*(1-m))
+            if t == tstar:
+                rows.append([m, 1-m, observed, speed, dim])
+    assert all(r[2] > s[2] for r, s in zip(rows, rows[1:]))
+    table("visibility.csv", "v resolved_sq reduced_sq initial_speed fixed_dimension", rows)
+    scales = []
+    for a in (0.01, 0.025, 0.05, 0.1, 0.2, 0.4, 0.8, 1, 1.5):
+        z, d, ell, kappa = clock(a)
+        m0 = d*ell/(4*z)
+        check("calibration", m0, expm(-a*H)[2, 1]/(4*z))
+        scales.append([a, ell, kappa, pi/(2*abs(kappa)), d/(2*z), m0])
+    table("calibration.csv", "a ell kappa optimal_time middle_mass whole_mean_M0", scales)
+
+
+def check_overlap():
+    def E_A(M):
+        return kron(partial(M, (2, 4, 2), [0, 1])/2, I)
+
+    def E_B(M):
+        blocks = partial(M, (2, 4, 2), [1, 2])/2
+        y = (blocks[::2, ::2]+conj(S, blocks[1::2, 1::2]))/2
+        return kron(I, y, P)+kron(I, conj(S, y), Q)
+
+    def E_O(M):
+        y = partial(M, (2, 4, 2), [1])/4
+        return kron(I, (y+conj(S, y))/2, I)
+
+    # Test every matrix unit in the ambient factor of page 10.
+    columns = []
+    for M in np.eye(256).reshape(256, 16, 16):
+        E = E_O(M)
+        check("projection AB", E_A(E_B(M)), E)
+        check("projection BA", E_B(E_A(M)), E)
+        columns.append(E.ravel())
+    assert np.linalg.matrix_rank(np.stack(columns), tol=1e-10) == 10
+    ell = clock(a0)[2]
+    for b in (1, -1, 0, 1j, 0.5-0.1j):
+        h = np.eye(16)+ell*kron(X, exchange(b), I)
+        check("trace on second factor", E_B(h), np.eye(16))
+        check("trace on intersection", E_O(h), np.eye(16))
+        largest = max(norm2(comm(h, x.reshape(16, 16))) for x in columns)
+        assert (largest < 1e-20) == (b == 1)
+    # A pair of overlapping two-cell regions embedded in three full cells.
+    # Use a product reference trace with a faithful perturbation on each private cell.
+    for b in signs:
+        local = (np.eye(8)+ell*kron(X, exchange(b)))/8
+        private = np.diag([0.4, 0.6])
+        phase = hermitian_function(private, lambda x: x**(0.31j))
+        for Y1 in (B8, kron(Z, XL), kron(X, Z, Z)):
+            u = hermitian_function(local, lambda x: x**(0.31j))
+            full = kron(I, Y1, I)
+            left, right = kron(phase, u, I), kron(I, u, phase)
+            check("complete cell action", conj(left, full), conj(right, full))
+        check("ordered positions", conj(exchange(b), kron(Z, I)), kron(I, Z))
+        check("shared clock", comm(exchange(b), S), np.zeros((4, 4)))
+    assert norm2(comm(C, B)) > 0.4
+
+
+def check_loops():
+    points = list(product(signs, repeat=2))
+    rows = []
+    for values in product(signs, repeat=4):
+        f = dict(zip(points, values))
+        errors = [(f[x, y]*f[y, z]-f[x, z])**2 for x, y, z in product(signs, repeat=3)]
+        defect = sum(errors)/len(errors)
+        v = sum(values)/4
+        receiver = all(f[x, -1] == f[x, 1] for x in signs)
+        approx = min(sum((f[x, y]-f[x, z]*f[y, z])**2 for x, y in points)/4 for z in signs)
+        assert approx <= defect
+        if receiver:
+            check("receiving law", defect/2, 1-v)
+        if defect == 0:
+            check("flat law", v, ((f[1, 1]+f[-1, 1])/2)**2)
+        rows.append([*values, int(receiver), v, defect/4, approx])
+    assert sorted(r[5] for r in rows if r[6] == 0) == [0, 1]
+    table("triangles.csv", "b_mm b_mp b_pm b_pp receiver_only v failure best_anchor_sq", rows)
+
+    # Check the shared sum against all three edge operators on three labels.
+    axes = (1, 1j, np.exp(0.37j))
+    total = np.zeros((8, 8), complex)
+    for i, u in enumerate(axes):
+        parts = [I]*3
+        parts[i] = u*V + np.conj(u)*V.T
+        total += kron(*parts)
+    for i, j in ((0, 1), (1, 2), (0, 2)):
+        order = [i, j, 3-i-j]
+        perm = np.eye(8).reshape(2, 2, 2, 8).transpose(*order, 3).reshape(8, 8)
+        for s in signs:
+            link = kron(exchange(s*axes[i]*np.conj(axes[j])), I)
+            branch = conj(perm.T, link)
+            check("three-label shared sum", norm2(comm(branch, total)), 4*(1-s))
+    # A square with independent sign per signal vertex, two spare vertices.
+    for x, y in product(signs, repeat=2):
+        assert x*y*y*x == 1
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Please run Python with assertions enabled.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plot", action="store_true", help="also generate the vector figure")
+    args = parser.parse_args()
+    check_records(check_path())
+    check_middle()
+    check_overlap()
+    check_loops()
+    print("PASS. Four-stage matrix dimension 64, 32 equilibrium paths, 16 sign tables.")
+    print("Both trace projections tested on all 256 matrix units. Intersection dimension 10.")
+    print("201 real mixtures and 4 complex first moments. Two exactly consistent binary tables.")
+    print(f"All {len(residuals)} numerical checks had maximum entrywise residual below 2e-11.")
+    for label in sorted(residuals):
+        print("PASS", label)
+    if args.plot:
+        from figures import draw
+        draw()
