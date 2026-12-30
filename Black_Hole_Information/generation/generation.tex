@@ -263,4 +263,175 @@ For $n$ pairs the same computation gives $\sin^{2n}t$, width $2n$ in these units
 
 \boxx[alert]{\warn{Selection}The count of three follows within this family if one asks for exactly four cyclic levels or a strictly sixth-order onset. Replication and the one-pair pulse alone put no such restriction on $n$.}
 
+\pg{09}{Which spectrum is calibrated?}{AMPLITUDES, MODULAR DIFFERENCES AND THE IDLE SECTOR}
+Write $R\ket{k}_{\rm sym}=\ket{3-k}_{\rm sym}$. The centered $h_4$ gives $e^{-\ii\pi h_4/2}=\ii R$. A literal amplitude reversal at $\pi/2$, relative to an idle complement, needs
+\[
+ e^{-\ii\pi(cI+h_4)/2}=R
+        \quad\Longleftrightarrow\quad c\in1+4\Z .
+\]
+The representative $c=1$ has the least absolute offset and levels $\{-2,0,2,4\}$. Choosing a relative phase against the idle sector has operational meaning if interference with that sector is tested. The adjoint action within the block cannot distinguish offsets.
+
+\subh{Two ordinary normalizations}
+In units of $\beta$, the logarithm relative to the normalized trace on the eight states restricts to
+\[
+ h_4-\frac{3\log\cosh\beta}{\beta} I .
+\]
+If the state and trace are both reconditioned on the symmetric block, the scalar becomes $-\log(\cosh\beta\cosh 2\beta)/\beta$. This follows from $\Tr(e^{\beta h_4})/4=\cosh\beta\cosh 2\beta$. Neither prescription selects $+1$.
+
+\subh{The standard modular representation}
+On the Hilbert space of matrices for the four-dimensional block, the logarithm of the modular operator, divided by $\beta$, acts as
+\[
+ Y\longmapsto h_4Y-Yh_4,\qquad
+ \spec=\{-6,-4,-2,0,2,4,6\}.
+\]
+Fix the right column $\{\,\ket v\bra{e_{-1}}\,\}$ for an eigenvector $h_4e_{-1}=-e_{-1}$. It is invariant under left multiplication and modular evolution. There the generator is exactly $h_4+I$. The right eigenvalues $-3,1,3$ give three other lifts of the same left action.
+
+\boxx{\tagline{What is intrinsic here}The paired state gives the rate and relative levels, and its standard representation contains the desired calibration. Using that particular column, or a particular phase against idle states, is a further selection.}
+
+\pg{10}{Can arithmetic addresses supply the matching?}{A REPLICA RULE USING ONLY EXISTING POSITIONS}
+Specify complementary endpoints on six ordinary records, with three upper on each side of the reversal. Every matching across the two sides defines an eight-word pair space. Their common intersection consists of just the two endpoints. Their union is the set of all twenty words of weight three. No fixed matching is invariant under independent permutations of the sides.
+
+\subh{Use a fluctuating position}
+Let $y$ be the 2-adic component of the second arm of one record and put $b(y)=2^{-\nu_2(y)}y$ almost surely. This unit is unchanged by the marked shift by 2. It commutes with the marked level matrices. Multiplication of $y$ by any 2-adic unit preserves the windows, trace, reference, marks and pulse, since it commutes with all rational multiplications and fixes the real coordinates.
+
+For any level matrix $A$, the measure $B\mapsto\rho_s(1_{b\in B}A)$ is therefore invariant under all unit multiplications. By uniqueness of normalized Haar measure it equals $\rho_s(A)$ times Haar measure, including for off-diagonal entries. Thus the six units are independent uniform tags in this measurement. Odd rational arrows can change them. No conservation under the full pulse is needed.
+
+\subh{Two equally admissible rules}
+Order each side by the successive binary digits after the leading unit bit, from low to high. Match equal ranks, or instead match opposite ranks. Both rules respect relabeling within either side and interchange of sides. Conditional on the tags both give the paired clock, on different physical words. Neither rule respects arbitrary independent changes of the unit coordinates.
+
+\boxx{\tagline{Finite precision}With $k$ digits per tag, reject ties within either side. The probability of no ties is $[(1-2^{-k})(1-2^{1-k})]^2$, about $0.998536$ at $k=12$. These are digits after the valuation. A fixed precision in the original positions would also require a cutoff on $\nu_2(y)$.}
+
+\pg{11}{What if only total occupation is marked?}{THE SAME ENDPOINTS IN A LARGER NEUTRAL SPACE}
+Before specifying any matching, keep exactly three upper levels among the six ordinary records. The reference remains tracial on the levels. All matrix units here are products of neutral marked moves. The mass is $20(ad)^3$, or $1.3870\,10^{-19}$ at zero pulse. Both this test and the paired test commute with the reference modular motion.
+
+Write $A,B$ for three-element subsets of $\{1,\dots,6\}$ and $d(A,B)=3-|A\cap B|$. Let $A_i$ be the matrix indicating distance $i$. There are $i$ changes of each sign, so the unnormalized entry is $(ad)^{3-i}|z|^{2i}$. The normalized density is
+\[
+    \frac{M(x)}{20},\qquad M(x)=I+xA_1+x^2 A_2+x^3 A_3 .
+\]
+Here $A_3$ is complementation. Restricting this state to any paired block and normalizing gives exactly $\rho_x^{\otimes3}$. The conditional chance of a specified paired block in this experiment is $8/20$.
+
+\subh{Counting the one-step exchanges}
+At distance $i$ from a starting word the numbers of neighbors moving inward, staying in the layer and moving outward are $i^2,2i(3-i),(3-i)^2$. Choose one upper to drop and one lower to add. In the normalized sums over layers of sizes $1,9,9,1$, the adjacency $A_1$ has matrix
+\[
+    \begin{pmatrix}
+    0&3&0&0\\3&4&4&0\\0&4&4&3\\0&0&3&0
+    \end{pmatrix}.
+\]
+This is the Johnson graph $J(6,3)$. The within-layer exchanges are already visible to first order in $x$.
+
+\boxx[alert]{\warn{A different question}This experiment includes all matched words at once. It keeps the coherences between them. Selecting one matching at random and forgetting its name would generally remove some of those coherences.}
+
+\pg{12}{The global logarithm has a direct transition}{AN EXACT CALCULATION AT EVERY NONZERO COHERENCE}
+The neighbor counts on p.~11 give the coefficient of $A_i$ in $A_1 A_j$ by taking the count from layer $i$ to $j$. They express $A_2,A_3$ as polynomials in $A_1$ and give its four eigenvalues $\theta_k$. Form the projectors
+\[
+    E_k=\prod_{l\ne k}\frac{A_1-\theta_l I}{\theta_k-\theta_l}.
+\]
+Taking traces and substituting the polynomials gives the following table. By permutation symmetry every diagonal entry of $E_k$ is $w_k/20$.
+
+\begin{center}
+\begin{tabular}{@{}crrcl@{}}
+\toprule
+$k$ & $\theta_k$ & $w_k=\rank E_k$ & $A_3$ & $\nu_k$ for $M(x)$\\
+\midrule
+0 & 9 & 1 & $+1$ & $(1+x)(1+8x+x^2)$\\
+1 & 3 & 5 & $-1$ & $(1-x)(1+4x+x^2)$\\
+2 & $-1$ & 9 & $+1$ & $(1-x)^2(1+x)$\\
+3 & $-3$ & 5 & $-1$ & $(1-x)^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Set $g_k=\log\nu_k$. The amplitude from a word to its complement, up to a common phase, and the corresponding entry of $\log M$ are
+\[
+  a_x(u)=\sum_{k=0}^3\frac{(-1)^kw_k}{20}e^{-\ii u g_k},
+  \qquad \gamma(x)=\frac{g_0-5g_1+9g_2-5g_3}{20}.
+\]
+Direct differentiation yields
+\[
+ \gamma(0)=0,\qquad
+ \gamma'(x)=\frac{12x^2}{(1-x^2)(1+4x+x^2)(1+8x+x^2)} .
+\]
+Thus $\gamma=4x^3+O(x^4)$ and $\gamma>0$ for $0<x<1$.
+
+\boxx[alert]{\warn{No exact delay}At any such $x$, $|a_x(u)|^2=\gamma^2u^2+O(u^4)$. Both endpoints belong to every paired block. Even this one matrix entry distinguishes the compression of the logarithm from the logarithm of the compression, whose corresponding entry is zero.}
+
+\pg{13}{Can permutation symmetry repair the delay?}{AN OBSTRUCTION FOR ANY SCALAR GENERATOR}
+Allow any self-adjoint matrix $K$ on the twenty words that commutes with all six-site permutations. Each ordered pair of words is classified up to permutation by its distance. Hence $K$ is a linear combination of the $A_i$, equivalently
+\[
+                       K=\sum_{k=0}^3 e_k E_k .
+\]
+Suppose a starting word goes perfectly to its complement at time $T>0$, allowing a common phase. Each spectral weight in the table on p.~12 is positive. For equality in the triangle inequality all four signed phases must agree. Thus
+\[
+             n_k=(e_k-e_2)T/\pi\in\Z,\qquad n_k\equiv k\pmod2.
+\]
+In particular $n_2=0$, and $a=n_1,b=n_3$ are odd.
+
+\subh{Impose the first two zeros}
+Delayed arrival means probability $o(t^4)$ at small time. The first and second derivatives of the amplitude must vanish. Shifting and rescaling the generator preserves these zeros. The two signed moments give
+\[
+              n_0=5(a+b),\qquad n_0^2=5(a^2+b^2).
+\]
+Substituting gives
+\[
+               0=10(2a+b)(a+2b).
+\]
+Both factors in parentheses are odd, a contradiction. Thus even freedom to replace the logarithm by an arbitrary symmetric scalar interaction cannot give both properties.
+
+\boxx{\tagline{Symmetry being tested}The generator treats all six sites equally, before choosing the starting word. A fixed matching reduces that symmetry. A matching read from the addresses can be equivariant, but then the generator acts on more than the twenty words. Once endpoint-dependent interactions are allowed the full permutation hypothesis also needs to be reconsidered.}
+
+For coupled matter there is a related obstruction at minimum spectral width on p.~20. The integer argument above uses scalar eigenvalues in each permutation sector.
+
+\pg{14}{What a weak pulse can conceal}{THE FIRST TRANSFER SCALE}
+For bounded $t=\beta u$ as $x\to0^+$,
+\[
+      \beta^{-1}\log M(x)=A_1+O(x).
+\]
+The exponential converges uniformly on each such bounded interval. The limiting probability has onset $36t^6$ since there are 36 shortest paths to the complement. This sixth-order behavior in the limit coexists with the quadratic onset at every fixed $x>0$.
+
+\noindent\includegraphics[width=\linewidth]{clocks.pdf}
+
+With $z=e^{-2\ii t}$ and $c=\cos2t$, the endpoint probability for $A_1$ is
+\[
+ \left|\frac{z^6-5z^3+9z-5}{20}\right|^2
+     =\frac{(1-c)^3(40c^3+84c^2+72c+29)}{50}.
+\]
+Its derivative in $c$ is $-3(c-1)^2(2c+1)^2(4c+1)/10$. The maximum is $625/1024$ at $c=-1/4$. At the paired transfer time $t=\pi/2$, the global limit gives $4/25$.
+
+\boxx[alert]{\warn{Order of limits}This upper bound concerns the limiting generator. Subleading frequency corrections accumulate over long times. Using the bound for arbitrary waiting times at a fixed small $x$ would miss an almost perfect transfer.}
+
+\pg{15}{The sharp time for almost perfect transfer}{A SECOND SCALE IN THE GLOBAL EXPERIMENT}
+Let $\delta_i=g_{i-1}-g_i$ be the three consecutive gaps from p.~12. By substitution,
+\[
+ \begin{aligned}
+ \delta_3&=2\beta,\qquad
+ d=\delta_2-2\delta_3=\log\frac{(1+4x+x^2)(1-x)}{(1+x)^3}
+                       =-6x^2+O(x^3),\\
+ \delta_1&=3\delta_3+4d+20\gamma .
+ \end{aligned}
+\]
+For success tending to one as $x\to0^+$, all signed phases must approach one another. Indeed the deficit in their weighted mean square modulus is a sum of squared pair differences with strictly positive fixed weights. Each $u\delta_i$ must approach an odd multiple of $\pi$. Thus $ud$ must too, so every successful sequence satisfies
+\[
+                     \liminf_{x\to0^+} x^2u\ \ge\ \pi/6
+                     \qquad (u>0).
+\]
+
+\subh{An explicit sequence attaining the bound}
+Choose an odd integer $l$ nearest $\delta_3/|d|$, and wait until $U=l\pi/\delta_3$. Then $Ud=-\pi+O(x)$, $U\gamma=O(x)$ and all three gap phases equal odd multiples of $\pi$ to $O(x)$. It follows that
+\[
+             x^2 U\to\pi/6,\qquad 1-|a_x(U)|^2=O(x^2).
+\]
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$x$ & Global at paired time & $x^2 U$ & Global error at $U$\\
+\midrule
+$10^{-2}$ & 0.166802 & 0.549760 & $1.14\,10^{-3}$\\
+$10^{-3}$ & 0.160075 & 0.526217 & $1.22\,10^{-5}$\\
+$10^{-5}$ & 0.160000 & 0.523625 & $1.23\,10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxx{\tagline{Consequence for the pulse}The two scales are proportional to $s^{-2}$ and $s^{-4}$ respectively. Observing an excellent final transfer, without its time or early behavior, would not distinguish the experiments. These statements concern conditional modular evolution.}
+
 \end{document}
