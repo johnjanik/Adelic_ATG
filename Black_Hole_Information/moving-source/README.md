@@ -23,7 +23,7 @@ The bounds concern the supplied current realization and arithmetic reference mea
 
 ## Reproduction
 
-Run from this directory with assertions enabled. The only Python dependency beyond the standard library is ReportLab for the figures. Keep the sibling files [arithmetic.py](../direction/arithmetic.py), [source.py](../local-flip/source.py) and [check_conserved.py](../conserved/check_conserved.py) in place. The PDF requires pdfLaTeX and the packages in the preamble. Python 3.12 and ReportLab 4.4.9 were used for the recorded run.
+Run from this directory with assertions enabled. The imported conservation checker uses NumPy. The figures use ReportLab. Keep the sibling files [arithmetic.py](../direction/arithmetic.py), [source.py](../local-flip/source.py) and [check_conserved.py](../conserved/check_conserved.py) in place. The PDF requires pdfLaTeX and the packages in the preamble. Python 3.12, NumPy 2.3.5 and ReportLab 4.4.9 were used for the recorded run.
 
 ~~~sh
 set -e
