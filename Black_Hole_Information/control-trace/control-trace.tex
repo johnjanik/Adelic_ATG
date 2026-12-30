@@ -73,20 +73,19 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 
 
 \pg{01}{The trace on the controls}{CAN ONE PREPARATION SUPPLY TWO DIFFERENT ROLES?}
-The detector has twenty balanced input words. It needs to know only which three of five possible partners can respond. Two complementary words give the same list. Their arithmetic probabilities add to $1/10$ for each of the ten lists.
+The twenty balanced data words of the arithmetic detector have ten possible lists of partners. The pulsed input is coherent. Can it supply tracial controls and a moving modular pointer without sacrificing the quantum information?
 
-\boxx{\tagline{A local answer}The neutral pointer exchanges and position measurements generate an algebra with exactly these ten alternatives. On that algebra the original pulsed preparation itself has uniform control weights and the arithmetic pointer state. The state can be restricted mathematically without measuring the list.}
+\boxx{\tagline{A reversible construction}Couple five data bits to five auxiliary pairs from the same pulse by neutral phase operations. The original controls now have density $I_{20}/20$. Use the relative modular clock on the controls and the moving pointer. Undo the couplings. The auxiliaries return exactly, even with a reference. This requires no measurement of a data word or pure auxiliary register.}
 
-There is also a reversible realization. Five controlled swaps write the list on five spare records. The reduced register is exactly $I_{10}/10$. The processor acts on this register and the pointer. Reversing the swaps restores the spare records. The construction agrees with the desired gate on superpositions and on inputs entangled with a reference.
+\subh{How much of this is forced?}
+If each independently prepared auxiliary responds only to its own data site, a clock preserving the words and reaching every valid partner requires the trace. Each possible two-site exchange tests a product of two overlaps. Every such product must vanish. At least five of six overlaps must therefore vanish.
 
-\subh{What survives the readout?}
-During the operation the data and register are correlated. Reset removes the auxiliary list record. Silence then preserves the entire input. If the partner outcome is produced and ignored, the best possible worst-case trace distance from the input is $3/10$, including a reference. The aligned arithmetic readout attains the bound.
+If a coupling may instead compare a site with the pivot, four auxiliary pairs suffice. They leave a nonzero coherence between every word and its complement. The full control marginal then differs from the trace by $x^3/2$ in trace distance, yet gives the identical local clock and exact reversal.
 
-\boxx[alert]{\warn{Limit of necessity}Uniform weights on the active labels do not force a trace on every physical memory. A larger, nontracial register gives the same relative clock. Nor is the relative clock on the full joint algebra the one just constructed. The existing assumptions allow the local mechanism without requiring every interaction to use it.}
+\boxx[alert]{\warn{The unresolved choice}The preparation forces uniform weights on the ten lists visible to the pointer. It allows both realizations on the twenty words. Including all auxiliary records in the modular calculation restores the obstruction to transfer. One must still justify physically which algebra supplies the clock.}
 
 \subh{Reading guide}
-Pages 2--6 derive the local state and quantify what restriction loses. Pages 7--12 construct and classify reversible control records. Pages 13--15 test how much of the pointer state is determined. Pages 16--20 derive the disturbance bounds and test the sign choices. Pages 21--22 return to the selection problem for modular inclusions.
-
+Pages 2--6 identify the pointer algebra. Pages 7--12 realize the ten labels with a reversible register. Pages 13--15 reconstruct the pointer and test calibration. \textbf{Pages 16--18 prove the direct construction and its limit.} Pages 19--23 show that silence preserves the entire input and that discarding the outcome costs at least $3/10$ in worst-case trace distance. Pages 24--25 return to the modular inclusion.
 
 \pg{02}{Two roles in one arithmetic preparation}{FIX THE RECORDS BEFORE CHOOSING A CLOCK}
 Use the matched lower and upper levels of the ordinary arithmetic mark. Their partial isometry is $V$ and the upper projection is $Q$. On one record the pulsed level matrix has diagonal $\alpha,\delta$ and cross entry $z$. Put $x=|z|^2/(\alpha\delta)$ with $0<x<1$. Compression to fixed occupation cancels opposite phases. The reference on that sector is tracial (\gen{5}).
@@ -197,7 +196,7 @@ Indeed $\Tr LG=1$. The Golden--Thompson bound is strict here. Across different l
 
 For a direct check, the Lie product formula along powers of two gives
 \[
-Z\le\Tr(\sqrt L\sqrt G)^2=1-\|[\sqrt L,\sqrt G]\|_{\rm HS}^2/2<1.
+Z\le\Tr\big[(\sqrt L\sqrt G)^2\big]=1-\|[\sqrt L,\sqrt G]\|_{\rm HS}^2/2<1.
 \]
 At each halving use $\Tr X^{2m}\le\Tr (X^*X)^m$ for $X=L^{1/(2m)}G^{1/(2m)}$ and cycle the factors. In Schur form the eigenvalues are positive and their squares are bounded by the diagonal of $X^*X$. Convexity gives the trace inequality.
 
@@ -424,7 +423,78 @@ Let $C\ket A=\ket{A^c}$. For $0<|c|<1$ real, $(I+cC)/20$ is faithful, permutatio
 
 \boxx[alert]{\warn{Relation to Foundations}On the stationary paired algebra in \prep, pp.~28--29, keeping the marked clock with independent positions and the specified first law selects a tracial reference there. The argument here uses different hypotheses and a finite balanced sector. Neither conclusion extends by itself to every physical control algebra.}
 
-\pg{16}{What does preserving coherence mean?}{A JOINT ISOMETRY, A SILENT RESULT AND AN UNREAD OUTCOME}
+\pg{16}{A trace on the original twenty controls}{A REVERSIBLE COUPLING TO THE SAME PULSED PAIRS}
+The arithmetic pulse supplies a second construction. Let the processor act directly on the original data and pointer. Keep separate auxiliary pairs available for reversal. No pure control register is needed in this version.
+
+\subh{One neutral phase per site}
+On each independent spare pair keep the one-upper sector. Its mass is $2\alpha\delta$ and its conditional density is
+\[
+       b_x=\tfrac12\begin{pmatrix}1&x\\x&1\end{pmatrix},
+       \qquad Z=\diag(1,-1),\qquad \Tr(b_x Z)=0 .
+\]
+This is the same arithmetic mark as on p.~2. No measurement of which member is upper is needed. On sites $1,\dots,5$ apply the commuting controlled phases
+\[
+  W=\prod_{j=1}^5\big[(I-Q_j)\otimes I+Q_j\otimes Z_j\big]
+     =\sum_A\proj A\otimes U_A,\qquad U_A=\prod_{j=1}^5 Z_j^{A_j}.
+\]
+These use position projections, have entries $\pm1$ and conserve the reference energy. Put $b=b_x^{\otimes5}$. The reduced control calibration after coupling has entries
+\[
+   (\rho_W)_{AB}=\rho_{AB}\Tr(b\,U_B^*U_A)
+                   =\rho_{AB}\mathbf 1_{\{A=B\}} .
+\]
+A single different bit yields a vanishing factor. The five bits determine the sixth by balance. Thus $\rho_W=I_{20}/20$ for both original phase preparations.
+
+\boxx{\tagline{The full control and pointer algebra now works}With the auxiliaries kept outside the processor, the two corner densities on $\HH$ are $G/80$ and $I_{80}/80$. Their relative motion is exactly $G^{\ii t}$. At the half-turn it gives $y_{S_A}$ on a ready input.}
+
+The unitary $W$ commutes with the controlled pointer gate at every time. Undoing $W$ after the gate therefore restores the auxiliary state, including any purification, while implementing the same gate on every coherent input. The effective trace is temporary. The input's phase information is in the joint system during the coupling.
+
+\pg{17}{When site locality forces the trace}{A NECESSITY THEOREM FOR INDEPENDENT AUXILIARIES}
+Allow an arbitrary independent auxiliary at each data site with density $b_i$. A controlled write applies a unitary $U_i(0)$ or $U_i(1)$ on it according only to the local bit. Set
+\[
+             r_i=\left|\Tr\big(b_i U_i(0)^*U_i(1)\big)\right|\le1 .
+\]
+A site without a coupling has $r_i=1$. As on p.~16, take the full relative clock on the data and pointer after restricting away the auxiliaries. Its control marginal satisfies
+\[
+       |(\rho_W)_{AB}|=\frac{x^{d(A,B)}}{20}
+                  \prod_{i\in A\mathbin{\triangle} B} r_i .
+\]
+
+\boxx{\tagline{Theorem}For $0<x<1$ this clock can preserve words and transfer to every valid partner at one common time if and only if at least five of the six $r_i$ vanish. This is equivalent to $\rho_W=I_{20}/20$.}
+
+Indeed every pair of sites $i,j$ occurs in a one-exchange edge of the balanced words. Its endpoints have different lists. Page 15 forces the entry to vanish, so $r_i r_j=0$ for every pair. At most one overlap can be nonzero. Any two distinct balanced words differ at two or more sites, hence every off-diagonal entry vanishes. Conversely, the trace gives the required gate by p.~16.
+
+For diagonal phases on a two-position auxiliary with masses $p,1-p$, the vanishing condition is $p e^{\ii a}+(1-p)e^{\ii b}=0$. It forces equal masses and opposite relative signs up to a scalar. The pulsed pair supplies precisely the required masses. The argument leaves the choice of the omitted site open. Coupling all six works symmetrically.
+
+\subh{A stability check}
+If every one-exchange entry has modulus at most $\epsilon/20$, pair the $2d$ differing sites to bound any distance-$d$ entry by $\epsilon^d/20$. The row counts are $9,9,1$. The operator norm bound by row sums gives
+\[
+    \tfrac12\|\rho_W-I_{20}/20\|_1
+       \le\tfrac12(9\epsilon+9\epsilon^2+\epsilon^3).
+\]
+This tests the control coherences directly. It does not assume a measured error in the clock is the same quantity.
+
+\pg{18}{Four comparisons leave a coherent alternative}{LOCALITY OF AN EXCHANGE AND LOCALITY AT ONE SITE DIFFER}
+Use four independent pairs in the same states as on p.~16. On pair $j$ control $Z_j$ by the original opposite-site comparison $D_j$, for $j=1,\ldots,4$. These four bits determine the list because the fifth is fixed by its size. They never tell complementary words apart. Tracing over the pairs in the calibration gives
+\[
+       (\rho_W)_{AB}=\rho_{AB}\mathbf1_{\{S_A=S_B\}},\qquad
+       \rho_W=\frac{I+x^3 C}{20},\qquad
+       \tfrac12\|\rho_W-I/20\|_1=\frac{x^3}{2}.
+\]
+Here $C$ flips all six bits. Its twenty singular values equal one. Page 15 gives exactly the same relative clock as the trace at every time. Adding a fifth pair controlled by $Q_0$ removes the residual term. Either write reverses perfectly after the gate.
+
+\subh{What this comparison tests}
+Both constructions use only the existing arithmetic levels, neutral operations and independent spares. The comparison-controlled gates share access to the pivot. They violate the single-site hypothesis on p.~17 while respecting the original two-site comparisons. In particular, independent spare preparation alone cannot force the full trace. Both procedures condition on occupation sectors, and require no pure program. The processor still accesses the data directly, so the capacity bound on p.~12 does not apply.
+
+\subh{Where to take the modular powers}
+Let $\widehat W$ denote either phase coupling on the full corner with its auxiliaries. It commutes with the corner projection. If the auxiliaries are included in the algebra defining both densities, functional calculus instead gives
+\[
+ [\widehat W(T\otimes b)\widehat W^*]^{\ii t}
+ [\widehat W(L\otimes b)\widehat W^*]^{-\ii t}
+      =\widehat W[(T^{\ii t}L^{-\ii t})\otimes I]\widehat W^*.
+\]
+Undoing the coupling returns the original obstruction on p.~5. The successful calculation uses a genuinely local relative clock with the auxiliaries still available for reversal. In \texttt{echo.py} the two local prescriptions agree in 40 numerical comparisons, including ten half-turn checks with purified auxiliaries.
+
+\pg{19}{What does preserving coherence mean?}{A JOINT ISOMETRY, A SILENT RESULT AND AN UNREAD OUTCOME}
 After reset, the data word controls the pointer vector $y_{S_A}$. Three different experiments on the same apparatus test three different properties.
 
 \subh{Keep the quantum pointer}
@@ -453,8 +523,8 @@ It equals one within each complementary pair and either $1/2$ or $3/4$ between l
 \]
 The supremum includes references. We will minimize over all implementations with the specified public outcome probabilities on basis inputs.}
 
-\pg{17}{The least disturbance is exactly three tenths}{A BOUND FOR EVERY INSTRUMENT WITH THE SAME STATISTICS}
-Let $N=20$ and let $K_{j\ell}$ be the Kraus operators of any instrument giving the probabilities $p(j|A)$ on p.~16. The index $\ell$ can include hidden records. Word changes and outcome-dependent recovery operations are allowed. Use the input $\ket\Omega=N^{-1/2}\sum_A\ket{A,A}$ with a reference copy.
+\pg{20}{The least disturbance is exactly three tenths}{A BOUND FOR EVERY INSTRUMENT WITH THE SAME STATISTICS}
+Let $N=20$ and let $K_{j\ell}$ be the Kraus operators of any instrument giving the probabilities $p(j|A)$ on p.~19. The index $\ell$ can include hidden records. Word changes and outcome-dependent recovery operations are allowed. Use the input $\ket\Omega=N^{-1/2}\sum_A\ket{A,A}$ with a reference copy.
 
 \subh{An upper bound on entanglement fidelity}
 The overlap of the resulting unread state with $\ket\Omega$ is
@@ -471,14 +541,14 @@ For each $j$ the diagonal vector $(\bra A K_{j\ell}\ket A)_\ell$ has norm at mos
 \subh{A matching upper bound}
 For the arithmetic channel the positive Gram matrix $G^{\rm out}$ has constant row sum $Nc$, where $c=7/10$. Removing its uniform eigenvector gives $G^{\rm out}-cJ_N\ge0$. Its diagonal is $1-c$. Division by $1-c$ gives a correlation matrix, hence a channel $\Psi$ by entrywise multiplication. Thus $\Phi=c\,\id+(1-c)\Psi$, which implies $e(\Phi)\le1-c$.
 
-\boxx{\tagline{Rigidity of equality}Attaining the lower bound requires every diagonal-vector bound to be tight. This rules out any change of word. Equality in each triangle inequality requires all nonzero diagonal vectors for that outcome to point along one common ray with the same phase. This fixes each branch map to the one on p.~16. It leaves a common phase per outcome untested by a classical readout.}
+\boxx{\tagline{Rigidity of equality}Attaining the lower bound requires every diagonal-vector bound to be tight. This rules out any change of word. Equality in each triangle inequality requires all nonzero diagonal vectors for that outcome to point along one common ray with the same phase. This fixes each branch map to the one on p.~19. It leaves a common phase per outcome untested by a classical readout.}
 
-\pg{18}{What a forgotten list costs}{RESIDUAL RECORDS AND INDEPENDENT REPETITIONS}
+\pg{21}{What a forgotten list costs}{RESIDUAL RECORDS AND INDEPENDENT REPETITIONS}
 Suppose an inaccessible record depends only on the list, with real overlap $\eta\in[0,1]$ between any two different lists. For example, use a common unit vector with amplitude $\sqrt\eta$ and an orthogonal list flag with amplitude $\sqrt{1-\eta}$. Its Gram matrix is
 \[
            H_{AB}=\eta+(1-\eta)\mathbf 1_{\{S_A=S_B\}} .
 \]
-For normalized silence the resulting channel multiplies entries by $H$. For the unread output it multiplies by $H\circ G^{\rm out}$ entrywise. Both are positive with constant row sums. For any such correlation matrix the normalized row sum $c$ is the entanglement fidelity, and the two bounds on p.~17 agree. Thus
+For normalized silence the resulting channel multiplies entries by $H$. For the unread output it multiplies by $H\circ G^{\rm out}$ entrywise. Both are positive with constant row sums. For any such correlation matrix the normalized row sum $c$ is the entanglement fidelity, and the two bounds on p.~20 agree. Thus
 \[
      e_{\rm silent}=\tfrac9{10}(1-\eta),\qquad
      e_{\rm unread}=\tfrac9{10}-\tfrac6{10}\eta .
@@ -491,7 +561,7 @@ The left endpoint models a permanent list copy and the right endpoint a clean re
 \subh{More than one copy}
 For $n$ separate words with the product conditional law of all $n$ public outcomes, the upper bound on fidelity factors as $(7/10)^n$, even for a collective instrument. The product arithmetic channel attains it since its Gram matrix has the corresponding constant normalized row sum. The optimum is $1-(7/10)^n$, already $0.51$ for two copies. This calculation concerns independent input slots. Retrying the same input after a silent result is a different experiment.
 
-\pg{19}{The exact cost of a sign error}{COHERENCE CAN CHANGE WHILE ALL THE COUNTS AGREE}
+\pg{22}{The exact cost of a sign error}{COHERENCE CAN CHANGE WHILE ALL THE COUNTS AGREE}
 For each list independently allow $\epsilon_S=\pm1$ and put
 \[
         y^\epsilon_S=\tfrac12\Big(\ket0+
@@ -516,7 +586,7 @@ Every entry of the difference is nonnegative. Take a nonnegative unit vector $b$
 
 Grouping complementary words now gives the displayed formula. An optimizing input can use one representative of each list with amplitudes $\sqrt{p_S}$. No external reference is needed to witness this particular error.
 
-\pg{20}{A finite gap for real hit signs}{EXACT CERTIFICATES FOR ALL 1,024 CHOICES}
+\pg{23}{A finite gap for real hit signs}{EXACT CERTIFICATES FOR ALL 1,024 CHOICES}
 For $w=\sum p_S v_S$ the optimality test is $v_T\cdot w\ge\|w\|^2$ for every $T$. Necessity follows by moving toward a single vertex. Sufficiency follows by expanding the squared norm about $w$. An optimum in five dimensions uses at most six affinely independent vertices by removing affine dependencies.
 
 \texttt{angles.py} groups the signs under permutations of the five sites and global sign. For each of the 18 classes it solves the equalities on candidate supports and checks the ten inequalities with exact rational arithmetic. The file \texttt{angles.csv} supplies one optimizing distribution per class.
@@ -544,7 +614,7 @@ The closest competitors use one sign on lists containing a chosen partner and th
 
 \boxx[alert]{\warn{Interpretation}The clock gives the negative uniform sign. Both uniform choices give the same classical instrument. Every other choice in this family has error at least $39/58$. This discrete gap concerns one real sign for all hits of each list. Arbitrarily small complex phase changes need not have a gap.}
 
-\pg{21}{Why the written trace cannot replace the data}{A MATCHING TEST FOR A MODULAR INCLUSION}
+\pg{24}{Why the written trace cannot replace the data}{A MATCHING TEST FOR A MODULAR INCLUSION}
 Return to the instant after the write. The processor is the forty-dimensional register and pointer corner $\HH_c$ on p.~9. Keep also the twenty-dimensional data system. Embed the original corner by
 \[
      V_{\rm w}\ket{A,a}=\ket{A}\otimes\ket{m_{S_A},a}
@@ -568,14 +638,14 @@ The dual map therefore changes the joint state by trace distance at least $9/10$
 
 \boxx[alert]{\warn{Two distinct obstructions}Restricting to the matched support removes the full processor factor because a code change alone can leave that support. Within the support the pointer algebra has a center, and p.~5 applies. On the whole product the match itself rules out the desired expectation. Neither result obstructs a unitary acting locally while retaining the data.}
 
-\pg{22}{What the preparation selects}{CONCLUSIONS AND A TEST FOR THE NEXT STEP}
+\pg{25}{What the preparation selects}{CONCLUSIONS AND A TEST FOR THE NEXT STEP}
 \subh{A local assignment follows from the marked interaction}
 On the corner of the previous detector, generate the observable algebra from the pointer positions and permitted exchanges. The list projections are products of return paths. Each has the same rank and the same arithmetic weight. The original pulsed preparation on this algebra gives the uniform control law and the moving arithmetic state without dephasing the data or specifying a trace independently.
 
-A reversible register makes the trace literal on ten dimensions. It is forced on the used space of a pure write that sees only equality comparisons and must be undone after the processor acts. The matching proof on p.~21 explains why this trace is compatible with strong correlations. It does not imply an independent tracial preparation.
+A reversible register makes the trace literal on ten dimensions. It is forced on the used space of a pure write that sees only equality comparisons and must be undone after the processor acts. The matching proof on p.~24 explains why this trace is compatible with strong correlations. It does not imply an independent tracial preparation.
 
 \subh{The present assumptions leave a physical choice}
-The full pulsed comparison forbids the transition. A larger controller can be nontracial with identical relative motion. The calibrated ready orbits determine the independent pointer only with additional position information, supplied here by the original spares. A detector may use a different rational sign even when its silent operation, probabilities and reset are perfect.
+For the original twenty words the local phase coupling on p.~16 gives a trace without a pure register. Successful transfer forces this trace under the single-site factorization on p.~17. Four comparisons with the pivot give a coherent alternative. Both constructions need a local clock. The joint pulsed comparison including the auxiliaries forbids the same transfer. The calibrated ready orbits identify the independent pointer with the help of one original position ratio.
 
 The minimum unread disturbance characterizes aligned branch maps at fixed statistics. If the silence probability $q$ is free, the same proof gives an optimum
 \[
@@ -583,7 +653,7 @@ The minimum unread disturbance characterizes aligned branch maps at fixed statis
 \]
 for three equally likely allowed hits conditional on detection. This favors inactivity when $q$ is unconstrained. Minimizing loss does not by itself explain the half-turn.
 
-\boxx{\tagline{Next question}Can the actual arithmetic interaction select the algebra generated by the moving pointer as the one whose relative modular motion drives the gate, while a reversible coupling retains the inaccessible data? A useful positive result would derive this dynamical rule and account for initialization of its register. Requiring a joint state-preserving expectation onto the processor already fails the matching test.}
+\boxx{\tagline{Next question}Can the arithmetic interaction itself select a local algebra whose relative modular motion drives the pointer, while keeping the auxiliary phases available for reversal? A decisive test would distinguish independent couplings at single sites from comparisons through a shared pivot. The two agree on all the readout columns. An exchange of complementary words during calibration separates them.}
 
 {\small\color{grey}The \bhi{half-turn}{preceding study}, \bhi{silence}{detector construction}, \bhi{generation}{arithmetic pulse}, \pri\ and \prep\ specify the inputs. Links refer to the preceding repository revision. The companion guide lists the exact certificates and numerical checks. This analysis concerns finite arithmetic records. No gravitational dynamics or identification of horizon degrees of freedom follows from it.}
 
