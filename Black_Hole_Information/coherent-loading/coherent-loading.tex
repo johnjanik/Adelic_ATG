@@ -1,0 +1,210 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the pulse load its own clock?},
+pdfsubject={Arithmetic phase alignment and resonant four-port loading},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}COHERENT LOADING\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can the pulse load its own clock?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{f136f8b}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/f136f8bea3cbe12b1733fc019cd9d644d4b8e496/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pointer}[1]{\bhi{pointer-algebra}{pointer study}, p.~#1}
+\newcommand{\pin}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\av}{\operatorname{Re}}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\signs}[1]{\bhi{sign-correlation}{sign study}, p.~#1}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Dt}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SD}{\mathsf D}
+\newcommand{\mtx}{\mathsf M}
+\newcommand{\auto}[1]{\bhi{autonomous-clock}{autonomous clock study}, p.~#1}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\br}{\mathsf b}
+\newcommand{\enc}{\mathcal E}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can the pulse load its own clock?}{RESULTS AND SCOPE}
+\boxx{\tagline{Answer}The arithmetic marks give an exact reversible construction on the original data and pointer. Every partner gets the same complex amplitude. Independent applications of the matter pulse cannot perform the load. The missing physical operation is coherent control across records.}
+
+\subh{A cycle on all eighty inputs}
+There are twenty balanced words. Each admits a ready port and three partners. Use their existing six pointer records to encode one higher and three lower weights. Wait under the original modular group and run the encoding backward. The address carrying the local pulse phase can be completely disentangled at the end. The identity holds even for inputs entangled with a reference.
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{route.pdf}
+
+\subh{Two different tests of the proposal}
+\textbf{Can the load happen on its own?} A single initial ready state already rules out independent deterministic pulses. For a reversible four-port load even one final projection following arbitrary independent filters leaves at least a $3/5$ relative defect in success probability under the exact bright-line condition.
+
+\textbf{Does the pulse give the right rate?} The doubling code has gap $\log 2$. The preparation would have to give coherence $x=1/5$. On the original full marked edge we prove $x<3.44\,10^{-8}$ for $|s|\le1$. A much closer rational mark can match the clock exactly at a tuned strength.
+
+\boxx[alert]{\warn{Scope}This answers the question on p.~22 of the \bhi{autonomous-clock}{previous study}. We distinguish a formula in the generated algebra, an actual pulse and a selection rule. A modular half-turn alone tests neither the calibrated rate nor continuous operation.}
+
+\pg{02}{What the matter pulse supplies}{THE UNCHANGED ARITHMETIC INPUT}
+Use the \window, pp.~4--5, and the three arms in the \gen{2}. On one arm take
+\[
+  0<u\le1,\qquad y\in L_{\lfloor1/u\rfloor}\zh,\qquad
+  L_n=\operatorname{lcm}(1,\ldots,n).
+\]
+The trace $\tau$ and arithmetic state $\psi$ have measures $du\,dy/V_0$ and $du\,dy/(Z_0u)$, where $dy$ is normalized Haar measure on $\zh$ and $V_0,Z_0$ normalize the restrictions. The density $h$ of $\psi\otimes\tau\otimes\psi$ is proportional to $(u_1u_3)^{-1}$.
+
+For compressed rational multiplication $w_q$ put $\ell=\log(u_1/u_2)$. The original interaction preserves $\ell$. With a shared $\eps=\pm1$ and rational $q>1$,
+\[
+\begin{aligned}
+ J_q&=w_q\otimes w_q\otimes w_{1/q^2}, & h J_q&=q J_q h,\\
+ \lambda_q&=\tau(w_q^*w_q)^2\tau(w_{q^2}^*w_{q^2}), &
+ h_s&=e^{\ii sG}h e^{-\ii sG},\\
+ G&=\sum_{q>1}\lambda_q\big(e^{\ii\eps\ell\log q}J_q+
+            e^{-\ii\eps\ell\log q}J_q^*\big).
+\end{aligned}
+\]
+The pulse strength $s$ and the modular parameter $t$ are distinct. We use $h^{\ii t}$ for the unitary, as in the relative clock. Reversing this convention reverses all angles together.
+
+\subh{One bit with a retained address}
+Use $P_q=J_q^*J_q(I-J_qJ_q^*)$, $V_q=J_qP_q$ and $Q_q=V_q V_q^*$. The source has no predecessor. The arrow identifies lower and upper address spaces. On $P_q+Q_q$,
+\[
+     V_q=\ketbra10\otimes I,\qquad
+     h=\diag(1,q)\otimes h_P,\qquad h_P=h|_{P_q}.
+\]
+The level names refer to density. For $q=2$ the unconditioned reference masses are $p,2p$, with $p\simeq0.00030878844$. The non-scalar $h_P$ will travel through the calculation.
+
+\boxx{\tagline{Reference and pulse}The mass ratio $q$ follows from $hJ_q=qJ_qh$ and equal trace of the projections. Using three arithmetic states instead would give ratio one. Here the unperturbed reference governs the wait. Its pulsed version supplies the two-level statistics. These two uses of the density must stay distinct.}
+
+\pg{03}{Which clock must the load implement?}{THE TWO PREPARATIONS AND THE UNIFORM LINE}
+For the first doubling edge let $R_s=\left(\begin{smallmatrix}a&z\\ \bar z&d\end{smallmatrix}\right)$ be the unnormalized restriction of $h_s$ to the bit matrices, with $z=\Tr(h_s V_2)$ in the product trace. Set $x=|z|^2/(ad)$. Take $0<x<1$. At $x=0$ the comparison has no distinguished line.
+
+Use six independent bits at total occupation three for the data. For each upper set $A\subset\{0,\ldots,5\}$ put
+\[
+  S_A=\{j:A_j\ne A_0\},\qquad C_A=\{0\}\cup S_A,\qquad
+  s_A=\tfrac12\sum_{j\in C_A}\ket j .
+\]
+Here $A_j$ is the indicator of $j\in A$. The pivot is site zero. It has three partners in every word. A second bank of six bits has one upper site $j\in C_A$. Its four allowed positions give the basis $\ket{A,j}$. There are $20\cdot4=80$ inputs. Opposite changes in occupation pair $z$ with $\bar z$. With $F_{AB}=x^{|A\setminus B|}$, the pulsed and comparison densities are
+\[
+ 80T_{Aj,Bk}=F_{AB}[(1-x)\delta_{jk}+x],\qquad
+ 80L_{Aj,Bk}=F_{AB}\delta_{jk}.
+\]
+For example, the contribution of distinct one-upper positions is $|z|^2a^4$, compared with $da^5$ for equal positions. This ratio is real and positive even when the pulse phase varies over addresses. The restriction defines a target using the full marked bit. No live address need be measured to compute it.
+
+Write $D\ket A=\ket A s_A$. Since $F>0$ by faithful compression,
+\[
+  80[T-(1-x)L]=4xDFD^*.
+\]
+Consequently
+\[
+  c=\max\{b:T\ge bL\}=1-x,\quad \Pi=\supp(T-cL)=DD^*.
+\]
+The nontrivial kernel and $L>0$ give maximality. Our target is
+\[
+   U_\theta=I+(e^{\ii\theta}-1)\Pi,\qquad
+   \theta=t\Om,\qquad \Om=\log\frac{1+3x}{1-x}.
+\]
+\boxx[alert]{\warn{Which relative motion?}This is the group recovered by comparison. It equals $T^{\ii t}L^{-\ii t}$ up to phase if the cross terms between different partner lists vanish. For the full $F$ above they survive. The original cocycle then fails the group test of the \auto{4}.}
+
+\pg{04}{The phase can be fixed before loading}{A NEUTRAL CHANGE OF BASIS}
+Let $P_0$ project onto the ready position in every word. Set $Z=2P_0-I$. Both this sign and the support on p.~3 are defined by the marked experiment. Put
+\[
+   H=I-2Z\Pi Z,\qquad
+   H_A=\frac12\begin{pmatrix}
+   1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+   \end{pmatrix}.
+\]
+Indeed $Zs_A=e_0-s_A$ is a unit vector. The real reflection $H_A$ interchanges $e_0$ and $s_A$. It fixes their common orthogonal complement and satisfies $H^*P_0H=\Pi$. It is the unique unitary with $\rank(I-H_A)=1$ taking $s_A$ to $e_0$. The range of the difference must contain $e_0-s_A$, and the rank-one unitary change on that line is then fixed.
+
+\subh{Building the matrix on physical positions}
+On the one-upper bank the change $k\to j$ for $j\ne k$ uses the product $V_{2,j}V_{2,k}^*$ with the other sites lower. The data word projection restricts the list. The factors have opposite frequencies, so every entry is neutral. For the diagonal use position projections. These matrix units and the displayed real coefficients specify $H$ directly, extended by identity outside the cut. No running clock is used to define an entry.
+
+\subh{What has been selected}
+On a fixed word all four input positions share the same weight. The neutral matrix can therefore mix them without producing any coherence between different weights. A second operation must actually move some components out of this sector.
+
+The equal phase of the line comes from identical preparations and matched bare arrows. The minimal change of basis is a convenient formula. It does not follow that matter executes this matrix. Indeed $H$ is already unitarily conjugate to the desired half-turn by a ready sign.
+
+\boxx{\tagline{Test of coherence}The loader must work on superpositions across words as well as between partners. An unread classical measurement of the word followed by a conditional rotation would fail this test. All word controls below are direct sums of unitaries.}
+
+\end{document}
