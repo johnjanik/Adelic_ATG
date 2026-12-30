@@ -108,10 +108,10 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 
 
 \pg{01}{Octonions, the magic square and the information in silence}{TWO QUESTIONS ABOUT THE SAME DETECTOR}
-\boxx{\tagline{Main result}The smallest modular algebra containing a single marked position is sufficient for both preparations. Its six exchange outcomes on twenty words retain exactly their likelihood ratio. An actual silent interaction can preserve these same algebra inclusions and still erase the distinction.}
+\boxx{\tagline{Main result}The smallest modularly invariant algebra containing the pivot position is sufficient for both preparations. Its six exchange outcomes on twenty words retain exactly their likelihood ratio. An actual silent interaction can preserve these same algebra inclusions and still erase the distinction.}
 
 \subh{What the five observed shifts determine}
-In the real eight-position model, five anticommuting shifts determine the missing plane. Once the initial position supplies a unit they give an octonion product and a distinguished chain
+In the real signed eight-position model, five anticommuting shifts determine the missing plane. Once the initial position supplies a unit they give an octonion product and a distinguished chain
 \[
                       \R\subset\C\subset\HHq\subset\OO .
 \]
@@ -149,7 +149,7 @@ Let $H=\R^8$ and $U=\Span\{L_1,\ldots,L_5\}$. We use only the first five rows of
         L_j e_b=(-1)^{m_j\cdot b}e_{b\oplus j},\qquad
                        (m_1,\ldots,m_5)=(1,3,6,7,4).
 \]
-The dot product and addition are binary. Consider two spaces of real matrices
+The dot product and addition are binary. These maps are the signed transitions of the \sil{5}. Consider two spaces of real matrices
 \[
  E=\{T:TL_j=-L_jT\ \forall j\},\qquad
  C=\{T:TL_j=L_jT\ \forall j\}.
@@ -191,7 +191,7 @@ These are copies of the real, complex, quaternion and octonion algebras. For $e_
 \boxx{\tagline{Consequence}The active five-dimensional space remembers which two directions were unused. It distinguishes one of the five active rays. A symmetric measurement of partners can therefore have a microscopic realization with fewer symmetries than its recorded outcome law.}
 
 \pg{05}{Which symmetry survives the marks?}{AUTOMORPHISMS, ROTATIONS AND PLACES}
-Octonion multiplication and matrix composition are different operations. The nonassociative table lives on $H$ with a chosen unit. The matrices act associatively and $L_1L_2\ne L_3$ although $e_1e_2=e_3$. Commutators of the five generators span the ten independent bivectors together with further commutators returning vectors. The generated Lie algebra has dimension 15. With seven shifts its dimension is 28, giving $\spn(8)$.
+Octonion multiplication and matrix composition are different operations. The nonassociative table lives on $H$ with a chosen unit. The matrices act associatively and $L_1L_2\ne L_3$ although $e_1e_2=e_3$. The first commutators of the five generators span ten independent bivectors. Commuting those with vectors returns vectors. The generated Lie algebra has dimension 15. With seven shifts its dimension is 28, giving $\spn(8)$.
 
 \subh{Test the product itself}
 For the unit $e_0$, an infinitesimal automorphism $A$ is skew and satisfies
@@ -257,8 +257,8 @@ This convention differs from ordinary multiplication by conjugation on two legs.
 Use componentwise commutators in the triality summands, acting by component $i$ on slot $i$. For pure tensors $u=x\otimes a$, $v=y\otimes b$ set
 \[
 \begin{aligned}
- [F_i(u),F_{i+1}(v)]&=F_{i+2}((x\star y)\otimes(a\star b)),\\
- [F_i(u),F_i(v)]&=\langle a,b\rangle\,T_i(x,y)
+ {[F_i(u),F_{i+1}(v)]}&=F_{i+2}((x\star y)\otimes(a\star b)),\\
+ {[F_i(u),F_i(v)]}&=\langle a,b\rangle\,T_i(x,y)
                    +\langle x,y\rangle\,T_i(a,b).
 \end{aligned}
 \]
@@ -380,7 +380,7 @@ Both states are fixed by its trace adjoint. After reading $y$, preparing $P_y/\T
 \boxx{\tagline{Minimality}The algebra $\Lh$ is contained in every common expected algebra. The spectral readout is sufficient for this binary family, even though it need not preserve a general superposition of positions.}
 
 \pg{13}{The pivot inclusion is already sufficient}{ONE ORIGINAL POSITION AND ITS MODULAR TRANSLATES}
-Consider the smallest algebra containing the position $Q_h$ and invariant under the prepared modular group. Differentiating at zero gives
+Consider the smallest algebra containing the position $Q_h$ and invariant under the prepared modular group. It contains $Z_h=2Q_h-I$. Differentiating at zero gives
 \[
   -\ii\,\frac{d}{dt}\Big|_{0}\big(\rho^{\ii t}Z_h\rho^{-\ii t}\big)Z_h
        =\log\rho-\log\widetilde\rho .
@@ -408,7 +408,7 @@ For $0\le p\le1$ use an independent neutral bit and the word-preserving channel
 A dilation writes $\sqrt{(1+p)/2}\ket0\pm\sqrt{(1-p)/2}\ket1$ according to the pivot sign. At $p=0$ the records are orthogonal. This uses the original signed arrows. The \sil{15} realizes perfect recording on a visible return without changing the hit operators.
 
 \subh{What remains the same}
-The channel fixes every position, preserves the reference trace, and commutes with both group expectations on p.~13. Global complementation changes the sign of $Z_h$, which cancels in conjugation. The same squares commute under independent replication. Both output densities are still in $\Lh$ and the expectations still preserve them. These algebras are modularly invariant for both new states.
+The channel fixes every position, preserves the reference trace, and commutes with both group expectations on p.~13. Global complementation changes the sign of $Z_h$, which cancels in conjugation. The same squares commute under independent replication. Both output densities lie in $\Lh$ and the expectations still preserve them. These algebras are modularly invariant for both new states.
 
 Write $\omega_m=\log R_m$, $t_m=\tanh(\omega_m/2)$. In the two signs of $W$ with $|W|=m$ the normalized input probabilities are $(1\pm t_m)/2$ and are swapped by the flip. The channel replaces $t_m$ by $p t_m$. For every $p>0$ all likelihoods are still distinct, so the two minimal algebras themselves are unchanged. Yet each block's relative entropy falls from $2t_m\atanh t_m$ to $2pt_m\atanh(pt_m)$ for $p<1$. The block weights are unchanged.
 
@@ -482,7 +482,7 @@ Define the trace norm error, without a factor $1/2$, by
 \[
    \epsilon_j=\|\tau_j-\tau_{j,\rm pair}\otimes\tau_{j,\rm rest}\|_1 .
 \]
-Testing against $X\otimes F$ in p.~17 gives $\epsilon_j\ge x^r(1-|a_j|)$. Average uniformly over partners. All have the same number of edges. The mean relative exchange loss on silence satisfies
+Testing against $X\otimes F$ on p.~17 gives $\epsilon_j\ge x^r(1-|a_j|)$. Average uniformly over partners. All have the same number of edges. The mean relative exchange loss on silence satisfies
 \[
  \boxed{ \delta=\langle1-\Re c_{AB}\rangle_{A\sim B}
              \le \frac{1+q}{q}\frac{\overline\epsilon}{x^r}. }
@@ -499,7 +499,7 @@ At $r=3$ assume each immediate hit has the positive projection update, so $d_{AB
 Indeed $\Re(1-z)^{-1}\ge 1/(1+q)$ for $|z|\le q$. This holds for any two compatible words, including spectator neighbors.
 
 \subh{Exploit complementation on four sites}
-On the six weight-two spectator words let $J'$ be adjacency for one exchange and $U=J'/4$. The operator $U$ has norm one. For fixed spectator $B$, its neighbors are mapped to themselves as a set under complementation. Since the history vectors agree on $(1,C)$ and $(0,C^c)$, summing those neighbors gives
+On the six weight-two spectator words let $J'$ be adjacency for one exchange and $U=J'/4$. The operator $U$ has norm one. For fixed spectator $B$, its neighbors are permuted under complementation. Since the history vectors agree on $(1,C)$ and $(0,C^c)$, summing those neighbors gives
 \[
       \langle X\otimes U\rangle=x\langle I\otimes U\rangle,\qquad
       \langle I\otimes U\rangle\ge x(1-q)/(1+q).
@@ -579,7 +579,7 @@ The distance of this generator to the closest derivation, varying the orthogonal
 
 \noindent\includegraphics[width=\linewidth]{detuning.pdf}
 
-At $x=0.2$ the frequencies are approximately $0.40547,0.65059,0.76648$. The smallest correction is about $0.09652$. In the weak-pulse regime it is $6x^2+O(x^3)$, of order $s^4$. Altering these frequencies would change the original modular clock.
+The correction is shown relative to $\omega_3$, with limiting endpoint values. At $x=0.2$ the frequencies are approximately $0.40547,0.65059,0.76648$. The smallest correction is about $0.09652$. In the weak-pulse regime it is $6x^2+O(x^3)$, of order $s^4$. Altering these frequencies would change the original modular clock.
 
 \pg{23}{Does approximate symmetry protect silence?}{TEST THE SAME CLOCK WITH A HIDDEN BIT}
 For the silent channel $\Phi_p$ of p.~14 with $0<p\le1$, the input and output have the very same sufficient algebra and the same real space on p.~20. Their plane frequencies are related by
@@ -640,7 +640,7 @@ Here $g\sim2rx$. A width loss $o(x)$ suffices. The exchange test of the \sil{17}
 In the minimal real detector the five shifts, their joint anticommutant and a marked start determine an octonion table. The associated chain gives four inputs for a Tits construction. The physical pointer marks break most of the product symmetry. The exceptional Jordan algebra cannot be inserted as a Jordan subalgebra of ordinary observables. The paired modular motion has an exact triality as a relation of two amplitudes and an operator. The canonical pivot frequencies fail the stronger derivation test at order $x^2$.
 
 \subh{Information}
-The original modular orbit of the pivot contains the minimal sufficient statistic for the phase comparison. A restriction to a state-preserving region containing that pivot keeps all the information. Allowing an arithmetic interaction before restriction gives an explicit family of counterexamples, even with the same expected subalgebras. Successful partner information is compatible with perfect silent sufficiency. The sharp entropy bound quantifies its unavoidable cost on hits.
+The original modular orbit of the pivot contains the minimal sufficient statistic for the phase comparison. A restriction to a state-preserving region containing that pivot keeps all the information. Allowing an arithmetic interaction before restriction gives an explicit family of counterexamples, even when both conditional expectations remain available. Successful partner information is compatible with perfect silent sufficiency. The sharp entropy bound quantifies its unavoidable cost on hits.
 
 \subh{A next question}
 Under equality controls, locality of the newly accepted pair forces scalar silence. Can the physical apparatus enforce identical conditional amplitudes on complementary input words through the arithmetic coupling itself? Invariance of probabilities under reversal is weaker. A compensating transformation on a neutral memory can keep that symmetry while recording which orientation occurred.
