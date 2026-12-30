@@ -190,4 +190,129 @@ The assembled half-turn has the same sign on every occurrence of a given hit at 
 \boxx[alert]{\warn{Scope}The time test uses a common operation on all starts. If the start is known and the apparatus may change with it, individual four-position gates work at every time. Real position signs by themselves also allow orientation-dependent signs. The common pulsed comparison supplies alignment.}
 
 
+\pg{07}{Which modular clock acts on the records?}{TWO FAITHFUL DENSITIES ON ONE CORNER}
+Fix a start. Use six spare labels $0,\ldots,5$ and all twenty data words. A joint basis vector $\ket{A,j}$ is allowed precisely when $j\in C_A$. Write
+\[
+ R=\sum_A\proj A\otimes\Pi_{C_A},\qquad
+ \HH=R(\C^{20}\otimes\C^6),\qquad \dim\HH=80.
+\]
+The initial embedding $J:\ket A\mapsto\ket{A,0}$ is an isometry into this corner. Let $\pi$ partition the data words. Keep the full matrix algebra within each block and delete entries between blocks when restricting a density. This describes every subalgebra containing each complete fixed-word pointer algebra. A single nonzero cross entry generates the whole corresponding rectangle of matrix units by multiplication. Adjoint and composition then give a partition.
+
+\subh{Pulse the data in both experiments}
+Write $F_{AB}=x^{d(A,B)}$ if $A,B$ lie in the same block of $\pi$, zero otherwise, and $M=(1-x)I_6+xJ_6$. On $\HH$ define
+\[
+        T=\frac1{80}R(F\otimes M)R,\qquad
+        L=\frac1{80}R(F\otimes I_6)R .
+\]
+These are the normalized restrictions of $\rho\otimes\tau_6$ and $\rho\otimes I_6/6$. The corner probability is $4/6$ in each experiment. Both matrices are faithful, since restriction and compression preserve strict positivity in the corner.
+
+\boxx{\tagline{The relative clock}In finite dimensions the Connes cocycle is
+\[
+        U(t)=T^{\ii t}L^{-\ii t}.
+\]
+It compares pulsing the pointer with leaving its reference unchanged. The normalized densities determine the central factors as well. The joint modular unitary alone will mean $T^{\ii t}$.}
+
+For the full algebra take one block of size twenty. For the observed positions take twenty singletons. We will determine the largest intermediate algebra permitting the readout.
+
+\pg{08}{The largest compatible algebra}{CLASSIFICATION FOR THE TWO PREPARED DENSITIES}
+Say the readout preserves the input word if
+\[
+            U(t)J\ket A=\ket A\otimes y_A,\qquad
+      \|y_A\|=1,\qquad \operatorname{supp} y_A\subseteq C_A .
+\]
+Require every partner in $S_A$ to have nonzero amplitude. No condition is imposed on the other columns of $U(t)$. Magnitudes, phase conventions and the existence of a silent amplitude are left free.
+
+\boxx{\tagline{Theorem}For $0<x<1$, some time gives this readout if and only if every block of $\pi$ lies inside a pair $\{A,A^c\}$. On all such algebras the relative motion is exactly the four-position clock of p.~3 for every $t$. The unique largest one is
+\[
+               \bigoplus_{S} B(\C^2\otimes\C^4).
+\]
+The first factor retains both orientations of the same list.}
+
+\subh{Sufficiency and the origin of the phases}
+Inside a block $B$ with common list $S$, the position projection is constant. In the same physical port coordinates for each word,
+\[
+    80T_B=F_B\otimes M_{C},\qquad
+    80L_B=F_B\otimes I_4,\qquad M_C=(1-x)I_4+xJ_4 .
+\]
+On a full complementary pair $F_B$ has diagonals 1 and cross entries $x^3$. The factor $F_B^{\ii t}$ cancels exactly in the cocycle, leaving $I_B\otimes M_C^{\ii t}$. This proves sufficiency at any time with $\Omega t$ away from $2\pi\mathbb Z$. It also fixes the hit phase across different lists containing the same port. Splitting a complementary pair into two singletons produces exactly the same operator.
+
+\subh{A second available choice}
+Using the trace on the data in both defining states makes $F=I_{20}$. Even on the full algebra this produces the same controlled unitary. Applying that gate to a pulsed input is legitimate. Choosing the trace on the data when defining the clock is an additional decision.
+
+
+\pg{09}{A conserved form proves necessity}{ONLY THE READY COLUMN IS NEEDED}
+Let $V=T^{\ii t}$ and $Q=L^{\ii t}$. The ready subspace reduces $L$ because its pointer factor is the identity. Thus $QJ=JB$ with $B=(F/80)^{\ii t}$. Also $80 J^*TJ=F$ since $M_{00}=1$. The relative readout $Y=U(t)J=VJB^*$ obeys
+\[
+               80Y^*TY=B(80J^*TJ)B^*=F .
+\]
+The first equality uses commutation of $V$ with $T$ and the second uses commutation of $B$ with $F$. The same identity holds for $Y=VJ$.
+
+\subh{A single surviving coherence ties the two pointers}
+If the output preserves words, view all $y_A$ in the common six-dimensional space by inserting zeros. Taking matrix elements in the identity gives
+\[
+             F_{AB}\,\langle y_A,M y_B\rangle=F_{AB}.
+\]
+Each vector has norm one in the positive form defined by $M$. If $F_{AB}\ne0$ their inner product in that form is also one. Hence
+\[
+             \|y_A-y_B\|_M^2=0,\qquad y_A=y_B .
+\]
+This fixes even a relative phase. The argument holds for arbitrary faithful pointer densities after normalizing by their ready entry, provided the ready subspace reduces the reference and its restriction there is proportional to $F$.
+
+\boxx{\tagline{Obstruction}Within a block all entries of $F$ are nonzero. If the block contains two different lists, a port available on the first word is forbidden on the second. Their common pointer cannot use it. This proves necessity on p.~8, even if an independent unitary completion were allowed on all other input columns.}
+
+In the full algebra the intersection of the twenty available port sets contains only the ready label. Thus an exactly word-preserving relative readout there can do no more than return with a common phase. The same necessity holds for the joint modular unitary by itself. The sufficiency statement on p.~8 uses the relative clock.
+
+
+\pg{10}{How much error can a mixed block hide?}{A QUANTITATIVE VERSION ON THE READY INPUT}
+Let $Y=U(t)J$ be the actual isometry. Compare it to a word-preserving target $Y_0$ with output vectors $y_A$ and put $\eta=\|Y-Y_0\|_{\rm op}$, allowing one common rephasing. Define
+\[
+ N=80T-I,\qquad D=Y_0^*NY_0-Y^*NY,\qquad
+                         \|D\|\le2\eta\|N\| .
+\]
+For two words in the same block write $r=x^{d(A,B)}$ and $k=|C_A\cap C_B|$. Using p.~9 and the isometry identities gives
+\[
+ r\|y_A-y_B\|_M^2=r(D_{AA}+D_{BB})-2\Re D_{AB}\ \le\ 2\|D\|.
+\]
+The matrix of this two-word test has diagonal $r$ and off-diagonal $-1$. Its trace norm is two. The identity term in $N$ cancels and allows an estimate at small $x$.
+
+\subh{A bound for a target using all allowed hits}
+If every valid hit has probability at least $p>0$, the ordinary squared difference is at least $2(4-k)p$ from the ports exclusive to either word. The smallest eigenvalue of $M$ is $1-x$. Finally the row sums of the entrywise nonnegative $N$ are bounded by
+\[
+     F_*(x)=(1+9x+9x^2+x^3)(1+3x)-1 .
+\]
+For each data column word, at most one port agrees and three others contribute $x$. Sum over all words at each distance. Therefore
+\[
+         \eta\ge\frac{x^{d(A,B)}(1-x)(4-k)p}{2F_*(x)} .
+\]
+
+\boxx{\tagline{Full clock}Choose a pivot exchange, so $d=1$ and $k=2$. For $p=1/4$ the lower bound tends to $1/48$ as $x\downarrow0$. This estimate is uniform in the observation time. The next calculation strengthens it and ignores all global output phases.}
+
+
+\pg{11}{What happens if the list is actually read?}{USING A RESTRICTED CLOCK AND DISCARDING A RECORD}
+A unitary obtained in a subalgebra acts on the whole Hilbert space. The block formulas of p.~8 can be applied coherently to a superposition of different partner lists. This implementation needs a control by the arithmetic comparisons. It does not require writing the list into a classical memory.
+
+\subh{A physical measurement would have a cost}
+Project onto each pair $\{A,A^c\}$ and forget which pair was selected. The resulting data state is the direct sum over ten lists, with equal weights, of
+\[
+              \tfrac12\begin{pmatrix}1&x^3\\x^3&1\end{pmatrix}.
+\]
+The pivot phase $Z_0$ negates the cross entries. The relative entropy between the two restricted preparations is consequently $2x^3\atanh(x^3)$. Before the projection it was $6x^2+O(x^3)$ nats (\gap{17}). The retained fraction is asymptotic to $x^4/3$.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$x$ & Original nats & After reading & Fraction retained\\
+\midrule
+0.01 & 0.00058844 & $2.00\,10^{-12}$ & $3.40\,10^{-9}$\\
+0.20 & 0.182550 & 0.0001280 & 0.000701\\
+0.50 & 0.928430 & 0.0314143 & 0.03384\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All single pivot exchanges $X_{0j}$ disappear under the projection. The arithmetic trace admits the block expectation. The full pulsed state cannot admit a preserving expectation onto those same blocks. The list projections are central there, and bimodularity would force their commutation with the full density. Its cross entries are nonzero.
+
+\boxx[alert]{\warn{Operational distinction}Computing an operator on the restricted algebra and realizing it without leaking a list are separate steps. Physically recording the list before an otherwise perfect silent return would already have destroyed the signal shown above.}
+
+
 \end{document}
