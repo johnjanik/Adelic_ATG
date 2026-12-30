@@ -458,4 +458,104 @@ On a fixed matching each reversed pair changes its pivot exactly once. With all 
 
 As $s\to0$ through nonzero values, $\beta'/\beta\to3/4$. At the first ideal transfer time the probability tends to $\sin^6(3\pi/8)\simeq0.621859$. The first perfect transfer takes $4/3$ as long in the limit. Omitting the last test would protect that last factor and produce unequal rates. This change concerns the modular dynamics of the retained state.
 
+\pg{17}{One exchange certifies scalar silence}{A TEST ON THE PREPARED STATE BEFORE THE LOGARITHM}
+Consider any silent operation that keeps each position word in place. A dilation on the marked word space has the form
+\[
+               \ket A\longmapsto\ket A\otimes v_A .
+\]
+The vectors include all unobserved Kraus labels, with $\|v_A\|^2$ the probability of silence. This description assumes the apparatus starts independently of the input on the word space. Write $\bar q=n^{-1}\sum_A\|v_A\|^2>0$. On the prepared $\rho$, the conditional state has entries
+\[
+             (\rho_0)_{AB}=\rho_{AB}\langle v_B,v_A\rangle/\bar q .
+\]
+
+\subh{Use only the original marked exchanges}
+Let $W=\sum_j X_{hj}$, where the bare marks of p.~2 fix the phase. In the word basis $W$ is the adjacency matrix for exchanges with the pivot. Each word has $r$ neighbors. The graph is connected because pivot transpositions generate all permutations, and transpositions of identical bits can be skipped. Every edge has $\rho_{AB}=x/n$. Consequently
+\[
+  \frac{\Tr(W\rho)}r=x,\qquad x_0=\frac{\Tr(W\rho_0)}r,\qquad
+  \boxed{\ \delta=1-\frac{x_0}x
+       =\frac{\sum_{\{A,B\}:\, A\sim B}\|v_A-v_B\|^2}{nr\bar q}\ } .
+\]
+The sum uses each edge once. Expand the squared norms and count each vertex $r$ times to obtain the identity.
+
+\boxx{\tagline{Exact equivalence}The conditional mean is unchanged if and only if all $v_A$ agree. Thus the whole silent map is $R\mapsto\bar q R$, even on entangled inputs. A scalar effect alone would give only equal norms. The mean is stricter than absence of a distinguishable record since it also tests phases.}
+
+The test uses a prepared ensemble with $x>0$. A position measurement on a single word cannot supply this information. The apparatus need not implement any specific shift model for the identity to apply.
+
+\pg{18}{How much information could remain?}{SHARP BOUNDS ON THE DISTURBANCE}
+For the connected graph of p.~17 put $\mathcal L=rI-W$. Define the effective resistance
+\[
+        R_{AB}=(e_A-e_B)^T\mathcal L^+(e_A-e_B)
+\]
+using the inverse on the subspace of zero mean and zero on constants. Apply Cauchy--Schwarz to each component of the vector field $v$ using this inverse. The energy in p.~17 gives
+\[
+                 \|v_A-v_B\|^2\le R_{AB}\,nr\bar q\,\delta .
+\]
+When all silent probabilities are $q>0$ let $u_A=v_A/\sqrt q$. The squared trace distance between the pure records is $1-|\langle u_A,u_B\rangle|^2\le\|u_A-u_B\|^2$. Any accessible part has at most this distinguishability. Thus
+\[
+           \max_{A,B}\td(\proj{u_A},\proj{u_B})^2\le C_r\delta .
+\]
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r$ & Words & Edges & $\max R_{AB}$ & $C_r=nr\max R_{AB}$\\
+\midrule
+1 & 2 & 1 & $1$ & 2\\
+2 & 6 & 6 & $3/2$ & 18\\
+3 & 20 & 30 & $13/12$ & 65\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{witness.py} inverts $\mathcal L+\one\one^T/n$ in fractions, which gives the same differences as $\mathcal L^+$. The maximum occurs at complementary words in each case.
+
+\subh{Why the constants cannot decrease}
+For a maximizing pair set $f=\mathcal L^+(e_A-e_B)$ and $u_w=(\cos(\epsilon f_w),\sin(\epsilon f_w))$. Then $f_A-f_B=f^T\mathcal L f=R_{AB}$. The squared distance of the records is $\epsilon^2 R_{AB}^2+O(\epsilon^4)$ and $nr\delta=\epsilon^2 R_{AB}+O(\epsilon^4)$. The ratio tends to $C_r$.
+
+For variable probabilities the unnormalized vector inequality still holds. A bound for normalized records on rare words would require control of their individual probabilities.
+
+\pg{19}{What if only successful pairs are kept?}{AN INDIRECT TEST USING MEMORYLESS REPETITIONS}
+Assume each attempt is the same word-preserving instrument with fresh independent apparatus. Let the effects be $qI$ for silence and $(1-q)D_j/r$ for each hit, with $0<q<1$. Stop on success. Discard the waiting history. For each edge $A\sim B$ of $W$ there is a unique $j$ swapping $A$ into $B$. Let $c_{AB}$ be the normalized overlap of their silent vectors and $d_{AB}$ the normalized overlap on that hit, in the order of p.~17.
+
+Measure $X_{hj}$ on the selected pair and average over the reported partner. Call the result $x_{\rm hit}$. The contribution of a history with $k$ returns to the corresponding matrix entry has multiplier
+\[
+                (qc_{AB})^k\,\frac{1-q}{r}\,d_{AB}.
+\]
+Summing it over histories and evaluating the observable gives, with brackets denoting the uniform edge average,
+\[
+  \frac{x_{\rm hit}}x=
+     \left\langle\Re\frac{(1-q)d_{AB}}{1-qc_{AB}}\right\rangle,\qquad
+  \delta=\langle 1-\Re c_{AB}\rangle .
+\]
+
+\subh{A sharp inequality without access to a failure}
+For $|d|,|c|\le1$ use $|1-qc|\ge1-q\Re c$ to find
+\[
+   1-\Re\frac{(1-q)d}{1-qc}
+    \ \ge\ \frac{q(1-\Re c)}{1-q\Re c}
+    \ \ge\ \frac q{1+q}(1-\Re c).
+\]
+Thus $1-x_{\rm hit}/x\ge q\delta/(1+q)$. A silent pivot phase flip and clean hits have $c=-1,d=1$ on every edge and attain equality.
+
+\boxx{\tagline{Consequence}An unchanged successful exchange forces scalar silence. It also fixes the hit overlap along its tested swap. Other coherences on a successful branch may need separate tests. The bound weakens for rare failures and does not cover feedback that intentionally reverses a recorded phase.}
+
+\pg{20}{The precision needed at a weak pulse}{A DIRECT EXPERIMENT ON EACH BALANCED SECTOR}
+The tested graph sizes are fixed. With a common nonzero silence probability, obtaining
+\[
+                 x-x_0=o(x)\quad\text{as}\quad s\to0
+\]
+forces all normalized quiet vectors to coalesce. By p.~2 this calls for absolute accuracy $o(s^2)$ in calibrated exchange units. If the measured deficit is only $O(x)$, the quiet bit of p.~15 can remain perfectly informative. In that example every pivot edge has zero overlap and $x_0=0$. The exchange after successful retries is $3x/4$.
+
+\subh{One way to measure the mean}
+Use separate identically prepared shots for calibration and for conditioning on silence. Measure $W/r$ on the active sector. Equivalently, the mean can be obtained by randomly sampling an exchange and correcting for the number of candidates. For a direct measurement of $W/r$, the input moments are
+\[
+      \Tr(W^2\rho)=r+r(r-1)x,\qquad
+      \operatorname{Var}_\rho(W/r)=\frac{1+(r-1)x}{r}-x^2 .
+\]
+Indeed $r$ paths of length two return. The other $r(r-1)$ paths exchange two nonpivot sites of opposite levels and each contributes $x/n$ per word. Also $\|W/r\|\le1$.
+
+For a sample mean at small fixed relative accuracy $\epsilon$, a sufficient number of independent silent shots at fixed confidence is of order $\epsilon^{-2}x^{-2}$ by the bounded variance. The ideal standard error has this same sample scaling. For a vanishing relative error one needs increasing precision. The weak-pulse scaling for a fixed relative error is $s^{-4}$, even before accounting for sector acceptance and quiet frequency.
+
+\boxx[alert]{\warn{Price of certification}This is a sampling estimate for the stated observable. It gives no universal lower bound on collective measurements and no claim of feasible observation on the original unconditioned triples. The small coefficient of $s^2$ in $x$ is material.}
+
 \end{document}
