@@ -190,4 +190,105 @@ These are copies of the real, complex, quaternion and octonion algebras. For $e_
 
 \boxx{\tagline{Consequence}The active five-dimensional space remembers which two directions were unused. It distinguishes one of the five active rays. A symmetric measurement of partners can therefore have a microscopic realization with fewer symmetries than its recorded outcome law.}
 
+\pg{05}{Which symmetry survives the marks?}{AUTOMORPHISMS, ROTATIONS AND PLACES}
+Octonion multiplication and matrix composition are different operations. The nonassociative table lives on $H$ with a chosen unit. The matrices act associatively and $L_1L_2\ne L_3$ although $e_1e_2=e_3$. Commutators of the five generators span the ten independent bivectors together with further commutators returning vectors. The generated Lie algebra has dimension 15. With seven shifts its dimension is 28, giving $\spn(8)$.
+
+\subh{Test the product itself}
+For the unit $e_0$, an infinitesimal automorphism $A$ is skew and satisfies
+\[
+           [A,L_i]=\sum_{j=0}^7 A_{ji}L_j,\qquad L_0=I .
+\]
+The kernel dimensions below come from linear systems over the rationals. The first is the familiar compact $\mathfrak g_2$ of \Baez, \S4.1.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Constraints on the product derivation & Dimension\\
+\midrule
+No further marks & 14\\
+Preserve the active five-plane as a space & 4\\
+Fix each active generator individually & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A signed permutation preserving the table has an underlying binary linear permutation since axis multiplication respects exclusive or. Testing $168\cdot 2^7$ assignments gives 1,344 automorphisms. Of these 64 preserve the active rays, inducing eight different permutations. Only two preserve the set of five positive generators. Neither moves the distinguished ray.
+
+\subh{An arithmetic distinction}
+The rational multiplication has norm $\sum_{i=0}^7 x_i^2$. At the real place it is positive definite. At each odd prime, two sets of squares of size $(p+1)/2$ in $\mathbb F_p$ give $a^2+b^2=-1$. The nonsingular zero of $a^2+b^2+1$ lifts. At 2, $-7$ is a square since it is $1$ modulo 8, so seven ones and that square root give a zero. The finite completions are therefore split by the isotropy criterion for octonions. This does not identify a preferred integral lattice or a global symmetry of the measured apparatus.
+
+\pg{06}{Where the magic square enters}{TITS CONSTRUCTION WITH THE DETECTOR FLAG}
+Choose two entries $A,B$ of the division algebra chain on p.~4. Put $J=H_3(B)$, the Hermitian three-by-three matrices with product $X\circ Y=(XY+YX)/2$. Subscripts $0$ denote the imaginary or traceless parts. Tits' construction has underlying vector space
+\[
+       \mathfrak g(A,B)
+       =\Der A\ \oplus\ \Der J\ \oplus\ (A_0\otimes J_0).
+\]
+For the real division algebras this is the compact square. The names below follow the construction theorem in \BS, \S\S3--4. The dimensions and brackets are checked independently from the recovered multiplication.
+\begin{center}
+\renewcommand{\arraystretch}{1.48}
+\begin{tabular}{@{}c|cccc@{}}
+\toprule
+$A\backslash B$ & $\R$ & $\C$ & $\HHq$ & $\OO$\\
+\midrule
+$\R$ & $A_1\ (3)$ & $A_2\ (8)$ & $C_3\ (21)$ & $F_4\ (52)$\\
+$\C$ & $A_2\ (8)$ & $2A_2\ (16)$ & $A_5\ (35)$ & $E_6\ (78)$\\
+$\HHq$ & $C_3\ (21)$ & $A_5\ (35)$ & $D_6\ (66)$ & $E_7\ (133)$\\
+$\OO$ & $F_4\ (52)$ & $E_6\ (78)$ & $E_7\ (133)$ & $E_8\ (248)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $2A_2$ means a direct sum. At the octonion corner $H_3(\OO)$ has dimension $3+3\cdot8=27$. Its derivations form $\mathfrak f_4$. Thus
+\[
+                  248=14+52+7\cdot26 .
+\]
+The $14$ is the octonion derivation algebra. It is present in the construction even though $G_2$ is not a cell in the square.
+
+\boxx[alert]{\warn{Logical input}The marked real detector gives the four algebras. The rank-three Jordan construction and the choice of two entries are further mathematical operations. Three logical pairs give a reason to investigate rank three. Counting them does not establish the Jordan product, its off-diagonal couplings or a preferred cell.}
+
+\pg{07}{How to check every Lie bracket}{THE SYMMETRIC TRIALITY PRESENTATION}
+The same square can be built from three copies of $A\otimes B$. Use the product $x\star y=\bar x\bar y$ on each composition algebra. Write $\Tri A$ for the skew triples satisfying
+\[
+       T_0(x\star y)=T_1(x)\star y+x\star T_2(y).
+\]
+This convention differs from ordinary multiplication by conjugation on two legs. The norm gives cyclic symmetry. The dimensions for $\R,\C,\HHq,\OO$ are $0,2,9,28$. With indices modulo three use
+\[
+   \mathfrak g=\Tri A\oplus\Tri B\oplus
+                    \bigoplus_{i=0}^2 F_i(A\otimes B).
+\]
+Use componentwise commutators in the triality summands, acting by component $i$ on slot $i$. For pure tensors $u=x\otimes a$, $v=y\otimes b$ set
+\[
+\begin{aligned}
+ [F_i(u),F_{i+1}(v)]&=F_{i+2}((x\star y)\otimes(a\star b)),\\
+ [F_i(u),F_i(v)]&=\langle a,b\rangle\,T_i(x,y)
+                   +\langle x,y\rangle\,T_i(a,b).
+\end{aligned}
+\]
+Here $T_i(x,y)$ has the following three components starting at $i$, with left and right multiplications for $\star$ denoted by $l,r$,
+\[
+   \big(4(yx^T-xy^T),\ r_y l_x-r_x l_y,\ l_y r_x-l_x r_y\big).
+\]
+This is the cyclic convention for the construction of \BS, Theorem 4.4.
+
+\subh{Exact verification}
+\texttt{square.py} solves the skew equations over $\Q$, forms the structure constants, and checks Jacobi on all distinct basis triples. Antisymmetry covers repeated entries. Across the ordered square this gives 3,536,643 tests, including 2,511,496 in the largest cell. Rational $LDL^T$ factorizations certify positivity of the negative Killing form in all sixteen cells.
+
+\boxx{\tagline{Cross-check}At the last cell triality counts $28+28+3\cdot64=248$. The Lie type uses the construction theorem. A dimension match alone would leave the bracket undetermined.}
+
+\pg{08}{Can the Albert algebra be an inclusion?}{THE ASSOCIATIVITY OBSTRUCTION}
+It would be tempting to take the exceptional Jordan algebra $H_3(\OO)$ as a subsystem of the arithmetic von Neumann algebra. Even a faithful representation as self-adjoint elements with the symmetrized operator product is impossible. Here is a direct proof using three indices.
+
+\subh{Assume such an embedding}
+The diagonal units give projections $p_i$ with $p_i p_j=0$ for $i\ne j$ by Jordan orthogonality. Compress to their sum. Write $F_{ij}(x)$ for the Hermitian matrix with $x$ in the $ij$ slot and $\bar x$ in the $ji$ slot. Multiplication by $p_i,p_j$ in the Jordan product has eigenvalue $1/2$ there. This forces its image to have only the two opposite corners. Denote the $ij$ corner by $T_{ij}(x)$.
+
+The square of $F_{ij}(x)$ is $\|x\|^2(p_i+p_j)$. Thus $T_{ij}(1)$ identifies the two corner Hilbert spaces unitarily. For three distinct indices the Jordan product gives
+\[
+    2F_{12}(x)\circ F_{23}(y)=F_{13}(xy)
+    \quad\Longrightarrow\quad
+           T_{12}(x)T_{23}(y)=T_{13}(xy).
+\]
+Taking $x=y=1$ makes the three identifications consistent. In these coordinates, inserting a single unit forces all three maps to coincide with a real-linear map $T$. Then $T(x)T(y)=T(xy)$, and the norm identity makes $T$ injective. Associativity of operators is a contradiction. For example $(e_1e_2)e_4=-e_7$ while $e_1(e_2e_4)=e_7$.
+
+\boxx[alert]{\warn{Consequence}This argument applies to a finite factor as well as to ordinary complex matrices. It excludes this specific Jordan embedding. One can represent Lie algebras of derivations by operators, and use the triality tensor as a multilinear relation, without requiring an exceptional Jordan subsystem.}
+
+In a finite factor even the three diagonal corners of such a representation would have to have equal trace. The three central projections that arise independently from the marked modular statistic have unequal trace, as p.~12 shows.
+
 \end{document}
