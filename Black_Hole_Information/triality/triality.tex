@@ -291,4 +291,42 @@ Taking $x=y=1$ makes the three identifications consistent. In these coordinates,
 
 In a finite factor even the three diagonal corners of such a representation would have to have equal trace. The three central projections that arise independently from the marked modular statistic have unequal trace, as p.~12 shows.
 
+\pg{09}{An exact triality of the paired clock}{TWO AMPLITUDE SPACES AND ONE OPERATOR SPACE}
+The conditional state on a specified matching is $\rho_x^{\otimes3}$, where $\rho_x=(I+xX)/2$ on one logical pair. Its centered logarithm is $\sum_i\beta X_i$ with $\beta=\atanh x$ (\pair{12}). We construct a copy of this motion inside the completed frame. More generally allow rates $b_i$.
+
+\subh{Build three tensor factors}
+For $i=1,2,3$ set $J_i=L_{2i}L_{2i+1}$. These are commuting real skew matrices with square $-I$. On the complexification put
+\[
+    X_i=-\ii J_i,\qquad Z_i^{\rm L}=-\ii\Big(\prod_{k<i}X_k\Big)L_{2i},
+    \qquad Y_i=-\ii\Big(\prod_{k<i}X_k\Big)L_{2i+1}.
+\]
+Anticommutation gives $Z_i^{\rm L}Y_i=-\ii X_i$, Hermitian involutions and commutation across distinct sites. Every joint sign projection for the $Z_i^{\rm L}$ has rank one, since the $X_i$ flip its signs transitively. Thus these are three Pauli factors. In this convention $X_1 X_2 X_3=-\ii L_1$.
+
+\subh{Rotate the operators as well}
+Put $A=\sum_i b_i J_i$, $U(t)=e^{tA}$ and $M(v)=\sum_{j=0}^7 v_j L_j$. Commuting $J_i$ past the shifts gives
+\[
+    [J_i,L_{2i}]=2L_{2i+1},\qquad [J_i,L_{2i+1}]=-2L_{2i}.
+\]
+All other shifts commute with $J_i$. Thus conjugation rotates the three indicated coefficient planes through $2b_it$, fixing $e_0,e_1$. Call this rotation $R(t)$. In the product with unit $e_0$,
+\[
+                   \boxed{U(t)(vw)=(R(t)v)(U(t)w).}
+\]
+This is triality with ordinary octonion multiplication, for any rates. It uses the modular convention $e^{\ii t\log\rho}$ with scalar phase removed.
+
+\boxx[alert]{\warn{Calibration}The logical factor identification is a choice. All $J_i$ have the same underlying displacement $1$ in the pointer basis. Three independent bit flips have distinct displacements. A complex basis identification is needed to relate these operators to the original logical words.}
+
+\pg{10}{Can all three clocks be identical?}{A SPECTRAL OBSTRUCTION INDEPENDENT OF BASIS}
+Use real skew frequencies, namely eigenvalues divided by $\ii$. The two amplitude spectra are all eight sums $\pm b_1\pm b_2\pm b_3$. The operator spectrum is $0,0,\pm2b_1,\pm2b_2,\pm2b_3$.
+
+\noindent\includegraphics[width=\linewidth]{spectra.pdf}
+
+\subh{Why a different embedding cannot fix the spectrum}
+For the octonions the projection of the triality Lie algebra onto its output component is an isomorphism to $\spn(8)$ (\BS, Lemma 4.2, also checked by rank in \texttt{clocks.py}). Thus a specified output generator fixes both companions. Conjugating the output by a rotation lifts to conjugation of the triple, by exponentiating lifts of skew matrices. This preserves both companion spectra.
+
+A reflection may be represented up to rotation by octonion conjugation $K$. From $\overline{vw}=\bar w\bar v$ it sends an ordinary triality triple $(A,B,C)$ to $(KAK,KCK,KBK)$. It only exchanges the companion spectra. Real skew matrices with the same frequencies are orthogonally conjugate. This exhausts the freedom at fixed spectrum.
+
+\boxx{\tagline{Result}For three positive rates, identical spectra on all legs are possible exactly when the largest rate equals the sum of the other two. The operator leg has a zero pair, so one signed amplitude sum must vanish. Conversely under that relation the two lists agree. Equal nonzero calibrated rates fail this test.}
+
+The exact action of p.~9 still exists. In particular its existence alone imposes no condition on the overall exchange rate or on the information lost in a silent observation.
+
 \end{document}
