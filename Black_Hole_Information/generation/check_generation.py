@@ -266,6 +266,55 @@ def marked():
          "width_time_over_pi probability_pi_8 probability_pi_4 probability_pi_2", results)
 
 
+
+def return_law():
+    # Distinct and overlapping spectral ladders with hidden energy offsets.
+    # Reconstruct the endpoint matrix measures from the whole generator.
+    rng = np.random.default_rng(691)
+    offsets = np.array([1, 1, 5, 9, 17])
+    d = len(offsets)
+    def random_unitary(d):
+        z = rng.normal(size=(d, d))+1j*rng.normal(size=(d, d))
+        return np.linalg.qr(z)[0]
+
+    Q = random_unitary(d)
+    W = block_diag(Q, random_unitary(2*d), random_unitary(d))
+    H = W @ (kron(path, np.eye(d))+kron(np.eye(4), np.diag(offsets))) @ W.conj().T
+    eigs, U = np.linalg.eigh(H)
+    assert round(eigs[-1]-eigs[0]) == 22
+    check("offset spectrum", eigs, np.rint(eigs))
+    for t in np.linspace(-.4, 2., 11):
+        V = expm(-1j*t*H)
+        check("offset success", np.linalg.norm(V[-d:, :d])**2/d, np.sin(t)**6)
+        check("offset return", np.linalg.norm(V[:d, :d])**2/d, np.cos(t)**6)
+
+    A = {}
+    for k in sorted(set(np.rint(eigs).astype(int))):
+        R = U[:d, np.isclose(eigs, k)]
+        A[k] = R @ R.conj().T
+    rows = []
+    residual = np.eye(d)
+    for k, M in A.items():
+        for j, N in A.items():
+            if abs(k-j) not in (0, 2, 4, 6):
+                check("forbidden frequency", M @ N, 0)
+        T = residual @ M @ residual
+        l, vecs = np.linalg.eigh(T)
+        if max(l) < 1e-9:
+            continue
+        vecs = vecs[:, l > 1e-9]
+        R = vecs @ vecs.conj().T
+        for j, B in A.items():
+            w = {0: 1., 2: 3., 4: 3., 6: 1.}.get(j-k, 0)/8
+            check("binomial ladder splitting", B @ R, w*R)
+        original = Q[:, offsets == k+3]
+        check("offset subspace recovered", R, original @ original.conj().T)
+        residual = residual - R
+        rows.append([k, k+3, vecs.shape[1], k+6])
+    check("all ladders accounted for", residual, 0)
+    save("offsets", "lowest center multiplicity highest", rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot", action="store_true", help="redraw the vector illustrations")
@@ -274,6 +323,7 @@ def main():
     matching()
     global_tests()
     marked()
+    return_law()
     if args.plot:
         from figures import draw
         draw()
