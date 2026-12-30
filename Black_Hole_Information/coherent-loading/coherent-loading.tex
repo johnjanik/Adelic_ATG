@@ -123,7 +123,7 @@ There are twenty balanced words. Each admits a ready port and three partners. Us
 \subh{Two different tests of the proposal}
 \textbf{Can the load happen on its own?} A single initial ready state already rules out independent deterministic pulses. For a reversible four-port load even one final projection following arbitrary independent filters leaves at least a $3/5$ relative defect in success probability under the exact bright-line condition.
 
-\textbf{Does the pulse give the right rate?} The doubling code has gap $\log 2$. The preparation would have to give coherence $x=1/5$. On the original full marked edge we prove $x<3.44\,10^{-8}$ for $|s|\le1$. A much closer rational mark can match the clock exactly at a tuned strength.
+\textbf{Does the pulse give the right rate?} The doubling code has gap $\log 2$. The preparation would have to give coherence $x=1/5$. The original full marked edge obeys $x<0.116752$ at every real strength. The required rate is impossible by doubling. A much closer rational mark can match the clock exactly at a tuned strength.
 
 \boxx[alert]{\warn{Scope}This answers the question on p.~22 of the \bhi{autonomous-clock}{previous study}. We distinguish a formula in the generated algebra, an actual pulse and a selection rule. A modular half-turn alone tests neither the calibrated rate nor continuous operation.}
 
@@ -469,5 +469,72 @@ Use $x/s^2=|u_s|^2/(AD')$. Its bounds are the squares of $(0.000169-e_0)/(1+d_0)
               \qquad |s\,\partial_s\log x-2|<0.14 .\,}
 \]
 \boxx{\tagline{Consequence}The coherence increases strictly with magnitude on each sign of the pulse in this interval. The two settings for a target need not be presumed equal in magnitude. On $|s|\le6$ the first two remainder estimates still give $x<2.663\,10^{-6}$.}
+
+\pg{17}{A bound that holds for any pulse duration}{THE DENSITY RANGE ON AN ARITHMETIC ORBIT}
+Fix a point $\xi$ of the first doubling source. Let $\mathcal O_\xi$ consist of the positive rationals $r$ for which $(r,r,r^{-2})\xi$ remains in the triple window. In particular $1,2\in\mathcal O_\xi$. Put
+\[
+       m(\xi)=\min\mathcal O_\xi,\qquad
+       M(\xi)=\max\mathcal O_\xi.
+\]
+For a reduced move $a/b$, necessarily $b$ divides both $y_1,y_2$ and $a^2$ divides $y_3$. Each of the two families of divisibility events has summable Haar probabilities. Almost surely the possible numerators and denominators are finite. Restricting to the window and weighting by the state preserve this null-set assertion.
+
+\subh{Compression of the whole motion}
+Represent the joint arrows at $\xi$ on the orbit basis $\ket r$. The density is the diagonal $h(\xi)\diag(r)$. Every step of $G$ stays on this orbit, even if intermediate positions leave the two marked levels. Thus the eigenvalues of the pulsed density divided by $h(\xi)$ are still between $m(\xi)$ and $M(\xi)$.
+
+Compress to $\ket1,\ket2$ and integrate over the lower address in the reference law $\mu$. This gives exactly $R_s/p$. Indeed the diagonal entries of the crossed-product expectation read the matrix entries at $1$ and $2$ after identification by $V_2$. Multiplication by $V_2$ reads the off-diagonal. The trace measure is preserved by the arrow, and $h(\xi)$ supplies precisely the weighting in $\mu$. Hence
+\[
+          l I\le R_s/p\le u I,\qquad
+          l=\mathbb E_\mu m,\quad u=\mathbb E_\mu M.
+\]
+\boxx{\tagline{Two-level consequence}If the eigenvalues of a positive two-by-two matrix are $\alpha\le\beta$, the squared off-diagonal is at most $(\beta-\alpha)^2/4$. The product of the diagonal entries is its determinant plus that squared modulus. Therefore
+\[
+    x\le\left(\frac{\beta-\alpha}{\beta+\alpha}\right)^2
+          \le\left(\frac{u-l}{u+l}\right)^2 .
+\]
+The bound is independent of the phase convention and of the orbit unitary.}
+
+\pg{18}{Why the orbit is usually narrow}{A DIVISIBILITY OBSTRUCTION TO RESONANCE}
+First condition only on the forward doubling move, allowing predecessors. Call this product law $\nu$. Its mass before normalization divided by that of the first edge is $c_0<1.000001$. Thus $\mathbb E_\mu X\le c_0\mathbb E_\nu X$ for every nonnegative $X$. With $v_i=1/u_i$, the real ranges alone give
+\[
+      M-2\le v_2-2,\qquad 1-m\le1-v_3^{-1/2}.
+\]
+The finite coordinates give two independent ways of making these bounds vanish.
+
+\subh{Exceeding two requires an extra square}
+On the forward third arm write $y_3=4 L_{\lfloor4v_3\rfloor} k_3$. The residual $k_3$ is uniform on $\zh$. For a further $a/b>2$, the target requires $b^2y_3/a^2$ divisible by $L_{\lfloor(a/b)^2v_3\rfloor}$, a multiple of $L_{\lfloor4v_3\rfloor}$. Thus $a^2\mid 4k_3$. In particular the square of $a/\gcd(a,2)\ge2$ must divide $k_3$. This event is independent of $v_2$.
+
+\subh{Going below one requires a common divisor}
+For $i=1,2$, the forward condition has $v_i\ge2$ and $y_i=L_{\lfloor v_i\rfloor}k_i$. Doubling already preserves finite membership. A further $a/b<1$ requires $b\mid k_i$ on both arms since the target index only grows. These independent Haar digits share a nontrivial divisor with probability at most $\sum_{p\ {\rm prime}}p^{-2}$, independently of $v_3$. The same sum bounds the square event above. It is at most
+\[
+          1/4+1/9+1/25+1/49+1/14<1/2
+\]
+by bounding odd integers beyond seven by an integral.
+
+\boxx{\tagline{First exclusion}The real mean bounds on p.~19 are $0.690$ and $0.135$ respectively. Consequently $u\le2+c_0(0.690)/2$ and $l\ge1-c_0(0.135)/2$. Already $x<0.186$ at every strength, strictly below the necessary $1/5$.}
+
+\pg{19}{How far from resonance?}{A UNIFORM NUMERICAL CERTIFICATE}
+For the forward product law calculate $E=\mathbb E_\nu(v_2-2)$ and bound $D=\mathbb E_\nu(1-v_3^{-1/2})$ using the upper end of each cell. Explicitly,
+\[
+\begin{aligned}
+ E&=\frac{\sum_{n\ge2}[\log(1+1/n)-2/(n(n+1))]/L_n}
+              {\sum_{n\ge2}1/(n(n+1)L_n)}<0.690,\\
+ D&\le\frac{\sum_{n\ge4}\log(1+1/n)(1-2/\sqrt{n+1})/(4L_n)}
+               {\sum_{n\ge4}\log(1+1/n)/(4L_n)}<0.135 .
+\end{aligned}
+\]
+The depth and tails are those on p.~15. The arm indices are $L_{\lfloor v_2\rfloor}$ and $4L_{\lfloor4v_3\rfloor}$.
+
+For $N=48$ write $p_r=\mu\{r\in\mathcal O_\xi\}$, computed by adding one joint move to the intersection on p.~15. Sum only reduced fractions. Beyond $N$ the two divisibility tests require respectively a square with root above $N/2$ or a common divisor above $N$. The reciprocal-square tails yield
+\[
+\begin{aligned}
+ u-2&\le \sum_{a/b>2,\ a\le N}(a/b-2)p_{a/b}
+                 +c_0 E/\lfloor N/2\rfloor <0.030300,\\
+ 1-l&\le \sum_{a/b<1,\ b\le N}(1-a/b)p_{a/b}
+                 +c_0 D/N <0.003817 .
+\end{aligned}
+\]
+\noindent\includegraphics[width=\linewidth]{gap.pdf}
+
+\boxx[alert]{\warn{Rate ceiling}Using the unrounded enclosures in \texttt{orbit.py}, $x<0.116752$ and $\Om<0.613\log 2$. The chart shows upper bounds, with no claim of attainability. This is a restriction of the original first-edge preparation under the joint arrows. A different source cut or a different interaction needs its own test.}
 
 \end{document}
