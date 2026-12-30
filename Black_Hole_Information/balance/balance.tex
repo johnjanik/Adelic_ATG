@@ -1,0 +1,197 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can reversible arithmetic dynamics record the timing alternative?},
+pdfsubject={Reversible matter interactions, exact tensor cost and unused arithmetic records},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}BALANCING RECORDS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Reversible arithmetic dynamics\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{08ce54f}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/08ce54fff47e367aa53e97da8081be85b1b00bd5/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\refp}[1]{\bhi{internal-reference}{reference study}, p.~#1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\tanp}[1]{\bhi{tangent}{calibration study}, p.~#1}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Tmin}{\mathcal T_*}
+\newcommand{\vN}{\operatorname{vN}}
+\newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\bp}{\mathsf b}
+\newcommand{\ap}{\mathsf a}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\bk}{\mathcal K}
+\newcommand{\TrB}{\operatorname{Tr}_{B}}
+\begin{document}
+\color{ink}
+
+
+
+\pg{01}{Must the balancing records forget which timing alternative occurred?}{ANSWER}
+\boxx{\tagline{No, for the available marked dynamics.}A reversible operation on the four original arithmetic records can write a perfectly readable timing bit into the two energy-balancing records. It conserves the reference modular generator and changes no joint statistics of the working positions and matter. Applying it again removes the bit and restores the input, including entanglement with a reference.}
+
+The two alternatives are the middle timing positions $01$ and $10$. They have equal modular energy. The two balancing positions $01$ and $10$ also have equal energy. The degeneracy lets a controlled exchange store the answer. There is no reservoir or fresh memory in this example.
+
+\subh{Three results that narrow the question}
+\textbf{Dynamics.} Two autonomous four-stage paths have the same spectrum, activation and measured field signal. Starting at the same endpoint, the alternatives are equally likely halfway through. The balancing records then carry zero or one bit depending on the path. A completed trip from the endpoint erases that difference.
+
+\textbf{Arithmetic price.} Under the five-site convention on p.~10, the full transfer costs $3$ shared amplitude bits per copy with common compensation and $\log_2 9$ with separate compensation, if unused inputs are fixed. The same phase on one rejected word raises the first rate to the second. That phase is detectable on coherent inputs. Both results include the unused branches.
+
+\textbf{Hidden positions.} Identical balancing labels leave open what the underlying arithmetic positions say. At ratio two the unreported working addresses can distinguish the alternatives at order $s^2$ in pulse strength. A smaller region removes that information exactly at the cost of much lower activation.
+
+\boxx[alert]{\warn{What would suffice}Exact transmission of the coherent working superposition, after separating out the known matter operation and ignoring all unused records, forbids a distinguishing record under the hypotheses on p.~6. The measured field product alone does not test this transmission.}
+
+\pg{02}{The record and the question it answers}{DEFINE THE EXPERIMENT BEFORE TRACING ANYTHING OUT}
+Use two working triples $W_1,W_2$ and two balancing triples $B_1,B_2$. Each has levels 0 and 1 and a remainder. In a four-stage path the working word is the binary position $j=0,1,2,3$. Write $\ap=01$ and $\bp=10$ on the balancing pair. Below each colored box gives a balancing word.
+
+\noindent\includegraphics[width=\linewidth]{exchange.pdf}
+
+Call the upper selection $C$ and the lower selection $T$. In either selection, a clock word is $c_j=w_j\beta_j$ with working word $w_j$ and balancing word $\beta_j$. Each word has two upper levels. The positions come from the \tim{11}. The choice of which of the two individual compensations is called $T$ is only a labeling convention.
+
+For a specified system $E$, let $\sigma_j^E$ be its state conditional on alternative $j=1,2$. With equal priors use
+\[
+ D_E=\td(\sigma_1^E,\sigma_2^E)=\tfrac12\|\sigma_1^E-\sigma_2^E\|_1,
+ \qquad p_{\rm guess}=(1+D_E)/2 .                                    \tag{1}
+\]
+Thus $D_E=0$ means no measurement on $E$ can tell the alternatives apart. $D_E=1$ means perfect discrimination.
+
+\subh{Current information and a lasting record}
+We compare conditional states at a specified instant, or prepare the two alternatives at a specified instant and compare later outputs. For a coherent input these are well-defined tests of a possible record. They make no assumption that an unobserved path had a definite classical history. We specify separately whether $E$ contains the balancing pair, unreported addresses or an external reference.
+
+\pg{03}{Where the two levels come from}{THE ORIGINAL PULSE AND THE AVAILABLE ARROWS}
+In the window of the \rout{2}, each arm has $0<x\le1$ and $y\in L_{\lfloor1/x\rfloor}\widehat\Z$, with $L_k=\operatorname{lcm}(1,\ldots,k)$. The state on one triple is $\rho=\psi\otimes\tau\otimes\psi$. Its density relative to the product trace is $h\propto1/(x_1x_3)$. For compressed rational multiplication $w_q$ set
+\[
+ \begin{aligned}
+  J_q&=w_q\otimes w_q\otimes w_{1/q^2},\qquad
+  \lambda_q=\tau(w_q^*w_q)^2\tau(w_{q^2}^*w_{q^2}),\\
+  G&=\sum_{q>1}\lambda_q(e^{\ii\varepsilon r\log q}J_q+
+                          e^{-\ii\varepsilon r\log q}J_q^*),\qquad
+  h_s=e^{\ii sG}h e^{-\ii sG}.
+ \end{aligned}                                                       \tag{2}
+\]
+Here $r=\log(x_1/x_2)$ is conserved, $\varepsilon=\pm1$ is common to all records and the sum is norm convergent. Use independent copies of this preparation.
+
+Fix $q>1$. Choose a positive-mass lower endpoint $P$ in $J_q^*J_q(I-J_qJ_q^*)$ and set $V=J_qP$, $Q=VV^*$. Then $PQ=0$, $hV=qVh$. On each balancing triple choose the reflected edge by exchanging arms one and three in these matrix units only. It also has ratio $q$, but changes $r$ by $-3\log q$. This makes its off-diagonal expectation vanish for the entire pulse family, by the conserved-position argument of the \tim{8}.
+
+\subh{What is conserved}
+In matched coordinates the reference density on either pair is $\diag(1,q)$ times its lower address density. Every matrix unit between words of equal occupation commutes with the full reference density. It also preserves the simultaneous three-arm $\psi$ clock. For the four words on p.~2 the conditional reference is tracial and the reference activation is $4q^2p^4$, where $p=\rho(P)$.
+
+\boxx[alert]{\warn{Allowed controls}We use the individually marked arm operations and position projections of the earlier route. The algebra of positions and joint pulse arrows alone cannot move a reflected level. Restricting all dynamics to that algebra would also block the endpoint links of both paths on p.~2.}
+
+\pg{04}{Write one bit reversibly from the same input}{A CONTROLLED EXCHANGE INSIDE ONE ENERGY LEVEL}
+Use a common input with the two middle alternatives $01\,\ap$ and $10\,\ap$ of $C$. It can be the restriction of the original preparation. A common balancing word requires no independent pure bit here. It is the selected pair of positions, with their full conditional address state.
+
+On the two balancing records let
+\[
+ R_B=I-\proj{\ap}-\proj{\bp}+\ket{\bp}\bra{\ap}+\ket{\ap}\bra{\bp}.
+\]
+The last two terms are opposite reflected arrows. Each transports both matched addresses unchanged in the lower-coordinate description. This unitary fixes every other word, including all remainders. For a working projection $D$ put
+\[
+ F_D=I+D\otimes(R_B-I),\quad
+ D_0=(P+Q)\otimes(P+Q),\quad D_1=P\otimes Q .                        \tag{3}
+\]
+Write $F_0,F_1$ for the two choices. They are self-adjoint involutions and preserve both clocks on p.~3. Each is generated in unit time by the bounded neutral Hamiltonian $\pi(I-F_i)/2$. In particular no operation conditioned on an external measurement result is needed.
+
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+\textbf{Input} & \textbf{After $F_0$} & \textbf{After $F_1$} & \textbf{Working word}\\
+\midrule
+$01\,\ap$ & $01\,\bp$ & $01\,\bp$ & $01$\\
+$10\,\ap$ & $10\,\bp$ & $10\,\ap$ & $10$\\
+\bottomrule
+\end{tabularx}
+
+On independent original trials conditioned on these words the entire balancing input, including its addresses, is identical. Thus $D_B=0$ for $F_0$ and $D_B=1$ for $F_1$. Each individual balancing position also distinguishes the latter pair. Total occupation is one on $B$ in every case.
+
+\boxx{\tagline{Reversibility}Nothing has been discarded. Applying the same gate twice restores the full state on all branches. If the alternatives were coherent, $F_1$ moves the coherence into a joint matrix unit on working and balancing records. Its working part alone has zero off-diagonal expectation after forgetting the balancing pair.}
+
+\pg{05}{What can an observer still see?}{EXACT AGREEMENT ON A SPECIFIED OUTPUT ALGEBRA}
+Let $\mc$ contain all the material labels, probes and any independent reference or spectator records. Let $p_w$ denote a working position projection. Both writers in (3) satisfy
+\[
+       F_i^*(p_w\otimes I_B\otimes Y)F_i=p_w\otimes I_B\otimes Y
+                        \qquad(Y\in\mc).                             \tag{4}
+\]
+They commute with the entire observable displayed. The equality holds for every input, including states entangled with an external reference. It also holds for finer working positions because the controls are diagonal. One may put the same prior dynamics before either gate.
+
+\subh{A record at the end of an experiment}
+On p.~7 the transfer from the two middle inputs of $C$ exchanges their working words while applying the same matter swap to both. At that instant apply either writer. The two output experiments agree on (4) and have the same activation. The second output now identifies the \emph{initial} middle alternative perfectly from $B$. The first output reveals nothing about it on $B$ for the independent preparations of p.~4. This gives a lasting record until another operation acts. It is a sequence of two neutral operations.
+
+\subh{An encoded clock can also preserve the phase}
+Let $J$ embed the logical clock as $C$. If the input is first acted on by $F_1$, the embedding becomes $J'=F_1J$. Conjugate the complete subsequent Hamiltonian and clock observations by $F_1$. For any logical input the joint matrix elements are then identical to those of the first experiment. The exchange is carried to
+\[
+  \ket{10}\bra{01}\otimes\proj{\ap}
+          \ \longmapsto\ \ket{10}\bra{01}\otimes\ket{\ap}\bra{\bp}.
+\]
+The new exchange reads the balancing records. Retaining this joint observable preserves the logical interference even with a perfect record.
+
+\boxx[alert]{\warn{Two preparations}Transporting a coherent clock by $F_1$ preserves its logical state. Selecting $T$ directly in the unchanged pulse family gives zero middle entry, as computed on p.~8. Equating these two preparations would give an incorrect conclusion about phase recovery.}
+
+\pg{06}{Which stronger test forces zero information?}{AN EXACT COMPLEMENTARITY BOUND}
+Undo the known working permutation and common matter operation. Consider a reversible process with fixed pure initial environment, preserving both middle positions. Purify any fixed mixed environment and include its purification among the unused systems. On this input the isometry has the form
+\[
+  \ket1\mapsto\ket1\ket{e_1},\qquad
+  \ket2\mapsto\ket2\ket{e_2},\qquad m=\langle e_2|e_1\rangle .
+\]
+Indeed each specified working output is pure on that basis input. The working coherence is multiplied by $m$. The trace distance of the two complete complementary states is $\sqrt{1-|m|^2}$ by diagonalizing their difference. Restriction to any subset $B$ cannot increase it.
+
+On the equal superposition, let $\eta$ be the working trace distance from the ideal output after the best diagonal phase correction. Then $\eta=(1-|m|)/2$ and
+\[
+                  \boxed{D_B\le 2\sqrt{\eta(1-\eta)}}.               \tag{5}
+\]
+Equality is realized by a real rotation of $\ap$ toward $\bp$ on just the first alternative. At zero error even the complete environment has identical conditional states.
+
+\noindent\includegraphics[width=\linewidth]{visibility.pdf}
+
+Testing the marked phase without correction gives error $|1-m|/2$. Thus a fixed phase test can be stricter. Conversely identical states on a small visible part of the environment need not imply working coherence. Orthogonal purifications can have identical reductions.
+
+\boxx{\tagline{Assumption}The environment starts in the same state for the two alternatives. We examine separately on pp.~15--18 what happens when the original pulsed addresses already differ.}
+
+\end{document}
