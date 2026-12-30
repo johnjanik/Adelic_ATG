@@ -123,7 +123,7 @@ There are twenty balanced words. Each admits a ready port and three partners. Us
 \subh{Two different tests of the proposal}
 \textbf{Can the load happen on its own?} A single initial ready state already rules out independent deterministic pulses. For a reversible four-port load even one final projection following arbitrary independent filters leaves at least a $3/5$ relative defect in success probability under the exact bright-line condition.
 
-\textbf{Does the pulse give the right rate?} The doubling code has gap $\log 2$. The preparation would have to give coherence $x=1/5$. The original full marked edge obeys $x<0.116752$ at every real strength. The required rate is impossible by doubling. A much closer rational mark can match the clock exactly at a tuned strength.
+\textbf{Does the pulse give the right rate?} The doubling code has gap $\log 2$. The preparation would have to give coherence $x=1/5$. The original full marked edge obeys $x<0.116752$ at every real strength. The required rate is impossible by doubling. The mark $21/20$ matches it exactly at a tuned strength (pp.~20--22).
 
 \boxx[alert]{\warn{Scope}This answers the question on p.~22 of the \bhi{autonomous-clock}{previous study}. We distinguish a formula in the generated algebra, an actual pulse and a selection rule. A modular half-turn alone tests neither the calibrated rate nor continuous operation.}
 
@@ -536,5 +536,81 @@ For $N=48$ write $p_r=\mu\{r\in\mathcal O_\xi\}$, computed by adding one joint m
 \noindent\includegraphics[width=\linewidth]{gap.pdf}
 
 \boxx[alert]{\warn{Rate ceiling}Using the unrounded enclosures in \texttt{orbit.py}, $x<0.116752$ and $\Om<0.613\log 2$. The chart shows upper bounds, with no claim of attainability. This is a restriction of the original first-edge preparation under the joint arrows. A different source cut or a different interaction needs its own test.}
+
+\pg{20}{A reachable resonance of smaller height}{A POSITIVE RESULT FOR THE UNCHANGED PULSE}
+\boxx{\tagline{Theorem}Some $6<s_*<3290$ on the full original first doubling edge satisfies $x(s_*)=1/81$. The recovered group then has exact gap $\log(21/20)$. Existence follows from continuity and two strict bounds. No claim of uniqueness in this large interval is needed.}
+
+The local estimate on p.~16 gives the lower endpoint. We prove $x(3290)>0.0125>1/81$ using small orbit matrices and a bound for everything omitted.
+
+\subh{Four calculations before averaging}
+For each first address retain the levels $1,2$ and whichever of $3/2,4/3$ belong to its orbit. Discard other levels provisionally. Let $R$ be the retained list. The pulse matrix has a diagonal phase gauge $r\mapsto e^{\ii\eps\ell\log r}$ because $\ell$ is conserved. Removing it leaves a real symmetric matrix $G_R$ with zero diagonal and entries $\lambda_{\max(r/t,t/r)}$ for distinct levels $r,t$. Put
+\[
+        w_R=\left[e^{3290\ii G_R}\diag(R)e^{-3290\ii G_R}\right]_{1,2}
+\]
+where $1,2$ denote the two rational levels. Restoring the phase gives $e^{-\ii\eps\ell\log2}w_R$.
+
+\begin{center}\small\sffamily
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Additional levels in $R$ & Mass above & $\operatorname{Im}w_R$ above\\
+\midrule
+Neither&0.649839615&0.498896338\\
+$3/2$ only&0.216567338&0.162770038\\
+$4/3$ only&0.106587773&0.163075145\\
+Both&0.027005272&0.166398389\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All four have $|\Re w_R|<0.048$. The masses include points with additional unlisted levels. Inclusion and exclusion using both moves on p.~15 gives the four probabilities.
+
+\subh{Control of matrix roundoff}
+The script \texttt{strong.py} encloses every entry of $3290G_R$ within $10^{-14}$ of a symmetric rational matrix $A$. Duhamel's identity costs at most $4\,10^{-14}$ in operator norm. The degree-150 Taylor polynomial has error at most $\|A\|_\infty^{151}/151!<10^{-15}$ using the maximum absolute row sum and unitarity in the integral remainder. The calculation uses integers with a common denominator and allows $10^{-12}$ on the final matrix entry.
+
+\pg{21}{Controlling every omitted level}{A FINITE UNION AND TWO INDEPENDENT TAIL TESTS}
+Let $\mathcal B$ mean that the actual orbit contains a level outside $\{1,2,3/2,4/3\}$. For reduced $a/b$ with $\max(a,b)\le84$ the sum of the unwanted $p_{a/b}$ is below $0.094196$. For higher marks below one or above two, p.~18 gives a total forward probability at most $1/84+1/42$.
+
+\subh{Higher marks strictly between one and two}
+Here $a>84$ and $b>42$. The first two arms must have a common divisor $b$ and the third must have a square divisor $a^2$. Under the forward law $\nu$ these events are independent. We bound them before returning to $\mu$.
+
+\textbf{Common divisor.} For $k=3,4,5$ put $F_k=\nu(\max(v_1,v_2)<k)$. On each such cut $b/\gcd(b,L_{k-1})$ divides both uniform digits. This divisor exceeds $42/L_{k-1}$. The tail bound on the corresponding successive real shells is $t_k=1/\lfloor42/L_{k-1}\rfloor$. With $t_6=1$, integration gives
+\[
+       P_b\le1-\sum_{k=3}^5 F_k(t_{k+1}-t_k)<0.133092 .
+\]
+\textbf{Square divisor.} On $j=\lfloor4v_3\rfloor=4,\ldots,7$ put $m=4L_j$. Given the real coordinate, $a^2\mid m k_3$ has probability $\gcd(a^2,m)/a^2$. Let $r_d$ be the least positive integer whose square is divisible by $d$. Writing $\varphi$ for Euler's totient, use
+\[
+ \sum_{a>84}\frac{\gcd(a^2,m)}{a^2}
+  =\sum_{d\mid m}\frac{\varphi(d)}{r_d^2}
+             \sum_{i>84/r_d} i^{-2}.
+\]
+Bound the inner sum by $1/\lfloor84/r_d\rfloor$ or by two when the floor vanishes. Cap each shell probability at one, and allow one for $j\ge8$. This gives $P_a<0.143907$.
+
+\boxx{\tagline{Combined bound}The discarded probability is below $0.094196+c_0(1/84+1/42+P_aP_b)<0.1491$. The p.~19 excess and deficit bounds at cutoff 84 improve to $u-2<0.01801$ and $1-l<0.00263$.}
+
+\pg{22}{The phase survives the orbit average}{A LOWER BOUND FOR A PHYSICAL MATRIX ENTRY}
+Write $\delta=\eps\ell\log2$. Page 20 gives $\mathbb E_\mu \operatorname{Im}w_R>0.3813$. The imaginary part after restoring $e^{-\ii\delta}$ loses at most
+\[
+    \tfrac12\mathbb E(1-\cos\delta)+0.048\mathbb E|\sin\delta|
+    < \tfrac12(0.0387)+0.048(0.279).
+\]
+Indeed $|w_R|\le1/2$ by the retained spectral range. Use p.~15 and $\sin^2\delta\le2(1-\cos\delta)$. This estimate does not assume independence between the phase and orbit type.
+
+\subh{Paying for discarded orbits}
+Outside $\mathcal B$ the small matrix is exact. On $\mathcal B$ the actual off-diagonal entry after division by the source density has modulus at most $(M-m)/2$. The cost of replacing the retained value by the actual one in the mean is at most
+\[
+     \mu(\mathcal B)+\tfrac12[(u-2)+(1-l)] .
+\]
+Combining these inequalities yields $\operatorname{Im}(z/p)>0.189$ at $s=3290$ with either orientation. The orbit integral is taken with exactly the original lower reference weighting.
+
+\subh{Bounding the diagonal product}
+With only two levels the two diagonal entries in source units sum to three per point. With an extra retained level and no omitted one the sum of the two largest levels is at most $3.5$. On $\mathcal B$ use $2M$. The probability of an extra retained level is below $0.351$, so
+\[
+     (a+d)/p\le3+0.351/2+\mu(\mathcal B)+2(u-2)<3.37 .
+\]
+\boxx{\tagline{Reachability}By the arithmetic--geometric mean inequality,
+\[
+     x(3290)\ \ge\ \left(\frac{2|z|}{a+d}\right)^2
+               >\left(\frac{2(0.189)}{3.37}\right)^2>0.0125 .
+\]
+The bounded generator gives trace-norm continuity of the pulsed state. Since $x(6)<1/81$, there is an exact setting in between. A rational frequency is available without changing the pulse formula. The strength is selected by a calibration condition.}
 
 \end{document}
