@@ -141,18 +141,23 @@ def sweep():
 def convergence():
     g=Chart('errors.pdf','Autonomous sweep errors at two times',196)
     g.text(1,180,'Vector errors in the local model',navy,13,True)
-    legend(g,[(45,'At the endpoint, worst input',teal),(240,'At the midpoint, sector probes',rust)],155)
+    legend(g,[(38,'Equal gaps, end',blue),(175,'Idle memory, end',teal),(321,'Midpoint probes',rust)],155)
     x=lambda n:48+66*(np.log2(n)-4)
-    y=lambda a:40+48*(np.log10(a)+2.3)
+    y=lambda a:40+39*(np.log10(a)+2.7)
     with open('sweep.csv') as f:
         rows=[list(map(float,row)) for row in list(csv.reader(f))[1:]]
     for n,*_ in rows:
         g.segment(x(n),39,x(n),135)
         g.text(x(n),24,str(round(n)),grey,10,False,'center')
-    for v in [.005,.01,.05,.1,.5]:
+    for v in [.002,.005,.01,.05,.1,.5]:
         g.segment(x(16),y(v),x(1024),y(v))
         g.text(35,y(v)-3,f'{v:g}',grey,10,False,'right')
-    for k,col in [(2,rust),(1,teal)]:
+    with open('matched.csv') as f:
+        same=[list(map(float,row)) for row in list(csv.reader(f))[1:]]
+    for a,b in zip(rows,same):
+        assert a[0]==b[0]
+        a.append(b[1])
+    for k,col in [(2,rust),(1,teal),(-1,blue)]:
         pts=[(x(a[0]),y(a[k])) for a in rows]
         g.curve(pts,col,2)
         for u,v in pts:g.dot(u,v,col)

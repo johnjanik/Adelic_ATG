@@ -128,11 +128,11 @@ One can fit an eight-reading controller inside the six existing pointer bits. At
 
 \noindent\includegraphics[width=\linewidth]{timeline.pdf}
 
-A different construction leaves the free flag generator on continuously. A travelling excitation controls two swaps and two flips. With 1,024 links the final vector error is below $0.00554$, uniformly even with an entangled reference. This construction changes the modular spectrum and uses stronger couplings.
+A different construction leaves the free flag generator on continuously. A travelling excitation controls two swaps and two flips. With equal flag and memory gaps and 1,024 links, the final vector error is below $0.002868$, uniformly even with an entangled reference. This construction changes the modular spectrum and uses stronger couplings.
 
 \boxx[alert]{\warn{A strict limit}Exact loading followed by a nonempty time interval of perfectly free loaded evolution and then unloading is impossible in the finite arithmetic model. The obstruction extends to modular flows with dominated input states. Perfectly timed observations can miss this failure.}
 
-{\small\color{grey}Pages 2--5 identify the physical inputs. Pages 6--9 give the finite controller. Pages 10--15 prove the restrictions on timing and preparation. Pages 16--17 treat stationary correlations. Pages 18--23 test continuous motion. Page 24 gives the verdict and a further experiment.}
+{\small\color{grey}Pages 2--5 identify the physical inputs. Pages 6--9 give the finite controller. Pages 10--15 prove the restrictions on timing and preparation. Pages 16--17 treat stationary correlations. Pages 18--25 test continuous motion. Page 26 gives the verdict and a further experiment.}
 
 \pg{02}{Which state generates time?}{THE ORIGINAL ARITHMETIC DYNAMICS}
 One arm of the \window, pp.~4--5, has $0<u\le1$ and $y\in L_{\lfloor1/u\rfloor}\zh$ with $L_k=\operatorname{lcm}(1,\ldots,k)$. Write $\tau$ for normalized trace. Its position law is $du\,dy/V_0$ and that of the arithmetic state is $du\,dy/(Z_0u)$, with $dy$ normalized Haar measure. On three arms in state, trace, state order the density is $h\propto 1/(u_1u_3)$.
@@ -565,5 +565,76 @@ The middle step applies Jensen's inequality to the square root likelihood ratio.
 \boxx{\tagline{Uniform statement}The error estimate holds in operator norm on the initial subspace, also tensored with a reference. Restoring the actual site prefixes preserves the bound. At angular distance at least $d$ from all cuts, replacing the prefixes by the single intended gate product adds at most $4e^{-Nd^2/8}$ by the two adjacent tails and the bound two on a unitary difference. At the endpoint this extra term is zero.}
 
 Thus a continuously loaded interval can be approximated on closed subintervals away from switching regions. The estimate has no uniformity over repeated excursions or over arbitrarily many cycles.
+
+\pg{21}{Let the memory carry the same energy}{THE FLAG NOW KEEPS ITS FULL FREE PHASE}
+The original orientation $c$ spends most of the sweep in the memory. With a degenerate memory its free clock effectively stops there. Choose a second matched $q$ pair for the memory, initially lower, and let $M$ project onto its upper level. Give it the same gap by replacing the generator with
+\[
+              K_N^{\rm eq}=K_N+\Om\, I_{\rm chain}\otimes M .
+\]
+The swap now commutes with $Q+M$. Equality of gaps is necessary for an ordinary swap conserving the sum of two diagonal one-bit generators, since it interchanges $\ket{0,1}$ and $\ket{1,0}$. This argument does not require conservation by the controlled flip.
+
+\subh{Only two scalar chains remain}
+In the prefix frame the potentials are now
+\[
+             (c,c,c+b,c,c)=c+b\,\ind_{\rm middle}.
+\]
+Thus the incoming flag contributes the full free phase $e^{\ii c\theta}$ in every zone, even if $c$ was in superposition. The dark sector transfers exactly at the endpoint. Both bright inputs have the same residual error as the original bright input with $c=0$. For every normalized input $\xi$ tensored with memory zero and site zero the endpoint target at $\theta=\pi$ is
+\[
+  \ii^N\ket N\otimes
+      (U_{\pi/2}\otimes I_m\otimes e^{\ii\pi Q})\xi_{\rm ready},
+ \qquad \xi_{\rm ready}=\xi\text{ with }m=0 .
+\]
+The ideal flag output is exactly its free evolution over the full duration. The bound on p.~20 improves to $2\sqrt{8\pi/N}$ in the prefix frame because just the two middle cuts affect the potential.
+
+\boxx{\tagline{What this solves}The same arithmetic gap that drives the phase also compensates for time spent storing the original orientation. The initial lower memory still has to be supplied. Both swaps conserve the two-level energy. The flips change it and the hopping terms belong to a new joint modular generator.}
+
+\pg{22}{What a finite controller achieves}{PROPAGATION OF ALL LOGICAL INPUTS}
+For both models the endpoint column error in sector $c,b$ is the Euclidean distance between $e^{\ii\pi H_{cb}}\ket0$ and the ideal phased $\ket N$, using the corresponding potential and target. In the prefix frame distinct input sectors remain orthogonal even for the error vectors. Their maximum is the operator norm of the difference of the full isometries. The same maximum applies with an arbitrary reference.
+
+\noindent\includegraphics[width=\linewidth]{errors.pdf}
+
+{\small\color{grey}Both axes are logarithmic. The middle-time probes use each of the four initial sectors separately with idle memory at $\theta=\pi/2$. They test the physical loaded state and are not asserted to maximize the error on superpositions.}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Links & Idle memory, end & Equal gaps, end & Midpoint probes\\
+\midrule
+16    & 0.346277 & 0.194768 & 0.317892\\
+64    & 0.094106 & 0.046748 & 0.136307\\
+256   & 0.020109 & 0.010440 & 0.063689\\
+1,024 & 0.005539 & 0.002867 & 0.031421\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The calculations use scalar tridiagonal propagation, checked against the full 272-dimensional generator for 16 links in both models. Page 23 certifies the last endpoint by independent integer arithmetic. For equal gaps, measuring any effect after the sweep changes its probability from ideal by at most $0.002868$, by the pure-state trace distance bound and purification. There is no conditioning on finding the excitation at its destination.
+
+\pg{23}{A reproducible bound at 1,024 links}{INTEGER PROPAGATION AND DIRECTED REMAINDERS}
+The following enclosures for the idle memory also suffice for equal gaps by p.~21. They concern the entire final vector, including amplitude left at other sites.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Flag & Sector & Lower bound & Upper bound\\
+\midrule
+Lower & Dark   & 0 & 0.000000001059\\
+Lower & Bright & 0.002867452652 & 0.002867454764\\
+Upper & Dark   & 0.005539390508 & 0.005539392621\\
+Upper & Bright & 0.004664862837 & 0.004664864950\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{How to verify the numbers}
+Put $D_0=10^{16}$ and $B_0=\pi H_{cb}/1024$. Using integer square roots and rational enclosures of $\pi$ from Machin's identity, \texttt{certify.py} bounds every zone comparison and rounds each matrix entry within $1/D_0$. There are at most three entries per row, so the operator error is at most $3/D_0$. Both exact and rounded matrices have norm below two.
+
+The program \texttt{propagate.cpp} applies a Taylor polynomial of degree 28 for each of 1,024 steps. Each recurrence multiplies the previous term by the rounded $\ii B_0$ and divides by the new order. Truncating real and imaginary components introduces a vector error below $\sqrt{2050}/D_0<46/D_0$. Later terms amplify this by at most $e^2<8$ in the sum. Products use signed 128-bit integers with checked component bounds.
+
+For input norm at most two, matrix rounding costs at most $6/D_0$ by unitary perturbation. The integral Taylor remainder costs at most $2\cdot2^{29}/29!$. Telescoping against the exact steps bounds the full error by
+\[
+ 1024\left(\frac{6+28\cdot8\cdot46}{D_0}
+              +\frac{2\cdot 2^{29}}{29!}\right)<1.1\,10^{-9}.
+\]
+The same estimate for every prefix keeps its input norm below two by induction. Integer norm enclosures include the final $\sqrt{1/2}$ rounding. The bright row with lower input therefore proves the equal-gap error is below $0.002868$.
 
 \end{document}
