@@ -1,0 +1,266 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the arithmetic pulse generate the four-stage clock?},
+pdfsubject={Neutral pair states, delayed transfer and spectral calibration},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CLOCK GENERATION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Modular time from arithmetic pairs\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{bd6e450}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/bd6e45046f5cc280596bae0d5b043c1665af5f9a/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\bp}{\mathsf b}
+\newcommand{\ap}{\mathsf a}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\bal}[1]{\bhi{balance}{balancing study}, p.~#1}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\amp}{c_{\rm amp}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gates}{\mathcal G}
+\newcommand{\prior}[1]{\bhi{rejection}{transfer study}, p.~#1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tst}{t_*}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\id}{\mathrm{id}}
+\begin{document}
+\color{ink}
+
+
+
+\pg{01}{Can the arithmetic pulse generate the four-stage clock?}{A CONSTRUCTION AND A SELECTION PROBLEM}
+\boxx{\tagline{Answer}Three neutral pairs of ordinary arithmetic records generate the exact delayed transfer through the modular flow of their conditional state. The couplings $\sqrt3,2,\sqrt3$ follow by counting flips. This construction uses six records. The pulse does not force that grouping or the absolute spectral calibration on the original four records.}
+
+\subh{What the construction gives}
+Select one upper level per pair. Let $x$ be the measured opposite-arrow coherence relative to the diagonal in one pair. With $\beta=\atanh x$, the probability of reversing all three pairs in modular time $u$ is
+\[
+               \Pr(000\longrightarrow111)=\sin^6(\beta u).
+\]
+The two first directions are the equal superpositions of words with one and two reversed pairs. Their supports are orthogonal. The centered spectrum on the four-dimensional space reached from an endpoint is $\beta\{-3,-1,1,3\}$.
+
+\subh{What changes when the records are regrouped}
+Use the very same six pulsed records but require only three upper levels in total. In this conditional state the logarithm couples the endpoints directly. At the first paired transfer time its success tends to $16\%$ in the weak-pulse limit. It can approach perfect transfer on a longer scale. The two experiments have identical endpoint words and different modular clocks.
+
+\subh{What would determine the spectrum}
+For an autonomous finite interaction with delayed arrival and perfect transfer at $T$, spectral width $W$ obeys $WT\ge3\pi$. Equality forces the binomial clock. Alternatively, the entire $\sin^6 t$ endpoint law determines its relative levels even with coupled matter. An overall frequency in each matter sector remains free.
+
+\boxx[alert]{\warn{Boundary}On the previous reflected clock the original joint arrows face a quantitative obstruction. Separately marked arm arrows allow a choice of interactions. None of these statements identifies modular time with physical time or derives a gravitational response.}
+
+\pg{02}{Which dynamics is being derived?}{PREPARATION, RESTRICTION AND MODULAR EVOLUTION}
+Use the \direc{3} and \bal{3}. A record is one triple of arms with real coordinates $x_i\in(0,1]$, finite positions $y_i$ and single-arm normalized trace $\tau$. Each arm lies in the window $y_i\in L_{\lfloor1/x_i\rfloor}\widehat{\Z}$ with $L_k=\operatorname{lcm}(1,\dots,k)$. The triple density is $h\propto1/(x_1x_3)$. Write $w_q$ for compressed rational multiplication and $\ell=\log(x_1/x_2)$. The pulse is
+\[
+\begin{aligned}
+ J_q&=w_q\otimes w_q\otimes w_{1/q^2},\qquad h J_q=qJ_q h,\\
+ G&=\sum_{q>1}\lambda_q(e^{\ii\varepsilon\ell\log q}J_q+
+                    e^{-\ii\varepsilon\ell\log q}J_q^*),\\
+ \lambda_q&=\tau(w_q^*w_q)^2\tau(w_{q^2}^*w_{q^2}),\qquad
+             h_s=e^{\ii sG}h e^{-\ii sG}.
+\end{aligned}
+\]
+Here $q$ runs over positive rationals above one, $\varepsilon=\pm1$ is shared and $s$ is pulse strength. Use independent copies of this state.
+
+\subh{Two kinds of marks}
+On the first ratio-two edge set
+\[
+      P=J_2^*J_2(I-J_2J_2^*),\qquad V=J_2P,\qquad Q=VV^* .
+\]
+The lower and upper levels have masses $p,2p$ in the reference. Reflected levels $\widetilde P,\widetilde Q$ exchange arms one and three in the marks alone. This preserves the masses and changes the arrow. The joint arrows preserve $\ell$ while the reflected arrow shifts it by $-3\log 2$.
+
+\boxx{\tagline{Convention}For a faithful finite density $\rho$ we use $\sigma_u(A)=\rho^{\ii u} A\rho^{-\ii u}$. State amplitudes use $e^{-\ii u\log\rho}$. A scalar in $\log\rho$ changes their overall phase. The modular flow of a restriction must be computed from its restricted state. In general it is different from the compression of the ambient motion.}
+
+\pg{03}{The original four records cannot make the trip}{THE JOINT PULSE HAS CONSERVED POSITIONS}
+The clock $T$ on two working and two reflected balancing triples has the words $0011,0110,1001,1100$. The first and last are its endpoints. Every word has two upper levels. The three-arm pulse on each record is unchanged by the choice of levels.
+
+\subh{A zero on the reduced clock}
+The working level matrix has entries $\left(\begin{smallmatrix}a&z\\\bar z&d\end{smallmatrix}\right)$ before normalization. Conservation of $\ell$ makes the reflected matrix diagonal, say $\diag(b,c)$. The four balancing words in $T$ are distinct, so the selected matrix is
+\[
+               \diag(a^2c^2,adbc,adbc,d^2 b^2).
+\]
+Its logarithm fixes every position. Sharing one balancing word on the two middle inputs, as on clock $C$, adds a middle coherence but still isolates both endpoints. This obstruction holds for all $s$.
+
+\subh{Allow hidden addresses to move}
+Write $d_i=1/x_i$ within one triple. Every joint step takes $d$ to $(d_1/q,d_2/q,q^2d_3)$. In particular
+\[
+              F_1=d_1^2d_3,\qquad F_2=d_2^2d_3
+\]
+are conserved. Their bounded functions are central in the algebra of positions and joint arrows. This includes spectral functions of the pulse states and the corresponding relative modular unitaries. The argument uses fixed, individually marked triples. It need not apply to operations permuting the records or moving separate arms.
+
+On a reflected lower level $d_2,d_3\ge2$ and hence $F_2\ge8$. On a reflected upper level $d_1\ge4$ and hence $F_1\ge16$. A trajectory changing levels must already meet the destination inequality. Most of the initial mass fails it.
+
+\boxx[alert]{\warn{Scope of the zero}For matched addresses a reflected move changes the conserved coordinates. Different addresses can have overlapping ranges. The next page bounds the resulting probability without assuming the addresses are fixed.}
+
+\pg{04}{A transfer bound on the full first edge}{HIDDEN ADDRESSES AND BOTH BALANCING TRIPLES}
+Denote the original lower coordinates in $P$ by $(v_1,v_2,v_3)$. In these coordinates the reflected lower and upper records have reciprocal positions
+\[
+               (v_3,v_2,v_1),\qquad (4v_3,v_2/2,v_1/2).
+\]
+Pulling back the upper reference law to $P$ gives the same conditional law. Thus an upper input going to a lower level needs $v_2^2 v_1\ge64$. A lower input going up needs $v_3^2 v_1\ge16$. To reverse the clock both balancing records must pass their respective test.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Necessary test & One record & Two independent records\\
+\midrule
+Upper to lower & $<0.023413$ & $<5.482\,10^{-4}$\\
+Lower to upper & $<0.004832$ & $<2.335\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Why these give operator bounds}
+If $E$ is the conserved test and $P_{\rm out}\le E$, then $U^*P_{\rm out}U\le E$ for any unitary in the joint algebra, including evolutions that leave the four selected words. Take the reference state conditional on the input endpoint. Independence gives the squared bounds above. For a reference-preserving unitary the forward probability equals the reverse probability for $U^*$, by cyclicity in the reference centralizer and equal endpoint masses. Both directions then satisfy the smaller bound. A stationary spectator in its reference state can be included.
+
+\subh{How the intervals were evaluated}
+Count only failures within $v_i<14$ and $v_3<4$. The latter excludes a predecessor of ratio $1/2$. Subdivide into intervals of width $1/128$ and test the upper corner for failure. All window depth changes lie on this grid. For each arm with forward ratio $a/b$ the finite index is
+\[
+  \operatorname{lcm}\left(L_{\lfloor v\rfloor},
+    b L_{\lfloor bv/a\rfloor}/\gcd(a,L_{\lfloor bv/a\rfloor})\right).
+\]
+Divide the interval masses for $\dd v/v,\dd v/v^2,\dd v/v$ by these indices. Subtract a lower bound on the failed fraction from one, using the full denominator and directed bounds of the \direc{5}.
+
+\pg{05}{What one opposite pair contributes}{AN EXCHANGE FROM THE PULSE STATE}
+Use two ordinary records, with the same orientation of the marked edge. The matrix of one state on its two levels after summing the unreported addresses is
+\[
+       R_s=\begin{pmatrix}a&z\\\bar z&d\end{pmatrix},
+       \qquad z=\rho_s(V),\qquad \rho_s(A)=\Tr(h_s A).
+\]
+Here $V=\ket1\bra0$ on matched addresses and $R_s$ is unnormalized. Faithfulness gives $a,d>0$ and $|z|^2<ad$. In the logical basis $\ket{0}_{\rm L}=\ket{01}$, $\ket{1}_{\rm L}=\ket{10}$ the restriction of $R_s^{\otimes 2}$ has diagonal $ad$ and off-diagonal $|z|^2$. Its mass is $2ad$. Define
+\[
+       X=V\otimes V^*+V^*\otimes V,\qquad
+       x=\frac{|z|^2}{ad},\qquad \rho_x=\frac{I+xX}{2}.
+\]
+The opposite marks cancel the phase. Their reference modular frequencies also cancel, so averaging under a common reference flow before restricting gives the same pair state. The reference is tracial here. Independent averaging of the two records would remove the coherence.
+
+\subh{Where a coupling comes from}
+Since $X^2=I$ on the pair, functional calculus gives
+\[
+       \boxed{\log(2\rho_x)=\beta X-\log(\cosh\beta)I,\qquad
+              \beta=\atanh x.}
+\]
+This fixes the exchange rate in this restricted modular problem. There is no separately fitted hopping strength. A reflected partner in the same pulse has zero $z$ and would give zero rate.
+
+\boxx[alert]{\warn{The operation matters}One upper level per pair is a restriction of the state to the marked block. For $z\ne0$ the entry $\bra{00}R_s^{\otimes2}\ket{01}=az$ is nonzero. The block does not reduce the full prepared density. Taking the logarithm first would answer a different question.}
+
+\pg{06}{How fast is the exchange?}{A CERTIFICATE ON THE ORIGINAL ARITHMETIC WINDOW}
+Write $\mu$ for the reference conditional on $P$, and $\phi=\E_\mu e^{-\ii\varepsilon\ell\log2}$. Differentiate the pulse at zero. In the trace against $V$ only $J_2^*$ returns a point to itself. The two orders in the commutator have relative weights 2 and 1, as in the \tim{12}. The bounded pulse gives
+\[
+ z=\ii s p\lambda_2\phi+O(s^2),\qquad
+ \beta(s)=\tfrac12\lambda_2^2|\phi|^2s^2+O(|s|^3).
+\]
+Thus nonvanishing of this one integral is sufficient.
+
+\subh{A bound independent of numerical cancellation}
+Intersect the forward windows with
+\[
+            2\le v_1,v_2<4,\qquad 1\le v_3<5/4.
+\]
+A predecessor is impossible there. Applying the interval sums of p.~4 gives conditional mass $f>0.6492459$. On this set $|\ell|\le\log 2$. Use $\cos r\ge1-r^2/2$ here and $-1$ elsewhere. Then
+\[
+      \Re\phi\ge f\big(2-(\log 2)^4/2\big)-1>0.22355 .
+\]
+For every sufficiently small nonzero pulse the rate is strictly positive.
+
+\subh{Magnitude and sampling}
+We find $p\simeq0.00030878844$ and $\lambda_2\simeq0.00024882239$. Integrating each phase over the constant-index intervals up to depths 44 and 56 gives $|\phi|\simeq0.97469886$ at both cutoffs. The numerical estimates are
+\[
+ \frac{\beta(s)}{s^2}\ \longrightarrow\ 2.9410\,10^{-8}
+ \quad\text{and}\quad
+ \frac{\pi}{2\beta(s)}\ \sim\ 5.3411\,10^7\,s^{-2}
+ \quad\text{(rounded)}.
+\]
+\boxx{\tagline{Rarity}At zero pulse one specified pair is accepted with probability $4p^2\simeq3.8140\,10^{-7}$. Three specified pairs have mass $(4p^2)^3\simeq5.5481\,10^{-20}$. A particular starting endpoint has one eighth of that mass. At exactly zero the exchange stops.}
+
+\pg{07}{Three pairs give the four-stage clock}{THE TWO DIRECTIONS ARE GENERATED BY THE EXCHANGE}
+For three independent accepted pairs let $L=X_1+X_2+X_3$. Additivity gives
+\[
+     \log(8\rho_x^{\otimes3})=\beta L-3\log(\cosh\beta)I .
+\]
+Put $t=\beta u$. The three flips commute. Dropping a common phase,
+\[
+      \bra{111}e^{-\ii tL}\ket{000}=(-\ii\sin t)^3=\ii\sin^3 t .
+\]
+Each bit here represents a neutral pair, so reversing the endpoints moves all six physical records. The first perfect transfer is at $u=\pi/(2\beta)$ for $x>0$.
+
+\noindent\includegraphics[width=\linewidth]{cube.pdf}
+
+Let $\ket{k}_{\rm sym}$ be the normalized sum over words of weight $k$. Counting the $3-k$ upward and $k+1$ downward choices gives the link $\sqrt{(3-k)(k+1)}$. These four vectors span the cyclic subspace of $\ket{000}$ under $L$. Its matrix is $h_4$, the zero-diagonal path above, with levels $-3,-1,1,3$.
+
+\boxx{\tagline{Orthogonality}The first derivatives from the endpoints point along $\ket1_{\rm sym}$ and $\ket2_{\rm sym}$. Their supports are disjoint. These are coherent sums in the new records. No identification with the two marked positions of the reflected clock has been made.}
+
+\pg{08}{What can a position measurement read?}{DIRECTION, INITIALIZATION AND REPLICA NUMBER}
+With the starting endpoint specified, a simple position measurement counts how many pairs have flipped relative to $000$. For $k=0,1,2,3$,
+\[
+ p_{k|0}(t)=\binom3k(\sin^2 t)^k(\cos^2 t)^{3-k},
+ \qquad p_{k|3}(t)=p_{3-k|0}(t).
+\]
+The projection onto weight one has rank three. On the cyclic subspace it acts as the rank-one first direction. Consequently
+\[
+ \Delta(t)=p_{1|0}(t)-p_{1|3}(t)
+           =3\sin^2t\cos^2t\cos 2t,\qquad
+ \max|\Delta|=\frac{1}{2\sqrt3}.
+\]
+This reproduces the ideal contrast of the \direc{11} in a different set of positions. A measurement at the intermediate time can change the subsequent transfer.
+
+\subh{Which state is moving?}
+The faithful paired density itself is invariant under its modular action. The experiment first uses that state to define the dynamics, then conditions on an endpoint and tests a transition. Equivalently its numerator is a two-time expression $\Tr(\rho P_0\sigma_u(P_k)P_0)$, divided by $\Tr(\rho P_0)$, with $\rho=\rho_x^{\otimes3}$. The two endpoint probabilities in $\rho$ are equal, both $1/8$. There is no signed starting bias of the kind present on the reflected clock.
+
+\subh{Why three?}
+For $n$ pairs the same computation gives $\sin^{2n}t$, width $2n$ in these units and $n+1$ cyclic levels. Two pairs already give perfect reversal but have a single first direction and a fourth-order onset. Three is the first value with distinct incident layers. Every $n>3$ gives a longer delay.
+
+\boxx[alert]{\warn{Selection}The count of three follows within this family if one asks for exactly four cyclic levels or a strictly sixth-order onset. Replication and the one-pair pulse alone put no such restriction on $n$.}
+
+\end{document}
