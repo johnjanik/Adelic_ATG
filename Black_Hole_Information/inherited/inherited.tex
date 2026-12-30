@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={What do the arithmetic inclusions determine?},
+pdfsubject={Exchange symmetry, synchronized arm clocks and the phase of a neutral transition},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}ARITHMETIC INCLUSIONS\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Arithmetic inclusions\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{202b40c}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/202b40c647728a5df3049cacc8f1990c0decb4bd/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{P_{\rm eq}}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\refp}[1]{\bhi{internal-reference}{reference study}, p.~#1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\F}{\mathcal F}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Trn}{\operatorname{tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\diagT}{D_T}
+\newcommand{\opp}{P_{\ne}}
+\newcommand{\unit}{\mathbf 1}
+\begin{document}
+\color{ink}
+
+
+\pg{01}{What do the arithmetic inclusions determine?}{RESULT AND SCOPE}
+A phase survives two passages through the same hidden arithmetic contact if the exchange between them uses the marked orientation. The \bhi{overlap}{preceding study} detected that choice by comparing two modular motions on a shared observable $B$. Can the original geometry supply the two regions needed for this test?
+
+\boxx{\tagline{Finding}The middle clock algebra is recoverable in two ways from two identical neutral records. A genuine replica exchange also generates $B$ if we replicate the whole logical signal block. The original signal and spare use different arithmetic constructions. Their total modular clocks alone do not identify their transition axes.}
+
+Write $X_L,X_R$ for the marked flips of two logical labels. Let $p_j$ be the four clock positions in binary order $00,01,10,11$. The objects we seek are
+\[
+ B=\tfrac12(X_L+X_R),\qquad
+ \T_*=\C p_0\oplus (p_1+p_2)M_4(p_1+p_2)\oplus\C p_3 .
+\]
+The clock keeps every position and exactly one off-diagonal pair.
+
+\subh{A converse that does not specify the clock cut}
+Consider the four-stage route with its two independent probes. Retain the hidden address and require agreement on all symmetric label observables. Among the fifteen clock subalgebras containing the four positions, exactly two can pass for the aligned exchange. They are the diagonal and $\T_*$. For any other phase only the diagonal passes.
+
+Consequently any surviving clock coherence forces \emph{both} the middle pair and the aligned phase in that experiment. Agreement on $B$ alone is weaker. It can also leave a coherence between the endpoints.
+
+\subh{The remaining physical choice}
+The replica construction works with only one private address visible on the timed side. Keeping both can turn symmetric observables into tests that distinguish the labels, excluding even the desired exchange. Forgetting all clock coherence makes the comparison vacuous.
+
+These are statements about the finite active arithmetic records and their specified inclusions. They give an explicit construction and a uniqueness theorem under stated hypotheses. They do not derive a distinguished cover of physical spacetime from the adèle class space.
+
+\pg{02}{Which clocks are actually present?}{THE ORIGINAL ARITHMETIC RECORDS}
+In the finite corner of \Fnd{modular}{19}, the trace integrates the identity coefficient with Haar volume and the state $\psi$ has density proportional to $1/x$ on the real window. A compressed dilation $w_q$ taking $x$ to $qx$ satisfies
+\[
+    \sigma_t^\psi(w_q)=q^{-\ii t}w_q .
+\]
+The actual triple has state $\psi\otimes\tau\otimes\psi$. Its joint mark $J_q=w_q\otimes w_q\otimes w_{1/q^2}$ has frequency $\log q$. The product clock with $\psi$ on all three arms fixes $J_q$.
+
+\subh{The logical signal and its supply}
+Use the ratio-two signal $V_S$ and either polar setting $U$ of the supply in the \rout{22}. Their frequencies for the actual product state are both $\log 2$. On the matched endpoints the matrix unit
+\[
+             V_L=V_S\otimes U^*,\qquad X_L=V_L+V_L^*
+\]
+has zero total frequency. Its source and range have the same reference weight. On the logical matrix algebra the normalized state is the trace. Flow on just the \emph{first arm of the signal}, holding the supply still, still acts by $2^{-\ii t}$ on $V_L$. All endpoint cuts on that signal are positions.
+
+\subh{The original spare}
+The \refp{5} uses $r=9/4$ and $V_R=v\otimes I\otimes v^*$, with $v=w_r A$ on disjoint endpoint cells. One can also cut down to the isolated sector on p.~6 there. Its two arms cancel in total frequency, but flow on its first arm acts by $r^{-\ii t}$. The position cuts commute with that flow.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Matrix unit} & \textbf{Total frequency} & \textbf{First signal or spare arm}\\
+\midrule
+$V_L$ from signal and supply & $0$ & $-\log 2$\\
+$V_R$ from opposite dilations & $0$ & $-\log(9/4)$\\
+\bottomrule
+\end{tabularx}
+
+A partial flow is available from the original tensor factors. It is the modular motion of the indicated marginal extended by the identity. It is distinct from restricting the total modular motion to the neutral label, where that motion is trivial.
+
+\pg{03}{What counts as an intrinsic construction?}{THREE LEVELS OF DATA}
+Work with the matched matrix units $V=\ket1\bra0$, the level projections $P=V^*V$, $Q=VV^*$ and the trace on each logical label. Spectator coordinates and a possible hidden sign will be restored explicitly. Use the following hierarchy to separate the claims.
+
+\subh{The neutral label with its positions}
+The trace, the two levels and the total modular action survive every change $V\mapsto e^{\ii\theta}V$. The change is implemented by $P+e^{\ii\theta}Q$. It even commutes as an automorphism with the first-arm rotations on p.~2. The corresponding independent changes on two labels move $B$. An observable determined solely by these data would have to be fixed by their automorphisms.
+
+\subh{The marked arithmetic operations}
+The actual marked partial isometries remove this freedom once their supply settings are fixed. One can form the displayed $B$ by addition. One can also identify the two logical matrix algebras by the unique isomorphism taking $V_L$ to $V_R$, since the matrix unit and its adjoint generate the algebra. This is a concrete identification of the marked \emph{labels}. It need not intertwine the original first-arm clocks.
+
+\subh{A specified family of regions}
+For the question here a much stronger fact is needed. Two algebras specified before the path is chosen must share a phase-sensitive observable, and only one of them should see the relevant timing coherence. We require equality of the two regional actions on this shared algebra. Restricting the state pairs to the intersection first would give automatic agreement.
+
+\boxx{\tagline{Criterion}We call a construction relative to given data canonical if it uses no choice of phase or basis beyond those data and respects their identifications. To claim that a physical overlap is forced requires a further implication. Every admissible realization of the stated data would have to supply that overlap or an equivalent test.}
+
+The replicated expectations of \Fnd{inclusions}{22}, p.~12, are available on corresponding factors of identical copies. \Fnd{selection}{23}, pp.~11--18, distinguishes whole-copy symmetries from partial exchanges of prime coordinates. The construction below uses whole copies of a specified block. It does not lift a permutation of one prime through arbitrary moving arrows.
+
+\pg{04}{The middle pair as a modular fixed algebra}{FIRST DERIVATION OF THE TIMING RESTRICTION}
+Take two copies of the same isolated spare from p.~2 as the two clock bits. In either bit the partial first-arm action on its matrix algebra is $\Ad(e^{-\ii t\omega Q})$, with $\omega=\log(9/4)$. For two copies take the modular flow of the \emph{product of their first-arm states}, extended by identity on the remaining arms. Thus the common parameter is supplied by product modular theory. Put
+\[
+       N=Q\otimes I+I\otimes Q,\qquad
+       \beta_t=\Ad(e^{-\ii t\omega N}).
+\]
+Here $N$ has values $0,1,1,2$ in binary order. Its eigenspaces give
+\[
+ \boxed{\ \Fix(\beta)=\{N\}'\cap M_4=\T_*\ },\qquad
+ E_*(Y)=p_0Yp_0+(p_1+p_2)Y(p_1+p_2)+p_3Yp_3 .                       \tag{1}
+\]
+Indeed on $\ket i\bra j$ the phase is $e^{-\ii t\omega(n_i-n_j)}$. Averaging a period removes exactly the unequal counts. This is the trace preserving conditional expectation onto the displayed fixed algebra. The joint equilibrium clock density is tracial, so the expectation also preserves it.
+
+\subh{A finite identity}
+Count differences are $0,\pm1,\pm2$. Consequently
+\[
+     E_*=\tfrac13\big(\id+\beta_{2\pi/(3\omega)}
+                              +\beta_{4\pi/(3\omega)}\big).             \tag{2}
+\]
+Three rotations suffice exactly. Each rotation is unitary conjugation. A convex mixture of fewer than three unitary conjugations cannot implement (1). Indeed its Kraus rank is three. To see this directly, the matrix of the channel on one half of the unnormalized maximally entangled projector is the sum of the three outer products of the vectorized, mutually orthogonal block projections. Each unitary term contributes rank one.
+
+\boxx{\tagline{What was fixed in advance}The calculation requires two identical timing bits and the marked binary order of the four stages. There is no dependence on the phase of a clock transition, the strength of a probe or the path Hamiltonian. It gives a finite algebraic average, without assigning an ATG price to its implementation.}
+
+\end{document}
