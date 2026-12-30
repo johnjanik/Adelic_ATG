@@ -63,9 +63,13 @@ def main():
         lo=max(F(0),F(isqrt(sq)-2,D)-err)
         hi=F(isqrt(sq)+3,D)+err
         print('Initial level',k//2,'bright',k%2,'endpoint interval',*show((lo,hi),12))
+        if k==1:
+            # A matched memory gap reduces both bright inputs to this chain.
+            assert hi<F('.002868')
         worst=max(worst,hi)
     assert worst<F('.00554')
     print('Full coherent endpoint operator error below 0.00554.')
+    print('With equal gaps, the coherent endpoint operator error is below 0.002868.')
 
 if __name__=='__main__':
     main()
