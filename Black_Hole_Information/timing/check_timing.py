@@ -250,3 +250,109 @@ def detector():
         check("detector with mixed spare",
               np.trace(conj(U, kron(state, sample(0.4))) @ kron(flag, I)),
               np.trace(state @ minus))
+
+
+def moments(n, a, d, z2):
+    mu = (n-1)*z2
+    M = ((n-1)/n)*(a*d+(n-2)*(a+d)*z2+(n-2)*(n-3)*z2*z2)
+    return mu, M
+
+
+def collective_tests():
+    rows = []
+    for n in range(2, 9):
+        rho = sample(1/sqrt(n), 0.38)
+        a, d = np.diag(rho).real
+        z2 = abs(rho[0, 1])**2
+        raw = kron(*([rho]*n))
+        indices = np.arange(2**n)
+        weight = np.array([j.bit_count() for j in range(2**n)])
+        stat = raw*(weight[:, None] == weight[None, :])
+        total = sum(kron(*([I]*j+[V]+[I]*(n-j-1))) for j in range(n))
+        W = (total @ adj(total)-np.diag(weight))/n
+        W2 = W @ W
+        distance = weight[indices[:, None] ^ indices[None, :]]
+        check("collective stationarity", W*(weight[:, None]-weight[None, :]), 0)
+        mu, M = moments(n, a, d, z2)
+        check("raw pair moments", [np.trace(stat @ W), np.trace(stat @ W2)], [mu, M])
+        for ell in (0.0, 0.4, 1.0):
+            out = stat*ell**distance
+            mu2, M2 = moments(n, a, d, ell**2*z2)
+            check("compared pair moments", [np.trace(out @ W), np.trace(out @ W2)], [mu2, M2])
+            actual = td(stat, out)
+            bound = (mu-mu2)**2/(2*(M+M2))
+            assert bound <= actual+1e-12 and M2 <= M
+            rows.append([n, ell, ell**2, mu, M, mu2, M2, bound, actual])
+    table("collective.csv", "n ell m mean M mean_out M_out finite_bound TD", rows)
+
+
+def scaling():
+    rows = []
+    u, v = np.diag(base)
+    for j in range(2, 25, 2):
+        n = 2**j
+        rho = sample(1/sqrt(n))
+        a, d = np.diag(rho).real
+        z2 = abs(rho[0, 1])**2
+        prob = (a*v+d*u)**2
+        t, c = a*d*u*v/prob, z2*u*v/prob
+        mu, M = moments(n, a, d, z2)
+        entropy = n/4*prob*loss(t, c)
+        rows.append([n, prob, c, entropy, sqrt(entropy/2), mu**2/(4*M)])
+    beta = (v-u)**2
+    limit = beta**2/(4*(u*v+beta+beta**2))
+    check("disjoint entropy times n", n*entropy, beta**2/4, 2e-10)
+    check("collective coefficient", mu**2/(4*M), limit, 7e-10)
+    table("scaling.csv", "n mass c disjoint_entropy TD_upper collective_lower", rows)
+
+
+def field_check():
+    # Label L, label R, first probe, second probe. The clock precedes all four.
+    turn = expm(-0.73j*Y)
+    control = kron(kron(P, I)+kron(Q, X), I4)
+    label = kron((I+0.3*X+0.2*Y)/2, I/2)
+    source = kron(label, P, P)
+    work = sample(0.6, 0.3)
+    clock = compress(kron(work, work, base, base), [3, 5, 9, 12])
+    clock /= np.trace(clock)
+    diag = np.diag(np.diag(clock))
+    endpoints = (diag[0, 0]+diag[3, 3]).real
+    assert td(clock, diag) > 1e-3
+    observations = [kron(np.diag(row), I4, Q, Q) for row in I4]
+    for chi, b in product((-1, 1), repeat=2):
+        standby = (I4+chi*kron(X, I))/2
+        W1 = kron(standby, I4)+kron(I4-standby, kron(turn, I))
+        W2 = kron(standby, I4)+kron(I4-standby, kron(I, turn))
+        exchange = kron(S+(b-1)*F, I4)
+        gates = [W1 @ control, exchange, adj(control) @ adj(exchange) @ W2]
+        forward = sum(sqrt(j*(4-j))*kron(np.outer(I4[j], I4[j-1]), g)
+                      for j, g in enumerate(gates, 1))
+        for t in (0.17, 0.83, np.pi/2, 2.23):
+            U = expm(-1j*t*(forward+adj(forward)))
+            full = conj(U, kron(clock, source))
+            reduced = conj(U, kron(diag, source))
+            for obs in observations:
+                check("field product at fixed position", np.trace((full-reduced) @ obs), 0)
+            value = np.trace(full @ sum(observations))
+            expected = endpoints*np.sin(t)**6*np.sin(0.73)**4*(1+b*0.3)/4
+            check("field endpoint transfer", value, expected)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plot", action="store_true", help="also regenerate collective.pdf")
+    options = parser.parse_args()
+    preparation_data()
+    pulse_tests()
+    code_tests()
+    detector()
+    collective_tests()
+    scaling()
+    field_check()
+    if options.plot:
+        from figures import draw
+        draw()
+    print("Maximum absolute discrepancies")
+    for key, error in results.items():
+        print(f"{key:38} {error:.3e}")
+    print("All checks passed.")
