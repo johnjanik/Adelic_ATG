@@ -518,4 +518,91 @@ Use (8) at fixed $a\ne0$ separately at each public address. Additional supply se
 
 \boxx[alert]{\warn{Interpretation}When $q$ changes sign, an unweighted average visibility need not equal the ratio of the two integrated slopes. A small absolute error can still be a large fraction of a nearly cancelling signal. The readout (14) itself uses coherent label transitions.}
 
+\pg{16}{Can the size of the common algebra decide?}{A BASIS-INDEPENDENT TEST}
+Instead of specifying $B$, ask how much of the untimed label algebra could possibly be shared. With $a\ne0$ and the hidden coordinate removed, the largest such algebra in the middle experiment is
+\[
+       \mathcal F_m=\{Y\in M_4:[T_m,Y]=0\}.
+\]
+This is forced by (9) and the identity motion of the region without timing. It is also sufficient. Every subalgebra of $\mathcal F_m$ passes (6) against that region. The eigenvalues of $T_m$ are $1,1,|m|,-|m|$. Their multiplicities give a complete test.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.32\linewidth}X@{}}
+\toprule
+\textbf{First moment} & \textbf{Largest algebra} & \textbf{Complex dimension}\\
+\midrule
+$|m|=1$ & $M_3\oplus\C$ & $10$\\
+$0<|m|<1$ & $M_2\oplus\C\oplus\C$ & $6$\\
+$m=0$ & $M_2\oplus M_2$ & $8$\\
+\bottomrule
+\end{tabularx}
+
+\subh{What it would mean to share a three-level factor}
+If an untimed overlap contains a copy of $M_3$ on a rank-three support, it must lie in the first row. Indeed a nonzero representation of $M_3$ on a space of dimension at most two is impossible. Conversely every first-row algebra has this corner. Since $\E |b-m|^2=1-|m|^2$, the phase is then deterministic conditional on public data. This excludes the fair global twist without specifying any transition axis.
+
+For real signs this yields $|v|=1$ at each such address. It leaves the two orientations, and variation across public addresses could still cancel an integrated response. For complex phases even a deterministic $b=\ii$ gives $v=0$. The first row alone does not fix the marked quadrature.
+
+\boxx[alert]{\warn{Why dimension is insufficient}Complete dephasing can increase the dimension from six to eight by creating a repeated eigenvalue. A larger fixed algebra need not mean better transmission. Keeping the hidden digit instead gives a ten-dimensional commutant in each fibre for every phase. No principle here demands a specific common corner.}
+
+\pg{17}{A symmetry of many overlap tests}{THE ROLE OF HIDDEN COORDINATES}
+There is also an obstruction when all signs remain in the larger algebras. At the active address use two independent fair digits $\chi,\xi$. On the direct sum of four copies of the experiment define
+\[
+      (\Phi Y)(\chi,\xi)
+           = D_\xi\,Y(\chi\xi,\xi)\,D_\xi^* .
+\]
+This involutive automorphism preserves the trace and the reference state. It fixes public parameters, both field systems, the timing register and the ordered label projections. It permutes two of the four hidden addresses. The known contact $W_j^\chi$ is fixed, since the reindexing and the change of label sign cancel. Meanwhile $S$ becomes $S_\xi$.
+
+By (13), $\Phi$ sends the entire aligned perturbed density to the one with $b=\xi$. For any family of regions individually invariant as algebras under $\Phi$, restriction commutes with this transformation. Indeed, the trace preserving projection is the orthogonal projection in the trace inner product, and $\Phi$ acts unitarily there. Functional calculus therefore gives
+\[
+      \alpha^{M,\xi}_t(\Phi Y)=\Phi(\alpha^{M,1}_t(Y))
+                 \quad (Y\in M).
+\]
+Membership of the intersection is also preserved. Hence all tests (6) over that family have identical outcomes, including worst-case norm discrepancies over the shared unit balls.
+
+\subh{Which families does this cover?}
+Examples include full hidden address algebras together with complete label factors or their ordered diagonal parts, and independent tensor extensions. A second binary residue digit realizes the four equal weights in a finite Haar cell. This particular reindexing can move a coarser digit. A region that singles out that digit need not be invariant.
+
+\boxx{\tagline{The fixed preparation matters}The transformation sends $X_L$ to $\xi X_L$. The original pulsed preparation holds its marked tangent fixed while comparing the two interactions, so its field slope changes from full to zero. A shared $B$ with a fixed, untwisted identification can break this symmetry.}
+
+This is a statement about specified finite algebras. It asserts no automorphism preserving every arithmetic filtration, the full Dirac operator or all marked arrows. Those stronger requirements would need their own derivation.
+
+\pg{18}{Do loops select a common phase?}{MANY OVERLAPPING COMPARISONS}
+Suppose neutral labels at vertices of a connected finite graph have locally chosen transition axes $X_i(u_i)=u_i V_i+\bar u_i V_i^*$, $|u_i|=1$. A link $j\to i$ uses (1) in order $i,j$ with phase $b_{ij}$, where $b_{ji}=\bar b_{ij}$. On that link p.~8 applied to $(X_i(u_i)+X_j(u_j))/2$ selects
+\[
+                        b_{ij}=u_i\bar u_j .                          \tag{16}
+\]
+
+\subh{Realize all link tests with one pair of states}
+Take a classical edge register of strictly positive weights, a tracial clock $T$ and the product label trace. In branch $ij$ use density $I+\ell X_T\otimes S_{b_{ij}}^{ij}$ relative to this reference, acting trivially elsewhere. Use the full algebra as one region. A region without the clock generated by $\sum_i X_i(u_i)$ has identical states. The summands outside the active edge commute with its exchange. Thus (6) on this one sum is equivalent to (16) on every edge.
+
+One can also give the second region private data. Add a tracial flag as on p.~10, with one value per permutation of the labels. Conjugate the ordinary permutations by $\bigotimes_i\diag(1,u_i)$ and encode $Y$ by these controlled conjugations. The intersection with the first region is exactly their fixed label algebra. It contains the sum. If (16) holds, every active exchange is a conjugated transposition, so the entire intersection passes.
+
+\subh{Necessary and sufficient consistency}
+Multiplication around every oriented loop must give one. Conversely, fix a root and multiply the link phases along paths from it. The loop condition gives path independence and (16), uniquely up to one common phase. In particular the chosen axes can be reconstructed from a consistent connection relative to the root.
+
+\boxx[alert]{\warn{Residual freedom}Existence of some axes is weaker than agreement with the original marked axes. On a graph with signal vertices $i$ and spare vertices $j$, the phases $b_{ij}=\chi_i$ pass every loop by taking $u_i=\chi_i$ and $u_j=1$. Every such link has zero signed visibility after averaging. Here the axes may depend on retained hidden addresses.}
+
+\pg{19}{When three comparisons would be enough}{A CONDITIONAL POSITIVE RESULT}
+A promising case uses the \emph{same} exchange law on every pair of three interchangeable records. Write its phase $b(x,y)$ at two addresses. With a consistent direction of comparison, a direct path and a path through the middle record must obey
+\[
+                b(x,y)b(y,z)=b(x,z).                                 \tag{17}
+\]
+This follows from (16). The axes cancel from the equation. Only the three directed comparisons $y\to x$, $z\to y$, $z\to x$ are needed.
+
+\subh{Suppose only the receiving position controls the phase}
+If $b(x,y)=f(x)$ on these three comparisons, division by $f(x)$ gives $f(y)=1$. For identically distributed records the full visibility follows, even if the common transition axis has never been named. The approximate statement is exact as well,
+\[
+   \tfrac12\E\,|b(x,y)b(y,z)-b(x,z)|^2
+                         =1-\Rea\E f(y).
+\]
+For signs the failure probability of (17) is $(1-v)/2$. Here one does not additionally impose a receiving-only rule on the inverses. Inverses have the conjugate phase.
+
+\subh{Allow both endpoints}
+For independent identically distributed $x,y,z$, put
+$\Delta^2=\E|b(x,y)b(y,z)-b(x,z)|^2$. By averaging the last variable there exists a choice $z_0$ such that, with $u(x)=b(x,z_0)$,
+\[
+        \E\,|b(x,y)-u(x)\overline{u(y)}|^2\le\Delta^2 .
+\]
+Indeed multiplying by the unit scalar $\overline{b(y,z_0)}$ preserves the residual norm. In particular exact consistency forces this form almost everywhere. Its mean is $|\E u|^2$, which vanishes for a fair sign. The approximate estimate yields $|\E b-|\E u|^2|\le\Delta$ by Cauchy--Schwarz.
+
+\boxx{\tagline{What this requires}A signal paired with a supply and an independent spare give two roles. Replicating that apparatus can keep the two roles separate as in the graph on p.~18. It supplies neither the third comparable link nor the receiving-only dependence in (17). Independent pre-existing digits at both ends already realize $b(x,y)=\chi(x)\chi(y)$.}
+
 \end{document}
