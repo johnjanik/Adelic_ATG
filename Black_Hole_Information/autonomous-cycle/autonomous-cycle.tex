@@ -1,0 +1,238 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the arithmetic clock run its own cycle?},
+pdfsubject={Modular time, source preparation and a reversible arithmetic controller},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}AUTONOMOUS CYCLE\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can the arithmetic clock run its own cycle?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{5815917}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/58159172ab9dc6334efeea7aad32e291e6ace22d/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pointer}[1]{\bhi{pointer-algebra}{pointer study}, p.~#1}
+\newcommand{\pin}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\av}{\operatorname{Re}}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\signs}[1]{\bhi{sign-correlation}{sign study}, p.~#1}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Dt}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SD}{\mathsf D}
+\newcommand{\mtx}{\mathsf M}
+\newcommand{\auto}[1]{\bhi{autonomous-clock}{autonomous clock study}, p.~#1}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\br}{\mathsf b}
+\newcommand{\enc}{\mathcal E}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\ph}{\varphi}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\data}{\mathsf a}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can the arithmetic clock run its own cycle?}{SOURCE, CONTROLLED FLIP, FREE EVOLUTION AND INVERSE}
+\boxx{\tagline{The answer depends on the clock.}The original modular state supplies the frequency $\log(21/20)$. It leaves the source populations fixed. A single engineered modular generator can execute the sequence once a start has been supplied. Arithmetic comparison does not select that generator or supply the start.}
+
+\subh{Two ways to eliminate external switches}
+One can fit an eight-reading controller inside the six existing pointer bits. At reading six it returns the flag, erases the temporary memory reversibly and delivers a coherent quarter-turn on every one of the 80 input directions. The clock is still distinguishable from its initial state.
+
+\noindent\includegraphics[width=\linewidth]{timeline.pdf}
+
+A different construction leaves the free flag generator on continuously. A travelling excitation controls two swaps and two flips. With 1,024 links the final vector error is below $0.00554$, uniformly even with an entangled reference. This construction changes the modular spectrum and uses stronger couplings.
+
+\boxx[alert]{\warn{A strict limit}Exact loading followed by a nonempty time interval of perfectly free loaded evolution and then unloading is impossible in the finite arithmetic model. The obstruction extends to modular flows with dominated input states. Perfectly timed observations can miss this failure.}
+
+{\small\color{grey}Pages 2--5 identify the physical inputs. Pages 6--9 give the finite controller. Pages 10--15 prove the restrictions on timing and preparation. Pages 16--21 construct and test continuous motion. Page 22 gives the verdict and a further experiment.}
+
+\pg{02}{Which state generates time?}{THE ORIGINAL ARITHMETIC DYNAMICS}
+One arm of the \window, pp.~4--5, has $0<u\le1$ and $y\in L_{\lfloor1/u\rfloor}\zh$ with $L_k=\operatorname{lcm}(1,\ldots,k)$. Write $\tau$ for normalized trace. Its position law is $du\,dy/V_0$ and that of the arithmetic state is $du\,dy/(Z_0u)$, with $dy$ normalized Haar measure. On three arms in state, trace, state order the density is $h\propto 1/(u_1u_3)$.
+
+Compressed rational multiplication $w_r$ gives the joint arrows and matter pulse of the \gen{2}. For $r>0$ rational, set
+\[
+\begin{aligned}
+ J_r&=w_r\otimes w_r\otimes w_{1/r^2},\quad hJ_r=rJ_rh,\\
+ G&=\sum_{r>1}\lambda_r(e^{\ii\eps\ell\log r}J_r+
+                                  e^{-\ii\eps\ell\log r}J_r^*),\\
+ \lambda_r&=\tau(w_r^*w_r)^2\tau(w_{r^2}^*w_{r^2}),\quad
+ \ell=\log(u_1/u_2),\quad \eps=\pm1 .
+\end{aligned}
+\]
+The pulse strength $s$ in $h_s=e^{\ii sG}he^{-\ii sG}$ and modular time $t$ are distinct parameters. The arrows preserve $\ell$.
+
+\subh{The test for autonomy}
+Use the unitary convention $e^{\ii tK}$, with $K=\log h$ for the reference flow. A successful run uses one fixed $K$ throughout. No intermediate measurements, refreshing of records or pulses timed by a second clock are allowed. Specifying an input and evaluating the output at time $t$ still presupposes a way to start and to read the experiment.
+
+\boxx{\tagline{An important distinction}On a finite block every Hermitian $K$ generates modular evolution for the faithful state $e^K/\Tr(e^K)$. Constructing this state gives a modular implementation. Deriving it requires a reason why this is the arithmetic state of the combined system.}
+
+With the chosen sign, conjugation of an observable by $e^{\ii tK}$ is $\sigma_t$ and the expectation in a vector moved by $e^{\ii tK}$ uses $\sigma_{-t}$ on that observable. Reversing both conventions reverses every directed phase together. All logarithms use base $e$. Rates are per modular parameter unless a separate interaction strength is specified.
+
+\pg{03}{What must come back coherently?}{THE ARITHMETIC QUARTER-TURN}
+The first lower and upper projections of an $r$ edge are
+\[
+ P_r=J_r^*J_r(I-J_rJ_r^*),\quad V_r=J_rP_r,\quad Q_r=V_rV_r^* .
+\]
+Match the two addresses using $V_r$. Six doubling bits encode a word $A$ with three upper sites. Six more have one upper site at a port in $C_A=\{0\}\cup\{j:A_j\ne A_0\}$, with $0\le j\le5$. There are 20 words and four ports per word. Write
+\[
+ s_A=\tfrac12\sum_{j\in C_A}\ket j,\quad
+ \Pi=\bigoplus_A\proj{s_A},\quad D=I-\Pi,\quad U_\theta=D+e^{\ii\theta}\Pi .
+\]
+The pulsed doubling block with diagonal $a,d$ and off-diagonal $z$ has a reachable calibration $x=|z|^2/(ad)=1/81$ (\loadref{22}). We retain this setting and the recovered comparison group, without identifying it with a general relative modular cocycle. Thus
+\[
+ q=\frac{1+3x}{1-x}=\frac{21}{20},\qquad
+ \Om=\log q,\qquad T_*=\frac{\pi}{2\Om}\simeq32.19494 .
+\]
+The flag is an extra triple with $P=P_q$, $Q=Q_q$. In the matched basis $\ket0,\ket1=X\ket0$ take
+\[
+ X=e^{\ii\eps\ell\log q}V_q+e^{-\ii\eps\ell\log q}V_q^*,
+ \qquad W=D\otimes I+\Pi\otimes X .
+\]
+Both operators are involutions on their indicated spaces. After removal of the common address phase, free flag motion is $e^{\ii t\Om Q}$.
+
+\boxx{\tagline{Required action}Starting lower, $W$ puts bright amplitude upstairs and leaves dark amplitude downstairs. Waiting $T_*$ and applying $W$ again gives $U_{\pi/2}$ with a common lower flag. Every equality must hold on superpositions across words, ports and external reference labels.}
+
+For unit bright and dark vectors $b,d$, prepare $(b+d)/\sqrt2$. During the ideal wait the joint observable $2\ketbra d b\otimes X$ has expectation $e^{\ii t\Om}$, measured through its two Hermitian quadratures. Ignoring the flag instead removes the off-diagonal term. At readout even an observer without the flag must recover the sine $+1$.
+
+\pg{04}{What the pulse can find on its own}{AVAILABILITY OF A TWO-LEVEL FLAG}
+Use the explicit lower position event $H$ from the \localref{6}. Let $s(y)$ be the largest integer whose square divides $y$ and use the smaller prime valuation in the gcd. The event is
+\[
+\begin{gathered}
+ 1/2<u_1,u_2<20/21,\quad \max(u_1,u_2)>5/7,\quad 9/16<u_3<1,\\
+ \gcd(y_1,y_2)=20,\qquad s(y_3)=21 .
+\end{gathered}
+\]
+An allowed reduced ratio $a/b$ must have $a\mid21$, $b\mid20$ and $3/4<a/b<7/5$. Only $1,q$ survive. Both land in the window. Consequently $R=H+J_q H J_q^*$ is a union of entire two-vertex components. On it $G=\lambda_q X$ exactly.
+
+\subh{An internal success label}
+$R$ commutes with every joint arrow and every position test on that triple. It also commutes with $h$ and $G$. In the reference state and every pulsed state $h_s$, its probability is the same,
+\[
+ p_R=(1+q)\Pr_h(H)\simeq 9.4039967255\,10^{-7}.
+\]
+For $n$ independent candidates the mutually orthogonal projections
+\[
+        R_j\prod_{i<j}(I-R_i),\quad 1\le j\le n,
+\]
+can control a direct sum of generators, one per first usable flag. The remaining block stays idle. This is a static way to route a success without inspecting the logical input. Exact predicates and the ordering of candidates are supplied. No bounded precision cost follows from measurability.
+
+\boxx[alert]{\warn{Unavoidable failures}On the positive-measure event $49\nmid y_3$ and $(7\nmid y_1\ \text{or}\ 7\nmid y_2)$ every allowed ratio has zero valuation at seven. This condition is invariant. A finite supply can have this property on all triples. Products of the marked joint arrows and positions cannot create a missing $q$ edge there.}
+
+\pg{05}{How often can a run start?}{UNCONDITIONAL RATES AND PREPARED INPUTS}
+Given the twelve prepared input bits, success of the rule on p.~4 has probability $1-(1-p_R)^n$. The mean number of independent candidates to first success is $1/p_R\simeq1,063,378$. The full two-level first pair $P+Q$ has larger mass, about $1.039265\,10^{-5}$. It can meet other edges under $G$. Using it requires a separately implemented selective flip.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Target probability & $50\%$ & $90\%$ & $99\%$ & $99.9\%$\\
+\midrule
+Least $n$ for $R$ & 737,077 & 2,448,517 & 4,897,033 & 7,345,550\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the rate, the two finite tests on p.~4 contribute $1/[(20\cdot21)^2\zeta(2)^2]$. The real integral contributes
+\[
+ \frac{\big[\log(2/q)(1/q-1/2)-(3/14)\log(10/7)\big]\log(16/9)}
+      {V_0 Z_0^2}.
+\]
+Multiply these factors by $1+q$ for the two orientations. The minimum counts above use bounds for $-\log(1-p_R)$ on both sides of each integer threshold.
+
+\subh{Starting without the twelve prepared records}
+For independent unpulsed triples let $p$ be the probability of $P_2$, approximately $0.00030879$. The matched upper level has mass $2p$. Each logical basis column uses eight lower levels and four upper levels, so the entire starting position cut has mass
+\[
+ p_{\rm in}=80p^8(2p)^4\simeq9.61927\,10^{-40},\qquad
+ p_{\rm in}p_R\simeq9.04596\,10^{-46}.
+\]
+For identically pulsed inputs replace $p,2p$ by the unnormalized diagonal weights $a,d$ of the pulsed doubling block. The corresponding joint mass for one candidate is $80a^8d^4p_R$. With the conservative bounds of the \bhi{coherent-loading}{loading study} on both diagonal entries, $0.99618p$ to $2.03030p$, it lies between $5.39\,10^{-47}$ and $2.78\,10^{-43}$.
+
+\boxx{\tagline{What is counted}These are position probabilities under specified product laws. Acceptance of a cut does not prepare an arbitrary unknown quantum input, and a branch supported on $R$ can occupy either flag level. Pages 6--8 solve the latter problem coherently, conditional on entry.}
+
+\end{document}
