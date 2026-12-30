@@ -1,0 +1,232 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Does the preparation protect the signs?},
+pdfsubject={Arithmetic phase memory and modular sufficiency},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}SIGN CORRELATION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Does the preparation protect the signs?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{fee56af}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/fee56afccf624cfcebd746c15e349a2e128d1013/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pointer}[1]{\bhi{pointer-algebra}{pointer study}, p.~#1}
+\newcommand{\pin}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\av}{\operatorname{Re}}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\begin{document}
+\color{ink}
+
+\pg{01}{Does the preparation protect the signs?}{ARITHMETIC PHASE MEMORY AND MODULAR SUFFICIENCY}
+A spare pair of arithmetic records carries a sign. We store a word in several such pairs, run a relative modular clock, then undo the storage. Can preparation alone require the original sign at each physical pair to keep its correlation with the input throughout the motion?
+
+\boxx[alert]{\warn{No, in the finite detector.}One fully accessible pair suffices for a counterexample. The entire written calibration state stays fixed. The auxiliary system returns exactly, even with a reference. Yet two readings of the same pair can disagree. At pulse coherence $x=1/5$ the disagreement probability at the half-turn is $1.45\%$ for a uniformly chosen pair in the five-pair example.}
+
+\subh{What the preparation does supply}
+There is an experiment that needs no stored copy of the data word. Read the same exchange twice on a calibration copy. For reversible motion its mean product, multiplied by $x$, is exactly the original correlation. Another procedure omits the initial write and needs just one final reading. Both use the same modular clock as the live interaction.
+
+There is also a static test. Flip the phase at a uniformly random data site, forget which site, then compare the distinguishability of the two preparations before and after removing pointer coherences. Exact equality selects the desired four-port motion, even among processors whose ability to reverse the write is unknown.
+
+\boxx{\tagline{Why this matters}A stationary ensemble can contain records that change over time. The distinction survives arithmetic locality, coherent reversal and the marked choice of modular time. The preparation defines an exact test of this distinction. Requiring a perfect score still needs justification.}
+
+{\small Pages 2--6 give the experiment and the entropy balance. Pages 7--12 prove the selection theorem and bound how much information the processor can keep. Pages 13--16 quantify weak pulses. Pages 17--20 separate the assumptions and give reproducible checks.}
+
+\pg{02}{The pulse and its ten partner lists}{THE FINITE ARITHMETIC DETECTOR}
+Take six copies of the same two-level pulse, with diagonal masses $\alpha,\delta$ and off-diagonal entry $z$. Condition on three upper sites. For a three-element word $A\subset\{0,\ldots,5\}$ let $A_i$ denote its bit at $i$. Put
+\[
+ x=\frac{|z|^2}{\alpha\delta}\in(0,1),\quad
+ d(A,B)=|A\setminus B|,\quad F_{AB}=x^{d(A,B)} .
+\]
+Each exchange replaces $\alpha\delta$ by $|z|^2$, giving the faithful density $F/20$. The pivot is site 0. Its partners $S_A=\{j:A_j\ne A_0\}$ and its allowed pointer ports $C_A=\{0\}\cup S_A$ are the same for $A$ and $A^c$, and for no other words.
+
+\subh{A pulsed pointer and a reference}
+The pointer has a separate bank of six sites with one upper position. Write $J_k$ for the all-ones matrix and $M=(1-x)I_6+xJ_6$. Use either $M/6$ or $I_6/6$ on this bank. Compress the product with the data to
+$\HH=\operatorname{span}\{\ket{A,a}:a\in C_A\}$, of dimension $n=80$. After normalization the two densities are
+\[
+ nT_{Aa,Bc}=F_{AB}M_{ac},\qquad
+ nL_{Aa,Bc}=F_{AB}\delta_{ac},\qquad L=\pin(T).
+\]
+Here $\pin(Y)=\sum_a P_a Y P_a$ removes coherences between distinct physical ports. $P_a$ projects on port $a$ across all words. We extend maps and operators by the identity on spectators and use ordinary matrix trace.
+
+\subh{The target motion}
+Let $G=\bigoplus_A M_{C_A}$, $\Omega=\log((1+3x)/(1-x))$ and $t_*=\pi/\Omega$. Each block has one eigenvalue $1+3x$ and three eigenvalues $1-x$. Up to a common phase $G^{\ii t_*}$ acts by $I_4-J_4/2$. Its ready column is
+\[
+       \ket{A,0}\longmapsto
+       \tfrac12\Big(\ket{A,0}-\sum_{j\in S_A}\ket{A,j}\Big).
+\]
+The time $t_*$ uses the marked half-turn of the \half{5}. We test the motion on the entire corner, including inputs away from port 0.
+
+\pg{03}{What is written and what is reversed?}{THE SAME TWO STATES DRIVE EVERY TEST}
+A spare pair conditioned on one upper site has density $b_x=(I+xX)/2$. The exchange $X$ has signs $+1,-1$, labelled $0,1$. The physical position sign $Z$ interchanges these two eigenvectors. On $r$ pairs take $b=b_x^{\otimes r}$ on $\mK$ with basis $\ket{s}$, $s\in\F_2^r$, and let $Z^h\ket s=\ket{s+h}$. Use one of the two writes of the \old{16--18},
+\[
+ f_4(A)=(A_j+A_0)_{j=1}^4,\qquad f_5(A)=(A_j)_{j=1}^5,
+ \qquad W\ket{A,a,s}=\ket{A,a,s+f_A}.
+\]
+Here $f_A=f_r(A)$ and sums are binary. Four comparisons determine the list, as exactly three of five are partners. Five bits determine the word. Put
+$D_j\ket{A,a}=(-1)^{f_A(j)}\ket{A,a}$ and $B_i\ket{A,a}=(-1)^{A_i}\ket{A,a}$.
+
+\subh{Processor and relative modular motion}
+Allow any unital matrix algebra between $\B(\HH)\otimes I$ and the full joint algebra. It has form $\mA=\B(\HH)\otimes\rr$ by taking matrix entries. Write $E_{\mA}$ for trace projection. The two faithful densities seen by the processor are
+\[
+ P=E_{\mA}\big(W(T\otimes b)W^*\big),\quad
+ Q=E_{\mA}\big(W(L\otimes b)W^*\big)=\pin(P).
+\]
+Only the definition of the restricted states uses the projection. The live auxiliary records remain available for reversal. The Connes cocycle
+\[
+                U(t)=P^{\ii t}Q^{-\ii t}
+\]
+is a relative motion. It need not be a one-parameter group. All calibration procedures keep $P,Q$ fixed as the input is varied.
+
+\boxx{\tagline{Clean reversal}We call a motion clean when $W^*U(t)W=V(t)\otimes I$ at every real $t$. This restores the entire auxiliary system including any purification. The original exchange $X_j$ and the transported exchange $W X_j W^*=D_j X_j$ can have different histories during storage.}
+
+\pg{04}{A stationary state can lose the sign}{THE COUNTEREXAMPLE}
+Use a uniform input label $(A,a)$ and the pulsed spare pairs. Before and after the write the calibration densities are respectively
+\[
+ \Lambda=I_n/n\otimes b,\qquad \Xi=W\Lambda W^* .
+\]
+Every clean motion leaves $\Xi$ exactly fixed since $V(t)$ preserves $I_n/n$. To test the history, multiply the final $X_j$ reading before undoing the write by the \emph{initial} sign $(-1)^{f_A(j)}$. Average over a uniform $j$ and all inputs. The conditional output sign at $(B,c)$ has mean $x(-1)^{f_B(j)}$. Thus
+\[
+ \CC(t)=x(1-2p(t)),\qquad
+ p(t)=\frac{1}{nr}\sum_{Aa,Bc}|f_A+f_B|\,|V(t)_{Bc,Aa}|^2 ,
+\]
+where $|\cdot|$ counts set bits. Equivalently $\CC/x=\sum_j\Tr(D_jV^*D_jV)/(nr)$.
+
+\subh{Make just the first spare pair fully accessible}
+For $r=5$ use the full matrix algebra at pair 1 and the $X$ diagonal at each other pair. This product respects separate site exchanges. It is expected for $b$ since the diagonal projections commute with $b$. Put $H=\{0,e_1\}$ and pinch $T,L$ by equal values of $f_A+H$, obtaining $T_H,L_H$. In the auxiliary $X$ basis the entry from word $B$ to $A$ shifts the label by $f_A+f_B$. The projection keeps it exactly when that difference lies in $H$. Hence
+\[
+ P=W(T_H\otimes b)W^*,\qquad Q=W(L_H\otimes b)W^*,\qquad
+ V=T_H^{\ii t}L_H^{-\ii t}.
+\]
+All transported exchanges commute with $P,Q$. Swapping opposite bits at 0 and 1 nevertheless joins different lists in one block.
+
+\boxx[alert]{\warn{Sign loss}Pages 8--10 prove strict loss at every sufficiently small nonzero time for each $0<x<1$. At $x=1/5$ direct diagonalization gives $\CC(t_*)=0.1942015312$ and $p(t_*)=0.0144961720$. The value at zero is $\CC(0)=0.2$. No environment or readout is needed to produce this change.}
+
+\subh{Arithmetic admissibility}
+The projection averages conjugation by products of the last four neutral exchanges. On $N$ copies its dyadic denominator needs at most $4N$ bits. The all-diagonal choice that preserves the signs also has linear height. This comparison uses the linear bound alone. It makes no claim of equality of the complete implementation costs.
+
+\pg{05}{Read a sign without copying the word}{THREE PROCEDURES ON CALIBRATION COPIES}
+\noindent\includegraphics[width=\linewidth]{experiment.pdf}
+
+\subh{Read the same exchange twice}
+Start with $\Xi$. The first projective reading of $X_j$ leaves this ensemble unchanged when its outcome is ignored. For incoming spare label $s$ the two signs on a transition $(A,a)\to(B,c)$ are $(-1)^{s_j+f_A(j)}$ and $(-1)^{s_j+f_B(j)}$. Their product cancels the unknown $s_j$. The disagreement probability is exactly $p(t)$ on p.~4. This uses a calibration copy and requires no knowledge of the initial word.
+
+\subh{Omit the write and read once}
+Send $\Lambda$ directly through the same $U(t)$. On clean motion the spare label changes from $s$ to $s+f_A+f_B$. The initial mean is $x$, so the final average over pairs is exactly $\CC(t)$. There is no first reading.
+
+More generally let the input be $\sigma\otimes b$. Write $\D_f$ for pinching by equal address. The average final exchange is
+\[
+      \frac{x}{r}\sum_j \av\Tr\big[\D_f(\sigma)D_j V^*D_j V\big].
+\]
+Indeed in the physical $Z$ basis the blocks of $U$ are $D^m V D^m$, with $D^m=\prod_jD_j^{m_j}$. For $X_j$ the two labels differ at $j$ and their off-diagonal input weight is $x/2^r$. Summing the paired traces averages conjugation by the other $D_k$. The Hermitian part of $D_j V^*D_j V$ already commutes with $D_j$, giving the full pinching.
+
+\boxx{\tagline{Use the original pulses}Mix $L$ and $B_0 L B_0$ equally without keeping the choice. Equal-address pinching leaves $I_n/n$. Only complements could survive off diagonal, and their pivot signs are opposite. For five bits $L$ alone suffices.}
+
+\pg{06}{The modular cost of a changed sign}{A REFERENCE STATE SPECIFIES THE BALANCE}
+Set $\beta=\atanh x$ and write relative entropy in nats,
+$\rel{\rho}{\sigma}=\Tr\rho(\log\rho-\log\sigma)$. The independent spare pairs have
+\[
+              \log b=\beta\sum_j X_j-r\log(2\cosh\beta)I .
+\]
+On the omitted-write input $\Lambda$ the joint entropy is unchanged by $U$. Substitution of the final mean on p.~5 gives the exact clean-motion identity
+\[
+ \boxed{\quad\rel{U\Lambda U^*}{\Lambda}
+       = r\beta\big(x-\CC(t)\big)=2r\beta x\,p(t).\quad}
+\]
+The data and port marginal remains $I_n/n$ since each physical $Z$ block acts on it by a unitary. The auxiliary marginal $b'$ is a mixture of translations of $b$ with the transition probabilities of p.~4. The product reference splits the cost into
+\[
+       \rel{b'}{b} + I(\HH:\mK)_{U\Lambda U^*} ,
+\]
+where $I$ is mutual information. This follows by inserting the logarithm of the product of the two output marginals.
+
+\subh{Which reference is actually stationary?}
+For the same unitary $\rel{U\Xi U^*}{\Xi}=0$. The write itself has cost
+\[
+ \rel{\Xi}{\Lambda}=r\beta x(1-\bar\mu),\qquad
+ \bar\mu=\frac{1}{nr}\sum_j\Tr D_j
+     =\begin{cases}-1/5&r=4,\\0&r=5.\end{cases}
+\]
+A nonpivot site is a partner with probability $3/5$, and each individual bit is balanced. These numbers follow from the original words.
+
+\boxx[alert]{\warn{Two different experiments}Stationarity of the written input says nothing about the cost on an independently prepared unwritten input. For the example on p.~4 this second cost is $0.00587769$ nats at the half-turn. Of this, $0.00544159$ nats is mutual information. These are relative modular costs. No identification with a physical energy or an ATG height is assumed.}
+
+\end{document}
