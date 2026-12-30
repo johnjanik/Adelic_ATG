@@ -164,9 +164,35 @@ def ladder():
     g.finish()
 
 
+def periods():
+    g=Chart('periods.pdf','Loading and accumulated phase over five periods',211)
+    g.text(4,194,'Five loads and one decoded quarter-turn in the large-bank limit',navy,13,True)
+    x=lambda t:39+41*t
+    y=lambda a:42+98*a
+    g.segment(40,170,54,170,teal,2)
+    g.text(60,167,'Bright flip probability',teal,10,True)
+    g.segment(215,170,229,170,rust,2)
+    g.text(235,167,'Accumulated phase / quarter-turn',rust,10,True)
+    for j in range(6):
+        g.segment(x(j*2),y(0)-4,x(j*2),y(1)+3)
+        g.text(x(j*2),24,str(j),grey,10,False,'center')
+        g.text(31,y(j/5)-3,f'{j/5:g}',grey,9.5,False,'right')
+        g.segment(x(0),y(j/5),x(10),y(j/5))
+    with open('direct.csv') as f:
+        rows=list(csv.DictReader(f))
+    for key,col in [('bright_up',teal),('phase_over_quarter',rust)]:
+        pts=[(x(float(a['time_over_peak'])),y(float(a[key]))) for a in rows]
+        g.curve(pts,col,1.9)
+    for j in range(6):
+        g.dot(x(j*2),y(j/5),rust)
+    g.text(244,4,'Elapsed periods',navy,10,True,'center')
+    g.finish()
+
+
 if __name__=='__main__':
     install()
     split()
     wave()
     counts()
     ladder()
+    periods()
