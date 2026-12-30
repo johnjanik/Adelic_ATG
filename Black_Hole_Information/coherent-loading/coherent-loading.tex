@@ -436,7 +436,7 @@ Set $v=1/u$. An arm required to admit the extra move $r=a/b$ has $v\ge\max(1,r)$
 For several moves take the least common multiple. Integrate $dv/v$ for a state and $dv/v^2$ for trace on constant-index cells and divide by this index. The three arms use state, trace, state. To obtain the first source require the forward move and subtract the mass admitting both forward and backward moves.
 
 \subh{Reproducible enclosures}
-We use the \direc{5} with depth 56 for each transformed reciprocal. The omitted mass is bounded by $4/(56\,2^{56})$ from $L_n\ge 2^{n-1}$. For this inequality each $(n)\binom{n-1}k$ divides $L_n$ by factorial valuations, and their mean is $2^{n-1}$. Apply the tail at the smallest dilation including identity, pulling back the target window. The product Haar measure is invariant and the state integral gains at most a factor one. Logarithms are rounded outwards after reduction to $[1,2]$ and 26 terms of the inverse hyperbolic tangent series.
+We use the \direc{5} with depth 56 for each transformed reciprocal. The omitted mass is bounded by $4/(56\,2^{56})$ from $L_n\ge 2^{n-1}$. For this inequality each $n\binom{n-1}k$ divides $L_n$ by factorial valuations, and their mean is $2^{n-1}$. Apply the tail at the smallest dilation including identity, pulling back the target window. The product Haar measure is invariant and the state integral gains at most a factor one. Logarithms are rounded outwards after reduction to $[1,2]$ and 26 terms of the inverse hyperbolic tangent series.
 
 For $N=36$ sum both directions through numerator $N$. The omitted $f$ mass is at most $3/(V_0^3N^2)$ by $\sum_{b<a}\sqrt{a/b}\le2a$. One omitted term is at most $u_*=(\sqrt{N+1}+1)/(V_0^3(N+1)^4)$. Add $2u_*T_0$ for the convolution tail. The resulting outward bounds are
 \[
@@ -476,7 +476,7 @@ Fix a point $\xi$ of the first doubling source. Let $\mathcal O_\xi$ consist of 
        m(\xi)=\min\mathcal O_\xi,\qquad
        M(\xi)=\max\mathcal O_\xi.
 \]
-For a reduced move $a/b$, necessarily $b$ divides both $y_1,y_2$ and $a^2$ divides $y_3$. Each of the two families of divisibility events has summable Haar probabilities. Almost surely the possible numerators and denominators are finite. Restricting to the window and weighting by the state preserve this null-set assertion.
+Here and below $r$ acts by simultaneous positive rational multiplication on the indicated arms. For a reduced move $a/b$, necessarily $b$ divides both $y_1,y_2$ and $a^2$ divides $y_3$. Each of the two families of divisibility events has summable Haar probabilities. Almost surely the possible numerators and denominators are finite. Restricting to the window and weighting by the state preserve this null-set assertion.
 
 \subh{Compression of the whole motion}
 Represent the joint arrows at $\xi$ on the orbit basis $\ket r$. The density is the diagonal $h(\xi)\diag(r)$. Every step of $G$ stays on this orbit, even if intermediate positions leave the two marked levels. Thus the eigenvalues of the pulsed density divided by $h(\xi)$ are still between $m(\xi)$ and $M(\xi)$.
@@ -564,7 +564,7 @@ Both&0.027005272&0.166398389\\
 All four have $|\Re w_R|<0.048$. The masses include points with additional unlisted levels. Inclusion and exclusion using both moves on p.~15 gives the four probabilities.
 
 \subh{Control of matrix roundoff}
-The script \texttt{strong.py} encloses every entry of $3290G_R$ within $10^{-14}$ of a symmetric rational matrix $A$. Duhamel's identity costs at most $4\,10^{-14}$ in operator norm. The degree-150 Taylor polynomial has error at most $\|A\|_\infty^{151}/151!<10^{-15}$ using the maximum absolute row sum and unitarity in the integral remainder. The calculation uses integers with a common denominator and allows $10^{-12}$ on the final matrix entry.
+The script \texttt{strong.py} encloses every entry of $3290G_R$ within $10^{-14}$ of a symmetric rational matrix $A$. Duhamel's identity costs at most $4\,10^{-14}$ in operator norm. For this Hermitian matrix the degree-150 Taylor polynomial has error at most $\|A\|_\infty^{151}/151!<10^{-15}$ using the maximum absolute row sum and unitarity in the integral remainder. The calculation uses integers with a common denominator and allows $10^{-12}$ on the final matrix entry.
 
 \pg{21}{Controlling every omitted level}{A FINITE UNION AND TWO INDEPENDENT TAIL TESTS}
 Let $\mathcal B$ mean that the actual orbit contains a level outside $\{1,2,3/2,4/3\}$. For reduced $a/b$ with $\max(a,b)\le84$ the sum of the unwanted $p_{a/b}$ is below $0.094196$. For higher marks below one or above two, p.~18 gives a total forward probability at most $1/84+1/42$.
@@ -612,5 +612,116 @@ With only two levels the two diagonal entries in source units sum to three per p
                >\left(\frac{2(0.189)}{3.37}\right)^2>0.0125 .
 \]
 The bounded generator gives trace-norm continuity of the pulsed state. Since $x(6)<1/81$, there is an exact setting in between. A rational frequency is available without changing the pulse formula. The strength is selected by a calibration condition.}
+
+\pg{23}{What choosing the mark costs}{TWO DIFFERENT RANGES OF PULSE STRENGTH}
+At $q=21/20$ the original coefficient is $\lambda_q\simeq4.948409\,10^{-6}$, with first source mass about $5.069585\,10^{-6}$. For an isolated Hamiltonian $B_q+B_q^*$ a complete flip takes strength $\pi/(2\lambda_q)\simeq3.17\,10^5$ up to phase. This measures an isolated component with the original coefficient. It does not include frequency isolation or coherent controls.
+
+\subh{An exact resonance even on the weak interval}
+For $0<|s|\le1$ any matching $q=A/B>1$ in lowest terms satisfies
+\[
+        1/B\le q-1=\frac{4x}{1-x},\qquad B\ge7{,}267{,}442 .
+\]
+Choose $B=10^7$, $A=B+1$. Then $x=1/(4B+1)$ gives the required ratio exactly. Evaluating the p.~16 envelopes at $0.86$ and $0.989$ brackets this value. Strict monotonicity gives a unique setting of each sign within $|s|\le1$.
+
+For this mark a one-arm subwindow $1/2<u<1/q$, $y\in B\zh$ and its analogue for $q^2$ give
+\[
+ \frac{(1/q-1/2)^2(1/q^2-1/2)}{B^4 V_0^3}
+       \le\lambda_q\le\frac1{A^4V_0^3}.
+\]
+This places the coupling between $5.7\,10^{-29}$ and $4.58\,10^{-28}$. The direct isolated flip takes strength above $3.4\,10^{27}$. The comparison uses the same definition of an isolated flip for both marks.
+
+\subh{Preparation probability}
+For either choice let $d_i$ range over $q,q,q^{-2}$. On each arm intersect the window with its required forward domain. Multiply the three masses, then subtract the same product after also requiring $d_i^{-1}$ on each arm. This calculates the mass of $P_q$ with the integration rule on p.~15.
+
+\boxx[alert]{\warn{Limits}These are preparation probabilities and model pulse strengths. They do not give a general lower bound on ATG implementation cost or a conversion to physical time. Requiring an accurate realization on a particular time interval is a separate approximation problem.}
+
+\pg{24}{A clean load with one extra record}{KEEPING ALL ORIGINAL POINTER ADDRESSES}
+Choose a matched mark $q$ and condition a separate triple on the first lower source $P_q$. All original input words and all lower address coordinates of the data and pointer remain available. Use just one controlled flip
+\[
+          W=(I-\Pi)\otimes I+\Pi\otimes X_q,\qquad W^*=W=W^{-1}.
+\]
+No label is copied. Equivalently the partial isometry in the polar decomposition of $(T-cL)\otimes B_q$ is $\Pi\otimes(B_q/\lambda_q)$. Complete it by its adjoint and identity off both supports. This constructs $W$ as a function of the measured pair and the chosen component of the original generator.
+
+\subh{The encoded vector}
+For a pure system vector $\xi$ and an arbitrary initial lower address $v$,
+\[
+ W(\xi\otimes v)=(I-\Pi)\xi\otimes v+
+                 \Pi\xi\otimes (B_q/\lambda_q)v .
+\]
+This is a four-dimensional code on each word, with three lower vectors and one upper vector. Every partner sees the same flip on the same address. In particular no relative phase of two different partner sites needs calibrating. The flag is part of the code during the wait.
+
+Since $h^{\ii t}B_q=q^{\ii t}B_q h^{\ii t}$, applying $W$ after a free wait yields
+\[
+    W(I\otimes h^{\ii t})W(\xi\otimes v)
+                  = U_{t\log q}\xi\otimes h^{\ii t}v .
+\]
+The original bank contributes only its common free motion. By linearity the identity is unchanged by external entanglement or a mixed lower address. Thus the complementary output is independent of the system input for an initially independent record. The flag can be used again after the cycle.
+
+\boxx{\tagline{At the new resonance}For $q=21/20$ and any solution on p.~20 this implements the recovered clock at its own rate, on the original eighty inputs. It uses a conditioned level and a deliberately applied controlled operation. The polar formula specifies the coupling without a new continuous phase parameter.}
+
+\pg{25}{What the half-turn cannot reveal}{A MIXED INITIAL FLAG AND A REVERSIBLE TEST}
+Keep both first levels $P_q+Q_q$. Remove the free motion of the flag after reversal and write $\theta=t\log q$. The exact system and flag operator on this pair is
+\[
+   (I\otimes h^{-\ii t})W(I\otimes h^{\ii t})W
+        =U_\theta\otimes P_q+U_{-\theta}\otimes Q_q .
+\]
+At $\theta=\pi$ the two terms combine to $(I-2\Pi)\otimes I$. The flag returns cleanly even with unknown occupation and an entangled address. The pair cut is still required. At intermediate times the two occupations generally implement different channels.
+
+\subh{A quantitative comparison}
+For an independent flag with upper probability $w$, ignoring it gives a mixture of the two channels even if the flag initially has off-diagonal terms. Its half diamond norm distance from the forward channel is $w|\sin\theta|$. Indeed a pure input with reference and bright fraction $b$ has forward and reverse overlap of modulus $|1-b+be^{2\ii\theta}|$. The minimum is at $b=1/2$. Taking the pure-state trace distance gives the stated value, and purification suffices for the channel norm.
+
+\noindent\includegraphics[width=\linewidth]{flags.pdf}
+
+\boxx[alert]{\warn{Direction}For the reference pair $w=q/(1+q)$. At doubling this is $2/3$. Controlling the flip on $I-\Pi$ instead reverses which level produces the forward channel, giving $1/3$. Exact agreement at a half-turn does not identify the sign of time or certify the continuous clock.}
+
+\pg{26}{Can we use the same six pointer records?}{A SMALL COMMON ARITHMETIC WINDOW}
+The literal encoding on p.~6 uses the existing pointer slots. To run it at $q=A/B=21/20$ place a third level in each slot. A common source for both marks is the rectangle
+\[
+\begin{aligned}
+  1/3<u_1,u_2<1/2,\quad &4/5<u_3<1,\\
+  y_1\in 2B\zh\setminus2AB\zh,\quad
+  &y_2\in2B\zh,\qquad y_3\in48A^2\zh .
+\end{aligned}
+\]
+It works also for the weak setting of p.~23. In each case $A$ is odd and coprime to $2B$. At the source and its two images all reciprocal floors are at most four. The first two arms require at most $L_2$ and have even finite coordinates. The third coordinate at doubling is divisible by $12$ and at $q$ by $48B^2$. A doubling predecessor would send $u_3$ above one. A $q$ predecessor would require $A\mid y_1$. Neither exists. The $q$ image has $A\mid y_1$ and the doubling image is separated in $u_1$ from both other sets.
+
+\subh{The ordered protocol}
+Apply $H$ on the original doubling positions first. In each slot exchange the two upper images on this source via $V_q V_2^*$ restricted to the matched addresses and its inverse, fixing the lower level. Apply the p.~6 permutation using $q$ and undo everything in reverse order after the wait. The pointer contributes $q^3$ or $q^2$. The common free factor is now $(2^3 q^2)^{\ii t}$ times the address motion. This gives $U_{t\log q}$ with no extra slots.
+
+\subh{The price of this particular rectangle}
+Its mass under the reference on one triple is
+\[
+ \frac{(1-1/A)\log(3/2)\log(5/4)}
+ {6\cdot4B^2\cdot48A^2 V_0 Z_0^2}\simeq7.50309\,10^{-10}
+        \quad(q=21/20).
+\]
+\boxx[alert]{\warn{Scope}The six-address fraction conditional on the original doubling levels is about $2.06\,10^{-34}$. This is one sufficient cut. It implements a target calibrated on the full original experiment. Recomputing the pulse statistics on the smaller source would change the calibration problem.}
+
+\pg{27}{Is this coupling forced?}{SELECTION, TESTS AND THE NEXT QUESTION}
+\subh{What is fixed by the requested evolution}
+On one list let a neutral unitary $H'$ precede the substitution of p.~6. Equality at a single nontrivial angle as operators with the same dark phase requires
+\[
+      (H')^*P_0H'=\proj{s_A}.
+\]
+Equivalently $H'H^*$ commutes with $P_0$. A bright phase and an arbitrary dark unitary are free and cancel upon reversal. This identifies all changes of basis that implement the specified action in this model.
+
+\subh{What equal phases and clean reversal leave free}
+Use the same substitution, arrow phases, addresses and waiting time. Replace $H_A$ by the real reflection
+\[
+          H'=I-2vv^T/13,\qquad v=(1,2,2,2)^T .
+\]
+It has first row $(11,-4,-4,-4)/13$, treats all partners equally and uses only rational neutral entries. It uncomputes the addresses identically. At the half-turn the probability of a specified partner is
+\[
+            \left(\frac{88}{169}\right)^2
+                =\frac{7744}{28561}\ne\frac14 .
+\]
+Both choices have fixed local dimension and at most linear logarithmic denominator growth under tensor powers. Symmetry, common phase and a clean inverse therefore do not single out the required change of basis.
+
+\boxx{\tagline{Conclusion}The comparison picks the target line. Marked arrows give an explicit coherent load and its inverse. Independent pulses fail the physical loading test. Even unlimited pulse strength on the original first edge misses the doubling calibration. A calibrated $21/20$ version exists. Implementing it still requires a joint control and a suitable input sector.}
+
+\subh{Next test}
+Can a specified local interaction between replicas generate the polar coupling on p.~24, including the required first source and its inverse, with controlled error at the pulse strength giving $x=1/81$? A quarter-turn on a bright--dark superposition entangled with a reference would test the sign of time as well as coherence.
+
+{\small\color{grey}Links refer to revision \texttt{f136f8b}. The companion guide separates rational certificates from numerical checks and gives reproduction commands. These results concern a finite detector in arithmetic modular time.}
 
 \end{document}
