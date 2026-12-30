@@ -440,4 +440,83 @@ Expansion gives $|z_f-u_t\overline{u_0}|\le8a$, without any commutation requirem
 
 \boxx{\tagline{Full result at the first peak}For $n=6{,}172{,}221$ and $m=314$ this bounds each wrong population by $0.000025$. The real interference exceeds $0.999925$. The reduced trace distance to the ideal load, uniform on lower inputs with any reference, is below $0.000050$ by adding $(1-v_m)/2$. The joint vector bound of p.~10 still applies.}
 
+\pg{14}{Does the full pulse contain the missing phase?}{FINDING COHERENCE IN THE ORIGINAL ARITHMETIC STATE}
+The sine state on p.~5 was chosen. There is another construction using independent copies of the original pulsed state $\rho_s$ of density $h_s$. Two factorizations are useful,
+\[
+           q=\frac{3/2}{10/7}=\frac{7/6}{10/9}.
+\]
+The second avoids a zero of the $3/2$ coherence inside the range of possible calibration strengths.
+
+\subh{Marked pairs with explicit reference masses}
+For each of the four ratios $z=a/b$ in lowest terms use
+\[
+ \begin{gathered}
+ 3/5<x_1,x_2<1/z,\qquad 4/5<x_3<1,\\
+ \gcd(y_1,y_2)=b,\qquad \max\{d\in\mathbb N:d^2\mid y_3\}=a .
+ \end{gathered}
+\]
+At $z=10/7$ require also that $y_3/a^2$ be even. The finite tests hold almost everywhere as well-defined integer predicates by summability of prime inverse squares.
+
+Any admissible ratio has numerator dividing $a$, denominator dividing $b$, and lies strictly between $\sqrt{4/5}$ and $5/3$. Checking the divisors gives only $1,z$ in each case. At $3/2$ and $10/7$ the upper third coordinate lies between $1/3$ and $1/2$ and needs an even finite entry. The factor $b^2$ or the extra test supplies it. All other upper coordinates exceed $1/2$.
+
+The two finite tests have joint Haar mass $1/((ab)^2\zeta(2)^2)$. Conditional on squarefreeness, evenness has probability $(1/4)/(3/4)=1/3$. Integration gives lower mass
+\[
+ p_z=\frac{\log(5/(3z))(1/z-3/5)\log(5/4)}
+                 {V Z^2(ab)^2\zeta(2)^2}
+     \begin{cases}1/3&z=10/7,\\1&\text{otherwise}.\end{cases}
+\]
+These events differ from the timing event on p.~7. On each matched pair define $L_z=\ii V_z^*$ restricted to the upper event and zero elsewhere. Direct rotation gives
+\[
+          a_z=\rho_s(L_z)=p_z(z-1)\sin(2s\lambda_z)/2 .
+\]
+
+\pg{15}{A reflection from independent pulsed records}{CONSTRUCTING THE ENERGY EXCHANGE WITHOUT A PURE LADDER}
+Choose $\alpha/\beta=q$ from p.~14 with both means positive. Take independent banks of $M,N$ triples. Denote sample means by bars and put
+\[
+ A=\overline L_\alpha\,\overline L_\beta^*,\quad a=a_\alpha a_\beta,
+ \qquad Y_0=V_q\otimes A+V_q^*\otimes A^*,\qquad R=\sgn_+(Y_0).
+\]
+The sign is $+1$ at zero. The degree of $A$ under the original bank flow is $-\log\alpha+\log\beta=-\Om$. Thus $Y_0$ and its reflection commute with $\fk=\Om Q+\fb$ where the bank evolves by its original, unpulsed modular generator. The supplied state is pulsed. This distinction is essential.
+
+\subh{Quantifying the error}
+For $C_z=z p_z/a_z^2$, either second moment of $L_z$ is at most $z p_z$ since the source and range masses are $p_z,zp_z$ before rotation. Independence gives, on the product purification $\xi$,
+\[
+ \max\{\|(A/a-I)\xi\|,\|(A^*/a-I)\xi\|\}
+ \ \le\ d=\sqrt{(1+C_\alpha/M)(1+C_\beta/N)-1}.
+\]
+Indeed the second moment of each sample mean divided by its squared mean is at most $1+C_z/M$ for bank size $M$, and the two factors multiply.
+
+For a flag eigenvector of $\X$ with sign $\pm1$, $(Y_0/a\mp I)$ applied to its product with $\xi$ has norm at most $d$ by the two orthogonal flag outputs. Spectral weight on the wrong sign is at most $d^2$, including zero for a negative target. The reflection error is at most $2d$ there. Splitting an arbitrary entangled flag input into the two eigenspaces yields
+\[
+                      \|RJ-J\X\|\le2\sqrt2\,d
+\]
+with $J$ now adjoining $\xi$. The estimate also applies to the controlled and partial operations as on p.~6. It uses the entire input probability, including all unselected records.
+
+\boxx{\tagline{What was supplied}Taking a collective spectral sign is a choice of interaction. The prepared records determine a phase for this choice.}
+
+\pg{16}{The price of using only pulsed copies for phase}{SUFFICIENT COUNTS FOR A PARTICULAR CONSTRUCTION}
+At $r=3/2$ the first positive zero of $a_r$ is at $\pi/(2\lambda_r)\simeq279.82677$. The interval $6\le s\le3290$ alone cannot rule this out. At $7/6$ and $10/9$ both means stay positive throughout. Hence the very same $s_*$ that calibrates the comparison can supply both banks, even when its precise value is unknown.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Ratio & Strength & Lower bound on $a_z$ & Upper bound on $C_z$\\
+\midrule
+$7/6$ & Entire interval & $3.096\,10^{-9}$ & $9.233\,10^{11}$\\
+$10/9$ & Entire interval & $1.164\,10^{-10}$ & $1.796\,10^{14}$\\
+$3/2$ & $140$ & $6.584\,10^{-6}$ & $9.851\,10^5$\\
+$10/7$ & $140$ & $1.568\,10^{-10}$ & $8.884\,10^{12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The calculation uses the arithmetic integration of the \direc{5}. On an angle interval $[l,h]\subset(0,\pi)$ put $x=\min(l,\pi-h)$. Then $\sin y\ge x-x^3/6$ throughout. Directed logarithm and $\pi$ bounds give the unrounded constants in \texttt{banks.csv}.
+
+\subh{An expensive existence proof}
+For target vector tolerance $\eta\le1$, take bank sizes $\lceil24 C_z/\eta^2\rceil$ with the certified upper estimates for $C_z$. Then $8d^2\le\eta^2$. At $\eta=0.01$ the $7/6,10/9$ construction uses about $4.33\,10^{19}$ records. The $3/2,10/7$ construction at a separately selected strength $140$ uses about $2.13\,10^{18}$. These are sufficient counts with room for improvement.
+
+\boxx[alert]{\warn{Do not transfer the exact sine result to these banks}The kernel of $Y_0$ can cause missed transfers. Adding the $0.01$ timing and $0.01$ supply vector bounds gives a wrong population bound of $0.0004$ on the constant intervals. No efficient implementation of the spectral sign or bound on its ATG tensor cost follows.}
+
+A direct $q$ reference on the lower event of p.~3 can use $A=\overline L_q$ in place of the product. The same estimate with one bank gives about $8.31\,10^{22}$ records at this tolerance across the calibration interval.
+
 \end{document}
