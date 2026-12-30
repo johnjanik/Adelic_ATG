@@ -164,4 +164,90 @@ Three rotations suffice exactly. Each rotation is unitary conjugation. A convex 
 
 \boxx{\tagline{What was fixed in advance}The calculation requires two identical timing bits and the marked binary order of the four stages. There is no dependence on the phase of a clock transition, the strength of a probe or the path Hamiltonian. It gives a finite algebraic average, without assigning an ATG price to its implementation.}
 
+\pg{05}{The same algebra from unordered positions}{SECOND DERIVATION OF THE TIMING RESTRICTION}
+Write $\diagT$ for all four diagonal timing positions and $S_T$ for permutation of the two timing bits. The two-copy expectation $Y\mapsto(Y+S_TYS_T)/2$ on $\diagT$ has range
+\[
+       \U_T=\operatorname{span}\{p_0,p_1+p_2,p_3\}=\C[N].
+\]
+The largest algebra that does not move any of these three events is
+\[
+                    \U_T'\cap M_4=\T_* .                             \tag{3}
+\]
+Indeed, a matrix commutes with every event precisely when all its entries between different events vanish. The center of $\T_*$ is exactly $\U_T$. Thus the replica quotient on \emph{positions} and the synchronized subclock recover the same three blocks. A transition within the middle event is invisible to the unordered count.
+
+\subh{Which operation follows from the quotient?}
+There is a precise maximality condition. Among subalgebras $K$ satisfying $\diagT\subseteq K\subseteq M_4$ and $\U_T\subseteq Z(K)$, the only choices are $\diagT$ and $\T_*$. A single nonzero off-diagonal entry of $K$ can be isolated by the position projections on its two sides. Centrality forces it to connect $01$ with $10$. Taking its adjoint and including the diagonal gives (1).
+
+Averaging the swap on the \emph{whole} matrix algebra instead has range $\{S_T\}'\simeq M_3\oplus\C$, of dimension ten. It does not keep the ordered projections $p_1,p_2$ individually. The relative commutant in (3) has dimension six. This distinction is essential when the same two-copy operation is used to obtain a shared label observable.
+
+\boxx{\tagline{Order of construction}Only the two bit algebras and their positions enter (3). The link weights $\sqrt3,2,\sqrt3$ of the earlier route play no role. The binary identification $0,1,2,3$ with $00,01,10,11$ is an input to the application. A bare tracial four-dimensional register with no identified bits has no preferred pair of middle levels.}
+
+\pg{06}{How much synchronization is needed?}{UNIQUENESS AND STABILITY}
+There are several invariant inclusions on the original clock records. Take the first-arm motion $\beta$ of p.~4 separately on the two bits, with real rates $s,t$. In units of $\omega$ the generator has diagonal entries
+\[
+                         (0,t,s,s+t).
+\]
+Equivalently consider all rates in a linear subspace of $\R^2$ and take their common fixed algebra. No claim is needed that arbitrary rescalings are themselves the original state clock.
+
+\begin{tabularx}{\linewidth}{@{}p{.48\linewidth}X@{}}
+\toprule
+\textbf{Action used} & \textbf{Fixed clock algebra}\\
+\midrule
+Neutral total flow, trivial on both bits & $M_4$\\
+First arm of the first bit alone & $M_2\oplus M_2$\\
+First arms run independently & $\diagT$\\
+Equal nonzero rates & $\T_*$\\
+Opposite nonzero rates & Middle positions separate, endpoints coupled\\
+\bottomrule
+\end{tabularx}
+
+The middle coherence survives precisely when $s=t$ for every allowed generator. Along that line a single nonzero generator suffices for (1). In particular, among nonzero linear spaces of rates invariant under interchange of the bits and containing a strictly positive pair, the alternatives are the common line and the whole plane. The latter keeps no coherence. Synchrony is intrinsic to a specified product of marginal states. Replication alone also supplies the independent flows.
+
+\subh{Finite modular time}
+Use $H_{\rm arm}=\omega_1 Q\otimes I+\omega_2 I\otimes Q$. The average of its adjoint rotations on $[-T,T]$ multiplies an entry of frequency difference $d$ by $\operatorname{sinc}(dT)=\sin(dT)/(dT)$, with value one at zero. For positive frequencies bounded below by $\omega_0$, every unwanted entry outside (1) has multiplier at most $1/(T\omega_0)$ in absolute value. The desired entry loses at most
+\[
+      1-\operatorname{sinc}((\omega_1-\omega_2)T)
+                      \le (\omega_1-\omega_2)^2T^2/6 .                 \tag{4}
+\]
+Integrate $1-\cos u\le u^2/2$ to get the bound. Any fixed nonzero mismatch destroys the desired coherence in the infinite-time average. These estimates concern modular parameters only.
+
+\pg{07}{What happens with the original two labels?}{AN OBSTRUCTION FROM THE ARM FREQUENCIES}
+For the signal and the original spare on p.~2 the equal-time first-arm flow sees two different frequencies. The middle entries of the resulting label generator are $\log 2$ and $\log(9/4)$ in some order. Their difference has magnitude $\log(9/8)$. This mismatch affects the proposed symmetric intersection itself.
+
+Write $S$ for the ordinary flip in the marked label bases and
+\[
+ \D=\{S\}'\cap M_4,\qquad
+ S_z=\ord+z\ket{10}\bra{01}+\bar z\ket{01}\bra{10},\quad
+ \ord=\ket{00}\bra{00}+\ket{11}\bra{11}.
+\]
+The flow carries $S$ through all $S_z$ with $|z|=1$. Thus the largest subalgebra of $\D$ globally invariant under that flow is
+\[
+      \bigcap_{|z|=1}\{S_z\}'\cap M_4
+           =\ord M_4\ord\ \oplus\ \C\opp,\qquad
+           \opp=I-\ord.                                                \tag{5}
+\]
+Indeed the Fourier coefficients of the family give $\ord$ and both matrix units connecting $01,10$. These generate the full matrix algebra on the unequal levels, acting by scalars on the equal sector. Taking the commutant proves (5). The right side is invariant.
+
+\subh{The missing transition}
+$B$ is entirely off-diagonal between those two sectors. Its trace projection onto (5) vanishes. With $\|Y\|_2^2=\Tr(Y^*Y)/4$, the distance is exactly $1/\sqrt2$. Equivalently, any algebra containing $B$ and invariant under these first-arm rotations contains both $V_L$ and $V_R$ separately. Average the orbit of $B$ at each of its four distinct signed frequencies to isolate the individual terms. They generate all of $M_4$, including the ordered positions.
+
+\boxx[alert]{\warn{Qualification}Invariance under the first-arm flow is stronger than invariance under total modular time. The original neutral clocks allow $\D$. The obstruction is to obtaining it as a stable symmetric comparison under this particular further family of inherited motions. It is not an impossibility theorem for the full arithmetic geometry.}
+
+\pg{08}{Replicate the whole signal block}{A CONSTRUCTION WITH NO RELATIVE PHASE CHOICE}
+Fix the logical signal construction on p.~2, including the chosen supply setting. Take a genuine copy of this whole block as the reference. In the active corner let $j:M_2\to\N$ be the embedding defined by the logical matrix units in one block. The two embeddings into $\N\otimes\N$ are $j_1(A)=j(A)\otimes I$ and $j_2(A)=I\otimes j(A)$. They have the same construction on the same support in the two copies.
+
+Let $\gamma$ exchange the complete copies. It preserves the identical product reference states and commutes with their modular motion. Its trace and state preserving expectation $E_{\rm sym}=(\id+\gamma)/2$ satisfies
+\[
+        \boxed{\, E_{\rm sym}(j_1(X))
+               =\tfrac12(j_1(X)+j_2(X))=B\,}.                          \tag{6}
+\]
+Restricting the fixed algebra to the two logical matrix factors gives exactly $\D\simeq M_3\oplus\C$. This follows because the abstract exchange acts by the ordinary flip there. No inner unitary implementing the exchange on the full arithmetic factors is needed.
+
+\subh{Why the relative phase is fixed}
+For every marked matrix unit, $\gamma j_1(V)=j_2(V)$ by construction. A phase-twisted flip would send the first copy of that unit to a multiple of the second. It would change the specified replica map. A common rephasing of the two embeddings transforms (6) covariantly, and leaves the flip itself unchanged. Equal first-arm frequencies also make $\D$ stable under the common first-arm action.
+
+\boxx{\tagline{Two uses of one symmetry}On two identical timing bits take the commutant of the symmetric positions. On two identical logical blocks take the symmetric algebra itself. These two operations give $\T_*$ and $\D$, respectively, before a gate or a second modular state is specified.}
+
+This construction changes the supply of the spare relative to the isolated $9/4$ label. If that original label must be used, (6) is still available via a marked matrix-algebra identification. That identification is additional to the permutation of identical full records. One cannot exchange the roles just by permuting two triples of different internal structure.
+
 \end{document}
