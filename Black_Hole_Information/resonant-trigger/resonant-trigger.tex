@@ -1,0 +1,316 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can a 3/2 signal trigger the 21/20 flip?},
+pdfsubject={Autonomous control, arithmetic resonance and the cost of coherence},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}RESONANT TRIGGER\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can a 3/2 signal trigger the 21/20 flip?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{8113f8b}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/8113f8b5e2d1fd6c1080ee370f215c0012594359/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pointer}[1]{\bhi{pointer-algebra}{pointer study}, p.~#1}
+\newcommand{\pin}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\av}{\operatorname{Re}}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\signs}[1]{\bhi{sign-correlation}{sign study}, p.~#1}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Dt}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SD}{\mathsf D}
+\newcommand{\mtx}{\mathsf M}
+\newcommand{\auto}[1]{\bhi{autonomous-clock}{autonomous clock study}, p.~#1}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\br}{\mathsf b}
+\newcommand{\enc}{\mathcal E}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\ph}{\varphi}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\data}{\mathsf a}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
+\newcommand{\cycle}[1]{\bhi{autonomous-cycle}{autonomous cycle}, p.~#1}
+\newcommand{\contact}[1]{\bhi{continuous}{continuous interaction}, p.~#1}
+\newcommand{\sectors}[1]{\bhi{sectors}{sector study}, p.~#1}
+\newcommand{\field}{\mathcal F}
+\newcommand{\act}{\mathcal A_{\rm act}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\GL}{G_{\rm loc}}
+\newcommand{\vv}{\upsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\mov}[1]{\bhi{moving-source}{moving source study}, p.~#1}
+\newcommand{\fk}{K_{\rm reg}}
+\newcommand{\tk}{K_{\rm sig}}
+\newcommand{\fb}{K_{\rm bank}}
+\newcommand{\X}{X_q}
+\newcommand{\Vi}{\mathcal V}
+\begin{document}
+\color{ink}
+
+
+\pg{01}{Can a 3/2 signal trigger the 21/20 flip?}{ADELIC ATG AND AUTONOMOUS INITIALIZATION}
+\boxx{\tagline{Yes with a receiver and a coherent energy supply.}The dominant exchange can tell a fixed receiver when to act. Its modular frequencies alone cannot supply the required phase under conservation of the original modular energy. The missing resource is visible even with perfect timing.}
+
+\noindent\includegraphics[width=\linewidth]{split.pdf}
+
+\subh{What a successful experiment must preserve}
+The bright part of an unknown input should move a flag from its lower arithmetic address to its matched upper address. The dark part should leave it alone. Someone holding the logical system and flag must still see interference after discarding the timing and supply records. A detector that always announces the right population can fail this test completely.
+
+\subh{A quantitative construction}
+Under one fixed generator, $6{,}172{,}221$ independent arithmetic timing records suffice for a false flip probability and a missed flip probability each below $10^{-4}$ at the first peak. A coherent supply occupying 314 energy levels makes the joint vector error below $0.02$ there, including an arbitrary reference. These are sufficient sizes for a particular preparation. The actual moving source has a separate signal bound.
+
+\boxx[alert]{\warn{What remains to be derived}The original product pulse supplies neither the contact between records nor this initialization. The construction loads a flag. A conserving reversal with the same supply cancels the free phase needed by the longer computation.}
+
+{\small\color{grey}The test and obstruction occupy pp.~2--5. Pages 6--12 construct the receiver. Pages 13--15 replace the ideal supply by arithmetic records. Pages 16--19 address a travelling input, cost and reversal.}
+
+\pg{02}{Two arithmetic frequencies}{THE ORIGINAL MEASURE, PULSE AND CALIBRATION}
+On the \window, pp.~4--5, a position satisfies
+\[
+ 0<x\le1,\quad y\in L_{\lfloor1/x\rfloor}\zh,\qquad
+ L_j=\operatorname{lcm}(1,\ldots,j).
+\]
+Trace $\tau$ and state $\psi$ integrate the identity coefficient against $\dd x\,\dd y/V$ and $\dd x\,\dd y/(Zx)$, using probability Haar measure on $\zh$. A triple has state $\rho=\psi\otimes\tau\otimes\psi$ and density $h\propto1/(x_1x_3)$. For compressed rational multiplication $w_z$, write
+\[
+ \begin{aligned}
+ J_z&=w_z\otimes w_z\otimes w_{1/z^2},\qquad hJ_z=zJ_z h,\\
+ V_z&=e^{\ii\eps\ell\log z}J_z,\quad \ell=\log(x_1/x_2),\quad\eps=\pm1,\\
+ h_z^{(0)}&=\tau(w_z^*w_z),\qquad \lambda_z=(h_z^{(0)})^2 h_{z^2}^{(0)},\\
+ G&=\sum_{z\in\mathbb Q,\ z>1}\lambda_z(V_z+V_z^*),\quad
+ h_s=e^{\ii sG}h e^{-\ii sG}.
+ \end{aligned}
+\]
+The sign is shared and $\ell$ is conserved. On an isolated pair of ratio $z$, matched upper addresses absorb the phase. The reference weights have ratio $z$ and $G$ acts by $\lambda_z X$ for Pauli $X$. Use $e^{\ii tK}$ on state vectors, $K=\log h$ for the original modular evolution and natural logarithms throughout.
+
+\subh{Why these two ratios?}
+Put $r=3/2$, $\nu=\log r$, $q=21/20$ and $\Om=\log q$. The $r$ term contributes over $96.63\%$ of the variance of $G$ in $\rho$ (\mov{14}). Its weight gives no transition matrix element between separate triples.
+
+The doubling calibration $x_{\rm comp}=1/81$ gives $q=(1+3x_{\rm comp})/(1-x_{\rm comp})$. A pulse strength $6<s_*<3290$ exists for that setting (\loadref{20}--22). This fixes the target ratio. The pulse strength, elapsed modular time and a receiver coupling are separate quantities.
+
+\pg{03}{A test that a population counter misses}{THE LOGICAL REGISTER, FLAG AND REFERENCE}
+Take the twenty binary words $A$ of length six and weight three. The pointer has one upper bit at an allowed site
+\[
+ C_A=\{0\}\cup\{j:A_j\ne A_0\},\quad
+ s_A=\tfrac12\sum_{j\in C_A}\ket j,\quad
+ \Pi=\bigoplus_A\proj{s_A},\quad D=I-\Pi .
+\]
+The 80 directions have equal modular energy at matched lower addresses. On the flag take an isolated pair with ratio $q$. Restrict $V_q$ to the lower source and write $Q=V_q V_q^*$, $\X=V_q+V_q^*$. The requested unitary is
+\[
+         W=D\otimes I+\Pi\otimes\X,\qquad W^2=I .
+\]
+We condition on a ready flag. One explicit lower event has reference probability $4.58731548\,10^{-7}$ (\localref{6}). No timing count below pays for finding this event or for the logical preparation.
+
+\subh{Three tests on the same receiver}
+For a lower flag and a bright input, define a false initialization as an upper output in the idle trial. A miss is a lower output when the signal calls for a flip. Dark inputs should stay downstairs with certainty.
+
+For a unit bright vector $b$ and dark vector $d$ use $(b+d)/\sqrt{2}$ and read the two quadratures of
+\[
+                        O=2\ketbra d b\otimes\X .
+\]
+In the register interaction picture a perfect load gives $\langle O\rangle=1$. Each quadrature has norm one. Discarding the flag itself destroys this interference even for $W$ (\localref{3}). We discard the sensor and supply when testing accessible coherence.
+
+\boxx{\tagline{Uniform version}Compare joint vectors with the ideal gate tensored with freely evolved ancillary records. Bounds must hold on superpositions of every word, both flag levels and any inert reference. A vector error $\eta$ bounds trace distance after discarding any ancillary systems by $\eta$.}
+
+\pg{04}{Why the dominant exchange cannot do both jobs}{A SELECTION RULE FOR THE ORIGINAL MODULAR ENERGY}
+Independent pulses on separate triples factorize. Even a correlated input cannot transmit the choice of a local trace-preserving operation to a second triple using product evolutions. On a single orbit, successive $r$ steps have ratios $r^k$. None equals $q$.
+
+\subh{Allow a genuine coupling}
+Suppose the channel is covariant for the original total modular flow. All nonstationary inputs have frequencies in the additive group generated by $\log 2$ and $\log 3$. This includes any number of $r$ preparations and doubling records. Arbitrary stationary supplies are allowed. Start with the balanced logical input and lower flag of p.~3 at matched addresses.
+
+\boxx{\tagline{Claim}After discarding the supplies the expectation of $O$ is zero. The output trace distance from the ideal coherent load is at least $1/2$. The claim also holds conditional on a success event whose branch map is itself covariant.}
+
+Indeed the two parts of $O$ have frequencies $\pm\Om$. Covariance preserves frequency, and partial trace is covariant. Neither frequency occurs in the input, since $q$ has a factor of seven. Equivalently on rational arrows the character $z\mapsto(-1)^{v_7(z)}$ fixes every allowed input mode and reverses both parts of $O$. One can take this symmetry as a limit of common modular times on finite sets of primes by rational independence of their logarithms. On the arithmetic mode spaces the conclusion passes by continuity. The appropriate norm-one quadrature differs by one, proving the distance bound.
+
+\subh{Scope of the obstruction}
+Time independence of the coupled Hamiltonian alone does not imply covariance for the original free generator. A contact that breaks this symmetry can carry a phase standard itself. A general field clock can also contain frequencies outside the stipulated group. In either case the frequency hypothesis must be checked anew.
+
+{\small\color{grey}For the arithmetic phase selection argument see the \bhi{routing}{routing study}, p.~12. Stationary supplies may enable a population change. They do not repair the missing matrix element under these hypotheses.}
+
+\pg{05}{An exact energy balance can erase interference}{THE SHARP COST OF HIDING THE DONOR}
+The identity $r=q u$ with $u=10/7$ permits the bright exchange
+\[
+            \ket{1_r\,0_u\,0_q}\longleftrightarrow\ket{0_r\,1_u\,1_q}.
+\]
+With one definite donor, the final donor states on the two logical branches are orthogonal. The flag population test passes and the interference test fails.
+
+Use $m+1$ donor pairs each with one excitation. Level $j$ puts the first $j$ on $r$ and the rest on $u$. The bank energy is a constant plus $j\Om$. In matched coordinates take the reflection $R$ exchanging
+\[
+  \ket{0,j}\longleftrightarrow\ket{1,j-1}\quad(1\le j\le m+1)
+\]
+and fixing both unmatched endpoints. Thus $[R,\fk]=0$ for $\fk=\Om Q+\fb$. The two guard levels are initially empty. Prepare
+\[
+ \beta=\sqrt{\frac{2}{m+1}}\sum_{j=1}^m\sin\frac{\pi j}{m+1}\ket j.
+\]
+For the embedding $J\xi=\xi\otimes\beta$, direct shifts give
+\[
+ J^* R J=v_m\X,\qquad v_m=\cos\frac{\pi}{m+1},\qquad
+ \|RJ-J\X\|=\eta_m=2\sin\frac{\pi}{2(m+1)} .
+\]
+
+\subh{Optimality within this energy range}
+Require certain bright transfer from below and certain dark retention. With amplitudes of norms $c_j$ on $m$ consecutive levels, the two outputs can overlap on the discarded records only from adjacent initial levels. Energy conservation and Cauchy--Schwarz bound visibility by $\sum_{j<m}c_j c_{j+1}$. This is the Rayleigh quotient of the path matrix with off-diagonals $1/2$ on the unit vector $c$. Its largest eigenvalue is $v_m$, attained by the displayed sine vector. Degeneracies cannot raise this bound.
+
+\boxx{\tagline{One important assumption}This is a prepared coherent superposition with a shared phase across energy levels. The mere availability of the ratios $r$ and $u$ does not prepare it.}
+
+\pg{06}{How much of the phase can we keep?}{THE SUPPLY BEFORE ADDING A SENSOR}
+With the supply of p.~5 the controlled gate is
+\[
+  W_R=D\otimes I+\Pi\otimes R=I-2B,\qquad
+  B=\Pi\otimes(I-R)/2 .
+\]
+The operator $B$ is a projection. The dark input has bank state $\beta$. A bright input starting with the flag below has bank state shifted down by one. The overlap is exactly $v_m$ and the guard ensures unit transfer probability.
+
+\noindent\includegraphics[width=\linewidth]{visibility.pdf}
+
+\subh{Two different guarantees}
+For a lower flag, discarding the bank gives the ideal load followed by a random change of bright sign with probability $(1-v_m)/2$. This follows by comparing the bright and dark diagonal blocks and the two cross terms. A balanced input distinguishes this sign change perfectly. The worst trace distance including any reference is therefore exactly $(1-v_m)/2$.
+
+For either flag level and superpositions of them, the stronger joint vector error is at most $\eta_m$. The bound holds for the partial operations as well. Replacing $R$ by $\X$ in $e^{\ii\alpha B}=I+(e^{\ii\alpha}-1)B$ costs at most $|\sin(\alpha/2)|\eta_m$ on the supplied input.
+
+\boxx{\tagline{At $m=314$}The ideal timing visibility is $0.99995027$. The reduced lower-input distance is $0.00002487$, and the joint error is below $0.009974$. The example uses 315 donor pairs and 316 levels including the guards.}
+
+\pg{07}{Making a clock from the dominant pair}{A CALCULABLE TIMING INPUT WITH NO POSTSELECTION}
+Use the lower event of the \bhi{conserved}{conservation study}, p.~20,
+\[
+ \begin{gathered}
+ 1/3<x_1,x_2\le2/3,\quad\max(x_1,x_2)>1/2,\quad 3/4<x_3<1,\\
+ \gcd(y_1,y_2)=2,\qquad 9\mid y_3 .
+ \end{gathered}
+\]
+Every allowed ratio has denominator dividing two and lies between $\sqrt{x_3}$ and $2$, strictly below $2$. Only $1,r$ work. The upper third finite entry is divisible by four. The lower projection $P$ has mass
+\[
+ p=\frac{(\log(2)/3-\log(r)/6)\log(4/3)}{36 V Z^2\zeta(2)}
+   \simeq0.00140522745838 .
+\]
+The finite tests cost $1/(4\zeta(2))$ and $1/9$ in Haar probability. The upper event has mass $rp$. The remaining mass is retained, with $P=0$ there.
+
+\subh{One generator and two different inputs}
+Choose a timing preparation $s_0=\pi/(4\lambda_r)\simeq139.91338$. On this pair the generator $K=\log h_{s_0}$ is $-\nu Y/2$ up to a scalar, with $Y$ the Pauli matrix having entry $Y_{01}=-\ii$. Use the original diagonal state as active and the rotated one as idle. Their unnormalized blocks are
+\[
+        \sigma_a=p\,\diag(1,r),\qquad
+        \sigma_i=p(5I-Y)/4 .
+\]
+Take the same stationary complement in both trials. This restriction suffices since the pair reduces the full pulse. With $\phi=\nu t$, the free probabilities of $P$ are
+\[
+ m_a(t)=p[1+\tfrac12\sin^2(\phi/2)],\qquad m_i(t)=5p/4 .
+\]
+Thus $T=\pi/\nu\simeq7.74812$ is the first peak. The relative entropy of active against idle on these blocks including the common remainder is $p\nu/4$ nats, by taking the trace against the difference of logarithms.
+
+\boxx[alert]{\warn{Boundary data}The active input is out of equilibrium. The separate choice $s_0$ is not implied by the calibration at $s_*$.}
+
+\pg{08}{A receiver that never switches its Hamiltonian}{ONE FIXED INTERACTION FOR THE WHOLE TRIAL}
+Let $\tk$ generate free motion of the signal records. It is the sum of the $n$ generators on p.~7 for the arithmetic clock. Take a bounded effect $E$ on one record, $E=P$ in that example. For a real response function $f$, set
+\[
+ \begin{aligned}
+ A_n&=\frac1n\sum_{j=1}^n E_j,\qquad Z_f=e^{\ii\pi f(A_n)},\\
+ \Vi_f&=I\otimes(I-B)+Z_f\otimes B,\qquad H_0=\tk+\fk,\\
+ H_f&=H_0+(Z_f\tk Z_f^*-\tk)\otimes B .
+ \end{aligned}
+\]
+Tensor identities in sums are implicit. Because $[\fk,B]=0$,
+\[
+ H_f=\Vi_f H_0\Vi_f^*,\qquad e^{\ii tH_f}=\Vi_f e^{\ii tH_0}\Vi_f^* .
+\]
+This identity proves the dynamics of one static interaction. No gate applied at a prescribed intermediate time is needed. For the finite arithmetic model this is the logarithm of a unitarily conjugated product density up to a scalar, using the neutral logical sector. It preserves $\fk$ separately. It changes the original joint generator.
+
+\subh{Why a changing probability controls a unitary}
+Purify the signal input and call its freely evolved vector $\xi_t$. Put $m(t)=\langle\xi_t,A_n\xi_t\rangle$ and
+\[
+ b(t)=\|(Z_f-e^{\ii\pi f(m(t))})\xi_t\|,\quad
+ \alpha(t)=\pi[f(m(t))-f(m(0))].
+\]
+Replace $\Vi_f^*$ on entry by the corresponding scalar phase on $B$, propagate freely, then replace $\Vi_f$ at observation. Each substitution costs at most the associated $b$ since $B$ is a projection. Thus the joint vector error relative to free motion following $e^{\ii\alpha(t)B}$ is at most
+\[
+                              b(0)+b(t).
+\]
+This holds for arbitrary register inputs with a reference independent of the prepared signals. The proof uses no joint measurement or independence of successive times. Replacing $R$ by the desired flag flip adds the error on p.~6.
+
+\end{document}
