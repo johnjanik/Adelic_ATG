@@ -250,4 +250,98 @@ For every marked matrix unit, $\gamma j_1(V)=j_2(V)$ by construction. A phase-tw
 
 This construction changes the supply of the spare relative to the isolated $9/4$ label. If that original label must be used, (6) is still available via a marked matrix-algebra identification. That identification is additional to the permutation of identical full records. One cannot exchange the roles just by permuting two triples of different internal structure.
 
+\pg{09}{Can that replica serve as a reference?}{ACTIVATION AND PREPARATION}
+Write $\delta$ for the equilibrium mass of the lower ratio-two signal endpoint. Its upper endpoint has mass $2\delta$. If the supply partial isometry $U$ has initial projection $P_U$ of mass $p$, its final projection $Q_U$ has mass $2p$ by its eigenoperator relation. Equivalently take the trace of $hUU^*=2UhU^*$ with $h$ the supply density, interpreting the right side under the trace.
+
+The two logical levels are the lower signal with $Q_U$ and the upper signal with $P_U$. For independent signal and supply their masses are
+\[
+             2\delta p,\quad 2\delta p,\qquad
+             m_L=4\delta p\le 2\delta .                               \tag{7}
+\]
+The inequality uses $2p\le1$. The two supply projections need not be disjoint. The logical levels are orthogonal because the signal endpoints are disjoint.
+
+\subh{Resource consequence}
+From the \rout{3}, $3\delta\simeq0.00055292016$. Thus an additional independent replica has equilibrium availability at most $0.000368614$, compared with a proved lower bound above $0.00219$ for the isolated spare. In the simple case of a single ratio-two signal as the supply, $p=\delta$ gives $4\delta^2\simeq1.36\,10^{-7}$. This example counts availability only. It does not reproduce the collective supply response. A full replica with $N$ supply triples requires another $N+1$ triples for one additional attempt.
+
+\subh{Identical pulses need not leave the label unchanged}
+An unpulsed replica is tracial on the active label. A pulsed replica can be reset on that label by the trace preserving average
+\[
+           Y\longmapsto\tfrac14\sum_{D\in\{I,X,Y_{\rm P},Z\}}D Y D^*
+                          =\tfrac{\Tr Y}{2}I ,
+\]
+where $Y_{\rm P}=\ii(V-V^*)$ and $Z=P-Q$. All four unitaries are neutral. In the Schrödinger picture this also removes correlations of the label with spectators in the active corner. It preserves the probability of that corner, which can itself vary with the pulse.
+
+\boxx[alert]{\warn{Cost}The reset is an available preparation operation. Its use is optional. Neither randomness nor the height of the many-record controls is assumed free. Zero change of the total reference modular generator does not price the whole apparatus.}
+
+\pg{10}{A weaker preparation suffices for the signal}{THE ORIGINAL FIELD STATISTIC}
+Use the encoder $C=P_L\otimes I_R+Q_L\otimes X_R$ and the exchange
+$S_b$ of p.~7 with $|b|=1$. The two field contacts are controlled by the negative outcomes of $\chi X_L$ and $\chi S_b^*X_LS_b$ in the encoded frame. Here $\chi=\pm1$ is the same hidden digit on both visits. Write $X(z)=zV+\bar zV^*$ for complex $z$. Directly,
+\[
+ S_b^* X_L S_b=X_R(\bar b),\qquad
+ L_b=C^* X_R(\bar b) C
+      =P_L\otimes X(\bar b)+Q_L\otimes X(b).
+\]
+These two encoded controls commute. In the input frame the first is $\chi X_L X_R$ and the second is $\chi L_b$.
+
+\subh{Only dephase the spare}
+Let the independent reference have any diagonal state on the logical label. Such a state is obtained by averaging $I$ and $Z_R$ conjugations. Both single-control means vanish, since each contains a flip on $R$. For the product,
+\[
+ X_L X_R L_b
+   = X_L\left[P_L\otimes\diag(\bar b,b)
+                    +Q_L\otimes\diag(b,\bar b)\right].
+\]
+For signs $b=\pm1$ this is $bX_L$. Thus a field test with idle mean zero and active mean $f$ on each independent probe has joint mean
+\[
+                \tfrac{f^2}{4}\left(1+b\langle X_L\rangle\right).      \tag{8}
+\]
+This includes both competing laws $b=1$ and $b=\chi$ at fixed address. The derivation uses the joint probability of the two negative outcomes, as in the \ov{3}. For complex phases a diagonal bias can couple to the other signal quadrature. The full reset on p.~9 removes that term and replaces $b$ in (8) by $\Rea b$.
+
+\boxx{\tagline{Scope}The replica can serve as a reference for the sign experiment even when its two populations change. The formula is conditional on the active sectors. A varying acceptance rate must still be included in unconditioned statistics. The equilibrium pair used for modular comparisons below is independent of these pulsed trials.}
+
+\pg{11}{A genuine intersection without an auxiliary flag}{TWO WHOLE ARITHMETIC COPIES}
+In each logical block retain its label and a fair sign on matched addresses. The lower signal endpoint of the \rout{3} has $y_2$ uniform in $2\widehat\Z$. The two events $4\mid y_2$ and $4\nmid y_2$ give a fair sign at fixed real clock. Copy its value to the upper endpoint by the matched partial isometry, so it commutes with the label matrix units. The supply is independent. The resulting algebra is $\N=\C^2\otimes M_2$ with its normalized trace. Two copies have independent addresses $x,y$.
+
+A label observable on both copies is a matrix-valued function $F(x,y)\in M_4$. The full copy exchange is $\gamma F(x,y)=S F(y,x)S$. Write $\F$ for the probe algebra. Before specifying a path, choose the following two regions inside the register, the two blocks and the probes.
+\[
+ \begin{aligned}
+   \cA&=\T\otimes\{F(x):F(x)\in M_4\}\otimes\F,\\
+   \cB&=I_T\otimes(\N\otimes\N)^\gamma\otimes I_{\F}.
+ \end{aligned}                                                        \tag{9}
+\]
+Here $\T$ is any clock algebra containing all timing positions. The first region uses the address of the block at the contact, and both labels. The second sees the unordered complete copies and no clock.
+
+\subh{Compute the intersection}
+An element in both must be independent of the clock and the probes. Its remaining condition is
+\[
+                        F(x)=S F(y)S\quad\text{for all }x,y .
+\]
+Fixing $y$ first makes $F$ constant. Its value must commute with $S$. Conversely every such constant works. Hence
+\[
+                   \boxed{\ \cA\cap\cB=I_T\otimes\D\otimes I_{\F}\ }.   \tag{10}
+\]
+The same proof works almost everywhere for independent general addresses by Fubini. One can also omit both private addresses on the first side and obtain the same intersection.
+
+\boxx{\tagline{Why this is useful}A common reference preparation, a genuine permutation and a single accessible address suffice. No extra flag implementing a prescribed label identification is needed. The unknown digit may act internally even when it is never reported.}
+
+\pg{12}{When more shared data destroy agreement}{PRIVATE POSITIONS AND THE ORDER OF REGIONS}
+Keep both private addresses in the first region of (9). The intersection is now the whole unordered block algebra. For two fair signs it has complex dimension $2\cdot10+16=36$. Each equal-address pair gives a copy of $\D$ and the two unequal pairs are related by exchange, with one free $M_4$.
+
+One shared observable in the larger intersection is
+\[
+          F(x,y)=\tfrac12(x-y)(Z_L-Z_R).
+\]
+It is invariant under simultaneous exchange of the addresses and the labels. At unequal addresses every $S_b$ sends its value to its negative. Consequently no choice of phase can commute with all shared data if the middle link survives. The extra addresses can be used to determine which label is which within the unordered pair.
+
+\subh{An exact criterion for partial address information}
+Let the timed region see an arbitrary partition $\mathcal P$ of the finite ordered address pairs, with both labels still available. Form a graph whose vertices are the cells. Join the cell containing $(x,y)$ to the cell containing $(y,x)$ for each pair of positive weight. Include self-loops. In the untimed symmetric intersection, constants $F_i$ on the cells must satisfy
+\[
+                          F_i=S F_j S
+                   \quad\text{along each edge}.                       \tag{11}
+\]
+On a connected component an odd cycle forces $F_i\in\D$ and all values equal. Without an odd cycle the component is bipartite. One side can take any $M_4$ value and the other takes its conjugate by $S$. This proves the full classification by propagation along paths.
+
+\boxx{\tagline{Criterion}The intersection is exactly the constant $\D$ if and only if the graph is connected and has an odd cycle. More generally it contains no ordered test at any cell precisely when every component contains an odd cycle. This refers to label values, allowing a scalar dependence on the component.}
+
+For the first address alone every vertex has a loop and all vertices are connected. For both addresses the unequal pair gives a separate bipartite component. These choices are both invariant under the unperturbed total modular motion. State preservation alone does not decide between them.
+
 \end{document}
