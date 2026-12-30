@@ -122,7 +122,8 @@ def extra_bit():
         A = np.kron(K, np.diag([1., -1.]))
         M = np.kron(I, [[0., -1.], [1., 0.]])
         Z = np.diag([1. if 0 in w else -1. for w in W])
-        G = [A+amp*np.kron(B, M) for B in (np.eye(n), Z)]
+        relative = np.diag([1. if (0 in w) != (1 in w) else -1. for w in W])
+        G = [A+amp*np.kron(B, M) for B in (np.eye(n), Z, relative)]
         freq = sqrt(r+amp**2)
         angle = np.arccos(1/sqrt(8))/freq
         UU = []
@@ -133,13 +134,19 @@ def extra_bit():
             t = U.reshape(n, 8, 2, n, 8, 2)
             for start in range(8):
                 v = np.stack([t[i, start, :, i, start, 0] for i in range(n)])
-                z = np.diag(Z)
-                check("return with hidden bit", v@v.T,
-                      (1+np.outer(z, z))/8 if k else .25)
+                z = np.diag([np.eye(n), Z, relative][k])
+                check("return with hidden bit", v@v.T, (1+np.outer(z, z))/8)
+                if k == 2 and r > 1:
+                    available = [i for i, w in enumerate(W) if (0 in w) != (2 in w)]
+                    check("global complement protected", v[::-1], v)
+                    assert set(z[available]) == {-1., 1.}
+                    overlaps = v[available]@v[available].T
+                    check("relative orientation exposed", overlaps.min(), 0.)
                 check("memory hit at first port", t[:, start ^ 1, 0, :, start, 0],
                       sqrt(.75/r)*ports[1][start ^ 1, start]*
                       np.diag([float((0 in w) != (1 in w)) for w in W]))
-        check("all memory position laws", UU[0]**2, UU[1]**2)
+        for U in UU[1:]:
+            check("all memory position laws", UU[0]**2, U**2)
 
 
 def full_clock():

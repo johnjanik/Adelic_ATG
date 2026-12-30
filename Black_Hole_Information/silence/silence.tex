@@ -107,7 +107,7 @@ A partner search asks which two levels differ. A successful test may reveal the 
 
 \textbf{Distinction, pp.~14--20.} Spectra and position statistics can agree at all durations while the modular transfer rate changes by a quarter in the weak-pulse limit. A single mean exchange on the prepared state detects every departure from scalar silence for a detector that leaves position words intact.
 
-\textbf{One modular comparison, pp.~21--24.} Preserving the relative entropy of a single pivot phase flip rules out every hidden record at a common silence probability. It leaves a reversible phase undetermined.
+\textbf{One modular comparison, pp.~21--24.} Preserving the relative entropy of a single pivot phase flip rules out every hidden record at a common silence probability. It leaves a reversible phase undetermined. Page 25 separates absolute from relative orientation.
 
 \boxx[alert]{\warn{Boundary}The measurement, the coupling to spare records and the choice of which outcomes to retain are separate operations. Time in the detector is distinct from the subsequent modular parameter.}
 
@@ -232,7 +232,7 @@ Every term of $K$ conserves the reference energy. On the finite sector write $h_
        h_\gamma^{\ii u} h_0^{-\ii u}
                     =\mathcal Z^{-\ii u}e^{\gamma u K}
 \]
-is positive and its relative modular unitary implements the rotation up to phase. Here $\mathcal Z$ normalizes the trace and $\gamma$ is real.
+is positive and its relative modular unitary implements the rotation up to phase. Here $\mathcal Z$ normalizes the trace and $\gamma$ is real. This example uses the chosen equilibrium on the level sector. The diagonal position readings on that sector commute with the equilibrium density.
 
 \boxx[alert]{\warn{Choice of state}This embedding into relative modular theory works also for the counterexamples on pp.~14--15. It requires a chosen interacting density. Nothing in the independent pulses identifies $h_\gamma$ as the prepared state.}
 
@@ -263,7 +263,7 @@ The logarithm separates into three commuting exchanges on each branch. At modula
 \]
 This realizes the channel of the \pair{9}. Discarding the matching before taking the logarithm gives a different prediction.
 
-\pg{08}{Exact accepted states at rational cost}{A FINITE ROTATION WITH A FLAGGED CUTOFF}
+\pg{08}{An exact update with rational amplitudes}{A FINITE ROTATION WITH A FLAGGED CUTOFF}
 The trigonometric choice with no returns need not have rational amplitudes. There is a simple alternative using the same signed shifts. Since $K^2=-rI$ on the balanced sector, take the Cayley transform
 \[
        U=(2I+K)(2I-K)^{-1}
@@ -561,7 +561,7 @@ For a sample mean at small fixed relative accuracy $\epsilon$, a sufficient numb
 \boxx[alert]{\warn{Price of certification}This is a sampling estimate for the stated observable. It gives no universal lower bound on collective measurements and no claim of feasible observation on the original unconditioned triples. The small coefficient of $s^2$ in $x$ is material.}
 
 \pg{21}{A modular test for orientation alone}{ONE POSITION OR ONE PHASE PERTURBATION}
-Assume each word survives silence with the same probability $q>0$. Divide out $q$ and write the normalized channel as $\Phi$ with isometry $V_0\ket A=\ket A\otimes u_A$ as on p.~18. Let $\sigma=\Phi(\rho)$, and $Z_h=2Q_h-I$. Both densities are faithful since $\Phi$ is unital. Use $D(R\|S)=\Tr R(\log R-\log S)$ in nats.
+Assume each word survives silence with the same probability $q>0$. Divide out $q$ and write the normalized channel as $\Phi$ with isometry $V_0\ket A=\ket A\otimes u_A$ as on p.~18. Let $\sigma=\Phi(\rho)$ and $Z_h=2Q_h-I$. Both densities are faithful since $\Phi$ is unital. Use $D(R\|S)=\Tr R(\log R-\log S)$ in nats.
 
 \boxx{\tagline{Theorem}For the pulsed sector at $0<x<1$, the following three statements are equivalent. Each rules out even a partial orientation record in the purifying environment.}
 
@@ -646,7 +646,7 @@ Write $F=Z_h$ for the diagonal matrix of pivot signs. Let $C_{AB}=\langle u_B,u_
 \]
 For a density $H=(I+xB+O(x^2))/n$ expand $\log(nH)$ to second order. The traces of the second-order log terms cancel under conjugation by $F$. The leading term is
 \[
-      D(H\|FHF)=\frac{x^2}{2n}\Tr(B-FBF)^2+O(x^3).
+      D(H\|FHF)=\frac{x^2}{2n}\Tr\big[(B-FBF)^2\big]+O(x^3).
 \]
 Conjugating flips the signs on exactly the pivot edges of $J$. There are $nr$ directed edges. The input entropy cost is $2rx^2+O(x^3)$. Its fractional loss obeys
 \[
@@ -660,7 +660,24 @@ There are finitely many edges. By connectivity and the triangle inequality, vani
 
 \boxx{\tagline{Example}At $r=3$ and $x=10^{-5}$ the input cost is about $6.00\,10^{-10}$ nats. The silent bit of p.~15 loses all of it. A diagonal phase loses none, even if it reverses the sign of the entire measured exchange.}
 
-\pg{25}{What does the arithmetic require?}{THE LOGICAL BOUNDARY}
+\pg{25}{If all controls are equality tests}{GLOBAL REVERSAL VERSUS RELATIVE ORIENTATION}
+One can narrow the question still further. Suppose every data control belongs to the commutative algebra generated by the $D_{hj}$, and all other operations act on the apparatus. The list of comparisons at the pivot specifies the word up to reversing every bit. Thus on the balanced sector this algebra consists exactly of functions constant on $\{A,A^c\}$. Indeed products of the comparisons and their complements isolate each such doublet.
+
+\boxx{\tagline{What equality alone protects}Every controlled history has the same amplitude on $A$ and $A^c$. This protects their relative phase and prevents a record of the absolute orientation. For a single remaining pair the two words already exhaust the sector. For several pairs there are other orientations to protect.}
+
+\subh{A counterexample inside the smaller algebra}
+Take the quiet bit from p.~15 but now set $B=2D_{hj}-I$ for one candidate $j$. This is a function of an equality test, with $B^2=I$. The square of the generator, all position probabilities and the successful amplitudes remain identical to those for $B=I$. At the duration on p.~15 the quiet memory stores orthogonal vectors for the two values of $D_{hj}$.
+
+For example take four active records and put $h=1$, $j=3$. The words
+\[
+                       0101,\qquad 0110
+\]
+both permit the matching $(12)(34)$. They disagree on $D_{13}$ because the second pair has reversed while the first has stayed fixed. One quiet attempt distinguishes them perfectly. Their global complements give exactly the same memory as the respective original words.
+
+\subh{What survives the retries}
+On entries between those two words only an immediate hit at partner 2 can contribute. Its weight is $3/(4r)$ instead of $1/r$ after summing trials. On complementary entries all retries contribute as usual. Hence the monitoring can preserve every complementary qubit and still alter the clock. The scalar return of p.~6 protects the entire sector against both kinds of information loss.
+
+\pg{26}{What does the arithmetic require?}{THE LOGICAL BOUNDARY}
 \subh{What follows from the marked pulse}
 Opposite dilations give the equality projector, its signed refinement and the phase flip used in the entropy test. The prepared coherence makes the exchange test sensitive on every pivot edge. There is a reversible construction within this algebra, starting from measured spare arithmetic records. The construction fixes the successful state without fitting its subsequent clock.
 
