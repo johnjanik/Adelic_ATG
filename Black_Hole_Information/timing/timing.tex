@@ -559,12 +559,63 @@ The raw product trace distance changes by at most $2\td(\rho_{s_n},\rho)=O(n^{-1
 
 \boxx{\tagline{Different limits}The bound on p.~19 controls the mean loss. Permutation equivariance transfers it to each pair. The disjoint-clock calculation on p.~15 compares a smaller reported experiment. The exceptional-slot example here deliberately breaks interchangeability.}
 
-\pg{21}{Does the earlier field detector see the coherence?}{THE FOUR-STAGE PATH}
+\pg{21}{How accurate must a test of a named record be?}{A SHARP RATE WITHOUT PERMUTATION EQUIVARIANCE}
+Let $\delta_n=\td(\omega_n,\omega'_n)$ and keep only the pointwise position assumption on $\Phi_n$ from p.~18. Set $\ell_{ij}=1-\Rea\int c_{ij}^{(n)}\,\dd\nu_{ij}$ and let $\bar\ell_i$ be the mean over $j\ne i$. We show that $\delta_n=o(s_n)$ forces $\sup_i\bar\ell_i\to0$.
+
+Use the stationary sum of all exchanges touching $i$,
+\[
+       Y_i=\frac1{\sqrt{n-1}}\sum_{j\ne i}(A_i A_j^*+A_i^* A_j).
+\]
+With $D_n=\omega_n-\omega'_n$ and $s=s_n=H/\sqrt n$, the uniform first moment estimate on p.~18 gives
+\[
+        D_n(Y_i)/s=2H b_q^2\bar\ell_i+o(1).                          \tag{20}
+\]
+An ordinary second moment estimate loses a power of $s$. We use a sign symmetry to recover it.
+
+\subh{Odd functions of this sum}
+Conjugation by $I-2P_i$ negates $Y_i$ and commutes with both $\mathcal E_0$ and $\Phi_n$ by position preservation. Replacing just the $i$th input by $\rho$ makes the expectation of every odd function of $Y_i$ zero on either output. Define the signed input $\alpha_i$ by using $(\rho_s-\rho)/s$ at $i$ and $\rho_s$ elsewhere. Then for odd $f$,
+\[
+ D_n(f(Y_i))/s=\alpha_i\circ\mathcal E_0\circ(\id-\Phi_n)(f(Y_i)).
+\]
+Both signs of this last functional are dominated by
+$\Lambda_i=|\alpha_i|\circ\mathcal E_0\circ(\id+\Phi_n)$, where $|\alpha_i|$ uses the absolute value of the signed density. Its norm is uniformly bounded by trace-norm differentiability.
+
+\subh{A uniform bound on the tails}
+$\Lambda_i(Y_i^2)=O(1)$ uniformly. Indeed, the $n-1$ repeated indices yield projections $Q_iP_j+P_iQ_j$. The other $(n-1)(n-2)$ terms have the form $Q_i A_j^* A_k+P_i A_j A_k^*$. Even with arbitrary position multipliers each costs $O(s^2)$ in absolute integral, by (5) on $j,k$ and bounded mass on $i$. Divide by $n-1$.
+
+Clip $Y_i$ to $[-R,R]$. The clipped part contributes at most $2R\delta_n/s$ to (20). The remainder is odd with magnitude bounded by $Y_i^2/R$, so it contributes $O(1/R)$. Take $n$ to infinity, then $R$ to infinity. This proves the claim.
+
+\pg{22}{From a named record to a named pair}{COMPLETE POSITIVITY CLOSES THE GAP}
+One pair might still appear to be exceptional among the $n-1$ partners of each record. The multipliers of a completely positive map cannot vary independently. For distinct $i,j,k$ consider the three configurations on the same lower addresses
+\[
+                   100,\qquad 010,\qquad 001 .
+\]
+Their matrix units are precisely the opposite shifts with a lower projection on the third slot. The three-by-three multiplier matrix is positive with diagonal one, pointwise almost everywhere after identifying the three corners. Indeed, the block matrix of matrix units $[E_{ab}]$ is positive. Apply $\Phi_n$ entrywise and conjugate by the column identifications $E_{a1}$ on the diagonal. This gives the multiplier matrix over the common position algebra.
+
+\subh{A triangle inequality through an unused record}
+The matrix is a Gram matrix of three unit vectors. Twice $1-\Rea c_{ab}^{(n)}$ is their squared distance for the indicated pair. The squared triangle bound through $k$, integrated over lower addresses, gives
+\[
+ \int {\bf1}_{P_k}(1-\Rea c_{ij}^{(n)})\,\dd\nu_{ij}
+                 \le 2(\ell_{ik}+\ell_{kj}).                         \tag{21}
+\]
+Indeed each of the three integrals with the unused slot restricted to its lower endpoint uses the same measure of mass $p$. Dropping that restriction on the right only increases the bound.
+
+Average over $k\ne i,j$. Under $\nu_{ij}$ the empirical frequency of lower endpoints has mean $p$ and variance $p(1-p)/(n-2)$. The integrand multiplying that frequency is bounded by two, so
+\[
+       p\,\ell_{ij}
+       \le \frac{2(n-1)}{n-2}(\bar\ell_i+\bar\ell_j)
+                   +2\sqrt{\frac{p(1-p)}{n-2}} .
+\]
+Here $\ell_{ij}=\ell_{ji}$ by adjunction. This proves $\sup_{i\ne j}\ell_{ij}\to0$.
+
+\boxx{\tagline{Sharp order}For a fixed edge, error $o(n^{-1/2})$ on the full stationary state protects every designated clock of type (8), by the conditioning argument on p.~19 with $\ell_{ij}$ in place of $1-m_n$. The example on p.~20 loses a designated clock at cost $O(n^{-1/2})$. This sharpness concerns the order in $n$ and assumes fixed positive activation.}
+
+\pg{23}{Does the earlier field detector see the coherence?}{THE FOUR-STAGE PATH}
 The earlier route can be tested on (8) because all four words have equal reference weight and every link is neutral. This uses the reflected marks as well as the joint ones. The equilibrium clock is tracial. In the pulsed experiment the incoming clock is $\Gamma_s$, independent of the signal and its supplies. A probe has idle mean zero for the chosen field statistic.
 
 Use the path in the \rout{23}, with fields 1 and 2 coupled only on the first and last link, respectively. Let $G_j$ be the link gates, $U_j=G_j\cdots G_1$, $U_0=I$. If $k(t)$ is the bare clock propagator with link strengths $\sqrt3,2,\sqrt3$ in unit rate, the full block from $j$ to $i$ is
 \[
-                         k_{ij}(t)\, U_i U_j^* .                      \tag{20}
+                         k_{ij}(t)\, U_i U_j^* .                      \tag{22}
 \]
 Conjugating the bare path by the diagonal of the $U_i$ proves this formula. All repeated paths have already been summed.
 
