@@ -63,6 +63,10 @@ def stats(N=64,K=10):
     print('Omitted incidence upper',show((0*mass,omitted))[1])
     print('Isolated mass lower',show((1-mass-omitted,F(1)))[0])
     print('Full variance',*show(var,19))
+    for r in ('3/2','21/20'):
+        row=next(row for row in rows if row[0]==r)
+        fraction=F(row[-2])/var[1],F(row[-1])/var[0]
+        print('Fraction of launch variance',r,*show(fraction,14))
     return tuple(var)
 
 

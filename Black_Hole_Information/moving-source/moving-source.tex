@@ -251,7 +251,7 @@ Let $z$ be the unconditional probability of a genuine transfer of height at leas
 \]
 If $\eta\le K\rho$, then $z\le K m_H$. Both bounds hold with $\rho_s$ in place of $\rho$. The entropy bound allows coherent auxiliaries by restriction to the source marginal.
 
-\boxx{\tagline{Consequence}At bounded preparation entropy the success probability vanishes at least as fast as $O(1/\log H)$. For independent reference supplies the probability that any one of $n$ triples qualifies is $1-(1-m_H)^n$. This counts availability when each triple retains its own charges.}
+\boxx{\tagline{Consequence}A fixed entropy budget gives $z=O(1/\log H)$. For $n$ independent reference triples the probability of finding at least one eligible orbit is $1-(1-m_H)^n$. This estimate applies when each triple retains its own charges.}
 
 \pg{07}{Sharpness from two large primes}{THE SAME INTERACTION CAN MOVE AN ADDRESS LABEL}
 For large $H$, choose primes in disjoint bands
@@ -274,7 +274,7 @@ The finite Haar factors are independent in this top shell. All these events are 
            H^{-2}(\log H)^{-2},\qquad
     \lim_{H\to\infty}\frac{-\log m_H}{\log H}=2
 \]
-by p.~6. The order estimate refers to the constructed subset, not an exact logarithmic correction for the full event.
+by p.~6. The logarithmic correction here applies to the constructed subset. Its optimal value for the full event remains open.
 
 \boxx{\tagline{Cost of the subset}Conditioning the reference on these lower positions costs $2\log H+2\log\log H+O(1)$ nats. The event commutes with the reference density. The remaining test is whether one pulse strength works across the entire band without identifying the two primes in advance.}
 
@@ -284,7 +284,7 @@ Write $F(r)=1-(1-1/r)/V$, $g(r)=F(r)^2F(r^2)$. For $j=1,2$ and shell index below
   |b^j h_{r^j}-F(r^j)|\le b^2\frac{4}{Vb\,2^b}<10^{-55}
        \qquad (b\ge256).
 \]
-Set $s_H=\pi H^4/(4g(q))$ and use free modular time $t=\pi/\log q$ for the density prepared at this strength. The transfer from an independently supplied lower level is
+Set $s_H=\pi H^4/(4g(q))$ and use modular time $t=\pi/\log q$ for the density prepared at this strength. The transfer from an independently supplied lower level is
 \[
    \sin^2\!\left(\frac\pi2\frac{H^4\lambda_r}{g(q)}\right)
    \sin^2\!\left(\frac\pi2\frac{\log r}{\log q}\right)>0.9677 .
@@ -418,6 +418,8 @@ For reduced $r=a/b>1$ the source needs $x\le b/a$ and $b\mid y$. Thus $h_r\le 1/
 \]
 The norm sum uses $N=256$. The calculation includes all rational labels in the tail estimates.}
 
+The $3/2$ term alone supplies between $96.6358\%$ and $96.6363\%$ of $\sigma^2$. The $21/20$ term supplies less than $5\,10^{-10}$ of it. These fractions concern the variance of the initial generator. They neither give probabilities for the outgoing signal nor establish a coupling from one ratio to the other.
+
 \subh{A separate check on the speed-one weight}
 Bound the probability of any incident edge by the sum through $N=64$, less than $0.030063$, plus a tail. Exclude $x_1$ or $x_3$ below $1/K$ with $K=10$, at cost at most $8/(K2^K Z)$. Then $b\ge a/K$ for either orientation. On a restricted state arm divisibility by $n$ costs at most $\log(K)/(Zn)$. Sum the terms $1/(a^3 b)$ and $1/(a^2b^2)$ from the two orientations with common factor $\log^2 K/(VZ^2)$. Integral comparison bounds the sum without that factor by
 \[
@@ -470,6 +472,8 @@ The expectation of their difference divided by $\ii u$ tends to $2\pi D\langle P
 
 For clarity, average the imaginary part of the difference at $u=ts$ against $e^{-s}\dd s/t$ on $s>0$. For small $t>0$ the bound by a constant times $s e^{-s/2}\|P\Psi\|$ justifies the same limit. Spectrally the average sums the expectations of $k/(1+t^2k^2)$ for both generators. Monotone convergence on positive tails and domination on negative tails prove finiteness and the displayed identity without assuming differentiability under dilations.
 
+{\small\color{grey}This argument uses the standard modular identity for a vector changed by a unitary in the algebra, and the dilation formula for opposite half-lines in the vacuum representation. It avoids a density matrix for the local field algebra. It applies to the finite interval containing the initial perturbation by monotonicity.}
+
 \pg{17}{Arrival versus a reliable initialization flag}{FALSE POSITIVES, INDEPENDENT READS AND TIMING INFORMATION}
 Every receiver on p.~12 lies in the right half-line at age $d$. Let $p$ be its probability for an early start and $f$ for the late trial. With all records counted, data processing gives
 \[
@@ -506,7 +510,7 @@ Equal-prior success & $0.500715$ & $0.500715$\\
 \end{tabular}
 \end{center}
 
-The last two rows use the stronger global distance estimate on p.~15. These numbers are ceilings. No value in the table is a measured arrival probability or a positive lower estimate on detector sensitivity.
+The last two rows use the stronger global distance estimate on p.~15. The numbers are upper limits. The detector sensitivity required to resolve the actual signal could be much higher.
 
 \subh{Even a collective decision has a cost}
 For pure states the optimal probability difference is $\sqrt{1-|\langle\Omega,\Psi_d\rangle|^2}$. Write $z=d^2\kappa^2\sigma^2<1$ here. The squared overlap is at least $1-z$. With $n$ independently initialized trials the overlap multiplies, so an equal-prior decision with success $\gamma>1/2$ requires
@@ -525,6 +529,65 @@ Trials at least & 19,987 & 140,848 & 500,196 & 1,580,866\\
 \end{tabular}
 \end{center}
 
-\boxx{\tagline{Interpretation}The lower bounds on trials permit an arbitrary joint measurement, even outside the downstream laboratory. A receiver using a single arithmetic effect may need many more trials. The calculation concerns fresh independent runs, not repeated access to the same excitation.}
+\boxx{\tagline{Interpretation}The lower bounds on trials permit an arbitrary joint measurement, even outside the downstream laboratory. A receiver using a single arithmetic effect may need many more trials. The calculation requires fresh independent runs.}
+
+\pg{19}{Where is the initialization time written?}{AN EXACT EDGE OF THE OUTGOING STATE}
+For an occupied speed $v$, let $b_v(d)$ be the infimum of the cuts $x$ such that the state at age $d$ agrees with the free vacuum on all $v$ observables to the right of $x$. The comparison uses the same half-line algebra in both trials. For $\kappa\ne0$ and $d>0$,
+\[
+                         \boxed{b_v(d)=a+vd.}
+\]
+Thus once the contact edge and speed are known, the boundary of the changed state determines its age. The displacement between two positive ages is independent of the unknown contact edge.
+
+\subh{Proof}
+The support estimate for $W_d$ gives the upper bound. If the state agreed with vacuum to the right of some $b<a+vd$, enlarge $b$ if necessary so $a\le b<a+vd$. The lemma on p.~11 would make $W_d$ commute with all $v$ observables there. The cocycle argument on p.~12 now puts the edge of $W_s$ no farther right than $b+vs-vd$ in these currents. Differentiating at zero gives $a\le b-vd$, a contradiction.
+
+\subh{A receiver confined to one speed}
+For a prescribed temporal separation $d$, choose a bounded interval in $(a,\infty)$ witnessing the difference. If the states agree on all Weyl operators there, they agree on the generated von Neumann algebra by the Weyl relations and normality. Hence some compactly smeared Weyl operator has a different expectation. Rotate its phase and use half of identity plus half its real part to obtain a bounded effect. Translate it once for each receiver distance. The operator shape does not depend on the distance.
+
+\boxx[alert]{\warn{A boundary is an ensemble observable}Locating it can require many copies and scanning different intervals. This proof gives no uniform lower bound for a particular narrow detector. In the multiple-speed model it also assumes access to the speed component. The original active currents alone need not resolve that component.}
+
+A local arrival with nonzero contrast therefore carries information about a difference of start times without an ancillary label. Reading the exact start in one event is a stronger requirement, excluded by the faithful background.
+
+\pg{20}{The same arithmetic data can be very quiet}{CONTACT SIZE IS A PHYSICAL INPUT}
+Shrink the placement by a vacuum-preserving spatial dilation to length $\ell$. Keep the numerical values of $\kappa$ and $d$ fixed in the original translation units. All arithmetic products, the restricted state and the norm and variance of the contact are unchanged. Use $\GL$ for the new image. We show that even the best global contrast goes to zero.
+
+Let $\mu$ again be the spectral measure of $P$ in $\GL\Omega$. The function $\int\sin(ps)\,\dd\mu(p)$ vanishes for $s>\ell$ by locality of the two translates. Integrate against $e^{-\epsilon s}$ on the positive half-line. As $\epsilon\downarrow0$, monotone convergence of $p/(p^2+\epsilon^2)$ gives
+\[
+             \int p^{-1}\,\dd\mu(p)\le\ell\sigma^2 .
+\]
+Set $F(s)=\int_0^s e^{\ii rH_0}\GL\Omega\,\dd r$. By $1-\cos x\le|x|$ and $H_0\ge c_-P$ on the nonvacuum sector,
+\[
+                \|F(s)\|\le \sqrt{2s\ell\sigma^2/c_-}.
+\]
+Insert the bounded perturbation formula once and reverse the integrals.
+\[
+ \Psi_d-\Omega=\ii\kappa\int_0^d U(s)\GL\Omega\,\dd s
+ =\ii\kappa F(d)-\kappa^2\int_0^d U(u)\GL F(d-u)\,\dd u .
+\]
+Consequently
+\[
+   \|\Psi_d-\Omega\|\le
+   |\kappa|\left(1+\tfrac23|\kappa|Md\right)\sqrt{2d\ell\sigma^2/c_-}.
+\]
+
+\noindent\includegraphics[width=\linewidth]{shrink.pdf}
+
+{\small\color{grey}Bounds for $|\kappa|=1$, $d=2$ and $c_-=0.9776$, using also p.~15. This changes physical localization relative to the fixed time and strength. Rescaling the whole experiment, including the clock, would be a different test.}
+
+\pg{21}{Which parts are intrinsic?}{A DECISION FOR THE ADELIC ATG PROGRAM}
+\subh{What the original matter exchange establishes}
+The same marked interaction can carry a conserved pair address and move between two orientations. It need not send a message from one independent triple to another. An invariant of the joint arrows gives a sharp exponent for the rarity of large arithmetic moves. Keeping their unconditional probability nonzero requires a growing resource, even if waiting time is unlimited.
+
+\subh{What follows after choosing a current line}
+Once the exchange is localized in the selected chiral net, the free vacuum and a fixed nonzero contact necessarily produce a moving record of initialization. Flight length adds no deterioration to the chosen contrast and no growth to the energy bound. The resulting exact front may be hard to see. Keeping the arithmetic state and changing the placement can suppress the contrast by an arbitrary factor.
+
+\boxx{\tagline{What remains external}The free translation can be obtained by comparing the modular actions of two supplied cuts. Neither those cuts nor the identification of their parameter with physical time is fixed by the original product pulse. The input is a free vacuum evolving under a perturbed Hamiltonian. Choosing the time at which this nonequilibrium state is available is still a boundary condition.}
+
+For any covariant preparation of an invariant state the output remains invariant, even after normalizing an individually covariant success branch. Two different ages would then give identical probabilities. An incoming record, a relational conditioning rule or a state that already breaks this invariance must be justified separately.
+
+\subh{The next operational question}
+Can independent emitted records jointly trigger the $21/20$ flip while preserving an unknown logical input and its reference? For one signal and a fixed bright input, a common decoder would ideally load the early trial and leave the late one alone. By contractivity, missed loads plus false loads cost at least $1-d|\kappa|\sigma$ in summed probability. In the example on p.~18 one of the two errors must exceed $0.499285$. A readable disturbance alone cannot supply a reliable trigger in this regime.
+
+{\small\color{grey}Research baseline \texttt{085fb55}. The guide identifies the calculation scripts and their dependencies. The field proof uses the vacuum half-line dilation and duality of the selected current net as in the \contact{10}. All claims about physical propagation are conditional on that model.}
 
 \end{document}
