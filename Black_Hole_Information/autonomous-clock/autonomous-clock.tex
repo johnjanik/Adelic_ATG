@@ -1,0 +1,213 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the arithmetic clock run autonomously?},
+pdfsubject={Relative modular time, arithmetic comparison and an autonomous simulator},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}AUTONOMOUS CLOCK\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can the arithmetic clock run autonomously?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{5ad7c22}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/5ad7c2221fe0cd623315f0e3fb99aca18bfe0b20/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\gap}[1]{\bhi{transfer-gap}{transfer study}, p.~#1}
+\newcommand{\pri}{\prev{atg/comparison/atg-comparison.pdf}{Foundations 8}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}[1]{\bhi{half-turn}{half-turn study}, p.~#1}
+\newcommand{\prep}{\prev{atg/preparation/atg-preparation.pdf}{Foundations 42}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\old}[1]{\bhi{control-trace}{control study}, p.~#1}
+\newcommand{\inc}{\prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22}}
+\newcommand{\sel}{\prev{atg/selection/atg-selection.pdf}{Foundations 23}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\mA}{\mathcal A}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mK}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\zv}{\mathbf 0}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\mt}{\widetilde T}
+\newcommand{\ml}{\widetilde L}
+\newcommand{\fr}{\mathfrak g}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ps}{P_\star}
+\newcommand{\sg}{\mathsf s}
+\newcommand{\ta}{T_{\mA}}
+\newcommand{\laa}{L_{\mA}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pointer}[1]{\bhi{pointer-algebra}{pointer study}, p.~#1}
+\newcommand{\pin}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\av}{\operatorname{Re}}
+\newcommand{\mE}{\mathsf E}
+\newcommand{\mC}{\mathsf C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\signs}[1]{\bhi{sign-correlation}{sign study}, p.~#1}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Dt}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SD}{\mathsf D}
+\newcommand{\mtx}{\mathsf M}
+\begin{document}
+\color{ink}
+
+\pg{01}{Can the arithmetic clock run autonomously?}{RELATIVE MODULAR TIME ON ARBITRARY INPUTS}
+The two prepared states determine an autonomous four-port clock by an explicit spectral construction. It acts on all inputs, including superpositions of different words and states entangled with a reference. The unresolved physical choice is whether this operation is the \emph{original} relative motion.
+
+\boxx{\tagline{Exact answer in the detector}Let $P,Q$ be the pulsed and reference densities and $x$ the pulse coherence. The relative motion $P^{\ii t}Q^{-\ii t}$ is realizable by a single continuous group with a fixed independent environment precisely when
+\[
+                         P\ \le\ (1+3x)Q .
+\]
+The preparation always supplies the opposite bound $P\ge(1-x)Q$. Even a local, perfectly reversible processor can violate the upper bound.}
+
+\noindent\includegraphics[width=\linewidth]{paths.pdf}
+
+The sharp lower bound recovers one uniform line per word. These lines give the autonomous generator and the signed half-turn. At $x=1/5$ the gap is exactly $\log 2$. A finite code using the original doubling arrow realizes this group. Its moving position measurements require coherent superpositions of arithmetic labels.
+
+\subh{What approximation costs}
+On a fixed nonzero time interval, approximating a fixed failing clock to diamond distance $\delta$ requires spectral width of order $\delta^{-1/2}$. A finite autonomous construction attains this order. In a model allowing arbitrary joint couplings the minimum number of fresh, unconditioned arithmetic window states is of order $\log(1/\delta)$. Neither estimate prices the synthesis of those couplings.
+
+{\small Pages 2--8 derive the order test and the cost of reverse comparison. Pages 9--12 construct the arithmetic encoding. Pages 13--19 address the time reference. Pages 20--22 assess fresh records and the remaining choice.}
+
+\pg{02}{What has to evolve?}{INPUTS, POINTER POSITIONS AND THE TWO STATES}
+Pulse six two-level records identically. Write $\alpha,\delta_0$ for the diagonal masses and $z$ for the off-diagonal entry. Condition on three upper levels. The twenty words $A\subset\{0,\ldots,5\}$ have three elements each. With $A_i$ denoting bit $i$, set
+\[
+  x=|z|^2/(\alpha\delta_0)\in(0,1),\quad
+  F_{AB}=x^{|A\setminus B|},\quad C_A=\{0\}\cup\{j:A_j\ne A_0\}.
+\]
+Each $C_A$ consists of ready port 0 and three partners. Exactly $A$ and its complement share a list. The data and pointer corner $\HH$ has dimension $n=80$ with basis $\ket{A,a}$, $a\in C_A$. A separate pointer with one upper site gives $M=(1-x)I_6+xJ_6$ before normalization, with $J_k$ the all-ones matrix. Compare this with a tracial pointer.
+
+\subh{Allow the stored phases}
+On spare pairs with exchange $X$ take $b=((I+xX)/2)^{\otimes r}$ on $\mK$. In the exchange eigenbasis the position sign $Z$ flips the eigenbit. Use binary addresses
+\[
+     f_4(A)=(A_j+A_0)_{j=1}^4,\qquad f_5(A)=(A_j)_{j=1}^5 .
+\]
+The write $W$ applies $Z^{f_r(A)}$ on the spare pairs, without changing the word or port. For a processor containing all data and pointer matrices let $\rr$ be the available auxiliary algebra and $E_{\rr}$ its trace projection. After restriction the densities have operator entries
+\[
+ \begin{aligned}
+ D_{AB}&= F_{AB} E_{\rr}\big(Z^{f_r(A)} b Z^{f_r(B)}\big),\\
+ nP_{Aa,Bc}&=M_{ac}D_{AB}, & nQ_{Aa,Bc}&=\delta_{ac}D_{AB}.
+ \end{aligned}
+\]
+These are the states in the \signs{3}. We use ordinary trace and extend operators on $\HH$ by the auxiliary identity.
+
+\boxx{\tagline{Scope}The exact order test works for any positive definite $D$ with $\Tr D=20$ in this formula. This includes the unextended detector $D=F$. Both densities are faithful by compression of positive products. Restricting their description applies no noise to the live records.}
+
+\pg{03}{Extract a clock from the lower bound}{A CONSTRUCTION FROM THE STATES ALONE}
+For brevity put $c=1-x$, $a=1+3x$. Let $V$ map each word to its uniform pointer vector and $\Pi=VV^*$,
+\[
+                V\ket A=\tfrac12\sum_{j\in C_A}\ket{A,j}.
+\]
+The pulse and reference differ by an operator of known range,
+\[
+            P-cQ=\frac{4x}{n}V D V^* .
+\]
+Since $D>0$, the right side has rank one quarter of the system dimension. It has a kernel and $Q>0$. Consequently the following construction needs neither the word basis nor a choice of accessible spare pair,
+\[
+ \boxed{\quad c=\max\{s:P\ge sQ\},\qquad
+  \Pi=\supp(P-cQ),\qquad G=cI+4(1-c)\Pi .\quad}
+\]
+Here the support is the ordinary orthogonal projection onto the range. In general conjugating by $Q^{-1/2}$ first would change that range.
+
+\subh{A single modular group}
+The matrix $G$ has mean eigenvalue one. With $d=\dim(\HH\otimes\mK)$, the density $G/d$ relative to the uniform density $I/d$ gives the group
+\[
+   G^{\ii t}=c^{\ii t}\big[I+(e^{\ii\Omega t}-1)\Pi\big],\qquad
+   \Omega=\log(a/c).
+\]
+At $t_*=\pi/\Omega$ its ready response, up to a common phase, is
+\[
+ \ket{A,0}\longmapsto\tfrac12\Big(\ket{A,0}
+                  -\sum_{j\in C_A\setminus\{0\}}\ket{A,j}\Big).
+\]
+It acts identically on the spare pairs and commutes with $W$, so undoing the write works also on entangled inputs.
+
+\boxx[alert]{\warn{The distinction}This group is a function of the prepared pair. It is available even when the original $U(t)=P^{\ii t}Q^{-\ii t}$ fails to compose. Selecting a function of the states as the physical law requires a separate argument unless it agrees with $U$.}
+
+\pg{04}{The missing upper comparison}{AN EXACT TEST WITH ONE OPERATOR INEQUALITY}
+For the densities on p.~2 the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $P\le aQ$.
+\item $D_{AB}=0$ for every two different lists $C_A,C_B$.
+\item $U(t)=G^{\ii t}$ for all $t$.
+\item $[P,Q]=0$.
+\item A single strongly continuous unitary group with a fixed independent environment implements $\Ad U(t)$ on every input for all $t$.
+\end{enumerate}
+We use $\Ad U(\rho)=U\rho U^*$ throughout. The channel condition also covers a fixed unitary encoding followed by its inverse, with any fixed change of coordinates absorbed in the group. It does not allow a time-dependent decoder.
+
+\subh{Proof of the order criterion}
+Set $m_{AB}=4-|C_A\cap C_B|$. Direct compression gives
+\[
+  \big[V^*(P-aQ)V\big]_{AB}=\frac{x}{n}m_{AB}D_{AB}.
+\]
+The diagonal is zero. A negative semidefinite matrix of trace zero vanishes, so 1 forces 2. Under 2 the two matrices factor on each list as
+\[
+    nP=D_{\rm list}\otimes(cI_4+xJ_4),\qquad
+    nQ=D_{\rm list}\otimes I_4
+\]
+after reordering. This gives 1, 3 and 4 and explicitly implements 5.
+
+For the converse from commutation let $I$ be the words admitting port $j\ne0$. Taking the $(j,0)$ port block yields
+\[
+        \frac{n^2}{x}[P,Q]_{j,0}=D_{I,\bar I}D_{\bar I,:}.
+\]
+The columns in $\bar I$ force $D_{I,\bar I}=0$ by invertibility. Varying the port gives 2.
+
+Finally a fixed autonomous environment forces ordinary composition of the channels by the overlap argument on pp.~13--14. A possible scalar phase in $U(t+s)=\zeta U(t)U(s)$ is one since $\det U(t)=e^{\ii t\Tr(\log P-\log Q)}$ and time is continuous. The identity $U(t+s)=U(t)Q^{\ii t}U(s)Q^{-\ii t}$ then gives $[P,Q]=0$ by differentiation. This proves the remaining implications.
+
+\end{document}
