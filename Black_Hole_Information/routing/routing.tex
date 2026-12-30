@@ -207,4 +207,84 @@ This follows by summing the two projections with their signs. It holds for eithe
 
 \boxx{\tagline{What is measured}An exact route has $B=X_R$ and $v=1$. Smaller $|v|$ measures a fraction of the original $X$ slope. A nonzero signal from a changing supply alone does not count. For this reason we first vary the signal at fixed supply, then verify the full experiment with identically pulsed spares.}
 
+\pg{05}{A sharp price for the two-label operation}{A FRESH BASELINE AS AN ENERGY TEST}
+For a unitary $L$ on $S,R$ write $d_L=\trn(Z_S L Z_S L^*)$ and measure its cost on the undisturbed pair $\rho_0=\gamma\otimes I/2$. Then
+\[
+ W(L)=\Tr K_S(L\rho_0L^*-\rho_0)=\frac{k}{6}(1-d_L).
+\]
+This is an independently defined calibration of the gate. Its input during a field experiment can differ from the baseline.
+
+\boxx{\tagline{Theorem}For the coefficient in (3), every two-label unitary satisfies
+\[
+       W(L)\ \ge\ \frac{k}{6}\left(1-\sqrt{1-v(L)^2}\right).             \tag{4}
+\]
+Every $-1\le v\le1$ is attainable with equality. Exact routing costs $k/6\simeq0.115525$ on this test.}
+
+\subh{Proof of the lower bound}
+Use the Hilbert space of matrices with norm squared $\trn(A^*A)$. Let $\Pi_D^\pm(A)=(A\pm DAD)/2$ for a self-adjoint involution $D$. These are orthogonal projections. Put $H=LZ_SL^*$. Since $X_R$ commutes with $Z_S$ and $Z_S$ anticommutes with $X_S$,
+\[
+  v^2\le\|\Pi_{Z_S}^+(B)\|^2,\qquad
+  d_L^2\le\|\Pi_{X_S}^-(H)\|^2 .
+\]
+The first norm squared is $(1+\trn(B Z_S B Z_S))/2$, which equals $\|\Pi_{X_S}^+(H)\|^2$ by conjugation. Thus $v^2+d_L^2\le1$.
+
+\subh{A family attaining the bound}
+Let $D=\diag(1,1,1,-1)$ in binary order and use
+\[
+ L_\theta=D e^{\ii\theta X_SY_R/2},\qquad
+ L_\theta^*X_S L_\theta=\cos\theta\, X_S Z_R+\sin\theta\, X_R .           \tag{5}
+\]
+Indeed $DX_SD=X_SZ_R$, and conjugation rotates two anticommuting Pauli products. Here $d_L=\cos\theta$. Take $|\theta|\le\pi/2$. At $\pi/2$ the measured control transfers exactly, though the entire label need not be swapped.
+
+\pg{06}{How much of the energy comes back?}{THE ACTUAL TWO-PASS CIRCUIT}
+Use two independent probe states $\eta_j$ with field turns $\mathcal V_j$. At a fixed address write $c_j=\Tr(\eta_j\mathcal V_j)$ and take it real. Discarding one probe dephases its control by
+\[
+   \mathcal D_X(A)=\tfrac{1+c_j}{2}A+\tfrac{1-c_j}{2}XAX .
+\]
+The sign disappears from this reduced label channel. In particular the first probe multiplies the baseline polarization along $Z_S$ by $c_1$.
+
+\subh{Follow one active pair at zero pulse}
+Use (5) between the two contacts, then reverse the routing and encoding. Define $E_* = k/6$, $v=\sin\theta$. The entries are changes from the initial expectation of $K_S$ and include all previous steps.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Stage & Cumulative change divided by $E_*$\\
+\midrule
+Encoding & $0$\\
+First contact & $1-c_1$\\
+Forward route & $1-c_1\cos\theta$\\
+Second contact & $1-c_1c_2\cos\theta$\\
+Return and decoding & $1-c_1[c_2+(1-c_2)v^2]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The return formula follows from applying the second dephasing to $Z_S$ in the frame of $B$ in (5). One term of $B$ commutes with $Z_S$ and the other anticommutes. The cross terms are orthogonal to $Z_S$. Finally $C$ commutes with $K_S$.
+
+\boxx{\tagline{Exact route}At $v=1$ the forward step borrows $c_1 E_*$, and the return step gives back exactly $c_1 E_*$. The net increase is $(1-c_1)E_*$, the first contact alone. The same ledger holds for a literal swap. A peak cost is not an irreversible work charge.}
+
+For real plane turns on the earlier probes, $0<c_j\le1$. The conditional peak for a full transfer is then $E_*$. Over the entire preparation the corresponding mean at that stage is $\actv m E_*$ for exact references, counting idle branches as zero.
+
+\pg{07}{What the two original fields see}{COHERENT CONTROL AND THE PRODUCT TEST}
+Use the \bhi{local-response}{local response study}, pp.~15--16. A thermal pair of occupation $N_f$ is displaced by one real unit along the symmetric direction. The two possible rotation laws on a $3/2$ pair are
+\[
+ \phi_1=g\lambda_{3/2}\sin(rd),\qquad
+ \phi_5=16(g\lambda_{3/2})^5\sin^3(rd),\qquad 0<g\le1 .
+\]
+For either turn $\mathcal V$, the test $A=\sin((b_-+b_-^*)/2)$ on the direction of the positive turn has idle mean zero and active mean $f=e^{-(1+2N_f)/8}\sin(\sin\phi)$. With $l=1-\cos\phi$ and $J=1+2N_f(1+N_f)l$,
+\[
+             c=J^{-1}\exp[-(1+2N_f)l/J] .
+\]
+To see this, average the coherent overlap $\exp(z^*(R_\phi-I)z)$ over a complex Gaussian displacement $z$ of covariance $N_f I$ and unit real mean vector. The determinant is $J$. The imaginary part vanishes by the real mode symmetry.
+
+\subh{The first control may still interfere}
+All positive constructions for the tracial reference below have an effective second control of the form
+\[
+             B=a X_S Z_R+bY_S Z_R+v X_R+e Z_S X_R .                  \tag{6}
+\]
+The matrix elements $\Tr(\eta\,\mathcal V^* A)$ and $\Tr(\eta\, A\mathcal V)$ are real and equal since these matrices are real in the number basis and the elements are conjugate. In the joint field product, the cross terms between the first two control outcomes are therefore proportional to $\Tr(\Gamma\Pi_{X_S}^-(B))$. This vanishes by (6) and the formula for $\Gamma$. Only the two negative controls contribute to the diagonal terms. Direct multiplication gives
+\[
+       \ip{A_1 A_2}=\tfrac14 f(r)^2(1+v x) .                           \tag{7}
+\]
+The formula holds for each common sign. Thus at constant $v$ the unconditional signed slope is $m\,v\,\delta\lambda_2\int\sin(kr) f(r)^2\,\nu(\dd r)$, including the probability of both labels. The integral is strictly negative since $\nu'(-r)=e^r\nu'(r)$ for $0<r<d$.
+
 \end{document}
