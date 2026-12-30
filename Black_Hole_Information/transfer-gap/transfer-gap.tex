@@ -304,4 +304,106 @@ Each exchange must drop $i$ and keep $j$. The original row sums on the slice agr
 With exact pair tests and fixed $r$, errors $o(x)$ in both centers force $c\to1$ in the weak pulse limit.}
 
 
+\pg{09}{Why forgetting the time is consequential}{NEITHER PAIR TEST ALONE CLOSES THE ARGUMENT}
+Take six records, $q=1/4$ and silent Gram entries $C_{uw}=t^{d(u,w)}$, $t=1/2$. This preserves all original pivot expectations and lowers the peak as on p.~3. Write $g_d=(1-q)/(1-qt^d)$ for the average over waiting times.
+
+\subh{All fixed waiting counts can pass}
+For ideal hits the state for each count $k$ is the unperturbed product with $x$ replaced by $xt^k$. Averaging this shared random parameter correlates pair and spectators. A simultaneous pair flip and one spectator exchange give
+\[
+   g_2-g_1^2=\frac{q(1-q)(1-t)^2}{(1-qt^2)(1-qt)^2}>0 .
+\]
+A product would have given zero. Remembering the count or testing every count separately misses this failure.
+
+\subh{The average alone can pass}
+Instead use the hit Gram entries $H_d=t^d/g_d$ restricted to each support. They are nonzero. The full matrix is $(K_t-qK_{t^2})/(1-q)$ for $K_s=[s^{d(u,w)}]$. From the four eigenvalues $(1-s)^k f_{3-k}(s)$ for $k=0,\ldots,3$, its smallest eigenvalue is $5/192$. Thus these hits are realizable by neutral conditional vectors in the finite instrument model. The eventual multiplier is $t^d$ and gives a product. Immediately,
+\[
+                 H_2-H_1^2=-qt^2(1-t)^2/(1-q)^2<0 .
+\]
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$x=0.2$ & Immediate error & Averaged error & Silent peak\\
+\midrule
+Ideal hit & 0 & 0.003719 & 0.09955\\
+Compensating hit & 0.001537 & 0 & 0.09955\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Errors are trace norms of the difference from the product of the two marginals. If zero hit coherences are allowed, take $H^j=I$. Both tests then pass for arbitrary silent Gram matrices since every hit deletes all off-diagonal entries. This explains the nonvanishing hypothesis of p.~4.
+
+
+\pg{10}{Precision needed at weak coherence}{A STABILITY BOUND FOR SYMMETRIC SILENCE AND IDEAL HITS}
+Assume permutation symmetry on the full balanced set so $C_{uw}=c_{d(u,w)}$ is real, $c_0=1$. Use ideal hits and let $\epsilon$ be the averaged first-pair error on p.~9. Write $g_d=(1-q)/(1-qc_d)$. Take a rectangle as on p.~5 with spectators one exchange apart. Positivity on its alternating vector gives
+\[
+                c_2\ge2c_1-1,\qquad g_2\ge g_1/(2-g_1).
+\]
+Test with the pair flip tensored with spectator adjacency divided by its degree $(r-1)^2$. This observable has norm one. Its expectation in the accepted state is $x^2g_2$ by a row count. In the product of the marginals it is $x^2g_1^2$. Thus
+\[
+  \epsilon\ge x^2(g_2-g_1^2)
+        \ge x^2g_1(1-g_1)^2/(2-g_1).
+\]
+Since $g_1\ge(1-q)/(1+q)$ and $1-c_1=(1-q)(1-g_1)/(qg_1)$,
+\[
+  1-c_1\le \frac{1+q}{q}\sqrt{\frac{1+3q}{1-q}}\,
+                           \frac{\sqrt\epsilon}{x}.
+\]
+
+\subh{Control all distances and the peak}
+Choose $d$ disjoint exchanges joining two words at distance $d$. On their binary cube the restricted Gram matrix depends only on the bit difference. The binary characters diagonalize it with nonnegative eigenvalues. Dividing those eigenvalues by $2^d$ gives a probability distribution on characters. A minus sign on the full difference requires a minus sign on some edge. The union bound gives $1-c_d\le d(1-c_1)$. Testing $\sigma$ on $e$ yields
+\[
+ 0\le\lambda_0-\lambda_{\max}(\sigma)\le x f'_r(x)(1-c_1)/n .
+\]
+
+\boxx{\tagline{Threshold}For fixed $q,r$, $\epsilon=o(x^2)$ suffices for $C\to\one\one^T$ and peak loss $o(x)$. The ideal example on p.~9 has error of order $x^2$ at fixed $t<1$ and a loss of order $x$. Its first nonzero error is quadratic in $1-t$ near one.}
+
+
+\pg{11}{One pulse transfers the partner label}{THE SIX-RECORD ARITHMETIC INTERACTION}
+Fix a known pointer start $e_0$ on eight equal-count positions. Use the five original signed shifts of the \sil{5},
+\[
+  L_j e_b=(-1)^{m_j\cdot b}e_{b\oplus j},\qquad
+                       (m_1,\ldots,m_5)=(1,3,6,7,4).
+\]
+All labels and masks use three binary digits. The shifts square to $-I$ and anticommute in pairs. Let $D_j=D_{hj}$ and set
+\[
+ K=\sum_{j=1}^5D_j\otimes L_j,\quad K^2=-3I,\qquad
+ U=aI+bK,\qquad a^2+3b^2=1 .
+\]
+Here $a,b$ are real amplitudes. Orthogonality follows from skewness. Put $q=a^2$. The return amplitude is $aI$, each hit amplitude $bD_j$. Thus silence preserves every state and both pair tests pass. A different known start only changes the port names and known signs.
+
+\subh{What the pointer tells an observer}
+A uniform position word $A$ has three valid partners among five. The public output $Y$ is silence with probability $q$ and otherwise a uniform choice among these three. Marginally each partner has probability $(1-q)/5$. Hence
+\[
+ I(A;Y)=(1-q)\log_2(5/3)\quad\text{bits per attempt}.
+\]
+This is classical information about the input word. At $q=1/4$ it is $0.5527242$ bits. The four allowed outcomes for a fixed word are then equiprobable, maximizing conditional outcome entropy at two bits. Public word information itself is largest at $q=0$.
+
+\boxx[alert]{\warn{Arithmetic freedom}The same controls admit the rational choice $(a,b)=(1/7,4/7)$ of the \sil{8}, with $q=1/49$. The reference energy and the existence of the conditional expectations do not select the rotation. This model uses a shared pointer. A minimum spatial ATG cost has not been established.}
+
+
+\pg{12}{A second use tests octonion multiplication}{THE SAME AMPLITUDE IN TWO EXPERIMENTS}
+The five shifts determine a two-dimensional space of anticommuting completions. Together with $I$ this gives an eight-dimensional space of left multipliers. Evaluation at the start $e_0$ is an isometry onto the pointer. Transporting the action gives the normed octonion product with unit $e_0$ (\tri{3}). In particular $L_j$ is left multiplication by $e_j$.
+
+On a fixed word with valid partner set $S$ let
+\[
+  u=\tfrac1{\sqrt3}\sum_{j\in S} e_j,\qquad
+  p=a+\sqrt3 b\,u=\cos\theta+u\sin\theta .
+\]
+Then $u^2=-1$ and the pointer pulse is $L_p$. It sends $1$ to $p$, so a nontrivial transfer cannot itself be a unital automorphism.
+
+\subh{Reflect about the marked start}
+Use the real sign operation $J_0=2\proj{e_0}-I$. This is octonion conjugation. Reversing the order under conjugation gives $J_0 L_p J_0=R_{\bar p}$, right multiplication by $\bar p$. Consequently two coherent applications of the original interaction give
+\[
+           C_p=(L_p J_0)^2,\qquad C_p(v)=p(v\bar p) .
+\]
+Alternativity permits the other bracketing too. The operation is orthogonal, fixes $1,u$, and on their orthogonal complement $Y_u$ acts by
+\[
+          C_p(v)=\cos(2\theta)v+\sin(2\theta)\,uv .
+\]
+This follows from $vu=-uv$ there. Each word retains its own set $S$. The circuit uses the same controlled pulse for every word.
+
+\boxx{\tagline{Two readouts}Reading after one use gives the partner statistics on p.~11. Leaving the paths coherent and applying the reflections and second pulse fixes the marked start on every word. Reading a partner in the middle destroys the interference required for this second test. A test of multiplication requires other pointer inputs as well.}
+
+
 \end{document}
