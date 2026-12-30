@@ -1,0 +1,212 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={What a silent arithmetic detector preserves},
+pdfsubject={Modular inclusions, partner information and the octonion frequency correction},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}PARTNER TRANSFER\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Modular inclusions and partner transfer\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{d1cd941}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/d1cd94149dc0167a9d9e7a5bd2e53cc80be30812/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\bp}{\mathsf b}
+\newcommand{\ap}{\mathsf a}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\bal}[1]{\bhi{balance}{balancing study}, p.~#1}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\amp}{c_{\rm amp}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gates}{\mathcal G}
+\newcommand{\prior}[1]{\bhi{rejection}{transfer study}, p.~#1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tst}{t_*}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Eij}{\mathcal E}
+\newcommand{\Om}{\Omega}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\onep}{\mathbf 1}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\pair}[1]{\bhi{pairing}{pairing study}, p.~#1}
+\newcommand{\sil}[1]{\bhi{silence}{detector study}, p.~#1}
+\newcommand{\HHq}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Tri}{\operatorname{tri}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\alg}{\operatorname{alg}}
+\newcommand{\spn}{\mathfrak{so}}
+\newcommand{\Lh}{\mathcal L_h}
+\newcommand{\Nh}{\mathcal N_h}
+\newcommand{\BS}{\href{https://arxiv.org/abs/math/0203010}{Barton and Sudbery}}
+\newcommand{\Baez}{\href{https://arxiv.org/abs/math/0105155}{Baez}}
+\newcommand{\tri}[1]{\bhi{triality}{triality study}, p.~#1}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\color{ink}
+
+
+
+
+\pg{01}{What a silent arithmetic detector preserves}{TWO QUESTIONS ABOUT ONE INTERACTION}
+Can the modular inclusions protect the largest eigenvalue when no partner is reported? Can the interaction that reports a partner also account for the departure from an octonion symmetry?
+
+\boxx{\tagline{A sufficient set of inclusions}For identical independent attempts, test locality of each first accepted pair both immediately and after forgetting how long detection took. With nonzero hit coherences this leaves only one possible source of silent disturbance, a record of a single site. Compatibility with two original pivot centers rules that out. The entire silent map is then scalar.}
+
+This argument allows the apparatus to read orientations. It uses no spectral extremum principle. The arithmetic inclusions on the original positions alone admit a local counterexample even when every pivot and every replica is available. The extra tests concern which inclusions survive a particular measurement and the loss of its waiting record.
+
+\subh{The same detector changes an octonion test}
+On six balanced records an explicit arithmetic interaction has perfect silence. It can still transfer partner information. After one attempt, forgetting the outcome changes the three rotations of the modular clock. At the equal-amplitude setting, it cancels the entire quadratic frequency defect. In the original modular time the distance to an octonion derivation changes from
+\[
+             6x^2+O(x^3)\quad\text{to}\quad
+                  \frac{71}{12}x^3+O(x^4).
+\]
+Here $x$ measures input coherence. A unique return probability cancels the defect exactly while preserving all three directions. The public information alone cannot select it.
+
+\boxx[alert]{\warn{Which state?}Silence, a first hit, the experiment with flags, and the state left after discarding one outcome have different clocks. Only the last has the new frequency correction. The input already has its own defect before any search.}
+
+\subh{Reading guide}
+Pages 2--10 establish the inclusion result, its counterexamples and a stability bound. Pages 11--19 follow the outcome amplitudes through the information and frequency calculations. The final page separates the finite results from a proposed physical interpretation.
+
+\pg{02}{The pulse, the words and the spectral edge}{WHAT THE PREVIOUS ARITHMETIC CONSTRUCTION FIXES}
+Start with $J_2=w_2\otimes w_2\otimes w_{1/4}$, $P=J_2^*J_2(I-J_2J_2^*)$, $V=J_2P$ and $Q=VV^*$. Identify the matched positions of the ordinary triple and work in $P+Q=I$. Opposite dilation arrows supply
+\[
+ X_{ij}=V_iV_j^*+V_i^*V_j,\qquad
+ D_{ij}=X_{ij}^2=Q_iP_j+P_iQ_j.
+\]
+The signed return paths give $Q_i-Q_j$. These operations are neutral for the reference clock (\sil{3}).
+
+For $2r$ identical pulsed records condition on $r$ upper levels. Write $A$ for their positions, $n=\binom{2r}r$ and $d(A,B)=|A\setminus B|$. If one level matrix has diagonal $a,d$ and off-diagonal $z$, set $x=|z|^2/(ad)$. An exchange replaces $ad$ by $|z|^2$. Thus for $0<x<1$ the two preparations are
+\[
+  \rho_{AB}=x^{d(A,B)}/n,\qquad \widetilde\rho=Z_h\rho Z_h,\qquad
+  Z_i=2Q_i-I=\frac1r\sum_{j\ne i}(Q_i-Q_j).
+\]
+The pivot $h$ is marked. The reference is tracial on these words. The bare weak pulse of strength $s$ gives $x\sim2.9410\,10^{-8}s^2$ numerically (\gen{6}). Larger $x$ below also tests the mathematical family.
+
+\subh{The two top levels}
+Put $f_m(x)=\sum_{b=0}^m\binom mb^2 x^b$. On four and six records the two largest distinct eigenvalues are
+\[
+        \lambda_0=f_r(x)/n,\qquad
+        \lambda_1=(1-x)f_{r-1}(x)/n .
+\]
+The constant unit vector $e$ is the unique top ray by strict entrywise positivity and constant row sums. Each $Z_i e$ has eigenvalue $\lambda_1$. The full diagonalization is in the \tri{11}. The density is faithful since it is the normalized compression of a tensor power of a strictly positive two-level matrix.
+
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Records & Words & Possible partners & Valid per word\\
+\midrule
+Four & 6 & 3 & 2\\
+Six & 20 & 5 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pg{03}{What silence can hide}{A PEAK TEST AND A COUNTEREXAMPLE}
+A word-preserving operation with return probability $q$ independent of the word dilates as $\ket A\mapsto\sqrt q\,\ket A\otimes u_A$ on its silent branch. Use conjugates in the Gram convention so that on normalization the output is
+\[
+          \sigma=C\circ\rho,\qquad C\succeq0,\quad C_{AA}=1 .
+\]
+The circle denotes entrywise multiplication. All hidden systems on this branch enter $C$. For $C_{AB}=\langle v_A,v_B\rangle$ the isometry $T\ket A=\ket A\otimes v_A$ gives $\sigma=T^*(\rho\otimes I)T$. Consequently
+\[
+  \sigma\le\lambda_1 I+(\lambda_0-\lambda_1)C/n,\qquad
+  \lambda_{\max}(\sigma)=\lambda_0\ \Longleftrightarrow\ \rank C=1.
+\]
+Indeed $\Tr C=n$ and rank one gives a diagonal unitary. The same condition is equivalent to sufficiency for $\rho,\widetilde\rho$ (\sil{21}, \tri{24}). A phase can remain even on a single ray. Scalar silence requires $C_{AB}=1$ everywhere.
+
+\subh{Every original pivot can survive a loss}
+Take a local random sign independently on each position with mean $\sqrt t$, $0<t<1$. The $2d(A,B)$ differing signs give
+\[
+              C_{AB}=t^{d(A,B)},\qquad \sigma=\rho(tx).
+\]
+The peak falls strictly. The preparation still lies in every original pivot algebra $\Nm_j=\alg(W_j,Z_j)$ with $W_j=\sum_{\ell\ne j}X_{j\ell}$. Averaging over permutations fixing $j$ is the same state-preserving expectation as before (\tri{13}). The channel commutes with each average and this persists under replication.
+
+\boxx[alert]{\warn{Scope}An inclusion invariant for the old and new modular groups does not equate those two groups. One random sign at each site suffices to change their rates without changing any position probability.}
+
+
+For example, the probabilities $3/4,1/4$ can be made from two fair bits at a site and give $t=1/4$. Apply this control only on the return port of a detector. The hit effects and the outside distribution of waiting times are exactly the unperturbed ones.
+
+\pg{04}{Two observations of the first partner}{WHICH INCLUSIONS WOULD SUFFICE?}
+Fix $r\ge2$, a pivot $h$, and the same word-preserving instrument on each attempt. Use fresh environments, constant $0<q<1$, no feedback, and effects
+\[
+          E_0=qI,\qquad E_j=\frac{1-q}{r}D_{hj},\qquad j\ne h.
+\]
+They sum to $I$ since exactly $r$ partners are valid. On the support of $D_{hj}$ write the word as $(a,B)$ with $a$ the orientation of the opposite pair and $B$ a balanced spectator word. The normalized input there is
+\[
+ R_j=\frac12\begin{pmatrix}1&x\\x&1\end{pmatrix}\otimes\rho_{r-1}(x).
+\]
+Here $\rho_{r-1}$ denotes the same word density with two fewer records. All its entries are nonzero. Let $H^j$ be the unit-diagonal Gram multiplier of the immediate hit. Assume every entry is nonzero. For ideal hits they are all one.
+
+\subh{Test the same pair with two records of the time}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Condition on hitting partner $j$ on the first attempt.
+\item Condition on $j$ being the first partner found, discarding the number of preceding silent returns.
+\end{enumerate}
+In each experiment require a state-preserving conditional expectation onto the accepted pair $M_2(\C)\otimes I$, for every $j$. This condition is exactly factorization of the conditional state across pair and spectators. Bimodularity sends $I\otimes B$ to a scalar, forcing a product. Conversely evaluate the spectator algebra in its marginal. Faithfulness follows by Schur multiplication of a strictly positive density by a correlation matrix.
+
+\boxx{\tagline{Claim}These two tests confine any silent record to a single position. If silence also preserves the modular inclusions for two distinct original pivots, the silent operation is $R\mapsto qR$. The proof on pp.~5--8 uses only one central projection of each original algebra.}
+
+
+\end{document}
