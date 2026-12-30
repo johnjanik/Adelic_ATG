@@ -1,0 +1,264 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic locality select three neutral pairs?},
+pdfsubject={Local algebras, conditional expectations and a covariant pairing instrument},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}PAIR SELECTION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Excitation counts before the logarithm\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{51d88b9}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/51d88b9f8f46abc280f4253ff9708cccbbe291ec/#1}{\textsf{\small #2}}}
+
+\newcommand{\Fnd}[2]{\prev{atg/#1/atg-#1.pdf}{Foundations #2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\rout}[1]{\bhi{routing}{routing study}, p.~#1}
+\newcommand{\inh}[1]{\bhi{inherited}{inclusion study}, p.~#1}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\tim}[1]{\bhi{timing}{timing study}, p.~#1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\bp}{\mathsf b}
+\newcommand{\ap}{\mathsf a}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\bal}[1]{\bhi{balance}{balancing study}, p.~#1}
+\newcommand{\ov}[1]{\bhi{overlap}{overlap study}, p.~#1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{Ad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\amp}{c_{\rm amp}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\gates}{\mathcal G}
+\newcommand{\prior}[1]{\bhi{rejection}{transfer study}, p.~#1}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tst}{t_*}
+\newcommand{\direc}[1]{\bhi{direction}{direction study}, p.~#1}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Eij}{\mathcal E}
+\newcommand{\Om}{\Omega}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\onep}{\mathbf 1}
+\newcommand{\ran}{\operatorname{ran}}
+\begin{document}
+\color{ink}
+
+
+
+
+\pg{01}{Can arithmetic locality select three neutral pairs?}{ANSWER AND NEW CONSTRUCTION}
+\boxx{\tagline{Answer}On two replicas of three specified tensor sites, strict locality and neutrality force the desired sector if the filter passes both endpoints. Six identical records with only a common clock carry less information. The pulse does not choose a permanent partner for each record.}
+
+\subh{A condition that forces disjointness}
+Suppose the active two-record regions each admit a conditional expectation preserving the pulsed state. Overlapping exchanges then contradict one another before any logarithm is taken. Of the 32,768 exchange graphs on six records, exactly six pass this test and connect a prescribed word of weight three to its complement. They are precisely its perfect matchings. The reference state by itself permits every graph.
+
+\subh{A way to use every matching}
+The fifteen possible matchings define one permutation-covariant measurement. It always produces a valid matching on the twenty words with three excitations. Retain its outcome when forming the modular state. Every branch then gives the same probability of reversing all six bits,
+\[
+                    p(u)=\sin^6(\beta u).
+\]
+The procedure needs no preferred ordering or pairing. An implementation can monitor which two records have different levels, without revealing which one is upper.
+
+\subh{Where the argument stops}
+The measurement changes the statistical experiment. Even with the matching recorded it loses information in the original pulsed state. Forgetting the matching before the logarithm creates a direct transition between endpoints. Recording failed attempts at finding a pair also changes the clock, while giving exactly the same distribution of matches.
+
+\boxx[alert]{\warn{Conclusion}There is a canonical construction given a measurement task. The original arithmetic geometry does not make that task compulsory. What needs justification is the choice of local regions or an interaction that produces the coherent measurement and uses its outcome.}
+
+\pg{02}{The six-record experiment}{ORIGINAL DATA AND THE ORDER OF OPERATIONS}
+Use the first ratio-two edge of the \gen{2}. A record is one arithmetic triple. The marked joint shift $J_2$ doubles the first two arms and divides the third by four within the window. Write
+\[
+  P=J_2^*J_2(I-J_2J_2^*),\qquad V=J_2P,\qquad Q=VV^* .
+\]
+Identify $P,Q$ with lower and upper levels $0,1$. The reference modular frequency of $V$ is $\log2$. On the two levels, after suppressing the unreported addresses, the original pulse has unnormalized matrix
+\[
+   R_s=\begin{pmatrix}a&z\\\bar z&d\end{pmatrix},
+   \qquad x=\frac{|z|^2}{ad},\qquad \beta=\atanh x .
+\]
+Faithfulness gives $x<1$. We take $x>0$, proved for sufficiently small nonzero pulse strength $s$ in the \gen{6}. The reference has $d=2a$ and $x=0$.
+
+\subh{Common reference time}
+Use six independent identical copies. The fixed algebra of the reference rotations is $\{N\}'$, with $N=\sum_i Q_i$. A word $A$ specifies its upper sites. Put $\Om=\{A:|A|=3\}$, $d(A,B)=|A\setminus B|$ on $\Om$. The conditional density on these twenty words is
+\[
+       \rho=\frac{M}{20},\qquad M_{AB}=x^{d(A,B)} .
+\]
+Indeed every upward change is paired with a downward change. The common mass of each word is $(ad)^3$ before conditioning. The reference here is $I/20$.
+
+\boxx{\tagline{Three different operations}One can restrict the state to a smaller algebra, measure an outcome and keep the result, or demand that the original dynamics preserve a sector. These yield different questions. For a faithful finite density $h$, the modular action is $\sigma^h_u(Y)=h^{\ii u}Yh^{-\ii u}$. We use $e^{-\ii u\log h}$ for amplitudes. The state defining this motion is stationary. A transition experiment starts from a specified word.}
+
+\pg{03}{When the tensor sites are already specified}{A DIRECT ATG TEST ON AN ACCEPTANCE FILTER}
+Take two replicas of a named three-site tensor. Group the two records at each site together. Let $A$ and $A^c$ be opposite orientations at every site, so both have one excitation per site. Consider a binary acceptance function $g$ on the 64 words. Assume
+\[
+    g(A)=g(A^c)=1,\qquad g(w)=0\quad\text{unless }|w|=3.
+\]
+Impose strict ATG locality on this filter itself. For two input words $v,w$, swap the two-record coordinate of one site between them to obtain $v',w'$. The two-copy test of \Fnd{inclusions}{22}, pp.~12--13, gives
+\[
+                     g(v)g(w)=g(v')g(w').
+\]
+For the diagonal map of multiplication by $g$, this is exactly commutation of its tensor square with the partial swap averages. The replicas for this test are copies of the entire six-record experiment.
+
+\subh{The forced event}
+Swapping one site between $A$ and $A^c$ gives the six other orientations as the site varies. All eight words must pass. If an accepted $w$ has zero or two upper levels at some site, swapping that site with $A$ produces a word outside weight three. This is impossible. Hence the unique filter is
+\[
+         P_\pi=\prod_{\{i,j\}\in\pi}D_{ij},\qquad
+         D_{ij}=Q_i(I-Q_j)+(I-Q_i)Q_j ,
+\]
+where $\pi$ denotes the three specified pairs. Conversely this filter factors site by site.
+
+\boxx{\tagline{Stability}For $0\le g\le1$, keep the endpoint and support assumptions and bound the absolute error of each product identity by $\eta$. Every paired value is at least $1-\eta$ and every other value at most $\eta$, by the same two swaps. The test uses only position probabilities.}
+
+If the six records are six separate ATG sites, swapping one bit between endpoints violates the support condition. At the other extreme, with just one site the test imposes no constraint. The site identification matters.
+
+\pg{04}{How the marked inclusions preserve the sector}{FROM A POSITION FILTER TO A MATRIX ALGEBRA}
+For a pair $e=\{i,j\}$ put $N_e=Q_i+Q_j$. The reference product clock of that pair fixes
+\[
+     \A_e=\{N_e\}'\cap M_4=\C\oplus M_2\oplus\C .
+\]
+This is also generated by the ordered positions and the swap of the two marked levels. Sandwiching the swap between the unequal positions gives $V_i V_j^*$. The center records the unordered count. This is the construction of the \inh{4} and p.~22 there, now with ordinary pulsed levels.
+
+For three specified pairs, use
+\[
+   \A_\pi=\bigotimes_{e\in\pi}\A_e,\qquad
+   \Eij_\pi(Y)=\sum_{\boldsymbol n}P_{\boldsymbol n}Y P_{\boldsymbol n},
+\]
+where $P_{\boldsymbol n}$ records the three counts in $\{0,1,2\}$. This trace-preserving expectation is obtained by averaging the three pair clocks independently. It preserves the reference. The central summands have sizes $2^k$, with $k$ the number of counts equal to one. The unique $M_8$ summand is $P_\pi=P_{(1,1,1)}$.
+
+\subh{A pre-logarithm identity}
+The pulse restricted to this summand, with each pair written as $01,10$, has density
+\[
+     \rho_\pi=\frac{P_\pi\rho P_\pi}{\Tr(P_\pi\rho)}
+                  \ \simeq\ \rho_x^{\otimes3},\qquad
+     \rho_x=\tfrac12(I+xX),\quad X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The probability is $8/20$ on $\Om$, or $(2ad)^3$ on the six unconditioned triples. The block is already central in $\A_\pi$, so every faithful modular state of this algebra preserves it.
+
+\boxx[alert]{\warn{Two distinct assertions}The projection is canonical given the three site inclusions. The trace expectation that forms this restricted state need not preserve the entire pulsed state. Demanding such preservation changes the answer.}
+
+\pg{05}{Can disjointness be deduced without naming sites?}{A TEST USING THE PULSED STATE BEFORE ITS LOGARITHM}
+On $\Om$ take any unital matrix algebra $\K$ containing all positions. Call a pair $e$ active if $\K$ contains its full neutral algebra $\A_e$ acting with identity on spectators, restricted to $\Om$. Say this region admits the pulsed state if a conditional expectation $E_e:\K\to\A_e$ preserves $\omega(Y)=\Tr(\rho Y)$. We can test the requirement directly.
+
+\subh{The central count has to commute}
+For $B\in\K$, bimodularity of the expectation gives
+\[
+       \omega(N_e B)=\omega(N_e E_e B)
+                    =\omega((E_e B)N_e)=\omega(B N_e).
+\]
+Every nonzero entry of $\K$ can be isolated by multiplying on both sides by positions. On a matrix unit $\ket A\bra B$ the last test is
+\[
+             (N_e(A)-N_e(B))\,x^{d(A,B)}/20=0 .
+\]
+Since $x>0$, all entries must preserve $N_e$. In particular, $N_e$ belongs to the center of $\K$. This conclusion also follows from modular invariance of $\A_e$ under the prepared flow of $\K$. A continuous automorphism group fixes every minimal central projection of a finite algebra.
+
+\subh{A local witness}
+If another active pair shares just one endpoint, choose its directed exchange $B=V_jV_k^*$ with $j\in e$ and $k\notin e$. Then $[N_e,B]=B$ and $\omega(B)=6x/20$. This contradicts the test. In fact every conditional expectation onto $\A_e$ kills $B$ by bimodularity. Since $\|B+B^*\|=1$, the trace distance between $\omega$ and $\omega\circ E_e$ is at least $3x/10$.
+
+\boxx{\tagline{Matching theorem}If every record belongs to an active region admitting the pulsed state, those regions must form a perfect matching $\pi$. The active algebras generate $\A_\pi|_\Om$. Centrality gives the reverse containment. Conversely on this algebra the state admits every one of the pair regions, as shown next.}
+
+\pg{06}{Exactly which graphs pass?}{A CONVERSE AND AN EXHAUSTIVE FINITE CHECK}
+Let $G$ be a graph of two-record exchanges. Take the algebra generated by the positions and the $\A_e$ for its edges. Its blocks are the words with fixed counts in each connected component. Indeed edge swaps generate all permutations of a connected component, and positions isolate the matrix units along paths.
+
+For disjoint edges, each block is a product of one- and two-dimensional pair spaces and singleton positions. The normalized state there factors over these spaces by the formula on p.~2. For one edge, first fix its count. Average each spectator block in its conditional state and then average the resulting matrices with the conditional spectator probabilities. This defines a unital bimodular conditional expectation preserving $\omega$. The selected pair state depends only on its own count. This proves the converse even after fixing the total.
+
+\subh{Count all possibilities}
+Fix $A=\{1,2,3\}$ and its complement. They belong to a common block exactly when every component contains as many sites of $A$ as of $A^c$. The edge test on p.~5 now gives the following enumeration.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Component sizes & Connect both words & Also admit every edge\\
+\midrule
+$2+2+2$ & 6 & 6\\
+$2+4$ & 342 & 0\\
+$6$ & 26,704 & 0\\
+All others & 0 & 0\\
+\midrule
+All $2^{15}$ graphs & 27,052 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts follow by direct enumeration in \texttt{incidence.py}. The middle row has nine choices of the two-site component and 38 connected graphs on the other four sites.
+
+\boxx[alert]{\warn{No unique edge list}Permutations within either endpoint triple act transitively on its six matchings. No single matching is fixed by all these symmetries. Naming partners via the original site inclusions breaks precisely this ambiguity.}
+
+\pg{07}{What the weaker locality tests permit}{REFERENCE INVARIANCE AND OVERLAPPING REGIONS}
+Reference invariance alone permits the full neutral algebra. Even imposing invariance under the three replica swaps $S_i$ within specified pairs leaves exchanges between pairs. For two distinct pairs $e,f$ the interaction
+\[
+             \sum_{i\in e,\ j\in f}(V_i V_j^*+V_i^* V_j)
+\]
+commutes with the swaps and with total occupation, and is a sum of two-record terms. It changes $N_e$. This is weaker than applying the strict product-map criterion to an acceptance filter on p.~3.
+
+\subh{If the larger regions are the ones tested}
+Group the sites into one pair and a four-record cell, with the pair chosen across the two endpoint triples. Conserve only the count in each cell. This gives a genuine pair of commuting regional algebras, with reference and pulsed expectations onto each cell by the same conditional product argument as on p.~6. It has a twelve-word endpoint block. Replicating these whole cells gives compatible products on overlaps, as in the \ov{6}. Its internal two-record regions fail the stronger test. The original data must specify which regions are being compared.
+
+\subh{A check using relative modular actions}
+For two intersecting edges $ij,jk$, form each restricted motion first and compare on $Q_j$. On unequal levels the reference is scalar and the relative action is conjugation by $e^{\ii t X}$, $t=\beta u$. The two images of $Q_j$ have operator norm difference
+\[
+                      \sqrt{1-\cos^4 t}.
+\]
+On the three-site one-excitation space they are rank-one projections onto vectors with inner product $\cos^2t$, since the partners differ. On the two-excitation space take complements. Both spaces occur in $\Om$. The other two counts contribute zero. The discrepancy reaches one.
+
+\boxx[alert]{\warn{Testing every inclusion goes too far}The singleton algebra of $Q_j$ alone has trivial modular motion. Comparing each edge action to its individual site would exclude even a single active pair. Restricting both states to the shared position first, on the other hand, would produce automatic agreement.}
+
+\pg{08}{Can the original global state preserve a pair sector?}{A SHARP OBSTRUCTION IN TRACE DISTANCE}
+All entries of $\rho$ on the twenty words are nonzero. Thus no nontrivial position projection, in particular no $P_\pi$, commutes with it. In fact, any subalgebra containing the positions is a direct sum of full blocks on a partition of the words, by isolation of matrix units. If this subalgebra were invariant under the global prepared modular group, its central block projections would be fixed. Only the full algebra survives. The argument also rules out a state-preserving expectation by the calculation on p.~5.
+
+\subh{The least change to make the block invariant}
+Write $P=P_\pi$ and $B=P\rho(I-P)$. For trace distance $\td(\rho,\sigma)=\|\rho-\sigma\|_1/2$ we obtain
+\[
+ \boxed{\ \min_{[\sigma,P]=0}\td(\rho,\sigma)
+          =\|B\|_1
+          =\frac{x}{10}\big(\sqrt6(1+x)+3\sqrt2(1-x)\big).\ }
+\]
+Indeed, conjugation by $2P-I$ preserves every competitor. The triangle inequality bounds the distance below by half the distance to the conjugated state. Deleting only the two off-diagonal blocks attains it.
+
+For the singular values, a word outside the cube has one full pair, one empty pair and one unequal pair $k$ of orientation $b$. For a cube word $v$, the corresponding entry of $20B$ is $x$ if $v_k=b$ and $x^2$ otherwise. Thus each column is a combination of the constant vector and one sign $(-1)^{v_k}$. The two orientations cancel cross terms in $BB^*$. Normalizing these four orthogonal vectors gives singular values $\sqrt6 x(1+x)/10$ once and $\sqrt2 x(1-x)/10$ three times.
+
+\boxx{\tagline{Scale}The disturbance vanishes with $x$. The dynamical error need not. At the first paired transfer time and $x\to0^+$, the global flow starting at one endpoint puts $34/75$ of its probability outside the cube. The limiting adjacency of the \gen{14} gives both endpoint probabilities $4/25$. Only three of the nine equally likely words in each middle layer lie in the cube.}
+
+\end{document}
