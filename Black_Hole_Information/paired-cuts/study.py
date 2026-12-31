@@ -388,6 +388,42 @@ table([('Offset','Energy','Radius','Slab ceiling, bits','Ball ceiling, bits')]+
 p('These ceilings evaluate 2π times energy times the indicated length divided by ln 2. They are budgets for localized ensembles of that mean energy. A single fixed impulse carries no label by itself.',6,11.8,15)
 end([('Two-cut identity',note_link('trace-test',11)),('Weyl conventions',mod(3)),('Physical entropy comparison',prev(8))])
 
+
+begin(13,'Distinguishing the models    /    A new spatial direction','A transverse wedge resolves the shift',
+      'The comparison identifies a specific missing experiment. A vacuum modular generator for a wedge facing the displaced direction measures the relative displacement of the two species.')
+p('Take the right wedge in the chosen transverse coordinate <i>y</i>, with <i>y</i> &gt; |<i>t</i>|. Write <i>K</i><sub>y</sub><super>(<i>l</i>)</super> for its full vacuum modular generator pulled back using chart <i>l</i>. Here <i>K</i> denotes a modular generator, distinct from the momentum component on page 8. Shifting a right wedge edge forward by a spatial distance <i>b</i> subtracts 2π<i>bH</i> from its generator, by the equal-time version of page 4.')
+p('Pullback by the partial translation moves just the second edge backwards by <i>l</i>. Factorization of the vacuum across the two fields therefore gives on smooth vectors')
+equation(r'K_y^{(\ell)}-K_y^{(0)}=2\pi\ell\, H_2,\qquad'
+         r'\langle K_y^{(\ell)}-K_y^{(0)}\rangle_\Psi=4\pi\ell.',16.6)
+p('This uses a transverse wedge tied to a common origin. A difference of two parallel transverse clocks would cancel the shift again. An alternative test uses the known spatial support of a local perturbation.')
+heading('Recovering the size of the two impulses')
+p('For each unit direction <b>n</b> consider all exterior wedges <b>n</b>·<b>x</b> &gt; <i>b</i> + |<i>t</i>|. Let <i>h</i>(<b>n</b>) be the infimum of thresholds <i>b</i> for which the signal agrees with vacuum on that wedge. In a physical local net any candidate ball of centre <b>c</b> and radius <i>R</i> enclosing the signal must satisfy')
+equation(r'h(\mathbf{n})\leq \mathbf{n}\cdot\mathbf{c}+R,\qquad'
+         r' R\geq\inf_{\mathbf{c}}\sup_{|\mathbf{n}|=1}\left[h(\mathbf{n})-\mathbf{n}\cdot\mathbf{c}\right].',16.3)
+p('For the impulses the detector proof gives <i>h</i>(<b>n</b>) = 1 + max(0, <i>l n</i><sub>y</sub>). The two opposite transverse tests force 1 + <i>l</i>/2. The midpoint realizes this bound in every direction. For general states agreement on separate exterior wedges need not determine their joint correlations. We assert only the displayed lower bound in that case.')
+note('An arithmetic test of common placement',
+     'Fix the species swap defined in the unshifted chart. In the shifted model it sends a local impulse on species 1 to species 2 displaced by <i>l</i>. Requiring this particular operation to be internal to every small physical region would force <i>l</i> = 0. Its availability on the mark space alone says nothing about that spatial property.')
+end([('Scalar wedge theorem',bw),('Placed interactions',note_link('fronts',15)),('Transverse symmetry',note_link('ward',13))])
+
+
+begin(14,'Physical interpretation    /    Exact scope of the result','When the physical coefficient follows',
+      'Recovering the smallest ball is a stronger goal than bounding a signal already known to fit in a ball. A physical upper bound on the product would suffice.')
+heading('From a physical ball to the longitudinal estimate')
+p('Suppose the clocks are physical vacuum wedge clocks in a common rest frame. Suppose all preparations and the receiver are localized in the causal diamond of a ball of radius <i>R</i>, with the exterior and regularity conditions of page 5. The diamond fits in the slab between the two opposite wedges at spatial coordinates −<i>R</i> and <i>R</i> along one axis through its centre. In coordinates <i>ct</i> ± <i>x</i> the two half-widths are <i>R</i>.')
+equation(r'B_D=R\,\frac{H_{\rm phys}}{\hbar c},\qquad I(X;Y)\leq'
+         r'\frac{2\pi R\,\overline{E}_{\rm phys}}{\hbar c\,\ln 2}\quad{\rm bits}.',17.4)
+p('Energy here is the total above vacuum, including the energy of confinement and any records needed for the code. More generally the argument needs only a physical encoding with mean clock product at most <i>R</i> times this energy divided by <font name="Math">ℏ</font><i>c</i>. Exact reconstruction of the radius or the Hamiltonian separately is avoidable for this purpose.')
+heading('From information to entropy')
+p('For <i>N</i> equiprobable microstates and a decoder of error ε, Fano’s inequality gives the following finite statement. The binary entropy <i>h</i><sub>2</sub> is in bits.')
+equation(r'(1-\varepsilon)\log_2 N-h_2(\varepsilon)\ \leq\ I(X;Y)\ \leq'
+         r'\frac{2\pi R\,\overline{E}_{\rm phys}}{\hbar c\,\ln 2}.',16)
+p('With an operational identification of thermodynamic entropy as <i>k</i><sub>B</sub> ln <i>N</i>, this gives the usual coefficient for perfect readout or to leading order along reliable growing codes. Faithful restrictions of the regular vectors on page 5 cannot themselves be perfectly distinguished in a finite experiment. A limiting code or a justified entropy comparison is substantive physical input.')
+equation(r'\frac{S_{\rm th}}{k_{\rm B}}\ \leq\ \frac{2\pi R E_{\rm phys}}{\hbar c}'
+         r'\qquad{\rm (conditional\ physical\ target)}.',16)
+note('What remains to derive',
+     'The inverse marked shift supplies a calculable longitudinal theory. Its sharp invariant fails the transverse test. More general pairs leave relative placement open. The next test is whether a single arithmetic matter interaction can generate transverse wedge measurements with a common origin and a controlled physical energy cost. A horizon area law would still require independent gravitational input.',True)
+end([('Bekenstein (1981)',bek),('Casini (2008)',casini),('Longo and Xu',longoxu),('Earlier bound',prev(8)),('Area-law audit',note_link('area-law-audit',1))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
