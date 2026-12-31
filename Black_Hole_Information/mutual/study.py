@@ -209,6 +209,98 @@ note('A correlation and a probability',
      'Randomly choose one of the two local quadrature products contributing to the imaginary part and include its sign. The resulting ±1 mean is half the imaginary part. Its probability of +1 differs from one half by one quarter of the tabulated magnitude.')
 end([('Shell integrals',em(4)),('Earlier tail estimate',front(7)),('Original pulse convention',front(5))])
 
+
+begin(5,'Phase comparison    /    Use the partner only once per trial','What the route measurement fixes',
+      'Use reproducible coherent steps. Compare their phases against a fixed interaction.')
+p('For fixed total <i>T</i>, an A path with factors of product <i>T</i> and a B path of the same product, use the B adjoint in the joint observable. Match every source projection before comparing. Divide the complex derivative by its unphased value from page 3. The resulting number is')
+equation(r'Z(\mathbf{q},\mathbf{r})=\prod_i a(q_i)\ \overline{\prod_j b(r_j)},\qquad'
+         r'\prod_i q_i=\prod_j r_j=T.',16.8)
+p('This follows by pulling out scalars. At any strength with nonzero reference correlation, division by that correlation works too. Dividing two matched trials eliminates it. In particular, changing A alone compares the two-step phase to the direct one, independently of the B phase.')
+equation(r'\frac{Z((d,T/d),(T))}{Z((T),(T))}=\frac{a(d)a(T/d)}{a(T)}.',17)
+heading('A test of multiplicativity without knowing a clock')
+p('Compare a path beginning with successive ratios <i>r</i> and <i>q</i> against one beginning with <i>qr</i>. Complete both with <i>T</i>/(<i>qr</i>). Include all the intermediate source tests on both sides. Equality of the two readings gives')
+equation(r'a(qr)=a(q)a(r).',17)
+p('One fixed nonidentity total suffices if arbitrary intermediate rational steps are allowed. Repeat on B. All these overlaps have positive mass by page 2. Conversely, characters on the positive rationals give the same result on any two routes with the same endpoints. This is an exact theorem for scalar step phases. It imposes no uniform lower bound on the signal.')
+heading('Alignment between the systems')
+p('Compare the direct response with its known unphased derivative at two totals, for instance 3/2 and 4/3. Agreement tests equality of the A and B characters at those totals. Their logarithms have irrational ratio by unique prime factorization. Page 6 explains what makes that sufficient for a shared scale.')
+note('The arithmetic exception',
+     'The sign given by parity of the exponent of 5 is a character. It passes every route comparison and is 1 at both totals. Thus exact agreement on these tests alone cannot enforce ordinary continuity in the real logarithm.',True)
+end([('Polar multiplications',mark(3)),('Character problem',mark(7)),('Scalar freedom',em(15)),('Original phase example',second(14))])
+
+
+begin(6,'The continuous sector    /    A precise condition','When only a common scale remains',
+      'Ask whether a fixed arithmetic character can act as a change of phase on the very same normalized scalar waves. Scalar unitarity in that sector has strong consequences.')
+p('Set κ(<i>q</i>) = log(<i>q</i>)/(2π) and use positive rational labels of height at most <i>L</i>, the maximum of numerator and denominator. Omit 1. Let <i>m</i><sub>L</sub> count the labels above 1. Give each label and its inverse the weight max(<i>q</i>,1/<i>q</i>)/(2π<i>m</i><sub>L</sub>). The earlier primitive-pair theorem gives Lebesgue measure on compact frequency bands.')
+equation(r'\sum_q \eta_{q,L} a(q)\phi(\kappa(q))\longrightarrow'
+         r'\int m_A(k)\phi(k)\,dk,\qquad |m_A|=1\ \mathrm{a.e.}',15.7)
+p('This is the transfer condition for all continuous compact tests φ, and likewise for B. It says the mixed matrix elements against the original reference waves give a unitary scalar multiplier. It is stronger than knowing the covariance of the new waves alone.')
+heading('Why real continuity now follows')
+p('Approximate the limiting multiplier on a band by a continuous function <i>g</i>. The sampled mean square of the difference from <i>a</i> tends to the integral of the squared difference from the multiplier, by expanding the square. Use a continuous nonnegative cutoff equal to one on the band.')
+p('For any fixed rational <i>r</i>, the same error with labels <i>rq</i> is bounded by a constant times the error on a larger band at height <i>H</i>(<i>r</i>)<i>L</i>. Multiplication is injective, heights are submultiplicative and the ratio of label counts is bounded. A possible omitted identity has negligible weight. Apply this to the character equation and let the approximation error go to zero.')
+equation(r'm_A(k+\kappa(r))=a(r)m_A(k)\quad\mathrm{a.e.}\qquad(r\in\mathbb{Q}_{>0}).',15.9)
+p('Translation is continuous in local mean square. Since the multiplier has modulus one, <i>a</i> must be continuous at the identity in log topology. Its extension to the real line is a continuous character. The sampled limit is therefore the same character. Agreement at the two totals of page 5 gives')
+equation(r'a(q)=b(q)=e^{i\ell\kappa(q)},\qquad m_A(k)=m_B(k)=e^{i\ell k}.',16.4)
+p('This is a common shift of logarithmic position and hence a common dilation. No imaginary powers of either proposed translation generator entered the proof. Preserving this continuous sector is a hypothesis on the implemented comparison.')
+end([('Height law',em(5)),('Ordered covariance',em(6)),('Real character orbit',mark(6)),('Log phase freedom',em(15))])
+
+
+begin(7,'Reconstruction    /    Combine independently measured correlations','A test for overlap without a shift in space',
+      'Use a single rational step d in A and vary the earlier step q. A mutual experiment now reads a Fourier coefficient of the product of two position profiles.')
+p('Write <i>z</i> for log position. Let <i>g</i> and <i>h</i> be real profiles in this coordinate and use the unitary Fourier transform with positive sign. For the current these are smear profiles. To convert a wave amplitude to a smear transform divide by the known Mellin factor −Γ(1 − <i>ik</i>) exp(π<i>k</i>/2) on the selected current line. Begin on compact frequency bands.')
+p('Take the A path (<i>q</i>,<i>d</i>), the B direct path (<i>dq</i>), and the common restrictions of page 2. Exclude the identity total. Multiply each normalized answer by its known input weights and sum. For the phases of page 6 the common character cancels in each term.')
+equation(r'S_L(d)=\sum_{q:\,dq\ne1}\eta_{q,L}\ \overline{\widehat h(\kappa(dq))}'
+         r'\,\widehat g(\kappa(q))\,Z((q,d),(dq)).',16)
+p('For fixed <i>d</i> the extra label may require a higher cutoff. There is no projection back to the original list. With continuous compact test transforms, the height law and Plancherel give')
+equation(r'S(d)=\int\overline{\widehat h(k+\kappa(d))}\widehat g(k)\,dk'
+         r'=\int e^{-i\kappa(d)z}\overline{h(z)}g(z)\,dz.',16)
+p('The limiting functional extends to arbitrary square-integrable profiles by approximation, with the limit taken first on each compact test. An unknown common shift in <i>z</i> affects only the phase of this product transform. Since the product is integrable and the rational frequencies are dense, Fourier uniqueness gives')
+equation(r'S(d)=0\ \mathrm{for\ all}\ d\quad\Longleftrightarrow\quad'
+         r'g(z)h(z)=0\ \mathrm{a.e.}',16.7)
+heading('A calculation on primitive rational labels')
+p('Take both transforms equal to the triangular function with peak 1 at zero and endpoints ±0.18. At <i>d</i> = 2 the continuum answer is 0.07310745955. Summing the signed label pairs up to height 768 gives 0.07310615224. The sum involves 358,814 labels before omitting the identity total.')
+note('What is measured',
+     'This is classical processing of normalized responses. Once the phases pass page 6, the sum can be calculated from the input weights alone. Its vanishing says nothing by itself about the probability of a raw transition in a single physical trial.')
+end([('Primitive labels',em(5)),('Mellin conversion',second(11)),('Coherent probes',em(7)),('Marked shifts',mark(3))])
+
+
+begin(8,'Uniqueness    /    A sufficient physical principle','Disjointness would fix both charts',
+      'For scalar waves only, the yes-or-no question of contact is enough. The contact strength, pulse velocity and the values of any proposed translation are unnecessary.')
+note('Hypothesis to test',
+     'Whenever two physically disjoint matter smears are prepared, every normalized overlap of page 7 vanishes. Require this for arbitrary smooth compact smears in the two systems. This is a relation between physical localization and a specific family of arithmetic comparisons.')
+p('Let <i>U</i><sub>A</sub> and <i>U</i><sub>B</sub> carry physical log smears to the two marked log-smear spaces. Allow real-preserving scalar unitaries commuting with the given common modular dilations, which translate log position. Equivalently they are unimodular spectral multipliers, also unitary on ordinary log-position square-integrable functions because the current norm has a scalar frequency weight.')
+heading('First prove that the two unitaries agree up to a sign')
+p('By page 7 disjoint inputs have disjoint images. For every bounded multiplication operator <i>M</i><sub>b</sub> in the marked coordinate it follows that')
+equation(r'\langle h,U_B^*M_b U_A g\rangle=0\quad\mathrm{if}\quad gh=0.',16)
+p('The statement extends by density. Approximate disjointly supported inputs first by restrictions to disjoint compact subsets and then by smooth tests in disjoint neighborhoods. Thus the displayed operator preserves every measurable support and is a multiplier. At <i>b</i> = 1 it also commutes with log translations. Its multiplier must be constant, giving a sign by reality.')
+heading('Then prove that this common unitary is a log shift')
+p('Write <i>U</i> for one of them. Conjugating any multiplier by <i>U</i> in this direction still gives a multiplier. In particular the exponential functions have fixed characters under log translations. An eigenfunction with that character is unique up to a scalar, since division by the exponential gives a translation-invariant function.')
+equation(r'U^* M_{\exp(i t z)} U=c(t) M_{\exp(i t z)},\qquad |c(t)|=1.',16.4)
+p('The group law and strong continuity make <i>c</i> a continuous character. Remove the corresponding shift from <i>U</i>. What remains commutes with every exponential multiplier and every translation, so is a constant sign. Both position coordinates therefore agree up to a single common dilation. The argument needs only one implication about disjointness.')
+end([('Scalar phase class',em(15)),('Logarithmic coordinate',second(11)),('Earlier two-pulse rigidity',second(16))])
+
+
+begin(9,'Rigid motion    /    What counts as a certificate?','Compare shape as well as position',
+      'A common position scale makes translation of one profile relative to the other a well-defined property. Overlap alone does not establish equality of shape.')
+p('Take two real smears <i>f</i> and η with bounded support in the positive ray, extended by zero to the full line. They can be recovered as functions of <i>u</i> = exp <i>z</i> from their scalar smear transforms in a common chart. Assume a nonzero common integral, fixing a global sign if the experiment allows one. Define')
+equation(r'F_j=\int u^j f(u)\,du,\qquad H_j=\int u^j\eta(u)\,du,\qquad'
+         r'\delta=(F_1-H_1)/F_0.',16)
+p('The full-line check for a rigid shift to the left is the following family of identities, including the zeroth moment.')
+equation(r'H_n=\sum_{j=0}^{n}\binom{n}{j}(-\delta)^{n-j}F_j'
+         r'\quad(n\geq0)\quad\Longleftrightarrow\quad \eta(u)=f(u+\delta)\ \mathrm{a.e.}',15.3)
+p('Necessity follows by a change of variable. For sufficiency the signed difference from the proposed translate integrates to zero against every polynomial. Polynomial approximation on a compact set containing both supports forces equality. This also detects clipping at the origin. A common dilation rescales δ and all lengths together.')
+heading('Return to the earlier two pulses')
+p('Normalize the polynomial detector to integral one for the shape comparison.')
+equation(r'f(u)=30(u-1)^2(2-u)^2\,{\bf 1}_{[1,2]}(u),\qquad \eta(u)=f(u+1/4).',16)
+table([('Observable','Detector','Signal'),
+       ('Support','[1, 2]','[3/4, 7/4]'),
+       ('First moment','3/2','5/4'),
+       ('Second central moment','1/28','1/28')],
+      [242,125,U-367],row=21)
+p('The formulas verify all moments. Low moments can reject rigidity. Certifying it for unknown shapes requires more than the phase trials or these few moments.')
+note('No clock has been used as a ruler',
+     'The measured displacement is one quarter of the detector width in the marked chart. The next test is whether all physical realizations of the experiment must give this conclusion.')
+end([('Original pair',origin(14)),('Probability edges',second(9)),('Rigidity by moments',second(16)),('Mellin map',second(11))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
