@@ -62,8 +62,9 @@ struct Run {
 
     // Each base-3 digit means low (0), middle (1), or high (2).
     // Code zero means the proposed pair does not cross both thresholds.
-    U mask(const Proposal& p,int n,bool& low,bool& high) {
-        U code=0;
+    Key mask(const Proposal& p,int n,bool& low,bool& high) {
+        Key code;
+        code.reserve(order.size());
         low=false;
         high=false;
         for(auto [a,b]:order){
@@ -76,7 +77,7 @@ struct Run {
             int label=(x*y<=C)+(1.5L*x*y<=C);
             if(a==b) low=label==0;
             if(a==p.a && b==p.b) high=label==2;
-            code=times(code,3)+label;
+            code.push_back(label);
         }
         return code;
     }
@@ -115,7 +116,6 @@ struct Run {
         sort(order.begin(),order.end(),[](auto x,auto y){
             return x.first*y.second<x.second*y.first;
         });
-        assert(order.size()<40);
         key.clear();
         key.push_back(order.size());
         for(auto [a,b]:order){
@@ -123,24 +123,31 @@ struct Run {
             key.push_back(b);
         }
         bool low,high;
-        U exact=mask(p,0,low,high);
+        Key exact=mask(p,0,low,high);
         if(!high) return;
         bool fine=low;
-        U current=mask(p,bits,low,high);
+        Key current=mask(p,bits,low,high);
         if(!low) return;
         seen+=fine;
         active+=high;
-        key.push_back(high?current:0);
+        bool kept=high;
+        if(high) key.insert(key.end(),current.begin(),current.end());
+        else key.insert(key.end(),order.size(),0);
         // A finer grid can activate the high endpoint before the lower
         // one leaves the low class. Retain the entire sequence of changes.
         for(int n=bits+1;current!=exact;n++){
             assert(n<=60);
             last=max(last,n);
             current=mask(p,n,low,high);
-            U next=low && high?current:0;
-            if(key.back()!=next) key.push_back(next);
+            if(low && high){
+                kept=true;
+                if(!equal(current.rbegin(),current.rend(),key.rbegin()))
+                    key.insert(key.end(),current.begin(),current.end());
+            }else if(any_of(key.end()-order.size(),key.end(),[](U x){return x!=0;})){
+                key.insert(key.end(),order.size(),0);
+            }
         }
-        if(key.back() || key.size()>2*order.size()+2) ++counts[key];
+        if(kept) ++counts[key];
     }
 };
 

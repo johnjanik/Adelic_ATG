@@ -57,7 +57,7 @@ def batches(tables):
             part=items[start:start+2048]
             counts=np.array([w for key,w in part])
             pairs=np.array([key[:2*n] for key,w in part]).reshape(-1,n,2)
-            masks=[key[2*n:] for key,w in part]
+            masks=[[bytes(key[i:i+n]) for i in range(2*n,len(key),n)] for key,w in part]
             assert (counts.sum(axis=1)>0).all()
             yield pairs,counts,masks
 
@@ -127,8 +127,10 @@ def scores(pairs,masks,matrix):
     codes=[]
     first=[]
     last=[]
+    n=d.shape[1]
+    inactive=bytes(n)
     for k,row in enumerate(masks):
-        ix={0:-1}
+        ix={inactive:-1}
         for m in row:
             if m not in ix:
                 ix[m]=len(codes)
@@ -136,14 +138,13 @@ def scores(pairs,masks,matrix):
                 codes.append(m)
         first.append(ix[row[0]])
         last.append(ix[row[-1]])
-    n=d.shape[1]
-    lab=np.array(codes)[:,None]//(3**np.arange(n-1,-1,-1))%3
+    lab=np.frombuffer(b''.join(codes),dtype=np.uint8).reshape(-1,n)
     data=d[owners],eig[owners],basis[owners],lab==0,lab==2
     lo,hi=extrema(*data)
     point=sample(*data,[998,1000,1002],[0.,.25,.5]).reshape(len(owners),-1)
     assert (lo[:,None]<=point+1.e-12).all() and (hi[:,None]>=point-1.e-12).all()
-    lower=np.array([0. if 0 in row else np.inf for row in masks])
-    upper=np.array([0. if 0 in row else -np.inf for row in masks])
+    lower=np.array([0. if inactive in row else np.inf for row in masks])
+    upper=np.array([0. if inactive in row else -np.inf for row in masks])
     np.minimum.at(lower,owners,lo)
     np.maximum.at(upper,owners,hi)
     assert np.isfinite(lower+upper).all()
