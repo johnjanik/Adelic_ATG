@@ -258,4 +258,61 @@ Let $D_*=\prod_{p\le23}(1-p^{-1})(1-p^{-2})/[4(18\cdot10)^2]$. The factor $1/4$ 
                          \log(72/71)>1.3407\,10^{-11}.
 \]
 Multiply by the signed bound and then by $2t$ to obtain p.~6. This is the contrast of the joint outcome before any division by its probability.
+\pg{10}{The price of the two density gates}{EXACT RATIONAL TENSOR COST AT A FIXED PRECISION}
+Take the arms as unit-price tensor sites, with a fresh output bit on arm three. The finite rational control algebra uses the dyadic cells on each real coordinate. Act as identity on all labels within each cell. Input preparation, address access and modular evolution are supplied, as in the \bhi{conversion}{conversion experiment}, p.~5.
+
+Write $N=2^n$, $i=\lceil N x_1\rceil$, $j=\lceil N x_3\rceil$. The gate for $h_n\ge a$ flips the output bit exactly when
+\[
+        ij\le K=\lfloor CN^2/a\rfloor .
+\]
+For $P_n$ complement the bit. This local permutation does not change its price.
+
+\boxx{\tagline{Exact price per call}The rational amplitude cost in shared bits is $\log_2 r$ where
+\[
+                 r=\#\{\min(N,\lfloor K/i\rfloor):1\le i\le N\}.
+\]
+For the density tensor retaining both indices the price doubles. Both reversible gates have zero projective operator height in this label basis.}
+
+\subh{Proof by a two-site cut}
+For each distinct row length $b$ let $E_b$ project onto the corresponding values of $i$. Let $X_b$ flip the output for $j\le b$ and act trivially otherwise. Then $\sum_b E_b\otimes X_b$ uses $r$ terms. The $E_b$ are independent. For $n\ge8$ all row lengths are positive. Evaluating the flip entries of $X_b$ at the ordered row lengths gives a triangular matrix with unit diagonal. This proves the matching lower bound. Tensoring with the conjugate squares the rank. Use the \prev{atg/comparison/atg-comparison.pdf}{two-site comparison}, p.~2, and \bhi{resources}{BHI--10}, p.~3. The matrices and inverses are integer permutations of norm one at every place.
+
+At eight bits the thresholds are $25351$ and $16900$ with ranks 121 and 129. The separate amplitude costs are $6.919$ and $7.011$ bits. The sum prices separate calls on either side of the wait. It need not be an optimal price for a redesigned experiment.
+\pg{11}{Finite shared cost and finite local access}{WHAT IS INCLUDED IN A READOUT}
+\noindent\includegraphics[width=\linewidth]{price.pdf}
+
+The table in \texttt{prices.csv} is computed with directed bounds on $C$. Coherent eight-bit classification requires access to two local eight-bit cell labels. For example, one can reversibly send a row label of seven or eight bits, control a flip and return the label to erase it. This communication count differs from asymptotic tensor cost. Copying the full labels into an unread environment would change the first measurement.
+
+\subh{Retaining one extra joint event}
+With $M=\prod_{p\le23}p$, the finite tests on p.~6 are decided by the moduli
+\[
+                 18M,\qquad18,\qquad(10M)^2 .
+\]
+They require at most 32, 5 and 63 local binary digits for the residue labels, in addition to eight bits per real coordinate. A site can test its own predicate $E_i$ without exporting the whole label. On the three sites the tag flip is
+\[
+         I+E_1\otimes E_2\otimes [E_3\otimes(X-I)] .
+\]
+The two terms are independent across the first cut. This costs exactly one shared amplitude bit. All local controls and their inverses can be permutations at these resolutions.
+
+\boxx{\tagline{Three budgets}At eight bits the separate calls for $P_n,Q_n,T$ cost at most $14.931$ shared amplitude bits. For just $P_n,T$ this falls below $7.919$. For the local $9/16$ first cut and the tag it is exactly one bit under the stated site convention. All three experiments retain the proved signed event.}
+
+An independent blank bit can be used for each gate. The first bit is kept out of the evolution. The two final diagonal tests can be read jointly.
+\pg{12}{Can we discard the extra bit?}{A SEPARATE INTEGRAL OVER THE FULL STATE}
+The theorem guarantees a probability difference on $T$. The complementary outcomes in $Q_n-T$ could cancel it. We now evaluate $Q_n$ directly without any residue predicate. This part is statistical.
+
+\subh{A bounded ratio range}
+For every $n\ge8$ an observed low position satisfies $x_1x_3>C-2/256$. Every high position satisfies $x_1x_3\le 2C/3$. The true density increases in proportion to the level. Therefore for any low-to-high pair the ratio $z$ of the upper to lower level satisfies
+\[
+  1.46<\tfrac32(1-2/(256 C))<z<1/(C-2/256)<2.64 .
+\]
+Base the list at a low position and take $u_i=1/x_i$. Every level lies in $[1/\sqrt{u_3},u_1]$, so the ratio of maximum to minimum on the whole orbit is at most $u_1\sqrt{u_3}\le u_1u_3<2.64$. This bound is independent of orbit size.
+
+\subh{Correct for repeated coverage}
+Use $L,H$ for the low and high sets. In the current source units define
+\[
+    A=\#H\sum_{b\in L} d_b,\qquad
+    X=\frac{f(s,t)}{A}.
+\]
+For every proposed pair give score $X$ when it runs from $L$ to $H$ and zero otherwise. Sum these scores with each lower endpoint's original state mass. They recover the full response. Indeed $f$ and $A$ rescale equally on rebasing. The sum of lower weights over the pairs on a fixed orbit is exactly $A$. When one set is empty the response vanishes identically.
+
+\boxx{\tagline{Uniform bound}Sum the final-position bound of p.~5 over $H$, and divide by $A\ge\#H\,m$. The absolute score is bounded by $(2.64-1)\log(2.64)/2<0.8$. The low-source argument of p.~5 gives the same bound on a single low contribution in its own units.}
 \end{document}
