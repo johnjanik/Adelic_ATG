@@ -405,6 +405,80 @@ note('What order supplies',
      'Nesting is a criterion on candidate solutions. It can be checked without presupposing a spatial chart. Interpreting these subspaces as the physical past and future, or as local von Neumann algebras, is a further step. The projection order alone supplies neither interpretation.',True)
 end([('Overlap test',mutual(7)),('Physical disjointness',coin(16)),('Local net from additional data',em(12))])
 
+
+begin(15,'Applying the criterion    /    The two actual readings','What the original transfer would reveal',
+      'For the raw arithmetic transfer even a directed silence test is too strong in the scalar log charts. The absence of an exact first arrival has a different proof here from that on the finite corner.')
+heading('No interval of zero output in any allowed scalar chart')
+p('Take a single forward label with its original gain <i>d</i>. Grant arbitrary unitary scalar identifications of the two ports that commute with the modular clock. Their multipliers <i>m</i><sub>A</sub>, <i>m</i><sub>B</sub> have modulus one. On any input <i>f</i> in the frequency space the outgoing transform has the form')
+equation(r'y(k+a)=\overline{m_B(k+a)}\,d(k)\,m_A(k)\,f(k).',17.6)
+p('Boundedness and the exponential moment estimate on the raw gain give, for every positive <i>t</i>,')
+equation(r'\int e^{t|k|}|y(k+a)|\,dk\leq \|f\|_2'
+         r'\left(\|d\|_\infty \int e^{2t|k|}d(k)\,dk\right)^{1/2}<\infty.',16.6)
+p('The inverse Fourier transform is therefore entire in the dual variable. It is nonzero for every nonzero input as a function, since the gain is positive almost everywhere. It cannot vanish on any open interval. In particular, every earlier interval has some detecting test. A special detector can still miss the signal. For a sum of two labels, cancellation at both settings on a given interval would force each term to vanish there.')
+heading('What changes when we take the reversible part?')
+p('The sign of the compressed two-port generator removes the gain. Its transfer acts pointwise in the recovered coordinate. The previous signed integral reconstructs this sign strongly, with a finite-time bound on compact frequency bands. Its physical implementation by an autonomous arithmetic interaction remains open.')
+p('A single direction alone can still mislead. Place the output a positive log shift <i>L</i> later so the map becomes <i>D</i><sub>L</sub><i>C</i> with constant gains. It takes every later subspace into itself. The adjoint shifts earlier and fails that test. A genuine return with its own positive travel delay would have a different operator.')
+note('Physical scope',
+     'These are transfers on the scalar packet space. A selected port amplitude with analytic tails is not evidence for faster than light signalling. The binary intervention probabilities on pages 3-5 belong to the original arithmetic arms.',True)
+end([('Source decay',coin(5)),('Delay comparison',coin(6)),('Spectral sign',coin(11)),('Physical phases',second(14))])
+
+
+begin(16,'Stability    /    A counterexample even with exact nesting','One missed mode changes the cut',
+      'A uniform error in response need not bound the operator norm error in the recovered projections. This remains true with the real structure and a perfectly nested family of proposed cuts.')
+p('In the recovered log coordinate take the positive half-line projection <i>P</i><sub>0</sub>. Inside it remove the single unit vector below, with λ &gt; 0. Use the same projection on both ports.')
+equation(r'v_\lambda(z)=\sqrt{2\lambda}\,e^{-\lambda z}\mathbf{1}_{z\geq0},\qquad'
+         r'P^\lambda=P_0-|v_\lambda\rangle\langle v_\lambda|.',17)
+p('This real projection is nested under the clock. Translating a function from its range by <i>s</i> ≥ 0 keeps positive support and multiplies its zero inner product against the exponential by exp(−λ<i>s</i>). The translated spaces exhaust the line toward the past. Indeed, for each compact test, the removed translate has inner product tending to zero as it recedes.')
+p('Its distance in operator norm to every true cut is one. For a true endpoint at or below zero, test the missing vector. For an endpoint above zero take a unit function before that endpoint, supported in the positive interval and orthogonal to the exponential.')
+heading('What the response detects')
+p('For a unit polar shift the defect is the norm of the commutator with the removed rank-one projection. Multiplication by exp(−<i>iaz</i>) has expectation 2λ/(2λ + <i>ia</i>) on the missing mode. The distance between the two corresponding rank-one projections gives')
+equation(r'\|[P^\lambda,V_a]\|=\sqrt{1-|\langle v_\lambda,V_a v_\lambda\rangle|^2}'
+         r'=\frac{|a|}{\sqrt{4\lambda^2+a^2}}.',16.7)
+table([('λ','First label','Second label','Average bound','Cut distance')]+
+      [(a['lambda'],)+tuple(f'{float(a[k]):.6g}' for k in ['first','second','combined_upper','projection_distance']) for a in read_table('leakage') if a['lambda'] in ('1.0','16.0','256.0','1024.0')],
+      [63,102,112,121,U-398],row=20)
+p('For the equal average of the two steps the fourth column bounds both forbidden amplitudes at every common clock setting by the triangle inequality. Their leading probabilities are bounded by its square. The last column remains exactly one.')
+end([('Earlier common phase',second(14)),('Gain sensitivity',coin(15)),('Finite measurements',mutual(17))])
+
+
+begin(17,'Stability    /    A positive bound for specified probes','Which overlaps remain trustworthy?',
+      'A cut can be badly determined in operator norm while its overlaps on well controlled probes stay small. The next estimate uses unit polar steps and errors in measured amplitudes.')
+p('Suppose each forbidden block on page 12 has norm at most ε at both settings, on complexified input spaces. The two blocks have orthogonal sources and ranges. Thus the norm of the entire intertwining error is at most ε. Separating the two settings by a half sum and difference gives')
+equation(r'\|Q V_{\pm a_i}-V_{\pm a_i}P\|\leq\delta,\qquad'
+         r'\delta=\epsilon/\min_i |c_i|.',16.7)
+p('Reality gives the negative shifts. Taking adjoints gives the same bounds with <i>P</i> and <i>Q</i> interchanged. To go from A to B, choose <i>m</i> and <i>n</i> signed steps of the two types with odd total length <i>N</i> = |<i>m</i>| + |<i>n</i>|. Alternate ports and telescope the intertwining errors. For unit <i>f</i> in the range of <i>P</i> with square-integrable weak derivative and unit <i>l</i> in the kernel of <i>Q</i>,')
+equation(r'|\langle l,V_{\kappa_r}f\rangle|\leq N\delta+'
+         r'|\kappa_r-m\alpha-n\beta|\,\|f^\prime\|_2.',17)
+p('The second term follows by integrating the translation derivative. Odd combinations remain dense because they contain α plus the subgroup of doubled steps. The estimate uses algebraic consequences of the two response tests. It does not require execution of all the steps.')
+heading('Example for label 257/256')
+table([('m','n','Length','Frequency error','Overlap bound')]+
+      [(a['m'],a['n'],a['length'],f"{float(a['frequency_error']):.6g}",f"{float(a['bound']):.6g}") for a in read_table('odd') if a['label']=='257/256' and int(a['budget']) in (101,301,1001,3001,10001,30001)],
+      [71,69,84,133,U-357],right=[0,1,2,3,4],row=19.5)
+p('Here δ = 10<super>−7</super> and the derivative norm is at most one. The search minimizes frequency error within each odd length budget. Among these rows the 559-step bound is best. Greater frequency precision eventually loses to accumulated response error. The estimate is conditional on uniform block tests, stronger than a few observed zeros.')
+end([('Earlier shift approximations',coin(14)),('Meaning of the overlap',mutual(7)),('Precision limits',coin(15))])
+
+
+begin(18,'Conclusion    /    What the response identifies','Three meanings of a direct signal',
+      'The arithmetic model lets us distinguish an interaction term, recover a candidate order and test a possible return. The physical meaning of each inference depends on what the ports represent.')
+table([('Observation','Inference','Pages'),
+       ('Mixed sign contrast at first order','All three arms enter the generator directly','3-4'),
+       ('Position response at second order','A detector can miss that linear term','5'),
+       ('No strict waiting interval','The internal clock gives no travel front','6-7'),
+       ('Mutual prompt influence at points','Coincidence if the causal order is closed¹','8'),
+       ('One unchanged null time','A positive flight time is still possible','9-10'),
+       ('Two-way zeros and nesting','Common cuts for the reversible steps','11-14'),
+       ('A residual raw gain','No such cut in the scalar model','15'),
+       ('Small leakage','Probe bounds without norm stability','16-17')],
+      [193,251,U-444],right=[2],row=23)
+p('¹ This inference also uses antisymmetry, continuous point assignments and causal validity of the recorded signals. In particular both directions must use the same physical records.',size=11.5,lead=14.4)
+heading('What the arithmetic data have fixed')
+p('The direct term can be tested without a spatial metric, and without keeping an outcome from the two sending channels. For the specified continuous comparisons a nontrivial division with no transfer to the earlier side fixes the gains and the common support algebra. The modular motion orders its nested cuts.')
+heading('What has yet to be derived')
+p('The original linear transfer does not admit those divisions. Spectral sign is available mathematically. Its selection as a physical comparison, access to its full response and the identification of the same event on both sides of each port require independent justification. Even exact agreement on one null stream leaves room for propagation along it.')
+note('Next test',
+     'Can a record that changes the outgoing arithmetic probability be used immediately as the source of a return message to the very record that prepared it? The decisive experiment must preserve the identity and causal history of the records across both legs. Swapping the labels on two fresh inputs would leave the physical ambiguity intact.')
+end([('Earlier question',coin(18)),('Two physical cuts',second(18)),('Common origin',origin(18)),('Local net',em(12))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
