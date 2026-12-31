@@ -336,6 +336,102 @@ table([('Layers','Starting shell at least','One probability','Sign contrast')]+
       [75,148,142,U-365],row=19)
 p('Entries show rounded upper estimates. At eleven layers the contrast error is below 7.28 × 10<super>−19</super>, under 0.02% of the certified full contrast at 0.002. This counts selected transitions. The precision, shared tensor cost and null energy of implementing those transitions are separate quantities.')
 end([('Shell cutoff',window(6)),('Window bounds',front(9)),('Reset definition',prior(8))])
+
+
+begin(11,'Interval localization    /    Use the observed algebras','What a history inclusion knows',
+      'Grant the continuous marked current net, its vacuum Ω and its local realization of the arithmetic product. This is more structure than the original recurrent modular state supplies.')
+p('Let <i>M</i><sub>x</sub> be the right half-line algebra with endpoint <i>x</i>. The interval algebra and ambient origin flow are')
+equation(r'\mathcal{A}(a,b)=M_a\cap M_b^\prime,\qquad V_s=\Delta_{M_0,\Omega}^{-is/(2\pi)},'
+         r'\qquad V_s M_a V_s^*=M_{e^s a}.',16.5)
+p('Here the endpoints are real coordinates on one line. Disjoint intervals commute. We call a read localized when its effect belongs to the interval algebra and a write localized when the specified Kraus operators belong. For a channel extended to all bounded operators, localization also follows if its Heisenberg action fixes that algebra’s entire commutant pointwise.')
+p('Indeed for any such fixed <i>X</i>, the sum over Kraus operators of [<i>X</i>,<i>K</i>]*[<i>X</i>,<i>K</i>] is zero by expansion, using that the products and adjoints are fixed as well. Each Kraus operator then belongs to the double commutant. A channel specified only on the arithmetic factor does not fix such an extension.')
+heading('Retain every ordered history')
+p('For a placed probe algebra <i>C</i> inside a bounded positive interval, keep its contracting past and its entire orbit. The earlier second-cut construction uses')
+equation(r'C_s=V_s C V_s^*,\quad \mathcal{O}_C=\bigvee_{s\in\mathbb{R}} C_s,\quad'
+         r'\mathcal{P}_C=\bigvee_{s\leq0} C_s,\quad N_C=\mathcal{O}_C\cap\mathcal{P}_C^\prime.',16)
+p('On the observed vacuum space this gives a standard half-sided inclusion under the exterior cyclicity hypothesis of the earlier proof. A right half-line beyond the interval supplies that witness. The construction can be performed separately for the write, the read, their union and the reset probes.')
+note('An invariance to test',
+     'Any unitary fixing Ω and commuting with the common dilation takes all these histories, their relative commutants and the resulting inclusions to unitarily equivalent ones. Indeed it takes each Tomita operator to the corresponding conjugate on its defining core. This also transports the translations those inclusions reconstruct. Agreement with a separately marked family of cuts is a different condition.')
+end([('Current intervals',em(13)),('Observed history',cut(3)),('Reconstructed translations',cut(4)),('Inclusion theorem',az)])
+
+
+begin(12,'Counterexample    /    Keep every history probability','A different location for part of the read',
+      'A second current channel within the placement of arm one can carry the sign of the later transitions. It requires no change to the arithmetic inputs, the exchange or the logical site labels.')
+p('Use a faithful normal realization of the three arithmetic arms in an interval <i>I</i> with vacuum law ψ, τ, ψ. Use an independent current channel with local anticommuting self-adjoint unitaries <i>Z</i> and <i>X</i> in the same interval. For example use two Pauli operators in a local oscillator. This is an allowed enlargement of the placement. Each arithmetic arm still represents its own tensor factor.')
+p('Take the parity of page 9 with <i>N</i> = 1. Write <i>J</i> for the position projection onto its negative sign and conjugate the entire arithmetic representation by')
+equation(r'U=(1-J)\otimes 1+J\otimes Z,\qquad \pi(A)=U(A\otimes 1)U^*.',17)
+p('The vacuum restriction is unchanged. The cross terms have zero arithmetic expectation since <i>J</i> commutes with the product density. This conjugation is confined to the first arm and its independent channel. It fixes the writer, all position tests and the two other arms. It gives')
+equation(r'\pi(B)=\left(\frac{1}{2}+C_E\right)\otimes 1+C_{P-E}\otimes Z.',18)
+p('The choice of parity makes the two ends of the first edge carry equal signs. They differ on each successive edge. Place a second realization by dilating only the additional channel by a factor four. Its unitary fixes the vacuum, preserves the origin algebra and commutes with the full dilation. Now <i>Z</i> and <i>X</i> lie in 4<i>I</i>.')
+top=y
+bar(M,top,U,119,faint)
+def strip_interval(a,b,t,col):
+    bar(M+137+a*73,t,73*(b-a),11,col)
+for j,st in enumerate(['Writer in either case','Sign, first realization','Sign, second realization']):
+    t=top+18+23*j
+    text(M+10,t+9,st,'Sans',9.1,ink)
+    strip_interval(.875,1.125,t,teal) if j<2 else strip_interval(3.5,4.5,t,orange)
+segment(M+137,top+85,R-17,top+85,grey)
+for j in range(5):
+    x=M+137+73*j
+    segment(x,top+83,x,top+89,grey)
+    text(x,top+102,str(j),'Sans',8,grey,'center')
+y+=131
+p('The picture takes <i>I</i> = (7/8, 9/8). The same unitary works at every resolution, so even joint histories across resolutions agree. This uses one fixed dilation origin.')
+end([('Local realization',detect(20)),('Independent channels',em(17)),('Covariance',detect(21)),('Origin ambiguity',cut(14))])
+
+
+begin(13,'Counterexample    /    What can an exterior test detect?','A sharp obstruction to joint localization',
+      'All the operations transform together, including the exchange and the replacement maps on the encoded factors. The two placements differ in their relation to a fixed surrounding interval algebra.')
+p('Write π<sub>4</sub> for the second placement and <i>X</i><sub>4</sub> for the displaced Pauli operator. Whenever an interval <i>J</i> misses 4<i>I</i>, operators in its algebra commute with <i>X</i><sub>4</sub>. The original read, however, obeys')
+equation(r'\|[\pi_4(B),X_4]\|=2\|C_{P-E}\|=1,\qquad'
+         r'\mathrm{dist}(\pi_4(B),\mathcal{A}(J))=\frac{1}{2}.',16.3)
+p('The lower bound follows by subtracting any local operator before taking the commutator. The scalar effect 1/2 gives the matching upper bound. The distant contribution also carries over 19% of the leading reply by page 7. Its role can be isolated further by using the projection <i>S</i> of page 6 as the control instead. Only the second edge then has a displaced factor, and the distance for intervals containing <i>I</i> but missing 4<i>I</i> is 1/4 by the same commutator and deletion of that edge.')
+heading('Test the returned effect itself')
+p('The centered input effect on page 5 transforms by the same representation. A constant phase on a forward step is removed by the internal modular action and leaves the tail norm unchanged. For the parity placement and intervals missing 4<i>I</i>, the triangle inequality gives')
+equation(r'\mathrm{dist}\left(\frac{\pi_4(Z_t(P))}{k_Pt^2},\mathcal{A}(J)\right)'
+         r'\geq\frac{|\zeta_t|}{2}-\frac{\mathcal{E}_P(t)}{|k_P|t^2}>0.4911'
+         r'\quad (0<t\leq0.002).',15.3)
+p('The error ratio increases under the displayed majorant on page 5. This bound is for the normalized effect. The physical probability difference of this example is tiny. The raw final reader has the full 1/2 distance without any normalization.')
+note('Where the equivalence ends',
+     'As I shrinks around 1, the sign shrinks around 4. No interval shrinking around 1 contains the full read. Conjugation preserves the internal inclusions and joint vacuum laws of the observed histories. It moves nonzero ambient cuts on the second current. Comparing those cuts with the record would detect the change. This is an algebraic placement, with no claim of a physically instantaneous implementation at separated sites.',True)
+end([('Placement choices',detect(22)),('Support test',em(13)),('Compared cuts',cut(5)),('Operational ambiguity',prior(12))])
+
+
+begin(14,'Resolution    /    A fixed record at a positive coordinate','The history itself forbids a point limit',
+      'A new implementation at every scale is a different requirement from localizing one unchanged record more precisely. The ambient dilation history gives a test using only two-point functions.')
+p('Keep the vacuum representation of page 11. With <i>T</i> the first writing step define the observed commutator')
+equation(r'f(s)=\langle\Omega,[T^*,V_s T V_s^*]\Omega\rangle,\qquad'
+         r'f(0)=e(1-b^{-1})>0.',17)
+p('The value at zero uses ψ(<i>F</i>) = <i>e</i>/<i>b</i>. By continuity the function remains nonzero on an open neighborhood of zero. Suppose the writer belongs to the interval (α, β) with 0 &lt; α &lt; β. When |<i>s</i>| is at least log(β/α) the two open intervals are disjoint and the commutator vanishes. Consequently')
+equation(r'\log(\beta/\alpha)\ \geq\ \sup\{|s|: f(s)\ne0\}\ >0.',17.5)
+p('This bound depends only on the fixed observed history. Even different embeddings that preserve that history cannot shrink the log width to zero. The same obstruction applies to a common interval for writing, reading and intermediate operations since it already contains the writer.')
+heading('Which clock must broaden?')
+p('Normalize <i>v</i> = <i>T</i>Ω/√<i>e</i>. Write <i>V</i><sub>s</sub> = exp(<i>isK</i><sub>amb</sub>) and put <i>L</i> = log(β/α). Commutation at that shift gives')
+equation(r'e\,|\langle v,V_L v\rangle|=|\langle T^*\Omega,V_{-L}T^*\Omega\rangle|\leq e/b.',17)
+p('For any real frequency γ, the spectral theorem and |1 − exp(<i>ix</i>)| ≤ |<i>x</i>| then imply')
+equation(r'L\,\langle |K_{\rm amb}-\gamma|\rangle_v\ \geq\ 1-b^{-1}=1/3.',17.6)
+p('Thus a sharp internal frequency of the writer cannot be its entire ambient dilation spectrum. The bound allows infinite absolute moment. It applies also to a new family of writers having the same arithmetic weights at every resolution.')
+note('Two limiting procedures',
+     'The intervals (ε, 2ε) shrink in ordinary length towards the origin while keeping log width log 2. Intervals shrinking to a fixed positive point have vanishing log width. They require new histories. No conclusion about the location of a physical origin follows from either limit.')
+end([('Affine action',em(11)),('Dilation overlap',front(13)),('State weights',window(6)),('External clock',detect(21))])
+
+
+begin(15,'Positive energy    /    A lower bound for the sign channels','How much does shrinking cost?',
+      'Now use the positive translation generator of the selected current, with no conversion to physical joules. The localization of the writer by itself gives a bound for the full nonselective preparation.')
+p('Let the writer be localized in an interval of length ℓ. Put <i>U</i>(<i>a</i>) = exp(<i>iaP</i><sub>+</sub>) and let μ and ν<sub>*</sub> be the spectral measures of <i>P</i><sub>+</sub> in <i>T</i>Ω and <i>T</i>*Ω, of masses <i>e</i> and <i>e</i>/<i>b</i>. The only invariant vectors are vacuum multiples by positivity of one-particle momentum on the Fock space. Both measures have zero atom at zero because ψ(<i>T</i>) = 0.')
+equation(r'h(a)=\langle\Omega,[T^*,U(a)TU(a)^*]\Omega\rangle'
+         r'=\int e^{iap}\,d\mu(p)-\int e^{-iap}\,d\nu_*(p).',15.6)
+p('This continuous function vanishes for |<i>a</i>| ≥ ℓ. Its inverse Fourier transform <i>g</i> with factor 1/(2π) is a continuous density for the signed measure. Positive energy gives <i>g</i> ≥ 0 on the positive side and <i>g</i> ≤ 0 on the negative side. Thus <i>g</i>(0) = 0. Integrating |<i>a h</i>(<i>a</i>)| yields')
+equation(r'0\leq g(p)\leq A p\quad(p>0),\qquad A=e(1+1/b)\ell^2/(2\pi).',17)
+p('The smallest first moment under this envelope and mass <i>e</i> is obtained by filling the envelope from zero to <i>p</i><sub>0</sub> = √(2<i>e</i>/<i>A</i>). Indeed subtract this candidate from <i>g</i> on the positive side and integrate against <i>p</i> − <i>p</i><sub>0</sub>. The integrand is nonnegative and the masses cancel. Hence')
+equation(r'\ell\int p\,d\mu(p)\geq \ell\,\frac{2ep_0}{3}'
+         r'=\frac{4e}{3}\sqrt{\frac{\pi}{1+1/b}}.',17.6)
+heading('Average both signs and keep both Kraus branches')
+p('The average output density in the ambient vacuum representation is the sum of vector densities for <i>cE</i>Ω, <i>dT</i>Ω and (1 − <i>E</i>)Ω. Drop the two other nonnegative energies. The argument also works with infinite energies by monotone spectral truncation.')
+equation(r'\ell\,\overline{E}_+\ \geq\ \frac{4d^2 e}{3}\sqrt{\frac{\pi}{1+1/b}}>0.38507.',19)
+p('This is a necessary condition for these Kraus preparations in the current net. It supplies neither a finite-energy construction nor an ATG tensor-height estimate. It gives no physical entropy coefficient.')
+end([('Positive generator',em(14)),('Current locality',em(13)),('Null information bound',bound(2)),('Branch costs',cut(6))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
