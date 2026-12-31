@@ -241,4 +241,110 @@ For $a>0$ the maximum occurs at $\cos\theta=1-b_0^2$. At $\sin\theta=0$ a lower 
 Take one fixed finite memory, fresh identical faithful finite records and a fixed unitary collision. Suppose the whole memory converges to a pure state $P$ from a different initial state. By continuity, $P$ must be fixed. Since the input record has full support, the unitary must send $P\otimes\mathcal H_{\rm record}$ into itself. Equality of dimensions makes this subspace reducing. Consequently the expectation of $P$ is conserved at every step, contradicting convergence to one.
 
 This argument concerns convergence of the entire finite memory with a faithful supply. It does not forbid a pure subsystem of a larger mixed output, a transient maximum or varying the contact as the intended duration increases. Page 6 uses the last option.
+\pg{09}{Two paths with different responses to reversal}{COHERENT ADDITION AND SUBTRACTION OF LOGARITHMIC GAPS}
+Use a register with levels $0,1,2,3$ of relative weights $1,q,c,y$. Realize them by the all-lower state and the three single excitations of matched $q,c,y$ cells. The flag is level 1. Here $c=6/5$, $e=8/7$, $v=7/6$ and $y=7/5$. Page 6 applies to any chosen pair. Define
+\[
+\begin{array}{c|cccc}
+       & A & B & C & D\\ \hline
+ g\longrightarrow h &0\to2&1\to2&2\to3&0\to3\\
+ z &c&e&v&y
+\end{array}
+\]
+so $c/q=e$ and $y/c=v$. A letter with subscript $r$ denotes $R_z(r\pi)$ in its indicated plane. In the following lists the \emph{leftmost} operation happens first. Starting at level zero, split and transfer along either path,
+\[
+\begin{array}{c|c|c}
+ &\text{Operations in time order}& \text{Relative phase of level 1}\\ \hline
+ \text{Even}& A_{1/4},B_{-1/2}&\eta_c\bar\eta_e\\
+ \text{Odd}& D_{1/4},C_{-1/2},B_{-1/2}&\eta_y\bar\eta_v\bar\eta_e .
+\end{array}
+\]
+Indeed a positive half rotation sends $g$ to $\eta_z h$ in ket notation. A negative half rotation sends $h$ to $\bar\eta_z g$. Both outputs have equal moduli and both wind as $e^{\ii\Om t}$. Only the second changes sign when the common pulse reverses.
+
+\subh{If a required signal is missing}
+A forward path may strand an excitation in a helper while leaving the flag lower. To clear the helpers on the prepared inputs as well, use
+\[
+ \begin{aligned}
+ &A_{1/2}, B_{-1/4}, A_{-1/2},\\
+ &D_{1/2}, C_{-1/2}, B_{-1/4}, C_{1/2}, D_{-1/2}.
+ \end{aligned}
+\]
+The two sides of the middle operation undo one another on the untransferred amplitude. If any mark is absent, the middle exchange acts trivially on the reached state or is itself absent. Both paths then return to level zero. Each inverse uses new records. These identities hold in the mean dynamics, with finite errors bounded on p.~6.
+\pg{10}{Read the polarity as a population}{THE CLOSING EXPERIMENT USES NO EXTERNAL PHASE STANDARD}
+With the same memory use the sequence
+\[
+              A_{1/4},\ C_{1/2},\ D_{1/4},\ C_{-1/2},\ B_{-1/2}.
+\]
+After the first two stages the state is $(\ket0+\eta_c\eta_v\ket3)/\sqrt2$. The third combines the paths and the last two move the level 3 amplitude to the flag. Hence
+\[
+     p_{\rm flag}=\tfrac14|\eta_y+\eta_c\eta_v|^2
+              =\tfrac12(1+\real(\eta_y\bar\eta_c\bar\eta_v)).
+\]
+The real part on the right is the imaginary part of the normalized loop on p.~4. All common time translations cancel. The two equal splittings maximize the contrast of this comparison. They are specified settings, with no derivation as logical quarter-turns.
+
+\noindent\includegraphics[width=\linewidth]{comparison.pdf}
+
+{\small\color{grey}Ideal probability as a relative phase is applied to the $7/5$ input only. This scan diagnoses the readout. No relative phase shift is needed to discriminate the two signs at the left edge.}
+
+\subh{Finite preparation}
+For $s=140$ the five streams together use $36{,}210{,}787{,}772{,}901$ records at one percent guaranteed error. The numerical upper probabilities are $0.9938444$ and $0.0028922$ for positive and reversed pulses. Thus a fixed receiver can read a distinction in the original input. Reversing the sign of just the $D$ contact interchanges the ideal outputs with unchanged preparation and coupling norms. The experiment distinguishes pulse polarity relative to a receiver convention.
+\pg{11}{One autonomous generator can run the sequence}{LOCAL TRANSPORT WHEN THE DEVICE IS SUPPLIED}
+For $N$ successive collisions use a line of $N+1$ stations with identical memories, one fresh packet on each link and one mobile marker. The term on link $j$ performs $U_{\theta_j}$ on the memory at $j-1$ and its packet, then swaps that memory with the one at $j$. Write $W_j$ for this unitary. It conserves the total free energy. With $\ket j$ denoting the marker position, add the static operator
+\[
+ H_{\rm run}=\sum_{j=1}^N
+   \frac{2\kappa}{N+1}\sqrt{j(N+1-j)}
+   \left(\ketbra j{j-1}\otimes W_j+
+               \ketbra{j-1}j\otimes W_j^*\right).
+\]
+One marker hop can be a local exchange of a special color with a nonspecial neighbor. For each fixed ordered list of the other colors the displayed formula is exact. A term has norm at most $\kappa$ and meets two neighboring stations and one packet. Each station meets at most two links. Three matched bits and a marker register per station suffice for the routes on p.~9.
+
+\subh{Why backwards hops do no harm}
+On the sector labeled by $j$, change frame by $W_j\cdots W_1$ with the empty product at the start. Conjugation removes all link unitaries. The remaining hopping matrix is $4\kappa J_x/(N+1)$ in the spin-$N/2$ representation. A rotation by $\pi$ transfers $\ket0$ to $\ii^N\ket N$ in the positive exponential convention. In physical records the final operation at
+\[
+                     t_{\rm prep}=\pi(N+1)/(4\kappa)
+\]
+is exactly $W_N\cdots W_1$ up to that common phase and the commuting free motion. This proves the sequential reduction with arbitrary reference systems. Traversing an edge backwards undoes its earlier action.
+
+\boxx[alert]{\warn{Conditions}This family has uniform degree and strength. The length, edge coefficients, signs, input placement and launch state are chosen for the task. A single finite time-independent Hamiltonian executes each instance. There is no derivation of this family from the independent pulses.}
+\pg{12}{What starts the transport?}{ENERGY TRANSFER, RELATIVE ENTROPY AND HARDWARE}
+The time-independent terms on p.~11 conserve the original free modular energy. In the ideal active reference the flag has half its population in the level of larger $h$. Its change in $\langle K\rangle$ is $-\Om/2\simeq-0.0243951$ in nats relative to the supplied lower flag. The rest absorbs the opposite change if the helpers are cleared. The sign follows from $K=-\log h$. Preparing the input records has a different cost.
+
+\subh{Two prices for a launch}
+Use a tracial color register of size $D$ at each station. Reserve one color as the marker. Prepare that color at the first station and independent uniform nonspecial colors elsewhere. The reference probability of the conditioning event is $D^{-1}(1-1/D)^N$. The relative entropy is
+\[
+        C_{\rm start}=\log D+N\log\frac D{D-1}.
+\]
+The color energy is constant. For binary registers $C_{\rm start}=(N+1)\log 2$. Choosing $D=N+1$ gives $\log(N+1)+1+O(1/N)$ by increasing the local dimension. Conditioned on already having exactly one marker, its position alone costs $\log(N+1)$. These are different resource assumptions.
+
+\subh{The memory must also be available}
+In the matched hardware model each station has the required pairs. All other memories may be stationary. Initializing the first one lower on each of three pairs costs $\sum_z\log(1+z)$ in relative entropy with respect to the normalized pair states. If instead each slot must be found from a full independent triple by selecting the prescribed cells, conditioning all stations additionally costs
+\[
+              (N+1)\sum_z-\log[(1+z)p_z].
+\]
+This price can dominate the pulse cost. The sum runs over the memory ratios, for example $q,c,y$. The address labels remain at their sites when level labels are swapped.
+
+\boxx{\tagline{Accounting rule}The pulse energy is computed on pp.~16--20. These launch and selection entropies quantify restrictions of the reference state. Pricing their physical manufacture or their ATG operator height requires a specified implementation.}
+\pg{13}{A lower bound for any conserving receiver}{THE COST OF MAKING THE PHASE REFERENCE NEARLY PURE}
+For an orbit $\sigma(t)$ of a state with derivative $\dot\sigma$ at zero use the right logarithmic derivative Fisher information
+\[
+ \mI(\sigma)=\Tr(\dot\sigma\,\sigma^{-1}\dot\sigma)
+   =\sup_X\left\{2\real\Tr(X^*\dot\sigma)-\Tr(\sigma XX^*)\right\}.
+\]
+Completing the square gives the equality for invertible densities. Use the supremum at a boundary state. A pure state moving off its support has infinite information in this metric. This quantity is useful for preparing a nearly pure output. It need not equal the attainable classical information of a measurement.
+
+\subh{Data processing and products}
+Pull an output test $X$ back through the unital completely positive adjoint of a channel. The linear term is unchanged. The Schwarz inequality bounds the pulled-back quadratic cost by the output cost. Thus the supremum cannot increase under a parameter-independent channel. Expanding the product derivative gives additivity for faithful independent factors since the cross terms contain $\Tr\dot\sigma=0$. A fixed auxiliary, even if pure, can be absorbed into the channel.
+
+\subh{Test the local qubit}
+Use its phase $\phi$ as parameter, so the derivative is $\ii[Q,\rho]$. At contrast $C=2|\rho_{10}|$,
+\[
+       \mI(\rho)=\frac{|\rho_{10}|^2}{\det\rho}
+                            \ \ge\ \frac{C^2}{1-C^2}.
+\]
+Trace distance $\delta<1/2$ from an equatorial pure state gives $C\ge1-2\delta$ by measuring along the target equator. The output must therefore carry at least
+\[
+                   K_\delta=\frac{(1-2\delta)^2}{4\delta(1-\delta)} .
+\]
+At $\delta=0.01$ this is $24.2525\ldots$.
+
+\boxx{\tagline{Why a single prepared input suffices}The processor conserves total energy and receives no additional moving reference. Covariance supplies the whole local orbit and its derivative from the one output. The test does not assume that the device works on arbitrary inputs.}
 \end{document}
