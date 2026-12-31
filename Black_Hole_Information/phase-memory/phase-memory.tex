@@ -1,0 +1,244 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can arithmetic build a local phase reference?},
+pdfsubject={Long preparations, the modular energy of a pulse and signed arithmetic interference},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}PHASE MEMORY\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can arithmetic build a local phase reference?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{5dac7e3}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/5dac7e3f53658e70c1c61880184c48646d7cec3b/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\sg}{\mathsf s}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
+\newcommand{\cycle}[1]{\bhi{autonomous-cycle}{autonomous cycle}, p.~#1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\X}{X_q}
+\newcommand{\Vi}{\mathcal V}
+\newcommand{\trigger}[1]{\bhi{resonant-trigger}{trigger study}, p.~#1}
+\newcommand{\kb}{K_{\rm c}}
+\newcommand{\upf}{P_{\rm up}}
+\newcommand{\cl}{\mathcal T}
+\newcommand{\ang}{\vartheta}
+\newcommand{\hc}{H_{\rm c}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\laststudy}[1]{\bhi{phase-return}{phase study}, p.~#1}
+\newcommand{\lh}[1]{\bhi{local-history}{local history study}, p.~#1}
+\newcommand{\mv}[1]{\bhi{moving-source}{source study}, p.~#1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\tx}[1]{\textsf{\small #1}}
+\newcommand{\rs}{\rho_s}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\begin{document}
+\color{ink}
+
+
+
+\pg{01}{Can arithmetic build a local phase reference?}{LONG PREPARATION, MODULAR ENERGY AND ORIENTATION}
+\boxx{\tagline{A signed signal exists.}Three original pulse components have a relative phase of $+\pi/2$ throughout the calibration interval. The phase survives a common modular wait. A local device can accumulate a strong reference from these weak records. The preparation alone selects neither the device nor the sign of its response.}
+
+\noindent\includegraphics[width=\linewidth]{network.pdf}
+
+\subh{An observable difference}
+Both paths carry frequency $\Om=\log(21/20)$. Reverse the preparation pulse on every record. The straight path keeps its sign and the upper path changes sign. In an explicit interference experiment at $s=140$, the computed flag probability goes from $0.99384$ to $0.00289$. No external phase standard is used to compare the paths.
+
+\subh{The resources matter}
+The limit of a long stream of identical exchanges has little contrast in the direct model. A sequence of weak, calibrated exchanges can instead prepare one almost pure reference. We bound the necessary and sufficient numbers of independent inputs, the modular energy of pulsing them and the additional cost of starting a local transport mechanism.
+
+A continuous choice of output phase leaves the working assumptions and cost unchanged. Knowing that the preparation distinguishes the two signs therefore does not derive an oriented quarter-turn on the logical register.
+
+{\small\color{grey}The experiment follows the \lh{24}. The parameter $s=140$ is a benchmark. The calibrated pulse strength $s_*$ is known here only to lie in $(6,3290)$. Numerical predictions at the benchmark are distinguished from interval guarantees.}
+\pg{02}{What counts as a phase reference?}{THE ORIGINAL ARITHMETIC INPUT AND A LOCAL OUTPUT}
+In the \window, write $L_j=\operatorname{lcm}(1,\ldots,j)$. Each arm has $0<x\le1$ and $y\in L_{\lfloor1/x\rfloor}\zh$. The trace and state use $\dd x\,\dd y/V$ and $\dd x\,\dd y/(Zx)$ with Haar probability $\dd y$. The state, trace, state triple has density $h=(V/Z)^2/(x_1x_3)$ relative to the normalized triple trace $\tau_3$. For compressed rational multiplication $w_z$, put
+\[
+\begin{aligned}
+ V_z&=e^{\ii\eps\log(x_1/x_2)\log z}
+                 (w_z\otimes w_z\otimes w_{1/z^2}),\quad hV_z=zV_zh,\\
+ b_z&=\tau(w_z^*w_z),\quad \lambda_z=b_z^2 b_{z^2},\qquad
+ G=\sum_{z>1}\lambda_z(V_z+V_z^*),\\
+ h_s&=e^{\ii sG}h e^{-\ii sG},\qquad H=\log h,\qquad K=-H .
+\end{aligned}
+\]
+The sum is over positive rationals. The address sign $\eps$ is fixed. Vector evolution is $e^{\ii tH}$ and modular energy is the expectation of $K$. The cost of the pulse is $D(h_s\Vert h)$ in nats by entropy invariance. A change of $s$ differs from free evolution after preparation.
+
+\subh{A covariant output}
+Use one supplied matched $q=21/20$ flag with upper projection $Q$ and free generator $\Om Q$ up to a scalar. The target on a common shift of the active input records by $t$ is
+\[
+ \ket{+_\phi}=\frac{\ket0+e^{\ii\phi}\ket1}{\sqrt2},\qquad
+               \phi=\Om t+\phi_0 .
+\]
+We ask for trace distance at most $\delta$ on the output qubit. Equivalently for our error bounds, work in the free frame and restore the known evolution at readout. The contrast is $2|\rho_{10}|$. We also test a missing source against the lower state.
+
+\boxx[alert]{\warn{Scope}One qubit supplies a phase for an interference test. This is a preparation task. It does not ask for unlimited reuse, a classical estimate of arbitrary precision or the sharp history of the original flag.}
+\pg{03}{Four marks that stay available}{NO CONDITIONING ON SUCCESSFUL SENSOR HITS}
+On an isolated $z$ pair absorb the address phase into the upper basis. Write $T_z=\ketbra01$ for the lowering operator, zero on the complement. The initial masses are $p_z,zp_z$. The restricted pulse is $e^{\ii u_z X}$ with $u_z=s\lambda_z$. Its lower and upper masses and its complex mean after a free wait are
+\[
+\begin{aligned}
+ l_z&=p_z[1+(z-1)\sin^2u_z],\quad
+ h_z^{\rm up}=p_z[z-(z-1)\sin^2u_z],\\
+ \langle T_z\rangle_t&=-\ii a_z e^{\ii t\log z},\qquad
+ a_z=\tfrac12p_z(z-1)\sin(2u_z).
+\end{aligned}
+\]
+The unused probability $1-(1+z)p_z$ remains in every record. Idle records have $s=0$. Reversing $s$ changes only the sign of $a_z$ in these data.
+
+\subh{An explicit isolation test}
+For reduced $z=A/B$ take $3/5<x_1,x_2<1/z$, $4/5<x_3<1$, $\gcd(y_1,y_2)=B$ and $\max\{k:k^2\mid y_3\}=A$. Also require $y_3/A^2$ even for $7/5$ and the optional $4/3$. Candidate ratios $i/j$ have $i\mid A,j\mid B$ and $\sqrt{4/5}<i/j<5/3$. Direct enumeration leaves $1,z$. The evenness ensures the upper third coordinate meets its shell requirement. The mass is
+\[
+ p_z=\frac{\log(5/(3z))(1/z-3/5)\log(5/4)}
+               {VZ^2(AB)^2\zeta(2)^2}
+     \begin{cases}1/3&\text{extra evenness},\\1&\text{otherwise}.\end{cases}
+\]
+The primitive pair and squarefree residual tests yield the two zeta factors. A squarefree residual is even with probability $1/3$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mark & Lower mass & $a_z$ above on $[6,3290]$ & First positive zero\\\midrule
+$6/5$ & $1.243\,10^{-5}$ & $6.295\,10^{-9}$ & $3721.02$\\
+$8/7$ & $4.828\,10^{-6}$ & $6.626\,10^{-10}$ & $9809.13$\\
+$7/6$ & $7.587\,10^{-6}$ & $3.096\,10^{-9}$ & $3848.92$\\
+$7/5$ & $7.912\,10^{-7}$ & $1.665\,10^{-10}$ & $17907.54$\\
+\bottomrule\end{tabular}\end{center}
+{\small\color{grey}Masses and zeros are rounded. The zeros are $\pi/(2\lambda_z)$. The separate direct $q$ cell is the one in the \localref{6}.}
+\pg{04}{The preparation contains a signed loop}{A STATIONARY OBSERVABLE OF THREE INDEPENDENT RECORDS}
+Use the ordered ratio identity $y=cv$ with $y=7/5$, $c=6/5$, $v=7/6$. Write
+\[
+  L=T_y\otimes T_c^*\otimes T_v^*,\qquad
+  X_\triangle=L+L^*,\qquad Y_\triangle=(L-L^*)/(2\ii).
+\]
+The letters denote ratios here. The total free generator has commutator $(-\log y+\log c+\log v)L=0$ with $L$. Thus both quadratures survive a common wait, even if the wait is random.
+
+\boxx{\tagline{Exact phase on the prepared state}With the marked lowering operators of p.~3 and independent, simultaneously pulsed records,
+\[
+      \langle L\rangle=\ii a_y a_c a_v,\qquad
+      \langle Y_\triangle\rangle>3.247\,10^{-27}
+                        \quad (6\le s\le3290).
+\]
+At $s=140$ the imaginary part exceeds $4.106\,10^{-23}$. All three individual means reverse under $s\mapsto-s$, so the loop reverses as well.}
+
+Multiplying the three expectations proves the claim. No time origin enters. The measured phase is the argument of a very small correlation. It is not a quarter-turn operator acting on an arbitrary input. In particular, the loop on independent triples is a transition between two different joint configurations with equal total energy.
+
+\subh{A current once a coupling is supplied}
+Average the product of the three restricted marked pulse generators over the common free flow. Only $\lambda_y\lambda_c\lambda_v X_\triangle$ remains, since $\log c,\log v$ are rationally independent. If $+\gamma X_\triangle$ drives the evolution, the initial rate of change of the upper population at $y$ is
+\[
+      \ii\gamma\langle[Q_y,X_\triangle]\rangle
+          =2\gamma\,\imag\langle L\rangle .
+\]
+This gives an explicit directional response for a specified positive contact. Taking a tensor product, averaging and then applying that term as a Hamiltonian is a physical choice. The independent pulse generators add across sites.
+\pg{05}{Which orientation does arithmetic determine?}{A FREQUENCY, A RELATIVE SIGN AND A RECEIVER CONVENTION}
+\subh{The frequency follows from covariance}
+Let $\mathcal E$ be a deterministic processor realized by a conserving unitary with additional stationary inputs. If $\rho(t)$ is the common time translate of the inputs then its local output satisfies
+\[
+ \mathcal E(\rho(t))=e^{\ii t\Om Q}\mathcal E(\rho(0))e^{-\ii t\Om Q}.
+\]
+This follows by moving the simultaneous evolution through the unitary and tracing out the other systems. Every nonzero output component $\rho_{10}$ therefore winds in the positive direction for the convention on p.~2. Producing the conjugate winding on that same ordered transition would violate covariance. This is a genuine restriction.
+
+\subh{The pulse has a relative polarity}
+Page 4 defines its sign relative to the ordered, dressed arithmetic arrows and the choice $e^{+\ii sG}$. A change of coordinates conjugating both observable and state leaves the expectation unchanged. Taking $L^*$ instead interchanges the endpoints and reverses the sign. Changing $s$ to $-s$ is a different preparation. It is distinct from waiting for a negative modular time or reversing the common address dressing.
+
+\subh{The receiver has a free phase}
+For a receiver starting in a diagonal state, conjugate its entire interaction by the local $R_\theta=e^{\ii\theta Q}$. The output changes by $\rho_{10}\mapsto e^{\ii\theta}\rho_{10}$. Every support size, operator norm, total conservation law, input state, charge probability and modular energy debit stays the same. With a moving register, conjugate the corresponding level at every station. This also preserves the transport rates. Even restricting to real matrices permits $R_\pi$.
+
+\boxx{\tagline{Decision}With the measurement held fixed these are physically different receivers. A fixed comparison can detect the phase change. Neither the preparation cost nor agreement with the original modular clocks selects the interaction sign. The original product evolution itself supplies no intersite receiver, as in the \mv{3}.}
+\pg{06}{Accumulate one mark at a time}{A BOUNDED CONSERVING INTERACTION ON TWO LEVELS}
+Suppose a memory transition $S=\ketbra{h}{g}$ has gap $\log z$. Use one new marked record at a time. Keep all free energies on. In the free frame a contact of dimensionless angle $\theta$ is
+\[
+ U_\theta=e^{\ii\theta V},\qquad
+ V=S\otimes T_z+S^*\otimes T_z^*,\qquad \|V\|=1 .
+\]
+It commutes with the sum of free generators. Set $\langle T_z\rangle=-\ii a_z\eta_z$ where $|\eta_z|=1$ when active and $\eta_z=0$ when idle. The mean generator is $M=-\ii a_z(\eta_z S-\bar\eta_zS^*)$.
+
+\boxx{\tagline{One stream}To approximate the rotation
+\[
+ R_z(\beta)=\exp\big[\beta(\eta_z S-\bar\eta_z S^*)\big]
+\]
+use $n$ equal contacts of angle $\theta=\beta/(na_z)$ with fresh independent inputs. The resulting trace distance error on the memory, including any reference, is at most
+\[
+                 \frac{\beta^2}{n}\left(\frac{zp_z}{a_z^2}+1\right).
+\]
+For an idle stream keep the same angle and compare to the identity.}
+
+\subh{Proof}
+Purify one record. Compress $U_\theta$ back onto its initial purification to obtain the contraction $F_\theta=\langle e^{\ii\theta V}\rangle$. Its value and derivative at zero agree with $e^{\ii\theta M}$. Its second derivative has norm at most $\|\langle V^2\rangle\|\le zp_z$ by bounding the two factors of $V$ around the unitary. The mean evolution has second derivative norm at most $a_z^2$. Integration gives a norm difference $d\le(zp_z+a_z^2)\theta^2/2$.
+
+The remaining positive output after this compression has trace at most $2d$. The compressed contribution differs from the ideal output by at most $2d$ in trace norm. Divide their sum by two and telescope the channels by contractivity. No division by a successful-hit probability occurs. The output bound allows disturbance to the spent records.
+\pg{07}{When does a long wait help?}{WEAK CONTACTS VERSUS ONE FIXED EXCHANGE}
+For a direct $q$ record, $R_q(\pi/4)$ sends the supplied lower flag to $(\ket0+\eta_q\ket1)/\sqrt2$. At $s=140$ a sufficient count for one percent error is $117{,}674{,}813{,}038{,}937{,}881$. The angle of each collision is set from that count. The final numerical contrast is $0.98517$.
+
+\noindent\includegraphics[width=\linewidth]{growth.pdf}
+
+\subh{An exact recurrence with no target angle}
+Fix the angle $\theta$ instead and take $\eta_z=1$. In the real register frame write $x=2\real\rho_{10}$ and $b=\rho_{00}-\rho_{11}$. Use $\ell=l_z$, $h'=h_z^{\rm up}$, $m=\ell+h'$, $a=a_z$, $C=\cos\theta$, $S=\sin\theta$. On each contact,
+\[
+ \begin{aligned}
+ x'&=(1-m(1-C))x+2a S b,\\
+ b'&=(1-m S^2)b+(\ell-h')S^2-2a S C x.
+ \end{aligned}
+\]
+Indeed only $\ket{0,1}$ and $\ket{1,0}$ mix, by the matrix $C I+\ii S X$. Trace over that record and include the unused mass.
+
+For $|C|<1$ the channel strictly contracts trace distance on the qubit. A faithful record contains a positive mixture component maximally mixed on its pair. That component multiplies the transverse and longitudinal differences by $C,C^2$ respectively. The remaining channel is contractive. Thus the recurrence has a unique attracting fixed point.
+\pg{08}{A fixed exchange settles at low contrast}{LIMITS OF PASSIVE ACCUMULATION}
+Put $d=(h'-\ell)/m$ and $b_0=2a/m$. Solving the two stationary equations on p.~7 gives
+\[
+ x_\infty=\frac{-b_0d\sin\theta}{1-(1-b_0^2)\cos\theta},
+ \qquad
+ \max_\theta|x_\infty|=\frac{|d|}{\sqrt{2-b_0^2}} .
+\]
+For $a>0$ the maximum occurs at $\cos\theta=1-b_0^2$. At $\sin\theta=0$ a lower input develops no coherence. The direct cell has $b_0^2+d^2=1/41^2$. At $s=140$ the maximum magnitude is $0.01724649\ldots$ and the angle is about $4.78\,10^{-5}$. For small positive angles the late sign is opposite to the first increment from the lower state.
+
+\noindent\includegraphics[width=\linewidth]{stationary.pdf}
+
+\subh{An obstruction beyond this recurrence}
+Take one fixed finite memory, fresh identical faithful finite records and a fixed unitary collision. Suppose the whole memory converges to a pure state $P$ from a different initial state. By continuity, $P$ must be fixed. Since the input record has full support, the unitary must send $P\otimes\mathcal H_{\rm record}$ into itself. Equality of dimensions makes this subspace reducing. Consequently the expectation of $P$ is conserved at every step, contradicting convergence to one.
+
+This argument concerns convergence of the entire finite memory with a faithful supply. It does not forbid a pure subsystem of a larger mixed output, a transient maximum or varying the contact as the intended duration increases. Page 6 uses the last option.
+\end{document}
