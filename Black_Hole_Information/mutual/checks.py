@@ -394,6 +394,48 @@ def shift_quadrature():
     save('shift','height labels sum limit abs_error',rows)
     print('Rational-shift sum at height 768: '+rows[-1][2]+', continuum '+shape(exact)+'.')
 
+
+
+def direct_matrix_control():
+    # A finite partial-shift graph is an independent algebra/sign check, not Haar integration.
+    from scipy.linalg import expm
+    labels=[2,3,4,5,6,8,9,12]
+    n=len(labels)
+    tau=np.full(n,1./n)
+    psi=1./np.array(labels)
+    psi/=psi.sum()
+    def W(q):
+        return np.array([[float(i==q*j) for j in labels] for i in labels])
+    ratios=sorted({Q(i,j) for i in labels for j in labels if i>j})
+    L={q:old.midpoint(old.mass(q)[0])**2*old.midpoint(old.mass(q*q)[0]) for q in ratios}
+    A=sum(L[q]*np.kron(W(q),W(q).T) for q in ratios)
+    F=A+A.T
+    U=expm(8j*F)
+    mixed=np.kron(tau,psi)
+    same=np.kron(psi,psi)
+    require(np.linalg.norm(U@np.diag(same)@U.conj().T-np.diag(same))<1.e-13,
+            'matched arithmetic state must be stationary')
+    count=0
+    for T in (Q(3,2),Q(4,3)):
+        for r in (Q(2),Q(3),Q(5,2),Q(6,5)):
+            v=W(T/r)@W(r)
+            if not np.any(v):
+                continue
+            require(np.array_equal(v,W(T)@W(r).T@W(r)),'matched domain')
+            P=np.diag(v.T@v)
+            X=np.kron(v,v.T)
+            slope=mixed@np.diag(F@X-X@F)
+            close(slope,-L[T]*(1-1/float(T))*(P@tau)*(P@psi))
+            def corr(Y):
+                return mixed@np.diag(U@Y@U.conj().T)
+            measured=np.kron(phase(kappa(T/r),1.)*W(T/r)@(
+                phase(kappa(r),1.)*W(r)),(phase(kappa(T),1.)*v).conj().T)
+            close(corr(measured)/corr(X),phase(kappa(T/r),1.)*phase(kappa(r),1.)/
+                  phase(kappa(T),1.))
+            count+=1
+    require(count>=4,'matrix coverage')
+    print(f'64-state opposite-pair control. Matched stationarity, {count} slopes and route ratios passed.')
+
 if __name__=='__main__':
     window_test()
     norm_bound()
@@ -405,3 +447,4 @@ if __name__=='__main__':
     sparse_test()
     contact_kernel()
     shift_quadrature()
+    direct_matrix_control()
