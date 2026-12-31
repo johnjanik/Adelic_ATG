@@ -283,4 +283,83 @@ to $D-1$ and $\log D$. Both have norm below one. Unitary conjugation is isometri
 \subh{Between the nodes}
 Both diagonal ranges are below one. Centering them and applying the derivative argument of p.~5 bounds the second derivative of each edge by $(4/110)^2/2$. Linear interpolation on unit steps costs at most one eighth of this per edge.
 \boxx{\tagline{Uniform upper bounds}In table order the signed sums are below $-0.003762$, $-0.001810$ and $-0.001622$ on $[998,1002]$. By the \prior{9} the corresponding isolated triangle in the last example has positive current on this interval. No sampling is used here.}
+\pg{12}{Sampling a complete arithmetic orbit}{CONDITIONAL HAAR LAWS WITHOUT A LIST OF FAVORED SHAPES}
+For a ratio $z$ draw a source from $\mu$ conditional on $z\in\R_\xi$ and multiply the final mean by $p_z$. For $z=1$ this is the original law. The current sampler restricts both source and specified target reciprocal coordinates to $[1,40)$. Page 16 accounts for this restriction in the sign tests.
+
+\subh{Sample the shells}
+Use the cells of p.~8. Choose a cell with probability proportional to its integral. Within a cell draw $\log u$ uniformly on state arms and $1/u$ uniformly on the trace arm. The finite coordinate is $Y_i=M_i K_i$ with $K_i$ independent Haar variables.
+
+\subh{Reveal only the needed prime digits}
+First draw $n=\gcd(K_1,K_2)$ and $f=\max\{e:e^2\mid K_3\}$. Each has law $1/(\zeta(2)j^2)$. For a uniform $T$ on $(0,1)$ propose $j=\lfloor 1/T\rfloor$ and accept with probability $(j+1)/(2j)$. The proposal mass is $1/(j(j+1))$.
+
+At a prime $p$ the residual pair after division by $n$ is primitive. Either specified side alone is divisible by $p$ with probability $1/(p+1)$, and each additional power costs a factor $1/p$. Independently $K_3/f^2$ contains $p$ with probability $1/(p+1)$. These laws follow by conditioning independent geometric valuations on minimum zero, or on valuation below two, respectively.
+
+\subh{Reconstruct the orbit}
+Restore the factors $M_i$. Only primes in those factors can change $A/f$ and $B/n$ from one. Enumerate all reduced divisors from p.~3 and test the three real inequalities and every required finite shell. For admitted real moves, $1/\sqrt{40}<r<40$, so no resulting shell exceeds $40^3$. The additional levels are allowed beyond depth 40.
+
+The program groups identical lists before taking matrix exponentials. For doubling it also saves the first and second trigonometric moments of the address phase. No cutoff on the number of positions is used.
+\pg{13}{Sampling every rising edge exactly once}{AN IDENTITY FOR MULTIPLE SOURCE LAWS}
+For $\marksum$ the three conditional means suffice. For $\loops$ the $y$ law suffices because every such loop has the same endpoint ratio. For $\asc$ most unconditioned samples have zero current. To reduce variance, use eight forward domains plus the original law. The design is as follows, in millions of draws.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Ratio&$c$&$v$&$y$&$2$&$3/2$&$4/3$&$5/4$&$5/3$&$1$\\
+\midrule
+Draws&48&48&24&12&8&6&5&3&48\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{Correct for multiple coverage}
+Let $\A$ consist of the first eight ratios. In any source coordinates put
+\[
+       \Psi=\sum_{a>b}\Js_{a\leftarrow b},\qquad
+       D_{\A}=\sum_{a>b,\ a/b\in\A}b.
+\]
+Both scale by the same factor on rebasing. For the ideal unrestricted conditional expectations $\E_z$ there is an identity
+\[
+ \asc=\sum_{z\in\A}p_z\E_z\frac{\Psi}{D_{\A}}
+       +\E_\mu\left[\un_{D_{\A}=0}\frac{\Psi}{\Tr D}\right].
+\]
+Indeed, on an orbit represented at its minimum, each forward occurrence supplies its lower weight $b$ times the mass at the minimum. These weights sum to $D_\A$. On every uncovered orbit the analogous sum is $\Tr D$. No ratio outside $\A$ is dropped from $\Psi$. Orbits with fewer than three positions vanish by stationarity.
+
+\boxx[alert]{\warn{Numerical scope}The implementation uses the depth restriction of p.~12 and numerical couplings. For this all-rising estimate we report sample standard errors only. The simultaneous tests on pp.~15--18 apply to the marked and loop sums and to the calibration.}
+
+The sampler reproduced 103 conditional intersection probabilities within 3.24 standard errors of separate shell integrals. Direct matrix exponentiation on six lists checked the eigenvector computation, pulse reversal, counting and log cancellation.
+\pg{14}{Where does the calibration cross?}{THE ORIGINAL FIRST DOUBLING EXPERIMENT}
+Use the law conditioned on the forward doubling move. Let $P$ indicate that $1/2$ is absent. Form the average on the original, undressed doubling addresses,
+\[
+ (a,d,z_\eps)=\E_2\!\left[P\left(R_{11},R_{22},
+        e^{-\ii\eps\ell\log2}R_{1,2}\right)\right].
+\]
+Subscripts denote rational levels. The common normalization cancels. By the \loadref{3},
+\[
+ x=\frac{|z_\eps|^2}{ad},\qquad
+ q=\frac{1+3x}{1-x},\qquad q=21/20\ \Longleftrightarrow\ x=1/81 .
+\]
+
+\noindent\includegraphics[width=\linewidth]{crossing.pdf}
+
+The curve joins estimates for $\eps=+1$. The shaded extremes use the simultaneous entry bounds of p.~15 for both signs, joined for readability. Only the endpoint comparisons are used. For both signs the estimated upper bound at 998 is below $0.01230494$ and the lower bound at 1002 exceeds $0.01237721$. The target is $0.012345679\ldots$.
+
+\boxx{\tagline{A local crossing}The statistical bounds and continuity place a solution in $(998,1002)$ for each sign. Local interpolation gives $1000.10$ and $1000.12$, respectively. The four separate groups span about $999.96$ to $1000.32$. Neither the separation of the two solutions nor uniqueness is resolved.}
+\pg{15}{What the confidence statement covers}{FIXED VALIDATION AFTER A SEPARATE PILOT}
+An exploratory run located the interval. Before repeating the experiment the study fixed the predictions, grid, clipping and error formula in \texttt{validation.md} at commit \texttt{31243c2}. The validation uses a different seed range and four groups per source. All reported current estimates use this second run.
+
+\subh{A bound that uses the observed second moment}
+For independent identically distributed scores $X_i$ with $|\theta X_i|\le0.8$, $\theta>0$, the product
+\[
+     \prod_{i=1}^N\frac{1+\theta X_i}{1+\theta\E X}
+\]
+has mean one. Apply Markov's inequality and $\log(1+t)\ge t-1.3t^2$ for $|t|\le0.8$ to the numerator and $\log(1+t)\le t$ to the denominator. Except with probability $e^{-13}$,
+\[
+        \overline X-\E X
+            \le \frac{13}{N\theta}+1.3\theta\,\overline{X^2}.
+\]
+Use $-X$ for the other tail. No Gaussian approximation or independence between different statistics is needed.
+
+\subh{Count all tests}
+For calibration center $(\real z,\imag z,a,d)$ scores at $(0,0.16,1.08,1.92)$ and take $\theta=0.02$. Absolute centered scores are below 40 by the real level bound and centering $R$ for the off-diagonal entry. Propagate the entry intervals through the ratio. There are $11\cdot2\cdot4=88$ quantities.
+
+For currents clip at $\pm3$ per marked score and $\pm9$ for the combined loop score. Take $\theta=0.8$ divided by that threshold. At 140, 400 and the seven integers 997 through 1003 there are three anchors times three scores (total, size three, larger), plus one loop score. This gives 90 quantities. No observed score required clipping.
+
+\boxx[alert]{\warn{Model qualification}The 356 tails cost at most $400e^{-13}<0.001$ under ideal independent sampling and exact arithmetic. Pseudorandom numbers and floating-point calculations implement this model. The probability bound cannot certify the implementation.}
 \end{document}
