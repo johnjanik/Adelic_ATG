@@ -308,7 +308,7 @@ for a,b in zip(points,points[1:]):
     segment(*a,*b,teal,1.9)
 c.setFillColor(HexColor(orange));c.circle(xaxis(1),H-yaxis(-.3035888665),3,fill=1,stroke=0)
 text(xaxis(1)+11,yaxis(-.3035888665)+3,'−0.30359','SB',8.8,orange)
-text(xaxis(1.78),top+21,'Signed contrast   L(r)','SB',8.4,teal,'right')
+text(xaxis(1.65),top+31,'Signed contrast   L(r)','SB',8.4,teal,'right')
 text(W/2,top+175,'Receiver scale   r = exp(s)','Sans',9.1,grey,'center')
 y=top+190
 p('At alignment the symplectic pairing is −45603/262144. The absolute probability difference is 0.3035888665. Zero contrast at an interior scale can mean cancellation, so the outer edges are the useful quantities.')
@@ -352,6 +352,57 @@ p('As <i>n</i> tends to infinity, the waves converge weakly to zero by translati
 heading('Recover arbitrary real amplitudes')
 p('The wave curve is norm differentiable. Form a Weyl unitary of the difference between the waves at <i>s</i> + <i>t</i>/<i>n</i> and <i>s</i> using the known scalar phase. Its <i>n</i>th power tends strongly to the wave unitary of <i>t</i> times the derivative. At the endpoint use left differences and adjoints. Integrating by Riemann sums gives all real multiples of differences. Their closed real span contains each wave by weak convergence at the remote end of the past.')
 end([('Weyl normalization',em(8)),('Current smear',em(12)),('Binary detector',origin(14))])
+
+
+begin(11,'Localization    /    Work in logarithmic position','Which algebra lies beyond the probe?',
+      'To recognize the recovered exterior, it suffices to prove density for real smears in an ordinary Sobolev norm. Here the current has a single real component.')
+heading('The right half-line as a real space')
+p('Put <i>g</i>(<i>x</i>) = <i>f</i>(exp <i>x</i>) for a real smooth smear supported compactly in the positive ray. Take unitary Fourier transforms, with a minus sign for log momentum and a plus sign for log position. The Mellin integral gives')
+equation(r'\widehat{\xi_f}(k)=-\Gamma(1-ik)e^{\pi k/2}\widehat g(k),\qquad'
+         r'\|\xi_f\|^2=\int_{\mathbb{R}}\pi k\mathrm{coth}\,(\pi k)\,|\widehat g(k)|^2\,dk.',15.6)
+p('For the first equality damp momentum by exp(−ε<i>p</i>) and pass to the limit after integration. For the second, pair opposite frequencies using reality and the gamma reflection formula. The weight is comparable to (1 + <i>k</i>²)<super>1/2</super>. Thus completion gives real Sobolev space of order 1/2 on the whole log line.')
+p('These waves generate <i>M</i>. Their Weyl algebra inside <i>M</i> is invariant under dilations and has cyclic vacuum by the earlier interval theorem. The vacuum expectation onto it therefore acts as the identity on vacuum vectors, and separation gives equality. The same argument after translation identifies the half-line at any <i>b</i> &gt; 0 with smears supported to its right.')
+heading('The relative commutant at a finite endpoint')
+p('Let <i>L</i> be the closed real space for smooth smears inside (0,<i>b</i>) and <i>K</i> that of the whole positive ray. In log position the symplectic form is')
+equation(r'\sigma(g,h)=\pi\int_{\mathbb{R}}g(x)h^\prime(x)\,dx.',16.5)
+p('Orthogonality to <i>L</i> means the distributional derivative vanishes below log <i>b</i>. The constant there is zero by square integrability. The remaining functions can be approximated from the right by a slight right shift, smooth convolution and truncation in the Sobolev norm. The same support approximation works from the left.')
+equation(r'K\cap L^\prime=K_b,\qquad M\cap{\cal R}(L)^\prime={\cal R}(K_b)=M_b.',16.3)
+p('Primes on real spaces denote symplectic complements. For the algebra equality take the commutant of the join of the Weyl algebras for <i>K</i>′ and <i>L</i>. The closed real sum is standard because it contains <i>K</i>′ and its symplectic complement contains <i>K</i><sub>b</sub>. The earlier Weyl commutant theorem applies directly.')
+end([('Real-space duality',em(8)),('Half-line invariance',em(11)),('Interval cyclicity',em(12)),('Expectation',take)])
+
+
+begin(12,'Density    /    Why this polynomial works','Where the pulse transform vanishes',
+      'A gap in the span of past dilations could make the inferred exterior too large. For this polynomial the relevant transform has no zero in the closed right half-plane.')
+p('Measure logarithmic distance from the far edge into the past by <i>t</i> = log(2/<i>u</i>). Set <i>c</i> = (log 2)/2 on this page. Negative dilations are now right shifts of the following function, extended by zero outside [0,2<i>c</i>].')
+equation(r'h(t)=f(2e^{-t})=32C\,e^{-2t}(\cosh c-\cosh(t-c))^2.',16.3)
+equation(r'H(z)=\int h(t)e^{-zt}dt=32C\,e^{-(z+2)c} I(c,z+2),\quad'
+         r'I(c,w)=\int_{-c}^c(\cosh c-\cosh x)^2 e^{wx}dx.',14.5)
+heading('Locate all possible zeros')
+p('Regard the half-width <i>c</i> as variable. Differentiating the integral twice and integrating by parts twice in <i>x</i> gives the equation below. Boundary terms vanish because the kernel has a double zero. With <i>A</i> = cosh <i>c</i> − cosh <i>x</i>, its second derivative in <i>x</i> after squaring is 2 sinh² <i>c</i> − 6<i>A</i> cosh <i>c</i> + 4<i>A</i>².')
+equation(r'I^{\prime\prime}-4\mathrm{coth}\, c\,I^\prime+(4-w^2)I=0,\qquad'
+         r'Y=I/\sinh^2 c,\qquad -Y^{\prime\prime}+\frac{6Y}{\sinh^2 c}=-w^2 Y.',15.4)
+p('As the half-width goes to zero, <i>Y</i> is asymptotic to a nonzero constant times <i>c</i>³, by scaling the integral to [−1,1]. A zero at any positive half-width would impose a second zero boundary value. Multiply the last equation by the complex conjugate of <i>Y</i> and integrate between the endpoints. The left side has strictly positive real energy. Thus −<i>w</i>² is real and positive.')
+p('Every zero of <i>H</i> lies on Re <i>z</i> = −2. A numerical check gives positive imaginary parts 16.5702, 26.2049, 35.5286 and 44.7435. The proof is independent of the numerical search.')
+heading('Control the inverse away from the zeros')
+equation(r'z^3H(z)=8C-2C e^{-2cz}+O(|z|^{-1})\qquad(\mathrm{Re}\,z\geq-\gamma,\quad 0<\gamma<2).',15.8)
+p('Integrate by parts using the two one-sided second derivatives and bound the remainder with one more integration. The first term dominates the second uniformly since exp(2<i>c</i>γ) &lt; 4. On the remaining compact part use absence of zeros. Thus 1/<i>H</i> has at most cubic growth in this entire half-plane.')
+end([('Detector polynomial',origin(13)),('Current wave convention',em(12)),('Mellin placement',em(10))])
+
+
+begin(13,'Exact result    /    Identify the algebra and its generator','The cut is at the far endpoint',
+      'For this detector the entire interval follows from one effect and the origin flow. No second species or independent translation is used to generate it.')
+heading('Reconstruct any compact test inside the interval')
+p('Take any smooth real target φ compactly supported inside the positive <i>t</i> axis of page 12. Its Laplace transform Φ divided by <i>H</i> is analytic for Re <i>z</i> &gt; −2. On Re <i>z</i> ≥ −γ, repeated integration by parts on the target and the cubic bound give arbitrarily rapid decay at infinity. For large positive real part there is also exponential decay from the gap in the target’s support at zero.')
+equation(r'\beta(t)=\frac{1}{2\pi}\int_{\mathbb{R}}e^{ikt}\frac{\Phi(ik)}{H(ik)}\,dk,\qquad'
+         r'\varphi(t)=\int_0^\infty \beta(a)\,h(t-a)\,da.',16)
+p('The inverse is real by conjugation. Moving the contour to the right gives zero for negative <i>t</i>. Moving it to −γ gives exponential decay on the positive axis. Fourier inversion proves the convolution. In the norm of order one, truncation at <i>T</i> and replacing the shifts by a mesh of width ε costs at most a target-dependent constant times exp(−γ<i>T</i>) + ε. Use the exact integrals of β in each cell and the two square-integrable derivatives of <i>h</i>.')
+heading('Return to the observed algebra')
+p('Pages 10 and 11 now give all smears inside (0,2) and no larger past. Allowing all dilations gives the entire positive half-line. The relative commutant and the translation formula on page 4 yield, with the generator on Fock space denoted by <i>P</i><sub>+</sub>,')
+equation(r'{\cal P}={\cal R}(0,2),\qquad{\cal A}=M,\qquad N=M_2,\qquad Q=2P_+.',17.5)
+p('Adding the very same shifted signal operators leaves this result intact. Each is already inside the interval and stays there under every contraction. The normalization is the far endpoint in the reference coordinate, distinct from the displacement 1/4 between the two smears.')
+note('A finite estimate for one step',
+     'In the weak limit on page 10 average the cosines from every twelfth copy and multiply by exp(<i>m</i>/2). On Ω the error is at most √((exp(<i>m</i>) − 1)/<i>n</i>) for <i>n</i> copies, or 0.03195 at 256. The distant smears are disjoint and nonnegative. Their real inner products are nonpositive by the divided-difference formula. Hence centered Weyl vectors have nonpositive cross terms. Factor out the anchor unitary and apply the bound for both signs. This controls one vector, with no estimate for synthesizing the ordered products.')
+end([('Translation from two clocks',az),('Marked shifts',em(10)),('Earlier shifted detector',origin(14))])
 
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
