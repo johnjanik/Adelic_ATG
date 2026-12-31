@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can one pointer amplify circulation?},
+pdfsubject={Shared arithmetic cost, modular exposure and detectable information},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}AMPLIFICATION\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can one pointer amplify circulation?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{942db81}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/942db8171b529f66098ae3ede32c8486c2e0b5da/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\pair}{\mathcal B}
+\newcommand{\pinc}{\mathcal E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\prior}[1]{\bhi{modular-current}{current study}, p.~#1}
+\newcommand{\R}{\mathcal R}
+\newcommand{\un}{\mathbf 1}
+\newcommand{\meas}{\mathrm d\mu}
+\newcommand{\Js}{\mathcal J}
+\newcommand{\asc}{C_{\uparrow}}
+\newcommand{\marksum}{C_{\rm marks}}
+\newcommand{\loops}{C_{\rm loops}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\orbits}[1]{\bhi{orbit-sum}{orbit study}, p.~#1}
+\newcommand{\off}{\mathcal O}
+\newcommand{\delay}[1]{\bhi{finite-delay}{finite-delay study}, p.~#1}
+\newcommand{\sg}{\sigma}
+\newcommand{\gm}{\gamma}
+\newcommand{\ch}{\chi_\gm}
+\newcommand{\av}[1]{\langle #1\rangle_\gm}
+\newcommand{\bits}{\log_2}
+\newcommand{\xp}{x_{\rm c}}
+\newcommand{\ptr}{\mathcal K}
+\begin{document}
+\color{ink}
+
+
+
+
+
+\pg{01}{Can one pointer amplify circulation?}{A CONSTRUCTION AND A LIMIT ON ITS EFFICIENCY}
+A tiny current need not be read on each trial. Give the same meter a pair of opposite kicks around a positive modular delay, then discard the arithmetic record. With suitable local signs the phase that survives is linear in the effective delay. Loss of coherence is at most quadratic. Repetition can therefore make the sign visible in a single final reading.
+
+\noindent\includegraphics[width=\linewidth]{pointer.pdf}
+
+\boxx{\tagline{Result}For every $998\le s\le1002$ and known $0<t\le1/2$, a sequence independent of the unknown pulse sign and magnitude recovers the sign with probability above $99.35\%$. With equal priors the reading gives over $0.94$ bits. A separate two-level meter costs one shared amplitude bit for the entire rational controller under asymptotic tensor comparison.}
+
+\subh{What the bound buys}
+The price is below $1.064$ shared amplitude bits per bit detected. It uses a single persistent meter, local position controls, and supplied independent records with their continuing clocks. The meter may also sit on the first arm. A construction with permutation contacts bounds the height of the whole controller.
+
+\subh{What remains expensive}
+At $t=1/2$ one sufficient schedule uses $4.71\,10^{23}$ triples. In the short-delay limit the required number of triples per detected bit grows at least as $1/t$ for any probe with the position access specified on p.~15. Our construction attains this order. The distinction between shared tensor cost and preparation cost changes the answer to the question.
+\pg{02}{What counts as information and cost?}{OPERATIONAL QUESTION}
+A source supplies independent triples. A hidden sign $\sg\in\{+1,-1\}$ and a strength $s\in[998,1002]$ are fixed across trials. Each triple has just received the pulse of strength $\sg s$. Its own prepared clock can continue for the known delay $t$. All controls, timing choices and initial meter states are independent of $\sg$ and $s$.
+
+\subh{One binary question}
+The output $Y\in\{+1,-1\}$ estimates $\sg$. Report both the larger conditional error and the mutual information $I(\sg;Y)$ at equal priors, in bits. For an error at most $e<1/2$, conditioning on $Y$ leaves at most the entropy of the error bit. Thus
+\[
+   I(\sg;Y)\ \ge\ 1-h_2(e),\qquad
+   h_2(e)=-e\bits e-(1-e)\bits(1-e).
+\]
+For a rate, repeat the entire experiment with fresh independent signs. Repeating the same question cannot give more than one bit about a single fixed sign.
+
+\subh{Three bills for the same experiment}
+\begin{tabularx}{\linewidth}{@{}p{38mm}X@{}}
+\toprule
+Quantity & Object being priced\\\midrule
+Shared ATG bits & Finite rational control tensor with all arithmetic contact labels open and one meter carried through. Unit price per shared binary equality resource.\\
+Separate contacts & Reversible gates each priced on its own, exposing the intermediate meter wires.\\
+Preparation & Fresh triples, modular relative entropy of the pulses and total forward time.\\\bottomrule
+\end{tabularx}
+
+\boxx[alert]{\warn{Scope}The prepared clock continues after the control. Recomputing modular flow from a disturbed state would change the experiment. We supply the original pulse, address access and coherent memory. The proof gives an available measurement and does not require the geometry to select it.}
+\pg{03}{The full arithmetic input}{WINDOW, PULSE AND RELATIVE MODULAR CLOCK}
+On one arm take $0<x\le1$, $Y\in L_{\lfloor1/x\rfloor}\zh$ with $L_j=\operatorname{lcm}(1,\ldots,j)$. The trace and state have measures $\dd x\,\dd Y/V$ and $\dd x\,\dd Y/(Zx)$ on this window. Haar mass on $\zh$ is one and $V,Z$ normalize the two measures. On three arms take state, trace, state, with product law $\mu$. Its density relative to product trace is $h=(V/Z)^2/(x_1x_3)$.
+
+Each positive rational $r$ moves both types of coordinates by multiplying the three arms by $r,r,r^{-2}$. Keep every move that stays in the window. The allowed levels $d_i$ include 1 and are almost surely finite in number. For a reduced ratio $a/b$ one needs $b\mid\gcd(Y_1,Y_2)$ and $a^2\mid Y_3$.
+
+\subh{Arithmetic coupling}
+Let $b_z$ be the one-arm trace probability of allowing $z$. In the real gauge of the \orbits{4}, put
+\[
+\begin{aligned}
+ D&=\diag(d_i),\quad \lambda_z=b_z^2 b_{z^2},\qquad G_{ii}=0,\\
+ G_{ij}&=\lambda_{\max(d_i/d_j,d_j/d_i)}\quad(i\ne j),\qquad W=e^{\ii\sg sG},\\
+ R&=WDW^*,\qquad H=W\log(D)W^*,\qquad U(t)=e^{\ii t H}.
+\end{aligned}
+\]
+Diagonal gauge changes cancel. Pulse reversal conjugates $R$ and sends $U(t)$ to $\overline{U(-t)}$. The calibration crossing in the \orbits{14} was located statistically. Here the estimates hold deterministically throughout the stated interval.
+
+\subh{Integrating an orbit sum}
+At one representative the state matrix is $R$ in units of the original source density. Moving that representative to level $d$ multiplies its mass by $d$, divides $R$ by $d$ and changes $U$ only by a scalar phase. Integrate a marked position contribution once per occurrence against its source weight. There is no additional division by $\Tr D$ in this convention.
+\pg{04}{Two local labels on each arm}{THE SAME UPPER TAG AND AN ENCLOSING LOWER BOX}
+Use eight bits on each real coordinate. Each row below is one local test, with the real interval open on the left. Exact valuations and residual conditions use only primes $p\le23$. Write $C(F)$ for $\nu_p(F)\le1$ at these primes and $\nu_3(F)=1$.
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+Test & Range of $256x_i$ & Finite condition\\\midrule
+$A_1$ & $(128,130]$ & $\nu_p(Y_1)=\nu_p(10)$\\
+$B_1$ & $(231,234]$ & $\nu_p(Y_1)=\nu_p(18)$\\[2pt]
+$A_2$ & $(128,143]$ & $10\mid Y_2$\\
+$B_2$ & $(231,256]$ & $18\mid Y_2$\\[2pt]
+$A_3$ & $(230,234]$ & $Y_3=18^2F$, $C(F)$\\
+$B_3$ & $(71,72]$ & $Y_3=10^2F$, $C(F)$\\\bottomrule
+\end{tabular}
+\end{center}
+Set $A=A_1A_2A_3$, $T=B_1B_2B_3$ and $Q=B_1$. The joint label $T$ is exactly the tag of the \delay{6}. The boxes for $A$ enclose its pullback by $9/5$. The meter only needs the local bit $Q$. Neither joint predicate is computed into a meter.
+
+For $P=\prod_{p\le23}p$, residues modulo $90P,90,(90P)^2$ respectively suffice to decide both tests on each arm. This requires at most $35,7,69$ additional bits. The labels are controls on the original positions. Measuring the fine labels into a discarded register could destroy the coherence being tested.
+
+\boxx{\tagline{Local signs}In a fixed order run through all $64$ choices $\gm=(a_1,b_1,a_2,b_2,a_3,b_3)\in\{\pm1\}^6$. On a fresh record apply $Z_\gm=\prod_i a_i^{A_i}b_i^{B_i}$ locally. Use the known sign $\ch=\prod_i a_i b_i$ to set the kick direction. Every record is used.}
+\end{document}
