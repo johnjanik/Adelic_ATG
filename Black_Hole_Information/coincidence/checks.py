@@ -244,6 +244,55 @@ def dyadic_barrier():
     save('primes','shell primes height_factor heat_factor',rows)
     print('5495 divisibility checks for the high-frequency tail estimate.')
 
+
+
+def chart_test():
+    # g(z)=sin^2(pi z) on [0,1], h(z)=g(z-2).
+    # The past dilation filter in log position preserves the upper endpoint.
+    def area(z):
+        return 2*math.pi**2*(np.exp(z)-1)/(z*(z*z+4*math.pi**2))
+    def integ(fn,a,b):
+        return sum(c*quad(lambda x: part(fn(x)),a,b,epsabs=1.e-14)[0]
+                   for part,c in [(np.real,1.),(np.imag,1j)])
+    def f(z):
+        return math.sin(math.pi*z)**2
+    rows=[]
+    for l in [.6,1.,2.]:
+        A=2*l*area(-l)
+        B=A*math.exp(-2*l)
+        def ug(z):
+            return -f(z)+2*l*integ(lambda v:math.exp(-l*(v-z))*f(v),z,1)
+        for r in [Q(1),Q(3,2),Q(4,3),Q(2),Q(257,256)]:
+            k=math.log(float(r))/(2*math.pi)
+            val=B*1j*k/(2*l-1j*k)*area(l-1j*k)
+            direct=A*B/(2*l-1j*k)+B*integ(lambda z:np.exp((l-1j*k)*z)*ug(z),0,1)
+            require(abs(val-direct)<1.e-13,'chart integral')
+            require((abs(val)==0)==(r==1),'no further zeros')
+            rows.append([l,str(r),f'{abs(val):.12g}',f'{abs(direct-val):.6g}'])
+    save('chart','lambda ratio absolute_overlap integral_error',rows)
+    print('Disjoint physical smears, filtered marked overlap at lambda=1 and r=3/2:',rows[6][2])
+
+
+def cyclic_test():
+    # A finite spectral illustration. It makes no continuum approximation.
+    n=17
+    S=np.roll(np.eye(n),1,axis=0)
+    g=np.ones(n)/math.sqrt(n)
+    h=np.exp(2j*math.pi*np.arange(n)/n)/math.sqrt(n)
+    rows=[]
+    for d in [0.,.1,1.e-3,1.e-6,1.e-9]:
+        gain=1-d*(2-np.cos(2*math.pi*np.arange(n)/n))/3
+        C=S@np.diag(gain)
+        diff=np.linalg.norm(S-C,2)
+        require(diff<=d+1.e-15 and min(gain)>0,'positive contraction')
+        jump=abs(h.conj()@C@g)
+        require(abs(jump-d/6)<1.e-15,'cyclic amplitude')
+        stabilizer=sum(np.array_equal(np.roll(gain,j),gain) for j in range(n))
+        require(stabilizer==(n if d==0 else 1),'finite period test')
+        rows.append([d,stabilizer,n*n//stabilizer,f'{diff:.10g}',f'{jump:.10g}'])
+    save('stability','delta commutant_dim algebra_dim operator_error amplitude',rows)
+    print('Cyclic control. Algebra dimensions at and off the sign limit:',rows[0][2],rows[1][2])
+
 if __name__=='__main__':
     rates()
     one_tag()
@@ -251,3 +300,5 @@ if __name__=='__main__':
     cells_test()
     binned_test()
     dyadic_barrier()
+    chart_test()
+    cyclic_test()
