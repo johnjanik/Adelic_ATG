@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the fifty-four gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/second-cut/second-cut.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the second cut](Black_Hole_Information/second-cut/README.md)
+[Read the fifty-five gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/mutual/mutual.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the two-probe comparison](Black_Hole_Information/mutual/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -105,6 +105,8 @@ The [paired modular study](Black_Hole_Information/paired-cuts/paired-cuts.pdf) c
 The [common origin study](Black_Hole_Information/common-origin/common-origin.pdf) finds two conserved signs at three in the full rational exchange. Active transitions can align sites inside a connected group while leaving different groups free to move sideways. [Separate cuts with one joint receiver](Black_Hole_Information/common-origin/common-origin.pdf#page=10) recover the physical information coefficient when the enclosing wedges and total energy have a physical calibration. A [fixed-contrast test](Black_Hole_Information/common-origin/common-origin.pdf#page=17) shows why the exchange and one origin clock do not provide that calibration.
 
 The [second cut study](Black_Hole_Information/second-cut/second-cut.pdf) uses the same arithmetic probes and the origin clock. Everything in their observed algebra that commutes with their contracting history defines a second exterior. In the selected current model [one binary detector](Black_Hole_Information/second-cut/second-cut.pdf#page=10) recovers the marked translation exactly in units of its far endpoint. [Identical probe histories](Black_Hole_Information/second-cut/second-cut.pdf#page=14) still admit different physical assignments. A known exterior bounds the recovered energy from above.
+
+The [two-probe study](Black_Hole_Information/mutual/mutual.pdf) compares direct and divided rational paths through a mutual interaction. In the same continuous scalar sector, exact phase comparisons give a shared arithmetic position scale. [A test for disjoint preparations](Black_Hole_Information/mutual/mutual.pdf#page=8) would fix the physical chart up to signs and a common scale. A [working local mixer](Black_Hole_Information/mutual/mutual.pdf#page=11) can still miss a shared change of shape.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
