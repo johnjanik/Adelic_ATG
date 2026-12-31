@@ -79,7 +79,7 @@ def arithmetic():
     check(Q("6.18189e-9") < k[0] < k[1] < Q("6.18190e-9"), "operator coefficient")
     check(Q("9.75298e-10") < full[0] < full[1] < Q("9.75300e-10"), "whole reply")
     check(Q("1.65799e-10") < edge[0] < edge[1] < Q("1.65800e-10"), "second edge")
-    check(a1[0] > Q("0.157767") and a1[0]**2/8 > Q("0.003111"), "energy floor")
+    check(a1[0] > Q("0.157767"), "direct contrast")
     active = [a1[i]/Q(12,25)/m[1-i] for i in range(2)]
     check(Q("0.80830979") < active[0] < active[1] < Q("0.80830980"), "writer share")
     rows = []
@@ -120,6 +120,8 @@ def arithmetic():
         locality = phase/4-eps
         lower = full[0]*phase*t*t - 4*a1[1]*error(d1[1])
         piece = edge[0]*phase*t*t - 4*a1[1]*error(p[1]/3)
+        rest = (full[0]*(1-active[1])*phase*t*t
+                - 4*a1[1]*error((m[1]-a1[0]/Q(12,25))/3))
         upper = full[1]*t*t + 4*a1[1]*error(d1[1])
         werr = 4*a1[1]*error(a1[1]/Q(12,25)/3)
         wmin = full[0]*active[0]*phase*t*t - werr
@@ -129,15 +131,16 @@ def arithmetic():
         if t == Q("0.002"):
             check(wmin > Q("3.01e-15") and lower/wmax > Q("1.14") and upper/wmin < Q("1.34"),
                   "binary reply simulation")
+            check(rest > Q("6.12e-16") and phase/2-eps > Q("0.4911"), "exterior contribution")
             check(eps < Q("0.0088") and locality > Q("0.2411"), "normalized spread")
             check(lower > Q("3.76e-15") and piece > Q("5.2e-16"), "finite probabilities")
-        rows.append([fmt(x) for x in (t, eps, locality, lower, piece)])
-    tabulate("reply", "leg relative_error distance_lower whole_lower second_lower", rows)
+        rows.append([fmt(x) for x in (t, eps, locality, lower, piece, rest, phase/2-eps)])
+    tabulate("reply", "leg relative_error distance_lower whole_lower second_lower tail_lower parity_distance", rows)
     tabulate("matched", "leg total_lower total_upper writer_lower writer_upper gain_lower gain_upper", matched)
     print("Writer share in (0.80830979, 0.80830980). Gain at 0.002 in (1.14, 1.34).")
     print("At 0.002 the normalized norm gap exceeds 0.2411.")
     print("Absolute sign contrasts exceed 3.76e-15 for the full reply and 5.2e-16 for its second edge.")
-    return a1, d1
+
 
 
 def graph_check():
@@ -290,6 +293,76 @@ def graph_check():
     print("The writer is fixed, the read commutator has norm 1/2 and the distance is 1/4.")
 
 
+def layers():
+    """Uniform in time bounds for the actual prepared normal states."""
+    from math import sqrt, pi, cos
+    N = win.N
+    V, Z = win.V, win.Z
+    # Integral of dx/x^2 on each shell is one.
+    shell = sum(Q(1, win.lc[j]) for j in range(1, N+1))
+    tail = Q(N+3, 2**N)
+    d2 = V[1]*(shell+tail)/Z[0]**2
+    bound = 16*d2**2
+    check(d2 < Q("1.14801") and bound < Q("21.087"), "uniform density bound")
+    rows = []
+    for n in range(1, 14):
+        k = Q(3, 2)**n
+        j = int(k)
+        L = lcm(*range(1, j+1))
+        h = min(Q(1, 3**n), 1/(k*L))/V[0]
+        err2 = bound**2*h/8
+        if n == 11:
+            check(err2 < Q("3.64e-19")**2, "eleven layers")
+        err = sqrt(float(err2))
+        rows.append([n, j, L, fmt(h), fmt(min(1, err)), fmt(min(2, 2*err))])
+    tabulate("layers", "layers depth lcm trace_upper one_probability two_sign_contrast", rows)
+    print("Eleven layers give per-probability error below 3.64e-19 for the reset preparations.")
+
+    # Finite chain spectra and the parity that fixes every available edge.
+    import numpy as np
+    rows = []
+    for n in (1, 4, 11):
+        for sites in (2, 5, 16, 64, 128):
+            dim = sites+n
+            w = np.eye(dim, k=-1)
+            f = np.diag([int(j < n) for j in range(dim)])
+            short = w@f
+            z = np.diag([(-1)**max(0, j-n) for j in range(dim)])
+            tail = w-short
+            check(np.array_equal(z@w@z, short-tail), "parity on all later steps")
+            dist = np.linalg.eigvalsh((tail+tail.T)/4)[-1]
+            check(abs(dist-cos(pi/(sites+1))/2) < 1e-13, "finite chain spectrum")
+            rows.append([n, sites, fmt(dist), fmt(2*dist)])
+    tabulate("parity", "stored_steps remaining_sites norm_gap commutator", rows)
+    print("Parity flips the omitted tail and fixes every retained step on 15 matrix chains.")
+
+
+def scale_test():
+    """Check constants and the distinction between fixed and moving widths."""
+    from math import sqrt, pi, log
+    from scipy.integrate import quad
+    e = float((win.mass(Q(3, 2))[1][0]-win.mass(Q(3, 2), Q(2, 3))[1][1]))
+    slope = (1+2/3)/(2*pi)
+    cut = sqrt(2/slope)
+    a = quad(lambda p: slope*p, 0, cut)[0]
+    m = quad(lambda p: slope*p*p, 0, cut)[0]
+    check(abs(a-1) < 1.e-13 and abs(m-2*cut/3) < 1.e-13, "first-moment estimate")
+    # A rational lower certificate for the mean energy of the sign inputs.
+    elo = win.mass(Q(3,2))[1][0]-win.mass(Q(3,2),Q(2,3))[1][1]
+    check((elo*Q(16,25)*Q(4,3))**2*Q("3.14159")*Q(3,5)>Q("0.38507")**2,
+          "mean energy certificate")
+    rows = []
+    for h in (1/4, 1/8, 1/16, 1/64, 1/256, 1/1024):
+        ell = 2*h
+        width = log((1+h)/(1-h))
+        rows.append([fmt(a) for a in (h, width, 1/(3*width), e*.64*m/ell,
+                                      4*(1-h)-(1+h), 4*(1+h)-(1-h))])
+    tabulate("scale", "half_width log_width modular_deviation_mean null_energy separation enclosing_width", rows)
+    print("Verified the spectral mass estimate and a mean energy-width floor above 0.38507.")
+
+
 if __name__ == "__main__":
     arithmetic()
     graph_check()
+    layers()
+    scale_test()
