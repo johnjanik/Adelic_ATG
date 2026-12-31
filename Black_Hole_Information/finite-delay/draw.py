@@ -7,7 +7,7 @@ from subprocess import run
 path.insert(0,str(Path(__file__).resolve().parents[1]/'phase-memory'))
 from energy import V,Z
 
-DRAWS=16000000
+DRAWS=25000000
 BLOCKS=4
 OFFSET=7362101
 

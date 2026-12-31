@@ -4,16 +4,16 @@
 #include "../orbit-sum/orbit.cpp"
 #include <utility>
 
-constexpr double ceiling_u=2.589;
+constexpr double ceiling_u=2.64;
 constexpr int cutoff=512;
-constexpr int bits=12;
+constexpr int bits=8;
 long double C;
 
 struct Proposal {
     U a,b,d,e;
     double z,lo,hi,mass;
     Proposal(U a,U b): a(a),b(b),z(double(a)/b),mass(0) {
-        if(z<1.49 || z>=ceiling_u || gcd(a,b)!=1) return;
+        if(z<1.46 || z>=ceiling_u || gcd(a,b)!=1) return;
         d=U(z)/gcd(b,U(z));
         U l=L[int(z*z)];
         e=l/gcd(l,times(b,b));
