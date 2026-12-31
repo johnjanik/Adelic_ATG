@@ -200,7 +200,46 @@ def wave():
     print("404 scale phases and four arithmetic energy sums passed. Coefficient lower bounds through order 40.")
 
 
+def receivers():
+    # Parseval turns the symplectic pairing into a rational overlap derivative.
+    # Work with the polynomial after translating its left endpoint to zero.
+    from math import comb
+    h = Fraction(1, 4)
+    coeff = (0, 0, 1, -2, 1)
+    total = Fraction(0)
+    for i, u in enumerate(coeff):
+        for j, v in enumerate(coeff):
+            for k in range(j):
+                total += (u*j*v*comb(j-1, k)*h**(j-1-k)
+                          * (1-h)**(i+k+1)/(i+k+1))
+    pair = total*Fraction(105, 2)
+    check(pair == Fraction(-45603, 262144), pair)
+    g = lambda t: t*t*(1-t)**2
+    near(105/2*quad(lambda t: 2*g(t)*(t+.25)*(.75-t)*(.5-2*t), 0, .75)[0], float(pair))
+    prefactor = exp(-.5/sqrt(12))
+    phys = prefactor*abs(sin(2*float(pair)))
+    alt = prefactor*abs(sin(2*jv(0, 1)*float(pair)))
+    check(phys > .295 and alt > .227, 'contrast')
+    print(f"Exact symplectic pairing {pair}. Contrast lower estimates {phys:.8f} and {alt:.8f}.")
+    rows = []
+    for d in (3, 9, 27, 81, 256, 1024, 4096, 16384):
+        x = sqrt(d)-1/sqrt(d)
+        E = float(iv(0, x))
+        check(log(E) < sqrt(d), (d, E))
+        rows.append([d, f'{E:.9g}', f'{6*E+1:.9g}', f'{log(E)/sqrt(d):.8f}'])
+    save('readout', 'd energy_each_null corrected_upper log_energy_over_sqrt_d', rows)
+    # Numerical check of the trace-cutoff estimates in the thin-slab proof.
+    for L in [1, 2, 4, 8, 12]:
+        r = exp(-L)
+        integral = quad(lambda t: exp(-t)*(t/L)**2, 0, L)[0]
+        near(2*r+2*integral, 4*(1-r*(1+L))/L**2)
+        grad = quad(lambda t: pi/L**2, 0, L)[0]
+        near(grad, pi/L)
+    print("Five logarithmic cutoff integrals passed. The lower cost theorem is analytic.")
+
+
 if __name__ == "__main__":
     locking(labels())
     frames()
     wave()
+    receivers()
