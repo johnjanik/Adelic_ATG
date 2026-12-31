@@ -91,5 +91,78 @@ def bounds():
     save('position', 'time sinc_squared_lower remainder2 lower2 remainder3 lower_minus3', rows)
 
 
+def matrix_test():
+    # Synthetic arithmetic graph. Third-arm labels are squares of these labels.
+    labels = [2,3,4,6,7,8]
+    n = len(labels)
+    b = Q(3,2)
+    marks = sorted({Q(i,j) for i in labels for j in labels if i>j})
+    I = np.eye(n)
+    U = np.diag(1/np.array(labels))
+    X = U/np.trace(U)
+    Y = I/n
+    Z = U@U/np.trace(U@U)
+    def w(r):
+        return np.array([[float(i==r*j) for j in labels] for i in labels])
+    def triple(a,b,c):
+        return np.kron(np.kron(a,b),c)
+    def trace(x,y):
+        z = np.einsum('ij,ji->',x,y)
+        check(abs(z.imag)<1.e-11,'real trace')
+        return z.real
+    def ad(x,y):
+        return 1j*(x@y-y@x)
+    def spectral_unit(m):
+        w,v = np.linalg.eigh(m)
+        return lambda t: (v*np.exp(1j*t*w))@v.conj().T
+    def mass(r):
+        return (w(r).sum()/n)**3
+    G = sum(mass(r)*triple(w(r),w(r),w(r).T) for r in marks)
+    G += G.T.copy()
+    R = triple(X,Y,Z)
+    K = np.diag(np.log(np.diag(R)))
+    R1 = triple(np.diag(np.log(8/np.array(labels))),I,I)
+    T = w(b)
+    E = (T.T@T)@(I-T@T.T)
+    c,s = 3/5,4/5
+    def prepare(r,sign):
+        v = (c*I+sign*s*T)@E
+        check(np.allclose(v.T@v,E),'initial projection')
+        out = v@r@v.T+(I-E)@r@(I-E)
+        check(abs(out.trace()-1)<1.e-13 and np.linalg.eigvalsh(out).min()>-1.e-14,'channel')
+        return out
+    D = triple(X,prepare(Y,1)-prepare(Y,-1),prepare(Z,1)-prepare(Z,-1))/2
+    A = triple(I/2+(T-T.T)/(4j),I,I)
+    slope = mass(b)*(c*s)**2*trace(Y,E)*trace(Z,E)*trace(X,T.T@T)*(1-1/float(b))
+    check(abs(trace(D,ad(K+G,A))-slope)<1.e-15 and slope>0,'linear intervention')
+    # A chain of two pair terms. Each uses exactly two arms.
+    P = triple(T,T,I)+triple(I,E,T.T)
+    P = (P+P.T)*np.linalg.norm(G,2)/np.linalg.norm(P+P.T,2)
+    check(abs(trace(D,ad(K+P,A)))<1.e-14,'pairwise derivative')
+    eg = spectral_unit(K+G)
+    ep = spectral_unit(K+P)
+    check(np.linalg.norm(ad(K+G,R1-G))<1.e-13,'conserved depth difference')
+    rows = []
+    for t in [0.001,0.03,0.1,1.,2.,10.,73.,1000.]:
+        u,v = eg(t),ep(t)
+        a = trace(D,u@A@u.conj().T)
+        p = trace(D,v@A@v.conj().T)
+        drift = u@R1@u.conj().T-R1
+        check(np.linalg.norm(drift-u@G@u.conj().T+G)<1.e-10,'depth law')
+        omega = math.log(float(b))
+        L = slope*(math.sin(2*omega*t)-math.sin(omega*t))/omega
+        if t<=2:
+            h = 1.e-4
+            def sample(g):
+                W = expm(1j*t*(K+g*G))
+                return trace(D,W@A@W.conj().T)
+            check(abs((sample(h)-sample(-h))/(2*h)-L)<1.e-12,'Duhamel phase')
+        rows.append([f'{x:.11g}' for x in [t,a,a/t,p,p/t,L,np.linalg.norm(drift,2)]])
+    save('matrix','time contrast slope_observed pairwise pairwise_scaled first_term drift',rows)
+    print(f'Independent {n**3}-state check. Direct slope {slope:.11g}. Pairwise slope zero.')
+    print('Checked the modular detuning phase and the conserved depth identity.')
+
+
 if __name__ == '__main__':
     bounds()
+    matrix_test()
