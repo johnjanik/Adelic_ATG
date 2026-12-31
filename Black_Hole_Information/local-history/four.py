@@ -22,6 +22,31 @@ def formula(sign,mu,t):
     return c,p
 
 
+def phase_cost():
+    # The zero flag-diagonal contact has real lower return at resonance.
+    P=np.eye(4)-Q
+    for sign in [-1,1]:
+        B=sign*(P@A@P+Q@A@Q)
+        W=sign*A-B
+        assert abs(T*norm(B,2)-pi/2)<1e-12
+        assert abs(expm(1j*T*W)[0,0].imag)<1e-12
+        U=expm(1j*T*sign*A)
+        assert abs(U[0,0]+1j*sign)<1e-12
+    rng=np.random.default_rng(613)
+    for _ in range(120):
+        X=rng.normal(size=(4,4))+1j*rng.normal(size=(4,4))
+        V=X+X.conj().T
+        B=P@V@P+Q@V@Q
+        W=V-B
+        B*=rng.uniform(0,pi/2)/norm(B,2)
+        xi=P@(rng.normal(size=4)+1j*rng.normal(size=4))
+        xi/=norm(xi)
+        assert abs(np.vdot(xi,expm(1j*W)@xi).imag)<1e-12
+        c=np.vdot(xi,expm(1j*(W+B))@xi)
+        assert abs(c.imag)<=np.sin(norm(B,2))+1e-12
+    print('120 resonant phase bounds and saturation at both exchange signs passed.')
+
+
 def effective():
     for sign in [-1,1]:
         U,dU=expm_frechet(1j*T*sign*A,1j*T*Q)
@@ -105,6 +130,7 @@ def pricing():
 
 
 if __name__=='__main__':
+    phase_cost()
     effective()
     microscopic()
     pricing()
