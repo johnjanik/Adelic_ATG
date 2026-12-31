@@ -353,6 +353,58 @@ p('The window integrals use exact rational shell boundaries and rounded logarith
 p('For any fixed finite mesh of bounded intervals with matched output intervals, eventually all gains are positive by page 3. Taking the matrix sign after binning gives the exact bin identification. Refining the mesh and expanding the band approximate the overlap by density of step functions. The numerical cancellation above tests only one label.')
 end([('Height packets',em(5)),('Original source law',front(2)),('Scalar overlap',mutual(7))])
 
+
+begin(13,'Precision    /    Single labels','The price of resolving a weak step',
+      'The raw coupling can be tiny for a rational ratio close to one. The time needed for a single tag depends on the height of that ratio as well as its real value.')
+table([('Ratio r','Height','Tag rate γ','1 / γ','Scaled rate')]+
+      [(a['label'],a['height'],f"{float(a['rate']):.5g}",f"{float(a['reciprocal']):.5g}",f"{float(a['scaled']):.6g}") for a in read_table('rates') if a['label']!='3'],
+      [90,68,121,102,U-381],row=19.8)
+p('The rates use the trace and state shell sums with upper and lower rational bounds. They are amplitudes per unit exchange time before input attenuation. The last column multiplies the rate by height to the power 11/2.')
+heading('Asymptotics with 1 < r ≤ a fixed constant')
+p('Let <i>r</i> = <i>A/B</i> be reduced with height <i>H</i> = <i>A</i>. Then <i>B</i> is comparable to <i>H</i>. On this ratio range, the single-source masses for the state and trace are comparable to the inverse denominator. The common-source estimate gives the state bound. Its lower strip lies away from zero, so the trace has the same lower order, and its upper bound follows from integrality.')
+equation(r'h_r\asymp H^{-1},\qquad h_{r^2},\mu_{r^2}\asymp H^{-2},\qquad'
+         r'\gamma_r\asymp H^{-11/2}.',16)
+p('In one evolution of the compressed matrix the transfer norm is at most <i>t</i>γ<sub>r</sub> for positive time. Fixed contrast on this route needs time at least of order <i>H</i><super>11/2</super>.')
+p('On fixed compact bands the common-source estimate gives <i>b</i> ≥ <i>c/H</i>. Heat packets retain unit unweighted overlap in the limit. Height packets retain at least order <i>H</i><super>−2</super> by restricting input height to <i>L/H</i>, since all such translated labels fit and the weight ratio stays bounded below. The sign integral thus suffices at fixed accuracy with times of order <i>H</i><super>13/2</super> and <i>H</i><super>17/2</super> respectively.')
+p('These are duration estimates for specified comparisons. The costs of state preparation, estimation, coherent control and arithmetic tensor height have not been bounded by these powers.',size=11.8,lead=14.6)
+end([('Trace weights',front(2)),('Common-source strip',mark(5)),('Lower bound',mark(6)),('Heat shifts',mark(13))])
+
+
+begin(14,'Precision    /    Repeated labels','Can two stronger steps replace a weak one?',
+      'For an ideal reversible comparison, yes. The approximation can be arranged so the intermediate frequencies stay in a fixed enlargement of the original band.')
+p('Let α = κ<sub>3/2</sub> and β = κ<sub>4/3</sub>. Both are positive. Use <i>m</i> steps up by α and <i>n</i> steps down by β. Irrationality makes the positive orbit of α modulo β dense. Taking arbitrarily large <i>m</i> lets us choose nonnegative <i>n</i> to approximate any prescribed shift <i>a</i>.')
+equation(r'a^\prime=m\alpha-n\beta,\qquad'
+         r'\|V_a f-V_{a^\prime} f\|_2\leq |a-a^\prime|\,\|f^\prime\|_2\qquad(f\in H^1).',16.3)
+p('The estimate follows by integrating the weak derivative. It cannot hold uniformly over the entire unit ball of square-integrable functions. Different shifts are distance two in operator norm.')
+heading('Stay in the same range while alternating the steps')
+p('If the running sum is nonpositive, step up. Otherwise step down. While both moves remain the sum stays between −β and α. After either supply runs out, it moves monotonically to the endpoint. The table minimizes the absolute frequency error for target 257/256 over the indicated budgets of this form.')
+table([('Max steps','Up','Down','Used','Error','Peak |shift|')]+
+      [(a['budget'],a['up'],a['down'],a['length'],f"{float(a['frequency_error']):.6g}",a['max_prefix']) for a in read_table('words') if int(a['budget']) in (32,64,128,4096,8192,16384)],
+      [79,62,68,68,112,U-389],row=20)
+heading('Track the error of each comparison')
+p('For <i>N</i> steps approximate each polar shift on the enlarged band to error ε/<i>N</i>. For a contractive approximation, clip the positive gain of the truncated sine integral to [0,1] by spectral calculus. This can only reduce its pointwise error. The shifted support is unchanged or smaller. A telescoping sum bounds the accumulated error by ε.')
+p('At fixed labels and band, page 11 gives a sufficient sum of cutoff times of order <i>N</i>²/ε. Clipping and coherent composition require additional operations. The table alone establishes no advantage in total physical resources.')
+end([('Marked shifts',mark(7)),('Real topology',mark(8)),('Finite measurement issue',mutual(17))])
+
+
+begin(15,'Equivalent test    /    Resolution and stability','Do the two directions balance?',
+      'Exchange the input and output ports and send the same normalized profile both ways. Equal total squared transfers for every input give a position-free test of the required normalization.')
+equation(r'\|C_r f\|^2-\|C_r^* f\|^2=\int |f(k)|^2'
+         r'\left[d_r(k)^2-d_r(k-\kappa_r)^2\right]dk.',16.5)
+p('After a common scaling to contractions these are differences of success probabilities. Equality on all inputs is normality of the transfer block. It makes the positive gain periodic. The convergence in measure at infinity on page 8 forces a periodic gain to be constant. The converse is immediate. Applied to both labels this test is equivalent to existence of a separated nonzero pair.')
+heading('Reversibility alone fails this test')
+p('On the original span take the same identity arrow in either port. The squared norms for the original transfer block are')
+equation(r'\|\gamma_r B_r e_1\|^2=\gamma_r^2\mu_r,\qquad'
+         r'\|\gamma_r B_r^* e_1\|^2=\gamma_r^2\mu_{1/r}=\gamma_r^2\mu_r/r.',16.2)
+p('At doubling the forward coefficient is twice the reverse one. Reversing a transition interchanges its endpoints. It does not guarantee equal transfer with the starting arrow held fixed. On the continuous sector the raw gain also fails by positivity and decay.')
+heading('Exact separation is unstable')
+p('Take the odd response given on positive <i>x</i> by 1 − δ/(1 + <i>x</i>), with 0 &lt; δ &lt; 1. It differs from sign by at most δ, yet the gain varies and page 8 applies. For products of length <i>N</i> the change is at most <i>N</i>δ. The algebra can change completely while every fixed finite product changes little.')
+p('As a finite check, use the cyclic shift on 17 labels with gains 1 − δ(2 − cos(2π<i>j</i>/17))/3. For δ &gt; 0 the translates separate all sites, giving all matrix units. A constant input transfers to the first Fourier mode with absolute amplitude δ/6.')
+table([('δ','Algebra dimension','Operator change','Amplitude')]+
+      [(a['delta'],a['algebra_dim'],f"{float(a['operator_error']):.4g}",'0' if float(a['delta'])==0 else f"{float(a['amplitude']):.4g}") for a in read_table('stability') if a['delta']!='1e-06'],
+      [73,164,137,U-374],row=19.5)
+end([('Adjoint and source',mark(6)),('Measured exchange',front(2)),('Precision issue',mutual(17))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
