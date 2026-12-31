@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the forty-four gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/phase-return/phase-return.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the phase calculations](Black_Hole_Information/phase-return/README.md)
+[Read the forty-five gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/local-history/local-history.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the local interaction tests](Black_Hole_Information/local-history/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -85,6 +85,8 @@ The [moving source study](Black_Hole_Information/moving-source/moving-source.pdf
 The [trigger study](Black_Hole_Information/resonant-trigger/resonant-trigger.pdf#page=4) separates the timing of a $3/2$ signal from the phase required for a coherent $21/20$ flip. A [conserving receiver](Black_Hole_Information/resonant-trigger/resonant-trigger.pdf#page=13) controls false loads and preserves interference with a prepared supply. Reversing with that supply cancels the elapsed phase. A [different fixed contact](Black_Hole_Information/resonant-trigger/resonant-trigger.pdf#page=21) accumulates a quarter-turn over five periods by incorporating the target phase in its interaction. Deriving the contact from the original dynamics remains open.
 
 The [phase at return](Black_Hole_Information/phase-return/phase-return.pdf#page=5) can be tested by varying the flag energy gap. At a clean return its slope equals the time spent upstairs when only the bare gap varies and the dark branch stays lower. An [arithmetic beat](Black_Hole_Information/phase-return/phase-return.pdf#page=8) matches the flag frequency exactly. A receiver that loads on one sign sector preserves a quarter-turn. The [choice of sector](Black_Hole_Information/phase-return/phase-return.pdf#page=11) and the coupling between the original independent sites still need a derivation.
+
+The [local interaction study](Black_Hole_Information/local-history/local-history.pdf#page=4) finds that a bounded neighborhood cannot reliably detect a missing signal within one period as the error tends to zero. At a single gap an [exchange with four levels](Black_Hole_Information/local-history/local-history.pdf#page=18) can reproduce the phase and its slope while the upper probability never exceeds one half. A [sweep of the flag gap](Black_Hole_Information/local-history/local-history.pdf#page=14) rules out limiting unit visibility with nonzero occupation time at bounded transition strength.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
