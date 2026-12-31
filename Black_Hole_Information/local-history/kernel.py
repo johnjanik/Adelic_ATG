@@ -45,8 +45,8 @@ def wave(M,rate):
 def bound(M):
     P=PI[1]
     l1=2*P*(ln(F(M),1)+F(1,2))/M
-    endpoint=4*P/M+P*l1/2
-    mean=2*P/M+(P+1)*l1/2
+    endpoint=P/M+P*l1/2
+    mean=P/(2*M)+(P+1)*l1/2
     return endpoint,mean
 
 
