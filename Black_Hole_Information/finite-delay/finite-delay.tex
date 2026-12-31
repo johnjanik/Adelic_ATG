@@ -315,4 +315,82 @@ Use $L,H$ for the low and high sets. In the current source units define
 For every proposed pair give score $X$ when it runs from $L$ to $H$ and zero otherwise. Sum these scores with each lower endpoint's original state mass. They recover the full response. Indeed $f$ and $A$ rescale equally on rebasing. The sum of lower weights over the pairs on a fixed orbit is exactly $A$. When one set is empty the response vanishes identically.
 
 \boxx{\tagline{Uniform bound}Sum the final-position bound of p.~5 over $H$, and divide by $A\ge\#H\,m$. The absolute score is bounded by $(2.64-1)\log(2.64)/2<0.8$. The low-source argument of p.~5 gives the same bound on a single low contribution in its own units.}
+\pg{13}{Sampling all relevant rational pairs}{A PROPOSAL WITH AN INFINITE RATIONAL TAIL}
+For $z=a/b$ reduced in $(1.46,2.64)$, put $R_*=2.64$ and
+\[
+ d=\max(0,\log(1.5/(Cz^2))),\quad e=\log(R_*/z).
+\]
+Set $v=\log(u_1/z)$, $w=\log u_3$. The two endpoints require $v,w\ge0$ and $d\le v+w\le e$. Indeed the high endpoint has density $zCu_1u_3\ge1.5$ and the low one has $u_1u_3<R_*$. Under the two state arms the real element is $\dd v\,\dd w$. Draw uniformly on this strip and draw $x_2$ uniformly on $(0,1/z)$.
+
+\subh{Necessary finite divisibilities}
+The first two finite variables must be multiples of $b$ and of $L_{\lfloor z\rfloor}$. The third must be a multiple of $a^2$ with the transformed variable divisible by $L_{\lfloor z^2\rfloor}$. Put
+\[
+ m=\operatorname{lcm}(b,L_{\lfloor z\rfloor}),\qquad
+ g=L_{\lfloor z^2\rfloor}/\gcd(b^2,L_{\lfloor z^2\rfloor}).
+\]
+Draw independent Haar multiples of $m,m,a^2g$. The unnormalized proposal weight is
+\[
+            w_z=\frac{(e^2-d^2)_+}{2z\,m^2 a^2g}.
+\]
+All remaining shell and measurement conditions are tested on the resulting orbit.
+
+\subh{No maximum denominator}
+Use the exact formula numerically through numerator $K=512$. For $a>K$ propose a total weight $1/(4K^2)$, choose $a=1+\lfloor K/\sqrt{U}\rfloor$ for $U$ uniform on $(0,1)$, and choose $b$ uniformly from $1$ to $a$. The weight per proposal is
+\[
+       \frac{(a-1)^{-2}-a^{-2}}{4a}\ge\frac1{2a^4}\ge w_z
+\]
+by $\tfrac12 R_*\log^2(R_*/1.46)<1/2$. Reject inadmissible pairs and thin by the weight ratio. Rejections enter the mean as zeros.
+\pg{14}{Complete each sampled orbit}{ALL FINER PRECISIONS IN ONE TRIAL}
+The total weight with tail, divided by $VZ^2$, is $W_*\simeq0.000770276$. Multiplying the mean score by $W_*$ gives the required response, subject to the depth allowance below. There is no division by a measured rate of acceptance.
+
+\subh{Generate the finite variables}
+For independent Haar factors $K_i$ in the multiples of p.~13, the gcd of the first pair and the maximal square root divisor of the third are independent with masses $1/(\zeta(2)j^2)$. After removing those factors the pair is primitive and the third residual squarefree. At prime $p$ either specified side alone has positive valuation with probability $1/(p+1)$, with geometric continuation probability $1/p$. The squarefree residual contains $p$ with probability $1/(p+1)$ independently.
+
+Restore the known factors and enumerate the rational divisors on p.~3. Test all shell conditions. Both proposed positions must be present. As in the \orbits{12}, all other positions are retained before exponentiation. The largest contributing list observed had 39 positions. The list format also handles larger proposals.
+
+\subh{Every dyadic refinement}
+At each position the upper real cell endpoint decreases to the true value. Thus $h_n$ increases to $h$. Each position moves at most twice through low, middle, high. Store each change of the whole mask, with a zero entry whenever the proposed pair is inactive. In particular a pair can be inactive at both ends of the precision range and active in between. Stop on reaching the exact labels, which happens almost surely since ties have measure zero.
+
+\boxx{\tagline{Why a single sampling bound suffices}For each draw separately, take the smallest lower bound and largest upper bound over all its masks, strengths and delays. The means of these two random variables enclose every population response. There is no assumption that the signed response is monotone in precision.}
+
+A separate calculation of the two-domain mass from shell integrals gave an acceptance fraction between $0.35249$ and $0.35261$. The observed fraction was $0.35257650$.
+\pg{15}{Simultaneous control in strength and delay}{A POLYNOMIAL BOUND FOR EACH MASK}
+For a fixed active configuration let $X$ be the normalized score on p.~12. The full coefficient sum gives $\|G\|<0.0261$ by summing both orientations through numerator 36 and adding $5/36^2$ as in the \orbits{5}. Hence
+\[
+       |\partial_s^j X|\le0.8(0.157)^j,\qquad
+       |\partial_t^k X|\le0.8/(k+1).
+\]
+The second inequality uses $\log(2.64)<1$ and p.~5. These bounds apply to the whole population before any fitted curve is chosen.
+
+\subh{Interpolate even functions of delay}
+Use seven roots of the Chebyshev polynomial of degree seven in $(s-1000)/2$. Use eight roots of degree eight in $2t$. Since $X(s,t)$ is even in delay, only four positive evaluations are needed. The tensor interpolant has degree at most six in strength and three in $t^2$.
+
+On $[-a,a]$ the maximum monic nodal product at $k$ Chebyshev roots is $2(a/2)^k$. For the strength interpolation operator the discrete cosine formula bounds its supremum norm by $1+2\cdot6=13$. Apply the two interpolation remainders successively. Their combined cost is below
+\[
+  0.8\left(\frac{2(0.157)^7}{7!}
+       +13\frac{2(1/4)^8}{9\cdot8!}\right)<2\,10^{-9}
+\]
+in proposal score units, before multiplying by $W_*$.
+
+\subh{Bound the whole rectangle}
+Convert to the tensor Bernstein basis on the two unit coordinates $(s-998)/4$ and $4t^2$. Its nonnegative basis functions sum to one. The extreme coefficients, enlarged by the error just found, enclose the score. Intersect with $[-0.8,0.8]$, include any zero masks, and take the per-draw extremes on p.~14.
+
+The calculation uses matrix diagonalization and floating-point basis conversion. The analytic remainder concerns exact arithmetic. Implementation checks and sampling coverage have different scopes.
+\pg{16}{What the sampling bound guarantees}{AN INDEPENDENT RUN AFTER TWO PILOTS}
+The design was fixed at commit \texttt{cbb4353} before validation. Four groups of 25 million proposals each used new seeds. After an initial storage limit was encountered, the code was rerun from the same seeds with variable-length masks. No proposal was dropped because an orbit exceeded a storage limit.
+
+\subh{Two means suffice for the interval claim}
+For independent identically distributed scores $X_i$ with $|X_i|\le0.8$ take $\theta=1/2$. The product of $(1+\theta X_i)/(1+\theta\E X)$ has mean one. Apply Markov's inequality and $\log(1+x)\ge x-0.7x^2$ for $|x|\le0.4$. Using $\log(1+x)\le x$ in the denominator gives, except with probability $e^{-12}$,
+\[
+             \overline X-\E X\le\frac{12}{N\theta}
+                          +0.7\theta\,\overline{X^2}.
+\]
+Apply also to $-X$. Test the two envelope means and 18 point means in both directions. The joint sampling error probability is at most $40e^{-12}<0.00025$. This argument assumes ideal independent draws and exact evaluations.
+
+\subh{Numerical allowances}
+The sampler omits a proposed source if $u_2\ge40$. Its omitted pair weights on any orbit are in proportion to $\sum_{b\in L,\ u_2(b)\ge40}d_b/\sum_{b\in L}d_b$. By p.~5 the resulting loss is at most $0.8\,\mu\{u_2\ge40\}$, below $10^{-17}$ by the trace shell tail. No other source arm reaches 40 on the strip.
+
+The depth-40 coupling approximation has generator norm error below $10^{-16}$ by the \orbits{16}. The six-factor estimate costs at most $W_*\,0.8\cdot6\cdot1002\cdot10^{-16}$ in the mean. The table adds $10^{-13}$ to each radius for these approximations.
+
+\boxx[alert]{\warn{Scope}Floating-point rounding and pseudorandomness are outside this coverage calculation. The deterministic event on p.~6 is independent of the sampling argument.}
 \end{document}
