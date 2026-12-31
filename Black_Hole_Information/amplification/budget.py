@@ -1,7 +1,7 @@
 """Check the detection, asymptotic and resource estimates by rational bounds."""
 import csv
 from math import ceil, prod, factorial
-from edge import F, PRIMES, ln, upper, lower
+from edge import F, PRIMES, ln, upper, lower, LCM, Z
 from energy import mass, coupling, PI
 
 if not __debug__:
@@ -81,6 +81,12 @@ def minimax():
 
 
 def other_prices():
+    # Every source has ell <= log u_1 + (log u_3)/2. State arms iid.
+    # On u>=56, log(u)/u <= 1. Charge all remaining lcm intervals.
+    mean = sum((ln(j+1,1)**2-ln(j,0)**2)/(2*LCM[j]) for j in range(1,56))
+    width = F(3,2)*(mean+F(4,2**56))/Z[0]
+    print("Mean orbit log width below", upper(width,10))
+    assert width < F('.806')
     # Independent immediately read tags. Natural KL <= chi squared.
     p = F('1.341e-11')
     k = (F('1.06')*F('.76'))**2/(F('.94')*(1-2*p))
