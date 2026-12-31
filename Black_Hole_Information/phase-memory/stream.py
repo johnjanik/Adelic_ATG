@@ -5,8 +5,7 @@ from energy import q,r,u,v,w,mass,coupling,write
 from budget import marked,budget,F
 
 mp.dps=72
-WIDTH=3
-ZERO,Q,M=range(WIDTH)
+ZERO,Q,M=range(3)
 
 
 def decimal(f):
@@ -25,25 +24,25 @@ def line(z,s):
     return p+gap*mp.sin(y)**2,p+gap*mp.cos(y)**2,gap*mp.sin(2*y)/2
 
 
-def ket(i):
-    e=mp.zeros(WIDTH,1)
+def ket(i, width=3):
+    e=mp.zeros(width,1)
     e[i]=1
     return e
 
 
 def vec(X):
-    return mp.matrix([X[i,j] for i in range(WIDTH) for j in range(WIDTH)])
+    return mp.matrix([X[i,j] for i in range(X.rows) for j in range(X.cols)])
 
 
-def mat(x):
-    return mp.matrix([[x[WIDTH*i+j] for j in range(WIDTH)] for i in range(WIDTH)])
+def mat(x,width):
+    return mp.matrix([[x[width*i+j] for j in range(width)] for i in range(width)])
 
 
-def channel(g,h,low,high,a,theta):
+def channel(g,h,low,high,a,theta,width=3):
     # Real frame with <lowering> = -i a. A spectator level is retained.
     c,b=mp.cos(theta),mp.sin(theta)
-    V=ket(h)*ket(g).T
-    I=mp.eye(WIDTH)
+    V=ket(h,width)*ket(g,width).T
+    I=mp.eye(width)
     G,H=V.T*V,V*V.T
     D=I+(c-1)*G
     E=I+(c-1)*H
@@ -51,15 +50,15 @@ def channel(g,h,low,high,a,theta):
         return ((1-low-high)*R + high*(D*R*D+b*b*V*R*V.T)
                 +low*(E*R*E+b*b*V.T*R*V)
                 +b*a*(V*R*E-D*R*V+E*R*V.T-V.T*R*D))
-    return mp.matrix([list(vec(step(ket(i)*ket(j).T))) for i in range(WIDTH)
-                      for j in range(WIDTH)]).T
+    return mp.matrix([list(vec(step(ket(i,width)*ket(j,width).T))) for i in range(width)
+                      for j in range(width)]).T
 
 
 @lru_cache(None)
-def powered(g,h,z,s,angle,n,mode):
+def powered(g,h,z,s,angle,n,mode,width):
     low,high,a=line(z,s*mode)
     theta=mp.pi*decimal(angle)/(n*line(z,s)[2])
-    return channel(g,h,low,high,a,theta)**n
+    return channel(g,h,low,high,a,theta,width)**n
 
 
 def distance(R,S):
@@ -67,12 +66,13 @@ def distance(R,S):
 
 
 def run(plan,s,mode):
-    y=vec(ket(ZERO)*ket(ZERO).T)
+    width=max(3,1+max(max(g,h) for g,h,*_ in plan))
+    y=vec(ket(ZERO,width)*ket(ZERO,width).T)
     for g,h,z,angle,n in plan:
-        y=powered(g,h,z,s,angle,n,mode.get(z,1))*y
-    out=mat(y)
+        y=powered(g,h,z,s,angle,n,mode.get(z,1),width)*y
+    out=mat(y,width)
     assert mp.norm(out-out.T)<mp.mpf('1e-41')
-    assert abs(sum(out[i,i] for i in range(WIDTH))-1)<mp.mpf('1e-41')
+    assert abs(sum(out[i,i] for i in range(width))-1)<mp.mpf('1e-41')
     assert min(mp.eigsy(out,eigvals_only=True))>-mp.mpf('1e-41')
     return out
 

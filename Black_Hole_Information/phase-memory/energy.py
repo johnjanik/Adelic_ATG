@@ -4,11 +4,29 @@ from pathlib import Path
 from math import gcd, lcm, factorial, isqrt
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'resonant-trigger'))
-from resources import V, Z, q, r, u, v, w, mass, coupling, ln, PI, upper, lower, write
+from resources import V, Z, q, r, u, v, w, mass as known_mass, coupling, ln, PI, upper, lower, write
 from arithmetic import measure, over, DEPTH, LCM, SCALE, rounded, integral
 
 if not __debug__:
     raise SystemExit('Enable Python assertions.')
+
+
+c, d = F(6,5), F(4,3)
+assert v/w == v*c/d == q and w*c == d
+
+
+def mass(z):
+    if z not in [c,d]:
+        return known_mass(z)
+    a,b=z.numerator,z.denominator
+    moves={F(i,j) for i in range(1,a+1) if a%i==0 for j in range(1,b+1)
+           if b%j==0 and F(i,j)**2>F(4,5) and F(i,j)<F(5,3)}
+    assert moves=={1,z}
+    assert F(3,5)<1/z and F(4,5)/z**2>F(1,3)
+    assert (F(4,5)/z**2<F(1,2))==(z==d)
+    return tuple(ln(F(5,3)/z,i)*(1/z-F(3,5))*ln(F(5,4),i)
+                 *(6/PI[1-i]**2)**2/(V[1-i]*Z[1-i]**2)/(a*b)**2
+                 /(3 if z==d else 1) for i in (0,1))
 
 
 def ceil_unit(x):
