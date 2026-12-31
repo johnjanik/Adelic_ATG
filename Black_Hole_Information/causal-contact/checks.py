@@ -163,6 +163,50 @@ def matrix_test():
     print('Checked the modular detuning phase and the conserved depth identity.')
 
 
+def order_test():
+    # Approximate a shift by an odd number of transfers starting at A and ending at B.
+    a,b = math.log(3/2)/(2*math.pi), math.log(4/3)/(2*math.pi)
+    theta = math.pi/(a-b)
+    unit = np.exp(-1j*np.outer([0,theta],[a,b]))
+    check(np.linalg.norm(unit.conj().T@unit/2-np.eye(2))<1.e-13,'two dilations')
+    print(f'Common log shift isolating the two responses: {theta:.12g}.')
+    rows = []
+    for label in (Q(1),Q(2),Q(257,256)):
+        target = math.log(label)/(2*math.pi)
+        best = (math.inf,0,0)
+        for N in [3,11,31,101,301,1001,3001,10001,30001]:
+            # For each m choose the nearest allowed n in a fixed parity class.
+            for m in range(-N,N+1):
+                cap = N-abs(m)
+                n = -cap+2*min(cap,max(0,round(((target-m*a)/b+cap)/2)))
+                best = min(best,(abs(m*a+n*b-target),m,n))
+            diff,m,n = best
+            length = abs(m)+abs(n)
+            check(length%2==1 and length<=N,'odd path')
+            if N<=31:
+                brute = min(abs(i*a+j*b-target) for i in range(-N,N+1)
+                            for j in range(-N,N+1) if abs(i)+abs(j)<=N and (i+j)%2)
+                check(abs(diff-brute)<1.e-14,'direct enumeration')
+            rows.append([str(label),N,m,n,length,f'{diff:.12g}',f'{diff+length*1.e-7:.12g}'])
+    save('odd','label budget m n length frequency_error bound',rows)
+    # The half-line defect is rank one. Integrate the rescaled exponential mode.
+    from scipy.integrate import quad
+    rows = []
+    for l in [.6,1.,4.,16.,64.,256.,1024.]:
+        gaps = []
+        for k in (a,b):
+            mu = sum(c*quad(lambda y: math.exp(-y)*fun(k*y/(2*l)),0,np.inf,
+                    epsabs=1.e-14,epsrel=1.e-13)[0] for c,fun in [(1.,math.cos),(-1j,math.sin)])
+            check(abs(mu-2*l/(2*l+1j*k))<1.e-13,'exponential mode')
+            gap = k/math.hypot(2*l,k)
+            check(abs(1-abs(mu)**2-gap**2)<1.e-14,'rank one leakage')
+            gaps.append(gap)
+        rows.append([l]+[f'{v:.11g}' for v in gaps+[sum(gaps)/2]]+[1])
+    save('leakage','lambda first second combined_upper projection_distance',rows)
+    print('Odd-length path estimates and the rank-one defect of ordered projections checked.')
+
+
 if __name__ == '__main__':
     bounds()
     matrix_test()
+    order_test()
