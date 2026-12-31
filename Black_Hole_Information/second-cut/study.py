@@ -284,6 +284,75 @@ note('A distinction for spacetime',
      'Bounding the history generator this way requires the same exterior to commute with the entire contracting history. This works along the chosen null ray. A boost expands the complementary coordinate, so the diamond assumption alone only proves the single-time bound. Neither assumption derives thermodynamic entropy or an area law.',True)
 end([('Arithmetic weights',front(5)),('Smoothing',front(16)),('Wedge boosts',bw),('Bekenstein',bek),('Casini',casini)])
 
+
+begin(8,'Worked probe    /    Read the same current at different scales','A calibration by probabilities',
+      'Use the binary receiver and the two opposite signals of the common-origin study. Restrict to their single longitudinal current with the normalized transverse profile held fixed.')
+p('The scalar current space uses measure <i>dp/p</i> on positive momentum, with forward generator given by multiplication by <i>p</i>. The detector, signal and dilated receiver smears are')
+equation(r'f(u)=C(u-1)^2(2-u)^2\,{\bf 1}_{[1,2]}(u),\quad C=\sqrt{\frac{105}{2\pi}},'
+         r'\quad\eta(u)=f(u+1/4),\quad f_r(u)=f(u/r).',14.9)
+equation(r'\xi_f(p)=ip\int e^{ipu} f(u)\,du,\qquad'
+         r'\sigma(f,g)=\mathrm{Im}\langle \xi_f,\xi_g\rangle=\pi\int f(u)g^\prime(u)\,du.',15.8)
+p('Write <i>W</i>(<i>f</i>) for the Weyl unitary of the wave. In the convention with product phase exp(−<i>i</i>σ), measure the effect (1 + Im <i>W</i>(<i>f</i><sub>r</sub>))/2 on the preparations <i>W</i>(±η)Ω. The probability for the minus signal less that for the plus signal is')
+equation(r'L(r)=e^{-m/2}\sin(2\sigma(f_r,\eta)),\qquad m=\|\xi_f\|^2=\frac{35}{48\pi}.',16)
+top=y+12
+xaxis=lambda r:M+36+(r-.30)*(U-55)/1.60
+yaxis=lambda a:top+71-a*194
+for a in [.3,0,-.3]:
+    segment(xaxis(.30),yaxis(a),xaxis(1.90),yaxis(a),line if a else grey)
+    text(M+27,yaxis(a)+3,'%g'%a,'Sans',8,grey,'right')
+for r,s in [(.375,'3/8'),(.66,'0.66'),(1,'1'),(1.4,'1.4'),(1.75,'7/4')]:
+    segment(xaxis(r),top,xaxis(r),top+143,orange if r in [.375,1.75] else line,.7)
+    text(xaxis(r),top+156,s,'SB',8.6,orange if r in [.375,1.75] else grey,'center')
+points=[(xaxis(float(q['scale'])),yaxis(float(q['signed_contrast']))) for q in read_table('scan')]
+for a,b in zip(points,points[1:]):
+    segment(*a,*b,teal,1.9)
+c.setFillColor(HexColor(orange));c.circle(xaxis(1),H-yaxis(-.3035888665),3,fill=1,stroke=0)
+text(xaxis(1)+11,yaxis(-.3035888665)+3,'−0.30359','SB',8.8,orange)
+text(xaxis(1.78),top+21,'Signed contrast   L(r)','SB',8.4,teal,'right')
+text(W/2,top+175,'Receiver scale   r = exp(s)','Sans',9.1,grey,'center')
+y=top+190
+p('At alignment the symplectic pairing is −45603/262144. The absolute probability difference is 0.3035888665. Zero contrast at an interior scale can mean cancellation, so the outer edges are the useful quantities.')
+p('For the norm, twice <i>m</i> is the double integral of the squared divided difference of <i>f</i> on the real line by Parseval. On the unit square after translation the quotient is a polynomial. The two exterior tails add four times the integral of <i>f</i>(1 + <i>x</i>)²/<i>x</i> on (0,1). The calculation script also checks the equivalent logarithmic kernel.')
+end([('Original receiver',origin(13)),('Shifted signals',origin(14)),('Weyl convention',em(8)),('Current waves',em(12))])
+
+
+begin(9,'Resolution    /    The two tangencies','How accurately is the shift visible?',
+      'The edges give a displacement relative to a probe dimension. Inverting those two numbers requires information about how the signal was prepared.')
+p('Take a detector with support [<i>a</i>,<i>b</i>] and a signal that is a rigid copy to its left by δ, with 0 &lt; δ &lt; <i>a</i>. Contact occurs between [<i>ra</i>,<i>rb</i>] and [<i>a</i> − δ,<i>b</i> − δ]. Provided there is nonzero contrast arbitrarily close to both contacts from inside,')
+equation(r'r_-=\frac{a-\delta}{b},\qquad r_+=\frac{b-\delta}{a},\qquad'
+         r'\frac{b}{a}=\frac{1+r_+}{1+r_-},\qquad\frac{\delta}{a}=\frac{b}{a}-r_+.',16.5)
+heading('Check visibility for the actual polynomial')
+p('At first contact let <i>d</i> = 2<i>r</i> − 3/4. On the overlap, at distance <i>x</i> from the signal’s left edge, the leading product in the pairing is 2<i>C</i>²(<i>d</i> − <i>x</i>)²<i>x</i>/<i>r</i>². At last contact the sign reverses. Integration gives')
+equation(r'\sigma(f_r,\eta)\sim\frac{35}{4r_-^2}(2r-3/4)^4\quad(r\downarrow3/8),\qquad'
+         r'\sigma(f_r,\eta)\sim-\frac{35}{4r_+^2}(7/4-r)^4\quad(r\uparrow7/4).',14.7)
+p('The hull of the nonzero scales therefore has endpoints 3/8 and 7/4. Insert the first and last crossings of a nonzero absolute threshold instead and the bias is of fourth-root order.')
+rows=[('Threshold','First scale','Last scale','Inferred b/a','Inferred δ/a')]
+for q in read_table('thresholds'):
+    rows.append([q['threshold']]+['%.7f'%float(q[k]) for k in ('left','right','width_ratio','offset')])
+rows.append(('Exact edges','0.3750000','1.7500000','2.0000000','0.2500000'))
+table(rows,[95,95,95,108,U-393],row=21)
+note('Interpretation',
+     'These are deterministic thresholds applied to exact model probabilities. A confidence level would require a sampling model. Without the rigid-copy condition the same two numbers only give ratios of opposing endpoints, and even that reading can fail by cancellation.')
+end([('Shifted pulse',origin(14)),('Localization comparison',origin(17)),('Contrast under rescaling',origin(18))])
+
+
+begin(10,'Operator recovery    /    Keep products at different times','One binary effect recovers its wave',
+      'Consider the detector by itself. The past algebra generated by its dilated effects contains all real Weyl amplitudes of all past waves. This step uses much more than the two contact scales.')
+p('For wave vectors write <i>S</i><sub>x</sub> = Im <i>W</i>(<i>x</i>) and <i>C</i><sub>x</sub> = Re <i>W</i>(<i>x</i>). The binary effect determines the first operator. For θ equal to the imaginary part of the wave inner product, Weyl multiplication gives')
+equation(r'2S_x S_y=e^{i\theta}C_{x-y}-e^{-i\theta}C_{x+y},\qquad'
+         r'2C_x C_y=e^{i\theta}C_{x-y}+e^{-i\theta}C_{x+y}.',15)
+p('The reversed products conjugate the coefficients. Each pair of equations can be inverted when sin(2θ) is nonzero. Fix any log scale <i>s</i> ≤ 0 and follow a sequence of past copies with a rational scale ratio.')
+equation(r'x_j=\xi_{f_{\exp(s-jh)}},\qquad h=\log(17/16),\qquad'
+         r'd_n=\sigma(f,f_{\exp(nh)}).',15.5)
+heading('Recover the missing real part')
+p('The first equation gives every cosine of a nearest difference. Combine the cosine of the difference from 0 to <i>n</i> − 1 with that from <i>n</i> − 1 to <i>n</i> in the second equation. The sum of the arguments gives the difference from 0 to <i>n</i>. Up to an overall sign the angles used are')
+equation(r'd_1,\qquad d_{n-1}-d_n+d_1\quad(n\geq2),\qquad d_n=0\quad(n\geq12).',15.4)
+p('The last equality is disjointness. Integrating the polynomials for the first thirteen tests gives rational angles strictly between 0 and 1/2. The smallest absolute sine is 0.04913579. All later steps repeat the last angle. The exact fractions are in chain.csv.')
+p('As <i>n</i> tends to infinity, the waves converge weakly to zero by translation in log momentum. On exponential vectors the weak limit of their Weyl operators is exp(−<i>m</i>/2) times the identity. The recovered cosines therefore converge weakly to this same scalar times the missing cosine at 0. This puts the full unitary at every past scale in the algebra.')
+heading('Recover arbitrary real amplitudes')
+p('The wave curve is norm differentiable. Form a Weyl unitary of the difference between the waves at <i>s</i> + <i>t</i>/<i>n</i> and <i>s</i> using the known scalar phase. Its <i>n</i>th power tends strongly to the wave unitary of <i>t</i> times the derivative. At the endpoint use left differences and adjoints. Integrating by Riemann sums gives all real multiples of differences. Their closed real span contains each wave by weak convergence at the remote end of the past.')
+end([('Weyl normalization',em(8)),('Current smear',em(12)),('Binary detector',origin(14))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
