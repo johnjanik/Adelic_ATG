@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the fifty gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/amplification/amplification.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the amplification bounds](Black_Hole_Information/amplification/README.md)
+[Read the fifty-one gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/null-bound/null-bound.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the null bound](Black_Hole_Information/null-bound/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -97,6 +97,8 @@ The [full orbit sum](Black_Hole_Information/orbit-sum/orbit-sum.pdf) includes ev
 The [finite-delay study](Black_Hole_Information/finite-delay/finite-delay.pdf) proves a signed contrast at eight bits of real precision when [one extra bit](Black_Hole_Information/finite-delay/finite-delay.pdf#page=6) identifies a subset of the high outcomes. The proof covers all larger orbits and delays up to half a modular time unit throughout the tested crossing interval. [Independent sampling](Black_Hole_Information/finite-delay/finite-delay.pdf#page=17) supports the same sign when the high outcomes are pooled. The [gate prices](Black_Hole_Information/finite-delay/finite-delay.pdf#page=10) assume the prepared clock is available.
 
 The [coherent amplification study](Black_Hole_Information/amplification/amplification.pdf) uses a persistent meter to identify the sign of the pulse with over 99.35% success throughout the calibration interval. Its initial response recovers the [earlier tagged current](Black_Hole_Information/amplification/amplification.pdf#page=5). The [entire rational controller](Black_Hole_Information/amplification/amplification.pdf#page=13) costs one shared amplitude bit under asymptotic comparison. The [number of fresh triples per detected bit](Black_Hole_Information/amplification/amplification.pdf#page=15) grows at least inversely with short delay for position-controlled probes. The pulse, continuing clock and coherent storage are supplied.
+
+The [Bekenstein bound on the null line](Black_Hole_Information/null-bound/null-bound.pdf) limits the information a local receiver can read to $2\pi R\overline E_+/\ln 2$ bits for signals that agree with the vacuum on both exterior half-lines. Here $R$ is half the null interval and $E_+$ the energy translating it. A [primitive rational sum](Black_Hole_Information/null-bound/null-bound.pdf#page=6) recovers an explicit interval relative entropy of $\pi/3$ nats. The comparison with the physical radius and total energy of an isolated body remains open.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
