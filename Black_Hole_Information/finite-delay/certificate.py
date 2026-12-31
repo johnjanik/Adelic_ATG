@@ -144,14 +144,54 @@ def address():
     def prob(i):
         return (digits*ln(x[0][1]/x[0][0],i)*(x[1][1]-x[1][0])
                 *ln(x[2][1]/x[2][0],i)/(V[1-i]*Z[1-i]**2))
-    print('Finite moduli',10*M,10,(18*M)**2)
+    print('Low flag moduli',10*M,10,(18*M)**2)
     print('Digit ceilings',*((j-1).bit_length() for j in (10*M,10,(18*M)**2)))
-    print('Probability of marked sources',lower(prob(0),20),upper(prob(1),20))
+    print('Low flag source mass',lower(prob(0),20),upper(prob(1),20))
     return prob(0)
+
+
+def tag():
+    # Tag the final high endpoint. Pull its three dyadic windows back by 9/5.
+    t=LEVELS[-1]
+    x1=(F(231,256)/t,F(234,256)/t)
+    x2=(F(231,256)/t,F(256,256)/t)
+    x3=(F(71,256)*t*t,F(72,256)*t*t)
+    assert F(1,2)<x1[0]<x1[1]<x2[1]==1/t and x2[0]==x1[0]
+    assert F(47,50)**2<x3[0]<x3[1]<1
+    cand={F(a,b) for a in range(1,19) for b in range(1,11)
+          if 18%a==0 and 10%b==0 and F(47,50)<F(a,b)<2}
+    assert cand==set(LEVELS)
+    for r in LEVELS:
+        assert all((3*(18/r)**2)%j==0 for j in range(1,int(r*r/x3[0])+1))
+    c0,c1=(V[0]/Z[1])**2,(V[1]/Z[0])**2
+    assert c1<x1[0]*x3[0]
+    for r in LEVELS[1:]:
+        assert ceil(256*x1[1]*r)*ceil(256*x3[1]/r**2)<c0*256**2
+    assert 234*72*F(3,2)<c0*256**2
+    assert x1[1]<F(9,16)<x1[0]*LEVELS[1]
+    M=prod(PRIMES)
+    moduli=18*M,18,(10*M)**2
+    # At 9/5 the exact valuations on arm one are those of 18, arm two
+    # is divisible by 18, and the third residual after dividing by 10^2
+    # is squarefree through 23 and contains a single factor of 3.
+    digits=prod(1-F(1,p) for p in PRIMES)*prod(1-F(1,p*p) for p in PRIMES)
+    digits/=4*(18*10)**2
+    def mass(i):
+        # Minimum-source units. In top units the state mass is t times this.
+        return (digits*ln(x1[1]/x1[0],i)*(x2[1]-x2[0])
+                *ln(x3[1]/x3[0],i)/(V[1-i]*Z[1-i]**2))
+    # Check against the direct Haar integral at the top.
+    topdigits=digits*F(10,18)**2*F(18,10)**2
+    assert topdigits*F(25,256)==digits*(x2[1]-x2[0])*t
+    print('High tag moduli',*moduli)
+    print('Digit ceilings',*((j-1).bit_length() for j in moduli))
+    print('High tag mass in base units',lower(mass(0),20),upper(mass(1),20))
+    return mass(0)
 
 
 def verify():
     p=address()
+    q=tag()
     eta2=leakage()
     print('Squared coupling to all outside levels below',upper(eta2,18))
     guard=F(106,100)*F(76,100)/2*(6*1002)**2*eta2/2
@@ -170,8 +210,9 @@ def verify():
     print('Interpolation below',upper(interp,12))
     top=max(values)+interp+guard
     print('Per marked source upper',upper(top,12))
-    print('Unconditional normalized contrast upper',upper(top*p,22))
-    assert top<0
+    print('Low flag unconditional upper',upper(top*p,22))
+    print('High tag unconditional upper',upper(top*q,22))
+    assert top<-F(2,1000) and max(top*p,top*q)<-F(2,10**14)
 
 
 if __name__=='__main__':
