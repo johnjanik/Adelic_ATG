@@ -135,8 +135,98 @@ def flags():
         print(f"{name}: p={h:.10f}, flag entropy <= {-h*log2(h)-(1-h)*log2(1-h)+1.e-9:.9f} bits.")
 
 
+def filter_test():
+    # A real all-pass filter in log position. Its action on each polynomial
+    # can be integrated without truncating the power-law tail at the origin.
+    C = sqrt(105/(2*pi))
+    def integral(fun, a, b):
+        return quad(fun, a, b, epsabs=5.e-12, epsrel=2.e-12, limit=200)[0]
+    def mode(a, u):
+        return C*((u-a)*(a+1-u))**2 if a <= u <= a+1 else 0.
+    def prime(a, u):
+        return 2*C*(u-a)*(a+1-u)*(2*a+1-2*u) if a <= u <= a+1 else 0.
+
+    rows = []
+    for lam in [4., 2., 1., .75, .6, .55, .51, .501, .5001]:
+        def correction(a, u):
+            if u >= a+1:
+                return 0.
+            start = max(a, u)
+            return 2*lam*u**lam*integral(lambda v: mode(a,v)*v**(-lam-1), start, a+1)
+
+        def value(a, u):
+            return correction(a,u)-mode(a,u)
+
+        def derivative(a,u):
+            return (lam*correction(a,u)-2*lam*mode(a,u))/u-prime(a,u)
+
+        def both(a, k):
+            c = correction(a,a)
+            lower = lam**2*c**2*a**(k-1)/(2*lam+k-1)
+            return pi*(lower+integral(lambda u: u**k*derivative(a,u)**2,a,a+1))
+
+        e, d = both(1,0), both(1,1)
+        close(d,1.5)
+        close(both(.75,1),1.25)
+        check(e>1, 'energy order')
+        zero = correction(1,1)/(2*lam)+integral(lambda u: u**(lam-1)*value(1,u),1,2)
+        close(zero, 0.)
+        for r in (.42, .65, 1., 1.2, 1.84):
+            pts = sorted(set([min(.75,r), r, 2*r, .75, 1.75]))
+            # Both smears are power laws up to the first breakpoint.
+            start = pts[0]
+            symp = value(1,start/r)*value(.75,start)/2
+            symp += sum(integral(lambda u: value(1,u/r)*derivative(.75,u),a,b)
+                        for a,b in zip(pts,pts[1:]))
+            close(pi*symp,float(sigma(Q(r),b=Q(3,4))))
+        rows.append([lam, f"{e:.10f}",f"{d:.8f}",f"{2*e:.9f}",2,f"{(2*lam-1)*e:.9f}"])
+    save("filter", "lambda marked_energy boost_moment marked_product history_product scaled_energy", rows)
+    print("Nine localized filters. 45 independent scan comparisons, 18 boost moments, nine zero moments passed.")
+
+
+def laplace():
+    # h(t)=f(2 exp(-t)) is the reversed logarithmic pulse, c=log(2)/2.
+    # Check the hyperbolic representation and resolve zeros on the imaginary axis
+    # of the centered transform. The exclusion off that axis is analytic.
+    c = log(2)/2
+    def I(y):
+        return 2*quad(lambda x:(np.cosh(c)-np.cosh(x))**2,0,c,weight='cos',
+                      wvar=y,epsabs=1.e-15)[0]
+    roots=[]
+    for a,b in zip(range(120),range(1,121)):
+        if I(a)*I(b)<0:
+            roots.append(brentq(I,a,b))
+    check(len(roots)>6,'centered transform')
+    for k in (0., 1., 10., 50., 150., 300.):
+        z = 1j*k
+        direct = sum(w*quad(lambda t: part(np.exp(-z*t)*(2*exp(-t)-1)**2*(2-2*exp(-t))**2),
+                            0,2*c,epsabs=1.e-13, limit=150)[0]
+                     for w,part in [(1.,np.real),(1j,np.imag)])
+        via_center = 32*sum(w*quad(lambda x: part(np.exp(-(z+2)*(x+c))*(np.cosh(c)-np.cosh(x))**2),
+                            -c,c,epsabs=1.e-13,limit=150)[0]
+                         for w,part in [(1.,np.real),(1j,np.imag)])
+        close(direct,via_center,1.e-12)
+    print('First centered imaginary zero heights: '+', '.join(f'{x:.7f}' for x in roots[:4]))
+
+
+def order_test():
+    # Check the logarithm integral for matrix modular eigenvalues.
+    for p in (.12, .3, .79):
+        rho = np.array([p,1-p])
+        delta = np.diag((rho[:,None]/rho[None,:]).ravel())
+        near_unit = np.diag(delta)
+        for j in range(4):
+            w = near_unit[j]
+            d = quad(lambda t: (w-1)/((1+t)*(w+t)),0,np.inf)[0]
+            close(d,log(w))
+    print("12 scalar resolvent identities passed. No finite-dimensional inclusion is inferred.")
+
+
 if __name__ == "__main__":
     m = norm()
     scan(m)
     chain(m)
     flags()
+    filter_test()
+    laplace()
+    order_test()
