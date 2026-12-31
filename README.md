@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the fifty-two gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/paired-cuts/paired-cuts.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the paired calculation](Black_Hole_Information/paired-cuts/README.md)
+[Read the fifty-three gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/common-origin/common-origin.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the spatial comparison](Black_Hole_Information/common-origin/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -101,6 +101,8 @@ The [coherent amplification study](Black_Hole_Information/amplification/amplific
 The [Bekenstein bound on the null line](Black_Hole_Information/null-bound/null-bound.pdf) limits the information a local receiver can read to $2\pi R\overline E_+/\ln 2$ bits for signals that agree with the vacuum on both exterior half-lines. Here $R$ is half the null interval and $E_+$ the energy translating it. A [primitive rational sum](Black_Hole_Information/null-bound/null-bound.pdf#page=6) recovers an explicit interval relative entropy of $\pi/3$ nats. The comparison with the physical radius and total energy of an isolated body remains open.
 
 The [paired modular study](Black_Hole_Information/paired-cuts/paired-cuts.pdf) constructs an opposite inclusion by reversing the marked shift. Two compatible clocks give a joint information bound with the coefficient $2\pi$ and the energy in the frame of equal null widths. The simplest reversal [fails a transverse Lorentz test](Black_Hole_Information/paired-cuts/paired-cuts.pdf#page=8). Even for ordinary relativistic fields, a [fixed marked preparation](Black_Hole_Information/paired-cuts/paired-cuts.pdf#page=12) can have total energy 4 and longitudinal half-width 1 while the smallest enclosing radius ranges from 1 upwards. A transverse clock tied to a common origin detects the difference.
+
+The [common origin study](Black_Hole_Information/common-origin/common-origin.pdf) finds two conserved signs at three in the full rational exchange. Active transitions can align sites inside a connected group while leaving different groups free to move sideways. [Separate cuts with one joint receiver](Black_Hole_Information/common-origin/common-origin.pdf#page=10) recover the physical information coefficient when the enclosing wedges and total energy have a physical calibration. A [fixed-contrast test](Black_Hole_Information/common-origin/common-origin.pdf#page=17) shows why the exchange and one origin clock do not provide that calibration.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
