@@ -38,6 +38,24 @@ def bounds():
     check(Q('4.73798e-6') < slope[0] < slope[1] < Q('4.73799e-6'), 'linear coefficient')
     print('Linear coefficient in (4.73798, 4.73799) x 10^-6.')
 
+    # Rotate through the three receivers, keeping two independently encoded signs.
+    joint = win.mass(b, 1/b)[1]
+    cells = [(U[0]-joint[1],U[1]-joint[0]), a, d]
+    asym = [U[0]*(1-1/b), -2*a[0], J[0]*(1-1/b**2)]
+    rot = []
+    for j in range(3):
+        t = Q('0.03')
+        z = 2*t*Q('0.027')
+        product = [cells[j-1][i]*cells[j-2][i] for i in (0,1)]
+        L = lam[0]*cs**2*product[0]*asym[j]
+        low = abs(L)*t*(1-2*(Q('0.406')*t)**2)
+        cap = (2*cs)**2*product[1]*z**2/2/(1-z/3)
+        check(low-cap > Q('1e-7') and cap < Q('9.25e-8'), 'all receivers')
+        rot.append([j+1]+[f'{float(v):.11g}' for v in
+                         [cells[j][0],L,low,cap,low-cap,low-2*cap]])
+    save('receivers','arm cell_mass slope_signed first_abs cap lower_abs gap',rot)
+    print('At t=0.03 each receiver gives absolute contrast > 1e-7 and pairwise cap < 9.25e-8.')
+
     # Norm, second moment, and sum of crossing envelopes except the main ratio.
     M, E, D = Q('0.027'), Q('5.2e-7'), Q('3.83e-9')
     cutoff = 32
@@ -139,6 +157,27 @@ def matrix_test():
     P = triple(T,T,I)+triple(I,E,T.T)
     P = (P+P.T)*np.linalg.norm(G,2)/np.linalg.norm(P+P.T,2)
     check(abs(trace(D,ad(K+P,A)))<1.e-14,'pairwise derivative')
+    def shift_density(r):
+        a = I-T.T@T
+        return T@r@T.T+a@r@a
+    def difference(r):
+        return prepare(r,1)-prepare(r,-1)
+    pairs = []
+    for j in range(3):
+        targets = [X,shift_density(Y),Z]
+        inputs = list(map(difference,[X,Y,Z]))
+        inputs[j] = targets[j]
+        read = [I,I,I]
+        read[j] = I/2+(T-T.T)/(4j)
+        test = triple(*read)
+        power = mass(b)*c**2*s**2*trace(targets[j],T.T@T-T@T.T)
+        for k,base in enumerate([X,Y,Z]):
+            if k!=j:
+                power *= trace(base,E)
+        delta = triple(*inputs)*.5
+        check(abs(trace(delta,ad(K+G,test))-power)<1.e-14,'rotated slope')
+        check(abs(trace(delta,ad(K+P,test)))<1.e-14,'rotated pairwise cancellation')
+        pairs.append((delta,test,power))
     eg = spectral_unit(K+G)
     ep = spectral_unit(K+P)
     check(np.linalg.norm(ad(K+G,R1-G))<1.e-13,'conserved depth difference')
@@ -153,10 +192,12 @@ def matrix_test():
         L = slope*(math.sin(2*omega*t)-math.sin(omega*t))/omega
         if t<=2:
             h = 1.e-4
-            def sample(g):
-                W = expm(1j*t*(K+g*G))
-                return trace(D,W@A@W.conj().T)
-            check(abs((sample(h)-sample(-h))/(2*h)-L)<1.e-12,'Duhamel phase')
+            plus = expm(1j*t*(K+h*G))
+            minus = expm(1j*t*(K-h*G))
+            for idx,(delta,test,power) in enumerate(pairs):
+                deriv = trace(delta,plus@test@plus.conj().T-minus@test@minus.conj().T)/(2*h)
+                ph = math.sin(omega*t) if idx==1 else math.sin(2*omega*t)-math.sin(omega*t)
+                check(abs(deriv-power*ph/omega)<1.e-12,'Duhamel phase')
         rows.append([f'{x:.11g}' for x in [t,a,a/t,p,p/t,L,np.linalg.norm(drift,2)]])
     save('matrix','time contrast slope_observed pairwise pairwise_scaled first_term drift',rows)
     print(f'Independent {n**3}-state check. Direct slope {slope:.11g}. Pairwise slope zero.')
