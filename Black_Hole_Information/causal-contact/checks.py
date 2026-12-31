@@ -247,7 +247,28 @@ def order_test():
     print('Odd-length path estimates and the rank-one defect of ordered projections checked.')
 
 
+def delays():
+    rows = []
+    # Null coordinates u=T-X=e^s, v=T+X=-b e^{-s}; this is an identification test.
+    for i,j in [(4,4),(4,3),(4,2),(4,1),(1,4)]:
+        for s in [-1.,0.,1.]:
+            def point(b,t):
+                u,v = math.exp(t),-b*math.exp(-t)
+                return np.array([(u+v)/2,(v-u)/2])
+            lag = max(0.,math.log(j/i))
+            rev = max(0.,math.log(i/j))
+            dt,dx = point(j,s+lag)-point(i,s)
+            check(dt>=-1.e-12 and abs(dt-abs(dx))<1.e-12,'null connection')
+            late = point(j,s+lag-1.e-4)-point(i,s)
+            check(late[0] < abs(late[1]),'no earlier arrival')
+            check(abs(lag+rev-abs(math.log(i/j)))<1.e-13,'round trip')
+            rows.append([i,j,s]+[f'{v:.11g}' for v in (lag,rev,dt,dx)])
+    save('null','incoming outgoing log_u lag reverse_lag physical_duration distance_signed',rows)
+    print('Checked boost-covariant null links and minimum return times on 15 placements.')
+
+
 if __name__ == '__main__':
     bounds()
     matrix_test()
     order_test()
+    delays()
