@@ -255,6 +255,84 @@ note('Limit of the conclusion',
      'Any nonzero probability difference in this class has only isolated zeros. Almost periodicity alone would not imply this. A continuous profile limit can lose both properties. A locally bounded family of analytic responses on a common complex strip would retain analyticity in a pointwise real limit by normal families.',True)
 end([('Finite corner',em(2)),('Window bound',mark(11)),('Continuous limit',em(5)),('Prior obstruction',front(3))])
 
+
+begin(8,'Event identity    /    When a return test would work','What mutual prompt influence implies',
+      'There is a short argument for identifying events that uses causal order without a distance formula. Its hypotheses explain why it does not follow from the three-arm calculation alone.')
+heading('Record what a positive response certifies')
+p('Say A can influence B promptly at clock reading <i>s</i> if there are interventions at A at <i>s</i> that change an outcome at B at <i>s</i> + ε for arbitrarily small positive ε. Different trials may use different interventions, with all other inputs held fixed within each comparison. This definition requires only a family of probabilities and persistent record labels.')
+p('A prompt influence in both directions is a measurable relation on those labels in the ideal limit. No finite threshold replaces the quantifier over arbitrarily short delays. The witnesses on pages 3-4 have contrasts tending to zero even where the derivatives stay nonzero.')
+heading('A conditional identification theorem')
+p('Assume that each persistent record <i>i</i> at <i>s</i> has a point event <i>X</i><sub>i</sub>(<i>s</i>) independent of the choice of writing or reading. Assume right continuity, a closed antisymmetric causal order and that an intervention can affect a readout only in its causal future. Then')
+equation(r'A\ \mathrm{and}\ B\ \mathrm{promptly\ influence\ each\ other\ at}\ s'
+         r'\quad\Longrightarrow\quad X_A(s)=X_B(s).',15.7)
+p('For a sequence ε decreasing to zero we have <i>X</i><sub>A</sub>(<i>s</i>) preceding or equal to <i>X</i><sub>B</sub>(<i>s</i> + ε). Closedness and continuity give the same relation at <i>s</i>. Reverse the trial, possibly along another sequence. Antisymmetry of the two limiting relations proves equality. The converse would require available interactions and working detectors even at a common point.')
+heading('Apply the theorem carefully')
+p('In the interacting model, if the point assumptions hold for all the preparations on page 3, all three arms meet at time zero. Repeating with fresh inputs at every origin gives the same conclusion at every clock reading. This identifies a common record location, with no separation scale left among these arms.')
+note('The missing inference',
+     'An arm is an algebra of operations, possibly spread over a region. The arithmetic data have not identified a persistent point shared by its incoming and outgoing probes. A locally registered event, a store of records and a port with an internal delay have different meanings for the return test.',True)
+end([('Placed apparatus',front(10)),('Detector construction',detect(20)),('Unknown placement',second(14))])
+
+
+begin(9,'Counterexample    /    Hold the measured clock fixed','A light ray with zero modular delay',
+      'Give the experiment a conventional physical spacetime solely to check identifiability. Even the full boost law on one null coordinate permits a signal to travel without changing its clock reading.')
+p('Use light speed one, <i>u</i> = <i>T</i> − <i>X</i> and <i>v</i> = <i>T</i> + <i>X</i>. Consider the family of timelike trajectories below in the right wedge. The same boost increases the reading <i>s</i> by the same amount on every trajectory.')
+equation(r'u=e^s,\qquad v=-b e^{-s},\qquad b>0,\qquad'
+         r'(u,v)\longmapsto(e^t u,e^{-t}v).',16.8)
+p('Causality means that neither null coordinate decreases. Sending from trajectory <i>i</i> to trajectory <i>j</i> therefore requires')
+equation(r's_{\mathrm{out}}-s_{\mathrm{in}}\ \geq\ \max\{0,\log(b_j/b_i)\}.',17.5)
+# A null-coordinate diagram with the future cone in the upper right.
+top=y
+bar(M,top,U,187,faint)
+def xy(u,v):
+    return M+18+77*u,top+29-25*v
+def link(a,b,color,lw=1):
+    segment(*a,*b,color,lw)
+for b,col in [(4,ink),(1,teal)]:
+    z0=b/5.25
+    for j in range(120):
+        u=z0+(4.22-z0)*j/120
+        v=z0+(4.22-z0)*(j+1)/120
+        link(xy(u,-b/u),xy(v,-b/v),col,1.25)
+a=xy(1,-4); b=xy(1,-1); d=xy(4,-1)
+for x0,x1 in [(a,b),(b,d)]:
+    link(x0,x1,orange,1.8)
+for xpos,ypos in [a,b,d]:
+    c.setFillColor(HexColor(orange));c.circle(xpos,H-ypos,3.5,fill=1,stroke=0)
+for dx in [-4,4]:
+    link((b[0]+dx,b[1]+12),b,orange,1.2)
+    link((d[0]-12,d[1]+dx),d,orange,1.2)
+text(a[0]+10,a[1]+12,'Send at s = 0','SB',8.6,ink)
+text(b[0]-29,top+17,'Receive at s = 0','SB',8.6,teal)
+text(d[0]+10,d[1]+59,'Earliest return at log 4','SB',8.6,ink,'right')
+text(M+356,top+26,'NULL COORDINATES','SB',8,grey)
+text(M+356,top+49,'u increases right','Sans',9,grey)
+text(M+356,top+65,'v increases up','Sans',9,grey)
+text(M+356,top+99,'Source   b = 4','SB',9.3,ink)
+text(M+356,top+117,'Target    b = 1','SB',9.3,teal)
+text(M+356,top+135,'Light paths','SB',9.3,orange)
+y+=201
+p('With <i>b</i><sub>i</sub> = 4 and <i>b</i><sub>j</sub> = 1, a right-moving null signal has the same <i>u</i> at both ends. At <i>s</i> = 0 the elapsed inertial time and distance are both 3/2. With both parameters equal to 4 the same reading describes one event. A real return to the source distinguishes them in the ideal light-speed experiment.')
+equation(r'\Delta s_{\mathrm{out}}+\Delta s_{\mathrm{return}}\ \geq\ |\log(b_j/b_i)|.',16.2)
+note('Which delay is being compared?',
+     'The lags are increments of log u, the boost parameter. Proper time on one trajectory is √b times that increment. The parameter b here labels a possible placement. It has no relation to the rational mark 3/2 or to the coupling on page 2.')
+end([('Complementary clocks',origin(10)),('Dilation comparison',second(4)),('Null-line realization',em(12))])
+
+
+begin(10,'Operational ambiguity    /    Compare all accessible outputs','What the two arrangements can share',
+      'The two placements can agree on more than a first arrival time. To say exactly what is indistinguishable we must specify which interventions can be made.')
+heading('One null channel with all its input and output settings')
+p('At each label <i>u</i>, let an incoming bundle of records undergo a specified comparison or scattering operation <i>S</i>(<i>u</i>) with outgoing records at that label. It could be a fixed arithmetic pulse on internal factors, or a pointwise two-port rotation. A contact realization places all ports on the same trajectory. A second realization puts the incoming bundle on the outer trajectory and transmits along constant <i>u</i> to the inner one.')
+p('Along the ray the operation can act in the travelling records. Splitting any pointwise unitary into two factors with one applied at each end gives the very same transfer. The second realization has strictly positive inertial duration. The maps on labelled inputs are identical even on inputs entangled with a reference. For any sequence of available inputs and output tests the joint law agrees by composition, including feedback when the same feedback routes are available.')
+table([('Input b','Output b','Minimum lag','Return lag','Elapsed T at s = 0')]+
+      [(a['incoming'],a['outgoing'],f"{float(a['lag']):.5f}",f"{float(a['reverse_lag']):.5f}",f"{float(a['physical_duration']):.2f}") for a in read_table('null') if float(a['log_u'])==0],
+      [78,84,103,92,U-357],row=20)
+p('Entries use earliest null connections. This is a causal input-output construction. Deriving such a field or either placement from the full arithmetic dynamics is a separate problem.')
+heading('Why both matrix blocks can agree')
+p('Interchanging the two incoming labels and observing the other outgoing label still tests travel from the outer to the inner trajectory. This can sample both blocks of the same reversible scattering matrix. A message from the outgoing site <i>back to the original incoming site</i> is a different causal experiment.')
+note('Scope of the ambiguity',
+     'This counterexample applies to a single accessible null stream. If both read and write operations are already known to occupy each persistent point, page 8 applies. The missing return route cannot be assumed available at zero delay.',True)
+end([('One coordinate',front(10)),('A second cut',second(5)),('Common placement issue',origin(13))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
