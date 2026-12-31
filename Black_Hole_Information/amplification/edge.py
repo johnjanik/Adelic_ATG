@@ -77,7 +77,7 @@ def proof():
     a=(lo-mesh-average)*qlo
     b=(hi+mesh+average)*qhi
     print('Unconditional oriented rate',lower(a,21),upper(b,21))
-    assert F(54,10**15)<a<b<F(61,10**15)
+    assert F(546,10**16)<a<b<F(602,10**16)
     write('edge','four_s thirtytwo_t lower upper',rows)
 
 
