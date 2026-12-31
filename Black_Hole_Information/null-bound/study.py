@@ -1,0 +1,199 @@
+from pathlib import Path
+from math import pi, log
+import csv, tempfile
+scratch=tempfile.TemporaryDirectory(prefix='atg-bound-')
+tmp=Path(scratch.name)
+import io, os
+os.environ['MPLCONFIGDIR']=str(tmp/'mpl')
+os.environ['XDG_CACHE_HOME']=str(tmp/'cache')
+import matplotlib
+matplotlib.use('Agg')
+matplotlib.rcParams.update({'pdf.fonttype':42,'mathtext.fontset':'stix','font.family':'DejaVu Serif'})
+from matplotlib.mathtext import math_to_image
+from matplotlib.font_manager import FontProperties
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase import pdfmetrics
+import fitz
+
+base=Path('/usr/share/fonts/truetype')
+for k,v in [('Ser','liberation/LiberationSerif-Regular'),('SerB','liberation/LiberationSerif-Bold'),('SerI','liberation/LiberationSerif-Italic'),('Sans','dejavu/DejaVuSans'),('SB','dejavu/DejaVuSans-Bold'),('Math','dejavu/DejaVuSerif'),('Mono','dejavu/DejaVuSansMono')]:
+    pdfmetrics.registerFont(TTFont(k,str(base/(v+'.ttf'))))
+pdfmetrics.registerFontFamily('Ser',normal='Ser',bold='SerB',italic='SerI',boldItalic='SerB')
+pdfmetrics.registerFontFamily('Sans',normal='Sans',bold='SB',italic='Sans',boldItalic='SB')
+W,H=A4
+c=canvas.Canvas(str(tmp/'body.pdf'),pagesize=A4,invariant=1)
+c.setTitle("A Bekenstein bound on the arithmetic null line")
+c.setAuthor("Adelic ATG · black hole information")
+c.setSubject('Two modular cuts, localized messages and the physical radius problem')
+M=48; R=W-M; U=R-M
+ink='#142D42'; teal='#096B63'; orange='#97411F'; grey='#435E70';line='#C9DAD9';pale='#EDF6F4';faint='#F5F7F9';light='#F9EFE8'
+formulas=[]
+revision='b29c7711d5842170d25f226336508c697f8ddb3c'
+url='https://github.com/johnjanik/Adelic_ATG/blob/'+revision+'/'
+def note_link(name,page_num):
+    if name in ('emergence','bekenstein','growth','modular'):
+        path='atg/'+name+'/atg-'+name
+    else:
+        path='Black_Hole_Information/'+name+'/'+name
+    return url+path+'.pdf#page='+str(page_num)
+
+def text(x,y,s,font='Sans',size=9,col=ink,align='left'):
+    w=pdfmetrics.stringWidth(s,font,size)
+    ll=x if align=='left' else x-w if align=='right' else x-w/2
+    if ll<M-2 or ll+w>R+2:print('width warning',ll,w,s)
+    c.setFillColor(HexColor(col));c.setFont(font,size)
+    c.drawString(ll,H-y,s)
+    return w
+def bar(x,t,w,h,color):
+    c.setFillColor(HexColor(color));c.rect(x,H-t-h,w,h,fill=1,stroke=0)
+def segment(x,y,x2,y2,col=line,lw=0.7):
+    c.setLineWidth(lw);c.setStrokeColor(HexColor(col));c.line(x,H-y,x2,H-y2)
+def paragraph(s,x,t,width,font='Ser',size=12.2,leading=16.1,col=ink):
+    q=Paragraph(s,ParagraphStyle('s',fontName=font,fontSize=size,leading=leading,textColor=HexColor(col),spaceAfter=0))
+    _,h=q.wrap(width,1000);q.drawOn(c,x,H-t-h);return h
+def p(s,dy=8,size=12.2,lead=16.1):
+    global y
+    y+=paragraph(s,M,y,U,size=size,leading=lead)+dy
+def heading(s):
+    global y
+    y+=16;text(M,y,s,'SB',12,teal);y+=7
+def begin(i,section,title,sub):
+    global y,page
+    page=i
+    c.bookmarkPage('p'+str(i));c.addOutlineEntry(title,'p'+str(i),level=0)
+    text(M,36,'ADELIC  ATG     /     BLACK HOLE INFORMATION','SB',8.1,teal)
+    text(R,36,'NULL BOUND     /     %02d  OF  08'%i,'SB',8.1,grey,'right')
+    segment(M,48,R,48,ink,1.15)
+    text(M,72,section.upper(),'SB',8.4,orange)
+    text(M,104,title,'SerB',26.8)
+    h=paragraph(sub,M,116,U,'Sans',10.2,14.2,grey)
+    y=116+h+16
+def equation(s,size=15,dy=9,top=2):
+    global y
+    bio=io.BytesIO()
+    math_to_image('$'+s+'$',bio,prop=FontProperties(size=size),dpi=72,format='pdf',color=ink)
+    pdf=bio.getvalue()
+    with fitz.open(stream=pdf,filetype='pdf') as f: w,h=f[0].rect.width,f[0].rect.height
+    scale=min(1,(U-9)/w)
+    if scale<.95:print('eqscale',round(scale,2))
+    w*=scale;h*=scale;y+=top
+    formulas.append((page-1,fitz.Rect((W-w)/2,y,(W+w)/2,y+h),pdf));y+=h+dy
+def note(tag,s,neg=False):
+    global y
+    shade=light if neg else pale
+    col=orange if neg else teal
+    style=ParagraphStyle('s',fontName='Ser',fontSize=12.1,leading=15.4,textColor=HexColor(ink))
+    q=Paragraph(s,style)
+    _,h=q.wrap(U-31,1000)
+    bar(M,y,U,h+36,shade);bar(M,y,2.5,h+36,col)
+    text(M+14,y+15,tag.upper(),'SB',8.3,col)
+    q.drawOn(c,M+14,H-y-h-24);y+=h+46
+def table(rows,widths,right=None,row=22):
+    global y
+    if right is None:right=list(range(1,len(widths)))
+    pos=[M+sum(widths[:i]) for i in range(len(widths))]
+    for j,r in enumerate(rows):
+        bar(M,y,U,row,ink if not j else faint if j%2 else '#FFFFFF')
+        for i,a in enumerate(r):
+            w=text(pos[i]+(widths[i]-9 if i in right else 9),y+row/2+3.2,a,'SB' if not j else 'Sans',8.4 if j==0 else 9.45,'#FFFFFF' if j==0 else ink,'right' if i in right else 'left')
+            if w>widths[i]-14:print('Column warning',w,widths[i],a)
+        y+=row
+    segment(M,y,R,y);y+=10
+def end(links):
+    print('Page',page,'bottom',round(y,1))
+    if y>765: print('overflow',page,round(y-765))
+    segment(M,770,R,770)
+    x=M
+    for label,target in links:
+        ww=text(x,787,label,'Sans',8.25,teal)
+        segment(x,789,x+ww,789,teal,.4)
+        c.linkURL(target,(x,H-792,x+ww,H-777),relative=0)
+        x+=ww+14
+    text(M,807,'Adelic ATG   /   A Bekenstein bound on the arithmetic null line','Sans',8.1,grey)
+    text(R,807,'Baseline   '+revision[:7],'Mono',8.1,grey,'right')
+    c.linkURL('https://github.com/johnjanik/Adelic_ATG/tree/'+revision,(R-104,H-812,R,H-797),relative=0)
+    c.showPage()
+bek='https://doi.org/10.1103/PhysRevD.23.287'
+casini='https://arxiv.org/abs/0804.2182'
+longoxu='https://arxiv.org/abs/1802.07184'
+mtw='https://arxiv.org/abs/2107.00039'
+
+begin(1,'What can be calculated today?','A Bekenstein bound on the null line',
+      'A local information experiment now has a length, a conjugate energy and an absolute numerical coefficient. Applying it to a physical object requires a separate identification.')
+note('Answer for the selected arithmetic limit',
+     'Put an encoded message between two cuts and give the receiver access to the interval alone. If each signal agrees with the vacuum on the two exterior half-lines, accessible information obeys the following bound under the domain assumptions on page 2.')
+equation(r'I_{\rm read}\ \leq\ \frac{2\pi}{\ln 2}\,R\,\overline{E}_+\ =\ 9.06472028\ldots\,R\,\overline{E}_+\quad{\rm bits}.',17)
+p('Here <i>R</i> is half the separation in one null coordinate. The mean energy is the expectation of the positive generator translating that coordinate. Their product is invariant under a common change of affine units. No input from a black hole or from a fit to the Dirac spectrum occurs in the proof.')
+heading('Three quantities that must be kept distinct')
+table([('Quantity','Meaning','What is known'),
+       ('Local information','Bits a receiver can decode','Bounded above on pages 2-3'),
+       ('Relative entropy','Distinction from the vacuum','Calculated for pulses on pages 4-7'),
+       ('Thermal entropy','Entropy of a complete system','Physical dictionary still needed')],
+      [119,165,U-284],right=[],row=24)
+p('Bekenstein’s usual expression for an isolated, weakly self-gravitating system uses the physical total energy and circumscribing radius. In bits it reads')
+equation(r'\frac{S}{k_{\rm B}\ln 2}\ \leq\ \frac{2\pi}{\ln 2}\,\frac{E_{\rm tot}R_{\rm phys}}{\hbar c}.',17)
+p('The matching numerical factor is significant because the modular dilation law fixes it. The two statements concern different observables. A stronger coefficient is even available for coherent messages and the current algebra on page 4.')
+note('Scope of the calculation',
+     'This is an application of established modular and information inequalities in one realized ATG sector. The original arithmetic state has a recurrent clock. Passage to the continuous fluctuation representation and its marked translations is essential.',True)
+end([('Bekenstein (1981)',bek),('Casini on relative entropy',casini),('Longo and Xu',longoxu),('Original comparison, p. 1',note_link('bekenstein',1))])
+
+
+begin(2,'Two cuts    /    Proof','Where the factor of two enters',
+      'The length in the modular identity is the full separation. The half-length in the information bound follows by testing the same state on both sides.')
+p('In the selected continuous limit let <i>M</i><sub>c</sub> be the right half-line algebra after cut <i>c</i>. The vacuum is Ω. A prime denotes the commutant. For <i>a</i> &lt; <i>b</i>, the interval algebra lies inside both the right half-line at <i>a</i> and the left half-line at <i>b</i>.')
+equation(r'{\cal A}=M_a\cap M_b^\prime,\qquad 2R=b-a,\qquad K_c=-\log\Delta_{\Omega,M_c}.',15)
+bar(M,y+7,U,21,faint)
+bar(M+U/4,y+7,U/2,21,pale)
+for u,name in [(1/8,'Left exterior'),(1/2,'Local receiver'),(7/8,'Right exterior')]:
+    text(M+U*u,y+21,name,'SB',9,teal if u==1/2 else grey,'center')
+for u,name in [(.25,'a'),(.75,'b')]:
+    segment(M+U*u,y+3,M+U*u,y+31,ink,1.1)
+    text(M+U*u,y+43,name,'SerI',12,ink,'center')
+y+=49
+p('The modular flow at the first cut moves the other one to <i>a</i> + exp(−2π<i>t</i>)(<i>b</i> − <i>a</i>). Its generator and the generator at the other cut satisfy the first identity below. The second is the relative modular identity for a vector Ψ, where <i>D</i> denotes relative entropy against Ω on the indicated algebra, in nats.')
+equation(r'K_a-K_b=2\pi(b-a)P_+,\qquad \langle K_c\rangle_\Psi=D_c-D_c^\prime.',15.8)
+p('Use cyclic separating signal vectors at both cuts with finite indicated entropies and the common logarithmic domains for these identities, as in the trace study, p. 11. Smooth local Weyl pulses are covered directly. Write <i>E</i><sub>+</sub> for the mean of <i>P</i><sub>+</sub> in Ψ.')
+heading('Compare the two containing regions')
+p('Monotonicity of relative entropy bounds the interval value by each containing value. Rearranging the modular identities gives')
+equation(r'2D_{\cal A}\ \leq\ D_a+D_b^\prime=4\pi R E_+ + D_a^\prime+D_b.',17)
+p('If both exterior restrictions are vacuum, the last two terms vanish. A unitary acting inside the interval has this property since it commutes with each exterior. The result extends by convexity to mixtures of the specified localized vectors.')
+note('Localization is testable',
+     'Without exact exterior agreement the correction is half the sum of the two exterior relative entropies. Replacing either exterior by a list of unchanged position probabilities alone would leave its quantum relative entropy uncontrolled.')
+p('For cylinder-dependent nested cuts the same argument replaces <i>R E</i><sub>+</sub> by the expectation of the second quantization of <i>R</i>(<i>z</i>)<i>p</i>, where <i>p</i> is null momentum and <i>z</i> the arithmetic residue channel. The weighted identity uses the corresponding domains.')
+end([('Foundations 38, pp. 11-14',note_link('emergence',11)),('Two-cut identity, p. 11',note_link('trace-test',11)),('Cylinder cuts, p. 2',note_link('modular-response',2))])
+
+
+begin(3,'Operational meaning    /    A fixed receiver','From relative entropy to readable bits',
+      'A relative entropy in bits need not equal the number of bits learned. An ensemble and a common measurement turn the modular inequality into a communication bound.')
+p('Let the classical label <i>X</i> have finite probability law <i>p</i><sub>i</sub>. Prepare a localized signal ω<sub>i</sub> obeying page 2 and let ρ be their average. Restrict every state to the same interval algebra. Denote the vacuum state there by ω. In nats the ensemble chain rule gives')
+equation(r'\sum_i p_i D(\omega_i\Vert\omega)=\chi_{\cal A}+D(\rho\Vert\omega),\qquad'
+         r'\chi_{\cal A}=\sum_i p_i D(\omega_i\Vert\rho).',14.6)
+p('This is Donald’s identity, valid also for normal states and finite ensembles with finite costs. Relative entropy decreases under the receiver’s measurement. The output law gives a classical mutual information in bits. Consequently')
+equation(r'I(X;Y)\ln2\ \leq\ \chi_{\cal A}\ \leq\ 2\pi R\,\overline{E}_+-D(\rho\Vert\omega).',16)
+p('The residual term measures how well the average signal itself can be distinguished from vacuum. It is part of the energy budget even when it carries no label information. This avoids separate divergent von Neumann entropies of local field states.')
+heading('A test for a proposed arithmetic code')
+p('For <i>M</i> equiprobable messages and decoding error ε, Fano’s inequality yields a necessary condition. Here <i>h</i><sub>2</sub> is binary entropy in bits.')
+equation(r'\log_2 M-h_2(\epsilon)-\epsilon\log_2(M-1)'
+         r'\ \leq\ (2\pi/\ln2)\,R\,\overline{E}_+ .',15)
+p('For 0.94 bits of information the required product is at least 0.10369. To apply this test to the persistent pointer study we would need a common localized encoding of its records and clocks, a fixed receiver, and the mean null energy of that encoding.')
+note('Why the comparison price cannot replace energy',
+     'One shared amplitude bit is a price for preparing a controller tensor under asymptotic comparison. The null energy on page 2 prices a state. In particular a clock that depends on the unknown label cannot be an uncharged extra channel for that label in the measurement inequality.',True)
+p('On the original finite corner with normalized trace τ and faithful density <i>d</i>, the related identity for finite terms contains no radius. With <i>S</i><sub>τ</sub>(ρ) = −τ(ρ log ρ),')
+equation(r'S_\tau(\rho)-S_\tau(d)=\tau[(\rho-d)(-\log d)]-D(\rho\Vert d).',14.5)
+end([('Finite corner, p. 3',note_link('trace-test',3)),('Sign mixtures, pp. 4-5',note_link('modular-response',4)),('Pointer cost, p. 18',note_link('amplification',18))])
+
+c.save()
+with fitz.open(tmp/'body.pdf') as pdf:
+    for pg,rect,data in formulas:
+        with fitz.open(stream=data,filetype='pdf') as src:
+            pdf[pg].show_pdf_page(rect,src,0)
+    pdf.save('null-bound.pdf',garbage=4,deflate=True)
+with fitz.open('null-bound.pdf') as pdf:
+    for pg in pdf:
+        assert len(pg.get_links())>=3 and '\ufffd' not in pg.get_text()
+scratch.cleanup()
