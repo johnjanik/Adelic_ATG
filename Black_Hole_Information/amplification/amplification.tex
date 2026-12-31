@@ -402,4 +402,60 @@ For $r=3/2$ the isolated two-position box in \texttt{resonant-trigger/resources.
  2\,10^{-6}<D(h_{\sg s}\Vert h)<0.044\quad\text{nats per triple}.
 \]
 This additive debit grows with $N$. Conversion to physical energy would require a separate calibration.
+\pg{17}{The short-delay optimum for whole cycles}{WHEN ONLY WHOLE CYCLES ARE ACCESSIBLE}
+Treat one full 64-record cycle at $\theta=\pi/2$ as a channel on the meter. Allow any sign-independent reference, input and adaptive operations between cycles. Inside a cycle there is no access to intermediate records or meter. Let $N_{99}(t)$ be the fewest records in such cycles guaranteeing success at least $0.99$ for both signs and every strength. Define $j(s)=\partial_t S_+(s,0)$ and $j_*=\min_s j(s)>0$. The orbit bound on p.~7 and dominated convergence give continuity.
+
+\boxx{\tagline{Restricted optimum}With $\alpha=\arcsin(0.98)$,
+\[
+  \lim_{t\downarrow0}tN_{99}(t)=\frac{\alpha}{2j_*}
+          \ \in\ (1.2042,1.2068)\,10^{13}.
+\]
+At zero delay interpolate only in strength. This gives $5.67809\,10^{-14}<j_*<5.69020\,10^{-14}$. For the upper bound on the minimum it suffices to use $s=998$.}
+
+\subh{Proof}
+By pp.~7--11 one cycle multiplies the meter coherence by $\exp(2\ii\sg\,64j(s)t)+O(t^2)$ uniformly, with unchanged diagonal in the rotation basis. The error in diamond norm is at most the multiplier error. Indeed extracting the off-diagonal part is half the difference of two unitary channels and a phase is another conjugation. Over $O(1/t)$ records the accumulated channel error is $o(1)$ even with adaptive uses.
+
+At a minimizing strength the ideal opposite rotations separate the same pure input with any reference by projective angle at most $2\cdot64j_*t$ per cycle. Their relative eigenphases are $\pm2\cdot64j_*t$. Purify the strategy and apply the triangle inequality for $\arccos|\langle u,v\rangle|$ at each use. Until the angle reaches $\pi/2$, trace distance is at most $\sin(2Nj_*t)+o(1)$. It must reach $0.98$.
+
+Conversely the uninterrupted meter attains signed mean $\sin(2Nj(s)t)+o(1)$. Since $b/a<(\pi-\alpha)/\alpha$, a sufficiently small positive slack above the stated limit covers every strength without overshoot. Round $N$ up to full cycles and let the slack tend to zero.
+\pg{18}{Which costs stay bounded?}{DEPENDENCE ON THE SITE CONVENTION}
+As in \prev{Black_Hole_Information/resources/bhi-10.pdf}{BHI--10}, p.~3, keep a working register as its own tensor site when charging correlations with it. The raw pulse, continuous clock and address access are supplied as in the \delay{10}. A bit of shared amplitude means a binary equality label across the chosen sites in asymptotic comparison.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+Priced object & Shared bits & Per detected bit\\\midrule
+Whole two-level controller & $1$ & $<1.064$\\
+With both density indices & $2$ & $<2.128$\\
+Permutation version, amplitude & $\le37$ & $<39.362$\\
+All contacts charged separately & $2N$ & $\ge 2N$\\
+Meter local on arm one & $0$ & $0$\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The first three rows divide sufficient rates by $0.94$ bits. Each separate contact is a controlled choice of two independent matrices. Pricing them individually costs one bit each. Equivalently, leaving every intermediate meter input and output independent gives a product with cut rank $2^{2N}$. If all replicas of a given arm form one site and the meter is on arm one, the additional gates are entirely local. None of these conventions charges the clock itself.
+
+\subh{The physical memory requirement}
+Suppose additional dephasing at each record multiplies the coherence by $\eta\in[0,1]$ in the rotation basis. Then the final signal is multiplied exactly by $\eta^N$. For the rational meter, $-N\log\eta\le0.007$ still guarantees $99\%$ success since $0.98736\,e^{-0.007}>0.98$. At $t=1/2$ the sufficient per-record loss exponent is about $1.49\,10^{-26}$. Any fixed $\eta<1$ erases the advantage of this uninterrupted meter in the short-delay limit.
+
+\boxx[alert]{\warn{Resource boundary}For short delays $Nt$ stays near $1.37\,10^{13}$ modular units in the displayed schedule. The count of preparations and the total relative entropy diverge. Bounded shared tensor price alone gives no assurance of physical accessibility.}
+\pg{19}{What to test next}{REPRODUCTION AND OPEN QUESTIONS}
+The arithmetic data give a directed signal that remains measurable with a coherent receiver. A persistent register can accumulate that signal without growing its shared comparison rate. Even a perfect register cannot avoid the cost in fresh preparations when the allowed observation time per record shrinks.
+
+\subh{Reproduce the bounds}
+Use \texttt{Black\_Hole\_Information/amplification} in the repository layout with Python assertions enabled. Run these in order.
+
+\begin{tabularx}{\linewidth}{@{}p{31mm}X@{}}\toprule
+Program & Check\\\midrule
+\texttt{edge.py} & Reuses the finite-delay coupling and source bounds. Rebuilds all 561 intervals in \texttt{edge.csv}, the leakage and the mean loss bound.\\
+\texttt{budget.py} & Certifies the success probability, information, two schedule types, zero-delay minimum, orbit-width estimate, tag bound and pulse debit.\\
+\texttt{checks.py} & Compares direct partial traces and the complex multiplier, tests every grid value with matrix exponentials, checks small permutation meters and two-copy rational interpolation.\\
+\texttt{figures.py} & Rebuilds the three vector figures. Run pdfLaTeX twice for this manuscript.\\\bottomrule
+\end{tabularx}
+
+Only the first two programs are needed for the bounds. They use rational arithmetic and outward intervals. The independent matrix tests use NumPy and SciPy. ReportLab produces the figures. The very long chain is bounded by products and inequalities, without materializing its records.
+
+\subh{A more informative optimization}
+For local masks with mean signed slope $j$ and loss coefficient $B$, a fixed phase needs $Nx$ of order $1/|j|$. The guaranteed loss then scales as $Bx/|j|$. When the loss constraint is active the resulting record budget scales as $B/j^2$. The rare tag makes that ratio very large here.
+
+\boxx{\tagline{Next question}Can one pool more arithmetic endpoints and certify a much larger $j^2/B$ with a single local meter, while retaining a uniform sign on the full calibration interval? An answer would address preparation efficiency as well as shared tensor cost.}
 \end{document}
