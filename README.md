@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the forty-six gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/phase-memory/phase-memory.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the phase preparation tests](Black_Hole_Information/phase-memory/README.md)
+[Read the forty-seven gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/modular-current/modular-current.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the current tests](Black_Hole_Information/modular-current/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -89,6 +89,8 @@ The [phase at return](Black_Hole_Information/phase-return/phase-return.pdf#page=
 The [local interaction study](Black_Hole_Information/local-history/local-history.pdf#page=4) finds that a bounded neighborhood cannot reliably detect a missing signal within one period as the error tends to zero. At a single gap an [exchange with four levels](Black_Hole_Information/local-history/local-history.pdf#page=18) can reproduce the phase and its slope while the upper probability never exceeds one half. A [sweep of the flag gap](Black_Hole_Information/local-history/local-history.pdf#page=14) rules out limiting unit visibility with nonzero occupation time at bounded transition strength.
 
 The [local phase reference study](Black_Hole_Information/phase-memory/phase-memory.pdf#page=4) finds a signed correlation from $7/5=(6/5)(7/6)$ that survives a common modular wait. A [local receiver](Black_Hole_Information/phase-memory/phase-memory.pdf#page=11) can build a strong reference over time, with [bounds on the pulse energy](Black_Hole_Information/phase-memory/phase-memory.pdf#page=16). The [independent flips](Black_Hole_Information/phase-memory/phase-memory.pdf#page=24) cannot generate the joint receiver. Reversing one contact can exchange its readouts at equal cost.
+
+The [modular current study](Black_Hole_Information/modular-current/modular-current.pdf) finds two families of three positions on one arithmetic record. Within each, [a single position and the prepared clock](Black_Hole_Information/modular-current/modular-current.pdf#page=24) generate the whole register. The calibrated positive pulse gives a signed equilibrium circulation with zero net inflow. On separate records, [three local position measurements and a parity comparison](Black_Hole_Information/modular-current/modular-current.pdf#page=22) reveal the phase without a joint exchange. The [observer](Black_Hole_Information/modular-current/modular-current.pdf#page=2) can choose which test to perform.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
