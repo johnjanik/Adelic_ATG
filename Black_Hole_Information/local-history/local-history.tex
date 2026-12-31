@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can a local interaction reproduce the history?},
+pdfsubject={Locality, return phase and the occupation of the arithmetic flag},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}LOCAL HISTORY\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can a local interaction reproduce the history?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{7735600}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/7735600d54d1d0d68ee22325eb5c14ed29dc2020/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\sg}{\mathsf s}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
+\newcommand{\cycle}[1]{\bhi{autonomous-cycle}{autonomous cycle}, p.~#1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\X}{X_q}
+\newcommand{\Vi}{\mathcal V}
+\newcommand{\trigger}[1]{\bhi{resonant-trigger}{trigger study}, p.~#1}
+\newcommand{\kb}{K_{\rm c}}
+\newcommand{\upf}{P_{\rm up}}
+\newcommand{\cl}{\mathcal T}
+\newcommand{\ang}{\vartheta}
+\newcommand{\hc}{H_{\rm c}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\laststudy}[1]{\bhi{phase-return}{phase study}, p.~#1}
+\begin{document}
+\color{ink}
+
+
+
+\pg{01}{Can a local interaction reproduce the history?}{THE ARITHMETIC BEAT AND THE LIMITS OF A SINGLE FLAG}
+\boxx{\tagline{Answer at fixed time}No sequence with uniformly bounded strength at the flag can reproduce the sharp occupation history to vanishing mean error. Even discarding the switching times, it cannot give a clean return with nonzero dwell time over an interval of probe gaps. These tests use only the prepared inputs.}
+
+\noindent\includegraphics[width=\linewidth]{occupation.pdf}
+
+\subh{A quarter-turn can pass a misleading test}
+At the calibrated gap, a resonant exchange gives the correct phase $i$ and its correct first derivative in the large-sample limit. The upper level never exceeds half occupation. This exchange makes no decision about which quadrant to admit. It does use many weak records at the same register. The arithmetic fixes the beat, while the added interaction fixes how the register responds.
+
+\subh{Can the receiver have a genuinely local input?}
+If one signal is missing, the flag must stay down. With independently prepared faithful records, an arbitrarily reliable response requires influence from unboundedly many records at fixed time. A bounded-degree network of bounded interactions cannot supply it, even at one interior time.
+
+{\small\color{grey}Pages 2--7 specify the experiment and count records. Pages 8--14 give the time and gap tests. Pages 15--20 construct and price two comparison models. Pages 21--22 give reproducibility checks and the remaining question. The baseline is \texttt{7735600}.}
+\pg{02}{The prepared arithmetic records}{WHAT THE ORIGINAL PULSE SUPPLIES}
+In the \window, use $0<x\le1$, $y\in L_{\lfloor1/x\rfloor}\zh$ and $L_j=\operatorname{lcm}(1,\ldots,j)$. With Haar probability $\dd y$, the trace $\tau$ has measure $\dd x\,\dd y/V$ and the state $\psi$ has measure $\dd x\,\dd y/(Zx)$. The triple $\psi\otimes\tau\otimes\psi$ has density $h\propto1/(x_1x_3)$. For compressed multiplication $w_z$ by a positive rational $z$, put
+\[
+ \begin{aligned}
+ V_z&=e^{\ii\eps\ell\log z}(w_z\otimes w_z\otimes w_{1/z^2}),
+ &\ell&=\log(x_1/x_2),\\
+ b_z&=\tau(w_z^* w_z),\qquad \lambda_z=b_z^2 b_{z^2},
+ &hV_z&=zV_z h,\\
+ G&=\sum_{z>1}\lambda_z(V_z+V_z^*),
+ &h_s&=e^{\ii sG}h e^{-\ii sG}.
+ \end{aligned}
+\]
+The address sign $\eps$ is fixed. Active copies start in $h_s$, idle copies in $h$. Both evolve freely by $e^{\ii t\log h}$ before adding any contacts. All logarithms are natural. Sources have a common starting time.
+
+\subh{The smaller marked experiment}
+On an isolated pair, absorb the address phase and take $G=\lambda_z X$ with $X$ the flip. Keep both levels of reference masses $p_z,zp_z$ and a null outcome of mass $1-(1+z)p_z$ for the rest. Extend $L_z=\ii\ketbra01$ by zero. Direct rotation of $p_z\operatorname{diag}(1,z)$ gives
+\[
+ \langle L_z\rangle_t=a_z e^{\ii t\log z},\qquad
+ a_z=\tfrac12 p_z(z-1)\sin(2s\lambda_z)
+\]
+on active copies and zero on idle ones. No conditioning on a rare hit is allowed in the sample counts. See the \laststudy{6} for the rectangles and their Haar masses.
+
+\boxx{\tagline{Calibrated beat}The two choices $(\alpha,\beta)=(3/2,10/7)$ at $s=140$ and $(7/6,10/9)$ throughout $6\le s\le3290$ have positive means and $\alpha/\beta=q=21/20$. The second includes the calibrated pulse. The beat $\Om=\log q$ has period $T=2\pi/\Om=128.77975334\ldots$ in modular time.}
+\pg{03}{What must a contact accomplish?}{THE REGISTER, THE ADMISSION TEST AND THE MEANING OF LOCAL}
+For a six-bit word $A$ of weight three, the allowed pointer positions are $C_A=\{0\}\cup\{j:A_j\ne A_0\}$. At matched addresses the 80 logical directions are neutral. Put
+\[
+ s_A=\tfrac12\sum_{j\in C_A}\ket j,\quad
+ \Pi=\bigoplus_A\proj{s_A},\qquad D=I-\Pi .
+\]
+The doubling comparison gives this bright projection and $q=(1+3/81)/(1-1/81)$ (\loadref{3}). The supplied flag starts lower on a matched $q$ pair. Write $Q$ for its upper projection.
+
+\subh{Three independent tests}
+Let $p(t)$ be the upper probability for one bright input. Both banks active should give the negative, falling part of $\cos(\Om t)$ from the \laststudy{10},
+\[
+ p_*(t)=\one_{(T/4,T/2)}(t),\qquad
+ E=\frac1T\int_0^T|p(t)-p_*(t)|\,\dd t .
+\]
+When either bank is idle the target is zero, as on the dark directions. Finally, at $T$ require $D+e^{\ii\mu T/4}\Pi$ with common auxiliary output, including on superpositions with a reference. Vary only the bare flag gap $\mu$, keeping the input, other gaps, contact and readout fixed. At $\mu=\Om$ the target is $D+\ii\Pi$. Pages 10--14 specify the interference measurement.
+
+\subh{What is bounded?}
+A site is a physical triple, with its own local auxiliaries if needed. For finite arrays with interactions $\Phi_Z(t)$ on subsets $Z$, use uniform bounds
+\[
+ |Z|\le k,\qquad J=\sup_x\sum_{Z\ni x}\sup_{0\le t\le T}\|\Phi_Z(t)\|.
+\]
+Single-site free motion can be removed for propagation. A transition on the flag itself counts in its speed limit. Bounded $k,J$ still allow one site to receive weak signals from arbitrarily many others. We test that possibility separately. No physical lattice or universal numerical value of $J$ is assumed.
+\pg{04}{How many changed records can matter?}{A TEST ON THE ACTUAL MIXED INPUTS}
+Fix a read time and change just one bank. Let $p$ be the active probability and $f$ the result when this bank is idle. Every other input, including the logical state, is common and independent of that bank. A region $B$ contains $N$ of its records. Suppose replacing the exterior of this bank by idle copies changes the active probability by at most $\delta$.
+
+\boxx{\tagline{Prepared-state bound}If $p-\delta>f$, the relative entropy $D_1$ of one active record with respect to its idle state must satisfy
+\[
+ N D_1\ \ge\ d(p-\delta\Vert f),\qquad
+ d(u\Vert v)=u\log\frac uv+(1-u)\log\frac{1-u}{1-v}.
+\]
+For positive limiting contrast and $f\to0$, no fixed number of effective records suffices when $D_1$ is uniformly bounded.}
+
+Compare the partially replaced input with the idle one. Their relative entropy is $ND_1$ by product additivity. Evolving with the same apparatus and measuring $Q$ cannot increase it. The first binary probability is at least $p-\delta$, and $d(u\Vert f)$ increases for $u>f$. This uses no requirement on the apparatus outside the test inputs.
+
+\subh{Finiteness even before selecting the cells}
+With the normalized triple trace, $\log h=\mathrm{const}-\log(x_1x_3)$. Unitary invariance of the entropy term and $-\log(x_1x_3)\ge0$ give
+\[
+ D(h_s\Vert h)=\tau^{\otimes3}\big((h-h_s)\log h\big)
+        \le \mathbb E_{h}[-\log(x_1x_3)]<\infty .
+\]
+Indeed $L_j\ge 2^j/(j+1)$ since each binomial coefficient of order $j$ divides $L_j$ by the factorial valuation formula. The shell weights $1/L_j$ therefore decay exponentially, whereas the integrands grow at most polynomially. Both $h_s$ and $\log h$ belong to trace $L^2$, justifying the mixed trace. This uniform bound does not use the small marked probabilities.
+\pg{05}{A finite region suffices for a local network}{A PROPAGATION ESTIMATE WITH THE CONSTANTS EXHIBITED}
+Use the interaction picture for the single-site generators. Connect sites sharing a term. Let $B_R$ be the graph ball of radius $R$ around the flag. With bounded degree $\Delta\ge2$ it has at most
+\[
+          1+\Delta\sum_{j=0}^{R-1}(\Delta-1)^j
+\]
+sites. Replacing any subset of the bank outside $B_R$ costs at most
+\[
+ \boxed{\displaystyle \delta_R(t)=\frac2k\sum_{m>R}
+                         \frac{(2kJt)^m}{m!}}
+\]
+in flag probability, uniformly in the volume and the input.
+
+\subh{Proof by chains of interacting sets}
+For a norm-one operator $W$ supported on the replaced sites and any external copies, let $C(X,t)$ be the supremum of $\|[\alpha_t(A),W]\|$ over contractions supported on $X$. Here $\alpha_t$ is Heisenberg evolution. With $j_Z=\sup_s\|\Phi_Z(s)\|$, the commutator inequality is
+\[
+ C(X,t)\le 2\one_{X\cap\operatorname{supp} W\ne\varnothing}
+       +2\sum_{Z\cap X\ne\varnothing}j_Z\int_0^t C(Z,s)\,\dd s .
+\]
+Indeed the derivative involves only terms meeting $X$. Jacobi gives a commutator of the evolving bracket with their evolved sum, removable by unitary conjugation. The other bracket costs at most $2j_Z C(Z,s)$.
+
+From one flag site the sum of products of weights over $m$ successive touching sets is at most $J(kJ)^{m-1}$. Ordered times give $t^m/m!$. At least $R+1$ steps are needed. The remainder tends to zero by the same estimate since $C\le2$.
+
+Take $W$ to swap the indicated input records with independent idle copies in a tensor product representation. The difference of expectations is bounded by the commutator norm. The swap need only act on the representing Hilbert space. A final on-site rotation of $Q$ leaves the estimate unchanged.
+\pg{06}{Many weak contacts at a single site}{TWO SENSES IN WHICH LOCALITY CAN FAIL}
+\subh{Uniformly small tails are still local enough}
+At each site retain its $D_0$ strongest incident terms by $j_Z$. Suppose the sum of the rest is bounded by $\eta_{D_0}\to0$ uniformly in site and array size. Explore to depth $R$, following each site's own retained list. The number visited is at most $\sum_{j=0}^R(kD_0)^j$. Exterior replacement costs at most
+\[
+                \delta_R(t)+4t\eta_{D_0}\exp(2kJt).
+\]
+A short chain leaving this set must use a discarded term at a touching site. Mark one such step. Its weight sum is bounded by $\eta_{D_0}$ at the first site or $k\eta_{D_0}$ later. Summing over $m$ possible marks in the bound on p.~5 adds at most the displayed second term. Choose $R$ and then $D_0$ for any fixed tolerance. Page 4 rules out vanishing false alarms at nonzero response. Thus even many weak contacts must keep appreciable total strength outside every fixed list somewhere in the network.
+
+\subh{A rate bound with no degree restriction}
+For a changed marked record let $d_1$ be its trace distance from idle. Put $c_j=\sup_{W_j}\|[\alpha_t(Q),W_j]\|$ over unitaries on that site. Change one input at a time. Averaging over the others gives a one-site effect of spectral diameter at most $c_j$, by swapping its extreme eigenvectors. Hence
+\[
+ |p-f|\le d_1\sum_j c_j
+        \le \frac{2(k-1)}{k}\,d_1(e^{2kJt}-1).
+\]
+In the recursion stop a chain when it first touches $j$, using $C\le2$ there. Summing these stopped contributions over changed sites counts each chain at most $k-1$ times. Its last term already meets the previous set and can introduce at most $k-1$ new sites. The flag is separate from all changed sites. For $k=2$ the prefactor multiplying $d_1$ is one.
+\pg{07}{The cost of a missing arithmetic signal}{ONE BRIGHT INPUT AT THREE EIGHTHS OF A PERIOD}
+For the two levels and null outcome on p.~2, diagonalizing the difference of the rotated and idle matrices and tracing against their logarithms gives
+\[
+ d_1=p_z(z-1)|\sin(s\lambda_z)|,\qquad
+ D_1=p_z(z-1)\log z\,\sin^2(s\lambda_z).
+\]
+The probability gap between active and idle must be at least $0.98$ for $p\ge0.99$, $f\le0.01$ at $t_*=3T/8=48.29240750\ldots$. Allow another $0.01$ exterior replacement error. Then $ND_1\ge d(0.98\Vert0.01)>4.41522$.
+
+\noindent\includegraphics[width=\linewidth]{reach.pdf}
+
+\subh{Two ways to fail the test}
+For pair interactions with $J=0.0224$ the tail at $R=14$ is below $0.00366$. Even a degree-three tree has at most $49{,}150$ sites in that ball. Just the $10/7$ bank at $s=140$ needs at least $32{,}991{,}775{,}191{,}323$ marked records. This would require at least 44 steps on a degree-three graph. The $10/9$ bound is $2{,}502{,}561{,}632$ across the calibration interval.
+
+Even allowing arbitrary degree, p.~6 gives $J\ge0.11676487$ for the $10/7$ test and $J\ge0.08565773$ for $10/9$. These are necessary rates for pairs, obtained from $\log(1+0.98/d_1)/(4t_*)$.
+
+{\small\color{grey}The first two bars use $s=140$ and the others use $6\le s\le3290$. The illustrative $J$ is one trial budget. The counts use upper bounds on the single-record information. Access to the full triple requires its own information estimate.}
+\end{document}
