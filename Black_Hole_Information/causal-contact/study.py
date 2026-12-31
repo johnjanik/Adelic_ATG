@@ -204,6 +204,57 @@ note('What the comparison excludes',
      'The derivative vanishes for every fixed bounded pairwise relay. The finite gap also uses the strength budget. Unbounded couplings, interventions that change the generator and different initial encodings lie outside this comparison. No physical distance has entered it.',True)
 end([('Integral enclosures',front(9)),('Interaction norm',front(7)),('Filtered effects',mutual(4))])
 
+
+begin(5,'Independent check    /    The original position detector','A signal without reading a phase',
+      'The original arm-one threshold works with a single sender. Its first derivative vanishes even for the direct interaction. The order of one response can depend on which observable is measured.')
+p('Use <i>A</i> = <i>P</i><sub>2</sub> = 1 on <i>x</i><sub>1</sub> ≤ 1/2 and zero elsewhere. On arm two send with <i>w</i><sub>b</sub>, or on arm three with <i>w</i><sub>b²</sub>. For the chosen arrow use the two Kraus operators <i>w</i> and 1 − <i>w</i>*<i>w</i>. Compare with no intervention in the product law, and call the probability change Δ<sub>j</sub>.')
+p('For an input ψ, ν, η define <i>p</i><sub>q</sub> = ν(<i>P</i><sub>q</sub>), <i>z</i><sub>q</sub> = η(<i>P</i><sub>q²</sub>) and <i>k</i><sub>q</sub> = ψ(<i>P</i><sub>q</sub> 1{<i>x</i> ≤ 1/2 &lt; <i>qx</i>}). Write δ<sub>j</sub> for changed minus initial. At <i>g</i> = 1 the second interaction term in Δ<sub>j</sub> is')
+equation(r't^2\sum_{q>1}\lambda_q^2 k_q\,\delta_j(q^{-1}p_{1/q} z_q-p_q z_{1/q})'
+         r'\ \mathrm{sinc}^2(t\log(q)/2),\qquad \mathrm{sinc}(v)=\sin(v)/v.',15)
+p('Only opposite steps survive the diagonal states. The forward crossing removes mass, and the reverse adds it with factor 1/<i>q</i> from the first arm. The squared time integral of exp(<i>is</i> log <i>q</i>) supplies the new sinc factor. Equivalently integrate the cosine of the time difference over the square.')
+heading('Control the infinite sum and higher orders')
+p('Without the time factor the <i>b</i> terms for Δ<sub>2</sub> and −Δ<sub>3</sub> exceed 1.9926 and 3.7756 in units of 10<super>−7</super>. The other absolute contributions sum to at most <i>d</i> × 3.83 × 10<super>−9</super>, with <i>d</i> = 1 or 9/4. The shell checks reproduce these bounds. Put <i>E</i> = 5.2 × 10<super>−7</super> &gt; ρ(<i>G</i>²). The higher orders are bounded by')
+equation(r'(2+d) E\sum_{n\geq 3}\frac{2^n M^{n-2}t^n}{n!}'
+         r'\leq (2+d)E\frac{4Mt^3}{3(1-Mt/2)}\qquad(Mt<2).',16)
+p('The changed state is bounded by (1 + <i>d</i>)ρ. Apply Cauchy-Schwarz to the two outside interaction factors of each word, bounding interior factors by norm. The free clock preserves ρ. An end projection may be moved across the state because it centralizes both inputs.')
+table([('Modular time','Lower bound for Δ₂','Lower bound for −Δ₃')]+
+      [(a['time'],f"{float(a['lower2']):.6g}",f"{float(a['lower_minus3']):.6g}") for a in read_table('position') if a['time'] in ('0.1','0.5','1')],
+      [126,176,U-302],row=19)
+note('At t = 1',
+     'The resulting contrasts satisfy Δ<sub>2</sub> &gt; 1.35 × 10<super>−7</super> and Δ<sub>3</sub> &lt; −2.82 × 10<super>−7</super>. Both start at order two in time. These are binary probabilities with the unused records discarded.')
+end([('Original receiver',front(5)),('Crossing law',front(6)),('Norm estimates',front(7)),('Shell arithmetic',front(9))])
+
+
+begin(6,'The interacting flow    /    A constraint at every time','Prompt influence with little displacement',
+      'A signal can be immediate in the internal modular parameter even when the arithmetic coordinate has limited room to move. This follows from a conserved combination of depths.')
+p('Each joint step changes the three depths by (−1, −1, 2) log <i>q</i>. In particular <i>K</i><sub>0</sub> + <i>R</i><sub>1</sub> = 2<i>R</i><sub>1</sub> + <i>R</i><sub>3</sub> is unchanged. Its spectral projections commute with the full generator. Since <i>K</i><sub>g</sub> is conserved, subtracting it gives conservation of <i>R</i><sub>1</sub> − <i>gG</i>. Hence')
+equation(r'\alpha_t^g(R_1)-R_1=g(\alpha_t^g(G)-G),\qquad'
+         r'\|\alpha_t^g(R_1)-R_1\|\leq 2|g|\,\|G\|<0.054|g|\quad(g\ne0).',15.2)
+p('The identity holds first on bounded spectral sectors of the conserved nonnegative sum, then as a bounded difference on the full domain by exhaustion. In a diagonal preparation one may compare the initial and final depths using the initial position law. The mean square change is the expectation of the squared operator difference because the initial density commutes with depth. This bounds the root mean square by the same constant, without forbidding rare large jumps.')
+heading('Why the original three-arm clock returns')
+p('For a triple of records only finitely many joint labels are available almost surely. A reduced denominator must divide both first and second finite components. At sufficiently large primes this has probability 1/<i>p</i>² conditional on the real positions. Only finitely many such primes occur and their valuations are finite. The real coordinates then bound the numerators.')
+p('Order each finite orbit starting at its smallest rational multiplier. The possible relative label lists <i>D</i> are countable. On a list the unperturbed log density is a scalar depending on the base plus the diagonal of log <i>r</i> for <i>r</i> in <i>D</i>. The exchange is the constant matrix of the weights at the ratios between sites. The base scalar cancels in the unitary')
+equation(r'U_g(t)=e^{itK_g}e^{-itK_0}.',17)
+p('Thus on each list this unitary is a finite sum of frequencies. The lists are measurable by the countable source tests. Their invariant projections sum to one. Keeping finitely many lists approximates the unitary uniformly in time in trace square norm, with error bounded by the square root of the omitted trace. This proves almost periodicity of the cocycle in that norm.')
+note('Arithmetic reach',
+     'At g = 1 the probability of a depth change at least log 2 in absolute value is below 0.0061 by the second moment bound, including at late times. A change in a detector probability can have a much smaller scale. The bound concerns the window variable only.')
+end([('Conserved depths',front(3)),('Finite orbits',contact(13)),('Original clock',em(4))])
+
+
+begin(7,'Structural obstruction    /    Recurrence and analyticity','No waiting interval on the original records',
+      'Two separate properties matter. Recurrence prevents a strictly nested future under this clock. Analyticity prevents a nonzero response from having an exactly silent initial interval.')
+heading('Recurrence on the full algebra')
+p('The free flow on any finite sum of independent rational arrows with diagonal coefficients has only finitely many frequencies. Such sums are dense in trace square norm. To approximate the interacting orbit of a bounded observable, first make this truncation, then conjugate it by the finite-list approximation of page 6. The latter is a contraction and its two errors in square norm cost at most twice the truncated observable norm times the cocycle error.')
+p('Every orbit is therefore almost periodic in trace square norm. On a countable dense family choose simultaneous returns <i>t</i><sub>n</sub> tending to positive infinity by recurrence of finite lists of phases. The maps are trace isometries, so the returns work for every bounded observable. If a von Neumann subalgebra is carried into itself for all positive times, take the limit along <i>t</i><sub>n</sub> − <i>s</i> for any fixed positive <i>s</i>. Bounded square-norm convergence implies weak operator convergence in the trace representation. The negative motion also preserves the subalgebra.')
+heading('Analyticity survives any bounded log-density perturbation')
+p('Every exponential moment of <i>K</i><sub>0</sub> is trace finite. On shell <i>m</i>, positive powers of 1/<i>x</i> grow only polynomially in <i>m</i> and the finite measure has factor 1/<i>L</i><sub>m</sub>, with <i>L</i><sub>m</sub> ≥ 2<super><i>m</i></super>/(<i>m</i> + 1). For any bounded self-adjoint <i>B</i>, the upper tail of <i>K</i> = <i>K</i><sub>0</sub> + <i>B</i> is bounded by that of <i>K</i><sub>0</sub> shifted by the norm of <i>B</i>. Otherwise the higher spectral projection would intersect the complementary lower projection nontrivially by the finite trace dimension inequality. For the lower tail, <i>K</i> is bounded below by minus the norm of <i>B</i>.')
+equation(r'z\longmapsto\mathrm{Tr}(D\,e^{izK}A e^{-izK})'
+         r'\quad\mathrm{is\ entire}\qquad (D\in L^p,\ p>1,\quad A\ \mathrm{bounded}).',16)
+p('Indeed the exponentials are entire in each finite trace power norm by spectral truncation, uniformly on compact sets. Use Hölder with exponents <i>p</i>, 2<i>p</i>/(<i>p</i> − 1) twice and infinity. The states from finite lists of bounded Kraus operators on the original input qualify.')
+note('Limit of the conclusion',
+     'Any nonzero probability difference in this class has only isolated zeros. Almost periodicity alone would not imply this. A continuous profile limit can lose both properties. A locally bounded family of analytic responses on a common complex strip would retain analyticity in a pointwise real limit by normal families.',True)
+end([('Finite corner',em(2)),('Window bound',mark(11)),('Continuous limit',em(5)),('Prior obstruction',front(3))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
