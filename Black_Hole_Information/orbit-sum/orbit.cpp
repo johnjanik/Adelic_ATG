@@ -176,8 +176,13 @@ struct Orbit {
     }
     void draw(const Arm& first,const Arm& second,const Arm& third,Key& key){
         x=first.draw();y=second.draw();z=third.draw();
+        enumerate(key);
+    }
+    // Given cells with residual Haar digits, include optional common
+    // factors in the first two digits and a square factor in the third.
+    void enumerate(Key& key,U common=1,U square=1){
         used=0;
-        f=zeta2();n=zeta2();
+        f=times(square,zeta2());n=times(common,zeta2());
         U aa=f,bb=n;
         extend(max({x.cell->used,y.cell->used,z.cell->used}));
         for(int i=0;i<used;++i){
@@ -216,6 +221,7 @@ bool contains(const Key& v,U a,U b){
     for(size_t j=0;j<v.size();j+=2) if(v[j]==a && v[j+1]==b) return true;
     return false;
 }
+#ifndef ORBIT_LIBRARY
 int main(int argc,char**argv) {
     assert(argc==5 || argc==6);
     bool fixed_cut=argc==6;
@@ -258,3 +264,4 @@ int main(int argc,char**argv) {
         cout<<"\n";
     }
 }
+#endif
