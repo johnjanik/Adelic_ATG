@@ -1,0 +1,175 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can finite measurements detect circulation?},
+pdfsubject={Finite position measurements on the full arithmetic geometry},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}FINITE DELAY\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can finite measurements detect circulation?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{9e28bd8}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/9e28bd8995734552fc3c0dfe375d8a3350aa6bb6/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\memory}[1]{\bhi{phase-memory}{phase study}, p.~#1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\pair}{\mathcal B}
+\newcommand{\pinc}{\mathcal E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\prior}[1]{\bhi{modular-current}{current study}, p.~#1}
+\newcommand{\R}{\mathcal R}
+\newcommand{\un}{\mathbf 1}
+\newcommand{\meas}{\mathrm d\mu}
+\newcommand{\Js}{\mathcal J}
+\newcommand{\asc}{C_{\uparrow}}
+\newcommand{\marksum}{C_{\rm marks}}
+\newcommand{\loops}{C_{\rm loops}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\orbits}[1]{\bhi{orbit-sum}{orbit study}, p.~#1}
+\newcommand{\normcont}{F}
+\newcommand{\off}{\mathcal O}
+\begin{document}
+\color{ink}
+
+
+
+
+\pg{01}{Can finite measurements detect circulation?}{A FINITE DELAY ON THE FULL ARITHMETIC GEOMETRY}
+\boxx{\tagline{Yes, with one extra recorded bit.}Use the original first density cut, wait under the prepared modular clock and retain a specified subset of the high outcomes. Its probability distinguishes opposite pulses at every $998\le s\le1002$ and every $0<t\le1/2$. Eight bits of real precision per coordinate suffice. This statement has a deterministic proof.}
+
+\noindent\includegraphics[width=\linewidth]{readout.pdf}
+
+\subh{What if the extra bit is discarded?}
+With only the original cuts at $1$ and $3/2$, a separate validation gives strong evidence of the same sign. At $s=1000$, $t=1/2$ the estimated probability difference at eight bits is $-2.34\,10^{-9}$. The sign survives all finer dyadic readings in the statistical bounds. The figure joins three estimates for each precision.
+
+\subh{What does it cost?}
+For the two eight-bit gates, separate shared amplitude prices sum to $13.93$ bits per copy at unit distance. The extra test costs one more shared bit and uses finite residue predicates through prime 23. The clock and prepared inputs are supplied. A different local first cut reduces the shared price of a signed experiment to one bit.
+
+\boxx[alert]{\warn{Limits}The proved contrast for the extra bit can be very small. It does not bound the signed sum after pooling all high outcomes. The interval refers to a particular calibration crossing, with no assertion of uniqueness or of physical time orientation.}
+
+{\small\color{grey}Adelic ATG research note. Pages 2--5 define the observable, 6--9 prove the finite result, 10--11 give the prices, and 12--19 treat the pooled test, checks and implications.}
+\pg{02}{One experiment on every input}{THE DENSITY CUTS AND THE MEANING OF CONTRAST}
+Let $h=C/(x_1x_3)$ be the arithmetic density relative to trace, with $C=(V/Z)^2\simeq0.386827$. Round the two real positions upwards to $x_{i,n}=2^{-n}\lceil2^n x_i\rceil$ and put $h_n=C/(x_{1,n}x_{3,n})$. Work also at $n=\infty$, the exact input. The two binary questions are
+\[
+       P_n=\un_{\{h_n<1\}},\qquad Q_n=\un_{\{h_n\ge3/2\}}.
+\]
+The first question uses the low bit. Complementing that bit leaves its unread measurement unchanged.
+
+\subh{Prepare, disturb, wait and read}
+Use the original pulse at $+s$ or $-s$. Copy just $P_n$ into a fresh bit and ignore it. This removes the coherence across that cut and preserves the coherence within each side. Continue the clock of the prepared state for the same positive delay $t$ in the two experiments. Measure $Q_n$. A further compatible bit $T\le Q_n$ can be retained at the same time.
+
+Write $p_A(t;s)$ for the unconditional probability of an event $A$ at the end of this procedure. The signed statistic and its normalization are
+\[
+  \Delta_A(s,t)=p_A(t;s)-p_A(t;-s),\qquad
+  F_A(s,t)=\frac{\Delta_A(s,t)}{2t},\quad t>0 .
+\]
+We extend $F_A$ to $t=0$ by continuity. The probability contrast itself is zero there. Every trial has an output, including those outside $A$.
+
+\subh{Which calibration?}
+The \orbits{14} locates a positive $21/20$ doubling crossing in $(998,1002)$ for each address convention by statistical bounds. We test the entire closed interval, independently of that root estimate. The negative pulse is a comparison at equal magnitude. It need not itself solve the calibration with the same address convention. The delay is in modular units.
+
+\boxx{\tagline{Control}If the disturbed state supplies a new modular clock, that state is stationary. The calculation requires the original prepared clock to continue.}
+\pg{03}{Where the arithmetic enters}{SOURCE MASSES AND ALL ADMISSIBLE POSITIONS}
+The \orbits{3} uses a window $0<x\le1$, $Y\in L_{\lfloor1/x\rfloor}\zh$ with $L_j=\operatorname{lcm}(1,\ldots,j)$. Use $\dd x\,\dd Y/V$ for trace and $\dd x\,\dd Y/(Zx)$ for the arithmetic state. Finite Haar measure has mass one and $V,Z$ normalize the window. The record law $\mu$ is state, trace, state on three arms.
+
+For a rational $r>0$, multiply real and finite coordinates by $r,r,r^{-2}$ on the respective arms. Keep $r$ if all three destinations are in the window. At each address the levels $d_i$ are the full list of allowed ratios, including one. The list is almost surely finite. A reduced $i/j$ requires $j\mid\gcd(Y_1,Y_2)$ and $i^2\mid Y_3$.
+
+\subh{Use the whole orbit}
+Let $b_z$ be the one-arm trace mass allowing multiplication by $z$. In the real gauge of the \orbits{4}, let
+\[
+\begin{aligned}
+ D&=\diag(d_i),\qquad \lambda_z=b_z^2 b_{z^2},\\
+ G_{ij}&=\lambda_{\max(d_i/d_j,d_j/d_i)}\quad(i\ne j),\qquad G_{ii}=0,\\
+ W&=e^{\ii sG},\qquad R=WDW^*,\qquad U(t)=WD^{\ii t}W^* .
+\end{aligned}
+\]
+Address phases act by diagonal conjugation and cancel from every position probability. Pulse reversal complex-conjugates $R$ and sends $U(t)$ to $\overline{U(-t)}$. Thus the comparison at equal positive delay is the odd part in time.
+
+\subh{Counting convention}
+At one representative per orbit the matrix entries are in units of that position's original density. Rebase at level $a$ and the state mass gains $a$ while $D$ and the matrix contribution divide by $a$. The clock gains only a scalar phase. Hence one can integrate a sum of position contributions by integrating each marked source once against $\mu$. No further normalization by $\Tr D$ is needed in that integral.
+\pg{04}{From a slope to a probability difference}{THE EXACT FINITE-TIME FORMULA}
+Use any diagonal first bit $P$ and final event $Q$. In the chosen source units the removed matrix is
+\[
+  \off_P(R)=PR(1-P)+(1-P)RP .
+\]
+As $U(t)$ commutes with $R$, the change from equilibrium is $-\Tr(Q U(t)\off_P(R) U(t)^*)$. Write $K=W^*PW$, $T'=W^*QW$ and $M=KD+DK-2KDK$.
+
+\boxx{\tagline{Orbit formula}The contribution to $F_Q$ in these units, with the levels in increasing order, is
+\[
+ f(s,t)=2\sum_{i>j}\imag\!\big(T'_{ji}M_{ij}\big)
+                 \frac{\sin(t\log(d_i/d_j))}{t}.
+\]
+At zero take each quotient to be $\log(d_i/d_j)$.}
+
+Indeed the change is $-\Tr(T'D^{\ii t}M D^{-\ii t})$. Combine the two matrix entries for each unordered pair and subtract its value at $-t$. The diagonal and cosine terms disappear. This calculation includes every path contributing to $W$.
+
+\subh{What the derivative misses}
+For the original low and high cuts let $L$ and $H$ be the corresponding sets of positions. At zero the formula agrees with the current of the \orbits{20},
+\[
+ f(s,0)=-\sum_{i\in H,\ j\in L} 2\imag\big(R_{ij}(\log R)_{ji}\big).
+\]
+If the middle range is empty the row sums force this expression to vanish. The finite-delay formula can still be nonzero. In an observed list $9/10,1,3/2,9/5$ with the first two low and the last two high, direct evolution at $s=1000,t=1/2$ gives approximately $-7.97\,10^{-9}$ in source units.
+
+Only one- and two-position lists can be discarded solely by their size. For two positions either no coherence is removed, or the two projections in the eigenbasis are complementary rank-one matrices and the imaginary product vanishes.
+\pg{05}{One bound for all delay and pulse derivatives}{THE ESTIMATE USED IN BOTH CALCULATIONS}
+On an orbit let $m=\min d_i$, $M_0=\max d_i$, $w=M_0-m$ and $\ell=\log(M_0/m)$. Let $f_i$ be the contribution to the normalized contrast of a single final position. Use a self-adjoint perturbation $G+vB$ with the position masks held fixed.
+
+\boxx{\tagline{Derivative bound}At every real $v,t$ and fixed $s$,
+\[
+   |\partial_v^j\partial_t^k f_i|
+   \le \frac{w}{2}\frac{\ell^{k+1}}{k+1}(6|s|\|B\|)^j .
+\]
+For derivatives in $s$ alone replace $|s|\|B\|$ by $\|G\|$. The same bounds hold for a contribution indexed by one low source in the removed matrix.}
+
+\subh{Final-position proof}
+The normalized odd part of a scalar $g$ is $\tfrac12\int_{-1}^1g'(ut)\,\dd u$. In the matrix expression on p.~4, center $D$ so its norm is $w/2$. The map $\off_P$ is contractive since it is half the difference of identity and conjugation by $1-2P$. Conjugation by $D^{\ii t}$ costs at most $\ell$ per derivative by centering $\log D$. The factor $1/(k+1)$ comes from averaging $|u|^k$.
+
+There are six pulse factors, counting adjoints. By the ordered integral for a derivative of a unitary exponential, the $a$th derivative of one factor costs at most $(|s|\|B\|)^a$. The multinomial expansion gives the claimed power of six.
+
+\subh{Low-source proof}
+Equivalently the change on p.~4 is the sum over low positions $b$ of
+\[
+ -2\real\langle b|R(1-P)U(t)^*QU(t)|b\rangle .
+\]
+Center $D$ as before and subtract $1/2$ from $Q$. The two scalar contributions vanish. The factor two cancels the resulting $1/2$. The pulse count is unchanged.
+\end{document}
