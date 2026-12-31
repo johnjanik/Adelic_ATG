@@ -188,7 +188,9 @@ equation(r'T_-(-s) M T_-(-s)^*=L\,[T_+(-s) M^\prime T_+(-s)^*]\,L^*\ \subsetneq\
 p('The bracket is the reflected left half-line inclusion. Its gap contains the interval current algebra with cyclic vacuum. Conjugation preserves strictness and standardness. The modular weight is opposite to that of the first translation. Since <i>Q</i> acts separately on each channel, commuting with each original cut translation, the same inclusion holds for all cylinder cuts.')
 heading('What distinguishes the alternatives?')
 p('In frequency space the reflection acquires a factor exp(−<i>ik</i> log κ). The imaginary powers of <i>Q</i> acquire the phase κ<super>is</super>. Plain reversal selects κ = 1. As a comparison, take κ = 1 on the odd-odd primitive cell modulo two and 4 on the two other cells. This respects interchange of numerator and denominator. Relative values of 4<i>PQ</i> are now different between the cells. No common change of units removes the ratio.')
-p('These extensions leave the original state, finite data, Dirac operator and all first-cut algebras unchanged. Their added actions differ. Neither construction establishes a microscopic Hamiltonian.')
+p('These proposals leave the original state, Dirac operator and all first-cut algebras unchanged. Neither construction establishes a microscopic Hamiltonian.')
+heading('Opposite weights alone do not imply joint translations')
+p('Conjugate the reciprocal evolution alone by the Fock lift of multiplication by exp(<i>i</i> sin <i>k</i>). This unitary commutes with δ and <i>J</i>, hence preserves <i>M</i> and the opposite inclusion property at zero. If the new generator commuted strongly with <i>P</i>, page 7 applied on a single channel would make it a constant times 1/<i>p</i>. But its imaginary powers differ from reverse shifts by exp(<i>i</i>[sin <i>k</i> − sin(<i>k</i> + <i>s</i>)]), a nonconstant phase for generic <i>s</i>.')
 end([('Standardness, p. 12',em(12)),('Primitive cells, p. 17',em(17)),('Earlier extension, p. 9',mod(9)),('Longo and Witten',lw)])
 
 
@@ -217,11 +219,13 @@ def diamond():
     paragraph('The horizontal segment spans the widest spatial slice. The two wedges extend to the right from its endpoints. The shaded region is inside the first and spacelike to the second. Transverse directions are unrestricted.',M+247,y+42,U-247,'Ser',12.2,15.8)
     y+=167
 diamond()
-p('At any intermediate <i>v</i> the translated first-ray interval algebra lies in this intersection by nesting. Thus the interval current supplies nonzero signals, and the vacuum is cyclic there. This argument also covers signals correlated across channels.')
+p('At any intermediate <i>v</i> the translated first-ray interval lies in this intersection by nesting. The interval current supplies nonzero signals with cyclic vacuum.')
 heading('A clock difference')
 p('On the common smooth domain for the boost and translation representation, the opposite dilation laws give <i>K</i>(<i>u,v</i>) = <i>K</i>(0,0) − 2π<i>uP</i><sub>+</sub> + 2π<i>vP</i><sub>−</sub>. Consequently')
 equation(r'\frac{K(a,d)-K(b,c)}{4\pi}=R_+P_+ + R_-P_-\equiv B_D.',18)
-p('The right side is defined by joint spectral calculus. Use the equality on smooth vectors and closure from that core. Positivity follows term by term. This is one clock difference for a single region.')
+p('The right side is positive by joint spectral calculus. Use the equality on smooth vectors and closure from that core.')
+heading('A weaker result even without commutation')
+p('Two steps from zero give <i>M</i>(<i>b</i>,0) <font name="Sans">⊂</font> <i>M</i> <font name="Sans">⊂</font> <i>M</i>(0,<i>d</i>) for <i>b,d</i> &gt; 0. Each step gives its own modular identity. Subtract them on vectors in the common domains. The same sum of expectations and page 5 bound hold for this one nested pair with <i>a</i> = <i>c</i> = 0. An order-independent spacetime action would still need commutation.')
 end([('Original chiral intervals',em(12)),('Null translations',mod(9)),('One-direction bound',prev(2))])
 
 
@@ -248,7 +252,7 @@ p('Set <i>z</i> = exp(2π<i>s</i>) with <i>s</i> nonzero and conjugate <i>B</i><
 equation(r'B(s)=z^{-1}R_+P_++zR_-P_-,',16)
 equation(r'R_+P_+=\frac{zB_D-B(s)}{z-z^{-1}},\qquad'
          r'R_-P_-=\frac{B(s)-z^{-1}B_D}{z-z^{-1}}.',17)
-p('For a proposed pair these expressions must be positive, strongly commuting after closure and independent of the test parameter. These are necessary diagnostics. The calculation presupposes the translated wedge relation on page 4.')
+p('For joint spacetime translations these expressions must be positive, strongly commuting after closure and independent of the test parameter. These are necessary diagnostics. The calculation presupposes the translated wedge relation on page 4.')
 note('Test on the original cuts',
      'Every difference made from the original cylinder cut clocks is proportional to the second quantization of a channel function times p. It has only the first modular weight. The second extracted component is identically zero. Pairing with a commutant simply negates a full modular generator. The construction on page 2 uses additional structure of the marked profiles.',True)
 heading('The frame defined by the region')
@@ -256,7 +260,7 @@ p('Change coordinates by <i>u</i>′ = exp(−η)<i>u</i>, <i>v</i>′ = exp(η)
 equation(r'\eta=\frac{1}{2}\log\frac{R_+}{R_-},\qquad R_{\parallel}=\sqrt{R_+R_-},\qquad'
          r'H_D=e^\eta P_++e^{-\eta}P_-.',16)
 equation(r'B_D=R_{\parallel}H_D,\qquad \langle H_D\rangle=e^\eta E_+ + e^{-\eta}E_-\ \geq\ 2\sqrt{E_+E_-}.',16)
-p('The last expression is the rest energy of the mean longitudinal momentum when both means are positive. Equality needs <i>R</i><sub>+</sub><i>E</i><sub>+</sub> = <i>R</i><sub>−</sub><i>E</i><sub>−</sub>. In the equal-width frame the spatial interval has radius <i>R</i><sub>∥</sub>. One cannot insert a smaller energy from another frame while holding that interval fixed.')
+p('The last expression is the rest energy of the mean longitudinal momentum when both means are positive. Equality needs <i>R</i><sub>+</sub><i>E</i><sub>+</sub> = <i>R</i><sub>−</sub><i>E</i><sub>−</sub>. In the equal-width frame the spatial interval has radius <i>R</i><sub><font name="Sans">∥</font></sub>. One cannot insert a smaller energy from another frame while holding that interval fixed.')
 end([('Modular translations',em(14)),('Longitudinal tests',note_link('fronts',17)),('Earlier physical comparison',prev(8))])
 
 
@@ -269,7 +273,7 @@ equation(r'Q=\frac{A}{4p},\qquad A\geq 0\quad{\rm on}\ L^2(X,\nu),\qquad'
 p('Indeed 4<i>PQ</i> is defined by joint spectral calculus. Its bounded resolvent is decomposable in <i>p</i> and invariant under translations of log <i>p</i>. Taking matrix elements on a countable dense set makes it constant almost everywhere. This gives the asserted operator, including its domain.')
 p('Any such <i>A</i> commuting with real conjugation works for inclusion at every constant cut. In its real spectral representation apply the reflection of page 3 with κ = λ/4 on the positive spectrum. The zero part acts trivially. When the kernel vanishes the same unitary reflection argument gives standardness.')
 heading('Independent cuts force a multiplication operator')
-p('Now require the backward evolution <i>V</i> at every positive time to preserve each cylinder cut by inclusion. Separate a residue cylinder <i>B</i> from its complement <i>C</i>. The tensor product decomposition of the Fock space gives, for a fixed cut <i>s</i> on <i>B</i>,')
+p('Require the backward evolution <i>V</i> at every positive time to preserve each cylinder cut by inclusion. For a cylinder <i>B</i>, its complement <i>C</i> and a fixed cut <i>s</i> on <i>B</i>,')
 equation(r'V(M_B[s]\otimes 1)V^*\ \subseteq '
          r'\bigcap_t (M_B[s]\ \overline{\otimes}\ M_C[t])=M_B[s]\otimes 1.',15.4)
 p('The tail on <i>C</i> commutes with every bounded interval. Their Weyl operators act irreducibly, so the tail is scalar. Normal slice maps give the intersection. Taking all <i>s</i> now gives inclusion for the full type I factor on <i>B</i>. Interchanging <i>B</i> and <i>C</i> and taking commutants gives equality.')
