@@ -250,6 +250,72 @@ note('Exact invariance is also sensitive to resolution',
      'At any height cutoff choose a finite set of larger primes. The event that at least one divides the numerator is invariant under every retained step. Its measure is 1 minus the product of <i>r</i>/(<i>r</i> + 1) over the set. One can make this arbitrarily close to one half using divergence of the prime reciprocal sum and sufficiently large starting primes.')
 end([('Target extraction',detect(11)),('Polar shifts',note_link('marking',3)),('Residue action',mix(5)),('Ergodicity proof',mix(7))])
 
+
+begin(7,'Existence by comparison    /    A field realization','Allow the exchange to act at each point',
+      'We now grant a physical spacetime and give the interaction a particularly strong locality property. Even with this advantage, its matrix entries leave some relative positions free.')
+heading('An explicit additional choice')
+p('Collect the identical matrix blocks of page 4 by shape and by third sign. The resulting one-particle channel space is a direct sum of finite site spaces with infinite multiplicities. For each nonzero class the multiplicity contains a diffuse source measure, because the sources have continuous real coordinates and the arrows are countable. It is real separable and infinite dimensional.')
+equation(r'{\cal K}_\rho\simeq\bigoplus_\alpha\mathbb{C}^{n_\alpha}\otimes{\cal L}_\alpha,'
+         r'\qquad \pi_\rho(G)=\bigoplus_\alpha G_\alpha\otimes 1.',16)
+p('Identify each multiplicity by a real unitary with functions on a transverse plane. Give each site an independent neutral scalar field of the same positive mass <i>m</i>. In momentum coordinates let <i>p</i> generate translations of <i>u</i> = <i>t</i> + <i>x</i> and <i>q</i> those of <i>v</i> = <i>t</i> − <i>x</i>. The free mass shell reads')
+equation(r'q=\frac{m^2+|\mathbf{k}|^2}{4p},\qquad H=p+q,\qquad P_x=p-q,\qquad'
+         r'd\mu\ \propto\ (dp/p)\,d^2\mathbf{k}.',15.8)
+p('The scalar wedge theorem gives the original longitudinal vacuum dilation and real structure in transverse position. Their Tomita operator fixes the original real standard subspace. The original wedge and all first null translates are therefore unchanged. Rotating the scalar construction to the transverse axis gives the corresponding wedge and proper standard half-sided inclusions there. In those coordinates the one-ray current proof of interval cyclicity applies again.')
+heading('What locality has been granted')
+p('Every joint matrix is independent of the transverse coordinates. It acts at a point on the field labels. For a real orthogonal evolution one may exponentiate the real skew matrix with entries from the frequency derivative of the exchange, proportional to λ<sub>q</sub> log <i>q</i> times (<i>J</i><sub>q</sub> − <i>J</i><sub>q</sub>*). The sum converges by the height bound. Equivalently a real doublet can implement the complex pulse by its cosine and sine blocks.')
+note('Where the extra geometry entered',
+     'Transverse motion acts on the multiplicities that the joint matrices leave untouched. Their identification with a plane and the mass shell were supplied for this comparison. Neither follows from the exchange.',True)
+end([('Scalar wedge theorem',bw),('Wedge identification',pair(9)),('Interval cyclicity',em(12)),('Height bound',detect(10))])
+
+
+begin(8,'A quantitative test    /    What one interaction can align','The clock measures a relative shift',
+      'Fix one finite component. Assign a tentative displacement to each field in the same transverse direction. We can compute exactly which displacements keep the exchange internal.')
+p('Write <i>D</i> = diag(<i>d</i><sub>i</sub>). In the chart shifted by <i>d</i><sub>i</sub> on species <i>i</i>, pull the vacuum modular generator of the right transverse wedge back to the original Hilbert space. If <i>K</i><sub>y</sub> denotes minus the logarithm of its modular operator, the one-particle identity on the common smooth domain is')
+equation(r'K_y(D)=K_y(0)+2\pi D H,\qquad'
+         r'\frac{1}{2\pi}[K_y(D),G]H^{-1}=[D,G].',16.8)
+p('Indeed pullback moves each wedge edge backwards. A parallel forward motion by distance <i>d</i> subtracts 2π<i>dH</i>. The unshifted clock and energy commute with the site matrix. The positive mass ensures the inverse is bounded. The normalized commutator extends to a matrix on the site space.')
+heading('A test with no cancellation between edges')
+equation(r'\frac{1}{2}\Vert[D,G]\Vert_{\rm HS}^2=\sum_{i<j}|G_{ij}|^2(d_i-d_j)^2.',17.5)
+p('These are the edge weights of a graph Laplacian. If the smallest positive eigenvalue on a connected component is γ, the sum of squared deviations from its ordinary mean is bounded by the displayed quantity divided by γ. This is a finite-component estimate. A common positive lower bound on γ across all components is unnecessary for exact equality.')
+def two_pairs():
+    global y
+    bar(M,y,U,132,faint)
+    for j,(name,desc,shade) in enumerate([('Move whole pairs','clock defect 0',teal),
+                                            ('Move one end of each pair','clock defect 0.044908',orange)]):
+        x=M+U*(.25+.5*j)
+        text(x,y+20,name,'SB',9.2,shade,'center')
+        for i,tag in enumerate(['+','-']):
+            t=y+50+30*i
+            text(x-92,t+4,tag,'SB',11,ink)
+            segment(x-59,t,x+59,t,grey,1)
+            for k in (0,1):
+                u=x+(2*k-1)*59
+                c.setFillColor(HexColor(shade))
+                c.circle(u,H-t,10.5,stroke=0,fill=1)
+                text(u,t+3,str(8*(k if j else i)),'SB',9,'#FFFFFF','center')
+        text(x,y+115,desc,'SB',9.1,shade,'center')
+    segment(M+U/2,y+14,M+U/2,y+118,line)
+    y+=142
+two_pairs()
+p('Each line is an active 3/2 pair of a different third sign. Numbers in the circles are offsets. Here the defect is the operator norm of the normalized commutator. It equals λ<sub>3/2</sub> times the largest within-pair difference. At separation eight the two configurations are readily distinguished by the test.')
+p('The offsets are relative. Shifting all sites in a component by the same amount leaves every edge difference unchanged. The test uses a transverse clock as input.')
+end([('Clock displacement',pair(13)),('Active pairs',contact(18)),('Trace weights',contact(14))])
+
+
+begin(9,'Residual freedom    /    Common placement is underdetermined','An active sector can still move sideways',
+      'Translate every site of the negative third sign by the same transverse distance. This keeps every joint transition pointwise. Moving one end alone would fail the preceding test.')
+p('Let <i>Y</i> identify the arithmetic current with the scalar comparison. Let <i>D</i><sub><i>l</i></sub> translate precisely the selected sectors by distance <i>l</i> ≥ 0. Use the pullback of the scalar net through <i>D</i><sub><i>l</i></sub><i>Y</i>. It is again a covariant local net with its own transverse wedge clocks. The vacuum, every spacetime translation, the longitudinal wedge family and all joint site matrices are unchanged on the marked space. Original position measurements are kept fixed as arithmetic operators.')
+heading('The size of one fixed preparation')
+p('In the initial chart choose one participating site of each sign. Give each field the same time-zero momentum impulse <i>F</i>, by the exponential of its field smeared with <i>F</i>. Keep that vector fixed on the arithmetic space. The earlier unit-ball normalization gives')
+equation(r'F(\mathbf{x})=\sqrt{\frac{3465}{128\pi}}\,(1-|\mathbf{x}|^2)_+^2,\qquad'
+         r'E_j=\frac{1}{2}\int F^2\,d^3x=2.',16.4)
+p('In the new chart the two balls are separated by <i>l</i>. An omitted open piece of either ball contains a conjugate momentum detector whose Weyl expectation acquires a nontrivial phase. The smallest radius is therefore attained in the limit by the midpoint enclosure. In natural units,')
+equation(r'E=4,\qquad R_\parallel=1,\qquad R_{\rm ball}=1+\ell/2.',17)
+heading('Even a fixed local apparatus leaves unused directions')
+p('For a stricter test, keep the identity orbit of each source unshifted. It contains the cyclic vector ξ of ρ. The original interval contact uses only currents along ξ in each copy. A different coset of the joint shifts still contains active pairs. In the event on page 3 require in addition that 1/2 &lt; <i>x</i><sub>1</sub> &lt; 2/3 and 12 divides <i>y</i><sub>1</sub>. Halving record one lands in the third shell. Take that new triple as source. The original pair now lies in the coset of the arrow (2,1,1), disjoint from the identity orbit.')
+p('This refinement has positive measure for both signs. Shift just its negative-sign components, splitting the multiplicity spaces accordingly. The contact on ξ remains fixed while the same two-impulse test works there. These directions participate in the homogeneous matrix action. We make no claim that the single local contact can prepare every such direction.')
+end([('Impulse proof',pair(12)),('Active current directions',contact(9)),('Local apparatus',detect(20)),('Pair event',contact(18))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
