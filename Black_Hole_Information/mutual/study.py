@@ -357,6 +357,88 @@ equation(r'\frac{2|xy(x+y)|}{\sqrt{(1+x^2)(1+y^2)(1+(x+y)^2)}}.',16.5)
 p('Every nontrivial split of a nonidentity total detects this family. For the reciprocal experiment at total 27/8 via 2 and λ = 1, the distance is 0.00345924. The raw signal must still be multiplied by the response of the interaction.')
 end([('Physical placement',second(14)),('Moment rigidity',second(16)),('Marked multiplication',mark(3))])
 
+
+begin(13,'Earlier matter contact    /    How much is already available?','The original exchange has a blind spot',
+      'Return to the original two arithmetic matter arms A and B with their internal tracial record R. Only the two matter systems will be read. The initial law is the product of their three indicated states.')
+equation(r'\rho=\psi_A\otimes\tau_R\otimes\psi_B,\qquad'
+         r'J_t=w_t\otimes w_t\otimes w_{1/t^2},\qquad G=\sum_{t>1}\lambda_t(J_t+J_t^*).',15.6)
+p('Each term has rational degree (<i>t</i>,<i>t</i>,1/<i>t</i>²), meaning the three ratios of its marked arrows. Products multiply these degrees and taking the state discards all nonidentity degrees. The opposite test <i>X</i> = <i>v</i> on A and its adjoint on B has degree (<i>T</i>,1,1/<i>T</i>).')
+heading('An exact zero at every pulse strength')
+p('If the trace slot is unread, the product of all the ratios in it must be one. With this orientation the net ratio on each other arm is then also one. It cannot cancel the degree of <i>X</i>. Thus the correlation vanishes for every nonidentity total and every strength. The same proof applies with diagonal insertions and internal modular waits. If distinct trace slots are used for the two orientations, both products must separately be one.')
+p('There is also a continuous ambiguity. On each slot conjugate by a power of its window position, <i>x</i><super>iα/(2π)</super>. This sends a step to exp(<i>i</i>ακ(<i>t</i>)) times itself, preserving both states and the position projections. The interaction stays fixed whenever')
+equation(r'\alpha_A+\alpha_R=2\alpha_B.',17)
+p('The two matter scales can be different. A relative rescaling changes the width of just one of two equal-width pulses. Retaining the original orientation alone therefore cannot guarantee a common scale. This statement leaves intact the earlier nonzero changes of diagonal position probabilities.')
+heading('Reversing the roles')
+p('Interchanging A and B while keeping R gives a second equation, α<sub>B</sub> + α<sub>R</sub> = 2α<sub>A</sub>. Together these force equality. The next page tests whether the same shared record can make that difference measurable.')
+note('What has been added?',
+     'The reversed pulse uses the same numerical weights and the two identical arithmetic species. It is a second possible wiring. Products of the original joint steps and diagonal controls have only their original degrees and cannot synthesize the reversed degrees.',True)
+end([('Original pulse',front(2)),('Position signals',front(5)),('Joint degrees',origin(2)),('Other phase records',second(14))])
+
+
+begin(14,'Reciprocal contact    /    Share the trace record without reading it','Two orientations give a positive answer',
+      'Let K denote the reversed joint step and G′ its weighted sum with adjoints. Use the symmetric interaction H = G + G′ on one trace slot. No adjustment of the rational weights is needed.')
+equation(r'K_t=w_{1/t^2}\otimes w_t\otimes w_t,\qquad'
+         r'H=G+G^\prime,\qquad T=t^3,\qquad t>1.',16.2)
+p('Let <i>P</i> contain the source restrictions for the desired path, meaning it is the product of those projections and the tests at <i>t</i>, <i>t</i>² and <i>T</i>. For the numerical tests also include 2 and 3. Take <i>v</i> = <i>w</i><sub>T</sub><i>P</i>, <i>X</i> = <i>v</i> on A and its adjoint on B, and identity on R.')
+heading('Extract the exact second-order term')
+p('At order two the only degrees cancelling <i>X</i> are those of <i>J</i><sub>t</sub>* and <i>K</i><sub>t</sub>. Indeed their middle labels must cancel and the resulting first label is the inverse cube. Write <i>J</i> and <i>K</i> for these two unstarred steps. Put <i>M</i> = ψ(<i>P</i>).')
+equation(r'\rho(X J^* K)=\rho(X K J^*)=t^{-3}h_t M^2=:D_t.',16.8)
+p('On A the two reverse paths have intermediate points at <i>t</i> or <i>t</i>² times the initial lower point. Both are admitted. Their common final projector has arithmetic mass <i>M</i>/<i>T</i>. On B the beginning projector has mass <i>M</i>. The middle projections have equal trace. The density changes by <i>t</i> on either forward joint step, so cycling the exterior terms gives')
+equation(r'-\rho([J^*,[K,X]])=(1-t^{-1})\{t\rho(XJ^*K)-\rho(XKJ^*)\}'
+         r'=\frac{(t-1)^2}{t}D_t.',15.7)
+p('The reverse nesting has the same expectation by the Jacobi identity, since <i>X</i> commutes with the state density. The two terms cancel the Taylor factor 1/2. The same mixed derivative occurs for sequential pulses on the shared record.')
+equation(r'\rho(e^{isH}X e^{-isH})=s^2 c_t+O(s^4),\qquad'
+         r'c_t=\lambda_t^2 h_t M^2\,\frac{(t-1)^2}{t^4}>0.',16.8)
+p('For the unphased test, swapping the matter arms takes <i>X</i> to its adjoint and fixes the state and <i>H</i>. The expectation is real. Since all unphased word expectations are real it is even in strength. This proves the stated fourth-order remainder. The route phase multiplies the entire expression.')
+end([('Weights',front(2)),('Density ratios',em(4)),('Admitted paths',mark(3)),('Common slot example',origin(2))])
+
+
+begin(15,'Sensitivity    /    Keep every term of the interaction','A finite test without taking a derivative',
+      'An arbitrarily weak derivative could be inaccessible. Here a finite combination of pulse strengths bounds the unphased mean strictly away from zero. The guarantee includes all unused inputs.')
+p('For <i>t</i> = 3/2 the common ψ mass is 0.01984547203. The table records the coefficient on page 14. Each interval follows by partitioning the inverse real coordinate into shells at all rational marks, integrating with outward rounding and retaining the infinite tail.')
+rr=read_table('contact')
+table([('Joint ratio t','Total T','Common mass','Lower endpoint','Upper endpoint')]+
+      [[r['t'],r['total'],'%.8f'%float(r['common_mass']),r['lower'],r['upper']] for r in [rr[i] for i in (0,1,2,6)]],
+      [80,73,99,122,U-374],row=21)
+heading('Interpolate in squared strength')
+p('Let <i>C</i>(<i>s</i>) denote the correlation on page 14. It vanishes at zero. Use <i>m</i> strengths and combine the observed correlations with signed weights. Interpolation of <i>C</i>(√<i>u</i>)/<i>u</i> at zero gives')
+equation(r's_j=8j/m,\quad u_j=s_j^2,\quad w_j=\frac{1}{u_j}\prod_{\ell\ne j}'
+         r'\frac{u_\ell}{u_\ell-u_j},\quad \widehat c=\sum_{j=1}^m w_j C(s_j).',16)
+p('The formula is exact through degree 2<i>m</i> in strength. The same norm bound as on page 4 gives a commutator norm at most 0.108 for <i>H</i>. With <i>n</i> = 2<i>m</i> + 2, the sum of the absolute even tails gives')
+equation(r'|\widehat c-c_t|\leq\sum_j |w_j|\frac{(0.108s_j)^n}{n!}'
+         r'\frac{1}{1-(0.108s_j)^2/((n+1)(n+2))}.',16)
+p('At six settings the error is below 1.462 × 10<super>−16</super>. Choose the setting with probability proportional to the absolute weight and retain its sign. For <i>t</i> = 3/2 the resulting real correlation exceeds 1.579 × 10<super>−10</super>. For <i>t</i> = 4/3 the same test gives a positive result. A local binary product implementation has half that mean.')
+note('If only square labels can be reversed',
+     'The third arm of the original interaction supplies square ratios through its individual factors. With independent access to the factors one can build the reversed sum restricted to square labels. The same coefficient survives at square t. At 16/9 twelve settings guarantee a correlation above 2.79 × 10<super>−25</super>. Constructibility in the algebra gives no practical price guarantee.')
+end([('Original moment bounds',front(7)),('Arm slices',front(10)),('Frequency extraction',detect(11)),('Square labels',origin(3))])
+
+
+begin(16,'Exact example    /    A controlled restriction','A 32-state check on the mechanism',
+      'For one separately isolated harmonic the active graph reduces to two three-state systems. This gives a second way to verify the sign, the common-record requirement and the signal size.')
+p('Use <i>t</i> = 3/2. Isolate the original harmonic and its reversal by arithmetic frequency averaging. Restrict the generator before evolution. For each matter system use four levels starting from <i>E</i>, and on the trace slot use two levels starting from <i>D</i>.')
+equation(r'E=(1/4,8/27]\times 24\widehat{\mathbf{Z}},\qquad'
+         r'D=(1/2,2/3]\times 2\widehat{\mathbf{Z}}.',16.8)
+p('Multiply by successive powers of <i>t</i> to form the levels. They are disjoint within each tower. The finite divisibilities place every level in the window, and the source <i>E</i> also admits 2 and 3. With <i>p</i> = ψ(<i>E</i>) and <i>h</i> = τ(<i>D</i>) we have')
+equation(r'p=\frac{\log(32/27)}{24Z},\qquad h=\frac{1}{12V},\qquad p_0=p^2h/t^3.',16)
+heading('Each row has two endpoints and one common neighbor')
+top=y+8
+for j,(left,middle,right,mass) in enumerate([('(0, 0, 3)','(1, 1, 1)','(3, 0, 0)','Middle mass   t p₀'),('(0, 1, 3)','(2, 0, 2)','(3, 1, 0)','Middle mass   p₀ / t')]):
+    a=top+35*j
+    for x1,x2 in [(M+78,M+129),(M+203,M+254)]:
+        segment(x1,a+12,x2,a+12,ink,1.5)
+    for n,lab in enumerate([left,middle,right]):
+        x=M+4+125*n
+        bar(x,a,74,24,light if n==1 else pale)
+        text(x+37,a+15,lab,'SB',10,orange if n==1 else teal,'center')
+    text(R-7,a+15,mass,'Sans',9.3,ink,'right')
+y=top+76
+p('Labels give A, R and B levels. Both endpoints in either row have unconditional mass <i>p</i><sub>0</sub>. Only their symmetric sum couples to the middle, with matrix element √2 times the original weight. The antisymmetric difference stays fixed. The real endpoint coherence summed over the two trace levels is')
+equation(r'C_{\rm cell}(s)=\frac{p_0}{2}(t+t^{-1}-2)\sin^2(\sqrt{2}\lambda_t s).',16.6)
+p('The 32 by 32 calculation gives 7.34942 × 10<super>−10</super> at strength 8 and a peak 1.82459 × 10<super>−7</super> at strength 197.8674. This includes the small probability of occupying the towers. One orientation alone gives zero.')
+note('A separate check',
+     'The restriction uses frequency selection and spatial projections. The estimates on page 15 require neither. The stronger restricted response is not an estimate of the unrestricted value.')
+end([('Frequency selection',detect(11)),('Cell arithmetic',em(4)),('Earlier finite contact',front(5))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
