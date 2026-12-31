@@ -392,4 +392,140 @@ Indeed the inner row sum bounds the operator norm of the first commutator. The o
 \boxx{\tagline{Result}At strengths $2960,2975,\ldots,3290$ the smallest lower bound after all charges including interpolation is above $0.00933$. Hence $F>0$ throughout $[2960,3290]$. The earlier small-pulse estimate gives $x(6)<0.000002663$. By continuity there exists $6<s_*<2960$ with $q(s_*)=21/20$.}
 
 This locates every solution in the earlier bracket strictly below the first circulation reversal. It proves neither uniqueness nor exclusion of solutions beyond $3290$. Since $x(-s,\eps)=x(s,-\eps)$ by complex conjugation, a negative solution also exists. Its magnitude could differ. The orientation result assumes the positive preparation.
+\pg{16}{A test at finite delay}{THE TWO PULSE POLARITIES}
+For distinct $i,j,k$ let $p_i^{[k]}(t;s)$ be the probability on p.~7 after the binary measurement. Compare pulses of the same magnitude and opposite sign, each with its own prepared group. Set $b=R_{kk}$, $w_{ab}=b-(r_a+r_b)/2$ with $r=(1,m,y)$, and put
+\[
+\begin{aligned}
+ D(t)&=w_{10}\sin(t\log m)+w_{21}\sin(t\log(y/m))
+                 -w_{20}\sin(t\log y),\\
+ D'(0)&=\tfrac12[(y-1)\log m-(m-1)\log y]>0.00279 .
+\end{aligned}
+\]
+\boxx{\tagline{Exact response}
+\[
+ p_i^{[k]}(t;s)-p_i^{[k]}(t;-s)
+          =2tJ_{i\leftarrow j}(s)\,\frac{D(t)}{tD'(0)} .
+\]
+The quotient has continuous value one at zero. No division by the current is required.}
+
+\subh{Derivation}
+Set $U=e^{\ii tH}$. Since $U$ commutes with $R$, expanding $\pinc_k(R)-R$ shows that the change from the stationary probability is
+\[
+       \frac{2}{S_m}\real\!\left[
+       U_{ik}\,\overline{\big(U(bI-R)\big)_{ik}}\right].
+\]
+For $z_a=W_{ia}\overline{W_{ka}}$, the two entries are sums of $z_a r_a^{\ii t}$ and $(b-r_a)z_a r_a^{\ii t}$ respectively. Pulse reversal conjugates the $z_a$ while keeping $b$ fixed. The stationary populations cancel. Each pair gives a sine weighted by $w_{ab}\imag(z_a\bar z_b)$ up to a common factor.
+
+As $\sum_a z_a=0$, the imaginary products for $10,21$ are equal and the one for $20$ has opposite sign. This leaves a multiple of $D(t)$. Its derivative at zero must equal $2J_{i\leftarrow j}$ by p.~7. This fixes the factor even at a strength with zero circulation.
+\pg{17}{What the detector can change}{A UNIFORM SIGN WINDOW AND THREE CONTROLS}
+\noindent\includegraphics[width=\linewidth]{delay.pdf}
+
+{\small\color{grey}Benchmark $s=140$, $k=2$, $i=1$. At $t=1/2$ the conditional probability differences are $1.39447\,10^{-7}$ and $1.40136\,10^{-7}$ for $6/5$ and $7/6$ first.}
+
+For every strength $1\le b\le y$ because $b$ is a diagonal entry of $R$. Using $|\sin u-u|\le |u|^3/6$ gives
+\[
+ \left|\frac{D(t)}{tD'(0)}-1\right|
+ \le\frac{(y-1)[(\log m)^3+(\log(y/m))^3+(\log y)^3]}
+             {6D'(0)}\,t^2 <1.143\,t^2
+\]
+for $t\ne0$. Hence the difference has the current's sign on $0<t\le1/2$ for either order and any choice of excluded vertex.
+
+\subh{What else could the apparatus do?}
+\textbf{Record less.} Mix the binary measurement with doing nothing, with measurement probability $\eta$. The initial slope and the difference above are multiplied by $\eta$. A coherent copy into orthogonal meter states followed by ignoring the meter implements the full binary test.
+
+\textbf{Record more.} Distinguish every position. The new input is diagonal, so all three initial slopes vanish for any fixed generator.
+
+\textbf{Change clocks.} Replace $H$ by the logarithm of the post-measurement state. The new state is stationary. Alternatively, the original free group fixes every $P_i$. The measured response specifically compares the disturbed input with the continuing prepared clock.
+\pg{18}{Return to the independent records}{THE ORIGINAL THREE-MARK PHASE EXPERIMENT}
+The \memory{4} used three different copies of the triple, one isolated two-position sector per copy. Keep that tensor arrangement. In the active pair of ratio $z$ the source and target have unnormalized weights $p_z,zp_z$. The explicit arithmetic subsets and masses are on p.~3 of that study. The dressed lowering is $T_z=\ketbra01$, extended by zero. With $u_z=s\lambda_z$ the pulsed block is
+\[
+ \rho_z=\begin{pmatrix} l_z &\ii a_z\\-\ii a_z&h_z\end{pmatrix},\qquad
+ \begin{aligned}
+  l_z&=p_z[1+(z-1)\sin^2 u_z],\\
+  h_z&=p_z[z-(z-1)\sin^2 u_z],\\
+  a_z&=p_z(z-1)\sin(2u_z)/2 .
+ \end{aligned}
+\]
+All three $a_z$ are positive for $0<s\le3290$. Work in the active product, in order $(y,c,v)$, carrying its original mass in probability calculations.
+
+\subh{Free time identifies a unique repeated weight}
+The free weights in the eight-dimensional register, apart from a common factor, are
+\[
+ 1,\quad 7/6,\quad 6/5,\quad 7/5,\quad
+ 7/5,\quad49/30,\quad42/25,\quad49/25 .
+\]
+Only $\ket{100}$ and $\ket{011}$ have equal weight. The algebra fixed by the common free modular group, also called its centralizer here, is
+\[
+                  N=\C^6\oplus M_2 .
+\]
+Every proper subset has simple weights and a diagonal fixed algebra. Averaging over a common free wait projects onto $N$ in the infinite-time Cesàro limit, as each nonzero frequency averages to zero.
+
+\boxx{\tagline{The shared degree of freedom}The neutral transition $L=T_y\otimes T_c^*\otimes T_v^*=\ketbra{011}{100}$ survives the average. Its expectation is $\ii A$ with $A=a_y a_c a_v>0$. This statement needs no joint interaction.}
+\pg{19}{What survives forgetting the free time?}{A PHASE AND A SMALL POPULATION IMBALANCE}
+In the ordered basis $(\ket{100},\ket{011})$ put
+\[
+ Q=E_{00},\quad Z=2Q-I,\quad X=L+L^*,\quad
+ Y=\ii(L^*-L).
+\]
+Now $Y$ is twice the earlier imaginary quadrature. The two preparations of strengths $\pm s$ restricted to $N$ agree on the six scalar blocks. On the common matrix block their normalized states are
+\[
+ \sigma_\pm=\tfrac12(I+bZ\pm rY),\qquad
+ \begin{gathered}
+ d_1=h_y l_c l_v,\quad d_2=l_y h_c h_v,\quad M=d_1+d_2,\\
+ b=(d_1-d_2)/M,\qquad r=2A/M .
+ \end{gathered}
+\]
+Here $M$ is the unconditioned probability of the block. Tracing out even one active record removes the off-diagonal difference, since the two words differ at every site. This local indistinguishability concerns the time-averaged experiment. Before averaging even a single mark has coherence.
+
+\subh{The population imbalance is strictly positive}
+Set $e_z=(z-1)/(z+1)$. The loss in $\log(h_z/l_z)$ relative to $\log z$ is
+\[
+ \Delta_z=2[\operatorname{atanh} e_z-
+       \operatorname{atanh}(e_z\cos(2u_z))].
+\]
+The derivative of $\operatorname{atanh}$ gives
+\[
+ 4e_z\sin^2u_z\le\Delta_z\le
+                4e_z\sin^2u_z/(1-e_z^2).
+\]
+All $u_z$ lie between zero and $\pi/2$. Apply $\sin u\ge2u/\pi$ to $c,v$ and $\sin u\le u$ to $y$. The initial log odds cancel by $y=cv$. The directed coupling bounds in \texttt{separate.py} give
+\[
+ \log(d_1/d_2)=\Delta_c+\Delta_v-\Delta_y>
+             4.1756\,10^{-8}s^2\qquad(0<s\le3290).
+\]
+Thus $b>0$. This small imbalance matters for retaining both preparations.
+\pg{20}{When must the whole qubit survive?}{A CONDITIONAL SUFFICIENCY THEOREM}
+Let the two input states be the restrictions to $N$ of the opposite pulsed product states, normalized on the active product. Use $0<s\le3290$.
+
+\boxx{\tagline{Proposition}Any conditional expectation $E$ from $N$ onto a unital subalgebra preserving both states has the entire neutral $M_2$ in its range. The smallest such range is $M_2\oplus\C(I-P)$, with $P$ the identity of the matrix block.}
+
+\subh{Proof}
+Extend $X,Y,Z$ by zero outside the block. The difference of the states is a nonzero multiple of $\Tr(Y\,\cdot\,)$. Hence $\Tr(Y E(Y))=\Tr(Y^2)=2$. Since $E(Y)$ is a self-adjoint contraction, its two expectations on the eigenvectors of $Y$ must be $+1,-1$. Thus $PE(Y)P=Y$.
+
+Schwarz gives $E(Y)^2\le E(Y^2)$. The faithful mean of the two states gives equal values on $Y^2$ and $E(Y^2)$. The matrix block already contributes that entire value to $E(Y)^2$, so its scalar components vanish. Therefore $E(Y)=Y$ and $P=Y^2$ belongs to the range.
+
+Compression to $P$ gives a unital subalgebra of $M_2$ containing $Y$. If proper, it is $\operatorname{span}\{P,Y\}$ by diagonalizing $Y$. Bimodularity gives $\{Y,E(Z)\}=E(\{Y,Z\})=0$, and $E(Z)$ is supported on $P$. This forces $E(Z)=0$, contradicting the positive imbalance on p.~19. The full block follows. Averaging the six scalars with their common normalized probabilities realizes the claimed minimum.
+
+\boxx[alert]{\warn{What was assumed}The common free centralizer is intrinsic. Retaining both states by a single expectation is a specified task inside it. Averaging down to $N$ already loses the original one-site coherences. No conditional expectation onto $N$ can preserve the full pulsed product, since the weight projections force every cross-weight term to vanish.}
+\pg{21}{A signed response needs a specified test}{THE NEUTRAL PAIR HAS ZERO EQUILIBRIUM CURRENT}
+On the neutral pair let $g=\sqrt{b^2+r^2}<1$ by faithfulness and $\beta=r\operatorname{atanh}(g)/g>0$. The prepared logarithm within this block is
+\[
+ H_+=\log\sigma_+
+  =\tfrac12\log\big((1-g^2)/4\big)I+
+          \frac{\operatorname{atanh}g}{g}(bZ+rY).
+\]
+Its current operator is $\ii[Q,H_+]=-\beta X$ with zero mean. On the entire independent input the logarithm of the tensor product is a sum of single-site logarithms. Its matrix entry between the two opposite words is zero. Neither operation supplies the missing exchange.
+
+\subh{Two ways to test the qubit}
+Apply a specified phase $U_\theta=e^{\ii\theta Q}$ to $\sigma_+$ and keep $H_+$ as the clock. Writing $\sigma_\theta=U_\theta\sigma_+U_\theta^*$, direct multiplication gives
+\[
+ \Tr\sigma_\theta\,\ii[Q,H_+]=\chi\sin\theta,\quad
+ D(\sigma_\theta\Vert\sigma_+)=\chi(1-\cos\theta),
+ \qquad\chi=r\beta>0 .
+\]
+The entropy formula follows from invariance of the eigenvalues. The signed response is its derivative. At $s=140$, $M\simeq2.0892\,10^{-16}$ and $\chi\simeq1.5450\,10^{-13}$. Weighting by the actual occurrence gives $M\chi\simeq3.2279\,10^{-29}$. Both pulse polarities give the same $\chi$ when their clocks change with them.
+
+Alternatively supply a contact $+\gamma X$ or $-\gamma X$. Both commute with the free weights and have the same support and norm. For $\sigma_+$ they give opposite initial slopes $\pm\gamma r$ at $Q$.
+
+\boxx{\tagline{Consequence}Modular degeneracy singles out the space of possible transfer. Choosing a real exchange with a particular sign is additional information. The example even allows leaving the records independent, in which case this transfer is absent.}
 \end{document}
