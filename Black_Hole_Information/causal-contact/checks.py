@@ -56,6 +56,29 @@ def bounds():
     save('receivers','arm cell_mass slope_signed first_abs cap lower_abs gap',rot)
     print('At t=0.03 each receiver gives absolute contrast > 1e-7 and pairwise cap < 9.25e-8.')
 
+    # First sign travels from 1 to 2, reset 1 and 3, then the return is read on arm 1.
+    a1 = [cs*t for t in cells[0]]
+    a3 = [cs*t for t in cells[2]]
+    L1 = [u*(1-1/b) for u in U]
+    L2 = [2*x for x in a]  # absolute magnitude
+    qcoef = [lam[i]**2*a1[i]*a3[i]**2*L1[i]*L2[i] for i in [0,1]]
+    check(Q('9.752e-10') < qcoef[0] < qcoef[1] < Q('9.754e-10'), 'echo coefficient')
+    echoes = []
+    for t in map(Q, ['0.0005','0.001','0.0015','0.002','0.0025','0.003']):
+        z = 2*Q('0.027')*t
+        tail2 = z*z/2/(1-z/3)
+        amp = qcoef[0]*t**2*(1-2*Q('0.406')**2*t**2)
+        source = 8*lam[1]*a1[1]*a3[1]*t
+        target = lam[1]*a3[1]*L1[1]*t/2
+        ds = 4*a1[1]*tail2
+        dt = tail2/2
+        rem = ds*target+source*dt+ds*dt
+        echoes.append([f'{float(x):.12g}' for x in [t,amp,rem,amp-rem]])
+        if t==Q('0.002'):
+            check(amp-rem > Q('1.3e-15'), 'certified return')
+    save('return','duration first_lower remainder lower',echoes)
+    print('After resetting arms 1 and 3, the return contrast is below -1.3e-15 at two legs of 0.002.')
+
     # Norm, second moment, and sum of crossing envelopes except the main ratio.
     M, E, D = Q('0.027'), Q('5.2e-7'), Q('3.83e-9')
     cutoff = 32
@@ -181,6 +204,37 @@ def matrix_test():
     eg = spectral_unit(K+G)
     ep = spectral_unit(K+P)
     check(np.linalg.norm(ad(K+G,R1-G))<1.e-13,'conserved depth difference')
+    # Echo measurement. Partial trace to arm 2 by direct contraction.
+    sign = triple(difference(X),shift_density(Y),prepare(Z,1))
+    def keep_b(state):
+        return np.einsum('ijkimk->jm',state.reshape((n,)*6))
+    def exchange_update(state):
+        return -ad(K+G,state)
+    def reset(state):
+        return triple(X,keep_b(state),prepare(Z,1))
+    read_x = triple(I/2+(T+T.T)/4,I,I)
+    coeff = trace(exchange_update(reset(exchange_update(sign))),read_x)
+    predicted = (mass(b)**2*(c*s)**3*trace(X,E)*trace(Z,E)**2*
+                 trace(X,T.T@T-T@T.T)*trace(shift_density(Y),T.T@T-T@T.T))
+    check(abs(predicted-coeff)<1.e-15 and predicted<0,'echo sign and magnitude')
+    print(f'Finite graph return slope in the product of durations: {coeff:.11g}.')
+    phase = np.diag(np.exp(1j*math.pi*np.log(labels)/math.log(float(b))))
+    echoes = []
+    for t in [.002,.02,.2,1.,2.]:
+        u = eg(t)
+        u1 = u@sign@u.conj().T
+        delta_b = keep_b(u1)
+        clean = u@reset(u1)@u.conj().T
+        echo = trace(clean,read_x)
+        twirl = (delta_b+phase@delta_b@phase.conj().T)/2
+        check(np.linalg.norm(twirl)<1.e-13, 'one random phase bit blocks the reply')
+        dephased = triple(X,np.diag(delta_b.diagonal()),prepare(Z,1))
+        blocked = trace(u@dephased@u.conj().T,read_x)
+        check(abs(blocked)<1.e-13,'removing middle coherence')
+        if t==.002:
+            check(abs(echo/(t*t*coeff)-1)<1.e-4,'short return')
+        echoes.append([f'{a:.11g}' for a in [t,echo,echo/t**2,blocked,np.linalg.norm(twirl)]])
+    save('return_matrix','duration contrast scaled dephased twirl_residual',echoes)
     rows = []
     for t in [0.001,0.03,0.1,1.,2.,10.,73.,1000.]:
         u,v = eg(t),ep(t)
