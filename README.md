@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the forty-eight gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/orbit-sum/orbit-sum.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the orbit sums](Black_Hole_Information/orbit-sum/README.md)
+[Read the forty-nine gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/finite-delay/finite-delay.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the finite-delay test](Black_Hole_Information/finite-delay/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -93,6 +93,8 @@ The [local phase reference study](Black_Hole_Information/phase-memory/phase-memo
 The [modular current study](Black_Hole_Information/modular-current/modular-current.pdf) finds two families of three positions on one arithmetic record. Within each, [a single position and the prepared clock](Black_Hole_Information/modular-current/modular-current.pdf#page=24) generate the whole register. The calibrated positive pulse gives a signed equilibrium circulation with zero net inflow. On separate records, [three local position measurements and a parity comparison](Black_Hole_Information/modular-current/modular-current.pdf#page=22) reveal the phase without a joint exchange. The [observer](Black_Hole_Information/modular-current/modular-current.pdf#page=2) can choose which test to perform.
 
 The [full orbit sum](Black_Hole_Information/orbit-sum/orbit-sum.pdf) includes every other position in the pulse. A [five-position orbit](Black_Hole_Information/orbit-sum/orbit-sum.pdf#page=10) reverses the original loop. Near a doubling calibration the [estimated sum over all marked edges](Black_Hole_Information/orbit-sum/orbit-sum.pdf#page=18) is negative while the sum over every complete marked loop is positive. [Two position thresholds](Black_Hole_Information/orbit-sum/orbit-sum.pdf#page=20) recover the edge sums in principle. The net current of every additive height vanishes exactly.
+
+The [finite-delay study](Black_Hole_Information/finite-delay/finite-delay.pdf) proves a signed contrast at eight bits of real precision when [one extra bit](Black_Hole_Information/finite-delay/finite-delay.pdf#page=6) identifies a subset of the high outcomes. The proof covers all larger orbits and delays up to half a modular time unit throughout the tested crossing interval. [Independent sampling](Black_Hole_Information/finite-delay/finite-delay.pdf#page=17) supports the same sign when the high outcomes are pooled. The [gate prices](Black_Hole_Information/finite-delay/finite-delay.pdf#page=10) assume the prepared clock is available.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 

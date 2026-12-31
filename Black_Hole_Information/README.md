@@ -56,8 +56,9 @@ Can one dynamics predict both a long-range force and the focusing of a horizon b
 | [Can arithmetic build a local phase reference?](phase-memory/phase-memory.pdf) | A signed three-record correlation is invariant under a common modular wait. A local receiver can accumulate a reference with sharp time scaling on a line. The energy cost leaves the receiver sign undetermined. | [Guide](phase-memory/README.md) |
 | [Where does the modular current flow?](modular-current/modular-current.pdf) | On isolated arithmetic triangles the prepared modular flow generates the full register from one position. Its circulation has a fixed sign on the positive calibration interval. Independent records reveal the phase in parity without net transfer. | [Guide](modular-current/README.md) |
 | [Does circulation survive the full orbit sum?](orbit-sum/orbit-sum.pdf) | Larger orbits can reverse the same marked loop. Near a calibration the estimated sign depends on counting edges or complete paths. Two density thresholds give a test without arrow labels. | [Guide](orbit-sum/README.md) |
+| [Can finite measurements detect circulation?](finite-delay/finite-delay.pdf) | Eight real bits per coordinate and a finite tag give a provably signed probability difference at positive delays through half a modular unit. The pooled high outcome has a separate statistical bound. | [Guide](finite-delay/README.md) |
 
-**Next test** · Can [the fixed pair of position measurements](orbit-sum/orbit-sum.pdf#page=23) retain a nonzero contrast at finite precision and finite modular delay with controlled ATG cost? Repeated spatial encounters also require tracking the injected energy. A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
+**Next test** · Can finite residue classes give [a deterministic sign for the pooled high outcome](finite-delay/finite-delay.pdf#page=19) without retaining a tag? How much signal can each preparation and readout deliver per unit cost? A longitudinal causal cone would need the [opposite null translation](fronts/fronts.pdf#page=17).
 
 ## Reconstruction and information
 
