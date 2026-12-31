@@ -43,14 +43,11 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
 
-\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\zh}{\widehat{\mathbb Z}}
-\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
 \newcommand{\real}{\operatorname{Re}}
 \newcommand{\imag}{\operatorname{Im}}
 \newcommand{\dd}{\mathrm d}
-\newcommand{\memory}[1]{\bhi{phase-memory}{phase study}, p.~#1}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\pair}{\mathcal B}
 \newcommand{\pinc}{\mathcal E}
@@ -66,7 +63,6 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \newcommand{\loops}{C_{\rm loops}}
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \newcommand{\orbits}[1]{\bhi{orbit-sum}{orbit study}, p.~#1}
-\newcommand{\normcont}{F}
 \newcommand{\off}{\mathcal O}
 \begin{document}
 \color{ink}
@@ -89,7 +85,7 @@ For the two eight-bit gates, separate shared amplitude prices sum to $13.93$ bit
 
 {\small\color{grey}Adelic ATG research note. Pages 2--5 define the observable, 6--9 prove the finite result, 10--11 give the prices, and 12--19 treat the pooled test, checks and implications.}
 \pg{02}{One experiment on every input}{THE DENSITY CUTS AND THE MEANING OF CONTRAST}
-Let $h=C/(x_1x_3)$ be the arithmetic density relative to trace, with $C=(V/Z)^2\simeq0.386827$. Round the two real positions upwards to $x_{i,n}=2^{-n}\lceil2^n x_i\rceil$ and put $h_n=C/(x_{1,n}x_{3,n})$. Work also at $n=\infty$, the exact input. The two binary questions are
+Let $h=C/(x_1x_3)$ be the arithmetic density relative to trace, with $C=(V/Z)^2\simeq0.386827$. Round the two real positions upwards to $x_{i,n}=2^{-n}\lceil2^n x_i\rceil$ and put $h_n=C/(x_{1,n}x_{3,n})$. Work also at $n=\infty$, the exact input. Use the binary projections
 \[
        P_n=\un_{\{h_n<1\}},\qquad Q_n=\un_{\{h_n\ge3/2\}}.
 \]
@@ -150,7 +146,7 @@ For the original low and high cuts let $L$ and $H$ be the corresponding sets of 
 \]
 If the middle range is empty the row sums force this expression to vanish. The finite-delay formula can still be nonzero. In an observed list $9/10,1,3/2,9/5$ with the first two low and the last two high, direct evolution at $s=1000,t=1/2$ gives approximately $-7.97\,10^{-9}$ in source units.
 
-Only one- and two-position lists can be discarded solely by their size. For two positions either no coherence is removed, or the two projections in the eigenbasis are complementary rank-one matrices and the imaginary product vanishes.
+One- and two-position lists can be discarded by size alone. For two positions either no coherence is removed, or the two projections in the eigenbasis are complementary rank-one matrices and the imaginary product vanishes.
 \pg{05}{One bound for all delay and pulse derivatives}{THE ESTIMATE USED IN BOTH CALCULATIONS}
 On an orbit let $m=\min d_i$, $M_0=\max d_i$, $w=M_0-m$ and $\ell=\log(M_0/m)$. Let $f_i$ be the contribution to the normalized contrast of a single final position. Use a self-adjoint perturbation $G+vB$ with the position masks held fixed.
 
@@ -202,7 +198,7 @@ Write $r_*=9/5$ and rebase the tagged position at level $r_*$ relative to a lowe
  \nu_p(Y_1)=\nu_p(10),\quad 10\mid Y_2,\quad
  Y_3=18^2B
 \]
-with the same residual $B$ as on p.~6. Thus $\xi$ is admissible and has these exact low-prime parts of the maximal square divisor root and the gcd, respectively 18 and 10.
+with the same residual $B$ as on p.~6. Thus $\xi$ is admissible. Restricting to primes through 23, the largest $A$ with $A^2\mid Y_3$ is 18 and the gcd of $Y_1,Y_2$ is 10.
 
 \subh{A complete list for moves using those primes}
 All levels lie in $(47/50,2)$. A reduced ratio involving only primes through 23 must have numerator dividing 18 and denominator dividing 10. The candidates in this interval are
@@ -216,7 +212,7 @@ At the base $h<1$. At levels $6/5$ and $3/2$ the largest products of rounded eig
 \subh{Other positions are permitted}
 The indicator of $T$ never tests a prime above 23. Every extra level involves a larger prime. Its ratio to any of the four listed positions still has that prime in its reduced numerator or denominator. Extra levels can interact strongly with each other. We will keep their entire dynamics.
 \pg{08}{Why the other positions cannot erase this bit}{A QUADRATIC ERROR BOUND ON THE FULL ORBIT}
-Split $G=G_0+B_0$ by removing just the rectangular couplings between the four positions and all others. Both diagonal blocks of $G$ remain intact. The off-block self-adjoint matrix $B_0$ has the same norm as that rectangle. Bound its squared norm by the sum of the squared entries of the rectangle.
+Split $G=G_0+B_0$ by removing just the rectangular couplings between the four positions and all others. Both diagonal blocks of $G$ remain intact. The off-block self-adjoint matrix $B_0$ has the same norm as that rectangle. Bound its squared norm by the sum of squared entries in that rectangle.
 
 For a reduced $z=a/b>1$, $\lambda_z<5/a^4$ by the \orbits{5}. From each of four positions there are at most two moves per ratio. Only ratios below $100/47$ can occur. Page 7 gives
 \[
@@ -271,7 +267,7 @@ For $P_n$ complement the bit. This local permutation does not change its price.
 \[
                  r=\#\{\min(N,\lfloor K/i\rfloor):1\le i\le N\}.
 \]
-For the density tensor retaining both indices the price doubles. Both reversible gates have zero projective operator height in this label basis.}
+For the density tensor retaining both indices the price doubles. Both gates are reversible and have zero projective operator height in this label basis.}
 
 \subh{Proof by a two-site cut}
 For each distinct row length $b$ let $E_b$ project onto the corresponding values of $i$. Let $X_b$ flip the output for $j\le b$ and act trivially otherwise. Then $\sum_b E_b\otimes X_b$ uses $r$ terms. The $E_b$ are independent. For $n\ge8$ all row lengths are positive. Evaluating the flip entries of $X_b$ at the ordered row lengths gives a triangular matrix with unit diagonal. This proves the matching lower bound. Tensoring with the conjugate squares the rank. Use the \prev{atg/comparison/atg-comparison.pdf}{two-site comparison}, p.~2, and \bhi{resources}{BHI--10}, p.~3. The matrices and inverses are integer permutations of norm one at every place.
@@ -393,4 +389,64 @@ The sampler omits a proposed source if $u_2\ge40$. Its omitted pair weights on a
 The depth-40 coupling approximation has generator norm error below $10^{-16}$ by the \orbits{16}. The six-factor estimate costs at most $W_*\,0.8\cdot6\cdot1002\cdot10^{-16}$ in the mean. The table adds $10^{-13}$ to each radius for these approximations.
 
 \boxx[alert]{\warn{Scope}Floating-point rounding and pseudorandomness are outside this coverage calculation. The deterministic event on p.~6 is independent of the sampling argument.}
+\pg{17}{The high outcome after pooling}{FULL-WINDOW STATISTICAL RESULT}
+\boxx{\tagline{Uniform estimate}Under the sampling qualifications on p.~16, the bounds for the original two density cuts give
+\[
+ -3.36\,10^{-9}\ \le\ \frac{p_{Q_n}(t;s)-p_{Q_n}(t;-s)}{2t}\
+                \le\ -0.67\,10^{-9}
+\]
+simultaneously for $998\le s\le1002$, $0<t\le1/2$ and every integer $n\ge8$ as well as the exact limit. At zero the statement is about the slope.}
+
+The estimated lower and upper envelope means in billionths are $-3.16853$ and $-0.86527$. Their respective simultaneous radii are $0.18843$ and $0.18790$. Each extreme is taken separately on every proposal. The width includes genuine variation of the response over the tested range.
+
+\subh{Estimates for individual settings}
+Values are $10^9 F_{Q_n}$. Multiply by $2t$ to get the probability difference in billionths at a positive delay.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Precision&Strength&Initial slope&$t=1/4$&$t=1/2$\\\midrule
+8 bits&998&$-1.305$&$-1.512$&$-2.129$\\
+&1000&$-1.541$&$-1.742$&$-2.343$\\
+&1002&$-1.772$&$-1.968$&$-2.554$\\\midrule
+Exact cuts&998&$-1.488$&$-1.688$&$-2.286$\\
+&1000&$-1.718$&$-1.913$&$-2.496$\\
+&1002&$-1.944$&$-2.134$&$-2.702$\\\bottomrule
+\end{tabular}
+\end{center}
+
+At $s=1000$ the previous independent exact-cut slope estimate was $-1.709$ with standard error $0.025$ in these units. The new estimate is $-1.718$ with standard error $0.0084$. At half delay the eight-bit contrast is about $94\%$ of the exact-cut estimate.
+
+The normalized statistic can be separated from zero all the way down to delay zero. A uniform positive lower bound on the absolute probability difference requires a positive minimum delay.
+\pg{18}{How difficult would detection be?}{REPETITION COST AND PHYSICAL INTERPRETATION}
+\subh{A small signed event}
+Suppose each trial uses a fresh independent record at each polarity. Subtract the two indicator outcomes. The resulting random variable takes values in $[-1,1]$. At delay $1/2$ the proved tagged mean is below $-2.7\,10^{-14}$. On every tagged orbit the largest level is below two in the units of p.~7. Pinching and unitary evolution cannot increase the maximum eigenvalue. Each polarity therefore has tag probability below twice the upper base mass $1.341\,10^{-11}$ from \texttt{certificate.py}.
+
+Bernstein's inequality for independent trials gives a sufficient number of pairs for the sample mean to have the wrong sign with probability at most $0.05$. For $d=2.7\,10^{-14}$ it suffices to take
+\[
+    n\ge \frac{2(4\cdot1.341\,10^{-11}+2d/3)\log20}{d^2}.
+\]
+Rounding up to $4.42\,10^{17}$ pairs suffices. The variance bound uses independence of the two records and the sum of the two rare-event probabilities.
+
+\subh{A larger difference on a much more frequent event}
+Using only the pooled margin $0.67\,10^{-9}$ on p.~17 and the range $[-1,1]$, Hoeffding's inequality gives $1.34\,10^{19}$ pairs as a sufficient budget at the same delay, conditional on that margin. This is a different, cruder bound. Neither figure is a lower bound or a ranking of optimal detectors. The numerical integration uses weighted samples and full matrices, so its proposal count is not a physical trial count.
+
+\boxx{\tagline{What survives}A specified finite measurement can convert an equilibrium correlation into a signed probability difference. In the absence of the first measurement both preparations are stationary. The comparison does not produce spontaneous transport of an additive height or derive the polarity of physical time.}
+
+The model supplies a clock for each preparation. It does not yet account for constructing the device, maintaining its reference, resolving the delay or preparing all independent input copies.
+\pg{19}{Checks and a next question}{REPRODUCIBILITY AND SCOPE}
+\subh{What can be checked without simulation}
+The accompanying guide lists the commands and saved results. Run \texttt{certificate.py} for the directed four-position calculation and the correction from every other position. It also checks a second finite test. At the base require
+\[
+  256x_1\in(128,130],\quad 256x_2\in(128,142],\quad 256x_3\in(231,233]
+\]
+and the finite conditions of p.~7. Use this as the first bit, followed by the local read $x_1>7/8$. The same four positions and the low-source proof on p.~5 give $F<-2.06\,10^{-14}$. Here the shared gate occurs at the first measurement. The simpler alternative on p.~6 uses it at the last.
+
+The price calculation in \texttt{price.py} tests the label permutations and ranks. The results use the arithmetic pulse and window at research baseline \texttt{9e28bd8}. No change in the Dirac normalization or coupling prescription is used.
+
+\subh{Numerical replication}
+The design, pilot, code and validation tables are in the same directory. The program \texttt{checks.py} independently integrates the source eligibility probability and evaluates matrix exponentials directly for 240 comparisons. All lie inside their calculated polynomial bounds. The pilot and the separate 100-million-proposal validation have different seeds. The latter alone supplies pp.~16--17.
+
+The exact proof and the numerical test agree on a direction, for different events. There remains a mathematical gap between a component of a probability and the sum over all its components. In particular the first does not rule out opposite contributions elsewhere.
+
+\boxx[alert]{\warn{Next question}Can the arithmetic decomposition into finite residue classes give a deterministic bound on the sum of the other high outcomes? Such a bound could certify the two unmodified eight-bit cuts at finite delay and identify which families set the sign. A separate operational question is how much signal can be obtained per unit preparation and readout cost.}
 \end{document}
