@@ -167,14 +167,14 @@ table([('Test','Result','Pages'),
        ('Same effect on all inputs','Every finite truncation misses norm 1/2','9-10'),
        ('Same modular histories','A distant part of the reader can be hidden','11-13'),
        ('Same shrinking interval','Fixed histories obstruct this at a positive point','14-15'),
-       ('Same physical event','One null coordinate leaves a second free','16-18')],
+       ('Same physical event','One null coordinate leaves another free','16-18')],
       [148,296,U-444],right=[2],row=22)
 p('The calculation uses the earlier interacting modular state and its independent sign preparations. The interval results use the selected continuous current representation. These are distinct clocks. Their identification as one physical evolution remains unproved.')
 end([('Return experiment',prior(8)),('History inclusion',cut(3)),('Current net',em(12)),('Placed apparatus',detect(20))])
 
 
 begin(2,'Setup    /    Which modular inclusions?','Keep three clocks separate',
-      'The same word, time, has been used for an internal arithmetic phase, the duration of an interaction and the dilation of an ambient interval. Each has a different job here.')
+      'An internal arithmetic phase, the duration of the interaction and an ambient dilation all carry time parameters. The distinction matters when deciding what the experiment measures.')
 p('Take the finite arithmetic factor with window and normalized reference laws below. The finite coordinate <i>y</i> has Haar measure. Both laws first take the identity coefficient. Write <i>L</i><sub>m</sub> for the least common multiple of 1 through <i>m</i>.')
 equation(r'0<x\leq 1,\quad y\in L_{\lfloor 1/x\rfloor}\widehat{\mathbb{Z}},\qquad'
          r'd\tau=\frac{dx\,dy}{V},\quad d\psi=\frac{dx\,dy}{Z x}.',16.7)
@@ -267,6 +267,7 @@ equation(r'\mathcal{W}\ \subset\ \mathcal{R}\ \subseteq\ \mathrm{vN}\{\sigma_u^\
 p('Page 5 gives the second inclusion by norm closure. Equality there is not assumed. Even a single duration 0.002 recovers <i>E</i> and <i>F</i> as support data. Extract the forward component by two phase settings. Its diagonal multiplier on <i>P</i> differs from a constant of modulus at least 0.2499 by less than 0.0088 after normalization. The multiplier is invertible there, so the initial and final supports and the image of <i>E</i> agree with those of <i>w</i>. This support argument alone leaves a diagonal phase.')
 note('Immediate overlap',
      'Even without rotating the reading, [E,B] = (T* − T)/4 has norm 1/4. In any local realization the writer and reader cannot occupy disjoint intervals of the same chiral line. In a spacetime net, noncommutation would rule out spacelike separation. It allows null or timelike separation.')
+p('This remains true of the returned observable as an input effect for every 0 &lt; <i>t</i> ≤ 0.002. Commute <i>E</i> through the normalized formula on page 5. The leading part has commutator norm |ζ<sub>t</sub>|/4. Commuting with a projection costs at most the operator norm of the error, by the two off-diagonal blocks. The remaining commutator norm exceeds 0.2411. This is a statement about the pullback of a process to the initial arm, distinct from the location of its last detector.')
 end([('Internal clock',window(5)),('Marked arrows',mark(3)),('Local intervals',em(13))])
 
 
@@ -378,7 +379,9 @@ for j in range(5):
     text(x,top+102,str(j),'Sans',8,grey,'center')
 y+=131
 p('The picture takes <i>I</i> = (7/8, 9/8). The same unitary works at every resolution, so even joint histories across resolutions agree. This uses one fixed dilation origin.')
-end([('Local realization',detect(20)),('Independent channels',em(17)),('Covariance',detect(21)),('Origin ambiguity',cut(14))])
+heading('Can an existing arm carry the sign?')
+p('Yes, if a joint placement of the logical factors is allowed. Use <i>Z</i> equal to the sign of the leading nonzero 3-adic digit on arm three, with 1 positive and 2 negative. It commutes with all square dilations, including the third-arm writing step. Use the same controlled unitary inside the original three factors. Being diagonal, it preserves both the product law and the trace.')
+end([('Local realization',detect(20)),('Independent channels',em(17)),('Third-arm sign',origin(3)),('Origin ambiguity',cut(14))])
 
 
 begin(13,'Counterexample    /    What can an exterior test detect?','A sharp obstruction to joint localization',
@@ -393,6 +396,7 @@ equation(r'\mathrm{dist}\left(\frac{\pi_4(Z_t(P))}{k_Pt^2},\mathcal{A}(J)\right)
          r'\geq\frac{|\zeta_t|}{2}-\frac{\mathcal{E}_P(t)}{|k_P|t^2}>0.4911'
          r'\quad (0<t\leq0.002).',15.3)
 p('The error ratio increases under the displayed majorant on page 5. This bound is for the normalized effect. The physical probability difference of this example is tiny. The raw final reader has the full 1/2 distance without any normalization.')
+p('In the third-arm version the two sign projections have equal trace by Haar symmetry. In the finite factor they are equivalent, so a partial isometry between them plus its adjoint supplies the anticommuting <i>X</i>. Dilate the ambient channels carrying arm three together. The same argument applies. This version changes the joint encoding of arms one and three. It is not a product map on those sites or an assertion that ATG implements such a map at zero cost.')
 note('Where the equivalence ends',
      'As I shrinks around 1, the sign shrinks around 4. No interval shrinking around 1 contains the full read. Conjugation preserves the internal inclusions and joint vacuum laws of the observed histories. It moves nonzero ambient cuts on the second current. Comparing those cuts with the record would detect the change. This is an algebraic placement, with no claim of a physically instantaneous implementation at separated sites.',True)
 end([('Placement choices',detect(22)),('Support test',em(13)),('Compared cuts',cut(5)),('Operational ambiguity',prior(12))])
@@ -427,11 +431,64 @@ equation(r'0\leq g(p)\leq A p\quad(p>0),\qquad A=e(1+1/b)\ell^2/(2\pi).',17)
 p('The smallest first moment under this envelope and mass <i>e</i> is obtained by filling the envelope from zero to <i>p</i><sub>0</sub> = √(2<i>e</i>/<i>A</i>). Indeed subtract this candidate from <i>g</i> on the positive side and integrate against <i>p</i> − <i>p</i><sub>0</sub>. The integrand is nonnegative and the masses cancel. Hence')
 equation(r'\ell\int p\,d\mu(p)\geq \ell\,\frac{2ep_0}{3}'
          r'=\frac{4e}{3}\sqrt{\frac{\pi}{1+1/b}}.',17.6)
+p('There is also a qualitative conclusion without any finite energy assumption. The value <i>h</i>(0) = <i>e</i>(1 − 1/<i>b</i>) is positive. A fixed writer with this continuous translation history cannot occupy intervals of lengths tending to zero, even at the origin. A sequence of compressed copies changes that history.')
 heading('Average both signs and keep both Kraus branches')
 p('The average output density in the ambient vacuum representation is the sum of vector densities for <i>cE</i>Ω, <i>dT</i>Ω and (1 − <i>E</i>)Ω. Drop the two other nonnegative energies. The argument also works with infinite energies by monotone spectral truncation.')
 equation(r'\ell\,\overline{E}_+\ \geq\ \frac{4d^2 e}{3}\sqrt{\frac{\pi}{1+1/b}}>0.38507.',19)
 p('This is a necessary condition for these Kraus preparations in the current net. It supplies neither a finite-energy construction nor an ATG tensor-height estimate. It gives no physical entropy coefficient.')
 end([('Positive generator',em(14)),('Current locality',em(13)),('Null information bound',bound(2)),('Branch costs',cut(6))])
+
+
+begin(16,'Spacetime check    /    Even if the entire reader is local','Two null coordinates can disagree',
+      'Suppose a stronger construction has already located every transition on one marked line. There is still a physical ambiguity, even when the second light direction has its own local algebras.')
+p('As an identification test take a product of two vacuum current nets in two spacetime dimensions. Put <i>u</i> = <i>T</i> − <i>X</i> and <i>v</i> = <i>T</i> + <i>X</i>. Write the double-cone algebra as a von Neumann tensor product.')
+equation(r'\mathcal{D}(I,J)=\mathcal{A}_u(I)\,\otimes\,\mathcal{B}_v(J).',18)
+p('Spacelike separated double cones have disjoint projections on both lines, hence commute. The two vacuum modular groups on product wedges factorize by the tensor product Tomita operator. An arithmetic operation <i>A</i> on the first line alone belongs, as <i>A</i> tensored with the identity, to every such double cone with the same <i>I</i>. This statement holds with the net, all its cuts and the arithmetic operations fixed.')
+heading('Apply this to a return')
+p('Use shrinking copies of the placed apparatus on the first line. On the second line one may choose a common small interval for every operation or different intervals ordered along the other null direction. Both assignments admit the same operators. Even all wedge clocks give identical data on these fixed operators. Their membership establishes no unique site for a physical intervention.')
+equation(r'(u,v)=(1,-4)\ \longrightarrow\ (1,-2)\ \longrightarrow\ (1,-1).',17.6)
+p('In the limit these assignments can connect distinct events at fixed <i>u</i> with total inertial time 3/2, in light speed units. Factorization is an example of missing location information. It gives no microscopic model of moving laboratories or local reset hardware. This ambiguity is different from page 13, where even membership in a small joint interval failed.')
+heading('A test sensitive to both directions')
+p('In this product model take normal slices over the first line of the write and read algebras. If some pair of slices fails to commute, their possible second intervals must overlap. Indeed the slices belong to the respective second interval algebras. Repeat with the two lines exchanged. At shrinking widths the two coordinate differences must then tend to zero if limits exist.')
+note('What the example lacks',
+     'All second-line slices in the displayed realization are scalar. Obtaining noncommuting slices from the actual interaction in both directions would remove this freedom. In higher dimension one must also separate transverse locations.',True)
+end([('Null transport',prior(11)),('Logical return',prior(12)),('Two translations',paired(2)),('Transverse offsets',paired(11))])
+
+
+begin(17,'Checks    /    Infinite estimates and finite diagnostics','What was checked independently?',
+      'The constants use rational enclosures of the arithmetic window. The matrix calculation checks the operator formulas on a different finite system. The localization arguments are analytic.')
+heading('Control the discarded shells and labels')
+p('Every binomial coefficient in row <i>m</i> divides <i>L</i><sub>m</sub> by the prime valuation formula. Thus <i>L</i><sub>m</sub> ≥ 2<super>m</super>/(<i>m</i> + 1). After shell 64 the unnormalized state mass is at most 2<super>−63</super> and the omitted sum of reciprocals of the least common multiples is at most 67/2<super>64</super>. The latter bound gives 16<i>d</i><sub>ψ</sub><super>4</super> &lt; 21.087 on page 10.')
+p('Use the logarithm series for twice the inverse hyperbolic tangent of the difference of endpoints divided by their sum. Its argument is at most 1/3. Summing 28 positive terms with integer rounding at 24 decimal places and adding 29 last units encloses the logarithm. The grid on page 7 also checks the source and two-label integrals against the earlier shell algorithm.')
+p('For a reduced ratio <i>a</i>/<i>d</i> greater than one, source divisibility by <i>d</i> and real width at most <i>d</i>/<i>a</i> give <i>h</i> ≤ 1/(<i>Va</i>). Apply this also to its square. Summing over numerators above 32 gives a tail of at most 1/(<i>V</i>³ · 32²) for twice the sum of weights. Combining the 323 smaller ratios gives the bound on page 2.')
+heading('An independent operator calculation')
+p('Use labels 1, 3/2, 9/4, 27/8, 2 and 3 on each of the first two arms and their squares on the third. The reference densities are proportional to their reciprocal labels on one and three, uniform on two. Use the cube of the fraction of admissible sources for each exchange weight. Evolve all 216 states by matrix exponentiation.')
+table([('Leg duration','Norm of returned part','Normalized error','Other degrees')]+
+      [(r['leg'],f"{float(r['norm']):.5g}",f"{float(r['normalized_remainder']):.5g}",f"{float(r['leakage']):.3g}") for r in data('matrix') if r['leg'] in ('0.002','0.08','0.5','2','10')],
+      [99,158,122,U-379],row=19)
+p('The normalized error compares the operator divided by its model-specific coefficient and duration squared with the phased quadrature on page 5. The forward density calculation with partial trace agrees with the backward calculation within 2 × 10<super>−13</super> in absolute contrast. This finite tolerance is not used to certify the smaller arithmetic probabilities.')
+end([('Earlier arithmetic checks',front(9)),('Arithmetic inputs',window(6)),('Two-leg comparison',prior(9))])
+
+
+begin(18,'Conclusion    /    What the next experiment must resolve','A record and a location',
+      'Persistence of information, equality of two sign probabilities and localization of a complete physical operation have different experimental tests.')
+table([('Available data','Conclusion','Pages'),
+       ('Internal modular history','The full reader contains the writer','4-6'),
+       ('A fixed sign experiment','A reduced reader can match the reply','7-8'),
+       ('All layer writers','The full reader follows by strong closure','9'),
+       ('Eleven layer writers','Small error on the prepared probabilities','10'),
+       ('Origin and probe histories','The exterior sign can move undetected','11-13'),
+       ('A fixed ambient history','No shrinking at a positive coordinate','14'),
+       ('Positive current translations','Mean null energy grows at least as 1/ℓ','15'),
+       ('One localized null line','The second coordinate can remain free','16')],
+      [167,278,U-445],right=[2],row=22)
+heading('What would give a common region throughout the return?')
+p('In the two-line test of page 16 suppose each write and read is already confined to intervals with widths tending to zero. If their slices fail to commute separately on both lines at each stage, the separations of their centers are bounded by the sums of the respective half-widths. For uniform width bounds the conclusion is uniform through the stages. With contractive slices, a commutator norm above 4ε also excludes disjoint contractive approximations within ε on either side.')
+p('To use a short reply to identify events on different records, the stage locations must approach their limiting positions continuously as the durations shrink. If influence respects a closed antisymmetric causal order, the two legs then give both orders in the limit and force equality. The prepared sign probabilities alone establish none of these physical placement hypotheses.')
+note('Next question',
+     'Can one interaction of the original arithmetic records make both complementary null algebras act nontrivially on the same written transition, with a measurable lower bound on the commutators of the two pairs of slices as the resolution increases?')
+p('The present bounds use a chosen interacting state, explicit resets, a selected current limit and, for the counterexample, either an independent channel or a joint encoding. They impose no new postulate on ATG. In particular the null energy cost cannot yet be read as a physical energy-radius product.')
+end([('Reciprocal inference',prior(10)),('Complementary cuts',paired(4)),('Three-dimensional issue',origin(9)),('Energy comparison',cut(7))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:

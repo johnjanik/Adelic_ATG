@@ -138,7 +138,7 @@ def arithmetic():
     tabulate("reply", "leg relative_error distance_lower whole_lower second_lower tail_lower parity_distance", rows)
     tabulate("matched", "leg total_lower total_upper writer_lower writer_upper gain_lower gain_upper", matched)
     print("Writer share in (0.80830979, 0.80830980). Gain at 0.002 in (1.14, 1.34).")
-    print("At 0.002 the normalized norm gap exceeds 0.2411.")
+    print("At 0.002 the normalized distance exceeds 0.2411 for the second step and 0.4911 for parity.")
     print("Absolute sign contrasts exceed 3.76e-15 for the full reply and 5.2e-16 for its second edge.")
 
 
@@ -361,8 +361,35 @@ def scale_test():
     print("Verified the spectral mass estimate and a mean energy-width floor above 0.38507.")
 
 
+def sign_check():
+    """Check square invariance, including valuation changes, on both units."""
+    def leading_sign(r):
+        a, d = r.numerator, r.denominator
+        while a % 3 == 0:
+            a //= 3
+        while d % 3 == 0:
+            d //= 3
+        return 1 if a % 3 == d % 3 else -1
+
+    total = 0
+    for a in range(2, 33):
+        for d in range(1, a):
+            if gcd(a,d) > 1:
+                continue
+            q = Q(a, d)
+            for v in range(5):
+                for u in (1, 2):
+                    y = Q(u*3**v)
+                    check(leading_sign(y*q) == leading_sign(y)*leading_sign(q), "multiplicativity")
+                    check(leading_sign(y/(q*q)) == leading_sign(y), "backward square")
+                    check(leading_sign(y*q*q) == leading_sign(y), "forward square")
+                    total += 1
+    print(f"Third-arm sign is fixed by the square action on {total} rational tests.")
+
+
 if __name__ == "__main__":
     arithmetic()
     graph_check()
     layers()
     scale_test()
+    sign_check()
