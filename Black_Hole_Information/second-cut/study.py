@@ -404,6 +404,61 @@ note('A finite estimate for one step',
      'In the weak limit on page 10 average the cosines from every twelfth copy and multiply by exp(<i>m</i>/2). On Ω the error is at most √((exp(<i>m</i>) − 1)/<i>n</i>) for <i>n</i> copies, or 0.03195 at 256. The distant smears are disjoint and nonnegative. Their real inner products are nonpositive by the divided-difference formula. Hence centered Weyl vectors have nonpositive cross terms. Factor out the anchor unitary and apply the bound for both signs. This controls one vector, with no estimate for synthesizing the ordered products.')
 end([('Translation from two clocks',az),('Marked shifts',em(10)),('Earlier shifted detector',origin(14))])
 
+
+begin(14,'Nonuniqueness    /    A test within the same outer interval','A localized change of phase',
+      'Keep the arithmetic translation marked. Compare two assignments of the same apparatus to the reference current. Require identical ordered histories and even the same finite upper endpoint for localization.')
+p('On one-particle space use the dilation group of page 2, with Fourier sign as on page 11. For λ &gt; 0 define a unitary using the following weighted integral over the past.')
+equation(r'U_\lambda=-1+2\lambda\int_0^\infty e^{-\lambda t}V^{(1)}_{-t}\,dt,\qquad'
+         r'U_\lambda(k)=\frac{\lambda-ik}{\lambda+ik}.',16.6)
+p('Its multiplier has modulus one. Both it and its inverse preserve the real positive-ray space since dilations in either direction do. Its Fock lift <i>D</i> preserves <i>M</i>, Ω and the origin clock. Apply the same change on each active site to commute with site matrices. The conjugated apparatus has the same internal state, multiplication and all vacuum correlations at all modular times.')
+heading('Even an upper localization guarantee survives')
+p('For a smear supported in (0,<i>b</i>) the operation reads')
+equation(r'\widetilde f(u)=-f(u)+2\lambda u^\lambda\int_u^b v^{-\lambda-1}f(v)\,dv'
+         r'\qquad(0<u<b).',16.5)
+p('It vanishes beyond <i>b</i>. This follows for the entire interval space by closedness and the past integral. Yet the image obeys an extra real linear constraint, by exchanging the integrals,')
+equation(r'\int_0^b u^{\lambda-1}\widetilde f(u)\,du=0.',16)
+p('The functional is continuous by Cauchy–Schwarz in log position and is nonzero on positive test smears. Thus the interval image is proper. For the transformed binary experiment the observed algebra stays <i>M</i>. Page 11 gives')
+equation(r'\widetilde N=D M_2 D^*\supseteq M_2,\qquad \widetilde Q=2D P_+ D^*.',16.7)
+p('In fact this cannot be any marked half-line. If it were at <i>b</i> &gt; 0, comparing both modular groups would give <i>D P</i><sub>+</sub><i>D</i>* = (<i>b</i>/2)<i>P</i><sub>+</sub>. Remove this scale by a dilation. The remaining one-particle unitary would commute with multiplication by momentum and all dilations, hence be constant by simple spectrum and translation invariance in log momentum. The displayed phase is no constant times a dilation phase.')
+end([('Earlier phase test',origin(13)),('Marked motion',em(10)),('Common site origin',origin(9)),('Current intervals',em(12))])
+
+
+begin(15,'Comparison    /    Same data and different energies','How large is the remaining freedom?',
+      'Each new realization reproduces the entire scale scan, even its apparent displacement of 1/4. The energy assigned by the marked translation is unbounded across these realizations.')
+p('Use the coherent wave of the receiver as an energy test, with support up to 2. Denote the measured mean in the transformed wave by angle brackets. Parseval gives the marked energy and the first moment of its density. Commutation with the origin clock leaves the latter invariant.')
+equation(r'E_\lambda=\pi\int_0^2 |\widetilde f^\prime|^2\,du,\qquad'
+         r'\pi\int_0^2 u|\widetilde f^\prime|^2\,du=\frac{3}{2},\qquad'
+         r'\langle\widetilde Q\rangle=2.',16)
+p('The original marked mean is one. On (0,1) the new smear is exactly a positive coefficient times <i>u</i><super>λ</super>. For λ &gt; 1/2 this gives the lower bound')
+equation(r'A_\lambda=2\lambda\int_1^2 v^{-\lambda-1}f(v)\,dv,\qquad'
+         r'E_\lambda\ \geq\ \frac{\pi\lambda^2 A_\lambda^2}{2\lambda-1}.',16.4)
+p('The numerator tends to a positive limit. Energy on [1,2] remains bounded at the limiting parameter. The same divergence occurs for either shifted signal, since the positive smear starts at 3/4.')
+rows=[('Phase λ','Origin moment','Marked energy','Marked product','History product')]
+for q in read_table('filter'):
+    rows.append([q['lambda']]+['%.5f'%float(q[k]) for k in ('boost_moment','marked_energy','marked_product','history_product')])
+table(rows,[73,106,107,107,U-393],row=19.4)
+p('The checks integrate the tail exactly and compare pairings at five scales per parameter. The marked product uses the common upper endpoint 2.')
+note('Direction of the inequality',
+     'The exterior bounds the history cost from above as on page 5. There is no uniform reverse bound. The ambiguity is in placing abstract probes relative to a fixed mark. Given their actual operators and the mark together, both costs are defined.',True)
+end([('Physical comparison',origin(17)),('Normalization',origin(14)),('Paired clocks',pair(4))])
+
+
+begin(16,'Rigidity    /    A sufficient check on physical preparation','When a second pulse fixes the phase',
+      'Suppose the two actual scalar waves are known to be rigidly displaced copies in physical position. Their displacement can be unknown. This premise alone removes every residual phase except sign and scale.')
+p('Take the detector and shifted pulse of page 8. Allow any common one-particle unitary that preserves the real half-line and commutes with its dilations. Assume the resulting real smears <i>f</i>* and η* have bounded upper support, and on the full line after extension by zero satisfy')
+equation(r'\eta_*(u)=f_*(u+\delta_*),\quad\delta_*>0,\qquad'
+         r'\eta(u)=f(u+\delta),\quad\delta=1/4.',16.3)
+p('The full-line identity rules out clipping at the origin. The scalar dilation spectrum is simple. By page 11 the two log Fourier transforms acquire the same phase. Write <i>F</i> and <i>G</i> for the integrals of <i>f</i> and η against <i>u</i><super>z−1</super>, and star subscripts for the new smears. The common multiplier cancels, so')
+equation(r'F_*(z)G(z)=G_*(z)F(z)\qquad(\mathrm{Re}\,z>0).',16)
+p('Indeed on the imaginary axis this is equality of Fourier transforms of log convolutions. The original log smears have compact support. The new ones are square integrable in log position with bounded upper support, so the convolution identity can be integrated against any positive exponential in log position.')
+heading('Integer moments determine the shape')
+p('Set <i>m</i><sub>n</sub> = <i>F</i>(<i>n</i> + 1), <i>g</i><sub>n</sub> = <i>G</i>(<i>n</i> + 1) and let <i>r</i><sub>n</sub> be the ratio of the new moment to the original one, common to both pulses. Expand the translated moment by the binomial theorem.')
+equation(r'r_n(g_n-m_n)=\sum_{j=0}^{n-1}\binom{n}{j}(-\delta_*)^{n-j}r_jm_j\qquad(n\geq1).',16)
+p('Since the positive original smear moved to the left, the coefficient on the left is strictly negative. Induction using the original binomial expansion gives <i>r</i><sub>n</sub> = <i>r</i><sub>0</sub> <i>a</i><super>n</super> for <i>a</i> = δ*/δ. Polynomials are dense on the common compact interval, so <i>f</i>* equals (<i>r</i><sub>0</sub>/<i>a</i>)<i>f</i>(<i>u</i>/<i>a</i>). Norm preservation fixes the factor to ±1. The original log transform is nonzero almost everywhere by analyticity, so the entire unitary is a sign times a dilation.')
+note('What can be checked internally?',
+     'Translation by 1/8 of the recovered step takes the shifted pulse back to the detector in both realizations. That equality tests the recovered motion. Identifying the two pulses as literal copies under independent physical transport is stronger. One known physical length then fixes the scale.')
+end([('Physical displacement',origin(14)),('Origin clock ambiguity',origin(13)),('Arithmetic scale',em(10))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
