@@ -222,6 +222,50 @@ def order_test():
     print("12 scalar resolvent identities passed. No finite-dimensional inclusion is inferred.")
 
 
+def echo_test(m):
+    # Add a distant, weak scaled detector to the signal. In this normalization
+    # the original and added real derivatives have disjoint compact support.
+    rows = []
+    for d in (4, 16, 256, 4096):
+        eps = Q(1,d)
+        def energy_at(a,r):
+            g = der(pulse(a,Q(r)))
+            return Q(105,2)*integ(mul(g,g),r*a,r*(a+1))
+        a=Q(3,4)
+        single=energy_at(a,1)
+        added=energy_at(Q(1),d)
+        check(single==1 and added==Q(1,d),'wave energies')
+        energy=single+eps**2*added
+        charge=2*d*energy
+        check(charge==2*d+2*eps**2, 'product')
+        for i in range(1,201):
+            r=Q(i,100)
+            check(sigma(r/d)==0,'no detector change within original scan')
+        # On the added band the shifted original signal has vanished.
+        late=[exp(-m/2)*sin(2*float(eps*sigma(Q(i,100)))) for i in range(50,201)]
+        bound=2*m*exp(-m/2)*float(eps)
+        check(0<max(map(abs,late))<=bound, 'late detector response')
+        rows.append([d,str(eps),2*d,f'{float(energy):.13f}',f'{float(charge):.10f}',
+                     f'{max(map(abs,late)):.11f}',f'{bound:.11f}'])
+    save('echo','d amplitude cut marked_energy history_product late_sample late_bound',rows)
+    print('Four distant echoes. 800 unchanged comparisons and 604 late samples passed.')
+
+
+def rigidity_test():
+    # Infer the common multiplier on polynomial moments using a displaced copy.
+    def moments(a,n):
+        return integ([Q(0)]*n+pulse(a,Q(1)),a,a+1)
+    for scale in (Q(1,4),Q(1),Q(7,3)):
+        r=[-scale]
+        for n in range(1,16):
+            g,m=moments(Q(3,4),n),moments(Q(1),n)
+            check(g<m,'moment order')
+            r.append(sum(comb(n,j)*(-scale/4)**(n-j)*r[j]*moments(Q(1),j)
+                         for j in range(n))/(g-m))
+            check(r[-1]==-scale**(n+1),'moment rigidity')
+    print('45 displaced moment ratios checked in exact arithmetic.')
+
+
 if __name__ == "__main__":
     m = norm()
     scan(m)
@@ -230,3 +274,5 @@ if __name__ == "__main__":
     filter_test()
     laplace()
     order_test()
+    echo_test(m)
+    rigidity_test()
