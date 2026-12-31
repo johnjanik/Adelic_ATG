@@ -233,4 +233,94 @@ Apply the second derivatives on p.~7 with $w=0.8$ and $\ell<0.6$. Bilinear inter
      a=5.46\,10^{-14}<\sg S_\sg(s,t)/t<b=6.02\,10^{-14}.
 \]
 The limit obeys the same strict inequalities.}
+\pg{09}{A single reusable meter}{TWO OPPOSITE KICKS WITH A FORWARD CLOCK}
+Initialize a neutral two-level meter in $\ket0$. Write $J_\theta$ for the real rotation with first column $(\cos\theta,\sin\theta)^T$. After applying the local signs, perform $J_{-\ch\theta}$ controlled on $Q$, continue the prepared clock for $t$, then perform $J_{\ch\theta}$ controlled on $Q$. Discard the triple. Keep the meter. This requires no inverse pulse or reverse clock.
+
+The meter eigenvectors $e_\pm=(\ket0\mp\ii\ket1)/\sqrt2$ have rotation eigenvalues $e^{\pm\ii\theta}$. On the two branches the record undergoes $D_\pm U D_\pm^*$ with $D_\pm=e^{\pm\ii\ch\theta Q}$. For the meter density $\omega$ define
+\[
+      z=2\bra{e_+}\omega\ket{e_-}
+       =\langle Z_{\rm m}\rangle+\ii\langle X_{\rm m}\rangle ,
+\]
+where $X_{\rm m},Z_{\rm m}$ are Pauli matrices. Initially $z=1$. Tracing out one independent record multiplies $z$ by
+\[
+        c_\gm=\av{D_- U^*D_+^2 U D_-},\qquad |c_\gm|\le1 .
+\]
+
+\subh{Exact separation of phase and loss}
+Set $E=Q_t-Q$, $P=1-Q$, $\off_Q E=PEQ+QEP$ and $\pinc_Q E=PEP+QEQ$. In the product inside the expectation replace $U^*D_+^2 U$ by $1+(e^{2\ii\ch\theta}-1)Q_t$. The part using $Q$ instead of $Q_t$ gives identity. Since $E^2=PEP-QEQ$, the remaining blocks give
+\[
+\begin{aligned}
+ \real c_\gm&=1-2\sin^2\theta\,\av{E^2},\\
+ \imag c_\gm&=2\ch\sin\theta\,\av{\off_Q E+\cos\theta\,\pinc_Q E}.
+\end{aligned}
+\]
+The filter on p.~5 is entirely off diagonal across $Q$. Consequently $64^{-1}\sum_\gm\imag c_\gm=2\sin\theta\,S_\sg(s,t)$ exactly. The next two pages control the passage from this sum to the phase of a product.
+\pg{10}{How much phase survives?}{A LOSS ESTIMATE ON ALL INPUTS}
+The meter can lose coherence even where the rare signal vanishes. A bound using just the tagged orbits would miss these trials. For every sign pattern on the entire input we have
+\[
+          \av{(Q_t-Q)^2}\le B t^2,\qquad B=1.2\,10^{-5}.
+\]
+
+\subh{First count transitions on one orbit}
+Use the spectral bounds $m,M,\ell$ of p.~7 for this orbit. The density in source units is bounded by $M$ even after the local signs. For two projections related by the clock,
+\[
+ \Tr (Q_t-Q)^2=2\|(1-Q)UQ\|_{\rm HS}^2
+           \le \tfrac12(\Tr Q)\ell^2 t^2 .
+\]
+For the inequality subtract from $U$ the scalar phase at the midpoint of the logarithmic spectrum. The resulting operator norm is at most $\ell t/2$.
+
+\subh{Then integrate per occurrence of the local test}
+Rebase at each $Q$ position. There $M\le1/x_1\le K=256/231$ and $m\ge\sqrt{x_3}$. The third arm is independent of $Q$ under the original measure. Thus a sufficient coefficient is
+\[
+  \frac{\mu(Q)K}{2Z}\sum_{j\ge1}\frac{1}{L_j}
+       \int_j^{j+1}\log^2(K\sqrt u)\,\frac{\dd u}{u},
+ \qquad
+ \mu(Q)=\frac{\log(234/231)}{18Z}\prod_{p\le23}(1-p^{-1}).
+\]
+Use the primitive $\log^3(K^2u)/12$ through $j=55$. For $u\ge56$ use $\log^2(K\sqrt u)\le u$ and the standard lcm bound $L_j\ge2^{j-1}$. The remaining sum costs at most $4/2^{56}$. The result is below $0.000011561$.
+
+\boxx{\tagline{Why the delay helps}With $x=t\sin\theta$ the real part of every factor is at least $1-2Bx^2$. From $|c_\gm|\le1$ it follows that $|\imag c_\gm|\le2\sqrt B\,x$. The signed average imaginary part has size at least $2ax$.}
+\pg{11}{Adding phases without reading records}{FROM A CHARACTER AVERAGE TO ONE LARGE SIGNAL}
+Use $0<x=t\sin\theta\le\xp=2^{-35}$ and repeat full cycles of 64 trials. For $N$ triples independence conditional on the sign and strength gives
+\[
+ z_N=\prod_{k=1}^N c_{\gm_k},\qquad
+ |z_N|\ge (1-2Bx^2)^N\ge 1-2NBx^2 .
+\]
+The product retains the phase even though each individual triple is thrown away. A measurement that dephases the meter in the $e_\pm$ basis between trials would set $z$ to zero and leave it zero.
+
+\subh{The small nonlinear correction}
+Write $r=\real c_\gm$, $y=\imag c_\gm$ and $u=\sqrt B\,x$. With $r\ge1-2u^2>0.99$,
+\[
+ |\arg c_\gm-y|
+ \le |y|(1/r-1)+\tfrac13 |y/r|^3 < 8u^3 .
+\]
+This follows by integrating the derivative of $\arctan$. Add the individual principal arguments as real numbers to form $\Phi$. Using p.~9 over complete cycles gives
+\[
+ \big|\Phi-2N\sin\theta\,S_\sg(s,t)\big|
+               \le 8NB^{3/2}x^3 .
+\]
+In particular a bias present in an individual mask has been accounted for, even when it is much larger than the desired mean.
+
+\boxx{\tagline{A sufficient exposure}Take $N$ a multiple of 64 with
+\[
+       1.3695\,10^{13}\le Nx\le1.37001\,10^{13}.
+\]
+The phase correction is below $4\,10^{-15}$ radians. Applying p.~8 gives
+$1.49549<\sg\Phi<1.64950$ and $|z_N|>0.99043$. Both signs lie within $0.079$ radians of their respective quarter turns.}
+
+The measured mean is $\imag z_N$. For the exact controller $\sg\langle X_{\rm m}\rangle>0.98736$ using $1-v^2/2$ for the cosine at distance $v$ from the target and the unrounded bounds in \texttt{budget.py}.
+\pg{12}{A finite schedule for every delay}{RATIONAL ROTATIONS AND A SINGLE BIT OF OUTPUT}
+Take $\theta=\pi/2$ for $t\le\xp$. Otherwise set $m=\lceil 2t/\xp\rceil$. Use $m=1$ for the short delays. Set
+\[
+ \cos\theta=\frac{m^2-1}{m^2+1},\qquad
+ \sin\theta=\frac{2m}{m^2+1},\qquad
+ N=64\left\lceil\frac{1.37\,10^{13}}{64t\sin\theta}\right\rceil .
+\]
+For $t>\xp$ this gives $\xp/2<x\le\xp$ and $N<9.42\,10^{23}$. The angle parameter is at most $2^{35}$. At $t=1/2$ the schedule uses $470\,728\,415\,641\,600\,000\,000\,448$ triples. For $t\le\xp$, $x=t$ and the kicks are signed permutations.
+
+\noindent\includegraphics[width=\linewidth]{contrast.pdf}
+
+The curve shows the smaller of the two endpoint sines times the visibility bound at $x=\xp$. The angular correction is below plotting resolution. Read $X_{\rm m}$ once, reporting its sign. A local $H_2\otimes H_2$ with a spare bit implements the reading with dyadic entries, where $H_2$ is the normalized Hadamard matrix.
+
+\boxx{\tagline{Detectable information}Even allowing $0.000044$ additional probability error for the dyadic version on p.~14, the larger error is below $0.0065$. The information is at least $1-h_2(0.0065)>0.9434$ bits. The proof tolerates any exposure in the band on p.~11. It assumes coherent storage and ideal forward evolution at the specified delay.}
 \end{document}
