@@ -131,7 +131,7 @@ On an isolated $z$ pair absorb the address phase into the upper basis. Write $T_
 The unused probability $1-(1+z)p_z$ remains in every record. Idle records have $s=0$. Reversing $s$ changes only the sign of $a_z$ in these data.
 
 \subh{An explicit isolation test}
-For reduced $z=A/B$ take $3/5<x_1,x_2<1/z$, $4/5<x_3<1$, $\gcd(y_1,y_2)=B$ and $\max\{k:k^2\mid y_3\}=A$. Also require $y_3/A^2$ even for $7/5$ and the optional $4/3$. Candidate ratios $i/j$ have $i\mid A,j\mid B$ and $\sqrt{4/5}<i/j<5/3$. Direct enumeration leaves $1,z$. The evenness ensures the upper third coordinate meets its shell requirement. The mass is
+For reduced $z=A/B$ take $3/5<x_1,x_2<1/z$, $4/5<x_3<1$, $\gcd(y_1,y_2)=B$ and $\max\{k:k^2\mid y_3\}=A$. Also require $y_3/A^2$ even for $7/5$, $4/3$ and $10/7$. Candidate ratios $i/j$ have $i\mid A,j\mid B$ and $\sqrt{4/5}<i/j<5/3$. Direct enumeration leaves $1,z$. The evenness ensures the upper third coordinate meets its shell requirement. The mass is
 \[
  p_z=\frac{\log(5/(3z))(1/z-3/5)\log(5/4)}
                {VZ^2(AB)^2\zeta(2)^2}
@@ -238,7 +238,7 @@ For $a>0$ the maximum occurs at $\cos\theta=1-b_0^2$. At $\sin\theta=0$ a lower 
 \noindent\includegraphics[width=\linewidth]{stationary.pdf}
 
 \subh{An obstruction beyond this recurrence}
-Take one fixed finite memory, fresh identical faithful finite records and a fixed unitary collision. Suppose the whole memory converges to a pure state $P$ from a different initial state. By continuity, $P$ must be fixed. Since the input record has full support, the unitary must send $P\otimes\mathcal H_{\rm record}$ into itself. Equality of dimensions makes this subspace reducing. Consequently the expectation of $P$ is conserved at every step, contradicting convergence to one.
+Take one fixed finite memory, fresh identical faithful finite records and a fixed unitary collision. Suppose the whole memory converges to a pure state $P$ from a different initial state. By continuity, $P$ must be fixed. Since the input record has full support, the unitary must send $\operatorname{ran}(P)\otimes\mathcal H_{\rm record}$ into itself. Equality of dimensions makes this subspace reducing. Consequently the expectation of $P$ is conserved at every step, contradicting convergence to one.
 
 This argument concerns convergence of the entire finite memory with a faithful supply. It does not forbid a pure subsystem of a larger mixed output, a transient maximum or varying the contact as the intended duration increases. Page 6 uses the last option.
 \pg{09}{Two paths with different responses to reversal}{COHERENT ADDITION AND SUBTRACTION OF LOGARITHMIC GAPS}
@@ -464,4 +464,135 @@ $L$ & $0.01618362$ & $\tau_3(h^2)$ & $1.317891$\\
 $R$ & $1.719309\,10^{-8}$ & $E_r$ & $2.883910\,10^{-8}$\\
 \bottomrule\end{tabular}\end{center}
 {\small\color{grey}The entire $3/2$ source mass lies between $0.006263826410573$ and $0.006263826410574$. The script \texttt{energy.py} keeps rational bounds through the final rounding. The cell mass used for an isolated $3/2$ sensor is much smaller.}
+\pg{19}{A resource comparison at one percent error}{THE BENCHMARK USES THE SAME PULSE STRENGTH THROUGHOUT}
+For each stage $j$ of angle $\beta_j$ put $k_j=\beta_j^2(z_j p_{z_j}/a_{z_j}^2+1)$. By p.~6 a sufficient condition is $\sum k_j/n_j\le\delta$. For a positive price $d_j$ per input the continuous minimum of this sufficient budget occurs at
+\[
+       n_j=\frac{\sum_i\sqrt{k_i d_i}}{\delta}
+                   \sqrt{\frac{k_j}{d_j}} .
+\]
+This follows from Cauchy--Schwarz. Use $d_j=1$ for minimum total count in this bound, or $D_{z_j}$ to price the isolated pulses. The code uses rational enclosures and verifies the inequality after integer rounding.
+
+\noindent\includegraphics[width=\linewidth]{bounds.pdf}
+
+{\small\color{grey}Logarithmic axis in records, $s=140$. The lower bounds permit any conserving receiver restricted to the indicated marked inputs. The sufficient counts are for explicit local constructions. The two intermediate rows include helper reset on missing inputs.}
+
+\subh{Why a longer path can be cheaper}
+For the last row use $q=(7/6)(6/5)/(4/3)$. The four weights are $1,q,7/6,7/5$. Split from 1 to $7/6$ by $\pi/4$, transfer to $7/5$ by $\pi/2$, then lower to $q$ by $-\pi/2$ on the $4/3$ transition. The relatively strong $4/3$ cell uses the extra evenness of p.~3. Its first zero is near $955.15$, so this result does not cover the entire calibration interval.
+
+On a missing input this path guarantees a lower flag up to the stated error. It can leave a helper excited. Adding the inverse stages as on p.~9 clears that record at additional cost.
+\pg{20}{What the streams actually cost}{COUNT, ENERGY AND TIME ARE DIFFERENT COMPARISONS}
+At $s=140$, the table gives sufficient whole-stream counts and the resulting energy ranges in nats. All branches, including unused records, are pulsed in an active trial. The middle energy column is an upper bound if only the marked cells are pulsed. The last column uses $N W(140)$, rounded outwards, for the original full pulse on every triple.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Route & Records $N$ & Marked only & Full pulses\\\midrule
+Direct $q$ & $1.177\,10^{17}$ & $63.21$ & $[6.41,10.10]\,10^{13}$\\
+$7/6,10/9$ reset & $3.372\,10^{13}$ & $4{,}870$ & $[1.83,2.90]\,10^{10}$\\
+$6/5,8/7$ reset & $4.086\,10^{12}$ & $2{,}758$ & $[2.22,3.51]\,10^9$\\
+Three marks & $6.575\,10^{11}$ & $4{,}033$ & $[3.58,5.65]\,10^8$\\
+Three marks reset & $4.669\,10^{12}$ & $9{,}052$ & $[2.54,4.01]\,10^9$\\
+Polarity test & $3.621\,10^{13}$ & $7{,}799$ & $[1.97,3.11]\,10^{10}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\color{grey}Counts are rounded for display. The exact counts and individual contact angles are in the accompanying files. The last row is a discrimination experiment. The other rows prepare the reference.}
+
+\subh{One example from input to output}
+The three-mark route uses $657{,}504{,}119{,}054$ input records. The programmed transport finishes after approximately $5.164\,10^{11}/\kappa$ units of modular time. The computed local contrast is $0.991376$ and the active register error is $0.005345$. When $4/3$ is missing, the flag error drops below $0.00034$ while the helpers carry about half a unit of occupation. Clearing them on a missing input takes $4{,}668{,}762{,}469{,}636$ records in the second design.
+
+For the direct mark, p.~14 requires at least $12.12$ nats of marked preparation and the sufficient design costs at most $63.21$. It is economical on that restricted energy measure. Pulsing entire triples reverses the ranking because the full debit is independent of which mark is read.
+
+\boxx[alert]{\warn{Limit}These are conditional resource accounts. Launch and memory selection are separate on p.~12. A small angle still requires a calibrated physical coupling. No conversion to joules or ordinary seconds has been assumed.}
+\pg{21}{What survives the calibration uncertainty?}{THE PULSE STRENGTH IS NOT THE FREE CLOCK PARAMETER}
+The \loadref{20} proves existence of a strength $6<s_*<3290$ satisfying the original doubling comparison. The sign and the nonvanishing of the four marks on p.~3 hold throughout. The count guarantees below work for every strength in the interval \emph{when the angles use its actual active means}. One common set of contact angles has not been shown to work at all strengths.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Task & Count at $140$ & Interval budget\\\midrule
+Direct reference & $1.177\,10^{17}$ & $6.407\,10^{19}$\\
+Even path, reset & $4.086\,10^{12}$ & $2.220\,10^{15}$\\
+Odd path, reset & $1.210\,10^{14}$ & $6.581\,10^{16}$\\
+Polarity readout & $3.622\,10^{13}$ & $1.969\,10^{16}$\\
+\bottomrule\end{tabular}
+\end{center}
+{\small\color{grey}Sufficient counts rounded upwards at $\delta=0.01$. The even and odd paths here use the same four-level register as on p.~9. They are distinct from the optional three-mark benchmark on p.~19.}
+
+\subh{A useful weak-pulse limit}
+For fixed isolated $z$, $a_z\sim p_z(z-1)\lambda_z s$ as $s\to0$. The Fisher information and marked debit both vanish quadratically, with
+\[
+ \frac{D_z}{F_z}=
+   \frac{z\log z}{(1+z)(z-1)\cos^2(s\lambda_z)}
+     \ \longrightarrow\ \frac{z\log z}{z^2-1}.
+\]
+Weakening the pulse requires more records. The lower and upper constructions give order $1/(s^2\delta)$ copies at small $s,\delta$ for fixed marks. The full information bound on p.~15 has the same order, and pp.~16--17 bound the full pulse cost above and below by positive multiples of $s^2$ near zero.
+
+\boxx{\tagline{Time does not make the preparation free}The order of the total pulse energy is $1/\delta$ in this weak-pulse regime. This statement uses identical independent pulses and no additional moving resource. It concerns an output state of specified purity. It does not set a universal energy per unit of laboratory time.}
+\pg{22}{A sharp time scale on a line}{LONGER PREPARATION CAN PAY FOR MORE RECORDS}
+Assume a fixed spatial range, at most $b$ independently prepared signal records per station and at most $k\ge2$ stations per interaction. Group neighboring sites so each term lies within a station or between adjacent stations. Let $J$ bound the sum of interaction norms incident at any station, uniformly in the array size. On-site free motion is harmless. Other resources are stationary, independent of the signals and initially carry no information about their phase.
+
+\boxx{\tagline{Time bound}For fixed nonzero pulse strength in the calibration interval and fixed $J,b,k$, preparing one phase reference to trace distance $\delta$ requires time at least of order $1/\delta$ as $\delta\to0$. The line on p.~11 achieves this order for a family of initializations and couplings, even using binary marker labels.}
+
+\subh{Proof}
+Replace every signal more than $R$ stations from the output by its idle state. For any final effect on the output, the resulting change in probability is at most
+\[
+       \frac2k\sum_{m>R}\frac{(2kJt)^m}{m!}.
+\]
+For the proof see the \lh{5}. In brief, swap those sites with independent idle copies. A commutator with this swap requires a chain of at least $R+1$ overlapping interactions. The sum of its weights at length $m$ is at most $J(kJ)^{m-1}$, and ordered integration supplies $t^m/m!$. The same estimate holds for every output effect, hence in trace distance.
+
+Choose $R=\lceil4\exp(1) k Jt+\log_2(2/\delta)\rceil$. Using $m!\ge(m/\exp(1))^m$ the tail is at most $\delta$. The replaced experiment has output error at most $2\delta$ and at most $b(2R+1)$ moving inputs. Since replacement by stationary records respects covariance, p.~15 gives
+\[
+         b(2R+1)\,1.499371\,s^2\ge K_{2\delta}
+                      \qquad(0<\delta<1/4).
+\]
+The logarithmic term is negligible compared with $1/\delta$. For the converse use pp.~6 and 11. The time bound is specific to linear growth of accessible volume and excludes fresh phase supplies inserted during the run.
+\pg{23}{What was checked}{PROOFS, ARITHMETIC ENCLOSURES AND NUMERICAL TESTS}
+\subh{Directed bounds}
+\texttt{energy.py} evaluates the three-arm integrals and tails of pp.~16--18. The earlier \bhi{local-flip}{flag study} and \bhi{resonant-trigger}{trigger study} supply the direct cell, shell integration and the original four ratios. The new cells use the divisor and squarefree tests on p.~3.
+
+\texttt{budget.py} uses interval endpoint bounds for the sine on its first positive lobe, allowing for an interior maximum. It uses directed rational approximations to square roots and checks the resulting integer budgets. The interval rows take the worst permitted amplitudes. They do not assume $s_*=140$.
+
+\subh{Propagating many copies without simulating a huge space}
+\texttt{stream.py} forms the exact one-step reduced channel of a fresh record before numerical evaluation. With its unused complement included, the memory is the only state passed to the next collision. Matrix powering therefore computes the reduced output in logarithmically many matrix multiplications per constant block. The reported trajectories use 72 decimal digits of working precision and midpoints of the input enclosures.
+
+\texttt{routes.py} and \texttt{universal.py} compare the two sets of paths, both pulse signs, and the two closed comparisons. In the optional three-mark path we separately check missing streams and report residual helper populations. These output samples are numerical checks. The a priori trace distance guarantees come from p.~6.
+
+\subh{Independent finite checks}
+\texttt{checks.py} verifies 64 complex reduced channels against joint matrix evolution including spectator levels. It checks the Fisher formula, additivity and contraction, the invariant current and 242 phase comparisons. Three marker Hamiltonians of dimensions 16, 96 and 512 verify perfect transfer of the internal states, including backward paths. Another 72 finite orbit tests check the energy identity, its upper bound and the two-level leakage estimate.
+
+\boxx[alert]{\warn{What the simulations establish}No experiment with trillions of physical sites was run. The memory recurrence and transfer identity make the reduced calculation tractable. The construction has no derived robustness to disorder, unknown launch time relative to a separate apparatus or imprecise couplings.}
+\pg{24}{Does resonance generate its own receiver?}{WHY THE SIX THIRD-ORDER CONTRIBUTIONS CANCEL}
+The stationary correlation suggests a specific alternative to supplying a joint contact. Perhaps the original independent flips, left on during the modular evolution, could build up a resonant transition between $\ket{100}$ and $\ket{011}$ in the order $(y,c,v)$. The endpoints do have equal energy.
+
+\subh{Degenerate perturbation theory}
+Write $\omega_z=\log z$. The three energy changes are $a=-\omega_y$, $b=\omega_c$, $d=\omega_v$, all nonzero with $a+b+d=0$. The only third-order paths between the endpoints flip each site exactly once. They have the same numerator. The sum of the intermediate energy denominators is
+\[
+ \sum_{(i,j,k)\ {\rm permutations\ of}\ (a,b,d)}
+   \frac1{i(i+j)}
+       =-2\left(\frac1{ab}+\frac1{ad}+\frac1{bd}\right)=0 .
+\]
+Neither of the two intermediate sites is resonant with the endpoints. There is no first-order matrix element inside this degenerate pair. Keeping just one time ordering would predict a spurious effective coupling.
+
+\subh{An exact all-time test}
+Consider the static sum of the three local generators $\omega_z Q_z+g_z X_z$ on their matched pairs. The three evolutions factorize. In each two-level matrix the off-diagonal transition magnitude is bounded by $2|g_z|/\sqrt{\omega_z^2+4g_z^2}$. Hence for every duration
+\[
+    |\bra{011}U(t)\ket{100}|
+         \le\prod_{z\in\{y,c,v\}}
+             \frac{2|g_z|}{\sqrt{\omega_z^2+4g_z^2}} .
+\]
+For the illustrative $g_z=\lambda_z$, the right side is about $1.28\,10^{-8}$. The script \texttt{checks.py} compares the full eight-dimensional evolution with the product and tests the bound at three gains.
+
+\boxx{\tagline{Physical distinction}The product of three marked operators has a nonzero stationary component. The sum of three independent generators cannot signal between the records at any strength. A selected resonant product term in a new Hamiltonian would change this premise.}
+\pg{25}{What follows without another axiom?}{THE LIMIT OF THE PRESENT DERIVATION}
+\subh{The arithmetic input already contains a direction}
+The free modular flow fixes the winding of a given ordered transition. Three positive pulse amplitudes with $7/5=(6/5)(7/6)$ give a time-independent, purely imaginary signed expectation. It changes sign under pulse reversal. This is measurable in principle even with no shared origin of modular time. The result depends on retaining the ordered arithmetic arrows. Bare position probabilities alone omit their phases.
+
+\subh{A local reference can be accumulated}
+A qubit can receive a coherent phase through an extended sequence of weak conserving exchanges. The apparatus can operate with bounded local terms, a fixed number of internal levels per station and no external switching schedule. For independent sources and bounded spatial density in one dimension the time and copy orders are sharp. The price includes the original pulses. An independently initialized transport system is also used.
+
+\subh{What remains undetermined}
+The original independent pulses do not route fresh records through a common output. A fixed collision repeated to equilibrium does not explain the strong reference. The useful constructions choose a path, a start, a direction of exchange, a rate and a readout. A sign reversal of one contact preserves all the energetic and locality tests while changing the polarity read by the apparatus. The existence of the signed correlation alone cannot select which branch of a later interaction is admitted.
+
+\boxx{\tagline{Next test}Can the arithmetic inclusions themselves identify a shared degree of freedom that couples to all three marks and fixes the sign of the induced loop current? Test the initial population current on p.~4, then reverse the pulse and check whether the current reverses at unchanged cost.}
+
+A successful phase preparation would still leave the finite switching time and gap-interval restrictions of the \lh{14} in force for the later operation. The present results concern arithmetic modular time and the original calibrated flag. A universal causal metric or an orientation of physical spacetime has not been inferred.
+
+{\small\color{grey}Research baseline \texttt{5dac7e3}. The accompanying guide lists all programs, their dependencies and the data used for the numerical examples.}
 \end{document}

@@ -128,6 +128,34 @@ def clock(n):
     print('Clock dimension',len(H),'passed perfect transfer and conservation.')
 
 
+def resonance():
+    # The two endpoints have the same free energy, but there are six
+    # intermediate orderings of the three independent marked flips.
+    from itertools import permutations
+    from energy import coupling
+    marks=[y,c,v]
+    omega=np.array([log(z) for z in marks])
+    gaps=omega*np.array([-1,1,1])
+    denoms=[1/(p*(p+r)) for p,r,_ in permutations(gaps)]
+    assert abs(sum(denoms)) < 1e-12
+    I=np.eye(2)
+    flip=elementary(2,0,1)+elementary(2,1,0)
+    A=elementary(2,1,1)
+    for gain in [1,10,50]:
+        g=np.array([float(sum(coupling(z))/2)*gain for z in marks])
+        blocks=[om*A+strength*flip for om,strength in zip(omega,g)]
+        Hamiltonian=sum(np.kron(i,np.kron(j,k)) for i,j,k in
+                        [(blocks[0],I,I),(I,blocks[1],I),(I,I,blocks[2])])
+        cap=np.prod(2*g/np.hypot(omega,2*g))
+        for time in [.001,1,100,1e4]:
+            U=expm(1j*time*Hamiltonian)
+            i,j,k=[expm(1j*time*h) for h in blocks]
+            assert norm(U-np.kron(i,np.kron(j,k)))<1e-10
+            assert abs(U[3,4])<=cap+1e-12
+        print('Gain, uniform transition amplitude bound (midpoint)',gain,f'{cap:.10g}')
+    print('Six orderings cancel. All 12 independent resonant trials passed.')
+
+
 def energy():
     for _ in range(72):
         k=8
@@ -154,3 +182,4 @@ if __name__=='__main__':
     for n in [1,2,3]:
         clock(n)
     energy()
+    resonance()
