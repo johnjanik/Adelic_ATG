@@ -39,6 +39,13 @@ def reflection():
     # A full Fock-space inverse would not add across particles.
     close(sum(1/p for p in [1,2]),1.5)
     print("Mellin reversal, reciprocal involutions and boost weights passed")
+    # Twisting the second inclusion by u(k) preserves the Tomita real space.
+    # A nonconstant shift ratio prevents its generator from being a/p.
+    u = lambda k: np.exp(1j*np.sin(k))
+    close(np.max(abs(u(-k)-u(k).conj())),0)
+    ratio = lambda k: u(k)*u(k+pi/2).conj()
+    close(abs(ratio(0)-ratio(pi)),2*sin(1))
+    print("Odd phase preserves conjugation and has nonconstant reverse-shift ratio")
 
 
 def recover():
@@ -107,7 +114,16 @@ def spectral_test():
         q1 = q+k@a/2+p*(a@a)/4
         k1 = k+p*a
         close(4*p*q1-k1@k1,mass2)
+        # Length of the inverse image of a band under the scalar quadratic.
+        # Subtract its minimum and centre s at the turning point.
+        width = exp(r.uniform(-5,2))
+        centre = r.uniform(-3,8)*width
+        length = 2*(sqrt(max(0,centre+width))-sqrt(max(0,centre-width)))/p
+        upper = 2*sqrt(2*width)/p
+        if length>upper+1.e-10:
+            raise ArithmeticError("Rotation residence time")
     print("500 null rotations preserve the four-dimensional mass shell")
+    print("500 finite-band rotation residence times obey the analytic inequality")
 
 
 def registration():
@@ -124,6 +140,9 @@ def registration():
         R = 1+L/2
         close((L+1-(-1))/2, R)
         for theta in np.linspace(0,2*pi,401):
+            # n_y = cos(theta), find the more exposed ball in direction n.
+            h = 1+max(0,L*cos(theta))
+            close(h-L/2*cos(theta),1+L/2*abs(cos(theta)))
             for center in [0,L]:
                 if hypot(center-L/2+cos(theta),sin(theta)) > R+1.e-11:
                     raise ArithmeticError("Enclosure")
