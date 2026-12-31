@@ -296,6 +296,40 @@ p('There is also a finite-band estimate. For a unit vector supported on <i>p</i>
 p('A diffuse multiplication operator on the full mark space can pass this necessary test. Neither passing it nor taking finer and finer partitions establishes a spatial interpretation.')
 end([('Null rotation convention',note_link('ward',13)),('Channel extension',mod(9)),('Other propagation tests',note_link('fronts',17))])
 
+
+begin(9,'Four spacetime dimensions    /    Existence by comparison','A realization with transverse motion',
+      'The continuous mark space can support ordinary relativistic fields. We use them as comparison models to test what the original arithmetic data determine.')
+heading('Keep the marked Hilbert space')
+p('Partition <i>X</i> into two positive-measure cylinder sets <i>X</i><sub>1</sub> and <i>X</i><sub>2</sub>. Each is diffuse, even though every fixed resolution is finite. For each species choose a real unitary identification <i>Y</i><sub>j</sub> from its complex channel space onto functions of two transverse position coordinates <i>y</i>. Real means that it intertwines conjugation. Use the Fourier transform in <i>y</i> for transverse momentum <b>k</b>.')
+equation(r'L^2(X_j,\nu)\ \ \longrightarrow\ \ L^2(\mathbb{R}^2,d^2y),\quad'
+         r'A_j=m_j^2-\nabla_y^2,\qquad q_j=\frac{m_j^2+|\mathbf{k}|^2}{4p}.',16)
+p('Take positive masses and independent free neutral scalar fields. The two generators are <i>p</i> and <i>q</i><sub>j</sub>. Energy is their sum. The spatial translation along <i>x</i> has generator their difference in the convention of page 4. The squared energy minus squared spatial momentum is the mass squared. Changing variables on the positive mass shell gives d<i>p</i>/<i>p</i> times d²<b>k</b> up to an overall constant.')
+heading('The first wedge is exactly the given algebra')
+p('By the scalar Bisognano-Wichmann theorem the vacuum wedge group scales <i>p</i> as on page 2. Modular conjugation acts by conjugating and reversing <b>k</b>, hence simply by conjugation in <i>y</i>. Use the real scalar field convention for the Weyl subspaces. The two modular operators specify the same real standard subspace through the fixed space of the Tomita operator. Second quantization therefore gives the original wedge <i>M</i> and all its first null translates.')
+p('Pull everything back through the identifications. All original cylinder cuts, the arithmetic states and their clocks remain the given operators. The new evolution preserves flat cuts and may fail on other cuts. We have supplied an interpretation of the channels, with no inference that it realizes the ATG metric as physical distance.')
+note('Even the stronger cylinder requirement has a realization',
+     'Alternatively split each species into two diffuse parts. Identify these with the real cosine and sine components on a transverse momentum half-plane. For component functions <i>h,r</i> use (<i>h</i> ± <i>ir</i>)/√2 at opposite momenta. Choose measure-class charts with square-root density factors. Then conjugation has the required form, and <i>A</i> multiplies by the same scalar on both components. All cylinder cuts satisfy page 7. Here the marks label momentum data.')
+end([('Bisognano and Wichmann (1975)',bw),('Null planes',mtw),('Primitive cylinders',em(17)),('Flat cuts',mod(9))])
+
+
+begin(10,'First ambiguity    /    The energy assignment','The same marked pulse can cost 2 or 3',
+      'Hold the original null experiment fixed, including its unit pulse energy. Changing the extension changes the total energy in the same equal-width frame.')
+p('Use a proper subcylinder of <i>X</i><sub>2</sub> of positive measure. In the position chart of page 9 send its normalized indicator to the profile <i>g</i> below. This is possible by completing real orthonormal bases. Equivalently map the conditional measure of the cell to <i>g</i>² d²<i>y</i> on the unit disk, and its complement within the species to a positive probability density outside. Use the square root of each density with the corresponding normalization.')
+equation(r'f(u)=\sqrt{\frac{105}{2\pi}}\,\left(\frac{1}{4}-u^2\right)_+^2,\qquad'
+         r'g(y)=\sqrt{\frac{5}{\pi}}\,(1-|y|^2)_+^2.',17)
+p('Take the current Weyl pulse with vector ξ(<i>p,y</i>) = <i>ip</i> <i>F</i>(<i>p</i>) <i>g</i>(<i>y</i>), where <i>F</i> is the Fourier transform of <i>f</i> with kernel exp(<i>ipu</i>) and no prefactor. Use vacuum Weyl expectation exp(−||ξ||²/2), so the mean of a second-quantized energy is its one-particle quadratic form on ξ. Parseval and radial integration give')
+equation(r'E_+=\pi\!\int |f^\prime|^2du=1,\qquad \pi\!\int f^2du=\frac{1}{12},\qquad'
+         r'\Vert g\Vert^2=1,\qquad \Vert\nabla g\Vert^2=\frac{20}{3}.',15.5)
+p('For a scalar channel multiplier κ this puts <i>E</i><sub>−</sub> at κ/12. In the transverse position model one obtains instead')
+equation(r'E_-=\frac{\pi}{4}\int f^2du\,\langle g,A_2g\rangle=\frac{m_2^2+20/3}{48}.',16)
+table([('Extension on the occupied cell','First energy','Opposite energy','Total'),
+       ('Longitudinal, κ = 1','1','1/12','13/12'),('Longitudinal, κ = 4','1','1/3','4/3'),
+       ('Scalar field, mass squared 124/3','1','1','2'),
+       ('Scalar field, mass squared 268/3','1','2','3')],[222,93,112,U-427],row=22)
+p('Keep the other species at mass squared 124/3. This changes a mass ratio. The signal remains the same vector in the original interval algebra. In spacetime it can be obtained by smearing the field with −<i>f</i>′(<i>u</i>)<i>g</i>(<i>y</i>)δ(<i>v</i>), up to the field normalization. Smooth narrow approximations to δ have bounded Fourier factors tending to one. The finite moments above give energy-norm convergence by domination.')
+p('This comparison keeps the first data fixed. Once both translations and their common coordinate convention are fixed, their sum is fixed. The next comparison keeps even that sum unchanged.')
+end([('Original polynomial',prev(5)),('Weyl convention',mod(3)),('Interval localization',em(12)),('Scalar wedge theorem',bw)])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
