@@ -347,4 +347,121 @@ Trace distance $\delta<1/2$ from an equatorial pure state gives $C\ge1-2\delta$ 
 At $\delta=0.01$ this is $24.2525\ldots$.
 
 \boxx{\tagline{Why a single prepared input suffices}The processor conserves total energy and receives no additional moving reference. Covariance supplies the whole local orbit and its derivative from the one output. The test does not assume that the device works on arbitrary inputs.}
+\pg{14}{How many independent records are necessary?}{A LOWER BOUND THAT USES THE INDIVIDUAL RATIOS}
+Keep just the two marked levels and a null outcome per input. For a phase rotation of one marked pair, the determinant of the unnormalized block is $zp_z^2$ and its trace is $(1+z)p_z$. Direct substitution gives
+\[
+ F_z=\frac{(1+z)a_z^2}{zp_z},\qquad
+ D_z=p_z(z-1)\log z\,\sin^2(s\lambda_z).
+\]
+The latter is the relative entropy from the original diagonal pair including the null outcome (\lh{7}). It would be the modular energy debit if one pulsed only this cell. For a full pulse it is a lower bound by restriction.
+
+\subh{Combining ratios}
+Suppose $\log z_j$ are rationally independent and $q=\prod_j z_j^{k_j}$ with nonzero integers $k_j$. This holds for the individual paths on p.~9 and the three-mark benchmark on p.~19, by comparing prime valuations. For $n_j$ records of each type, the output follows all independent phases $\phi_j$ with resulting phase $\sum k_j\phi_j$. Indeed the common time orbit is dense in the phase torus. Extend the covariance equality by continuity. This step would fail for a family with an extra multiplicative relation.
+
+Vary along any direction $v$ with $\sum k_j v_j=1$. The input information is $\sum n_j F_j v_j^2$ and the output needs $K_\delta$. Minimization over $v$ gives
+\[
+               \sum_j \frac{k_j^2}{n_j F_j}\le \frac1{K_\delta}.
+\]
+Cauchy--Schwarz now gives, for any nonnegative prices $d_j$,
+\[
+  \boxed{\displaystyle
+       \sum_j n_jd_j\ \ge\
+            K_\delta\left(\sum_j |k_j|\sqrt{d_j/F_j}\right)^2 .}
+\]
+Use $d_j=1$ for copy counts or $d_j=D_j$ for the marked debit. These bounds allow arbitrary collective processing and unlimited time. For the direct mark $q$, a one percent target at $s=140$ requires at least $2.2568\,10^{16}$ inputs, even before considering locality.
+\pg{15}{The bound survives access to the full pulse}{THE CONSTANT CHANGES WHEN MORE ARROWS ARE AVAILABLE}
+With complete triples the marked counts on p.~14 need not hold. Let $U=e^{\ii sG}$, $h_s=UhU^*$ and $\phi=\Om t$. Then
+\[
+ \dot h_s=\frac{\ii}{\Om}[H,h_s],\qquad
+ [H,h_s]=[H,U]hU^*+Uh[H,U^*].
+\]
+Set $C_0=(V/Z)^2$, so $h,h_s\ge C_0 I$. Set
+$L=2\sum_{z>1}\lambda_z\log z$, which bounds $\|[H,G]\|$. The integral formula for the commutator gives $\|[H,U]\|\le |s|L$. Therefore
+\[
+ \mI(h_s)\le
+       \frac{4s^2L^2\tau_3(h^2)}{C_0\Om^2}
+       \le 1.499371\,s^2 .
+\]
+The numerical enclosures are given on p.~18. Both $h$ and $H$ are in trace $L^2$ by the shell bounds. The bounded commutator follows from the norm summability of the differentiated marks. This also gives the derivative of $h_s$ in trace $L^2$. Completing the square in the trace representation, with bounded truncations of the optimizing test, gives the same variational bound as on p.~13.
+
+\subh{A rate statement with its quantifiers}
+For a fixed $s$ in the calibration interval and one common pulse per fresh triple, a deterministic covariant device needs
+\[
+          N\ \ge\ K_\delta/(1.499371\,s^2).
+\]
+This coarse bound can be numerically vacuous at moderate error. It proves that even use of all arrows cannot keep the number of copies bounded as $\delta\to0$. For any fixed such $s$, the construction on p.~6 uses $O(1/\delta)$ full copies by inspecting only one of their cells. Thus the order in precision is sharp for the stated model.
+
+\boxx[alert]{\warn{Resources outside this theorem}An independent moving clock carrying unknown input phase, correlated supplies, conditioning on rare accepted outputs or a contact breaking covariance would require a different comparison. A stationary controller is allowed.}
+\pg{16}{The energy of a full pulse}{A NONPERTURBATIVE UPPER BOUND}
+Let $W(s)=D(h_s\Vert h)=\tau_3((h-h_s)H)$. On the original orbit of an address the matrix of $G$ is real symmetric after removing its diagonal dressing. Thus the transition probabilities of $U$ are symmetric. The orbits are finite almost everywhere. Indeed $A=\max\{n:n^2\mid y_3\}$ and $B=\gcd(y_1,y_2)$ are finite almost surely and change to $A/z,Bz$. Their product is fixed and a divisor $B'$ specifies the endpoint (\mv{5}). The pulse and its inverse have the same energy cost.
+
+\subh{A commutator identity}
+By symmetry, or by expanding both products and averaging the forward and reverse costs,
+\[
+ W(s)=\tfrac12\tau_3([U,H]^*[U,h])
+       \le \tfrac{s^2}2\|[G,H]\|_2\,\|[G,h]\|_2 .
+\]
+Here $\|\cdot\|_2$ uses $\tau_3$. Integrate the commutator of the exponential with each density or logarithm. Unitary invariance gives the norm bounds without a small-angle approximation.
+
+Write $P_z=V_z^*V_z$ and $M_z=\tau_3(P_z h^2)$. Distinct rational moves are orthogonal in trace, including their two orientations. Using $hV_z=zV_zh$ and $\tau_3(P_z)=\lambda_z$ gives
+\[
+ \begin{aligned}
+ A_0&=\tfrac12\|[G,H]\|_2^2=\sum_{z>1}\lambda_z^3\log^2 z,\\
+ B_0&=\tfrac12\|[G,h]\|_2^2=\sum_{z>1}\lambda_z^2(z-1)^2 M_z .
+ \end{aligned}
+\]
+Consequently $W(s)\le s^2\sqrt{A_0B_0}$. Also $W(s)\le\mathbb E_h[-\log(x_1x_3)]$ since the latter observable is positive.
+
+\boxx{\tagline{Finite-strength result}The estimates on p.~18 give
+\[ W(s)\le\min(4.377461\,10^{-8}s^2,1.074537).\] This counts all positions of the original triple, regardless of the receiver's choice of readout.}
+\pg{17}{A lower bound from the dominant exchange}{ALLOWING EXCURSIONS THROUGH EVERY OTHER RATIO}
+Put $r=3/2$ and $p_z^{\rm all}=\tau_3(P_z h)$ for the entire source event of a move. On a finite orbit the contribution of an unordered pair of sites $i,j$ with density ratio $z=h_j/h_i>1$ is
+\[
+             h_i (z-1)\log z\,|U_{ji}|^2
+\]
+with the common trace weight. All other pairs have nonnegative contributions. This follows by combining the two directions in the trace difference, using the symmetry on p.~16. We can retain just the $r$ pairs, even when they overlap.
+
+\subh{Controlling leakage}
+For one such edge let $P$ project onto its two endpoints, and set $b^2=\|(I-P)GP\|_{\rm HS}^2$ with ordinary matrix Hilbert--Schmidt norm. Duhamel comparison with the block diagonal generator gives
+\[
+ \|(I-P)U(t)P\|\le |t|b,\quad
+ \|PU(s)P-e^{\ii sPGP}P\|\le s^2 b^2/2 .
+\]
+The second inequality integrates the returning leakage once more. For $d=|\sin(s\lambda_r)|$ this implies $|U_{ji}|^2\ge d^2-ds^2 b^2$, also valid when the right side is negative.
+
+Set $R=\sum_{z\ne r,\ z>1}\lambda_z^2(1+z)p_z^{\rm all}$. Integrating $b^2$ over the $r$ sources with weight $h_i$ costs at most
+\[
+             E_r=(1+1/r)R+(1+r)\lambda_r^2p_{r^2}^{\rm all}.
+\]
+At the second endpoint change variables and divide its density weight by $r$. An extra $r$ predecessor of $i$ or successor of $j$ implies an $r^2$ move from the predecessor or from $i$, giving the last two weights.
+
+\boxx{\tagline{Lower estimate}
+$W(s)\ge(r-1)\log r\,[p_r^{\rm all}d^2-ds^2 E_r]$.
+At $s=140$ it gives $W(s)>0.00054550$. When the expression is small or negative use $W(s)\ge D_z$ for any of the isolated cells on p.~14.}
+\pg{18}{How to certify the energy bounds}{RATIONAL ENCLOSURES AND EXPLICIT TAILS}
+For $z=a/b>1$ reduced, a source has $x\le1/z$ and $b\mid y$, so $b_z\le1/(Va)$ and $\lambda_z\le1/(V^3a^4)$. In the reciprocal coordinate $w=1/x$, with $j=\lfloor w\rfloor,k=\lfloor w/z\rfloor$, the single-arm admission index is
+\[
+        I=\operatorname{lcm}(L_j, b L_k/\gcd(a,L_k)).
+\]
+On intervals between integer and scaled integer boundaries integrate $\dd w/(I w^2)$, $\dd w/(I w)$ and $\dd w/I$ for raw trace, density and squared density. For the inverse move the second and third integrals scale by $1/z$ and $1/z^2$ respectively, by Haar invariance. Multiply the three arms at $z,z,1/z^2$ and normalize. Beyond shell 56 the raw squared-density tail is at most $4/2^{56}$ by $L_j\ge 2^{j-1}$.
+
+For numerator cutoff $n=48$, write $b_*=\log n$. Since $z^2M_z\le\tau_3(h^2)$, counting fewer than $a$ denominators and integrating decreasing majorants bounds the omitted sums by
+\[
+\begin{array}{ll}
+ A_0:\ \dfrac{b_*^2+b_*/5+1/50}{10 n^{10} V^9},&
+ B_0:\ \dfrac{\tau_3(h^2)}{6n^6 V^6},\\[6pt]
+ L:\ \dfrac{b_*+1/2}{n^2 V^3},&
+ R:\ \dfrac{2}{7n^7 V^7}.
+\end{array}
+\]
+For $R$ the middle arm is tracial at both endpoints, giving incidence at most $2/(Va)$. The absolute energy cap uses the sum of $\log^2(j+1)-\log^2 j$ divided by $Z L_j$ for the two logarithmic arms.
+
+\begin{center}\small
+\begin{tabular}{@{}lrlr@{}}\toprule
+Quantity & Upper bound & Quantity & Upper bound\\\midrule
+$A_0$ & $2.955817\,10^{-8}$ & $B_0$ & $6.482867\,10^{-8}$\\
+$L$ & $0.01618362$ & $\tau_3(h^2)$ & $1.317891$\\
+$R$ & $1.719309\,10^{-8}$ & $E_r$ & $2.883910\,10^{-8}$\\
+\bottomrule\end{tabular}\end{center}
+{\small\color{grey}The entire $3/2$ source mass lies between $0.006263826410573$ and $0.006263826410574$. The script \texttt{energy.py} keeps rational bounds through the final rounding. The cell mass used for an isolated $3/2$ sensor is much smaller.}
 \end{document}
