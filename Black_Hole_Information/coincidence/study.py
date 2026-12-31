@@ -405,6 +405,65 @@ table([('δ','Algebra dimension','Operator change','Amplitude')]+
       [73,164,137,U-374],row=19.5)
 end([('Adjoint and source',mark(6)),('Measured exchange',front(2)),('Precision issue',mutual(17))])
 
+
+begin(16,'Physical interpretation    /    A counterexample','Disjoint smears can overlap at every step',
+      'To test a claim about physical support, allow the scalar current realizations already used in the program. The same clock and the same local mixing can coexist with a different assignment of support.')
+p('Take physical log smears <i>g</i>(<i>z</i>) = sin²(π<i>z</i>) on [0,1], zero elsewhere, and <i>h</i>(<i>z</i>) = <i>g</i>(<i>z</i> − 2). Send them to the two marked representations using the same real unitary, with λ &gt; 1/2. With the positive Fourier convention its multiplier is shown on the right.')
+equation(r'(U_\lambda g)(z)=-g(z)+2\lambda\int_0^\infty e^{-\lambda t}g(z+t)\,dt,'
+         r'\qquad m_\lambda(k)=\frac{\lambda-ik}{\lambda+ik}.',16)
+p('This commutes with modular dilations and preserves upper endpoints for this pair. It extends both marked smears toward smaller positions. Put')
+equation(r'F(w)=\int_0^1 e^{wz}g(z)\,dz=\frac{2\pi^2(e^w-1)}{w(w^2+4\pi^2)},'
+         r'\qquad B=2\lambda e^{-2\lambda}F(-\lambda)>0.',15.6)
+p('For <i>z</i> ≤ 1 we have <i>U</i><sub>λ</sub><i>h</i> = <i>B</i> exp(λ<i>z</i>). Changing order in the integral for <i>U</i><sub>λ</sub><i>g</i> gives, for <i>k</i> = κ<sub>r</sub>,')
+equation(r'S_r=\int e^{-ikz}\overline{U_\lambda h(z)}\,U_\lambda g(z)\,dz'
+         r'=B\,\frac{ik}{2\lambda-ik}\,F(\lambda-ik).',16.8)
+p('The identity coefficient vanishes. Every other real frequency gives a nonzero result because |exp(λ − <i>ik</i>)| &gt; 1. The same conclusion holds for smooth compact tests if both smears are convolved with a narrow smooth positive mollifier chosen to preserve these nonzero values¹.')
+table([('Label','1','3/2','4/3','2','257/256'),
+       ('|S| at λ = 1',)+tuple(f"{float(a['absolute_overlap']):.6g}" for a in read_table('chart') if a['lambda']=='1.0')],
+      [86,39,97,94,87,U-403],row=22)
+p('¹ For smooth tests it suffices to retain the countable rational frequencies. Choose any fixed smooth nonnegative compact mollifier of integral one. Its transform under scaling is entire in the scale and equals one at zero. Exclude the countable union of discrete zero sets for the required complex arguments and keep supports separated.',size=11.4,lead=14.3)
+p('Transporting the abstract preparation and readout together preserves all joint statistics and independence. A pointwise rotation of two identical current channels commutes with this common phase. Leaving the physical inputs fixed while changing the assignment, as in the calculation, can change the measured arithmetic coefficient.')
+end([('Allowed phase',second(14)),('Transported experiment',mutual(10)),('Local mixer',mutual(11)),('Earlier pair',mutual(12))])
+
+
+begin(17,'Converse    /    How much independent locality would suffice?','Two local steps in both directions',
+      'On scalar current lines it would suffice to establish physical locality of just four transfer blocks on all inputs. No assumed spatial translation of either probe is needed for this implication.')
+p('Allow separate real unitaries <i>U</i><sub>A</sub>, <i>U</i><sub>B</sub> from physical to marked profiles, commuting with the common modular dilations. In frequency they are phases <i>m</i><sub>A</sub>, <i>m</i><sub>B</sub>. Identify log profiles with their Fourier transforms when changing representation.')
+note('Conditional premise',
+     'For each r = 3/2, 4/3 require zero matrix element between every pair of smooth compact physical smears with disjoint supports, both for <i>C</i><sub>r</sub> and its adjoint from A to B. These are two signed steps for each label. This is an independent locality requirement on the comparisons.',True)
+heading('Local blocks must have constant gain')
+p('For either signed shift <i>a</i>, write <i>C</i> for the corresponding block. The premise makes the physical operator below a multiplication operator. Indeed it preserves each measurable support by approximation of disjoint inputs by compact restrictions and then smooth functions in disjoint neighborhoods. It therefore commutes with all indicator projections.')
+equation(r'U_B^* C U_A = M_{c_a e^{-iaz}}\quad\mathrm{in\ log\ position}.',16.6)
+p('To get this particular multiplier, conjugate by log translations. The shift in frequency fixes the character under conjugation. Dividing by exp(−<i>iaz</i>) leaves a translation-invariant function, hence a constant. Taking absolute values in frequency now makes the gain constant. Removing that nonzero gain yields a phase η<sub>a</sub> such that')
+equation(r'm_A(k)=\eta_a m_B(k+a)\qquad\mathrm{a.e.}',16.5)
+heading('The two charts must agree up to scale and signs')
+p('Comparing opposite signs makes the ratio of <i>m</i><sub>B</sub> at points separated by 2<i>a</i> constant. These increments generate a dense subgroup. The resulting character is continuous there by continuity of translations in local square mean. It extends to the line and equals exp(<i>ict</i>) for some real <i>c</i>. Dividing <i>m</i><sub>B</sub> by exp(<i>ick</i>) leaves a constant by translation invariance. The equation gives the same slope for <i>m</i><sub>A</sub>. Reality leaves only signs.')
+p('A common log shift preserves disjointness, so all rational overlaps vanish. The premise ranges over every disjoint pair. Four zeros for one particular pair cannot give this conclusion.')
+end([('All-label criterion',mutual(8)),('Phase class',second(14)),('Comparison with a local mixer',mutual(11))])
+
+
+begin(18,'Conclusion    /    What the arithmetic interaction determines','Where a physical principle is still needed',
+      'The present arithmetic data give a candidate for coincidence. They do not require that physical matter use it. The difference can be expressed as a test of the exchange itself.')
+heading('A chain of equivalent arithmetic conditions')
+p('Use the scalar limits and comparison class of pages 3 and 7. Hold the common modular origin fixed. The following conditions are equivalent.')
+for i,(line1,line2) in enumerate([
+    ('One pair remains separated','No finite product, including reverses, connects that nonzero pair.'),
+    ('Both directions balance on every input','For each label the two total squared transfers always agree.'),
+    ('Both gains are positive constants','Each transfer is the polar shift up to a positive scalar.')]):
+    bar(M,y,U,51,pale if i!=1 else faint)
+    text(M+13,y+31,str(i+1),'SerB',20,teal)
+    text(M+43,y+19,line1,'SB',10.2)
+    text(M+43,y+37,line2,'Sans',9.4,grey)
+    y+=56
+y+=5
+p('When these hold, the comparisons single out a common measurable support algebra. A pair is separated by them precisely when its arithmetic overlaps vanish at every rational modular frequency. This statement uses no initial position operator.')
+heading('Two distinct gaps in the physical argument')
+p('<b>Which measurement?</b> The original transfer fails balance. Spectral sign restores it, with a controlled approximation on compact bands. Access to a spectral function of the compressed exchange and coherent repeated use are extra capabilities. The original matter pulse has not been shown to implement them autonomously.')
+p('<b>Which preparations?</b> Even perfect arithmetic balance still permits the common phase of page 16. Physical locality of the two signed comparisons on all inputs would close this gap in the scalar model. Independence of preparation and locality of a different interaction do not do so.')
+note('Next physical test',
+     'Can the matter dynamics distinguish an interaction that only compares records at the same event from one that actually propagates a signal, using measured causal response alone? Such a criterion must explain why signed transfers qualify and why the common change of chart fails. No spatial radius or physical Bekenstein bound follows yet.',True)
+end([('Previous question',mutual(18)),('Scalar support',mutual(8)),('Second cut',second(18)),('Common origin',origin(3))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
