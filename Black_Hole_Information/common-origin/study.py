@@ -304,17 +304,79 @@ end([('Clock displacement',pair(13)),('Active pairs',contact(18)),('Trace weight
 
 begin(9,'Residual freedom    /    Common placement is underdetermined','An active sector can still move sideways',
       'Translate every site of the negative third sign by the same transverse distance. This keeps every joint transition pointwise. Moving one end alone would fail the preceding test.')
-p('Let <i>Y</i> identify the arithmetic current with the scalar comparison. Let <i>D</i><sub><i>l</i></sub> translate precisely the selected sectors by distance <i>l</i> ≥ 0. Use the pullback of the scalar net through <i>D</i><sub><i>l</i></sub><i>Y</i>. It is again a covariant local net with its own transverse wedge clocks. The vacuum, every spacetime translation, the longitudinal wedge family and all joint site matrices are unchanged on the marked space. Original position measurements are kept fixed as arithmetic operators.')
+p('Compose the chart of page 7 with the partial translation by <i>l</i> ≥ 0 and pull back the scalar net. All spacetime translations, longitudinal wedges, joint site matrices and the vacuum remain fixed on the arithmetic space. The transverse wedge clocks change.')
 heading('The size of one fixed preparation')
-p('In the initial chart choose one participating site of each sign. Give each field the same time-zero momentum impulse <i>F</i>, by the exponential of its field smeared with <i>F</i>. Keep that vector fixed on the arithmetic space. The earlier unit-ball normalization gives')
+p('At one active site of each sign, exponentiate the field smeared with <i>F</i> to give a time-zero momentum impulse. Fix this vector in the initial chart. The unit-ball normalization gives')
 equation(r'F(\mathbf{x})=\sqrt{\frac{3465}{128\pi}}\,(1-|\mathbf{x}|^2)_+^2,\qquad'
          r'E_j=\frac{1}{2}\int F^2\,d^3x=2.',16.4)
 p('In the new chart the two balls are separated by <i>l</i>. An omitted open piece of either ball contains a conjugate momentum detector whose Weyl expectation acquires a nontrivial phase. The smallest radius is therefore attained in the limit by the midpoint enclosure. In natural units,')
 equation(r'E=4,\qquad R_\parallel=1,\qquad R_{\rm ball}=1+\ell/2.',17)
+p('Integrate the field displacement and <i>F</i> over the transverse plane. For positive time the resulting one-dimensional Klein-Gordon solution with initial velocity <i>f</i> is')
+equation(r'\frac{1}{2}\int_{x-t}^{x+t} J_0\!\left(m\sqrt{t^2-(x-r)^2}\right) f(r)\,dr.',15.3)
+p('This follows by differentiation and the Bessel equation. As <i>x</i> approaches 1 + <i>t</i> from below, the kernel tends uniformly to one on the overlap with the support of <i>f</i>. The integral is positive there. Reflection and odd time evolution give both fronts at ±(1 + |<i>t</i>|).',6)
 heading('Even a fixed local apparatus leaves unused directions')
 p('For a stricter test, keep the identity orbit of each source unshifted. It contains the cyclic vector ξ of ρ. The original interval contact uses only currents along ξ in each copy. A different coset of the joint shifts still contains active pairs. In the event on page 3 require in addition that 1/2 &lt; <i>x</i><sub>1</sub> &lt; 2/3 and 12 divides <i>y</i><sub>1</sub>. Halving record one lands in the third shell. Take that new triple as source. The original pair now lies in the coset of the arrow (2,1,1), disjoint from the identity orbit.')
-p('This refinement has positive measure for both signs. Shift just its negative-sign components, splitting the multiplicity spaces accordingly. The contact on ξ remains fixed while the same two-impulse test works there. These directions participate in the homogeneous matrix action. We make no claim that the single local contact can prepare every such direction.')
+p('Both signs still have positive measure. Shift just the negative components of this coset. This keeps the contact fixed and permits the two-impulse test on active matrices outside its current directions. Their preparation by that contact is unproved.')
 end([('Impulse proof',pair(12)),('Active current directions',contact(9)),('Local apparatus',detect(20)),('Pair event',contact(18))])
+
+
+begin(10,'Energy and length    /    One receiver for all components','Vary the cuts and keep the correlations',
+      'The radius ambiguity leaves a different possibility open. Bound the information in the whole experiment using cuts fitted separately to its components.')
+p('Suppose the Hilbert space and vacuum factor over finitely many groups of current directions. Each group has compatible positive null translations and a wedge family <i>M</i><sub>j</sub>(<i>u,v</i>) as in the paired study. A right wedge runs towards larger <i>u</i> and smaller <i>v</i>. Choose numbers <i>a</i><sub>j</sub> &lt; <i>b</i><sub>j</sub> and <i>c</i><sub>j</sub> &lt; <i>d</i><sub>j</sub>. Take the tensor products')
+equation(r'L=\bigotimes_j M_j(a_j,d_j),\qquad N=\bigotimes_j M_j(b_j,c_j)\subset L,\qquad'
+         r'{\cal A}=L\cap N^\prime.',15.5)
+p('Write <i>R</i><sub>+,j</sub> = (<i>b</i><sub>j</sub> − <i>a</i><sub>j</sub>)/2 and <i>R</i><sub>−,j</sub> = (<i>d</i><sub>j</sub> − <i>c</i><sub>j</sub>)/2. The full vacuum modular logarithms add across the tensor factors. With <i>K</i> = −log Δ, the paired identity on the common smooth core gives')
+equation(r'B=\frac{K_L-K_N}{4\pi}=\sum_j\left(R_{+,j}P_{+,j}+R_{-,j}P_{-,j}\right).',17.4)
+heading('A joint relative entropy estimate')
+p('Use a signal vector cyclic and separating at both wedges with finite indicated relative entropies and in the domains of the modular identities. Let <i>D</i><sub>F</sub> denote its relative entropy against vacuum on an algebra <i>F</i>. The full modular expectation on <i>L</i> is <i>D</i><sub>L</sub> − <i>D</i><sub>L′</sub>. Subtract the identity for <i>N</i> and apply monotonicity twice.')
+equation(r'2D_{\cal A}\leq D_L+D_{N^\prime}=4\pi\langle B\rangle+D_{L^\prime}+D_N.',16.2)
+p('For a finite ensemble let the bar denote the average over its preparations. Take any one measurement with effects in the joint algebra. Donald’s identity against vacuum and data processing for the measurement give')
+equation(r'I(X;Y)\ln 2\leq\chi_{\cal A}\leq 2\pi\,\overline{\langle B\rangle}'
+         r'+\frac{\overline{D_{L^\prime}+D_N}}{2}-D(\overline{\rho}_{\cal A}\Vert\omega_{\cal A}).',15.8)
+note('The signals may be entangled',
+     'Only the reference vacuum and the chosen wedge algebras were factored. Vacuum agreement on each joint exterior removes the positive correction. Separate agreement on its individual components would not suffice. A joint decoder can use correlations invisible in each marginal.')
+end([('Paired clock formula',pair(4)),('Information proof',pair(5)),('Relative modular identity',note_link('trace-test',11)),('Longo and Xu',longoxu)])
+
+
+begin(11,'An upper bound    /    What a physical interpretation must supply','Bounding the cost without measuring size',
+      'Fix the ensemble and the receiver once. The best upper bound may be much smaller than the cost of forcing every channel to use the same two endpoints.')
+p('Allow any specified collection of finite groupings and cut profiles for which the hypotheses on page 10 hold and the receiver belongs to the joint algebra. In natural units define a cost in modular units. Use infinity for an empty collection.')
+equation(r'{\cal C}=\inf_{\rm profiles}\left\{\overline{\langle B\rangle}'
+         r'+\frac{\overline{D_{L^\prime}+D_N}}{4\pi}\right\},\qquad'
+         r'I(X;Y)\ln 2\leq 2\pi{\cal C}.',16.9)
+p('The preparation and its probabilities must stay fixed during the infimum. The inequality follows by applying page 10 to each profile and discarding the nonnegative relative entropy of the average state. This cost is an information bound. It is not the tensor height of a circuit.')
+heading('A sufficient physical comparison')
+p('Suppose a physical ball of radius <i>R</i> in a common rest frame contains the experiment in its causal diamond. Assume the physical enclosing wedges are available among the profiles, with vacuum agreement on their joint exteriors. Allow a different positive scale for each null coordinate in each group, and allow independent offsets. In the translation convention of the paired study write')
+equation(r'u_j=\alpha_j u_{\rm phys}+u_j^0,\qquad v_j=\beta_j v_{\rm phys}+v_j^0,\qquad'
+         r'\alpha_j,\beta_j>0.',15.8)
+p('If the geometry intertwines translations, a physical unit displacement in <i>u</i> acts by the original displacement α<sub>j</sub>. The physical generator is therefore α<sub>j</sub><i>P</i><sub>+,j</sub>. Likewise for <i>v</i>. If their sum over all groups is the total physical energy in inverse length units, this profile has')
+equation(r'R_{+,j}=\alpha_j R,\qquad R_{-,j}=\beta_j R,\qquad'
+         r'{\cal C}\leq R\sum_j(\alpha_j\overline{E}_{+,j}+\beta_j\overline{E}_{-,j})'
+         r'=\frac{R\,\overline{E}_{\rm phys}}{\hbar c}.',15.5)
+p('No knowledge of the numerical scales is required to infer this upper bound from existence of the profile. A sequence of admissible profiles also suffices if its mean products approach this ceiling from either side and its joint exterior relative entropies tend to zero.')
+note('What cannot be omitted',
+     'The original interaction has supplied neither the correspondence of these wedges with physical localization nor the identification of total physical energy. A common physical longitudinal wedge family would already suffice, even with no transverse reconstruction.',True)
+end([('Physical comparison',pair(14)),('Compatible cuts',pair(7)),('Bekenstein',bek),('Vacuum subtraction',casini)])
+
+
+begin(12,'Exact example    /    A pair of different frames','A common cut can overcharge the signal',
+      'Give the two groups of page 9 the same physical origin, with a rest-frame impulse of energy two and radius one in each. Compare the arithmetic charts by opposite longitudinal boosts.')
+p('Write <i>s</i> ≥ 1 for the exponential of the rapidity. On group one use (<i>u,v</i>) = (<i>s u</i><sub>phys</sub>, <i>v</i><sub>phys</sub>/<i>s</i>). Interchange the factors on group two. Each change preserves the wedge at the origin and its vacuum modular group. All transitions take place within one group and remain pointwise.')
+equation(r'(R_+,R_-,E_+,E_-)_1=(s,1/s,1/s,s),\qquad (R_+,R_-,E_+,E_-)_2=(1/s,s,s,1/s).',15.8)
+p('In the physical frame an exterior right wedge with tip (<i>t,x</i>) must have <i>x</i> ≥ 1 + |<i>t</i>|. Otherwise a detector on the tip time slice sees the front on page 9. Its null thresholds thus satisfy <i>b</i> ≥ 1 and <i>c</i> ≤ −1. Reflection gives <i>a</i> ≤ −1 and <i>d</i> ≥ 1. Applying the two boosts gives the displayed minimum half-widths. Energies scale inversely.')
+heading('The cost of requiring a single rectangle')
+p('Both common half-widths must be at least <i>s</i>, even after optimizing the centre. The two original null energies summed over the groups are each <i>s</i> + 1/<i>s</i>. For the impulses, or an ensemble of their two overall signs, exact vacuum localization gives')
+equation(r'B_{\rm common}=2(s^2+1),\qquad B_{\rm adapted}=4=RE_{\rm phys}.',17)
+fr=read_table('frames')
+table([('Boost factor','Original energy','Common product','Adapted product','Excess factor')]+
+      [(r['boost_factor'],format(float(r['original_energy']),'.3f'),
+        format(float(r['shared_product']),'.2f'),r['adapted_product'],format(float(r['excess_factor']),'.3f'))
+       for r in fr if r['boost_factor'] in ('1','1.5','2','4','8')],
+      [87,100,109,110,U-406],row=21)
+p('The products are mean clock costs. At <i>s</i> = 4 they give ceilings of 308.200 and 36.259 bits. The example tests the cost comparison, independently of the much smaller information in a two-label code.')
+note('What the example decides',
+     'Even a common spacetime event and an unchanged modular dilation do not synchronize null units across disconnected groups. Allowing a separate profile removes the entire discrepancy in this example. Both accounts obey the same physical information inequality.')
+end([('Clock weights',pair(6)),('Impulse normalization',pair(12)),('Longitudinal comparison',note_link('fronts',17))])
 
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
