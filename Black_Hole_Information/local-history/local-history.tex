@@ -86,7 +86,7 @@ At the calibrated gap, a resonant exchange gives the correct phase $i$ and its c
 \subh{Can the receiver have a genuinely local input?}
 If one signal is missing, the flag must stay down. With independently prepared faithful records, an arbitrarily reliable response requires influence from unboundedly many records at fixed time. A bounded-degree network of bounded interactions cannot supply it, even at one interior time.
 
-{\small\color{grey}Pages 2--7 specify the experiment and count records. Pages 8--14 give the time and gap tests. Pages 15--20 construct and price two comparison models. Pages 21--22 give reproducibility checks and the remaining question. The baseline is \texttt{7735600}.}
+{\small\color{grey}Pages 2--7 specify the experiment and count records. Pages 8--14 give the time and gap tests. Pages 15--21 bound the phase cost and construct two comparison models. Pages 22--23 give reproducibility checks and the remaining question. The baseline is \texttt{7735600}.}
 \pg{02}{The prepared arithmetic records}{WHAT THE ORIGINAL PULSE SUPPLIES}
 In the \window, use $0<x\le1$, $y\in L_{\lfloor1/x\rfloor}\zh$ and $L_j=\operatorname{lcm}(1,\ldots,j)$. With Haar probability $\dd y$, the trace $\tau$ has measure $\dd x\,\dd y/V$ and the state $\psi$ has measure $\dd x\,\dd y/(Zx)$. The triple $\psi\otimes\tau\otimes\psi$ has density $h\propto1/(x_1x_3)$. For compressed multiplication $w_z$ by a positive rational $z$, put
 \[
@@ -366,4 +366,108 @@ Taking $y\to\infty$ shows $l=0$.
 
 \subh{3. Return to real time}
 On this subsequence $c'_n\to0$ and $|c_n|\to1$ at every real gap. Page 11 implies vanishing dwell. The uniform speed bound on p.~8 precludes a positive peak of vanishing width. Since every subsequence admits the same conclusion, it holds for the full sequence. A single tested gap does not give the analytic identity in step 1.
+\pg{15}{Why a resonant flip alone cannot give i}{A SHARP COST FOR TERMS THAT PRESERVE THE FLAG LEVEL}
+Let $H_0$ be the common free generator at the nominal gap with $[H_0,Q]=0$. Use the free dark output $d=e^{\ii T H_0}\xi$. Add an autonomous bright contact $V$ commuting with free motion. Decompose it into parts that preserve and change the physical flag,
+\[
+       B=PVP+QVQ,\qquad W=PVQ+QVP .
+\]
+In the free frame $c=\langle\xi,e^{\ii TV}\xi\rangle$.
+
+\boxx{\tagline{Resonant phase bound}For any lower input,
+\[
+               \arcsin|\imag c|\le T\|B\| .
+\]
+A pure flip has real interference at every time. A clean quarter-turn needs $\|B\|\ge \pi/(2T)=\Om/4$. This is a relative cost with the dark generator held fixed.}
+
+\subh{Proof on the prepared vector}
+Conjugation by $P-Q$ negates $W$ and fixes $\xi$. The return of $e^{\ii TW}$ is therefore its own complex conjugate. Treat the complex Hilbert space as a real one with inner product $\real\langle\cdot,\cdot\rangle$. The unit vector $e^{\ii TW}\xi$ is orthogonal to $\ii\xi$ in this real space. Join it to $e^{\ii TV}\xi$ along
+\[
+            u(s)=e^{\ii s V} e^{\ii (T-s)W}\xi,\qquad 0\le s\le T .
+\]
+The curve has speed at most $\|B\|$. The final vector has component $\imag c$ along $\ii\xi$, so its spherical distance from the starting equator is $\arcsin|\imag c|$. This proves the claim.
+
+\subh{Where the restriction enters}
+For a nonresonant contact the interaction picture varies. If $[H_0,W]$ is bounded, comparison with the same constant $W$ gives the weaker bound $T\|B\|+T^2\|[H_0,W]\|/2$ by integrating the generator difference. A detuned exchange can generate a complex phase. The next construction attains equality in the resonant bound at the level of the effective dynamics.
+\pg{16}{From arithmetic copies to a coherent drive}{REPLACING A COLLECTIVE DECISION BY A SUM OF TERMS}
+For each $j$ take independent groups of $n_\alpha,n_\beta$ copies. Let $\overline L_{z,j}$ be the mean of the $L_z$ operators in group $j$ at ratio $z$. Use the actual positive active means of p.~2 and keep the denominators fixed even on idle inputs. Define
+\[
+ Z_m=\prod_{j=1}^{m}
+        \frac{\overline L_{\alpha,j}}{a_\alpha}
+        \frac{\overline L_{\beta,j}^*}{a_\beta},\qquad m\ge1 .
+\]
+Different $m$ may reuse groups. Under free motion $[\kb,Z_m]=-m\Om Z_m$ for the sum $\kb$ of the sensor logarithms. On the free product vector $\xi_t$ their expectations are $e^{\ii m\Om t}$ with both banks active and zero with either bank idle.
+
+\subh{Fluctuation including the unobserved records}
+For either $Z_m$ or its adjoint, the centered vector norm on $\xi_t$ is bounded by
+\[
+ b_m=\sqrt{\big[(1+C_\alpha/n_\alpha)(1+C_\beta/n_\beta)\big]^m-1},
+                 \qquad C_z=zp_z/a_z^2 .
+\]
+Indeed each normalized factor has squared mean modulus $u$ equal to one or zero. Its second moment in either order is at most $u+C_z/n_z$ since each level has mass at most $zp_z$. Multiply these bounds and subtract the product of the $u$'s. The difference is increasing in every $u$, so the all-active case bounds all missing-bank choices too.
+
+\subh{A uniform comparison in time}
+For a term $A_m Z_m+A_m^*Z_m^*$ acting between the register and sensors, replace $Z_m$ by its free expectation in the register evolution. Duhamel's formula on that comparison trajectory costs at most $2t\|A_m\|b_m$ in joint vector norm. Add the costs over terms. This controls disturbance as well as the observed probabilities. It holds for every logical input entangled with a reference because the comparison vector factors from the freely evolving sensors.
+
+No small operator norm of a centered mean is assumed. Normalizing by the small $a_z$ can make the actual coupling very expensive.
+\pg{17}{A resonant exchange with no admission rule}{FOUR LEVELS, THREE HARMONICS AND TWO POSSIBLE SIGNS}
+Supply two additional lower $q$ pairs. Use their $00,11$ states as a high bit $h$ and the original flag as the low bit $f$. Label these four levels by $l=2h+f$. Put $N=\operatorname{diag}(0,1,2,3)$ and $Q=\operatorname{diag}(0,1,0,1)$. Keeping the helper gaps fixed gives the register generator $\Om N+(\mu-\Om)Q$ up to a common scalar.
+
+Take $\sigma=\pm1$ and $S_m=\sum_{l=0}^{3-m}\ketbra{l+m}{l}$ on these levels. Extend $S_m$ by zero on other helper states. Add the static interaction
+\[
+ V_\sigma=\Pi\otimes\frac{\sigma\Om}{4}
+         \sum_{m=1}^3(S_m\otimes Z_m+S_m^*\otimes Z_m^*) .
+\]
+Since $[N,S_m]=mS_m$, the free energy changes cancel at $\mu=\Om$. There is no clock sector test. The helpers, coefficients, normalization and sign are choices.
+
+\subh{The limiting register evolution}
+In the rotating frame $e^{\ii x N}$ with $x=\Om t$, $\rho=\mu/\Om$, the active bright generator per unit $x$ on replacing the means is
+\[
+       K_\sigma=\frac{\sigma}{4}(\mathcal J_4-I)+(\rho-1)Q ,
+\]
+where $\mathcal J_4$ is the all-ones matrix. A missing bank removes the exchange. The dark branch is free throughout. All start at $\ket0$.
+
+At $\rho=1$ the eigenvalues are $3\sigma/4,-\sigma/4$ with multiplicities one and three. At $x=2\pi$ the common bright return is $e^{-\ii\sigma\pi/2}$. The flag-preserving part of the effective exchange flips only the high bit with coefficient $\sigma\Om/4$. Its norm attains p.~15.
+
+\boxx{\tagline{Equal cost, opposite answers}Both choices give the same populations and nominal phase slope. The negative sign gives $i$ and the positive sign gives $-i$. Minimizing this phase cost cannot choose between them.}
+\pg{18}{Where the quarter-turn fails the history test}{SOLUTION AT EVERY GAP}
+Write $u=\rho-1$ and $r=\sqrt{1+u^2}$. Split the high bit into the two eigenvectors of its flip. On the antisymmetric vector $K_\sigma$ is $-\sigma I/4+uQ$. On the symmetric one it is $\sigma I/4+\sigma X/2+uQ$ on the flag. The initial high bit has equal weights. Exponentiation gives
+\[
+ \begin{aligned}
+ c_x&=\tfrac12\left[e^{-\ii\sigma x/4}
+  +e^{\ii(\sigma/4+u/2)x}
+    \left(\cos(rx/2)-\ii\frac{u}{r}\sin(rx/2)\right)\right],\\
+ p_\mu(t)&=\frac{\sin^2(rx/2)}{2r^2},\quad c(\mu)=c_{2\pi}.
+ \end{aligned}
+\]
+Here $c_x$ is the amplitude back at level zero. For $\sigma=-1$ and $\rho=1$ the return is $i$ and its phase slope is $T/4$ by integration. Yet
+\[
+ p_\Om(3T/8)=0.426776\ldots,\quad
+ \max_t p_\Om(t)=1/2,\quad E=3/8-1/(4\pi)=0.295422\ldots .
+\]
+The last expression follows by subtracting twice the occupancy integral on the admitted arc from the sum of the two total integrals and dividing by $T$.
+
+\noindent\includegraphics[width=\linewidth]{response.pdf}
+
+{\small\color{grey}The dashed curve is $\imag e^{\ii\mu T/4}$. At $\rho=1.1$ the exchange gives $c\simeq-0.15375+0.97571\ii$, visibility $0.98775$ and final upper probability $0.000122$. A nearly empty flag can coexist with a measurable failure of coherent return because the helpers can retain information.}
+\pg{19}{What does the four-level exchange cost?}{BOUNDED TERM SIZE AND GROWING ACCESS TO THE INPUTS}
+The comparison on p.~16 gives a joint vector error up to every $t\le T$ of at most
+\[
+              \frac{\Om T}{2}\sum_{m=1}^3 b_m
+                           \le3\pi b_3 .
+\]
+This controls all times, all real probe gaps and either missing bank relative to the corresponding effective trajectory. It does not correct the disagreement with the target on p.~18.
+
+\subh{Writing the terms on the physical sites}
+For data upper projections $a_j^{\rm d}$ put $s_0=1-2a_0^{\rm d}$ and use the neutral exchanges $Y_{jk}$ of two pointer sites, moving a single excitation from $j$ to $k$ or back. On the allowed lists,
+\[
+ \Pi=\frac{s_0}{4}\left[s_0 I+
+ \sum_{j=1}^5(a_j^{\rm d}-a_0^{\rm d})Y_{0j}
+ +\sum_{1\le j<k\le5}(a_j^{\rm d}+a_k^{\rm d}-I)Y_{jk}\right].
+\]
+Edges crossing the list have zero coefficient and every entry within it is $1/4$ (\localref{10}). The expanded expression uses at most four triples per term. The register transitions use three more, and $Z_m$ uses $2m$ per summand. Thus $k\le13$ suffices.
+
+\subh{Many weak terms can still form a collective receiver}
+Expanding the averages cancels their sample counts in the sum of coefficient magnitudes. For fixed arithmetic means the strength is bounded uniformly in count, with factors as large as $(a_\alpha a_\beta)^{-3}$. Arbitrarily many records interact with the same register. The interaction tails of p.~6 need not be small uniformly in the count.
+
+For joint error $\epsilon$ take $n_z=\lceil C_z\lceil7(3\pi/\epsilon)^2\rceil\rceil$ per group, using the conservative bounds for $C_z$. Then $3\pi b_3\le\epsilon$ for $0<\epsilon\le1$ by expanding the cube. At $0.01$, sufficient totals are about $1.66\,10^{20}$ records at $s=140$ for the first pair and $3.37\,10^{21}$ across the interval for the second. No optimality is claimed.
 \end{document}
