@@ -301,6 +301,62 @@ note('No clock has been used as a ruler',
      'The measured displacement is one quarter of the detector width in the marked chart. The next test is whether all physical realizations of the experiment must give this conclusion.')
 end([('Original pair',origin(14)),('Probability edges',second(9)),('Rigidity by moments',second(16)),('Mellin map',second(11))])
 
+
+begin(10,'Physical ambiguity    /    Hold the abstract experiment fixed','An undetectable common change of chart',
+      'Keep every arithmetic mark, interaction and readout fixed in the abstract experiment. Change the assignment of both independent systems to physical current waves by the same unitary.')
+p('Use the phase from the second-cut study on each scalar channel. Write λ for its parameter, unrelated to the rational weights. It commutes with dilations, preserves real smears and the origin half-line and sends the Fock vacuum to itself. On smears with upper endpoint <i>b</i> the transformation reads')
+equation(r'm_\lambda(k)=\frac{\lambda-ik}{\lambda+ik},\qquad'
+         r'(U_\lambda f)(u)=-f(u)+2\lambda u^\lambda\int_u^b v^{-\lambda-1}f(v)\,dv.',16)
+p('It is a superposition of contractions and zero above <i>b</i>. Take λ &gt; 1/2 to keep the marked energy of the example finite. Conjugating a placement by the tensor product of the two Fock lifts preserves independent preparation and every joint probability. This includes adaptive protocols by applying the same conjugation to each conditional operation.')
+heading('A direct obstruction to any rigid displacement')
+p('For a real compactly bounded smear define the polynomial expression below. Unlike a variance divided by the mass, it remains defined if the zeroth moment vanishes. Expanding a translate shows invariance for every real displacement.')
+equation(r'D(f)=F_0 F_2-F_1^2,\qquad \widetilde F_j=d_{j+1}F_j,\qquad'
+         r'd_z=\frac{\lambda-z}{\lambda+z}.',16)
+p('The transformed moments follow by exchanging integrals. For the two unit-integral profiles on page 9 the original invariants agree. Their first moments squared differ by 11/16. The new difference is')
+equation(r'D(U_\lambda f)-D(U_\lambda\eta)'
+         r'=\frac{11}{16}(d_1d_3-d_2^2)=-\frac{11}{16}\frac{8\lambda}{(\lambda+1)(\lambda+2)^2(\lambda+3)}.',16)
+p('It is strictly negative, including at λ = 1 where the transformed integrals vanish. Thus the two new physical smears cannot be translates at any distance, even allowing a sign change. At λ = 1 the difference is −11/144.')
+note('Why the two phase tests give different answers',
+     'Rephasing individual step controls while holding the interaction fixed changes the route test. Reassigning the entire arithmetic experiment to physical waves preserves its abstract products. No experiment internal to that description can distinguish equivalent assignments unless the physical dictionary is constrained.',True)
+end([('Localized phase',second(14)),('Marked energy',second(15)),('Earlier chart freedom',origin(13)),('Scalar commutant',em(15))])
+
+
+begin(11,'A stronger control    /    Keep a working physical interaction fixed','Even a local mixer can miss the change',
+      'One might object that the preceding construction moves the contact along with the apparatus. A working interaction that stays exactly fixed still permits the same ambiguity.')
+p('Use two independent copies of a scalar current with the same real multiplicity space. A constant rotation of the two fields acts at each position. Its Fock lift preserves interval algebras jointly and commutes with applying the same scalar phase on the two lines. It can even transfer an entire wave to the other line.')
+equation(r'R=\exp(J\otimes C),\qquad J(e_A)=e_B,\quad J(e_B)=-e_A,\quad C=C^*.',16)
+p('Here <i>C</i> is any bounded real symmetric operator on the internal labels. The rotation has cosine on the diagonal and opposite sine entries off diagonal. It commutes with the common phase because it acts only on those labels and the two system indices.')
+heading('Use the earlier arithmetic matrix')
+p('As an example set <i>C</i> = 8<i>G</i> in the real multiplicity representation of the trace-weighted exchange. This is the contact matrix from page 13 used on internal labels, as in the earlier homogeneous model. It is a test of identifiability, with no assertion that this rotation is the original local pulse.')
+p('Use the real state vector <i>e</i> in that representation and the receiving direction <i>v</i> = <i>Ge</i> divided by its norm. The nonzero second moment of the exchange makes this well-defined. The transferred amplitude has a definite sign since the norm of 8<i>G</i> is below 0.216.')
+equation(r'c=\langle v,\sin(8G)e\rangle\geq'
+         r'8\left(1-\frac{0.216^2}{6}\right)\|Ge\|>0.',16.8)
+p('In A send the opposite coherent waves of the previous detector experiment in direction <i>e</i>, with vacuum in B. Test the same binary receiver in B in direction <i>v</i>. In the original wave normalization the absolute difference in probabilities is')
+equation(r'e^{-35/(96\pi)}\left|\sin\!\left(2c\frac{45603}{262144}\right)\right|>0.',16.5)
+p('The inequality uses 0 &lt; <i>c</i> ≤ 1. The displaced waves and receiver use the profile of page 9 with its previous overall amplitude restored. Applying the same scalar phase to both inputs and readouts preserves this contrast and all joint histories. The nonzero difference of shape invariants on page 10 persists under common amplitude rescaling.')
+end([('Internal representation',contact(3)),('Trace weights',front(2)),('Original contrast',second(8)),('Scalar channels',origin(7))])
+
+
+begin(12,'A distinguishing experiment    /    One shifted coefficient','What an actual phase error looks like',
+      'Two separated test functions show why checking only the unshifted inner product cannot supply physical localization. The extra rational shifts carry information.')
+p('Take the unit-integral smear <i>f</i> of page 9 on [1,2] and <i>h</i>(<i>u</i>) = <i>f</i>(<i>u</i> − 2) on [3,4]. Their pointwise product is zero. To test the hypothesis of page 8, consider a chart from physical smears to marked smears given by the phase on page 10. Write <i>F</i>(<i>z</i>) for the Mellin integral of <i>f</i> against <i>u</i><super>z−1</super>.')
+equation(r'A_h=2\lambda\int_3^4 v^{-\lambda-1}h(v)\,dv,\qquad'
+         r'(U_\lambda h)(u)=A_h u^\lambda\quad(0<u<3).',16)
+p('The other transformed function vanishes above 2. Using the moment formula at complex index with positive real part gives the mixed overlap at frequency <i>k</i> = κ(<i>d</i>).')
+equation(r'\int_0^\infty (U_\lambda f)(u)(U_\lambda h)(u)u^{-ik}\frac{du}{u}'
+         r'=A_h\,\frac{ik}{2\lambda-ik}\,F(\lambda-ik).',16.7)
+p('The unshifted coefficient vanishes by unitarity. For <i>d</i> = 2 the right side is nonzero since the phases on the positive first pulse lie on an arc of length <i>k</i> log 2 &lt; π. The checks integrate the real smears independently.')
+rows=[('Parameter λ','Unshifted','Shift 2','Shift 3','Shift 17')]
+for param in ['0.51','1.0','2.0','4.0']:
+    rr={q['shift']:float(q['formula']) for q in read_table('support') if q['lambda']==param}
+    rows.append([param,'0']+['%.8f'%rr[d] for d in ('2','3','17')])
+table(rows,[116,92,96,96,U-400],row=22)
+heading('Now change the actual controlled steps')
+p('Insert the same phase on each marked step in both devices, leaving the coefficients of their interaction unchanged. Put <i>x</i> = κ(<i>T</i>/<i>d</i>)/λ and <i>y</i> = κ(<i>d</i>)/λ. The distance of the split-to-direct ratio from one is exactly')
+equation(r'\frac{2|xy(x+y)|}{\sqrt{(1+x^2)(1+y^2)(1+(x+y)^2)}}.',16.5)
+p('Every nontrivial split of a nonidentity total detects this family. For the reciprocal experiment at total 27/8 via 2 and λ = 1, the distance is 0.00345924. The raw signal must still be multiplied by the response of the interaction.')
+end([('Physical placement',second(14)),('Moment rigidity',second(16)),('Marked multiplication',mark(3))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
