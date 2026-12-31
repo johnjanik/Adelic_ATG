@@ -290,4 +290,106 @@ If $p'(u)=\sum_{j=0}^n b_j u^j$, its Bernstein coefficients are
  B_k=\sum_{j=0}^k b_j\binom{k}{j}\big/\binom{n}{j}.
 \]
 The basis is nonnegative and sums to one. Every upper coefficient including the tail is below $-0.00098464$. Directed evaluation gives $P((2960/3290)^2)>0.00001458$ and opposite signs at the two strengths on p.~9. Thus $P$ decreases through exactly one zero. Multiplying the lower bound by $K_m(6/3290)^3$ yields the stated uniform guarantee.
+\pg{11}{Calibrate on the full doubling edge}{A SEPARATE EXPERIMENT ON THE SAME PULSE}
+The earlier resonance uses the first doubling move $J_2$ with no predecessor. In this section alone let $p$ be the original state mass of that source, and $\mu$ its normalized address law. Identify the upper address using the \emph{undressed} $J_2$. Write
+\[
+ \begin{pmatrix}a&z\\\bar z&d\end{pmatrix}
+   \quad\text{for the pulsed restriction},\qquad
+ x(s)=\frac{|z|^2}{ad},\qquad
+ q(s)=\frac{1+3x(s)}{1-x(s)}.
+\]
+By the \loadref{3}, the target $q=21/20$ is $x=1/81$. The previous existence interval was $(6,3290)$. The two new triangles have no doubling edge. Calibration and circulation refer to a common strength $s$ on different parts of the original preparation.
+
+\subh{One scalar inequality suffices}
+At each source form its full list $\mathcal R$ of allowed rational levels. It is finite almost surely by the gcd and square-part bounds on p.~5. Use the real symmetric matrix of p.~6 on that list with the same ratio rule and put
+\[
+ R_\mathcal R=e^{\ii sG_\mathcal R}\diag(\mathcal R)e^{-\ii sG_\mathcal R},
+ \quad w=(R_\mathcal R)_{1,2},\quad
+ T=(R_\mathcal R)_{1,1}+(R_\mathcal R)_{2,2}.
+\]
+The indices here label the rational levels $1,2$. Restoring the address phase $\delta=\eps\ell\log2$ gives $z/p=\E_\mu e^{-\ii\delta}w$ and $(a+d)/p=\E_\mu T$. Thus
+\[
+ F(s)=\E_\mu[\imag(e^{-\ii\delta}w)-T/18]>0
+ \quad\Longrightarrow\quad
+ x(s)\ge\left(\frac{2|z|}{a+d}\right)^2>1/81 .
+\]
+The first inequality follows from $4ad\le(a+d)^2$. The same lower bounds work for either address sign. A bound on $F$ avoids dividing by a small off-diagonal entry.
+\pg{12}{Measure the retained orbit classes}{INTERSECTIONS OF ORIGINAL ARROW DOMAINS}
+Retain $1,2$ and whichever of the following eight levels occur,
+\[
+ 3/2,\quad 4/3,\quad 5/3,\quad 6/5,\quad 5/4,\quad
+ 8/5,\quad 7/4,\quad 8/7.
+\]
+This gives 256 possible lists before checking compatibility. Initially allow arbitrary further levels. On each arm use $u=1/x$ and include the identity among the required moves. A move $r=a/b$ requires $u\ge r$ and the finite index
+\[
+ b\,L_{\lfloor u/r\rfloor}/\gcd(a,L_{\lfloor u/r\rfloor}).
+\]
+Take the least common multiple over the moves on that arm. Integrate its reciprocal against $\dd u/u$ for state or $\dd u/u^2$ for trace. Each required level $r$ imposes $(r,r,1/r^2)$ on the three arms.
+
+\subh{From intersections to exact lists}
+Multiply the arm integrals with the forward move present. Subtract the same integral with the predecessor also required. Divide by this difference for the forward move alone. These are $\mu$ probabilities. For each extra level in turn, subtract the intersection with it from every cell omitting it. This is inclusion and exclusion on eight binary tests.
+
+Use the depth-56 directed integrals of the \loadref{15}. Split at shell boundaries and bound the remaining arm tail by $4/(56\cdot2^{56})$ using $L_n\ge2^{n-1}$. The latter follows since $n\binom{n-1}k$ divides $L_n$ by prime valuations and their mean is $2^{n-1}$. The logarithms use 26 terms after reduction to $[1,2]$.
+
+\boxx{\tagline{Mass accounting}Keep 33 classes whose lower bounds are at least $10^{-4}$. Round each retained weight $p_j$ down to a multiple of $10^{-15}$. The unpaid mass $d_*=1-\sum_jp_j$ is below $0.0011$. It costs at most $13d_*/18$ in the retained model since $|w|\le1/2$ and $T\le4$.}
+\pg{13}{Bound all the omitted levels}{TWO SIMULTANEOUS DIVISIBILITY TESTS}
+Let $M,l$ be the largest and smallest actual levels. The \loadref{21} and its height-84 census, rerun by \texttt{baseline.py}, give
+\[
+ \E_\mu(M-2)<0.01801,\quad \E_\mu(1-l)<0.00263 .
+\]
+The old union bound for levels outside $1,2,3/2,4/3$ is below $0.1491$. Six separate terms now retained on p.~12 have sum above $0.05808$. Remove them from the sum, regardless of overlaps.
+
+\subh{A smaller tail above two}
+The old sum includes $c_0/42$ for $r=a/b>2$ in lowest terms with $a>84$. Here $c_0\ge1$ is the ratio of forward mass to first-source mass. Under the forward law the three arms are independent. On arm three,
+\[
+ Y_3=4L_{\lfloor4u_3\rfloor}k_3,\qquad
+ (a/\gcd(a,2))^2\mid k_3
+\]
+since the target shell index is a multiple of $L_{\lfloor4u_3\rfloor}$. The Haar digit $k_3$ has such a square divisor with probability at most $\sum_{n>42}n^{-2}\le1/42$.
+
+If $\max(u_1,u_2)<k$, the real targets require $b>84/k$. The first two arms have $Y_i=L_{\lfloor u_i\rfloor}k_i$ with independent Haar digits. Both digits must share the divisor $b/\gcd(b,L_{k-1})>84/(kL_{k-1})$. Summing reciprocal squares gives bounds $1/14$ for $k=3$ and $1/3$ for $k=4$.
+
+Let $F_k$ be the forward mass fraction on that real cut. Integration as on p.~12 gives
+\[
+ h_*=1-F_3(1/3-1/14)-F_4(1-1/3)<0.268 .
+\]
+The joint bound is $c_0 h_*/42$. The probability $B$ of any level beyond the retained list therefore satisfies
+\[
+ B<0.1491-0.05808-(1-0.268)/42<0.0736 .
+\]
+\pg{14}{Control the phase and all replacements}{LOWER BOUNDS BEFORE INTERPOLATION}
+Use the retained matrix on each class $j$ to compute $w_j,T_j$ as on p.~11. If the list was complete, these values are exact. If levels were omitted, the actual off-diagonal modulus is at most $(M-l)/2$ by centering the spectral interval. The retained modulus is at most $1/2$. Also $T\le2M$ and $T_j\ge2$. Hence replacing the retained mean by the actual mean costs at most
+\[
+ C=\tfrac{10}{9}B+\tfrac{11}{18}\E_\mu(M-2)
+                    +\tfrac12\E_\mu(1-l)<0.09410 .
+\]
+The three terms follow by expanding $(M-l)/2+1/2+(2M-2)/18$ on the omitted event and dropping its indicator on the excesses.
+
+\subh{The phase can depend on the orbit}
+Use $\E_\mu(1-\cos\delta)<0.0387$ from the \loadref{15}, checked by \texttt{baseline.py}. Treat $p_j$ as a submeasure of its class, for example a constant fraction of the class law. Since $\sin^2\delta\le2(1-\cos\delta)$, the retained part loses at most
+\[
+ A=\frac{0.0387}{2}
+       +\sqrt{0.0774\sum_j p_j(\real w_j)^2}
+\]
+by Cauchy--Schwarz. This works even when the phase and list are correlated. The unassigned mass already has a phase-uniform bound. At each grid point we thus have
+\[
+ F(s)\ge\sum_j p_j(\imag w_j-T_j/18)-A-13d_*/18-C .
+\]
+
+\subh{Directed matrix evaluation}
+Round $sG_j$ to a symmetric rational matrix with entry error below $10^{-13}$. Duhamel's formula costs at most $10^{-12}$ in norm for at most ten levels. Integer arithmetic evaluates the exponential polynomial through degree 170. The unitary Taylor remainder is bounded by the 171st power of the maximum row sum divided by $171!$, checked below $10^{-14}$. With $\|\diag(\mathcal R_j)\|\le2$, errors of $10^{-10}$ suffice for each scalar used above.
+\pg{15}{Exclude the whole reversal region}{UNIFORM CALIBRATION ON THE ORIGINAL PREPARATION}
+\noindent\includegraphics[width=\linewidth]{margin.pdf}
+
+For the retained submeasure interpolate the actual phase-dependent scalar before applying the phase estimate. Its second derivative is bounded using the double commutator with $G_j$. With the maximum absolute row sum,
+\[
+ \frac{10}{9}\sum_j p_j\,2\|G_j\|_\infty
+   \max_a \sum_b |(G_j)_{ab}|\,|r_a-r_b|
+       <2.266\,10^{-5}.
+\]
+Indeed the inner row sum bounds the operator norm of the first commutator. The outer commutator costs $2\|G_j\|_\infty$. The two diagonal terms add $2/18$ to the off-diagonal cost. The phases are fixed as $s$ varies. Thus chords of length 15 lose less than $0.000638$ by the second derivative bound. The other errors are uniform.
+
+\boxx{\tagline{Result}At strengths $2960,2975,\ldots,3290$ the smallest lower bound after all charges including interpolation is above $0.00933$. Hence $F>0$ throughout $[2960,3290]$. The earlier small-pulse estimate gives $x(6)<0.000002663$. By continuity there exists $6<s_*<2960$ with $q(s_*)=21/20$.}
+
+This locates every solution in the earlier bracket strictly below the first circulation reversal. It proves neither uniqueness nor exclusion of solutions beyond $3290$. Since $x(-s,\eps)=x(s,-\eps)$ by complex conjugation, a negative solution also exists. Its magnitude could differ. The orientation result assumes the positive preparation.
 \end{document}
