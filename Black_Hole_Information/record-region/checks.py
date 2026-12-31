@@ -128,5 +128,144 @@ def arithmetic():
     return a1, d1
 
 
+def graph_check():
+    """Use several overlapping paths. Matrix weights are for this example only."""
+    import numpy as np
+    from scipy.linalg import expm
+
+    labels = tuple(map(Q, ("1", "3/2", "9/4", "27/8", "2", "3")))
+    n = len(labels)
+    I = np.eye(n)
+    b = Q(3, 2)
+    marks = sorted({a/d for a in labels for d in labels if a > d})
+
+    def shift(r):
+        return np.array([[float(y == r*x) for x in labels] for y in labels])
+
+    def weight(r):
+        return (shift(r).sum()/n)**3
+
+    def product(a, y, z):
+        return np.kron(a, np.kron(y, z))
+
+    def state(power):
+        p = np.array([float(x**(-power)) for x in labels])
+        return np.diag(p/p.sum())
+
+    def norm(x):
+        return np.linalg.norm(x, 2)
+
+    X, Y, Z = [state(i) for i in (1, 0, 2)]
+    w = shift(b)
+    p = w.T@w
+    q = w@w.T
+    e = p@(I-q)
+    T = w@e
+    f = T@T.T
+    H = w@f
+    C = (w+w.T)/4
+    C2 = (H+H.T)/4
+    check(norm(H) == 1 and norm(H@H) == 0, "second step")
+    # The third arm labels are squared, so its b^(-2) arrow has matrix w.T.
+    G = sum(weight(r)*product(shift(r), shift(r), shift(r).T) for r in marks)
+    G += G.T.copy()
+    K = np.diag(np.log(np.diag(product(X, Y, Z))))
+    R = np.diag(-np.log(np.array(labels, dtype=float)))
+    check(norm(K@G-G@K+product(R, I, I)@G-G@product(R, I, I)) < 1e-13,
+          "modular detuning")
+
+    def prepare(r, sign):
+        A = 0.6*e + sign*0.8*T
+        return A@r@A.T+(I-e)@r@(I-e)
+
+    bias = w@Y@w.T+(I-p)@Y@(I-p)
+    third = prepare(Z, 1)
+    delta = prepare(X, 1)-prepare(X, -1)
+    a1 = 0.48*np.trace(X@e)
+    a3 = 0.48*np.trace(Z@e)
+    D1 = np.trace(X@(p-q))
+    D2 = np.trace(bias@(p-q))
+    k = weight(b)**2*a3**2*D1*D2
+    share = np.trace(X@f@p)/np.trace(X@p)
+    check(k < 0 and 0 < share < 1, "finite return coefficients")
+    check(abs(np.trace(delta@C)-a1) < 1e-14, "direct sign")
+    check(abs(np.trace(delta@C2)) < 1e-14, "hidden from direct sign")
+
+    # The two operator slices independently of the input state on arm one.
+    def second(op):
+        return np.einsum('da,fc,abcdef->be', X, third, op.reshape((n,)*6))
+
+    def first(op):
+        return np.einsum('eb,fc,abcdef->ad', bias, third, op.reshape((n,)*6))
+
+    def ad(h, op):
+        return 1j*(h@op-op@h)
+
+    for read, fraction in [(C, 1), (C2, share)]:
+        first_step = second(ad(K+G, product(read, I, I)))
+        both = first(ad(K+G, product(I, first_step, I)))
+        check(norm(both-k*fraction*C) < 1e-14, "operator coefficient")
+
+    rows = []
+    for t in (.002, .01, .08, .5, 2., 10., 40.):
+        u = expm(1j*t*(K+G))
+        v = u.conj().T
+
+        def reduced(read):
+            mid = second(u@product(read, I, I)@v)
+            final = first(u@product(I, mid, I)@v)
+            for op in (mid, final):
+                check(norm(op*(1-w-w.T)) < 2e-13, "only b and inverse b")
+                check(norm(op-op.conj().T) < 2e-13, "self-adjoint effect")
+            return final
+
+        full, edge = reduced(C), reduced(C2)
+        # Compare with the completely independent forward density update.
+        after_one = v@product(delta, bias, third)@u
+        middle = np.einsum('abcaec->be', after_one.reshape((n,)*6))
+        after_two = v@product(X, middle, third)@u
+        for read, op in [(C, full), (C2, edge)]:
+            check(abs(np.trace(after_two@product(read, I, I))-np.trace(delta@op)) < 2e-13,
+                  "forward and backward agree")
+        omega = np.log(float(b))
+        z = np.exp(1j*t*omega)*np.sinc(t*omega/(2*np.pi))**2
+        pred = (z*w.T+z.conjugate()*w)/4
+        err = norm(full/(k*t**2)-pred)
+        if t <= .01:
+            check(err < 1e-4 and norm(edge/(k*t**2)-share*C) < .002, "operator limit")
+        if t == .002:
+            # In this test the sign of the imaginary coefficient distinguishes the phases.
+            check(err < norm(pred-pred.conjugate())/5, "phase orientation")
+        rows.append([fmt(x) for x in (t, norm(full), err, np.trace(delta@full).real,
+                                      np.trace(delta@edge).real, norm(full*(1-w-w.T)))])
+    tabulate("matrix", "leg norm normalized_remainder contrast edge leakage", rows)
+    print(f"Checked two signed grades and both operator coefficients on {n**3} states.")
+    print("Forward reset and backward effect agree at seven durations.")
+
+    # An anticommuting pair in one independent factor. A qubit suffices here.
+    eye = np.eye(2)
+    zz, xx = np.diag([1., -1.]), np.array([[0., 1.], [1., 0.]])
+    S = e+f
+    U = np.kron(S, zz)+np.kron(I-S, eye)
+    ext = np.kron(I, xx)
+
+    def image(op):
+        return U@np.kron(op, eye)@U
+
+    check(norm(image(T)-np.kron(T, eye)) < 1e-14, "writer fixed")
+    check(norm(image(C)-np.kron(C-C2, eye)-np.kron(C2, zz)) < 1e-14, "read decomposition")
+    check(abs(norm(ext@image(C)-image(C)@ext)-.5) < 1e-14, "commutator")
+    check(abs(norm(image(C)-np.kron(C-C2, eye))-.25) < 1e-14, "sharp upper bound")
+    for j in (0, 1):
+        for sign in (-1, 1):
+            state1 = prepare(X, sign)
+            extra = np.diag([j, 1-j])
+            for a in (w, T, e, C, f):
+                check(abs(np.trace(np.kron(state1, extra)@image(a))-np.trace(state1@a)) < 1e-14,
+                      "controlled placement preserves preparations")
+    print("The writer is fixed, the read commutator has norm 1/2 and the distance is 1/4.")
+
+
 if __name__ == "__main__":
     arithmetic()
+    graph_check()
