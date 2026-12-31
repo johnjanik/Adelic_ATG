@@ -32,7 +32,7 @@ The right derivative at zero is the sum on every rising edge. The drop in deriva
 
 ## What relies on sampling
 
-The [design](validation.md) was fixed after a [pilot](pilot/) and before a fresh 202-million-address run. Under ideal independent sampling, the simultaneous error budget is below 0.001. It covers the [doubling crossing](orbit-sum.pdf#page=14) inside $(998,1002)$ for either address sign and the [marked and loop signs](orbit-sum.pdf#page=18) throughout the interval. The crossing need not be unique. This model bound does not cover pseudorandomness or floating-point errors.
+The [design](validation.md) was fixed after a [pilot](pilot/currents.csv) and before a fresh 202-million-address run. Under ideal independent sampling, the simultaneous error budget is below 0.001. It covers the [doubling crossing](orbit-sum.pdf#page=14) inside $(998,1002)$ for either address sign and the [marked and loop signs](orbit-sum.pdf#page=18) throughout the interval. The crossing need not be unique. This model bound does not cover pseudorandomness or floating-point errors.
 
 All-rising and [threshold scan](orbit-sum.pdf#page=22) results are exploratory. A separate 202-million-address sample for the fixed pair estimates −1.709 with standard error 0.025 at 1000 in the same units. This is a measurement response. No physical time orientation, automatic detector, finite implementation price or energy flux is inferred.
 
