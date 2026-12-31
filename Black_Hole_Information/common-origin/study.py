@@ -67,7 +67,7 @@ def begin(i,section,title,sub):
     page=i
     c.bookmarkPage('p'+str(i));c.addOutlineEntry(title,'p'+str(i),level=0)
     text(M,36,'ADELIC  ATG     /     BLACK HOLE INFORMATION','SB',8.1,teal)
-    text(R,36,'COMMON ORIGIN   /   %02d  OF  16'%i,'SB',8.1,grey,'right')
+    text(R,36,'COMMON ORIGIN   /   %02d  OF  19'%i,'SB',8.1,grey,'right')
     segment(M,48,R,48,ink,1.15)
     text(M,72,section.upper(),'SB',8.4,orange)
     text(M,104,title,'SerB',26.8)
@@ -160,9 +160,10 @@ table([('Question','Finding','Pages'),
        ('Can all primitive labels agree?','A conditional rigidity theorem','6'),
        ('What would a transverse clock see?','A relative displacement on each edge','7-9'),
        ('How much energy must we count?','A joint bound with adjustable cuts','10-12'),
-       ('Can one dilation fix physical time?','A compact pulse with unbounded tails','13-15')],
+       ('Can one dilation fix physical time?','A compact pulse with unbounded tails','13-15'),
+       ('Can another receiver read the bit?','A sharp leading cost at fixed contrast','16-19')],
       [202,244,U-446],right=[2],row=22)
-p('The final page separates the algebraic statements from the physical inputs. The comparison models are free fields used to test uniqueness. No new gravitational dynamics or equilibrium entropy formula is assumed.')
+p('In the last test even a different receiver reading the same bit must pay a growing arithmetic cost. These are free-field comparisons of identifiability. They do not posit a microscopic gravitational law.')
 end([('Paired clocks',pair(1)),('Original exchange',contact(3)),('Bekenstein (1981)',bek),('Casini (2008)',casini)])
 
 
@@ -377,6 +378,60 @@ p('The products are mean clock costs. At <i>s</i> = 4 they give ceilings of 308.
 note('What the example decides',
      'Even a common spacetime event and an unchanged modular dilation do not synchronize null units across disconnected groups. Allowing a separate profile removes the entire discrepancy in this example. Both accounts obey the same physical information inequality.')
 end([('Clock weights',pair(6)),('Impulse normalization',pair(12)),('Longitudinal comparison',note_link('fronts',17))])
+
+
+begin(13,'Beyond frame changes    /    A more stringent test','One modular clock leaves phase freedom',
+      'Could the origin wedge, its vacuum flow and the pointwise exchange guarantee the profile comparison? A change of physical chart preserving all three gives a negative answer.')
+p('Use the scalar realization on page 7. Write <i>k</i> for the Fourier label dual to log <i>p</i>, with kernel exp(<i>ik</i> log <i>p</i>). For an integer <i>d</i> ≥ 3 let <i>U</i> multiply frequency profiles on each site by the following phase. Use the chart whose pullback of physical one-particle vectors is <i>U</i>.')
+equation(r'U(k)=\exp(i\sin(k\log d)),\qquad (U\xi)(p)=\sum_{n\in\mathbb{Z}}b_n\,\xi(d^n p),'
+         r'\qquad b_n=J_n(1).',16)
+p('Expand exp((<i>z</i> − 1/<i>z</i>)/2) in Laurent powers at <i>z</i> = exp(<i>ik</i> log <i>d</i>). The series converges absolutely in operator norm. The phase commutes with the modular dilation, and the exponent is odd under <i>k</i> reversal, so it commutes with modular conjugation. Its Fock lift preserves the origin wedge, the vacuum and that full clock. It commutes with every site matrix.')
+note('A precise distinction',
+     'The arithmetic translations and cuts stay fixed as data. The physical translations in this comparison are their conjugates by the lift of <i>U</i>. This is not a symmetry of the marked shifts. Identifying those shifts with physical translations would rule out this chart. The test asks whether the exchange and the origin clock alone imply that identification.',True)
+heading('A detector confined to a physical ball')
+equation(r'f(u)=C(u-1)^2(2-u)^2\,1_{[1,2]}(u),\quad C=\sqrt{\frac{105}{2\pi}},'
+         r'\qquad g(y)=\sqrt{\frac{5}{\pi}}(1-|y|^2)_+^2.',15.5)
+p('Take the physical Weyl wave ξ(<i>p,y</i>) = <i>F</i>(<i>p</i>)<i>g</i>(<i>y</i>) with <i>F</i>(<i>p</i>) = <i>ip</i>∫ exp(<i>ipu</i>)<i>f</i>(<i>u</i>) d<i>u</i>. It is the null-plane limit of real field smears proportional to −<i>f</i>′(<i>u</i>)<i>g</i>(<i>y</i>)δ(<i>v</i>). The support obeys |<i>t</i>| + |<b>x</b>| ≤ 1 + √2 &lt; 3. Smooth approximants inside the radius-three diamond converge in one-particle norm by the finite energy integrals on page 14.')
+p('The chart may act only on the unused coset of page 9, with identity elsewhere. This keeps even the previously placed interval contact fixed, while retaining active site transitions on the tested coset.')
+end([('Original Fourier convention',em(10)),('Phase example',pair(3)),('Physical smearing',pair(10)),('Scalar theorem',bw)])
+
+
+begin(14,'Calibration    /    A compact physical experiment','A finite pulse and a working receiver',
+      'The example has nonzero readout contrast, equal mean physical null energies and a finite arithmetic energy at every fixed phase setting.')
+heading('The energy normalization')
+p('Use the vacuum Weyl convention with expectation exp(−||ξ||²/2). Set the mass squared to 124/3 for this comparison. Parseval and the disk integrals of the earlier pulse give')
+equation(r'\Vert g\Vert^2=1,\qquad \Vert\nabla g\Vert^2=20/3,\qquad'
+         r'E_+=\pi\!\int|f^\prime|^2=1,\qquad'
+         r'E_-=\frac{\pi}{4}\!\left(m^2+\frac{20}{3}\right)\!\int f^2=1.',15.5)
+p('The physical energy is two. Both longitudinal and transverse mean spatial momenta vanish. In the arithmetic chart the <i>n</i>th term on page 13 has the smear <i>f</i>(<i>u</i>/<i>d</i><super>n</super>). The supports are disjoint, so both energy forms add with squared coefficients. Each term has reciprocal scaling of the two energies.')
+equation(r'E_\pm^{\rm ar}=\sum_{n\in\mathbb{Z}}b_n^2 d^{\mp n}'
+         r'=I_0\!\left(\sqrt{d}-1/\sqrt{d}\right).',16)
+p('For the last equality average the squared modulus of the Laurent series over the circle of radius √<i>d</i>. The integrand is exp((√<i>d</i> − 1/√<i>d</i>) cos θ). Symmetry of the squared coefficients gives the other sign.')
+table([('Scale d','Physical energy','Enclosing radius','Arithmetic energy')]+
+      [(r['d'],r['physical_energy'],r['physical_radius'],format(float(r['original_energy']),'.5f'))
+       for r in read_table('phase')],[82,130,130,U-342],row=21)
+heading('A message read by the pulse')
+p('Use ξ for the effect <i>E</i> = (1 + Im <i>W</i>(ξ))/2. Prepare the two coherent signals with opposite displacements ±η where η(<i>p,y</i>) = exp(−<i>ip</i>δ) ξ(<i>p,y</i>) for δ = 1/4. They lie in the same physical ball with the same physical energy. Put <i>A</i>(δ) = ∫<i>f</i>(<i>u</i>)<i>f</i>(<i>u</i> + δ) d<i>u</i>. Parseval and integration on the overlap give')
+equation(r'{\rm Im}\langle\xi,\eta\rangle=\pi A^\prime(1/4)=-\frac{45603}{262144}.',16)
+p('The absolute difference in the two probabilities is exp(−||ξ||²/2) times |sin(2π<i>A</i>′(1/4))|. Cauchy-Schwarz gives ||ξ||² ≤ 1/√12, so the contrast exceeds 0.295. The shifted smears still have disjoint scaled supports. The table concerns wave energies, with no assigned cost for manufacturing the receiver.')
+end([('One-particle energy',pair(10)),('Earlier current pulses',prev(5)),('Current localization',em(12))])
+
+
+begin(15,'Exact localization    /    Why small tails matter','No finite profile contains this receiver',
+      'The coefficients decay rapidly. A support proof is needed because a massive field can propagate between different null planes. We use modular analyticity at the two opposite wedges.')
+heading('An exterior wedge would force analyticity')
+p('The arithmetic wave <i>U</i>ξ belongs to the real standard subspace of the origin wedge, hence is a boundary value from above the positive <i>p</i> axis. If symplectically orthogonal to a right wedge at (<i>b,c</i>), it would belong to its symplectic complement. Removing the phase exp(<i>i</i>(<i>bp</i> + <i>cq</i>)) would then give a lower boundary value by the opposite modular strip criterion.')
+p('Pair with a transverse momentum test of compact support having nonzero overlap with the transform of <i>g</i>. The phase and its inverse are locally analytic and bounded there near each <i>p</i> &gt; 0. The upper and lower functions glue across the real interval by equality of their distributional boundary values. Equivalently their piecewise union has zero distributional Cauchy-Riemann derivative. Thus the following function would be real analytic at every positive <i>p</i>.')
+equation(r'\sum_{n\in\mathbb{Z}} b_n F(d^n p).',15.7)
+heading('A periodic series contradicts the required analyticity')
+p('The negative terms sum to an entire function by compact convergence. For the rest multiply by <i>p</i><super>4</super> and take the second forward difference of step 2π. With <i>t</i> = <i>d</i><super>n</super> and <i>z</i> = exp(<i>itp</i>), integration by parts gives')
+equation(r'p^4 F(tp)/C=(-2p^2/t^2+24/t^4)(z^2-z)-12ip(z^2+z)/t^3.',14.5)
+p('Integer frequencies make the exponentials periodic. Dividing the difference by −16π²<i>C</i> leaves a periodic function that would be analytic along the real axis, hence on a uniform strip by compactness.')
+equation(r'\sum_{n\geq0}b_n d^{-2n}\left(e^{2id^n p}-e^{id^n p}\right),\qquad'
+         r'\frac{7}{8\,2^n n!}\leq b_n\leq\frac{1}{2^n n!}\quad(n\geq1).',15.2)
+p('The bounds follow from the alternating Bessel series. The frequencies are distinct for <i>d</i> ≥ 3. The coefficients decay subexponentially in the frequency <i>d</i><super>n</super>, contradicting the exponential bound obtained by shifting the Fourier contour.')
+p('Thus in every such exterior a Weyl probe can be rescaled to reverse the sign of <i>W</i>(<i>U</i>ξ). It sends the effect to its complement. A nonzero Weyl displacement has full circle spectrum by conjugating it through all phases. Hence the effect is at distance 1/2 from the commutant by the commutator bound and the scalar approximant 1/2. Every finite profile of component wedges has a common right exterior, using the largest <i>b</i> and smallest <i>c</i>. No such profile contains the receiver.')
+end([('Modular strip criterion',em(11)),('Paired region',pair(4)),('Scalar realization',pair(9))])
 
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
