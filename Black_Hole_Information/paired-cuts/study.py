@@ -330,6 +330,64 @@ p('Keep the other species at mass squared 124/3. This changes a mass ratio. The 
 p('This comparison keeps the first data fixed. Once both translations and their common coordinate convention are fixed, their sum is fixed. The next comparison keeps even that sum unchanged.')
 end([('Original polynomial',prev(5)),('Weyl convention',mod(3)),('Interval localization',em(12)),('Scalar wedge theorem',bw)])
 
+
+begin(11,'Second ambiguity    /    What all longitudinal clocks miss','Moving one field sideways',
+      'Fix a relativistic model with two independent scalar species of equal positive mass. Keep exactly the same state preparation on the marked Hilbert space in every comparison.')
+p('Let <i>Y</i><sub>0</sub> be the fixed Fock identification of page 9 and let <i>D</i><sub><i>l</i></sub> translate species 2 alone by a distance <i>l</i> ≥ 0 in the first transverse direction. Use the same ordinary free field net <i>F</i> in the target space. Change how its bounded regions <i>O</i> are identified with arithmetic observables by setting')
+equation(r'Y_\ell=D_\ell Y_0,\qquad {\cal B}_\ell(O)=Y_\ell^*{\cal F}(O)Y_\ell.',17)
+p('The vacuum is fixed. The partial translation commutes with every spacetime translation and the longitudinal boost. Both species occupy every longitudinal wedge independently. The shift acts tangentially to those wedges, so it preserves their algebras as sets. Their pullbacks and their modular operators coincide for every <i>l</i>, including both half-sided inclusions and all corner differences.')
+equation(r'M_\ell(u,v)=M_0(u,v),\qquad P_{\pm,\ell}=P_{\pm,0},\qquad H_\ell=H_0.',15.5)
+p('All original arithmetic records remain fixed as operators. The shifted description changes their physical placement. This comparison also works in the momentum charts of page 9, in which the opposite evolution respects all the original cylinder cuts.')
+def offsets():
+    global y
+    bar(M,y,U,179,faint)
+    def ring(a,b,r,col,width=1.25,fill=None):
+        c.setLineWidth(width);c.setStrokeColor(HexColor(col))
+        if fill: c.setFillColor(HexColor(fill))
+        c.circle(a,H-b,r,stroke=1,fill=bool(fill))
+    unit=18
+    for i,z in enumerate([M+U*.25,M+U*.75]):
+        t=y+91
+        text(z,y+17,['Same centre','Four units apart'][i],'SB',9.2,ink,'center')
+        for h in (-1,1):segment(z-88,t+unit*h,z+88,t+unit*h,grey,.75)
+        for u in [z-2*i*unit,z+2*i*unit]:
+            ring(u,t,unit,teal,1.4,pale)
+        c.setDash([3,2])
+        ring(z,t,unit*(1+2*i),orange,1.55)
+        c.setDash([])
+        for u in set([z-2*i*unit,z+2*i*unit]):
+            ring(u,t,1.65,teal,.4,teal)
+        text(z,y+166,'radius '+str(1+2*i)+'     /     half-width 1','SB',9.25,orange,'center')
+    segment(M+U*.5,y+19,M+U*.5,y+159,line,.8)
+    y+=185
+offsets()
+p('A spatial section through two unit balls. The horizontal lines bound the same longitudinal slab in both pictures. The dashed circle gives the smallest enclosing sphere in section.',7,11.6,14.8)
+note('What changes physically',
+     'If one forgets the arithmetic labels, these are unitarily equivalent field theories. The ambiguity concerns the size of one fixed marked preparation. Moving its state and detectors together with the chart would answer a different question.',True)
+end([('Transverse mark space',em(17)),('Constant cuts',mod(9)),('Scalar fields',bw),('Null localization',mtw)])
+
+
+begin(12,'A fixed preparation    /    The sharp radius calculation','The exact radius at fixed energy',
+      'Use a second preparation for this test. In the unshifted realization apply the same local impulse to the two fields at time zero. Define the arithmetic vector once, using the unshifted chart.')
+equation(r'\Psi=Y_0^* e^{i\phi_1(F)}e^{i\phi_2(F)}\Omega,\qquad'
+         r'F(\mathbf{x})=C(1-|\mathbf{x}|^2)_+^2,\qquad C^2=\frac{3465}{128\pi}.',15.1)
+p('Here φ is the canonically normalized field on a time slice. Its exponential shifts the conjugate momentum by <i>F</i>, leaving the field unchanged. Vacuum-subtracted energy per species and the mean spatial momentum are')
+equation(r'E_j=\frac{1}{2}\int_{\mathbb{R}^3} F^2\,d^3x=2,\qquad'
+         r'\langle\mathbf{P}_j\rangle=0,\qquad E=4.',16.5)
+p('Indeed the radial integral of <i>r</i>²(1 − <i>r</i>²)<super>4</super> from zero to one is 128/3465. The mean spatial momentum vanishes because the classical field displacement is zero on this slice. These compact profiles admit smooth approximations in the free energy norm. The example uses the continuous Hilbert space, with no assumption of a finite microscopic preparation protocol.')
+heading('Why no smaller ball can work')
+p('Define the radius as the infimum over centres of balls at time zero outside whose causal diamonds the state agrees with vacuum on the spacelike complement. In chart <i>l</i> the two impulses occupy unit balls at 0 and <i>l</i> in the transverse direction. A ball containing both works by locality, allowing arbitrarily small enlargement at its boundary.')
+p('Any omitted open piece of either ball contains a momentum Weyl detector of that species. Its vacuum expectation is nonzero and the impulse multiplies it by exp(<i>i</i>∫<i>Fh</i>), with the profile centred on that species. Choose a real test <i>h</i> supported there and rescale to obtain a nontrivial phase. Thus both balls must be covered. Their outermost points force the diameter, and the midpoint achieves it.')
+equation(r'R_{\min}(\ell)=1+\ell/2,\qquad R_{\parallel}=1\quad{\rm for\ every}\ \ell\geq 0.',16)
+with open('registration.csv',encoding='utf8') as f:
+    reports=list(csv.DictReader(f))
+table([('Offset','Energy','Radius','Slab ceiling, bits','Ball ceiling, bits')]+
+      [(r['offset'],r['energy'],r['min_radius'],format(float(r['longitudinal_bits']),'.3f'),
+        format(float(r['sphere_bits']),'.3f')) for r in reports if r['offset'] in ('0','2','8')],
+      [65,72,80,141,U-358],row=20)
+p('These ceilings evaluate 2π times energy times the indicated length divided by ln 2. They are budgets for localized ensembles of that mean energy. A single fixed impulse carries no label by itself.',6,11.8,15)
+end([('Two-cut identity',note_link('trace-test',11)),('Weyl conventions',mod(3)),('Physical entropy comparison',prev(8))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
