@@ -243,9 +243,99 @@ def product_scaling():
                     'proper subset would give a separate term')
     print('Both three-factor trials require a single common replica.')
 
+
+def direct_pair():
+    # F uses the trace weights of G and the two opposite single-arm steps.
+    E=Q()
+    for a in range(2,33):
+        for b in range(1,a):
+            if math.gcd(a,b)==1:
+                t=Q(a,b)
+                h,u,_=old.mass(t)
+                lam=h[1]**2*old.mass(t*t)[0][1]
+                E+=lam**2*h[1]*u[1]*(1+1/t)
+    E+=2/(7*old.V[0]**7*32**7)
+    print('Opposite-pair second moment < '+outward(E,False))
+    require(E<Q('6.75e-6'),'pair energy')
+    E=Q('6.75e-6')
+    B=Q('.027')
+    def sqrtup(x):
+        return Q(1+math.isqrt(x.numerator*10**48//x.denominator),10**24)
+    rows=[]
+    for T in [Q(3,2),Q(4,3)]:
+        lam=response(T)[1]
+        for r in [Q(1),Q(2),Q(5,2),Q(3),Q(6,5)]:
+            h,u,_=old.mass(T,r)
+            p=mul(h,u)
+            first=8*lam[0]*(1-1/T)*p[0]
+            outer=(T-1)*sqrtup(E*p[1]/T)*B**2
+            # After the cubic term, bound 2^n-2 by 2^n for n>=5.
+            rem=(8**3*(outer+6*E*B)/6+
+                 8**5*B**2*(outer+32*E*B)/120/(1-(16*B)**2/42))
+            lower=max(Q(),first-rem)
+            if T==Q(3,2) and r==2:
+                require(lower>Q('.0005'),'full strength main split')
+                print('At 8, t=3/2 and first step 2: imaginary magnitude > '+outward(lower,True))
+            if T==Q(4,3) and r==1:
+                require(lower>Q('.000078'),'second anchor')
+            rows.append([str(T),str(r),str(T/r),outward(first,True),outward(rem,False),
+                         outward(lower,True) if lower else '0'])
+    save('pair','total first second linear_lower remainder_upper guaranteed',rows)
+    print('Probability of the trace filter %.10f'%float(sum(old.V)/sum(old.Z)))
+
+
+def var_defect():
+    # Compare the first three moments of f and eta after a common past-only filter.
+    rows=[]
+    import scipy.integrate as si
+    for lam in [.51,.6,1.,2.,4.]:
+        h=lambda n:(lam-n)/(lam+n)
+        nums=[]
+        for a in (1.,.75):
+            # Divide by the original pulse integral, so the bare density integrates to one.
+            f=lambda u:30*(u-a)**2*(a+1-u)**2
+            def c(u):
+                return 2*lam*u**lam*si.quad(lambda v:f(v)/v**(1+lam),max(a,u),a+1)[0]
+            area=[]
+            for j in range(3):
+                orig=si.quad(lambda u:u**j*f(u),a,a+1)[0]
+                n=c(a)*a**(j+1)/(lam+j+1)+si.quad(lambda u:u**j*(c(u)-f(u)),a,a+1)[0]
+                require(abs(n-h(j+1)*orig)<3.e-12,'moment transfer')
+                area.append(n)
+            nums.append(area[0]*area[2]-area[1]**2)
+        defect=-(11/16)*8*lam/((lam+1)*(lam+3)*(lam+2)**2)
+        close(nums[0]-nums[1],defect,1.e-11)
+        rows.append([lam,*[f'{x:.11f}' for x in (*nums,defect)]])
+    save('moments','lambda f_invariant eta_invariant defect',rows)
+    print('30 real moments. Common phase changes translation invariant in every test.')
+
+
+def sparse_test():
+    rows=[]
+    for L in (16,32,64,128,256,512,1024):
+        # Fundamental phase changes only above sqrt(L).
+        count=fixed=0
+        power=0.
+        for den in range(1,L+1):
+            for num in range(den+1,L+1):
+                if math.gcd(num,den)!=1 or num>4*den:
+                    continue
+                count+=1
+                if num*num<=L:
+                    fixed+=1
+                else:
+                    power+=abs(1-phase(kappa(num/den),.51))**2
+        rows.append([L,count,fixed,shape(math.sqrt(power/count))])
+    save('heights','height labels untouched rms_phase_change',rows)
+    print('Height 1024: '+str(rows[-1][2])+' untouched labels among '+str(rows[-1][1])+
+          ', RMS phase change '+rows[-1][-1]+'.')
+
 if __name__=='__main__':
     window_test()
     norm_bound()
     interpolation()
     path_test(restricted_cell())
     product_scaling()
+    direct_pair()
+    var_defect()
+    sparse_test()
