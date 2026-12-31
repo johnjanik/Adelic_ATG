@@ -268,6 +268,74 @@ p('Page 5 gives the second inclusion by norm closure. Equality there is not assu
 note('Immediate overlap',
      'Even without rotating the reading, [E,B] = (T* − T)/4 has norm 1/4. In any local realization the writer and reader cannot occupy disjoint intervals of the same chiral line. In a spacetime net, noncommutation would rule out spacelike separation. It allows null or timelike separation.')
 end([('Internal clock',window(5)),('Marked arrows',mark(3)),('Local intervals',em(13))])
+
+
+begin(7,'Arithmetic weights    /    Which part of the reader matters?','The first step and the next one',
+      'An edge that cannot see the initial sign directly contributes to the actual reply. This makes a change in its placement relevant to the experiment.')
+p('Write Δ<sub>D</sub>(<i>t</i>) for the plus probability minus the minus probability after two legs with final selection <i>D</i>. The input difference takes the value 2<i>a</i><sub>1</sub> on each orientation of <i>w</i>. It has norm at most 4<i>a</i><sub>1</sub> by the cross terms in the Kraus formula. Hence')
+equation(r'|\Delta_D(t)-a_1 k_D t^2\,\mathrm{Re}\,\zeta_t|\leq 4a_1\mathcal{E}_D(t),'
+         r'\qquad \mathrm{Re}\,\zeta_t\geq 1-2\omega^2t^2.',16)
+p('The final inequality follows from the square average on page 5. Ratios to the full leading coefficient reduce to ψ(<i>D</i>)/ψ(<i>P</i>). The second step begins on <i>PF</i>. A point reached by one step from a point without a predecessor has one predecessor and lacks a second. Thus')
+equation(r'F=P_{1/b}(1-P_{1/b^2}),\qquad \psi(PF)=\psi(P_bP_{1/b})-\psi(P_bP_{1/b}P_{1/b^2}).',16.8)
+table([('Final source','State mass','Leading share','Signal floor'),
+       ('P, full','0.40662799','100%','3.76 × 10⁻¹⁵'),
+       ('E, written step','0.32868138','80.83098%','3.01 × 10⁻¹⁵'),
+       ('PF, second step','0.06912639','16.99991%','5.20 × 10⁻¹⁶'),
+       ('P − E, all later steps','0.07794660','19.16902%','6.12 × 10⁻¹⁶')],
+      [149,103,112,U-364],row=22)
+p('Masses and shares are rounded. The last column bounds the magnitude at <i>t</i> = 0.002 per leg. All four differences are negative. The last row includes the second step. No practical sensitivity is assumed.')
+heading('Verify the masses directly')
+p('Set <i>v</i> = 1/<i>x</i>. For a finite list including the identity split the <i>v</i> axis at every multiple of each label <i>q</i> = <i>a</i>/<i>d</i> in lowest terms. Require <i>v</i> at least the largest label. On each open cell put <i>j</i> = floor(<i>v</i>/<i>q</i>). The finite component must be a multiple of <i>dL</i><sub>j</sub>/gcd(<i>a</i>, <i>L</i><sub>j</sub>).')
+p('Take the least common multiple of these constraints. Divide log of the endpoint ratio by that integer and by <i>Z</i>. Summing through shell 64 with the tail on page 17 gives the table. The three nonidentity labels are necessary for the second step.')
+end([('Domain integrals',front(9)),('Original response',prior(9)),('Local source test',prior(3))])
+
+
+begin(8,'Positive result    /    Conditional expectation','A reader that belongs to the writer',
+      'The arithmetic state picks a unique reduction to the writing algebra. One can also match the two original probabilities exactly with a calibrated reader in that same algebra.')
+heading('The canonical reduction')
+p('The internal modular action rotates <i>T</i> and fixes <i>E</i> and <i>F</i>. Takesaki’s theorem gives a unique normal ψ-preserving conditional expectation onto the writer algebra. On the original reader this is')
+equation(r'\mathbb{E}_{\mathcal{W}}^\psi(B)=\frac{1}{2}+\frac{T+T^*}{4}=\frac{1}{2}+C_E.',18)
+p('Indeed the compression to <i>S</i> is already in the writer algebra. Its cross terms with 1 − <i>S</i> disappear by bimodularity, and the centered part on the complement has zero diagonal expectation. The two internal phase settings of this reduced reader generate exactly the writer algebra.')
+p('There is also an exact simulation at the input. Apply the expectation to the entire effect 1/2 + <i>Z</i><sub>t</sub>(<i>P</i>). This preserves probabilities for every initial channel with Kraus operators in the writer algebra, by bimodularity and state preservation. It computes the statistics of a specified protocol. It does not execute the intermediate reset.')
+heading('Keep both legs and change only the final readout')
+p('The average of ψ<sub>+</sub> and ψ<sub>−</sub> is diagonal. Page 4 makes both mean probabilities exactly 1/2, for the full and the reduced readout, at every duration. Matching their differences therefore suffices. At fixed <i>t</i> use')
+equation(r'B_{\rm match}=\frac{1}{2}+g(t)C_E,\qquad g(t)=\Delta_P(t)/\Delta_E(t).',17.6)
+p('This is an effect for |<i>g</i>| ≤ 2 because <i>T</i> is a matrix unit. A single gain then works for both signs, with no access to the sign during detection. The ratio tends to 1.2371494 as the durations shrink. At 0.002 the certified interval is 1.14 &lt; <i>g</i> &lt; 1.34. Exact agreement uses the exact ratio.')
+note('Why equality on the signs is a limited conclusion',
+     'Apply the original sign preparation on PF instead of E and read immediately. The full effect has contrast cd ψ(PF), about 0.03318. Every matched effect above has zero contrast on that control. The reduced reader is intrinsic once the writer is specified. Calibration requires response data.',True)
+end([('Takesaki (1972)',takesaki),('Arithmetic state',window(6)),('Channel definition',prior(3)),('Two legs',prior(8))])
+
+
+begin(9,'Completion    /    A criterion using possible writings','Which writes would recover every read?',
+      'The full reader can be reconstructed from a family of writing operations indexed by the number of consecutive predecessors. This gives a sufficient localization test at each resolution.')
+p('Let <i>D</i><sub>j</sub> denote the position projection with at least <i>j</i> consecutive predecessors. The layer <i>A</i><sub>j</sub> has exactly <i>j</i>. Define')
+equation(r'D_0=1,\quad D_j=w^j(w^*)^j=\prod_{i=1}^j P_{b^{-i}},\quad'
+         r'A_j=D_j-D_{j+1},\qquad T_j=wA_j.',16.5)
+p('A step increases the count by one, so <i>T</i><sub>j</sub> has source <i>PA</i><sub>j</sub> and range <i>A</i><sub>j+1</sub>. In particular <i>T</i><sub>0</sub> = <i>T</i>. The common domain of infinitely many predecessors is null by the bound on page 10. Consequently')
+equation(r'w=\sum_{j\geq 0} T_j\quad\mathrm{strongly},\qquad'
+         r'\mathrm{vN}(1,T_0,T_1,\ldots)=\mathcal{R}.',17.3)
+p('The sum and adjoint sum converge strongly by orthogonality of their respective source and range projections. Each term is already in the reader history by its formula. At any given cut, inclusion of all the layer writers in its algebra is therefore equivalent to inclusion of the full internally rotated reader. Apply the same argument at each stage to the corresponding transported operators.')
+heading('Why every finite list misses a full norm contribution')
+p('Let <i>N</i> ≥ 1. Even grant every diagonal record along with the first <i>N</i> transitions. Consider the diagonal unitary and the omitted forward steps')
+equation(r'Z_N^{\rm par}=\sum_{j\geq0}(-1)^{\max(0,j-N)} A_j,\qquad W_N=wD_N.',17)
+p('It commutes with the granted algebra and conjugates <i>W</i><sub>N</sub> to its negative. The omitted centered part (<i>W</i><sub>N</sub> + <i>W</i><sub>N</sub>*)/4 has norm 1/2. Indeed there are arbitrarily long chains. Choose a small real interval allowing every forward step in a prescribed finite list and intersect the finitely many divisibility conditions. This has positive measure. Start the test at least <i>N</i> steps along it, restricting to one starting layer of positive mass.')
+p('Successive images of a unit vector there are orthonormal. On <i>m</i> consecutive sites the compression has top eigenvalue cos(π/(<i>m</i> + 1))/2. Taking the limit gives the norm. Subtracting the parity conjugate thus bounds the distance of <i>B</i> from the granted algebra below by 1/2. The scalar 1/2 attains it.')
+end([('Partial arrows',mark(3)),('Finite domains',front(9)),('Position reconstruction',detect(13))])
+
+
+begin(10,'Finite precision    /    An estimate for the actual preparations','Eleven layers suffice for this experiment',
+      'The omitted part is large in norm. Its probability is tiny on the prepared states, uniformly in the duration of both legs. These are exact state-dependent estimates for the arithmetic window.')
+p('Truncate the final reader by keeping the first <i>N</i> transitions in the sum for <i>w</i>. The resulting effect is still positive and at most one. In trace square norm the omitted part has squared size τ(<i>PD</i><sub>N</sub>)/8 by the two distinct degrees. The partial shift through <i>N</i> consecutive steps has the same trace on its source and range. Its source requires <i>x</i> ≤ <i>b</i><super>−N</super>, and the denominator 2<super>N</super> must divide the finite input. Thus')
+equation(r'\tau(PD_N)\leq\tau(D_N)\leq\frac{1}{V}\min\left\{3^{-N},'
+         r'\frac{b^{-N}}{L_{\lfloor b^N\rfloor}}\right\}=:h_N^*.',17)
+p('The second bound uses the divisibility in the starting shell. Let <i>d</i><sub>ψ</sub> be the trace square norm of the density of ψ. Its square is <i>V</i>Σ(1/<i>L</i><sub>j</sub>)/<i>Z</i>², summing from one, by integrating 1/<i>x</i>² on each shell. A two-Kraus channel with contractions costs at most a factor two in this norm. The initial product density has norm at most 8<i>d</i><sub>ψ</sub>².')
+p('Each leg preserves trace square norm. Taking a marginal is contractive for the normalized trace. The fresh states multiply the norm by at most 2<i>d</i><sub>ψ</sub>². Cauchy-Schwarz now gives the following bounds for each sign.')
+equation(r'|p_{\pm}-p_{\pm}^{(N)}|\leq 16d_\psi^4\sqrt{h_N^*/8}.',17.3)
+table([('Layers','Starting shell at least','One probability','Sign contrast')]+
+      [(r['layers'],r['depth'],f"{float(r['one_probability']):.4g}",f"{float(r['two_sign_contrast']):.4g}") for r in data('layers') if 7<=int(r['layers'])<=12],
+      [75,148,142,U-365],row=19)
+p('Entries show rounded upper estimates. At eleven layers the contrast error is below 7.28 × 10<super>−19</super>, under 0.02% of the certified full contrast at 0.002. This counts selected transitions. The precision, shared tensor cost and null energy of implementing those transitions are separate quantities.')
+end([('Shell cutoff',window(6)),('Window bounds',front(9)),('Reset definition',prior(8))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
