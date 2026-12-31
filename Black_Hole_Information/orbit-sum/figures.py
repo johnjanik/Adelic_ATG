@@ -175,9 +175,32 @@ def intervals():
     g.finish()
 
 
+def thresholds():
+    g=Chart('scan.pdf','An integrated position response with both signs',218)
+    rows=table('gap')
+    g.text(4,199,'Two position thresholds at strength 1000',navy,12.5,True)
+    g.text(4,181,'Integrated slope in billionths per modular time. Estimates at 101 gaps.',grey,10)
+    x=lambda d:42+407*d/math.log(2)
+    y=lambda r:130+15.5*r
+    for r in [-6,-4,-2,0,2]:
+        g.segment(x(0),y(r),x(math.log(2)),y(r),navy if r==0 else grid,.78)
+        g.text(31,y(r)-3,str(r),navy,9,False,'right')
+    for d in [0,.1,.2,.3,.4,.5,.6,math.log(2)]:
+        g.text(x(d),18,'ln 2' if d>.68 else f'{d:g}',navy,9.5,False,'center')
+    g.curve([(x(float(t['gap'])),y(float(t['response']))) for t in rows],blue,2.1)
+    for i,dx,dy,col in [(32,-1,12,rust),(79,0,11,teal),(100,0,-14,rust)]:
+        a=x(float(rows[i]['gap']))
+        b=float(rows[i]['response'])
+        g.dot(a,y(b),col)
+        g.text(a+dx,y(b)+dy,f'{b:+.2f}',col,10,True,'center')
+    g.text(245,3,'Separation in log density',navy,10,True,'center')
+    g.finish()
+
+
 if __name__=='__main__':
     install()
     breakdown()
     vertices()
     calibration()
     intervals()
+    thresholds()
