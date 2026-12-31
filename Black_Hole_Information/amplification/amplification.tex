@@ -149,4 +149,88 @@ Set $A=A_1A_2A_3$, $T=B_1B_2B_3$ and $Q=B_1$. The joint label $T$ is exactly the
 For $P=\prod_{p\le23}p$, residues modulo $90P,90,(90P)^2$ respectively suffice to decide both tests on each arm. This requires at most $35,7,69$ additional bits. The labels are controls on the original positions. Measuring the fine labels into a discarded register could destroy the coherence being tested.
 
 \boxx{\tagline{Local signs}In a fixed order run through all $64$ choices $\gm=(a_1,b_1,a_2,b_2,a_3,b_3)\in\{\pm1\}^6$. On a fresh record apply $Z_\gm=\prod_i a_i^{A_i}b_i^{B_i}$ locally. Use the known sign $\ch=\prod_i a_i b_i$ to set the kick direction. Every record is used.}
+\pg{05}{How local signs isolate a current}{A CHARACTER IDENTITY ON EVERY ORBIT}
+In the $\gm$ trial use the state $\rho_\gm=Z_\gm R Z_\gm$ in source units. Write $\av{O}$ for its full, normalized expectation after integrating orbits. Define
+\[
+ Q_t=U(t)^*QU(t),\qquad
+ S_\sg(s,t)=\frac1{64}\sum_\gm\ch\,\av{Q_t}.
+\]
+This is the first-order meter response to the kicks below. The signed average has a simple matrix identity before integration,
+\[
+        \frac1{64}\sum_\gm\ch\,Z_\gm R Z_\gm=ART+TRA .
+\]
+Indeed for an entry to survive each of the six signs must occur an odd number of times between the two positions. On each arm one position must have label $A_i$ and the other $B_i$. As the level increases, the first two coordinates increase and the third decreases. All three orientations agree. This rules out every mixed assignment.
+
+\subh{Which part of the previous experiment survives?}
+For each $i$ in $T$ the contribution is
+\[
+             g_i(t)=2\real\bra{i}RAQ_t\ket{i},\qquad g_i(0)=0.
+\]
+Here $Q$ is one on $T$ and zero on $A$. Differentiating $Q_t$ gives
+\[
+             g_i'(0)=\sum_{j\in A}2\imag(R_{ij}H_{ji}).
+\]
+This is the directed edge current of the \delay{4}. The unread initial measurement there removed cross terms, giving the opposite sign for the edges it cut. The present filter retains the indicated edges and includes the entire orbit in their evolution.
+
+\boxx[alert]{\warn{Different readout}A fully read tag cannot be used in place of a coherent input. Our signal at finite $t$ can have an even part in $t$. We bound each polarity separately using $S_-(s,t)=S_+(s,-t)$. We make no deterministic claim about pooling all high outcomes.}
+\pg{06}{A large contribution on a rare set}{ARITHMETIC WEIGHT OF THE ENDPOINTS}
+At a tagged position move down by $r_*=9/5$ to the base. Use this base for all levels on that orbit occurrence. The first two base coordinates are above $1/2$ and at most $5/9$. The third is above $(47/50)^2$ and below one. The base satisfies all three $A$ labels.
+
+The level interval is $(47/50,2)$. Among primes through 23 a reduced numerator must divide 18 and the denominator must divide 10. The full list using just these primes is
+\[
+                     1,\quad 6/5,\quad 3/2,\quad 9/5 .
+\]
+Each passes the third shell because every integer through $\lfloor r^2/x_3\rfloor$ divides $3(18/r)^2$ at the indicated level $r$, using the base $x_3$. Both other arms stay in their first shell. On these four positions $A$ selects only the base, $Q$ and $T$ only the top. Every extra level has a prime above 23 in its ratio to every member of the list.
+
+\subh{Mass for the sum on page 5}
+In base units the measure of all these occurrences is
+\[
+ p_*=\frac{\prod_{p\le23}(1-p^{-1})(1-p^{-2})}
+ {4(18\cdot10)^2 VZ^2}
+ \log(234/231)\,\frac{25}{256r_*}\,\log(72/71).
+\]
+The factors come from the exact valuations, divisibility and squarefree residual on the base boxes, followed by two state integrals and one trace integral. Requiring one factor of 3 in the residual costs $1/4$ given the squarefree test. Direct integration gives
+\[
+       1.340708313\,10^{-11}<p_*<1.340708314\,10^{-11}.
+\]
+\boxx{\tagline{Counting}Each tagged position contributes separately even when two such four-position lists intersect. The number $p_*$ is a weight before the pulse. It is never used as a success probability for postselection.}
+\pg{07}{Uniform control of the other positions}{WHY THE ERROR IS QUADRATIC}
+For one occurrence put $m=\min d_i$, $M=\max d_i$, $w=M-m$, $\ell=\log(M/m)$ and $f_i=g_i(t)/t$ with the limit at zero. For a change $G\mapsto G+vB_0$ we have
+\[
+ |\partial_v^j\partial_t^k f_i|
+ \le \frac{w\ell^{k+1}}{2(k+1)}(6|s|\|B_0\|)^j .
+\]
+Indeed $f_i=\int_0^1 g_i'(ut)\,\dd u$. Center $D$ in $R$ at its midpoint since $\bra i A=0$, and center $Q$ by $1/2$ inside the clock derivative. Their norms are bounded by $w/2$ and $1/2$. Each time derivative costs $\ell$ by centering $\log D$. Ordered integration bounds each derivative of one pulse factor by $|s|\|B_0\|$ per order. The six factors give the multinomial bound. For derivatives in $s$ replace $|s|\|B_0\|$ by $\|G\|$.
+
+\subh{Retain the entire exterior block}
+Remove only the off-block coupling $B_0$ between the four positions and their complement. Reinsert it with coefficient $v$. A sign change on the complement conjugates $v$ to $-v$ and fixes the masks and $\ket i$. Thus $f_i$ is even in $v$. Taylor's bound from zero to one is at most
+\[
+           \tfrac{1.06\cdot0.76}{4}(6\cdot1002)^2\|B_0\|^2.
+\]
+The rectangle's squared Hilbert--Schmidt norm bounds $\|B_0\|^2$. Sum $8\lambda_{a/b}^2$ over reduced $1<a/b<100/47$, $a\le96$, with a prime above 23 in $ab$. Add $8\cdot25/(6\cdot96^6)$ since $\lambda_{a/b}<5/a^4$ (\orbits{5}). This bounds the square by $2.717\,10^{-10}$.
+
+For the mean each possible edge has an extra factor at most $29^{-2}$. A large numerator prime $p$ in the actual move requires $p^2\mid Y_3$, a denominator prime requires $p\mid Y_1,Y_2$. The four levels are units there and these Haar coordinates are unrestricted under the base test. Sum the expected squares term by term. The pointwise charge is below $0.001978$, the mean below $0.000002351$.
+\pg{08}{Both signs over the entire interval}{A DIRECTED CALCULATION}
+On the four positions alone, index the levels from 0 to 3. The top contribution is $2\real(R_{03}U_{30}\overline{U_{33}})$. Expand both clock entries in spectral coordinates. In each product replace $e^{\ii t y}$, $y=\log(d_k/d_l)$, by
+\[
+     \frac{e^{\ii t y}-1}{t}
+     =-\frac{t}{2}\left(\frac{\sin(ty/2)}{t/2}\right)^2
+       +\ii\frac{\sin(ty)}{t}.
+\]
+This gives the normalized response since the constants sum to zero.
+
+\noindent\includegraphics[width=\linewidth]{signal.pdf}
+
+Use $s=998+j/4$ through $1002$ and signed delays $k/32$ through $\pm1/2$. The row sum bounds $\|G\|<0.008$ on this block. Use 88 Taylor degrees for $W$ with remainder at most $9^{89}/89!<10^{-28}$, and 12 alternating terms for each sine quotient. The arithmetic in \texttt{edge.py} uses outward intervals. All 561 values lie between $0.0040866180$ and $0.0044772949$.
+
+Apply the second derivatives on p.~7 with $w=0.8$ and $\ell<0.6$. Bilinear interpolation adds at most
+\[
+ .24\left(\frac{.048^2}{8\cdot4^2}+\frac{.6^2}{3\cdot8\cdot32^2}\right)
+ =0.000007835625 .
+\]
+\boxx{\tagline{Unconditional signal}Add the mean charge from p.~7 and multiply by $p_*$. For $0<t\le1/2$ we obtain
+\[
+     a=5.46\,10^{-14}<\sg S_\sg(s,t)/t<b=6.02\,10^{-14}.
+\]
+The limit obeys the same strict inequalities.}
 \end{document}
