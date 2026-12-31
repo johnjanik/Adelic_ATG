@@ -83,7 +83,7 @@ A separate validation run of 202 million addresses places a doubling calibration
 
 \boxx[alert]{\warn{Interpretation}There is no accumulation of probability at any position. A direction of circulation can be a property of a particular correlation. The calculation gives no universal direction of energy flow or physical time.}
 
-{\small\color{grey}Research baseline \texttt{9271ff3}. Pages 2--11 give definitions and proofs. Pages 12--18 develop the statistical tests. Pages 19--24 compare the sums and derive a test using only position thresholds.}
+{\small\color{grey}Research baseline \texttt{9271ff3}. Pages 2--11 give definitions and proofs. Pages 12--18 develop the statistical tests. Pages 19--25 compare the sums and derive a test using only position thresholds.}
 \pg{02}{What exactly is being summed?}{THREE WAYS OF COUNTING EDGES}
 Write $c=6/5$, $v=7/6$, $y=7/5=cv$. The previous calculation retained complete three-position orbits of ratios $1,m,y$ with $m=c$ or $v$. Now keep every arithmetic position. Compute the pulse and the modular generator on its entire orbit before reading any current.
 
@@ -424,4 +424,95 @@ The total uses the directly sampled marked score. Subtracting the worst extremes
 \boxx{\tagline{The overlap question}Under the validation model every crossing in this interval gives a negative sum when all marked edges count once. Keeping every complete loop gives a positive sum. Both observations use the same arithmetic weights and the same full pulse.}
 
 The test does not exclude other calibrated strengths outside this window. Opposite pulse polarity reverses every current at the same magnitude. The calibration itself can depend on the address convention.
+\pg{19}{Where does the reversal come from?}{COMPARISON AT THREE PULSE STRENGTHS}
+All entries are unconditioned estimates in billionths per unit modular time. Parentheses give one estimated standard error. The last row has no simultaneous sign guarantee.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+&140&400&1000\\\midrule
+$\marksum$&$+9.762\ (0.002)$&$-42.207\ (0.012)$&$-4.027\ (0.017)$\\
+$\loops$&$+0.277\ (0.0003)$&$-0.925\ (0.002)$&$+1.600\ (0.003)$\\
+$\asc$&$+56.760\ (0.044)$&$-193.779\ (0.194)$&$-21.644\ (0.083)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subh{The large contribution is on the first short edge}
+At 1000 the three rising currents in order $c,v,y$ are estimated at
+\[
+         -3.74952,\qquad -0.64453,\qquad -0.36669.
+\]
+Subtracting the last gives $-4.02736$. A long-edge reversal alone cannot explain this result. Most of the negative contribution comes from the short $6/5$ step, including its occurrences with different partners.
+
+\subh{A different balance for complete loops}
+For $\loops$ at the same strength the original isolated orbits contribute about $+1.65166$ and the larger orbits about $-0.05186$. At 400 those contributions are $+0.13308$ and $-1.05841$. Even counting only complete marked paths allows the larger orbits to dominate at other strengths.
+
+\boxx{\tagline{A second sign change}At 140 the simultaneous lower bound for $\marksum$ is $+8.64$. At 400 the upper bounds for $\marksum$ and $\loops$ are respectively $-41.07$ and $-0.33$. Combining 400 with p.~18 gives evidence for a zero of $\loops$ between 400 and 998. Neither benchmark is asserted to satisfy the calibration.}
+
+As a check, $\asc$ was recomputed separately from the sampled lists in the threshold calculation on the following pages.
+\pg{20}{A test using only position thresholds}{NO ARROW LABELS IN THE MEASUREMENT}
+The unmarked sum has a direct meaning. Let $L=\log h$ be the original log density. First perform an unread binary measurement at $L=\alpha$. After a small delay with the prepared clock, read the probability that $L\ge\alpha+\delta$, for $\delta\ge0$. Denote its derivative at zero delay by $S_s(\alpha,\delta)$.
+
+\subh{An exact identity}
+Write $P=\un_{L\ge\alpha}$. On each orbit the binary measurement replaces $R$ by $R'=PRP+(1-P)R(1-P)$. The initial vector convention gives $\dot R'=\ii[H,R']$ at that instant. For each position above the second threshold its full row sum was zero. Only currents from positions below the first threshold were removed. Thus, in units of the minimum source, the measured slope is
+\[
+           -\!\!\sum_{L_b<\alpha,\ L_a\ge\alpha+\delta}\Js_{a\leftarrow b}.
+\]
+Here $L_a$ includes the common log density at the minimum. The allowed interval of $\alpha$ for each edge has length $(\log(a/b)-\delta)_+$. Integrate over the state and over the threshold.
+
+\boxx{\tagline{Position response}For any pulse and any nonnegative gap,
+\[
+ \begin{aligned}
+ B_s(\delta)&=\int_{\mathbb R} S_s(\alpha,\delta)\,\dd\alpha\\
+    &=-\sum_{z>1}(\log z-\delta)_+ I_z(s)\\
+    &=\sum_{z>1}\min(\delta,\log z)\,I_z(s).
+ \end{aligned}
+\]
+The last step uses exact log cancellation. Absolute integrability follows from pp.~5--6.}
+
+This is a scan of binary experiments. It never asks if another arrow exists or whether a loop closes. A shift of the reference density by an overall scale merely translates the scan. The integral is a sum rule. There is no uniform probability on the real line.
+\pg{21}{How much of the current can be recovered?}{EXACT CONSEQUENCES OF THE THRESHOLD RESPONSE}
+\subh{A zero and a nonzero derivative}
+For $\delta=0$ every individual measurement has zero initial slope. Its removed current across the cut vanishes by stationarity. For positive gaps the two cuts can separate three positions. Absolute convergence and dominated convergence give
+\[
+      B_s(0)=0,\qquad B_s'(0+)=\asc(s),\qquad
+      \lim_{\delta\to\infty}B_s(\delta)=0 .
+\]
+This is a derivative in gap of the integrated time slope. It does not interchange the two measurements.
+
+\subh{Recovering individual ratios}
+At a positive gap the left derivative sums $I_z$ with $\log z\ge\delta$, and the right derivative sums those with $\log z>\delta$. Their difference at $\delta=\log r$ is exactly $I_r$. In distributions on the open half-line,
+\[
+             -B_s''=\sum_{z>1} I_z(s)\,\delta_{\log z}.
+\]
+The atoms can be dense. Absolute summability suffices for the one-sided limits, even when there is no open interval separating one ratio from all the others. Taking differences of the three recovered weights returns $\marksum$. Loop multiplicities would require joint information about the presence of a third vertex.
+
+\subh{Another sum with a strict weak-pulse sign}
+Integrating the first sum on p.~20 yields
+\[
+      \int_0^\infty B_s(\delta)\,\dd\delta
+              =-\tfrac12\sum_{z>1}(\log z)^2 I_z(s).
+\]
+On each ordered triple let $a,b>0$ be its two successive log gaps. Its positive short-edge cubic coefficient from p.~7 enters with weight $((a+b)^2-a^2-b^2)/2=ab>0$. Thus this integrated response is strictly positive for sufficiently small positive strength. Likewise at fixed $\delta$ the cubic weight is $\min(a,\delta)+\min(b,\delta)-\min(a+b,\delta)\ge0$. The log moments needed for both statements follow as on p.~6.
+\pg{22}{The same pulse can give both signs}{EXPLORATORY POSITION SCAN AT STRENGTH 1000}
+\noindent\includegraphics[width=\linewidth]{scan.pdf}
+
+The scan uses the complete-orbit estimator of p.~13. The three marked spacings are examples of threshold gaps. At each gap all rational ratios enter. Numbers below are in billionths, with one estimated standard error.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Gap or summary&Estimate&Standard error\\\midrule
+$\delta=\log(7/6)$&$-3.6534$&$0.0126$\\
+$\delta=\log(6/5)$&$-4.4764$&$0.0149$\\
+$\delta=\log(7/5)$&$-3.2636$&$0.0166$\\
+$\delta=0.79\log2$&$+1.6281$&$0.0102$\\
+$\delta=\log2$&$-0.4572$&$0.0067$\\
+Integral over all gaps&$-1.1048$&$0.0082$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The integral uses the exact squared-log weight on every sampled pair. The plot stops at $\log2$, so its displayed area gives only part of that statistic. Direct dephasing and integration over all threshold cells verified the identity to $10^{-13}$ in 180 finite examples.
+
+\boxx[alert]{\warn{Exploratory finding}The positive example was identified in the scan. These estimates reuse the validation addresses after the original tests. They have no simultaneous coverage claim. They suggest that varying measurement resolution alone can reverse the response.}
 \end{document}
