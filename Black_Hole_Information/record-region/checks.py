@@ -80,12 +80,14 @@ def arithmetic():
     check(Q("9.75298e-10") < full[0] < full[1] < Q("9.75300e-10"), "whole reply")
     check(Q("1.65799e-10") < edge[0] < edge[1] < Q("1.65800e-10"), "second edge")
     check(a1[0] > Q("0.157767") and a1[0]**2/8 > Q("0.003111"), "energy floor")
+    active = [a1[i]/Q(12,25)/m[1-i] for i in range(2)]
+    check(Q("0.80830979") < active[0] < active[1] < Q("0.80830980"), "writer share")
     rows = []
     for label, pair in [
         ("mu_b", m), ("two_domains", mj), ("three_domains", triple),
         ("second_edge", p), ("share", fraction), ("a1", a1), ("a3", a3),
         ("D1", d1), ("abs_D2", d2), ("lambda", lam), ("abs_k", k),
-        ("whole_leading", full), ("second_leading", edge), ("energy_floor", [x*x/8 for x in a1])
+        ("whole_leading", full), ("second_leading", edge), ("writer_share", active)
     ]:
         low, high = pair
         scale = 10**23
@@ -106,7 +108,7 @@ def arithmetic():
     check(norm + 1/(win.V[0]**3*win.B**2) < M, "interaction norm")
     check(Q(win.log_box(2, 3)[1], win.D) < omega, "frequency")
 
-    rows = []
+    rows, matched = [], []
     for t in map(Q, ["0.0005", "0.001", "0.002", "0.004", "0.006", "0.01", "0.02", "0.03", "0.05"]):
         z = 2*M*t
         B = z*z/2/(1-z/3)
@@ -118,11 +120,21 @@ def arithmetic():
         locality = phase/4-eps
         lower = full[0]*phase*t*t - 4*a1[1]*error(d1[1])
         piece = edge[0]*phase*t*t - 4*a1[1]*error(p[1]/3)
+        upper = full[1]*t*t + 4*a1[1]*error(d1[1])
+        werr = 4*a1[1]*error(a1[1]/Q(12,25)/3)
+        wmin = full[0]*active[0]*phase*t*t - werr
+        wmax = full[1]*active[1]*t*t + werr
+        if wmin > 0:
+            matched.append([fmt(x) for x in (t, lower, upper, wmin, wmax, lower/wmax, upper/wmin)])
         if t == Q("0.002"):
+            check(wmin > Q("3.01e-15") and lower/wmax > Q("1.14") and upper/wmin < Q("1.34"),
+                  "binary reply simulation")
             check(eps < Q("0.0088") and locality > Q("0.2411"), "normalized spread")
             check(lower > Q("3.76e-15") and piece > Q("5.2e-16"), "finite probabilities")
         rows.append([fmt(x) for x in (t, eps, locality, lower, piece)])
     tabulate("reply", "leg relative_error distance_lower whole_lower second_lower", rows)
+    tabulate("matched", "leg total_lower total_upper writer_lower writer_upper gain_lower gain_upper", matched)
+    print("Writer share in (0.80830979, 0.80830980). Gain at 0.002 in (1.14, 1.34).")
     print("At 0.002 the normalized norm gap exceeds 0.2411.")
     print("Absolute sign contrasts exceed 3.76e-15 for the full reply and 5.2e-16 for its second edge.")
     return a1, d1
@@ -207,6 +219,8 @@ def graph_check():
         check(norm(both-k*fraction*C) < 1e-14, "operator coefficient")
 
     rows = []
+    writer = (T+T.T)/4
+    matched = []
     for t in (.002, .01, .08, .5, 2., 10., 40.):
         u = expm(1j*t*(K+G))
         v = u.conj().T
@@ -220,6 +234,15 @@ def graph_check():
             return final
 
         full, edge = reduced(C), reduced(C2)
+        own = reduced(writer)
+        mean = (prepare(X, 1)+prepare(X, -1))/2
+        check(abs(np.trace(mean@full))+abs(np.trace(mean@own)) < 1e-12, "centered mean")
+        if t < 1.:
+            gain = (np.trace(delta@full)/np.trace(delta@own)).real
+            check(0 < gain < 2, "matched gain")
+            for sign in (1, -1):
+                check(abs(np.trace(prepare(X, sign)@(full-gain*own))) < 1e-12, "both signs")
+            matched.append([fmt(x) for x in (t, gain, norm(C-gain*writer))])
         # Compare with the completely independent forward density update.
         after_one = v@product(delta, bias, third)@u
         middle = np.einsum('abcaec->be', after_one.reshape((n,)*6))
@@ -238,6 +261,7 @@ def graph_check():
             check(err < norm(pred-pred.conjugate())/5, "phase orientation")
         rows.append([fmt(x) for x in (t, norm(full), err, np.trace(delta@full).real,
                                       np.trace(delta@edge).real, norm(full*(1-w-w.T)))])
+    tabulate("simulation", "leg gain effect_difference", matched)
     tabulate("matrix", "leg norm normalized_remainder contrast edge leakage", rows)
     print(f"Checked two signed grades and both operator coefficients on {n**3} states.")
     print("Forward reset and backward effect agree at seven durations.")
