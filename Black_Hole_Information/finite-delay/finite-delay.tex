@@ -172,4 +172,90 @@ Equivalently the change on p.~4 is the sum over low positions $b$ of
  -2\real\langle b|R(1-P)U(t)^*QU(t)|b\rangle .
 \]
 Center $D$ as before and subtract $1/2$ from $Q$. The two scalar contributions vanish. The factor two cancels the resulting $1/2$. The pulse count is unchanged.
+\pg{06}{An outcome with a provable sign}{A FINITE SUBSET OF THE ORIGINAL HIGH OUTCOMES}
+At the final readout keep a bit $T$ defined by the following product of three local tests. Use $p\le23$ for the nine primes through 23 and $\nu_p$ for valuation. The real intervals are open on the left and closed on the right.
+
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}\toprule
+Arm&Range of $256x_i$&Finite condition\\\midrule
+1&$(231,234]$&$\nu_p(Y_1)=\nu_p(18)$ for every $p\le23$\\
+2&$(231,256]$&$18\mid Y_2$\\
+3&$(71,72]$&$Y_3=10^2 B$, with $\nu_p(B)\le1$ for $p\le23$\\
+ &&and $\nu_3(B)=1$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Because $234\cdot72=16848<16900=\lfloor(2C/3)256^2\rfloor$, this event implies $Q_n$ at every $n\ge8$. It commutes with the ordinary final bit. Keep a zero for every trial outside the specified event.
+
+\noindent\includegraphics[width=\linewidth]{levels.pdf}
+
+\boxx{\tagline{Theorem}For the initial bit $P_n$ on the entire input, every $n\ge8$ including infinity, $998\le s\le1002$ and $0<t\le1/2$,
+\[
+                p_T(t;s)-p_T(t;-s)<-2t\,(2.7\,10^{-14}).
+\]
+The same bound holds if the first measurement instead uses only $x_1\le9/16$.}
+
+The graph depicts a four-position part of the full orbit. All six edges enter its pulse. The proof controls every possible extension. It neither searches for isolated orbits nor requires the three extra positions to be tested by the observer.
+\pg{07}{Which positions must be present?}{THE ARITHMETIC CONTENT OF THE FINAL BIT}
+Write $r_*=9/5$ and rebase the tagged position at level $r_*$ relative to a lower address $\xi$. Pull its three intervals back by $r_*,r_*,r_*^{-2}$. At $\xi$ the first two real coordinates are above $1/2$ and at most $5/9$, and the third is between $(47/50)^2$ and one. The finite conditions there become
+\[
+ \nu_p(Y_1)=\nu_p(10),\quad 10\mid Y_2,\quad
+ Y_3=18^2B
+\]
+with the same residual $B$ as on p.~6. Thus $\xi$ is admissible and has these exact low-prime parts of the maximal square divisor root and the gcd, respectively 18 and 10.
+
+\subh{A complete list for moves using those primes}
+All levels lie in $(47/50,2)$. A reduced ratio involving only primes through 23 must have numerator dividing 18 and denominator dividing 10. The candidates in this interval are
+\[
+                         1,\quad 6/5,\quad 3/2,\quad 9/5 .
+\]
+All work. The first two arms stay in their first shell. In the third, every integer through $\lfloor r^2/x_3\rfloor$ divides $3(18/r)^2$ at each listed $r$.
+
+At the base $h<1$. At levels $6/5$ and $3/2$ the largest products of rounded eight-bit indices are $156\cdot162$ and $195\cdot104$, both at most $25351=\lfloor C256^2\rfloor$. Thus only the base is low on this block. Refinement preserves this split. The same split holds for the local $9/16$ cut. In this block $T$ marks the top alone.
+
+\subh{Other positions are permitted}
+The indicator of $T$ never tests a prime above 23. Every extra level involves a larger prime. Its ratio to any of the four listed positions still has that prime in its reduced numerator or denominator. Extra levels can interact strongly with each other. We will keep their entire dynamics.
+\pg{08}{Why the other positions cannot erase this bit}{A QUADRATIC ERROR BOUND ON THE FULL ORBIT}
+Split $G=G_0+B_0$ by removing just the rectangular couplings between the four positions and all others. Both diagonal blocks of $G$ remain intact. The off-block self-adjoint matrix $B_0$ has the same norm as that rectangle. Bound its squared norm by the sum of the squared entries of the rectangle.
+
+For a reduced $z=a/b>1$, $\lambda_z<5/a^4$ by the \orbits{5}. From each of four positions there are at most two moves per ratio. Only ratios below $100/47$ can occur. Page 7 gives
+\[
+\begin{aligned}
+ \|B_0\|^2 &\le8\left(\sum_{\mathcal D}\lambda_z^2+\frac{25}{6\cdot96^6}\right)\\
+          &<2.717\,10^{-10}.
+\end{aligned}
+\]
+Here $\mathcal D$ uses $a\le96$, $1<z<100/47$ and $ab$ divisible by some prime above 23. The remaining bound integrates $25x^{-7}$ from 96. The directed finite sum is in \texttt{certificate.py}.
+
+\subh{The absent linear term}
+Change the sign on the entire complementary subspace. This unitary fixes $D$ and both diagonal measurement masks and conjugates $G_0+vB_0$ to $G_0-vB_0$. Every final diagonal contribution, including that of the tagged position, is even in $v$. Taylor's theorem about zero therefore charges only a second derivative. With $w<1.06$ and $\ell<0.76$ the change in the normalized response is at most
+\[
+                \frac{1.06\cdot0.76}{4}(6\cdot1002)^2\|B_0\|^2
+                       <0.001978
+\]
+using the unrounded coupling bound. This holds uniformly for both initial tests.
+
+\boxx{\tagline{No isolation assumption}Other positions satisfying the same final condition can occur in an orbit. Apply the estimate to each occurrence and sum over them. No disjointness of the four-position subspaces for different occurrences is needed.}
+\pg{09}{A deterministic contrast on the original state}{DIRECTED MATRIX CALCULATION AND SOURCE MASS}
+On the four positions the first bit singles out the base and the last bit singles out the top. With $b=R_{11}$ in base notation, $M_{ij}=(d_i+d_j-2b)K_{ij}$ on p.~4. Evaluate that formula at integer $s$ from 998 to 1002 and delays $j/8$, $0\le j\le4$.
+
+The directed coupling and log intervals come from the \prior{10}. The row sums bound the block norm by $0.008$. For $W$ take 88 Taylor degrees with unitary remainder $9^{89}/89!<10^{-28}$. For the sine quotient use 12 alternating terms with $|t\log z|<0.3$. Round all arithmetic outwards on a $10^{-44}$ grid.
+
+\noindent\includegraphics[width=\linewidth]{budget.pdf}
+
+The largest grid upper bound is $-0.004165807880$. Page 5 gives a bilinear interpolation charge at most
+\[
+ \frac{0.8\cdot0.6}2
+ \left[\frac{(6\cdot0.008)^2}{8}+\frac{0.6^2}{3\cdot8\cdot64}\right]
+ =0.00012537 .
+\]
+Adding p.~8 leaves the response below $-0.002063$ per occurrence in base units.
+
+\subh{Integrate without conditioning}
+Let $D_*=\prod_{p\le23}(1-p^{-1})(1-p^{-2})/[4(18\cdot10)^2]$. The factor $1/4$ requires the squarefree residual to contain 3. The total state weight in base units is
+\[
+ \frac{D_*}{V Z^2}\log(234/231)\frac{25}{256r_*}
+                         \log(72/71)>1.3407\,10^{-11}.
+\]
+Multiply by the signed bound and then by $2t$ to obtain p.~6. This is the contrast of the joint outcome before any division by its probability.
 \end{document}
