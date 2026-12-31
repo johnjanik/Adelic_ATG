@@ -259,6 +259,43 @@ equation(r'B_D=R_{\parallel}H_D,\qquad \langle H_D\rangle=e^\eta E_+ + e^{-\eta}
 p('The last expression is the rest energy of the mean longitudinal momentum when both means are positive. Equality needs <i>R</i><sub>+</sub><i>E</i><sub>+</sub> = <i>R</i><sub>−</sub><i>E</i><sub>−</sub>. In the equal-width frame the spatial interval has radius <i>R</i><sub>∥</sub>. One cannot insert a smaller energy from another frame while holding that interval fixed.')
 end([('Modular translations',em(14)),('Longitudinal tests',note_link('fronts',17)),('Earlier physical comparison',prev(8))])
 
+
+begin(7,'Compatibility    /    Which cuts must persist?','What the arithmetic cuts constrain',
+      'For the free extension there is a precise difference between requiring a common flat wedge and requiring all independently displaced residue channels to be preserved.')
+heading('Flat cuts leave a channel operator free')
+p('First assume the new translations are second quantizations, commute strongly with the first translations and have the opposite modular weight. On one particle the earlier modular response calculation gives')
+equation(r'Q=\frac{A}{4p},\qquad A\geq 0\quad{\rm on}\ L^2(X,\nu),\qquad'
+         r'(P+Q)^2-(P-Q)^2=A.',16)
+p('Indeed 4<i>PQ</i> is defined by joint spectral calculus. Its bounded resolvent is decomposable in <i>p</i> and invariant under translations of log <i>p</i>. Taking matrix elements on a countable dense set makes it constant almost everywhere. This gives the asserted operator, including its domain.')
+p('Any such <i>A</i> commuting with real conjugation works for inclusion at every constant cut. In its real spectral representation apply the reflection of page 3 with κ = λ/4 on the positive spectrum. The zero part acts trivially. When the kernel vanishes the same unitary reflection argument gives standardness.')
+heading('Independent cuts force a multiplication operator')
+p('Now require the backward evolution <i>V</i> at every positive time to preserve each cylinder cut by inclusion. Separate a residue cylinder <i>B</i> from its complement <i>C</i>. The tensor product decomposition of the Fock space gives, for a fixed cut <i>s</i> on <i>B</i>,')
+equation(r'V(M_B[s]\otimes 1)V^*\ \subseteq '
+         r'\bigcap_t (M_B[s]\ \overline{\otimes}\ M_C[t])=M_B[s]\otimes 1.',15.4)
+p('The tail on <i>C</i> commutes with every bounded interval. Their Weyl operators act irreducibly, so the tail is scalar. Normal slice maps give the intersection. Taking all <i>s</i> now gives inclusion for the full type I factor on <i>B</i>. Interchanging <i>B</i> and <i>C</i> and taking commutants gives equality.')
+p('Since <i>V</i> fixes the vacuum, it preserves the closed subspace generated from it by the factor on <i>B</i> in both directions. Restrict to one particle. Every cylinder projection reduces the evolution, hence also <i>A</i>. These projections generate the maximal abelian multiplication algebra. It follows that <i>A</i> is multiplication by a nonnegative measurable function.')
+note('An additional restriction with a measurable consequence',
+     'If the unmarked one-particle line of constant channel profiles must also be invariant at all times, the multiplier is scalar. Apply its resolvent to the constant function. The cylinder condition by itself still permits the different scales of page 3.')
+end([('Tail argument',mod(8)),('Flat cuts',mod(9)),('Marked multiplicity',em(17)),('Half-line endomorphisms',lw)])
+
+
+begin(8,'Transverse symmetry    /    A necessary spectrum test','A sharp obstruction to plain reversal',
+      'One exact transverse Lorentz symmetry already rules out the simplest reciprocal construction as a physical translation pair in higher dimension. The test applies on the entire Hilbert space.')
+note('Necessary condition',
+     'Suppose the proposed translations extend to a strongly continuous Poincaré representation with at least one transverse spatial direction. On the positive spectral subspace of <i>P</i><sub>+</sub>, every spectral measure of 4<i>P</i><sub>+</sub><i>P</i><sub>−</sub> must be absolutely continuous with respect to Lebesgue measure.')
+heading('A proof using one null rotation')
+p('Write <i>A</i><sub>tot</sub> = 4<i>P</i><sub>+</sub><i>P</i><sub>−</sub>. Choose a transverse momentum <i>K</i><sub>y</sub>. Normalize the null rotation <i>U</i><sub>s</sub> fixing <i>P</i><sub>+</sub> so that the transformed transverse component is <i>K</i><sub>y</sub> + <i>sP</i><sub>+</sub>. The translation law gives')
+equation(r'U_s^* A_{\rm tot} U_s=A_{\rm tot}+2sP_+K_y+s^2P_+^2.',17)
+p('Let <i>B</i> be any Lebesgue null Borel set. For a vector ψ supported on <i>P</i><sub>+</sub> &gt; 0 integrate the squared norm below over any bounded parameter interval. The joint translation spectral measure μ of ψ gives')
+equation(r'\int_{-T}^T\Vert 1_B(A_{\rm tot}) U_s\psi\Vert^2\,ds='
+         r'\int d\mu(a,p,k)\int_{-T}^T 1_B(a+2spk+s^2p^2)\,ds=0.',15)
+p('At every <i>p</i> &gt; 0 the quadratic is nonconstant. Away from its single turning point it has locally Lipschitz inverse branches, so the preimage of the null set has measure zero. Tonelli gives the equality. Strong continuity forces zero at <i>s</i> = 0. No assumption about how rotations act on particle number enters.')
+heading('Consequences for arithmetic channels')
+p('On the one-particle subspace of plain reversal, <i>A</i><sub>tot</sub> = 4. The entire subspace violates the test. The same holds for any eigenvector of the channel operator, including one from a nonzero finite-dimensional reducing subspace. Mixing particle sectors by a putative rotation cannot repair this. A continuous spectrum for the total energy alone is insufficient.')
+p('There is also a finite-band estimate. For a unit vector supported on <i>p</i> ≥ <i>p</i><sub>0</sub> &gt; 0 and a target interval of width 2ε, completing the square bounds the inner integral by 2√(2ε)/<i>p</i><sub>0</sub>. This caps the average return probability on [−<i>T</i>, <i>T</i>] by √(2ε)/(<i>Tp</i><sub>0</sub>).')
+p('A diffuse multiplication operator on the full mark space can pass this necessary test. Neither passing it nor taking finer and finer partitions establishes a spatial interpretation.')
+end([('Null rotation convention',note_link('ward',13)),('Channel extension',mod(9)),('Other propagation tests',note_link('fronts',17))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
