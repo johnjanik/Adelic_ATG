@@ -227,6 +227,63 @@ equation(r'F_j(t)=\sum_l\langle K_{j,l}\Omega,B(t)K_{j,l}\Omega\rangle-\langle\O
 p('At zero the contrasts are the nonzero ones on page 2. Continuity retains them at sufficiently short positive times. The unit step bounds the response range. It need not be its exact endpoint. The formula is an algebraic reconstruction, with no finite implementation price assigned.')
 end([('Araki and Zsidó, Thm. 2.1',az),('Sign convention',em(3)),('Affine comparison',em(14)),('Sender bounds',front(5))])
 
+
+begin(5,'Energy    /    A comparison by inclusion','An exterior gives an upper bound',
+      'The recovered translation can differ from a reference translation. Inclusion still compares their quadratic forms. This also gives a version using only the probes at one time.')
+p('Take an algebra <i>F</i> inside the observed algebra containing the original probes. Assume that a cyclic exterior <i>W</i> inside <i>M</i> commutes with <i>F</i>. The two choices of interest are the whole past and just the original probe algebra. Write')
+equation(r'N_F={\cal A}\cap F^\prime,\qquad \widetilde N_F=M\cap F^\prime,\qquad W\subseteq\widetilde N_F.',16)
+p('The expectation on page 3 restricts to a vacuum expectation from the larger commutant onto the observed one by bimodularity. Its range on vacuum vectors is dense in the same observed space by cyclicity of <i>W</i>. Thus the modular operator of the larger commutant restricts to that of the smaller one there.')
+heading('Order without subtracting infinite expectations')
+p('For two standard algebras <i>B</i> inside <i>D</i> on the same space, with this vacuum, define')
+equation(r'q(D,B)[v]=\frac{1}{2\pi}\int_0^\infty\!\langle v,[(\Delta_D+t)^{-1}-(\Delta_B+t)^{-1}]v\rangle\,dt.',15.6)
+p('The Tomita operator for <i>B</i> is a restriction of the one for <i>D</i>. Hence the form of the latter modular operator has the larger domain and agrees on the smaller. Resolvent order makes the integrand nonnegative. Nested differences add, even at infinite cost. For vectors in the observed space this proves')
+equation(r'0\leq q({\cal A},N_F)[v]=q(M,\widetilde N_F)[v]\leq q(M,W)[v].',16.5)
+p('With finite log moments the form is the mean difference of the full modular Hamiltonians, in outer minus inner order, divided by 2π. For the past this gives the mean of <i>Q</i> on smooth affine vectors. For a witness at marked distance <i>b</i> it gives the mean of <i>bP</i><sub>+</sub> on that core.')
+p('These identities extend to the finite generator form domains. Smooth group vectors are a form core by the smooth approximation theorem for Lie group representations, or by averaging small translations and dilations, continuous also in the energy norm by affine covariance. Fatou first bounds the integral by the energy. Apply the bound to differences from the core sequence to get equality.')
+note('Which choice requires transport?',
+     'Using the past gives an actual second translation. Using a single time still gives the comparison, even if the associated inclusion has no half-sided property.')
+end([('Expectation theorem',take),('Generator identity',az),('Marked cuts',pair(4)),('Energy calibration',origin(10))])
+
+
+begin(6,'Information    /    Include both branches','A bound for the actual operations',
+      'The original senders are channels. One can bound communication to any joint receiver in the probe algebra while keeping the Kraus branches in the proof. All logarithms here are natural.')
+p('Work on the observed space. Let <i>K</i> be one bounded branch in <i>C</i> with probability <i>p</i> on Ω. Discard zero branches. Put')
+equation(r'v=K\Omega/\sqrt{p},\qquad c_K=\|K\|^2/p,\qquad D={\cal A}\ \mathrm{or}\ N_F^\prime.',15.6)
+p('Both choices contain <i>C</i>. The following relative entropy estimate also works for nonfaithful branches. The right side is allowed to be infinite.')
+equation(r'D_D(v\Vert\Omega)\leq-\langle v,\log\Delta_D\,v\rangle+\log c_K.',16)
+heading('Relative Tomita comparison')
+p('Let <i>e</i> be the support of the vector state of <i>v</i> in <i>D</i>. Then <i>eK</i> = <i>K</i> by separation. On vectors <i>xv</i> with <i>x</i> in <i>D</i>, the ordinary and relative Tomita operators satisfy')
+equation(r'S_Dxv=K^*x^*\Omega/\sqrt{p},\qquad S_{\Omega|v,D}xv=e x^*\Omega,\qquad'
+         r'\|S_Dxv\|^2\leq c_K\|S_{\Omega|v,D}xv\|^2.',14.8)
+p('The ordinary resolvent in <i>v</i> is the supremum over <i>z</i> of twice the real part of its pairing with <i>v</i> minus <i>t</i> times its squared norm and minus the squared Tomita norm. Restrict to <i>z</i> = <i>xv</i>. This gives at least the resolvent for the relative modular operator multiplied by <i>c</i><sub>K</sub> inside the inverse. The perpendicular complement of the relative core closure contributes no gain.')
+p('Integrate the logarithm formula. Both positive log parts are finite because <i>v</i> is in the two Tomita domains. This proves the estimate. Now apply monotonicity to <i>C</i>, sum over the two choices of <i>D</i> and use modular inversion for the commutant.')
+equation(r'D_C(v\Vert\Omega)\leq \pi q({\cal A},N_F)[v]+\log c_K.',16.5)
+p('For an ensemble of trace-preserving preparations, average over messages, denoted by a bar. Convexity over unobserved branches, Donald’s identity against the vacuum and measurement monotonicity give, in bits,')
+equation(r'I(X;Y)\ln 2\ \leq\ \pi\,\overline{\sum_i q({\cal A},N_F)[K_i\Omega]}'
+         r'+\overline{\sum_i p_i\log c_{K_i}}.',16.2)
+p('For any chosen Kraus representation this correction is bounded above by the mean Shannon entropy of its branch label, since each branch has norm at most one. A unitary has one branch with unit probability. The estimate does not apply to a free side channel supplying the message label.')
+end([('Araki relative entropy',araki),('Joint receivers',pair(5)),('Null bound',prev(3)),('Localized information',longoxu)])
+
+
+begin(7,'Application    /    When does the coefficient have physical meaning?','What the probes can certify',
+      'Compare the cost of the original senders with a physical bound for localized unitary messages.')
+heading('The two channels from the arithmetic window')
+p('For the given arrow and complementary projection both branch norms are one. The last term of page 6 divided by ln 2 is the binary entropy of the source probability for an active sender. The earlier interval enclosures give these values, rounded up for the bound.')
+table([('Active arm','State','Arrow','Probability','Correction bound'),
+       ('Second','Trace','3/2','0.2964397998','0.876895301 bits'),
+       ('Third','Arithmetic','9/4','0.1169199054','0.520441939 bits')],
+      [96,98,65,108,U-367],right=[2,3,4],row=23)
+p('For messages that leave the apparatus alone, the contribution is zero. Average over the messages. The receiver need never see the flag. Sharp branch operators may still have infinite energy. Smoothing by marked translations would require access to that motion.')
+heading('Conditional passage to the physical radius')
+p('Suppose a relativistic realization places the same probes in the causal diamond of a ball of radius <i>R</i> at rest. Identify <i>M</i> with the right wedge tangent at its left edge. Choose <i>W</i> as the right wedge tangent at the right edge. Locality gives the required commutation for <i>F</i> = <i>C</i>. With vacuum wedge modular flow given by the physical boosts, the separation is 2<i>R</i> at equal time.')
+equation(r'K_M-K_W=\frac{4\pi R}{\hbar c}\,H_{\rm phys},\qquad'
+         r'q({\cal A},N_C)[v]\leq\frac{2R}{\hbar c}\langle H_{\rm phys}\rangle_v.',16)
+p('Here <i>K</i> is minus the logarithm of the vacuum modular operator. The difference holds on smooth Poincaré vectors, with the form bound extending as on page 5 by positive energy and the spectrum condition. For local unitary messages the branch correction vanishes. With mean physical excitation energy <i>E</i> this gives')
+equation(r'I(X;Y)\ \leq\ \frac{2\pi R E}{\hbar c\,\ln 2}\quad\mathrm{bits}.',16.5)
+note('A distinction for spacetime',
+     'Bounding the history generator this way requires the same exterior to commute with the entire contracting history. This works along the chosen null ray. A boost expands the complementary coordinate, so the diamond assumption alone only proves the single-time bound. Neither assumption derives thermodynamic entropy or an area law.',True)
+end([('Arithmetic weights',front(5)),('Smoothing',front(16)),('Wedge boosts',bw),('Bekenstein',bek),('Casini',casini)])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
