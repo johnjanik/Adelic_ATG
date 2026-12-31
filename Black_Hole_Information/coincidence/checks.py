@@ -293,6 +293,28 @@ def cyclic_test():
     save('stability','delta commutant_dim algebra_dim operator_error amplitude',rows)
     print('Cyclic control. Algebra dimensions at and off the sign limit:',rows[0][2],rows[1][2])
 
+def balance_and_contact():
+    # Start from the identity arrow in either port. Integrate the two
+    # source sets separately before comparing the squared transfers.
+    for r in (Q(3,2),Q(4,3),Q(2)):
+        fwd=weight(Q(1),r)**2
+        rev=weight(Q(1),1/r)**2
+        near(fwd/rev,float(r))
+        near(fwd,win.midpoint(win.mass(r)[1]))
+        near(rev,win.midpoint(win.mass(1/r)[1]))
+    print('Forward/reverse transfer ratio on the same identity arrow: r at 3/2, 4/3 and 2.')
+
+    # Two common log translations resolve the two complex matrix elements.
+    a,b=[math.log(x)/(2*math.pi) for x in (3/2,4/3)]
+    t=2*math.pi**2/math.log(9/8)
+    phases=np.exp(-1j*np.outer([0.,t],[a,b]))
+    require(np.linalg.norm(phases.conj().T@phases-2*np.eye(2))<1.e-13,'phase isolation')
+    terms=np.array([0.31+0.27j,-0.32-0.26j])
+    shots=phases@terms
+    require(np.linalg.norm(phases.conj().T@shots/2-terms)<1.e-13,'two-term recovery')
+    print(f'Two common shifts resolve the two labels at log shifts 0 and {t:.12g}.')
+
+
 if __name__=='__main__':
     rates()
     one_tag()
@@ -302,3 +324,4 @@ if __name__=='__main__':
     dyadic_barrier()
     chart_test()
     cyclic_test()
+    balance_and_contact()
