@@ -335,7 +335,7 @@ p('For a finite ensemble let the bar denote the average over its preparations. T
 equation(r'I(X;Y)\ln 2\leq\chi_{\cal A}\leq 2\pi\,\overline{\langle B\rangle}'
          r'+\frac{\overline{D_{L^\prime}+D_N}}{2}-D(\overline{\rho}_{\cal A}\Vert\omega_{\cal A}).',15.8)
 note('The signals may be entangled',
-     'Only the reference vacuum and the chosen wedge algebras were factored. Vacuum agreement on each joint exterior removes the positive correction. Separate agreement on its individual components would not suffice. A joint decoder can use correlations invisible in each marginal.')
+     'Only the reference vacuum and the chosen wedge algebras were factored. Vacuum agreement on each joint exterior removes the positive correction. Separate agreement on its individual components would not suffice. The probability bound extends by limits of such preparations if the right side is controlled.')
 end([('Paired clock formula',pair(4)),('Information proof',pair(5)),('Relative modular identity',note_link('trace-test',11)),('Longo and Xu',longoxu)])
 
 
@@ -388,6 +388,7 @@ equation(r'U(k)=\exp(i\sin(k\log d)),\qquad (U\xi)(p)=\sum_{n\in\mathbb{Z}}b_n\,
 p('Expand exp((<i>z</i> − 1/<i>z</i>)/2) in Laurent powers at <i>z</i> = exp(<i>ik</i> log <i>d</i>). The series converges absolutely in operator norm. The phase commutes with the modular dilation, and the exponent is odd under <i>k</i> reversal, so it commutes with modular conjugation. Its Fock lift preserves the origin wedge, the vacuum and that full clock. It commutes with every site matrix.')
 note('A precise distinction',
      'The arithmetic translations and cuts stay fixed as data. The physical translations in this comparison are their conjugates by the lift of <i>U</i>. This is not a symmetry of the marked shifts. Identifying those shifts with physical translations would rule out this chart. The test asks whether the exchange and the origin clock alone imply that identification.',True)
+p('On a log-momentum packet narrower than log <i>d</i>, the disjoint copies acquire different null translation phases. A second calibrated cut would eliminate this freedom. A vacuum unitary preserving both the origin wedge and the wedge at (<i>a</i>,0) for <i>a</i> nonzero commutes with their modular generators. Their difference is 2π<i>aP</i><sub>+</sub>. Commuting with all imaginary powers of <i>p</i> forces the multiplier to be constant.')
 heading('A detector confined to a physical ball')
 equation(r'f(u)=C(u-1)^2(2-u)^2\,1_{[1,2]}(u),\quad C=\sqrt{\frac{105}{2\pi}},'
          r'\qquad g(y)=\sqrt{\frac{5}{\pi}}(1-|y|^2)_+^2.',15.5)
@@ -424,7 +425,7 @@ p('The arithmetic wave <i>U</i>ξ belongs to the real standard subspace of the o
 p('Pair with a transverse momentum test of compact support having nonzero overlap with the transform of <i>g</i>. The phase and its inverse are locally analytic and bounded there near each <i>p</i> &gt; 0. The upper and lower functions glue across the real interval by equality of their distributional boundary values. Equivalently their piecewise union has zero distributional Cauchy-Riemann derivative. Thus the following function would be real analytic at every positive <i>p</i>.')
 equation(r'\sum_{n\in\mathbb{Z}} b_n F(d^n p).',15.7)
 heading('A periodic series contradicts the required analyticity')
-p('The negative terms sum to an entire function by compact convergence. For the rest multiply by <i>p</i><super>4</super> and take the second forward difference of step 2π. With <i>t</i> = <i>d</i><super>n</super> and <i>z</i> = exp(<i>itp</i>), integration by parts gives')
+p('Terms with negative n sum to an entire function by compact convergence. For the rest multiply by <i>p</i><super>4</super> and take the second forward difference of step 2π. With <i>t</i> = <i>d</i><super>n</super> and <i>z</i> = exp(<i>itp</i>), integration by parts gives')
 equation(r'p^4 F(tp)/C=(-2p^2/t^2+24/t^4)(z^2-z)-12ip(z^2+z)/t^3.',14.5)
 p('Integer frequencies make the exponentials periodic. Dividing the difference by −16π²<i>C</i> leaves a periodic function that would be analytic along the real axis, hence on a uniform strip by compactness.')
 equation(r'\sum_{n\geq0}b_n d^{-2n}\left(e^{2id^n p}-e^{id^n p}\right),\qquad'
@@ -432,6 +433,81 @@ equation(r'\sum_{n\geq0}b_n d^{-2n}\left(e^{2id^n p}-e^{id^n p}\right),\qquad'
 p('The bounds follow from the alternating Bessel series. The frequencies are distinct for <i>d</i> ≥ 3. The coefficients decay subexponentially in the frequency <i>d</i><super>n</super>, contradicting the exponential bound obtained by shifting the Fourier contour.')
 p('Thus in every such exterior a Weyl probe can be rescaled to reverse the sign of <i>W</i>(<i>U</i>ξ). It sends the effect to its complement. A nonzero Weyl displacement has full circle spectrum by conjugating it through all phases. Hence the effect is at distance 1/2 from the commutant by the commutator bound and the scalar approximant 1/2. Every finite profile of component wedges has a common right exterior, using the largest <i>b</i> and smallest <i>c</i>. No such profile contains the receiver.')
 end([('Modular strip criterion',em(11)),('Paired region',pair(4)),('Scalar realization',pair(9))])
+
+
+begin(16,'Allow a different measurement    /    A local estimate','A thin slab loses a fixed coherent signal',
+      'A substitute detector might move to follow the signal. We need a uniform bound over all centres.')
+note('Uniform approximation by exterior operations',
+     'For a fixed one-particle displacement η in a free scalar field of positive mass, consider any longitudinal diamond with both null half-widths at most r, extended over the whole transverse plane. The distance from η to a sum of displacements in the two exterior wedges tends to zero with r, uniformly over all translated centres.')
+heading('Removing the Cauchy data in the slab')
+p('At the central time the enclosing slab is |<i>x</i> − <i>x</i><sub>0</sub>| ≤ <i>r</i>. Real field and momentum displacements (<i>f,g</i>) have squared one-particle norm, up to the common normalization, given by')
+equation(r'\Vert\omega^{1/2}f\Vert_2^2+\Vert\omega^{-1/2}g\Vert_2^2,\qquad'
+         r'\omega=\sqrt{m^2-\nabla^2}.',16)
+p('First approximate by smooth compact momentum data with symmetric momentum cutoff. The error is independent of the central time by unitary evolution. In this approximation the Fourier transforms of both data are uniformly bounded on one fixed compact set, since the time factors are sines and cosines and the mass is positive.')
+p('Let <i>h</i> be one for |<i>x</i>| ≤ 2<i>r</i>, zero for |<i>x</i>| ≥ 1 and log(1/|<i>x</i>|)/log(1/(2<i>r</i>)) in between. Take <i>r</i> &lt; 1/2. Its norm in the fractional Sobolev space of order one half tends to zero. Indeed its ordinary squared norm tends to zero by domination and, with unitary Fourier transform,')
+equation(r'\int |k|\,|\widehat{h}(k)|^2\,dk\leq\frac{\pi}{\log(1/(2r))}.',16)
+p('Extend the same radial profile into the upper half-plane. Its Dirichlet energy is the right side by polar integration. Minimizing at each Fourier frequency by exponential decay gives the left side as the minimum possible extension energy.')
+heading('Uniformity in space and time')
+p('Multiply both data by <i>h</i>(<i>x</i> − <i>x</i><sub>0</sub>). The one-particle norm of these data is bounded by a constant times the half-order norm of <i>h</i>. For the field use convolution in longitudinal momentum, the triangle inequality and bounded original momenta. For the momentum datum use the positive mass. Translation adds only a phase.')
+p('Subtract these small data. The remainder vanishes on a larger slab and splits into left and right Cauchy data. Smooth approximation puts their Weyl operators in the respective exteriors. Removing the initial approximation proves the claim.')
+end([('Scalar wedge identification',pair(9)),('Spatial locality',pair(12)),('Joint region',pair(4))])
+
+
+begin(17,'Operational lower bound    /    All receivers in the profile','Keeping a readable signal costs energy',
+      'Keep the two physical preparations of page 14. In the arithmetic coordinates they are opposite coherent displacements by the transformed wave. Allow the receiver to depend on the scale d.')
+p('Write <i>A</i><sub>d</sub> for either arithmetic null energy from page 14. Permit any finite grouping of the scalar species, even after a common real orthogonal change of the internal basis. The grouping is independent of momentum. Give each group its own endpoints as on page 10. If the original wave has squared internal weights <i>w</i><sub>j</sub> summing to one, the mean product is')
+equation(r'B_d=A_d\sum_j w_j(R_{+,j}+R_{-,j}),\qquad'
+         r'A_d=I_0(\sqrt{d}-1/\sqrt{d}).',16.8)
+heading('A bound on arbitrary effects')
+p('An exterior displacement leaves the vacuum statistics of the receiver unchanged. Replacing a coherent displacement by another at one-particle distance ε changes any event probability by at most √(1 − exp(−ε²)) ≤ ε, by the coherent overlap formula. Thus approximation of the positive displacement by exterior data within ε limits the contrast between the two signs to 2ε.')
+p('Fix ε &lt; 0.1. Truncate the expansion of <i>U</i>η at |<i>n</i>| ≤ <i>N</i> with norm error below ε/3, uniformly in <i>d</i>. This is possible because the coefficients are absolutely summable and each dilation is unitary. Each retained term is a longitudinal Lorentz boost of the fixed wave η.')
+p('Call a group narrow if both half-widths are at most <i>r</i><sub>0</sub><i>d</i><super>−N</super>. Undoing any retained boost gives a diamond of both half-widths at most <i>r</i><sub>0</sub>, at a possibly different centre. Page 16 therefore approximates the retained terms by exterior displacements. Choose <i>r</i><sub>0</sub> small enough for total error below ε/3. The errors add with the absolute coefficients within a group and in quadrature across groups with their weights.')
+equation(r'\sum_{j\ {\rm not\ narrow}}w_j\leq\frac{B_d\,d^N}{r_0 A_d}.',16.4)
+p('Replace the remaining groups by vacuum. This costs at most the norm of η times the square root of the displayed weight, using the full wave there. If <i>B</i><sub>d</sub> is less than a sufficiently small constant times <i>A</i><sub>d</sub><i>d</i><super>−N</super>, the error is below ε/3. Hence no such joint receiver can reach contrast 0.2.')
+note('Consequence',
+     'There exist constants <i>a</i> &gt; 0 and <i>N</i> independent of the scale and decoder such that contrast 0.2 requires <i>B</i><sub>d</sub> ≥ <i>a A</i><sub>d</sub> <i>d</i><super>−N</super>. Adding exterior penalties preserves the lower bound.')
+end([('Causal slabs',pair(4)),('Physical pulses',pair(10)),('Earlier support tests',note_link('fronts',20))])
+
+
+begin(18,'Operational upper bound    /    The leading growth is sharp','Another receiver reaches the same rate',
+      'Use a fixed arithmetic detector in the radius-three slab. It only needs the central term of the transformed wave to retain contrast above 0.2.')
+p('Take the effect on page 14 with the original arithmetic wave ξ in place of the transformed detector. The imaginary part of its pairing with a current displacement is local in the null coordinate by Parseval. The shifted signal has support [3/4, 7/4] before rescaling. For <i>d</i> ≥ 3 all its dilates except the central one are disjoint from [1,2]. Therefore')
+equation(r'{\rm Im}\langle\xi,U\eta\rangle=J_0(1)\,\pi A^\prime(1/4),\qquad'
+         r'e^{-\Vert\xi\Vert^2/2}\left|\sin(2J_0(1)\pi A^\prime(1/4))\right|>0.227.',15.2)
+heading('The exterior correction remains bounded')
+p('The common arithmetic slab has product 6<i>A</i><sub>d</sub>. Its left exterior lies in the commutant of the origin wedge <i>M</i>. All signal dilates are on the positive ray, so the left correction is zero. The right exterior is contained in <i>M</i>. Relative entropy there is at most the relative entropy on <i>M</i>, unchanged by the vacuum-preserving phase of page 13. The coherent half-line formula gives')
+equation(r'D_M=2\pi\int u\,dE_+(u)\leq 2\pi\cdot 7/4,\qquad'
+         r'\frac{D_{L^\prime}+D_N}{4\pi}\leq 7/8.',16.2)
+p('Weyl conjugation preserves each wedge algebra, giving cyclicity and separation. For the operator domains on page 10, smooth the shifted smear and cancel its integral by subtracting a matching multiple of <i>L</i><super>−1</super><i>h</i>(<i>u/L</i>), with smooth unit-integral <i>h</i> in (1,2). The wave then vanishes quadratically at zero momentum. The extra opposite energy is of order 1/<i>L</i> and the half-line cost of order 1/<i>L</i>². At fixed <i>d</i> the scaled sums converge by factorial decay. Pass the bounds to the limit by continuity of outcome probabilities. This use of page 10 includes its form limits.')
+heading('One number summarizing the comparison')
+p('Let <i>C</i><sub>d</sub> be the infimum of the mean product plus the joint exterior correction over all page 17 profiles and binary effects achieving contrast at least 0.2. The lower and upper bounds give')
+equation(r'a A_d d^{-N}\leq C_d\leq 6A_d+1,\qquad'
+         r'\lim_{d\to\infty}\frac{\log C_d}{\sqrt{d}}=1.',17)
+p('Indeed the circular average defining <i>I</i><sub>0</sub>(<i>x</i>) is at most exp(<i>x</i>). A fixed arc near zero gives a lower bound by a positive constant times exp((1 − ε)<i>x</i>) for any ε &gt; 0. Polynomial losses do not affect the limit. The same limit holds for the uncorrected mean product.')
+p('The physical signal retains energy two and fits in a ball of radius three. This divergence quantifies the missing comparison. It concerns a family of possible identifications of the same arithmetic data with spacetime.')
+end([('Half-line energy',mod(3)),('Coherent interval calculation',prev(4)),('Energy and length',pair(14))])
+
+
+begin(19,'Conclusion    /    The physical question left open','What would close the comparison?',
+      'The exchange aligns connected sites once it is assigned pointwise physical action.')
+table([('Test','Result'),
+       ('All joint rational transitions','Two independent invariant signs on active pairs'),
+       ('Operations inside the joint orbits','No exact transverse momentum shear'),
+       ('Each reduced prime fixes an offset','A constant offset on primitive labels'),
+       ('Scalar fields with pointwise exchange','Common placement inside each connected group'),
+       ('Available physical wedge profiles','The physical information coefficient follows'),
+       ('Origin clock and pointwise exchange alone','No uniform cost bound even at fixed contrast')],
+       [229,U-229],right=[],row=21)
+heading('What the obstruction excludes')
+p('The phase family preserves the arithmetic data, vacuum, origin wedge and site matrices as it varies the physical translations. The cost of reading the two signals can exceed any fixed multiple of their physical energy times radius.')
+p('This result is for the specified profile receivers. Operators mixing positions or a preparation principle excluding these signals could change it. The phase scale parametrizes the physical assignment.')
+heading('A sufficient target for Adelic ATG')
+p('It suffices to realize the physical measurements at the cost on page 11, including exterior leakage. Vanishing average error in total variation also suffices by continuity of mutual information for finite alphabets.')
+equation(r'I(X;Y)\leq\frac{2\pi R\,\overline{E}_{\rm phys}}{\hbar c\,\ln 2}\quad{\rm bits}.',16.8)
+p('Thermodynamic entropy requires a further comparison, for example reliably readable microcanonical labels. The free scalar examples test identifiability. They do not violate a physical entropy bound or derive a microscopic preparation for the fields.')
+note('Next test',
+     'Does the original arithmetic preparation supply a calibrated family of localized matter probes whose translated copies stay localized at a second, independently measured cut? Page 13 shows why identifying both wedge clocks would eliminate the phase ambiguity.')
+end([('Physical comparison',pair(14)),('Earlier bound',prev(8)),('Bekenstein (1981)',bek),('Casini (2008)',casini)])
 
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
