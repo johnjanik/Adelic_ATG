@@ -81,7 +81,7 @@ The full marked sum starts positive at sufficiently small positive strength. An 
 \subh{What the full calculation adds}
 A separate validation run of 202 million addresses places a doubling calibration crossing inside this interval for either address sign. The estimated sign reversal comes from the larger orbits. At $s=1000$ the sum on all rising pairs, with the marks forgotten entirely, is also negative.
 
-\boxx[alert]{\warn{Interpretation}There is no accumulation of probability at any position. A direction of circulation can be a property of a particular correlation. The calculation gives no universal direction of energy flow or physical time.}
+\boxx[alert]{\warn{Interpretation}In the undisturbed state every position has zero net inflow. A direction of circulation can be a property of a particular correlation. The calculation gives no universal direction of energy flow or physical time.}
 
 {\small\color{grey}Research baseline \texttt{9271ff3}. Pages 2--11 give definitions and proofs. Pages 12--18 develop the statistical tests. Pages 19--25 compare the sums and derive a test using only position thresholds.}
 \pg{02}{What exactly is being summed?}{THREE WAYS OF COUNTING EDGES}
@@ -106,7 +106,7 @@ Each original isolated loop contributes one copy of its current to $\asc$ and th
 
 \boxx{\tagline{Choice of observable}The state supplies the weights. Each convention asks a different question of that same state. We compute all three. We do not add a law promoting one of them to a physical flux.}
 \pg{03}{The arithmetic input is unchanged}{REFERENCE STATE, PULSE AND PREPARED CLOCK}
-In the \window{} each arm has $0<x\le1$, $Y\in L_{\lfloor1/x\rfloor}\zh$ and $L_j=\operatorname{lcm}(1,\ldots,j)$. Integrate $\dd x\,\dd Y/V$ for the trace and $\dd x\,\dd Y/(Zx)$ for the arithmetic state, with normalized finite Haar measure. One record uses state, trace, state. Its position probability $\mu$ has density $h=(V/Z)^2/(x_1x_3)$ relative to the triple trace.
+In the \window{} each arm has $0<x\le1$, $Y\in L_{\lfloor1/x\rfloor}\zh$ and $L_j=\operatorname{lcm}(1,\ldots,j)$. Integrate $\dd x\,\dd Y/V$ for the trace and $\dd x\,\dd Y/(Zx)$ for the arithmetic state, with normalized finite Haar measure and normalizers $V,Z$ given by the respective total masses before division. One record uses state, trace, state. Its position probability $\mu$ has density $h=(V/Z)^2/(x_1x_3)$ relative to the triple trace.
 
 Let $w_z$ compress multiplication of both coordinates by $z$ to the window. Use the old pulse with $\ell=\log(x_1/x_2)$,
 \[
@@ -185,7 +185,7 @@ Here $a>b$ orders the original density levels. The identity applies before avera
 \]
 Use $\phi(a)=\log a$ or $\phi(a)=\nu_p(a)$. More generally every integrable additive character into the real numbers gives the same conclusion.}
 
-Log weights grow at most as $\log(U/l)$ on a row. For valuations, $|\nu_p(r)|\le\log(AB)/\log p$. The unrestricted gcd and square-part laws give finite log moments of every order. Restricting to the window and multiplying by $h$ preserves integrability by Cauchy--Schwarz, since the reference density has finite moments on the trace window. The same reasoning applies to the product with the p.~5 bound. This justifies summing by ratios.
+Log weights grow at most as $\log(U/l)$ on a row. For valuations of ratios based at the source, $|\nu_p(r)|\le\log(AB)/\log p$. The unrestricted gcd and square-part laws give finite log moments of every order. Restricting to the window and multiplying by $h$ preserves integrability by Cauchy--Schwarz, since the reference density has finite moments on the trace window. The same reasoning applies to the product with the p.~5 bound. This justifies summing by ratios.
 
 \subh{Why an unweighted sum can survive}
 Assigning weight one to every ascending edge fails additivity. The two short rises have weight two together and the direct rise has weight one. Similarly the signed marked experiment assigns weight $-1$ to the direct rise. Neither is a difference of endpoint potentials.
@@ -206,7 +206,7 @@ on the actual list. Replace each diagonal value by its log and take the conjugat
  D(z,r)&=2\big((r-1)\log z-(z-1)\log r\big).
 \end{aligned}
 \]
-The fifth derivative is controlled on p.~5. Absolute summation over all triples at the cubic order follows also by bounding $|D|$ by $4(U-l)\log(U/l)$ and the products of three nonnegative couplings by the row sum of $G_\R^3$.
+Page 5 bounds the fifth derivative. Absolute summation over all triples at the cubic order follows also by bounding $|D|$ by $4(U-l)\log(U/l)$ and the products of three nonnegative couplings by the row sum of $G_\R^3$.
 
 \subh{Two rises beat one descent}
 Strict concavity gives $D<0$ inside $(1,z)$ and $D>0$ outside $[1,z]$. On a fixed triple each of the two short edges gets the same positive coefficient. Its long edge gets the negative of that number. Indeed, rescaling back to the same source gives the same signed determinant of the three rows $(1,r,\log r)$ up to orientation and a factor two. Thus the coefficient of $\asc$ is strictly positive. Positive-mass triples exist by p.~10.
@@ -241,7 +241,7 @@ For any finite set of those functions there are shifts $T_k\to+\infty$ for which
 \boxx{\tagline{With calibration}No one strict sign of such an odd, dressing-independent current holds at every positive $21/20$ solution for both address signs together. This claim includes $\loops$, even if it were identically zero.}
 
 \subh{Proof}
-Write $F_\eps=81|z_\eps|^2-ad$ for the doubling test with address sign $\eps$. By the \prior{15}, $F_\eps(6)<0<F_\eps(2960)$ for both signs. Conjugation gives $F_\eps(-s)=F_{-\eps}(s)$. Translate $[-2960,-6]$ by simultaneous return times for $F_\eps$ and the current. The opposite endpoint signs persist. Each sufficiently late translated interval contains a positive root.
+Write $F_\eps=81|z_\eps|^2-ad$ for the doubling test with address sign $\eps$. Its sign agrees with that of $x-1/81$ since $ad>0$. By the \prior{15}, $F_\eps(6)<0<F_\eps(2960)$ for both signs. Conjugation gives $F_\eps(-s)=F_{-\eps}(s)$. Translate $[-2960,-6]$ by simultaneous return times for $F_\eps$ and the current. The opposite endpoint signs persist. Each sufficiently late translated interval contains a positive root.
 
 Pass to a subsequence on which the root offsets converge to $-s_0$ in the original interval. Then $F_{-\eps}(s_0)=0$ and the translated currents converge to the negative of the current at $s_0$. Either it is zero there, or a root of the opposite sign of current occurs. This does not settle a single dressing on a short bracket. That is why the next test uses the original calibration range.
 \pg{10}{Two extra positions reverse the same loop}{A POSITIVE-MEASURE COUNTEREXAMPLE}
@@ -447,14 +447,14 @@ Subtracting the last gives $-4.02736$. A long-edge reversal alone cannot explain
 \subh{A different balance for complete loops}
 For $\loops$ at the same strength the original isolated orbits contribute about $+1.65166$ and the larger orbits about $-0.05186$. At 400 those contributions are $+0.13308$ and $-1.05841$. Even counting only complete marked paths allows the larger orbits to dominate at other strengths.
 
-\boxx{\tagline{A second sign change}At 140 the simultaneous lower bound for $\marksum$ is $+8.64$. At 400 the upper bounds for $\marksum$ and $\loops$ are respectively $-41.07$ and $-0.33$. Combining 400 with p.~18 gives evidence for a zero of $\loops$ between 400 and 998. Neither benchmark is asserted to satisfy the calibration.}
+\boxx{\tagline{A change of sign for complete loops}At 140 the simultaneous lower bound for $\marksum$ is $+8.64$. At 400 the upper bounds for $\marksum$ and $\loops$ are respectively $-41.07$ and $-0.33$. Combining 400 with p.~18 gives evidence for a zero of $\loops$ between 400 and 998. Neither benchmark is asserted to satisfy the calibration.}
 
 As a check, $\asc$ was recomputed separately from the sampled lists in the threshold calculation on the following pages.
 \pg{20}{A test using only position thresholds}{NO ARROW LABELS IN THE MEASUREMENT}
 The unmarked sum has a direct meaning. Let $L=\log h$ be the original log density. First perform an unread binary measurement at $L=\alpha$. After a small delay with the prepared clock, read the probability that $L\ge\alpha+\delta$, for $\delta\ge0$. Denote its derivative at zero delay by $S_s(\alpha,\delta)$.
 
 \subh{An exact identity}
-Write $P=\un_{L\ge\alpha}$. On each orbit the binary measurement replaces $R$ by $R'=PRP+(1-P)R(1-P)$. The initial vector convention gives $\dot R'=\ii[H,R']$ at that instant. For each position above the second threshold its full row sum was zero. Only currents from positions below the first threshold were removed. Thus, in units of the minimum source, the measured slope is
+Write $P=\un_{L\ge\alpha}$. On each orbit the unread measurement replaces $R$ by $R'=PRP+(1-P)R(1-P)$. The initial vector convention gives $\dot R'=\ii[H,R']$ at that instant. For each position above the second threshold its full row sum was zero. Only currents from positions below the first threshold were removed. Thus, in units of the minimum source, the measured slope is
 \[
            -\!\!\sum_{L_b<\alpha,\ L_a\ge\alpha+\delta}\Js_{a\leftarrow b}.
 \]
@@ -470,7 +470,7 @@ Here $L_a$ includes the common log density at the minimum. The allowed interval 
 \]
 The last step uses exact log cancellation. Absolute integrability follows from pp.~5--6.}
 
-This is a scan of binary experiments. It never asks if another arrow exists or whether a loop closes. A shift of the reference density by an overall scale merely translates the scan. The integral is a sum rule. There is no uniform probability on the real line.
+This is a scan of binary experiments. It never asks if another arrow exists or whether a loop closes. Multiplying the reference density by a constant merely translates the scan. The integral is a sum rule. There is no uniform probability on the real line.
 \pg{21}{How much of the current can be recovered?}{EXACT CONSEQUENCES OF THE THRESHOLD RESPONSE}
 \subh{A zero and a nonzero derivative}
 For $\delta=0$ every individual measurement has zero initial slope. Its removed current across the cut vanishes by stationarity. For positive gaps the two cuts can separate three positions. Absolute convergence and dominated convergence give
@@ -485,7 +485,7 @@ At a positive gap the left derivative sums $I_z$ with $\log z\ge\delta$, and the
 \[
              -B_s''=\sum_{z>1} I_z(s)\,\delta_{\log z}.
 \]
-The atoms can be dense. Absolute summability suffices for the one-sided limits, even when there is no open interval separating one ratio from all the others. Taking differences of the three recovered weights returns $\marksum$. Loop multiplicities would require joint information about the presence of a third vertex.
+The atoms can be dense. Absolute summability suffices for the one-sided limits, even when there is no open interval separating one ratio from all the others. Taking the signed sum of the three recovered weights returns $\marksum$. Loop multiplicities would require joint information about the presence of a third vertex.
 
 \subh{Another sum with a strict weak-pulse sign}
 Integrating the first sum on p.~20 yields
@@ -515,4 +515,47 @@ Integral over all gaps&$-1.1048$&$0.0082$\\\bottomrule
 The integral uses the exact squared-log weight on every sampled pair. The plot stops at $\log2$, so its displayed area gives only part of that statistic. Direct dephasing and integration over all threshold cells verified the identity to $10^{-13}$ in 180 finite examples.
 
 \boxx[alert]{\warn{Exploratory finding}The positive example was identified in the scan. These estimates reuse the validation addresses after the original tests. They have no simultaneous coverage claim. They suggest that varying measurement resolution alone can reverse the response.}
+\pg{23}{One pair of cuts is enough at weak strength}{A TEST ON THE WHOLE STATE WITHOUT A THRESHOLD SCAN}
+Take a single unread measurement of $h\ge1$ and read $h\ge3/2$ after a short modular delay. These thresholds compare the arithmetic state with trace, then with the dominant $3/2$ scale. They specify the experiment. No domain labels, minima or orbit sizes have to be observed.
+
+\subh{Every cubic contribution has the same weak sign}
+Split positions into low, middle and high at the two cuts. The slope on p.~20 is minus the current from low to high. In the triple expansion on p.~7, a triple missing one of the three ranges contributes zero. Either there is no crossing, or a long and a short edge cancel. A triple meeting all three ranges contributes the positive magnitude of its long-edge coefficient. This argument works for any ordered pair of thresholds.
+
+\subh{Strict positivity for these cuts}
+To prove positive mass use the last row of p.~10, restricting $x_1$ to $(0.509,0.511)$ and $x_3$ to $(0.919,0.921)$. The density at the minimum is in $(0.82,0.83)$. Levels $1,5/4,15/8$ therefore occupy distinct ranges. With $m=5/4$, $t=15/8$ multiply
+\[
+    2\lambda_m\lambda_t\lambda_{t/m}
+        \big[(t-1)\log m-(m-1)\log t\big]
+\]
+by the restricted minimum mass on p.~11. The resulting lower bound on the full cubic coefficient exceeds $6.94\,10^{-26}$. The rectangle proves strictness. No conditioning on this event appears in the statistic.
+
+\boxx{\tagline{Fresh numerical test}Another 202 million draws estimate the same slope at 140 as $+10.450\pm0.021$ and at 1000 as $-1.709\pm0.025$ in billionths. All four groups are negative at each integer from 998 to 1002. Here $\pm$ denotes one standard error. These are exploratory point estimates. The weak-pulse proof alone gives no sign at calibration.}
+\pg{24}{What survives without another axiom?}{PHYSICAL INTERPRETATION AND LIMITS}
+\subh{What the arithmetic geometry supplies}
+The original inclusion, state and positive pulse determine a family of antisymmetric correlations. Their gauge invariance survives the full sum. The source law fixes the statistical weights. Individual cycles need no decomposition or choice of a cycle basis. In particular, the response of a specified pair of position measurements can be predicted from the original preparation.
+
+\subh{What the observable decides}
+For the coarse test proposed in the \prior{26}, count every appearance of the three oriented edges. Larger orbits can reverse a complete loop even pointwise. The evidence near a calibrated solution indicates reversal of the entire marked sum. Counting each complete path instead retains the old sign there. Both results can be true on precisely the same ensemble. The scan of thresholds gives a third way of interrogating this ensemble using the reference density alone.
+
+\subh{What the calculation rules out}
+Stationarity forbids a net transport of a potential, including additive log height. A universal strict sign for all positive calibrations and both dressings fails by recurrence. A single calibrated branch and a specified observation have to be tested together. There is no deduction here of an arrow of physical time, a preferred measuring apparatus or an energy flux.
+
+The only dynamics after the unread measurement in these tests is the continued prepared clock. Resetting it to the clock of the disturbed state would make the disturbed state stationary. Neither an autonomous detector nor the ATG cost of exact real thresholds has been derived.
+
+\boxx{\tagline{Next test}Can finite arithmetic measurements approximate the cuts $h=1$ and $h=3/2$ at controlled ATG cost while keeping a nonzero contrast over a finite modular delay throughout the crossing interval? A proof would turn the observed initial slope into a prediction for a specified finite experiment.}
+\pg{25}{How to check the calculation}{RESEARCH RECORD AND REPRODUCTION}
+Start in \texttt{Black\_Hole\_Information/orbit-sum}. The accompanying guide lists the commands, versions and saved tables. It distinguishes exact interval computations from the statistical calculations.
+
+\subh{Proofs and earlier inputs}
+The \window{} fixes the state and trace shells. The \bhi{coherent-loading}{loading study} gives the original doubling experiment and its calibration, the \bhi{phase-memory}{phase study} identifies the marked relation, and the \bhi{modular-current}{current study} establishes the isolated circulations and the earlier calibration bracket. Links point to baseline \texttt{9271ff3}.
+
+Run \texttt{cubic.py} for the three response coefficients and \texttt{witness.py} for the finite reversals. The routine \texttt{weak()} in \texttt{fixed.py} checks the positive lower bound on p.~23. These steps use rational bounds.
+
+\subh{Independent validation}
+The design record and pilot tables precede the second run. The script \texttt{sample.py} builds \texttt{orbit.cpp} and generates 36 histograms. Use \texttt{integrate.py} to reconstruct the complete pulse on each list with \texttt{couplings.cpp}. The saved moments permit recomputing the current intervals with \texttt{envelope.py} without new samples. The calibration uses \texttt{calibrate.py}. The independent checks are in \texttt{checks.py}.
+
+\subh{Further position tests}
+The script \texttt{thresholds.py} uses the same histograms for the scan and tests the dephasing formula directly. The fixed pair requires the absolute density of the source. That information is absent from the original histograms. Run \texttt{fixed.py} for a new sample retaining the two position counts. The script \texttt{figures.py} generates the five vector figures from saved data.
+
+\boxx[alert]{\warn{Open numerical problem}Replace the statistical full-window signs on p.~18 with deterministic enclosures at a locally certified crossing. The analytic weak-strength result, an explicit reversed orbit and the recurrence obstruction answer different questions. None proves those finite-strength integral signs.}
 \end{document}
