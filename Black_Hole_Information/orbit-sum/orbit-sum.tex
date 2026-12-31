@@ -191,4 +191,96 @@ Log weights grow at most as $\log(U/l)$ on a row. For valuations, $|\nu_p(r)|\le
 Assigning weight one to every ascending edge fails additivity. The two short rises have weight two together and the direct rise has weight one. Similarly the signed marked experiment assigns weight $-1$ to the direct rise. Neither is a difference of endpoint potentials.
 
 A stationary circulation can therefore register in these two-position correlations even though the total transport of every potential is zero. The difference matters for interpreting a direction as a possible physical current.
+\pg{07}{A weak pulse has a definite direction}{EXACT CUBIC RESPONSE ON THE WHOLE WINDOW}
+Conjugation at $-s$ complex-conjugates both real-basis matrices. The currents are odd. For $z>1$ write $g(r)=\lambda_{\max(r,1/r)}$ for $r\ne1$. The source expansion begins with
+\[
+ R_{z1}=\ii s\lambda_z(1-z)+
+ \tfrac{s^2}2\sum_{r\ne1,z}g(r)g(r/z)(2r-1-z)+O(s^3)
+\]
+on the actual list. Replace each diagonal value by its log and take the conjugate for $H_{1z}$. The product at order two is real. With $p_{z,r}=\mu\{\xi:z,r\in\R_\xi\}$ the next order gives
+\[
+\begin{aligned}
+ I_z(s)&=K_zs^3+O(s^5),\\
+ K_z&=\lambda_z\!\!\sum_{r\in\mathbb Q_{>0}\setminus\{1,z\}}
+         p_{z,r}\,g(r)g(r/z)\,D(z,r),\\
+ D(z,r)&=2\big((r-1)\log z-(z-1)\log r\big).
+\end{aligned}
+\]
+The fifth derivative is controlled on p.~5. Absolute summation over all triples at the cubic order follows also by bounding $|D|$ by $4(U-l)\log(U/l)$ and the products of three nonnegative couplings by the row sum of $G_\R^3$.
+
+\subh{Two rises beat one descent}
+Strict concavity gives $D<0$ inside $(1,z)$ and $D>0$ outside $[1,z]$. On a fixed triple each of the two short edges gets the same positive coefficient. Its long edge gets the negative of that number. Indeed, rescaling back to the same source gives the same signed determinant of the three rows $(1,r,\log r)$ up to orientation and a factor two. Thus the coefficient of $\asc$ is strictly positive. Positive-mass triples exist by p.~10.
+
+\boxx{\tagline{Full marked result}The bounds on p.~8 give $K_c+K_v-K_y>6.8559\,10^{-15}$. All three rising coefficients, including $K_y$, are positive. The long edge already has the opposite weak-pulse sign from the isolated trial.}
+\pg{08}{Bounding all missing third positions}{DIRECTED ARITHMETIC AT CUBIC ORDER}
+For an arm requested at scales $d=a/b$ in lowest terms, include $1$ and take $u\ge\max d$. Between breakpoints $u=jd$ the finite index is
+\[
+ M=\operatorname{lcm}_{d}\frac{b\,L_{\lfloor u/d\rfloor}}{\gcd(a,L_{\lfloor u/d\rfloor})}.
+\]
+Integrate $\dd u/(Mu)$ for a state arm and $\dd u/(Mu^2)$ for trace. For $p_{z,r}$ request $(z,r)$ on each of the first two arms and $(z^{-2},r^{-2})$ on the third. Divide the product by $VZ^2$. The \texttt{arithmetic.py} integrals cut the largest transformed $u$ at 56, charge $4/(56\cdot2^{56})$ per arm by $L_j\ge2^{j-1}$ and bound logs by 26 terms of the atanh series after reduction to $[1,2]$.
+
+\subh{Rational tail ledger}
+Let $r=n/j$ or $j/n$, $j<n$. For $n>12$, writing $p_r$ for the single domain mass,
+\[
+ p_{z,r}\le\min\left(p_z,\frac{2(1+\log n)^2}{n^2 j^2},\frac3{n^2}\right).
+\]
+For $n/j$, the state indices are at least $j,n^2$. Split each integral at $n$ and use $4/(n2^n)\le n^{-2}$ above it. The trace integral is at most $1/n$. Use $VZ^2>1/2$ and $p_{j/n}=(n/j)p_{n/j}$. The last bound follows by Cauchy--Schwarz with $5\tau(h^2)<9$ and trace mass at most $5/n^4$.
+
+For the absolute kernel use $1.6(n/j-1)$ by the log bound, or $|r-1|(z-1)|r-z|/\min(1,r)^2$ by linear interpolation. Negative terms cost at most $(z-1)^3/4$. The height of $r/z$ is at least $n/7$. Summing by height above $N=512$, the absolute and negative tails cost at most
+\[
+ \frac{300\lambda_z 7^4}{7N^7},\qquad
+ \frac{75\lambda_z 7^4(z-1)^3}{32N^8}
+\]
+respectively. Through $N$, \texttt{cubic.py} encloses significant terms individually and bounds or drops the rest in the safe direction. It gives $K_c>6.65513\,10^{-15}$, $K_v>2.59597\,10^{-16}$ and $8.9738\,10^{-19}<K_y<5.883\,10^{-17}$.
+\pg{09}{A global sign law fails exactly}{RECURRENCE EVEN WHEN THE CALIBRATION IS IMPOSED}
+Each possible list is finite, and there are countably many lists. On each, the current is a finite sum of complex exponentials of $s$. The integrated tails converge uniformly by p.~5. The same holds for the integrated entries of the doubling test on p.~14. Their magnitudes are bounded by $U$. On each list the address factor is independent of $s$ and can be integrated into the coefficients.
+
+\subh{Arbitrarily late returns}
+For any finite set of those functions there are shifts $T_k\to+\infty$ for which all the functions at $s+T_k$ differ from their values at $s$ by uniformly vanishing errors. Truncate to finite sums, then return the finitely many phases simultaneously near one by recurrence on a compact torus. Products and sums have the same property. Consequently every nonzero odd statistic here takes both signs at arbitrarily large positive strengths. This applies in particular to $\marksum$ and $\asc$ by p.~7.
+
+\boxx{\tagline{With calibration}No one strict sign of such an odd, dressing-independent current holds at every positive $21/20$ solution for both address signs together. This claim includes $\loops$, even if it were identically zero.}
+
+\subh{Proof}
+Write $F_\eps=81|z_\eps|^2-ad$ for the doubling test with address sign $\eps$. By the \prior{15}, $F_\eps(6)<0<F_\eps(2960)$ for both signs. Conjugation gives $F_\eps(-s)=F_{-\eps}(s)$. Translate $[-2960,-6]$ by simultaneous return times for $F_\eps$ and the current. The opposite endpoint signs persist. Each sufficiently late translated interval contains a positive root.
+
+Pass to a subsequence on which the root offsets converge to $-s_0$ in the original interval. Then $F_{-\eps}(s_0)=0$ and the translated currents converge to the negative of the current at $s_0$. Either it is zero there, or a root of the opposite sign of current occurs. This does not settle a single dressing on a short bracket. That is why the next test uses the original calibration range.
+\pg{10}{Two extra positions reverse the same loop}{A POSITIVE-MEASURE COUNTEREXAMPLE}
+The three marked edges of the left orbit occur inside the right orbit, scaled by $5/4$. The gray edges enter the pulse. None is counted in the signed loop measurement.
+
+\noindent\includegraphics[width=\linewidth]{extra.pdf}
+
+\subh{Where the larger lists come from}
+Choose the integers $A,B$ of p.~3 as below and require $3\mid Y_3/A^2$. Enumerate reduced $i/j$ with $i\mid A$, $j\mid B$, $\sqrt{0.9}<i/j<2$. Write $t$ for the largest candidate. Choose $1/2<x_1,x_2<1/t$ and $0.9<x_3<1$. This excludes every other move. For the three rows below the candidates all work. The first two target shells have index one, and for each candidate $r$ every integer through $\lfloor r^2/0.9\rfloor$ divides $3(A/r)^2$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+$A$&$B$&Complete list&Marks&Signed sum at 1000\\\midrule
+18&10&$1,6/5,3/2,9/5$&2&$-0.00419939$\\
+15&8&$1,5/4,3/2,15/8$&1&$-0.00194936$\\
+105&8&$1,5/4,3/2,7/4,15/8$&3&$-0.00192404$\\\bottomrule
+\end{tabular}
+\end{center}
+
+These rounded entries are in units of density at the minimum. Divide by the sum of levels for a conditional state. In the last row the marked sum is exactly the embedded loop sum. Its sign opposes the isolated loop on the entire test interval.
+\pg{11}{Certifying the reversal on an interval}{RATIONAL MASS AND MATRIX BOUNDS}
+Conditional on the maximal square part, the residual of $Y_3$ is squarefree. Its valuation at 3 is one with probability $1/4$. The unrestricted Haar probabilities of $A$ and $B$ are independent. The original state probability of each rectangle of minima in the table is therefore
+\[
+ \frac{\log(2/t)(1/t-1/2)\log(10/9)}
+ {4VZ^2(AB)^2\zeta(2)^2}.
+\]
+For the last row this exceeds $5.25\,10^{-11}$. This is enough to disprove a pointwise sign law. Its magnitude alone says little about the integrated sign.
+
+\subh{Enclose the full evolution}
+The program \texttt{witness.py} uses directed intervals on a $10^{-44}$ grid, with the coupling and log bounds from the \prior{10}. For each list the row sums give $\|G_\R\|<1/110$. At each integer $s$ from 998 to 1002, apply
+\[
+       X\longmapsto\sum_{k=0}^{128}
+       \frac{\ii^k}{k!}\,\operatorname{ad}_{sG_\R}^{\,k}(X),
+       \qquad \operatorname{ad}_Y(X)=[Y,X]
+\]
+to $D-1$ and $\log D$. Both have norm below one. Unitary conjugation is isometric, so the integral remainder in each entry has magnitude below $20^{129}/129!<10^{-22}$. Form the currents by interval multiplication.
+
+\subh{Between the nodes}
+Both diagonal ranges are below one. Centering them and applying the derivative argument of p.~5 bounds the second derivative of each edge by $(4/110)^2/2$. Linear interpolation on unit steps costs at most one eighth of this per edge.
+\boxx{\tagline{Uniform upper bounds}In table order the signed sums are below $-0.003762$, $-0.001810$ and $-0.001622$ on $[998,1002]$. By the \prior{9} the corresponding isolated triangle in the last example has positive current on this interval. No sampling is used here.}
 \end{document}
