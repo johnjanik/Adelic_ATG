@@ -163,6 +163,7 @@ def evaluate(directory,z,matrix):
                     mid=positions(keys,mark)
                     score+=mid.any(axis=1)*(ratio_entries(J,ix,unit,mid)
                         +ratio_entries(J,ix,mid,target)-edge)
+                assert np.max(abs(score))<9.
                 vals.extend([score,score*(n==3),score*(n>3)])
             val=np.array(vals)
             totals[j,:,:,0]+=val@count

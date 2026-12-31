@@ -17,7 +17,7 @@ def label(z):
 def simulate(job):
     directory,z,k=job
     n=PLAN[z]*1000000//BLOCKS
-    seed=64103900+1000*z[0]+10*z[1]+k
+    seed=93547200+1000*z[0]+10*z[1]+k
     with (directory/f'row{label(z)}-{k}').open('w') as f:
         subprocess.run([directory/'orbit',*map(str,(*z,n,seed))],stdout=f,check=True)
     return z,k
