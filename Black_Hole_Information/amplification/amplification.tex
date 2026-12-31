@@ -323,4 +323,83 @@ For $t>\xp$ this gives $\xp/2<x\le\xp$ and $N<9.42\,10^{23}$. The angle paramete
 The curve shows the smaller of the two endpoint sines times the visibility bound at $x=\xp$. The angular correction is below plotting resolution. Read $X_{\rm m}$ once, reporting its sign. A local $H_2\otimes H_2$ with a spare bit implements the reading with dyadic entries, where $H_2$ is the normalized Hadamard matrix.
 
 \boxx{\tagline{Detectable information}Even allowing $0.000044$ additional probability error for the dyadic version on p.~14, the larger error is below $0.0065$. The information is at least $1-h_2(0.0065)>0.9434$ bits. The proof tolerates any exposure in the band on p.~11. It assumes coherent storage and ideal forward evolution at the specified delay.}
+\pg{13}{Why the whole controller costs one bit}{A RATIONAL TENSOR RESTRICTION AND A MATCHING CUT}
+Expose all arithmetic input and output labels at the $2N$ contacts, with the clock slots left open. Give each contact its own site and put the two external meter indices at one further site. Connect only the intermediate meter indices. Up to local sign masks the full reversible controller is
+\[
+ \ptr=\sum_{\mathbf u\in\{0,1\}^{2N}}
+       \left(\bigotimes_j P_{j,u_j}\right)\otimes
+       J_\theta^{\,\sum_j\eta_j u_j},\qquad
+ P_{j,1}=Q,\quad P_{j,0}=1-Q .
+\]
+Here $\eta_j=-\ch,+\ch$ before and after a clock. This tensor acts on every contact string, with no test of whether a trajectory was likely.
+
+\subh{Lower and upper bounds}
+The meter cut contains $I$ and a nontrivial rotation, and all powers lie in their span. Cut rank two implies a price of at least one bit by \prev{atg/comparison/atg-comparison.pdf}{ATG comparison}, p.~2. For the upper bound diagonalize $J_\theta$ over $\mathbb Q(\ii)$. Each eigenvalue gives a product term with factors $P_{j,0}+e^{\pm\ii\eta_j\theta}P_{j,1}$ and its meter eigenprojection.
+
+Take $n$ tensor powers, grouping corresponding sites. This gives $2^n$ terms over $\mathbb Q(\ii)$. Within each term lift each grouped factor $A+\ii B$ to $A+zB$. The product has degree at most $r=2N+1$. Its real part at $\ii$ is a rational linear combination of values at $0,\ldots,r$ by interpolation. Each value is a rational product tensor. Thus $(r+1)2^n$ shared labels suffice.
+
+At fixed $N$ the grouped entries have a common denominator and magnitude bounded exponentially in $n$. Clearing denominators or using the dyadic rounding argument of ATG comparison gives admissible linear map height. Taking $n\to\infty$ gives exactly one shared amplitude bit. Keeping both density indices doubles the rate by the squared cut rank.
+
+\boxx[alert]{\warn{Order of limits}The comparison is for each complete controller at fixed $N$. The height constant can depend on $N$. This is neither a rank-two claim over the rationals at one copy nor a one-bit online communication protocol.}
+\pg{14}{Bounded height even for the whole sequence}{A DYADIC ALTERNATIVE WITH PERMUTATION CONTACTS}
+For the two-level solution a single rational kick has denominator at most $2^{70}+1$ and projective height at most 71 bits. Powers can have growing denominators. For a bound on the whole control tensor, keep the signed permutations when $t\le\xp$. Otherwise choose the smallest $k\ge2$ for which
+\[
+      L=2^k,\qquad \theta=2\pi/L,\qquad x=t\sin\theta\le\xp .
+\]
+Then $k\le37$ and $x>\xp/2$ by the double-angle identity. Use p.~12's formula for $N$ with this $x$.
+
+\subh{Two real logical directions}
+On $L$ labels take the normalized cosine and sine vectors with entries $\sqrt{2/L}\cos(j\theta)$ and $\sqrt{2/L}\sin(j\theta)$. The cyclic shift $j\mapsto j+1$ acts on this plane as $J_\theta$. Fix extra padding labels. Each contact is a controlled forward or backward permutation. The full contact tensor has height zero. Its meter cut has rank $L$ since all powers occur and are independent on the cyclic part. The padding adds no new eigenvalue.
+
+Diagonalize over $\mathbb Q(e^{2\pi\ii/L})$. With $L^n$ terms use the same interpolation proof, lifting entries to degree below $L$ and extracting the constant coefficient after reduction by the cyclotomic polynomial. At most $r(L-1)+1$ evaluations per term suffice. The exact shared rate is $\bits L\le37$ bits.
+
+\subh{Only the two boundaries need rounding}
+Prepare the cosine vector and test the normalized sum of the two vectors for outcome $+1$. Each operation uses a reflection with unit normal $w=(e_0-u)/\|e_0-u\|$ for its target $u$. Round toward zero on mesh $2^{-56}$ allowing two units per entry, with norm error $\delta\le2^{-36}$. Complete the missing squared norm exactly in at most 168 padding entries by the base-four digits of its numerator over $4^{56}$.
+
+The new normal is within $\sqrt{\delta^2+2\delta}$ of $w$. The two reflections have dyadic denominators at most $2^{111}$ each. By contraction the total probability error is at most $8\sqrt{\delta^2+2\delta}<0.000044$, independent of $N$. This construction needs at most 38 address bits for the meter.
+\pg{15}{A record cost no such probe can avoid}{A BOUND FOR ARBITRARY QUANTUM MEMORY}
+Allow arbitrary sign-independent operations on external memory, including adaptive measurements. Access each fresh arithmetic input by operations controlled diagonally in its position basis, a single forward clock of duration $t$, and position controls after the clock. Only the memory and classical data are retained. Multiple records may share that memory. In particular the meter need not be a qubit.
+
+\boxx{\tagline{Information limit}For $N$ records in this access model and any final measurement $Y$ with equal sign priors,
+\[
+     I(\sg;Y)\ \le\ {\rm TV}(P_+,P_-)
+        \ \le\ \min(1,\,0.806\,Nt).
+\]
+Here $P_\pm$ are the output laws. Thus a uniform record budget per bit is impossible as $t\downarrow0$.}
+
+\subh{Freeze all clocks}
+At zero delay only the diagonal of each input can influence the retained data. It is identical at both polarities. On an orbit, replacing its clock by a scalar phase changes the joint state in trace distance by at most $\ell t/2$ by the midpoint estimate of p.~10. This holds with any reference and intervening position controls. Average using the original orbit law, unchanged in mass by the pulse. Replace clocks one at a time and use contractivity. Comparing both signs through their common frozen output costs at most $Nt\,\E_\mu\ell$.
+
+At every source $\ell\le\log(1/x_1)+\tfrac12\log(1/x_3)$. Therefore
+\[
+ \E_\mu\ell\le\frac{3}{4Z}
+ \sum_{j\ge1}\frac{\log^2(j+1)-\log^2 j}{L_j}<0.806 .
+\]
+Use $\log u/u\le1$ in the tail after 55. Finally the information at posterior probability $p$ is $1-h_2(p)\le|2p-1|$. Its average is bounded by the total variation distance.
+
+Direct access to nondiagonal input observables, a pulse oracle or repeated clock use with uncharged total duration would change this bound's hypotheses.
+\pg{16}{How much does coherence improve scaling?}{IMMEDIATELY READ TAGS AND PREPARATION COST}
+\subh{A restricted classical comparison}
+Suppose only the original binary $T$ outcome of the \delay{6} is available on each independent trial, following its unread initial cut. In base units on each tagged occurrence all eigenvalues lie in $(0.94,2)$. Pinching and evolution preserve these bounds. Hence
+\[
+ 0.94p_*\le p_\pm\le 2p_*,\qquad
+ |p_+-p_-|\le 2(0.4028)p_*t .
+\]
+For the second estimate center the pinched density and $\log D$. The diagonal derivative is bounded by $w\ell/2\le1.06\cdot0.76/2$ and the two signs correspond to opposite times.
+
+Using natural logs, the Bernoulli relative entropy is bounded by
+\[
+     \frac{(p_+-p_-)^2}{p_-(1-p_-)}\le0.7p_*t^2 .
+\]
+Success $0.99$ for equal priors needs total variation at least $0.98$. Additivity and Pinsker's inequality therefore require $Nt^2>2.04\,10^{11}$. With known strength the nonzero tagged margin also suffices with order $t^{-2}$ trials by a midpoint test. Later processing of these classical bits cannot recover the lost phase.
+
+\subh{A different scaling and a very large prefactor}
+The meter needs order $1/t$ records as $t\downarrow0$. Page 15 proves that order optimal for position access. This comparison concerns a specific binary tag. At $t=1/2$ the earlier paired sign test already has a much smaller sufficient budget at its stated confidence (\delay{18}). There is no general finite-delay advantage established here.
+
+\subh{Charging each independent preparation}
+For $r=3/2$ the isolated two-position box in \texttt{resonant-trigger/resources.py} has base mass $p_r>2.847\,10^{-5}$. Its contribution to the pulse relative entropy is $p_r(r-1)\log r\,\sin^2(s\lambda_r)$. All other pairs contribute nonnegatively. Using $0.65<2\pi-s\lambda_r<0.69$ and the \bhi{phase-memory}{phase study}, pp.~16--17, gives
+\[
+ 2\,10^{-6}<D(h_{\sg s}\Vert h)<0.044\quad\text{nats per triple}.
+\]
+This additive debit grows with $N$. Conversion to physical energy would require a separate calibration.
 \end{document}
