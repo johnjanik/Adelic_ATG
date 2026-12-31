@@ -130,51 +130,56 @@ Diagonal gauge changes cancel. Pulse reversal conjugates $R$ and sends $U(t)$ to
 
 \subh{Integrating an orbit sum}
 At one representative the state matrix is $R$ in units of the original source density. Moving that representative to level $d$ multiplies its mass by $d$, divides $R$ by $d$ and changes $U$ only by a scalar phase. Integrate a marked position contribution once per occurrence against its source weight. There is no additional division by $\Tr D$ in this convention.
-\pg{04}{Two local labels on each arm}{THE SAME UPPER TAG AND AN ENCLOSING LOWER BOX}
-Use eight bits on each real coordinate. Each row below is one local test, with the real interval open on the left. Exact valuations and residual conditions use only primes $p\le23$. Write $C(F)$ for $\nu_p(F)\le1$ at these primes and $\nu_3(F)=1$.
+\pg{04}{Four local signs are sufficient}{THE ORIGINAL LOW CUT AND UPPER TAG}
+Use the local first cut $A=[x_1\le9/16]$ from the \delay{6} and its entire upper tag $T=B_1B_2B_3$. Let $Q=B_1$ be the sole control that touches the meter. Use eight bits on each real coordinate. The table gives the three local factors of $T$. Exact valuations and residual conditions use primes $p\le23$.
 
 \begin{center}
 \begin{tabular}{@{}cll@{}}\toprule
 Test & Range of $256x_i$ & Finite condition\\\midrule
-$A_1$ & $(128,130]$ & $\nu_p(Y_1)=\nu_p(10)$\\
-$B_1$ & $(231,234]$ & $\nu_p(Y_1)=\nu_p(18)$\\[2pt]
-$A_2$ & $(128,143]$ & $10\mid Y_2$\\
-$B_2$ & $(231,256]$ & $18\mid Y_2$\\[2pt]
-$A_3$ & $(230,234]$ & $Y_3=18^2F$, $C(F)$\\
-$B_3$ & $(71,72]$ & $Y_3=10^2F$, $C(F)$\\\bottomrule
+$B_1$ & $(231,234]$ & $\nu_p(Y_1)=\nu_p(18)$ for every $p\le23$\\
+$B_2$ & $(231,256]$ & $18\mid Y_2$\\
+$B_3$ & $(71,72]$ & $Y_3=10^2F$, $\nu_p(F)\le1$ for $p\le23$,\\
+ && $\nu_3(F)=1$\\\bottomrule
 \end{tabular}
 \end{center}
-Set $A=A_1A_2A_3$, $T=B_1B_2B_3$ and $Q=B_1$. The joint label $T$ is exactly the tag of the \delay{6}. The boxes for $A$ enclose its pullback by $9/5$. The meter only needs the local bit $Q$. Neither joint predicate is computed into a meter.
 
-For $P=\prod_{p\le23}p$, residues modulo $90P,90,(90P)^2$ respectively suffice to decide both tests on each arm. This requires at most $35,7,69$ additional bits. The labels are controls on the original positions. Measuring the fine labels into a discarded register could destroy the coherence being tested.
+For $P=\prod_{p\le23}p$, residues modulo $18P,18,(10P)^2$ respectively suffice. This requires at most $32,5,63$ additional bits. The labels are controls on the original positions. Measuring the fine labels into a discarded register could destroy the coherence being tested.
 
-\boxx{\tagline{Local signs}In a fixed order run through all $64$ choices $\gm=(a_1,b_1,a_2,b_2,a_3,b_3)\in\{\pm1\}^6$. On a fresh record apply $Z_\gm=\prod_i a_i^{A_i}b_i^{B_i}$ locally. Use the known sign $\ch=\prod_i a_i b_i$ to set the kick direction. Every record is used.}
-\pg{05}{How local signs isolate a current}{A CHARACTER IDENTITY ON EVERY ORBIT}
-In the $\gm$ trial use the state $\rho_\gm=Z_\gm R Z_\gm$ in source units. Write $\av{O}$ for its full, normalized expectation after integrating orbits. Define
+\boxx{\tagline{Local signs}In a fixed order run through all 16 choices $\gm=(a,b_1,b_2,b_3)\in\{\pm1\}^4$. On a fresh record apply
+\[
+           Z_\gm=a^A\prod_i b_i^{B_i},\qquad \ch=a\prod_i b_i .
+\]
+The operator $Z_\gm$ factors across arms. Use the known number $\ch$ to set the kick direction. Every record is used.}
+
+\subh{One local bit prevents an orientation error}
+Before the kicks, copy $C=[x_3\le1/8]$ into a blank local bit and ignore it. This pinching $\pinc_C(R)=CRC+(1-C)R(1-C)$ preserves both endpoints of every desired transition in the same sector. It removes the unwanted orientation on the third arm, as proved on p.~5.
+
+Alternatively use 32 fresh triples. Run each of the 16 settings once without and once with the extra local sign $(-1)^C$, leaving $\ch$ unchanged. This gives the same filtered average because averaging the two conjugations equals pinching. The product estimates apply to either schedule with complete cycles of its own length.
+\pg{05}{Exactly the earlier tagged current}{A CHARACTER IDENTITY ON EVERY ORBIT}
+In trial $\gm$ use $\rho_\gm=Z_\gm\pinc_C(R) Z_\gm$ in source units. Write $\av{O}$ for the normalized expectation integrated over all orbits. Define
 \[
  Q_t=U(t)^*QU(t),\qquad
- S_\sg(s,t)=\frac1{64}\sum_\gm\ch\,\av{Q_t}.
+ S_\sg(s,t)=\frac1{16}\sum_\gm\ch\,\av{Q_t}.
 \]
-This is the first-order meter response to the kicks below. The signed average has a simple matrix identity before integration,
+The signed average has an exact matrix identity before integration,
 \[
-        \frac1{64}\sum_\gm\ch\,Z_\gm R Z_\gm=ART+TRA .
+               \frac1{16}\sum_\gm\ch\,\rho_\gm=ART+TRA .
 \]
-Indeed for an entry to survive each of the six signs must occur an odd number of times between the two positions. On each arm one position must have label $A_i$ and the other $B_i$. As the level increases, the first two coordinates increase and the third decreases. All three orientations agree. This rules out every mixed assignment.
+For an entry to survive each of the four signs must occur an odd number of times between the two positions. The disjoint labels $A,B_1$ force one low and one upper endpoint with level ratio $r>231/144$. At the low end $256x_2\le256/r<231$, so only the upper endpoint can carry $B_2$.
 
-\subh{Which part of the previous experiment survives?}
+If $B_3$ occurs at the upper end, the lower has $256x_3>71r^2>72$ and both have $C=0$. If $B_3$ occurs at the low end, the upper has $256x_3\le72/r^2<32$, so $C$ separates the pair. This proves both directions of the identity.
+
+\subh{Differentiate once to identify the observable}
 For each $i$ in $T$ the contribution is
 \[
-             g_i(t)=2\real\bra{i}RAQ_t\ket{i},\qquad g_i(0)=0.
+  g_i(t)=2\real\bra{i}RAQ_t\ket{i},\qquad
+  g_i(0)=0,\qquad g_i'(0)=\sum_{j\in A}2\imag(R_{ij}H_{ji}).
 \]
-Here $Q$ is one on $T$ and zero on $A$. Differentiating $Q_t$ gives
-\[
-             g_i'(0)=\sum_{j\in A}2\imag(R_{ij}H_{ji}).
-\]
-This is the directed edge current of the \delay{4}. The unread initial measurement there removed cross terms, giving the opposite sign for the edges it cut. The present filter retains the indicated edges and includes the entire orbit in their evolution.
+Indeed $Q$ is one on $T$ and zero on $A$. The sum gives exactly the negative of the old initial tagged slope after the local unread cut $A$ (\delay{4--6}). The old measurement removed those cross terms. Here the signs isolate them.
 
-\boxx[alert]{\warn{Different readout}A fully read tag cannot be used in place of a coherent input. Our signal at finite $t$ can have an even part in $t$. We bound each polarity separately using $S_-(s,t)=S_+(s,-t)$. We make no deterministic claim about pooling all high outcomes.}
+\boxx[alert]{\warn{Different readout}At finite $t$ this need not equal the old probability difference. Fully read tags cannot replace coherent inputs. We bound each polarity separately using $S_-(s,t)=S_+(s,-t)$. The sign after pooling all high outcomes remains a separate question.}
 \pg{06}{A large contribution on a rare set}{ARITHMETIC WEIGHT OF THE ENDPOINTS}
-At a tagged position move down by $r_*=9/5$ to the base. Use this base for all levels on that orbit occurrence. The first two base coordinates are above $1/2$ and at most $5/9$. The third is above $(47/50)^2$ and below one. The base satisfies all three $A$ labels.
+At a tagged position move down by $r_*=9/5$ to the base. Use this base for all levels on that orbit occurrence. The first two base coordinates are above $1/2$ and at most $5/9$. The third is above $(47/50)^2$ and below one. At the base $x_1\le9/16$, so $A$ holds. The finite conditions there are $\nu_p(Y_1)=\nu_p(10)$, $10\mid Y_2$, $Y_3=18^2 F$ with the same residual as on p.~4.
 
 The level interval is $(47/50,2)$. Among primes through 23 a reduced numerator must divide 18 and the denominator must divide 10. The full list using just these primes is
 \[
@@ -234,7 +239,7 @@ Apply the second derivatives on p.~7 with $w=0.8$ and $\ell<0.6$. Bilinear inter
 \]
 The limit obeys the same strict inequalities.}
 \pg{09}{A single reusable meter}{TWO OPPOSITE KICKS WITH A FORWARD CLOCK}
-Initialize a neutral two-level meter in $\ket0$. Write $J_\theta$ for the real rotation with first column $(\cos\theta,\sin\theta)^T$. After applying the local signs, perform $J_{-\ch\theta}$ controlled on $Q$, continue the prepared clock for $t$, then perform $J_{\ch\theta}$ controlled on $Q$. Discard the triple. Keep the meter. This requires no inverse pulse or reverse clock.
+Initialize a neutral two-level meter in $\ket0$. Write $J_\theta$ for the real rotation with first column $(\cos\theta,\sin\theta)^T$. After the local controls of p.~4, perform $J_{-\ch\theta}$ controlled on $Q$, continue the prepared clock for $t$, then perform $J_{\ch\theta}$ controlled on $Q$. Discard the triple. Keep the meter. This requires no inverse pulse or reverse clock.
 
 The meter eigenvectors $e_\pm=(\ket0\mp\ii\ket1)/\sqrt2$ have rotation eigenvalues $e^{\pm\ii\theta}$. On the two branches the record undergoes $D_\pm U D_\pm^*$ with $D_\pm=e^{\pm\ii\ch\theta Q}$. For the meter density $\omega$ define
 \[
@@ -254,7 +259,7 @@ Set $E=Q_t-Q$, $P=1-Q$, $\off_Q E=PEQ+QEP$ and $\pinc_Q E=PEP+QEQ$. In the produ
  \imag c_\gm&=2\ch\sin\theta\,\av{\off_Q E+\cos\theta\,\pinc_Q E}.
 \end{aligned}
 \]
-The filter on p.~5 is entirely off diagonal across $Q$. Consequently $64^{-1}\sum_\gm\imag c_\gm=2\sin\theta\,S_\sg(s,t)$ exactly. The next two pages control the passage from this sum to the phase of a product.
+The filter on p.~5 is entirely off diagonal across $Q$. Consequently $16^{-1}\sum_\gm\imag c_\gm=2\sin\theta\,S_\sg(s,t)$ exactly. The next two pages control the passage from this sum to the phase of a product.
 \pg{10}{How much phase survives?}{A LOSS ESTIMATE ON ALL INPUTS}
 The meter can lose coherence even where the rare signal vanishes. A bound using just the tagged orbits would miss these trials. For every sign pattern on the entire input we have
 \[
@@ -262,7 +267,7 @@ The meter can lose coherence even where the rare signal vanishes. A bound using 
 \]
 
 \subh{First count transitions on one orbit}
-Use the spectral bounds $m,M,\ell$ of p.~7 for this orbit. The density in source units is bounded by $M$ even after the local signs. For two projections related by the clock,
+Use the spectral bounds $m,M,\ell$ of p.~7 for this orbit. The density in source units is bounded by $M$ even after the local pinching and signs. For two projections related by the clock,
 \[
  \Tr (Q_t-Q)^2=2\|(1-Q)UQ\|_{\rm HS}^2
            \le \tfrac12(\Tr Q)\ell^2 t^2 .
@@ -281,7 +286,7 @@ Use the primitive $\log^3(K^2u)/12$ through $j=55$. For $u\ge56$ use $\log^2(K\s
 
 \boxx{\tagline{Why the delay helps}With $x=t\sin\theta$ the real part of every factor is at least $1-2Bx^2$. From $|c_\gm|\le1$ it follows that $|\imag c_\gm|\le2\sqrt B\,x$. The signed average imaginary part has size at least $2ax$.}
 \pg{11}{Adding phases without reading records}{FROM A CHARACTER AVERAGE TO ONE LARGE SIGNAL}
-Use $0<x=t\sin\theta\le\xp=2^{-35}$ and repeat full cycles of 64 trials. For $N$ triples independence conditional on the sign and strength gives
+Use $0<x=t\sin\theta\le\xp=2^{-35}$ and repeat full cycles of 16 trials. For $N$ triples independence conditional on the sign and strength gives
 \[
  z_N=\prod_{k=1}^N c_{\gm_k},\qquad
  |z_N|\ge (1-2Bx^2)^N\ge 1-2NBx^2 .
@@ -301,7 +306,7 @@ This follows by integrating the derivative of $\arctan$. Add the individual prin
 \]
 In particular a bias present in an individual mask has been accounted for, even when it is much larger than the desired mean.
 
-\boxx{\tagline{A sufficient exposure}Take $N$ a multiple of 64 with
+\boxx{\tagline{A sufficient exposure}Take $N$ a multiple of 16 with
 \[
        1.3695\,10^{13}\le Nx\le1.37001\,10^{13}.
 \]
@@ -314,9 +319,9 @@ Take $\theta=\pi/2$ for $t\le\xp$. Otherwise set $m=\lceil 2t/\xp\rceil$. Use $m
 \[
  \cos\theta=\frac{m^2-1}{m^2+1},\qquad
  \sin\theta=\frac{2m}{m^2+1},\qquad
- N=64\left\lceil\frac{1.37\,10^{13}}{64t\sin\theta}\right\rceil .
+ N=16\left\lceil\frac{1.37\,10^{13}}{16t\sin\theta}\right\rceil .
 \]
-For $t>\xp$ this gives $\xp/2<x\le\xp$ and $N<9.42\,10^{23}$. The angle parameter is at most $2^{35}$. At $t=1/2$ the schedule uses $470\,728\,415\,641\,600\,000\,000\,448$ triples. For $t\le\xp$, $x=t$ and the kicks are signed permutations.
+For $t>\xp$ this gives $\xp/2<x\le\xp$ and $N<9.42\,10^{23}$. The angle parameter is at most $2^{35}$. At $t=1/2$ the schedule uses $470\,728\,415\,641\,600\,000\,000\,400$ triples. For $t\le\xp$, $x=t$ and the kicks are signed permutations.
 
 \noindent\includegraphics[width=\linewidth]{contrast.pdf}
 
@@ -324,7 +329,7 @@ The curve shows the smaller of the two endpoint sines times the visibility bound
 
 \boxx{\tagline{Detectable information}Even allowing $0.000044$ additional probability error for the dyadic version on p.~14, the larger error is below $0.0065$. The information is at least $1-h_2(0.0065)>0.9434$ bits. The proof tolerates any exposure in the band on p.~11. It assumes coherent storage and ideal forward evolution at the specified delay.}
 \pg{13}{Why the whole controller costs one bit}{A RATIONAL TENSOR RESTRICTION AND A MATCHING CUT}
-Expose all arithmetic input and output labels at the $2N$ contacts, with the clock slots left open. Give each contact its own site and put the two external meter indices at one further site. Connect only the intermediate meter indices. Up to local sign masks the full reversible controller is
+Expose all arithmetic input and output labels at the $2N$ contacts, with the clock slots left open. Give each contact its own site and put the two external meter indices at one further site. Connect only the intermediate meter indices. Up to local signs and the local copy of $C$ the full reversible controller is
 \[
  \ptr=\sum_{\mathbf u\in\{0,1\}^{2N}}
        \left(\bigotimes_j P_{j,u_j}\right)\otimes
@@ -403,7 +408,7 @@ For $r=3/2$ the isolated two-position box in \texttt{resonant-trigger/resources.
 \]
 This additive debit grows with $N$. Conversion to physical energy would require a separate calibration.
 \pg{17}{The short-delay optimum for whole cycles}{WHEN ONLY WHOLE CYCLES ARE ACCESSIBLE}
-Treat one full 64-record cycle at $\theta=\pi/2$ as a channel on the meter. Allow any sign-independent reference, input and adaptive operations between cycles. Inside a cycle there is no access to intermediate records or meter. Let $N_{99}(t)$ be the fewest records in such cycles guaranteeing success at least $0.99$ for both signs and every strength. Define $j(s)=\partial_t S_+(s,0)$ and $j_*=\min_s j(s)>0$. The orbit bound on p.~7 and dominated convergence give continuity.
+Treat one full 16-record cycle at $\theta=\pi/2$ as a channel on the meter. Allow any sign-independent reference, input and adaptive operations between cycles. Inside a cycle there is no access to intermediate records or meter. Let $N_{99}(t)$ be the fewest records in such cycles guaranteeing success at least $0.99$ for both signs and every strength. Define $j(s)=\partial_t S_+(s,0)$ and $j_*=\min_s j(s)>0$. The orbit bound on p.~7 and dominated convergence give continuity.
 
 \boxx{\tagline{Restricted optimum}With $\alpha=\arcsin(0.98)$,
 \[
@@ -413,9 +418,9 @@ Treat one full 64-record cycle at $\theta=\pi/2$ as a channel on the meter. Allo
 At zero delay interpolate only in strength. This gives $5.67809\,10^{-14}<j_*<5.69020\,10^{-14}$. For the upper bound on the minimum it suffices to use $s=998$.}
 
 \subh{Proof}
-By pp.~7--11 one cycle multiplies the meter coherence by $\exp(2\ii\sg\,64j(s)t)+O(t^2)$ uniformly, with unchanged diagonal in the rotation basis. The error in diamond norm is at most the multiplier error. Indeed extracting the off-diagonal part is half the difference of two unitary channels and a phase is another conjugation. Over $O(1/t)$ records the accumulated channel error is $o(1)$ even with adaptive uses.
+By pp.~7--11 one cycle multiplies the meter coherence by $\exp(2\ii\sg\,16j(s)t)+O(t^2)$ uniformly, with unchanged diagonal in the rotation basis. The error in diamond norm is at most the multiplier error. Indeed extracting the off-diagonal part is half the difference of two unitary channels and a phase is another conjugation. Over $O(1/t)$ records the accumulated channel error is $o(1)$ even with adaptive uses.
 
-At a minimizing strength the ideal opposite rotations separate the same pure input with any reference by projective angle at most $2\cdot64j_*t$ per cycle. Their relative eigenphases are $\pm2\cdot64j_*t$. Purify the strategy and apply the triangle inequality for $\arccos|\langle u,v\rangle|$ at each use. Until the angle reaches $\pi/2$, trace distance is at most $\sin(2Nj_*t)+o(1)$. It must reach $0.98$.
+At a minimizing strength the ideal opposite rotations separate the same pure input with any reference by projective angle at most $2\cdot16j_*t$ per cycle. Their relative eigenphases are $\pm2\cdot16j_*t$. Purify the strategy and apply the triangle inequality for $\arccos|\langle u,v\rangle|$ at each use. Until the angle reaches $\pi/2$, trace distance is at most $\sin(2Nj_*t)+o(1)$. It must reach $0.98$.
 
 Conversely the uninterrupted meter attains signed mean $\sin(2Nj(s)t)+o(1)$. Since $b/a<(\pi-\alpha)/\alpha$, a sufficiently small positive slack above the stated limit covers every strength without overshoot. Round $N$ up to full cycles and let the slack tend to zero.
 \pg{18}{Which costs stay bounded?}{DEPENDENCE ON THE SITE CONVENTION}
@@ -432,7 +437,7 @@ Meter local on arm one & $0$ & $0$\\\bottomrule
 \end{tabularx}
 \end{center}
 
-The first three rows divide sufficient rates by $0.94$ bits. Each separate contact is a controlled choice of two independent matrices. Pricing them individually costs one bit each. Equivalently, leaving every intermediate meter input and output independent gives a product with cut rank $2^{2N}$. If all replicas of a given arm form one site and the meter is on arm one, the additional gates are entirely local. None of these conventions charges the clock itself.
+The first three rows divide sufficient rates by $0.94$ bits. Local blank bits and discarding are supplied. Each separate contact is a controlled choice of two independent matrices. Pricing them individually costs one bit each. Equivalently, leaving every intermediate meter input and output independent gives a product with cut rank $2^{2N}$. If all replicas of a given arm form one site and the meter is on arm one, the additional gates are entirely local. None of these conventions charges the clock itself.
 
 \subh{The physical memory requirement}
 Suppose additional dephasing at each record multiplies the coherence by $\eta\in[0,1]$ in the rotation basis. Then the final signal is multiplied exactly by $\eta^N$. For the rational meter, $-N\log\eta\le0.007$ still guarantees $99\%$ success since $0.98736\,e^{-0.007}>0.98$. At $t=1/2$ the sufficient per-record loss exponent is about $1.49\,10^{-26}$. Any fixed $\eta<1$ erases the advantage of this uninterrupted meter in the short-delay limit.
@@ -448,7 +453,7 @@ Use \texttt{Black\_Hole\_Information/amplification} in the repository layout wit
 Program & Check\\\midrule
 \texttt{edge.py} & Reuses the finite-delay coupling and source bounds. Rebuilds all 561 intervals in \texttt{edge.csv}, the leakage and the mean loss bound.\\
 \texttt{budget.py} & Certifies the success probability, information, two schedule types, zero-delay minimum, orbit-width estimate, tag bound and pulse debit.\\
-\texttt{checks.py} & Compares direct partial traces and the complex multiplier, tests every grid value with matrix exponentials, checks small permutation meters and two-copy rational interpolation.\\
+\texttt{checks.py} & Checks both sign schedules, compares direct partial traces and the complex multiplier, tests every grid value with matrix exponentials, checks small permutation meters and two-copy rational interpolation.\\
 \texttt{figures.py} & Rebuilds the three vector figures. Run pdfLaTeX twice for this manuscript.\\\bottomrule
 \end{tabularx}
 

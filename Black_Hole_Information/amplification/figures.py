@@ -74,7 +74,7 @@ def apparatus():
         c.c.roundRect(x-w/2,y-10,w,20,4,fill=1,stroke=0)
         c.text(x,y-3.4,s,col,10,True,'center')
     c.text(0,125,"ONE CONTACT PAIR",navy,10,True)
-    c.text(479,125,"Repeat on fresh inputs in groups of 64",grey,10,False,"right")
+    c.text(479,125,"Repeat on fresh inputs in groups of 16",grey,10,False,"right")
     c.segment(74,94,392,94,navy,1.4)
     c.segment(74,39,408,39,teal,1.6)
     c.text(0,91,'New triple',navy,11,True)

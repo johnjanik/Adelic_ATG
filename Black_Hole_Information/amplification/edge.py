@@ -1,6 +1,6 @@
 """Outward bounds on the phase-cycled arithmetic edge. Python standard library."""
 from pathlib import Path
-from math import prod, factorial
+from math import prod
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'finite-delay'))
 from certificate import (pulse, LEVELS, PRIMES, leakage, ZERO, D, bounds, ln,
@@ -42,16 +42,21 @@ def eval_rate(terms,t):
 
 
 def proof():
-    # Keep the full original high tag. Only the inverse boxes are rounded
-    # outwards. The top may have several partners outside the four positions.
+    # Keep the previous local low cut and the entire high tag. A pair
+    # crossing into B1 cannot have B2 low. A reversed B3 forces x3 <= 1/8
+    # at the other end, so the local unread bit separates exactly this case
+    # among pairs left by the four signs.
     qlo=tag()
     t=F(9,5)
     v=prod(1-F(1,p) for p in PRIMES)*prod(1-F(1,p*p) for p in PRIMES)
     qhi=v*ln(F(234,231),1)*F(25,256)*ln(F(72,71),1)/(4*(18*10)**2*t*V[0]*Z[0]**2)
     assert qlo<qhi
-    for a,b,c,d,f in [(128,130,231,234,t),(128,143,231,256,t),(230,234,71,72,1/t**2)]:
-        assert a<=c/f<d/f<=b
-    assert 130*LEVELS[2]<231 and F(231,1)/t*LEVELS[1]>130
+    r_min=F(231,144)
+    assert 256/r_min < 231 and 71*r_min**2 > 72
+    assert 72/r_min**2 < 32 < 71
+    assert 234/t < 144 < 231/t*LEVELS[1]
+    assert 234/t*LEVELS[2] < 231
+    print("Local low cut and separated upper labels certified")
     assert PRIMES==[2,3,5,7,11,13,17,19,23]
     eta2=leakage()
     guard=F(106,100)*F(76,100)/2*(6*1002)**2*eta2/2

@@ -16,7 +16,7 @@ def schedule(t):
     assert 0 < t <= F(1, 2)
     m = 1 if t <= xmax else ceil(2*t/xmax)
     x = 2*m*t/(1 + m*m)
-    n = 64*ceil(target/(64*x))
+    n = 16*ceil(target/(16*x))
     assert 1 <= m <= 2**35 and (1+m*m).bit_length() <= 71
     assert (t == x <= xmax) or (xmax/2 < x <= xmax)
     assert lo <= n*x <= hi
@@ -25,7 +25,7 @@ def schedule(t):
 
 def pointer():
     # atan(y/r) differs from y by at most 8 (sqrt(B) x)^3.
-    assert target + 64*xmax <= hi
+    assert target + 16*xmax <= hi
     assert B < F('.0035')**2
     angular = 8*F('.0035')**3*hi*xmax**2
     left, right = 2*a*lo-angular, 2*b*hi+angular
@@ -56,9 +56,8 @@ def pointer():
         print("Delay, rational parameter, records", t, m, n)
     assert hi*2/xmax < F('9.42e23')
     M = prod(PRIMES)
-    # Least common moduli for testing either local endpoint.
-    print("Joint local residue moduli", 90*M, 90, (90*M)**2)
-    print("Address bits", *((k-1).bit_length() for k in [90*M, 90, (90*M)**2]))
+    print("Local residue moduli", 18*M, 18, (10*M)**2)
+    print("Address bits", *((k-1).bit_length() for k in [18*M, 18, (10*M)**2]))
 
 
 def minimax():
