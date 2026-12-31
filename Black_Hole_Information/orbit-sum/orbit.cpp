@@ -217,7 +217,9 @@ bool contains(const Key& v,U a,U b){
     return false;
 }
 int main(int argc,char**argv) {
-    assert(argc==5);
+    assert(argc==5 || argc==6);
+    bool fixed_cut=argc==6;
+    long double reference=fixed_cut?stold(argv[5]):0;
     initialize();
     U a=stoull(argv[1]),b=stoull(argv[2]),N=stoull(argv[3]);
     assert(b>0 && a>=b && a<depth && gcd(a,b)==1);
@@ -229,13 +231,29 @@ int main(int argc,char**argv) {
     for(U j=0;j<N;++j){
         orb.draw(first,second,third,v);
         assert(contains(v,1,1) && contains(v,a,b));
-        if(a==2 && b==1) data[v].add(-log(2.)*log(orb.y.u/orb.x.u));
+        if(fixed_cut){
+            // Count positions below each cut. Without all three intervals
+            // represented the slope is identically zero by stationarity.
+            if(v.size()<6) continue;
+            long double h=reference*orb.x.u*orb.z.u;
+            U low=0,under_high=0;
+            for(size_t i=0;i<v.size();i+=2) {
+                long double level=h*v[i]/v[i+1];
+                low+=(level<1);
+                under_high+=(level<1.5L);
+            }
+            if(!low || low==under_high || 2*under_high==v.size()) continue;
+            v.push_back(low);
+            v.push_back(under_high);
+            ++data[v].count;
+        }
+        else if(a==2 && b==1) data[v].add(-log(2.)*log(orb.y.u/orb.x.u));
         else if(v.size()>=6) ++data[v].count;
     }
     cout<<setprecision(17);
     for(const auto& [k,e]:data){
         cout<<e.count;
-        if(a==2 && b==1) cout<<" "<<e.c<<" "<<e.s<<" "<<e.cc<<" "<<e.cs;
+        if(!fixed_cut && a==2 && b==1) cout<<" "<<e.c<<" "<<e.s<<" "<<e.cc<<" "<<e.cs;
         for(auto t:k) cout<<" "<<t;
         cout<<"\n";
     }
