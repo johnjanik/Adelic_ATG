@@ -1,7 +1,7 @@
 """Independent numerical examples for the common-origin study. Run in this folder."""
 import csv
 from fractions import Fraction
-from math import (cosh, exp, factorial, gcd, hypot, isclose, lcm, log, log10,
+from math import (cosh, exp, factorial, gcd, hypot, isclose, lcm, log,
                   pi, sin, sqrt)
 from random import Random
 
@@ -121,5 +121,86 @@ def locking(lam):
     print(f"300 connected alignment forms passed. Two pairs, offset eight, defects 0 and {8*lam:.10f}.")
 
 
+def frames():
+    rng = Random(871)
+    for _ in range(500):
+        n = rng.randrange(2, 10)
+        a = np.array([exp(rng.uniform(-4, 4)) for _ in range(n)])
+        ep, em = [[rng.uniform(0, 5) for _ in range(n)] for _ in range(2)]
+        R = rng.uniform(.01, 3)
+        ap, am = ep/a, em*a
+        budget = R*(sum(ep)+sum(em))
+        adapted = R*(a@ap+(1/a)@am)
+        common = R*(max(a)*sum(ap)+max(1/a)*sum(am))
+        near(adapted, budget)
+        check(adapted <= common+1.e-11, 'nested profiles')
+    rows = []
+    for s in [1, 1.5, 2, 3, 4, 8, 16]:
+        E = 4*cosh(log(s))
+        common = E*s
+        near(common/4, (s*s+1)/2)
+        rows.append([s, f"{E:.8f}", f"{common:.8f}", f"{common/4:.8f}",
+                     4, f"{2*pi*common/log(2):.6f}", f"{8*pi/log(2):.6f}"])
+    save('frames', 'boost_factor original_energy shared_product excess_factor adapted_product shared_bits adapted_bits', rows)
+    print("500 frame profiles passed. At boost factor four the common and adapted products are 34 and 4.")
+
+
+def wave():
+    # Real shear-free pulse supported on the null plane at 1 <= u <= 2.
+    C = sqrt(105/(2*pi))
+    def integral(f, a=1, b=2):
+        return quad(f, a, b, epsabs=1.e-12, epsrel=1.e-12)[0]
+    f = lambda u: C*(u-1)**2*(2-u)**2
+    df = lambda u: 2*C*(u-1)*(2-u)*(3-2*u)
+    V = pi*integral(lambda u: f(u)**2)
+    plus = pi*integral(lambda u: df(u)**2)
+    disk = 10*integral(lambda r: r*(1-r*r)**4, 0, 1)
+    grad = 160*integral(lambda r: r**3*(1-r*r)**2, 0, 1)
+    minus = (124/3+grad)*V/4
+    near(plus, 1)
+    near(minus, 1)
+    near(disk, 1)
+    near(grad, 20/3)
+    check(1+hypot(1,1) < 3, 'diamond')
+    print(f"Physical pulse E+={plus:.8f}, E-={minus:.8f}, sufficient radius 3.")
+
+    # p^4 times F(t*p), with F(p)=i*p*integral exp(i*p*u) f(u) du.
+    def numerator(p, t):
+        a = np.exp(1j*p*t)
+        return C*((-2*p*p/t**2+24/t**4)*(a*a-a)-12j*p/t**3*(a*a+a))
+    for p in [.8, 1.3, 3.2, 5., 9.]:
+        fp = 1j*p*(integral(lambda u: np.cos(p*u)*f(u))
+                    +1j*integral(lambda u: sin(p*u)*f(u)))
+        near(abs(numerator(p, 1)/p**4-fp), 0)
+    for n in range(6):
+        t = 3**n
+        for p in [.3, 1.7, 4.4]:
+            value = numerator(p+4*pi, t)-2*numerator(p+2*pi, t)+numerator(p, t)
+            z = np.exp(1j*t*p)
+            near(abs(value/(16*pi**2*C)+(z*z-z)/t**2), 0)
+    print("Five Fourier integrals and 18 second-difference identities passed.")
+
+    n = np.arange(-60, 61)
+    b = jv(n, 1.)
+    near(sum(b*b), 1)
+    rows = []
+    for d in (3., 9., 27., 81.):
+        pos = sum(b*b*d**n)
+        neg = sum(b*b*d**(-n))
+        near(pos, neg)
+        # Bessel identity from integrating |exp((z-z^-1)/2)|^2 at |z|=sqrt(d).
+        near(pos, iv(0, sqrt(d)-1/sqrt(d)))
+        for k in np.linspace(-3., 3., 101):
+            near(abs(np.sum(b*np.exp(1j*n*k*log(d)))-np.exp(1j*sin(k*log(d)))),0)
+        rows.append([int(d), 2, 3, f"{pos:.9f}", f"{neg:.9f}", f"{pos+neg:.9f}"])
+    save('phase', 'd physical_energy physical_radius original_plus original_minus original_energy', rows)
+    for k in range(2, 41):
+        lower = .875/(2**k*factorial(k))
+        check(lower <= jv(k,1) <= 1/(2**k*factorial(k)), 'harmonic bounds')
+    print("404 scale phases and four arithmetic energy sums passed. Coefficient lower bounds through order 40.")
+
+
 if __name__ == "__main__":
     locking(labels())
+    frames()
+    wave()
