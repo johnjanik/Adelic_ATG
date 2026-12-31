@@ -333,6 +333,78 @@ note('Scope of the ambiguity',
      'This counterexample applies to a single accessible null stream. If both read and write operations are already known to occupy each persistent point, page 8 applies. The missing return route cannot be assumed available at zero delay.',True)
 end([('One coordinate',front(10)),('A second cut',second(5)),('Common placement issue',origin(13))])
 
+
+begin(11,'Continuous scalar experiment    /    A different representation','Can the responses define an order?',
+      'We now seek divisions of the record space for which later inputs cannot affect earlier outputs. The search starts with no coordinate on that space. Only the two modular frequencies are specified.')
+p('Use the continuous scalar profiles from the earlier height or heat construction. This is a limit of packet matrix elements, distinct from a subspace of the recurrent finite corner. Use one copy of the following space on each of two ports, A and B. Reality refers to the original real smears.')
+equation(r'\mathcal{H}=L^2(\mathbb{R},dk),\quad D_s f(k)=e^{isk}f(k),\qquad'
+         r' J f(k)=\overline{f(-k)},\qquad V_a f(k)=f(k-a).',15.5)
+p('Here <i>s</i> parametrizes the common rescaled modular action. The labels 3/2 and 4/3 have frequencies α = log(3/2)/(2π) and β = log(4/3)/(2π). Take a coherent sum of two transfer blocks')
+equation(r'C=c_1 C_1+c_2 C_2,\qquad C_i=V_{a_i}M_{d_i},\quad'
+         r'(a_1,a_2)=(\alpha,\beta),\quad c_1 c_2\ne0.',16.5)
+p('The coefficients are fixed, and <i>M</i> denotes multiplication by a bounded positive gain <i>d</i><sub>i</sub>, nonzero almost everywhere. For the original tagged matrix element it is the rate times a source overlap. The spectral sign gives unit gain. More generally take the positive odd part of a bounded monotone spectral reading as on page 7 of the previous study.')
+heading('Use probabilities to test for a forbidden transfer')
+p('Assume access to the two directions of the leading response. In a two-port realization with self-adjoint generator acting by (<i>f</i>,<i>l</i>) mapping to (<i>C</i>*<i>l</i>,<i>Cf</i>), prepare a unit input <i>f</i> and measure the output along a unit test <i>l</i>. The short-duration coefficient is')
+equation(r'\lim_{\epsilon\downarrow0}\epsilon^{-2}\Pr(f\longrightarrow l)'
+         r'=|\langle l,C f\rangle|^2.',16.7)
+p('The other direction at positive duration gives the same expression with the adjoint. This follows by differentiating the unitary at zero. Only forbidden probabilities are needed for the exact test.')
+note('Access assumptions',
+     'The scalar preparations, phase-coherent combination and output projections are experimental resources. Obtaining the leading block from a compression does not establish autonomous evolution by that block. The duration ε is independent of the common modular setting s.',True)
+end([('Height and heat packets',coin(3)),('Tagged transfer',coin(2)),('Readings',coin(7)),('Polar limit',mark(21))])
+
+
+begin(12,'Response test    /    No initial position operator','Search for a division of the records',
+      'An orthogonal projection on each port specifies a candidate set of later inputs. We can test a proposed division entirely by zeros in the two directions of response.')
+p('Let <i>P</i> and <i>Q</i> be nonzero proper projections on A and B that commute with the real structure <i>J</i>. This makes them the complexifications of subspaces of real smears. No support assumption is imposed. Use two common clock settings, moving both preparation and measurement by <i>D</i><sub>s</sub>.')
+equation(r'C(s)=D_s^* C D_s=\sum_{i=1}^2 c_i e^{-isa_i} C_i,\qquad'
+         r's=0,\quad s_*=\frac{\pi}{\alpha-\beta}.',16)
+p('Require no influence from later inputs to earlier outputs, in either direction at these settings. Each equality tests every input and output in the indicated subspaces. For real inputs and tests the same conclusion extends by complex linearity.')
+equation(r'(I-Q)C(s)P=0,\qquad (I-P)C(s)^*Q=0.',18)
+heading('What is learned from just those zeros?')
+p('Taking the adjoint of the second condition shows that the two missing blocks are exactly the off-diagonal parts of the comparison relative to the division. Both conditions together are equivalent to')
+equation(r'Q C(s)=C(s)P.',17.5)
+p('The two phases change relative sign between the settings. Sum and difference after removing the common phase yield both intertwining equations separately. In particular one need not assume that each comparison already respects the division.')
+equation(r'Q C_i=C_i P,\qquad [P,C_i^* C_i]=0,\qquad'
+         r'Q V_{a_i}=V_{a_i} P.',16.6)
+p('For the last equality take the positive square root of the middle operator to get commutation with the gain. Cancel it on its dense range. This uses positivity almost everywhere and requires no bounded inverse.')
+note('What is being quantified',
+     'The common setting difference is 2π²/log(9/8), about 167.59. Each setting labels a family of response tests. Two measured numbers on one pair of records would not establish the operator identities.')
+end([('Two-frequency isolation',coin(17)),('Positive gains',mark(21)),('Scalar phases',mutual(6))])
+
+
+begin(13,'Reconstruction    /    The surviving projections','A common measurable coordinate',
+      'The splitting test is rigid. Whenever a nontrivial solution exists, both ports use exactly the same division, and both gains must be constant for the arithmetic readings under study.')
+heading('The two port projections coincide')
+p('The real structure reverses the sign of each frequency shift. Conjugate the last identity on page 12 by <i>J</i>. It gives the same relation for the negative shift. Hence')
+equation(r'Q=V_{a_i}P V_{-a_i}=V_{-a_i}P V_{a_i},\qquad'
+         r'[P,V_{2a_i}]=0\qquad(i=1,2).',16.5)
+p('The ratio α/β is irrational by unique factorization. The two doubled frequencies generate a dense additive subgroup. Strong continuity gives every real frequency shift. Consequently <i>P</i> commutes with every shift and <i>Q</i> equals <i>P</i>.')
+p('Only now introduce the Fourier dual coordinate <i>z</i>. Use the positive sign for the transform from <i>z</i> to <i>k</i>. All shifts act by multiplication by exp(−<i>iaz</i>). Their commutant is the multiplication algebra, so <i>P</i> is restriction to a measurable set <i>E</i> in this representation.')
+heading('Why any residual arithmetic attenuation forbids a split')
+p('The earlier tail estimate proves that each raw positive gain has finite exponential moments of every order in <i>k</i>. For a bounded reading with a right limit at zero, the resulting gain tends to that limit in measure on unit intervals escaping to infinity. Subtract the limit, obtaining a bounded function <i>v</i> with vanishing absolute integral on those intervals.')
+p('By page 12, <i>P</i> commutes with the multiplier by <i>v</i> and with all its translates. If <i>v</i> is nonzero, Gaussian averaging gives a nonzero continuous function tending to zero at both ends. The average is nonzero by injectivity of Gaussian convolution on bounded functions, using the nowhere vanishing Fourier transform on compact test sets.')
+p('Rational translates of this continuous function separate points. Otherwise it would have a nonzero period. Their countable joint map is a Borel injection and generates the Borel sets. Thus <i>P</i> commutes with all frequency multipliers as well as shifts. It is scalar, contrary to the proposed division.')
+note('Converse',
+     'For constant positive gains any common restriction in z passes the two-direction test. Thus for this class of readings existence of just one nontrivial division forces the reversible comparison up to scale.')
+end([('Arithmetic decay',coin(4)),('Two packet estimates',coin(5)),('Generated algebra',coin(8))])
+
+
+begin(14,'Order    /    Select nested divisions','The clock orders the surviving cuts',
+      'The projections of page 13 give measurable subsets. One additional test on these same projections singles out all the half-lines in the reconstructed coordinate.')
+p('Retain those solutions whose later space shrinks when both records are advanced. The test is expressed using only the common modular representation. Subspace containment can equivalently be checked by zero transition probabilities to every vector in the complementary space.')
+equation(r'P_s=D_s P D_s^*\leq P\qquad(s\geq 0).',18)
+p('In the coordinate obtained on page 13, <i>D</i><sub>s</sub> translates a profile to the right. Thus <i>E</i> + <i>s</i> lies in <i>E</i> up to null sets. To avoid choosing exceptional sets for uncountably many shifts, convolve the indicator with a positive smooth approximate identity. Each smoothed function is nondecreasing and the functions converge at all Lebesgue points. The indicator therefore agrees almost everywhere with a nondecreasing function. A proper nonzero solution has the form')
+equation(r'P=Q=M_{\mathbf{1}_{[z_0,\infty)}}\qquad(z_0\in\mathbb{R}).',18)
+p('Every such cut works, and the clock takes any one to any other. Reversing the chosen direction of clock advance selects the opposite family. The two-port response has determined an ordered line up to its origin with the given time convention.')
+heading('The link to rational overlap')
+p('For a pair of profiles <i>f</i>, <i>l</i> in opposite halves, all rational overlaps vanish. More generally the full set of common projections of page 13 separates two vectors exactly when their supports in the recovered coordinate are disjoint up to null sets. If <i>g</i>, <i>h</i> are their inverse transforms,')
+equation(r'\langle l,V_{\kappa_r} f\rangle=\int e^{-i\kappa_r z}\overline{h(z)}g(z)\,dz,\qquad'
+         r'\kappa_r=\log(r)/(2\pi).',16)
+p('Vanishing for all positive rational labels is equivalent to a zero product by continuity and Fourier uniqueness. This recovers the desired arithmetic disjointness for the cuts defined by the test.')
+note('What order supplies',
+     'Nesting is a criterion on candidate solutions. It can be checked without presupposing a spatial chart. Interpreting these subspaces as the physical past and future, or as local von Neumann algebras, is a further step. The projection order alone supplies neither interpretation.',True)
+end([('Overlap test',mutual(7)),('Physical disjointness',coin(16)),('Local net from additional data',em(12))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
