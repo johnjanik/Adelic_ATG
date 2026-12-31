@@ -66,7 +66,7 @@ def begin(i,section,title,sub):
     page=i
     c.bookmarkPage('p'+str(i));c.addOutlineEntry(title,'p'+str(i),level=0)
     text(M,36,'ADELIC  ATG     /     BLACK HOLE INFORMATION','SB',8.1,teal)
-    text(R,36,'CAUSAL RESPONSE    /   %02d  OF  18'%i,'SB',8.1,grey,'right')
+    text(R,36,'CAUSAL RESPONSE    /   %02d  OF  20'%i,'SB',8.1,grey,'right')
     segment(M,48,R,48,ink,1.15)
     text(M,72,section.upper(),'SB',8.4,orange)
     text(M,104,title,'SerB',26.8)
@@ -146,8 +146,8 @@ table([('Receiver','Direct absolute contrast','Pairwise upper bound'),
 p('These compare probabilities in specified experiments at the same interaction norm budget. Each direct contrast has a nonzero linear term. Even the original position measurement, which responds quadratically, sees a signal at arbitrarily small positive times.')
 heading('How far can causal response take us?')
 p('<b>Pages 2-7.</b> The interacting arithmetic clock is recurrent. For a large class of preparations, a response silent on an open interval remains silent forever. A uniform bound on arithmetic depth change coexists with prompt signalling.')
-p('<b>Pages 8-10.</b> A genuine return experiment between persistent point records can certify a common event under explicit assumptions about causal order. Recording the two directions of a scattering matrix is a weaker test.')
-p('<b>Pages 11-17.</b> On the continuous scalar sector we search for an ordered division of the records using two directions of measured response. For a specified class of transfers the only nontrivial solutions give a common family of cuts. The original weighted transfer has no such division. The reversible comparison does.')
+p('<b>Pages 8-12.</b> Erase the sender and all but one arm. An actual reply survives through that arm. It would certify coincidence for persistent point records under a closed causal order. One null coordinate still permits propagation.')
+p('<b>Pages 13-19.</b> On the continuous scalar sector we search for an ordered division of the records using two directions of measured response. For a specified class of transfers the only nontrivial solutions give a common family of cuts. The original weighted transfer has no such division. The reversible comparison does.')
 end([('Previous question',coin(18)),('Original exchange',front(2)),('Continuous profiles',mark(21)),('Two clocks',second(4))])
 
 
@@ -256,7 +256,49 @@ note('Limit of the conclusion',
 end([('Finite corner',em(2)),('Window bound',mark(11)),('Continuous limit',em(5)),('Prior obstruction',front(3))])
 
 
-begin(8,'Event identity    /    When a return test would work','What mutual prompt influence implies',
+begin(8,'Return experiment    /    Keep only the middle record','Can the sender receive a reply?',
+      'Use the same three interacting factors for both legs. Remove every route by which the sender could read its own unchanged input. A phase survives on arm two and produces a reply.')
+# Each column shows the state on an arm at one stage.
+table([('Arm','Start','After first duration t','Read after another t'),
+       ('1','Encode sign ±','Reset to ψ','Measure real quadrature'),
+       ('2','Biased trace','Keep its full marginal','Discard'),
+       ('3','Encode +','Reset to the same + state','Discard')],
+      [49,112,168,U-329],right=[],row=23)
+p('Use the channels of page 3, including the shifted trace ν<sub>2</sub> on arm two. At the midpoint replace arms one and three by independent states as shown, discarding their previous contents and all correlations. Keep arm two untouched. The total channel is a tensor product of two replacements and an identity. Its timing and the fresh supplies are experimental choices.')
+p('Call the difference of the two arm-two marginals δ<sub>t</sub> and the second leg effect on arm two <i>Y</i><sub>t</sub>, obtained by averaging over the reset inputs. Read (1 + Re <i>w</i><sub>b</sub>)/2 on arm one. The final difference is δ<sub>t</sub>(<i>Y</i><sub>t</sub>). At zero interaction the first difference vanishes and the second effect is a scalar.')
+heading('One exchange on each leg')
+p('Put <i>a</i><sub>j</sub> = <i>cd e</i><sub>j</sub>, λ = λ<sub>b</sub>, ω = log <i>b</i>, and <i>D</i><sub>j</sub> = ν<sub>j</sub>(<i>P</i><sub>r</sub> − <i>P</i><sub>1/r</sub>) with the corresponding arm label. For the middle arrow <i>w</i> = <i>w</i><sub>b</sub>, the first-order terms in the interaction picture are')
+equation(r'\delta_t^{(1)}(w)=2i\lambda a_1 a_3 D_2\int_0^t e^{-i\omega u}\,du,',16)
+equation(r'Y_t^{(1)}=-\frac{i\lambda a_3 D_1}{4}\int_0^t'
+         r'\left(e^{i\omega(v+t)}w-e^{-i\omega(v+t)}w^*\right)\,dv.',15.7)
+p('The sign difference contributes 2<i>a</i><sub>1</sub>. The third arm contributes <i>a</i><sub>3</sub> and selects the <i>b</i> term on each leg. The commutator with the real quadrature has opposite coefficients on the two orientations. Combining the two formulas gives')
+equation(r'\delta_t(Y_t)=\lambda^2 a_1 a_3^2 D_1D_2\,t^2+O(t^3),\qquad'
+         r'\lambda^2 a_1 a_3^2 D_1D_2\simeq-9.753\,10^{-10}.',16.1)
+note('Why this is a test of the route',
+     'This experiment leaves arm two unmeasured between legs. Its state is the only dependence on the sign after the replacements. In particular the second readout cannot be explained by a stored sign in the sender or by correlations left between the arms.')
+end([('Original channels',front(5)),('Ordered probabilities',em(4)),('Two-body contrast',mutual(3))])
+
+
+begin(9,'Return experiment    /    Certify which path carried the bit','One phase bit can block the reply',
+      'The return signal has a definite sign at a finite duration. Randomizing just one phase on the retained arm destroys the signal at every duration without changing any of its position probabilities.')
+heading('A lower bound for the full exchange')
+p('On the square 0 ≤ <i>u</i>, <i>v</i> ≤ <i>t</i> the product of the terms on page 8 integrates cos(ω(<i>v</i> + <i>t</i> − <i>u</i>)). Its average is at least 1 − 2ω²<i>t</i>². Write <i>B</i> = (2<i>Mt</i>)²/[2(1 − 2<i>Mt</i>/3)]. The norms of the two first terms and their respective remainders satisfy')
+equation(r'\|\delta_t^{(1)}\|\leq 8\lambda a_1 a_3 t,\quad'
+         r'\|Y_t^{(1)}\|\leq\lambda a_3 |D_1|t/2,\qquad'
+         r'\|R_\delta\|\leq4 a_1 B,\quad \|R_Y\|\leq B/2.',15.2)
+p('The first bound uses the two commutators of the middle arrows against an arbitrary unit test. The remainders use the same expansion as page 4. The scalar part cancels against the state difference. Bound the three products containing a remainder by the products of these norm bounds.')
+table([('Each leg','Leading magnitude ≥','Remainder ≤','Return magnitude ≥')]+
+      [(a['duration'],)+tuple(f"{float(a[k]):.5g}" for k in ['first_lower','remainder','lower']) for a in read_table('return') if a['duration'] in ('0.0005','0.001','0.002','0.003')],
+      [84,146,120,U-350],row=20)
+p('Entries are rounded. At <i>t</i> = 0.002 on each leg, the signed probability difference is below −1.3 × 10<super>−15</super>. This rigorously certifies transmission. No practical statistical sensitivity is claimed.')
+heading('An exact control at the midpoint')
+p('The conserved depth difference gives a product unitary commuting with the clock. Choose θ = π/log <i>b</i>. The first factor interchanges the two sign preparations. The second leaves its initial diagonal state fixed.')
+equation(r'e^{i\theta(R_1-R_2)}=e^{i\theta R_1}\otimes e^{-i\theta R_2}\otimes I.',16)
+p('Consequently the second factor interchanges the two surviving marginals, in both directions. At the midpoint either apply that factor or leave arm two untouched with equal probability. The averaged states now agree exactly. This leaves every diagonal measurement unchanged and blocks all subsequent recovery from that record. No sign information can bypass it after the resets.')
+end([('Conserved depths',front(3)),('Real coordinates',detect(13)),('Earlier finite probe',front(9))])
+
+
+begin(10,'Event identity    /    When a return test would work','What mutual prompt influence implies',
       'There is a short argument for identifying events that uses causal order without a distance formula. Its hypotheses explain why it does not follow from the three-arm calculation alone.')
 heading('Record what a positive response certifies')
 p('Say A can influence B promptly at clock reading <i>s</i> if there are interventions at A at <i>s</i> that change an outcome at B at <i>s</i> + ε for arbitrarily small positive ε. Different trials may use different interventions, with all other inputs held fixed within each comparison. This definition requires only a family of probabilities and persistent record labels.')
@@ -267,15 +309,15 @@ equation(r'A\ \mathrm{and}\ B\ \mathrm{promptly\ influence\ each\ other\ at}\ s'
          r'\quad\Longrightarrow\quad X_A(s)=X_B(s).',15.7)
 p('For a sequence ε decreasing to zero we have <i>X</i><sub>A</sub>(<i>s</i>) preceding or equal to <i>X</i><sub>B</sub>(<i>s</i> + ε). Closedness and continuity give the same relation at <i>s</i>. Reverse the trial, possibly along another sequence. Antisymmetry of the two limiting relations proves equality. The converse would require available interactions and working detectors even at a common point.')
 heading('Apply the theorem carefully')
-p('In the interacting model, if the point assumptions hold for all the preparations on page 3, all three arms meet at time zero. Repeating with fresh inputs at every origin gives the same conclusion at every clock reading. This identifies a common record location, with no separation scale left among these arms.')
+p('In the interacting model, if the point assumptions hold for all the preparations on page 3, all three arms meet at time zero. The return on pages 8-9 gives another route for arms 1 and 2 if the retained state and its causal use both belong to arm 2 at the middle time. Take the limit of the two successive causal relations as both durations shrink. Again these arms leave no separation scale.')
 note('The missing inference',
      'An arm is an algebra of operations, possibly spread over a region. The arithmetic data have not identified a persistent point shared by its incoming and outgoing probes. A locally registered event, a store of records and a port with an internal delay have different meanings for the return test.',True)
 end([('Placed apparatus',front(10)),('Detector construction',detect(20)),('Unknown placement',second(14))])
 
 
-begin(9,'Counterexample    /    Hold the measured clock fixed','A light ray with zero modular delay',
+begin(11,'Counterexample    /    Hold the measured clock fixed','A light ray with zero modular delay',
       'Give the experiment a conventional physical spacetime solely to check identifiability. Even the full boost law on one null coordinate permits a signal to travel without changing its clock reading.')
-p('Use light speed one, <i>u</i> = <i>T</i> − <i>X</i> and <i>v</i> = <i>T</i> + <i>X</i>. Consider the family of timelike trajectories below in the right wedge. The same boost increases the reading <i>s</i> by the same amount on every trajectory.')
+p('Use light speed one, <i>u</i> = <i>T</i> − <i>X</i> and <i>v</i> = <i>T</i> + <i>X</i>. Consider the family of timelike trajectories below in the left wedge. The same boost increases the reading <i>s</i> by the same amount on every trajectory.')
 equation(r'u=e^s,\qquad v=-b e^{-s},\qquad b>0,\qquad'
          r'(u,v)\longmapsto(e^t u,e^{-t}v).',16.8)
 p('Causality means that neither null coordinate decreases. Sending from trajectory <i>i</i> to trajectory <i>j</i> therefore requires')
@@ -318,7 +360,7 @@ note('Which delay is being compared?',
 end([('Complementary clocks',origin(10)),('Dilation comparison',second(4)),('Null-line realization',em(12))])
 
 
-begin(10,'Operational ambiguity    /    Compare all accessible outputs','What the two arrangements can share',
+begin(12,'Operational ambiguity    /    Compare all accessible outputs','What the two arrangements can share',
       'The two placements can agree on more than a first arrival time. To say exactly what is indistinguishable we must specify which interventions can be made.')
 heading('One null channel with all its input and output settings')
 p('At each label <i>u</i>, let an incoming bundle of records undergo a specified comparison or scattering operation <i>S</i>(<i>u</i>) with outgoing records at that label. It could be a fixed arithmetic pulse on internal factors, or a pointwise two-port rotation. A contact realization places all ports on the same trajectory. A second realization puts the incoming bundle on the outer trajectory and transmits along constant <i>u</i> to the inner one.')
@@ -326,15 +368,16 @@ p('Along the ray the operation can act in the travelling records. Splitting any 
 table([('Input b','Output b','Minimum lag','Return lag','Elapsed T at s = 0')]+
       [(a['incoming'],a['outgoing'],f"{float(a['lag']):.5f}",f"{float(a['reverse_lag']):.5f}",f"{float(a['physical_duration']):.2f}") for a in read_table('null') if float(a['log_u'])==0],
       [78,84,103,92,U-357],row=20)
-p('Entries use earliest null connections. This is a causal input-output construction. Deriving such a field or either placement from the full arithmetic dynamics is a separate problem.')
-heading('Why both matrix blocks can agree')
-p('Interchanging the two incoming labels and observing the other outgoing label still tests travel from the outer to the inner trajectory. This can sample both blocks of the same reversible scattering matrix. A message from the outgoing site <i>back to the original incoming site</i> is a different causal experiment.')
+
+heading('A reply to a register can travel forward in space')
+p('Exchanging the incoming labels can test both blocks of a scattering matrix while all outputs travel along the same null direction. The reset experiment makes the distinction sharper.')
+p('Run the first leg on trajectory 4. At its end carry the retained arm along constant <i>u</i> to trajectory 2, reset the other arms there and run the second leg. Carry the result along constant <i>u</i> to trajectory 1. Taking the boost reading as the clock setting gives exactly the same channels and phase control as running every stage on trajectory 4. This realizes the recorded circuit causally, even as the two durations shrink.')
 note('Scope of the ambiguity',
-     'This counterexample applies to a single accessible null stream. If both read and write operations are already known to occupy each persistent point, page 8 applies. The missing return route cannot be assumed available at zero delay.',True)
+     'The abstract sender factor receives the reply in both circuits. Its readout returns to the original physical site in only one. Demanding persistent point locations excludes the second circuit. Neither placement is derived from ATG.',True)
 end([('One coordinate',front(10)),('A second cut',second(5)),('Common placement issue',origin(13))])
 
 
-begin(11,'Continuous scalar experiment    /    A different representation','Can the responses define an order?',
+begin(13,'Continuous scalar experiment    /    A different representation','Can the responses define an order?',
       'We now seek divisions of the record space for which later inputs cannot affect earlier outputs. The search starts with no coordinate on that space. Only the two modular frequencies are specified.')
 p('Use the continuous scalar profiles from the earlier height or heat construction. This is a limit of packet matrix elements, distinct from a subspace of the recurrent finite corner. Use one copy of the following space on each of two ports, A and B. Reality refers to the original real smears.')
 equation(r'\mathcal{H}=L^2(\mathbb{R},dk),\quad D_s f(k)=e^{isk}f(k),\qquad'
@@ -342,7 +385,7 @@ equation(r'\mathcal{H}=L^2(\mathbb{R},dk),\quad D_s f(k)=e^{isk}f(k),\qquad'
 p('Here <i>s</i> parametrizes the common rescaled modular action. The labels 3/2 and 4/3 have frequencies α = log(3/2)/(2π) and β = log(4/3)/(2π). Take a coherent sum of two transfer blocks')
 equation(r'C=c_1 C_1+c_2 C_2,\qquad C_i=V_{a_i}M_{d_i},\quad'
          r'(a_1,a_2)=(\alpha,\beta),\quad c_1 c_2\ne0.',16.5)
-p('The coefficients are fixed, and <i>M</i> denotes multiplication by a bounded positive gain <i>d</i><sub>i</sub>, nonzero almost everywhere. For the original tagged matrix element it is the rate times a source overlap. The spectral sign gives unit gain. More generally take the positive odd part of a bounded monotone spectral reading as on page 7 of the previous study.')
+p('The coefficients are fixed, and <i>M</i> denotes multiplication by a bounded positive gain <i>d</i><sub>i</sub>, nonzero almost everywhere. For the original tagged matrix element it is the rate times a source overlap. The spectral sign gives unit gain. More generally take the odd part of a bounded monotone spectral reading, positive on the sampled strengths, as on page 7 of the previous study.')
 heading('Use probabilities to test for a forbidden transfer')
 p('Assume access to the two directions of the leading response. In a two-port realization with self-adjoint generator acting by (<i>f</i>,<i>l</i>) mapping to (<i>C</i>*<i>l</i>,<i>Cf</i>), prepare a unit input <i>f</i> and measure the output along a unit test <i>l</i>. The short-duration coefficient is')
 equation(r'\lim_{\epsilon\downarrow0}\epsilon^{-2}\Pr(f\longrightarrow l)'
@@ -353,7 +396,7 @@ note('Access assumptions',
 end([('Height and heat packets',coin(3)),('Tagged transfer',coin(2)),('Readings',coin(7)),('Polar limit',mark(21))])
 
 
-begin(12,'Response test    /    No initial position operator','Search for a division of the records',
+begin(14,'Response test    /    No initial position operator','Search for a division of the records',
       'An orthogonal projection on each port specifies a candidate set of later inputs. We can test a proposed division entirely by zeros in the two directions of response.')
 p('Let <i>P</i> and <i>Q</i> be nonzero proper projections on A and B that commute with the real structure <i>J</i>. This makes them the complexifications of subspaces of real smears. No support assumption is imposed. Use two common clock settings, moving both preparation and measurement by <i>D</i><sub>s</sub>.')
 equation(r'C(s)=D_s^* C D_s=\sum_{i=1}^2 c_i e^{-isa_i} C_i,\qquad'
@@ -372,32 +415,32 @@ note('What is being quantified',
 end([('Two-frequency isolation',coin(17)),('Positive gains',mark(21)),('Scalar phases',mutual(6))])
 
 
-begin(13,'Reconstruction    /    The surviving projections','A common measurable coordinate',
+begin(15,'Reconstruction    /    The surviving projections','A common measurable coordinate',
       'The splitting test is rigid. Whenever a nontrivial solution exists, both ports use exactly the same division, and both gains must be constant for the arithmetic readings under study.')
 heading('The two port projections coincide')
-p('The real structure reverses the sign of each frequency shift. Conjugate the last identity on page 12 by <i>J</i>. It gives the same relation for the negative shift. Hence')
+p('The real structure reverses the sign of each frequency shift. Conjugate the last identity on page 14 by <i>J</i>. It gives the same relation for the negative shift. Hence')
 equation(r'Q=V_{a_i}P V_{-a_i}=V_{-a_i}P V_{a_i},\qquad'
          r'[P,V_{2a_i}]=0\qquad(i=1,2).',16.5)
 p('The ratio α/β is irrational by unique factorization. The two doubled frequencies generate a dense additive subgroup. Strong continuity gives every real frequency shift. Consequently <i>P</i> commutes with every shift and <i>Q</i> equals <i>P</i>.')
 p('Only now introduce the Fourier dual coordinate <i>z</i>. Use the positive sign for the transform from <i>z</i> to <i>k</i>. All shifts act by multiplication by exp(−<i>iaz</i>). Their commutant is the multiplication algebra, so <i>P</i> is restriction to a measurable set <i>E</i> in this representation.')
 heading('Why any residual arithmetic attenuation forbids a split')
 p('The earlier tail estimate proves that each raw positive gain has finite exponential moments of every order in <i>k</i>. For a bounded reading with a right limit at zero, the resulting gain tends to that limit in measure on unit intervals escaping to infinity. Subtract the limit, obtaining a bounded function <i>v</i> with vanishing absolute integral on those intervals.')
-p('By page 12, <i>P</i> commutes with the multiplier by <i>v</i> and with all its translates. If <i>v</i> is nonzero, Gaussian averaging gives a nonzero continuous function tending to zero at both ends. The average is nonzero by injectivity of Gaussian convolution on bounded functions, using the nowhere vanishing Fourier transform on compact test sets.')
+p('By page 14, <i>P</i> commutes with the multiplier by <i>v</i> and with all its translates. If <i>v</i> is nonzero, Gaussian averaging gives a nonzero continuous function tending to zero at both ends. The average is nonzero by injectivity of Gaussian convolution on bounded functions, using the nowhere vanishing Fourier transform on compact test sets.')
 p('Rational translates of this continuous function separate points. Otherwise it would have a nonzero period. Their countable joint map is a Borel injection and generates the Borel sets. Thus <i>P</i> commutes with all frequency multipliers as well as shifts. It is scalar, contrary to the proposed division.')
 note('Converse',
      'For constant positive gains any common restriction in z passes the two-direction test. Thus for this class of readings existence of just one nontrivial division forces the reversible comparison up to scale.')
 end([('Arithmetic decay',coin(4)),('Two packet estimates',coin(5)),('Generated algebra',coin(8))])
 
 
-begin(14,'Order    /    Select nested divisions','The clock orders the surviving cuts',
-      'The projections of page 13 give measurable subsets. One additional test on these same projections singles out all the half-lines in the reconstructed coordinate.')
+begin(16,'Order    /    Select nested divisions','The clock orders the surviving cuts',
+      'The projections of page 15 give measurable subsets. One additional test on these same projections singles out all the half-lines in the reconstructed coordinate.')
 p('Retain those solutions whose later space shrinks when both records are advanced. The test is expressed using only the common modular representation. Subspace containment can equivalently be checked by zero transition probabilities to every vector in the complementary space.')
 equation(r'P_s=D_s P D_s^*\leq P\qquad(s\geq 0).',18)
-p('In the coordinate obtained on page 13, <i>D</i><sub>s</sub> translates a profile to the right. Thus <i>E</i> + <i>s</i> lies in <i>E</i> up to null sets. To avoid choosing exceptional sets for uncountably many shifts, convolve the indicator with a positive smooth approximate identity. Each smoothed function is nondecreasing and the functions converge at all Lebesgue points. The indicator therefore agrees almost everywhere with a nondecreasing function. A proper nonzero solution has the form')
+p('In the coordinate obtained on page 15, <i>D</i><sub>s</sub> translates a profile to the right. Thus <i>E</i> + <i>s</i> lies in <i>E</i> up to null sets. To avoid choosing exceptional sets for uncountably many shifts, convolve the indicator with a positive smooth approximate identity. Each smoothed function is nondecreasing and the functions converge at all Lebesgue points. The indicator therefore agrees almost everywhere with a nondecreasing function. A proper nonzero solution has the form')
 equation(r'P=Q=M_{\mathbf{1}_{[z_0,\infty)}}\qquad(z_0\in\mathbb{R}).',18)
 p('Every such cut works, and the clock takes any one to any other. Reversing the chosen direction of clock advance selects the opposite family. The two-port response has determined an ordered line up to its origin with the given time convention.')
 heading('The link to rational overlap')
-p('For a pair of profiles <i>f</i>, <i>l</i> in opposite halves, all rational overlaps vanish. More generally the full set of common projections of page 13 separates two vectors exactly when their supports in the recovered coordinate are disjoint up to null sets. If <i>g</i>, <i>h</i> are their inverse transforms,')
+p('For a pair of profiles <i>f</i>, <i>l</i> in opposite halves, all rational overlaps vanish. More generally the full set of common projections of page 15 separates two vectors exactly when their supports in the recovered coordinate are disjoint up to null sets. If <i>g</i>, <i>h</i> are their inverse transforms,')
 equation(r'\langle l,V_{\kappa_r} f\rangle=\int e^{-i\kappa_r z}\overline{h(z)}g(z)\,dz,\qquad'
          r'\kappa_r=\log(r)/(2\pi).',16)
 p('Vanishing for all positive rational labels is equivalent to a zero product by continuity and Fourier uniqueness. This recovers the desired arithmetic disjointness for the cuts defined by the test.')
@@ -406,7 +449,7 @@ note('What order supplies',
 end([('Overlap test',mutual(7)),('Physical disjointness',coin(16)),('Local net from additional data',em(12))])
 
 
-begin(15,'Applying the criterion    /    The two actual readings','What the original transfer would reveal',
+begin(17,'Applying the criterion    /    The two actual readings','What the original transfer would reveal',
       'For the raw arithmetic transfer even a directed silence test is too strong in the scalar log charts. The absence of an exact first arrival has a different proof here from that on the finite corner.')
 heading('No interval of zero output in any allowed scalar chart')
 p('Take a single forward label with its original gain <i>d</i>. Grant arbitrary unitary scalar identifications of the two ports that commute with the modular clock. Their multipliers <i>m</i><sub>A</sub>, <i>m</i><sub>B</sub> have modulus one. On any input <i>f</i> in the frequency space the outgoing transform has the form')
@@ -423,7 +466,7 @@ note('Physical scope',
 end([('Source decay',coin(5)),('Delay comparison',coin(6)),('Spectral sign',coin(11)),('Physical phases',second(14))])
 
 
-begin(16,'Stability    /    A counterexample even with exact nesting','One missed mode changes the cut',
+begin(18,'Stability    /    A counterexample even with exact nesting','One missed mode changes the cut',
       'A uniform error in response need not bound the operator norm error in the recovered projections. This remains true with the real structure and a perfectly nested family of proposed cuts.')
 p('In the recovered log coordinate take the positive half-line projection <i>P</i><sub>0</sub>. Inside it remove the single unit vector below, with λ &gt; 0. Use the same projection on both ports.')
 equation(r'v_\lambda(z)=\sqrt{2\lambda}\,e^{-\lambda z}\mathbf{1}_{z\geq0},\qquad'
@@ -441,9 +484,9 @@ p('For the equal average of the two steps the fourth column bounds both forbidde
 end([('Earlier common phase',second(14)),('Gain sensitivity',coin(15)),('Finite measurements',mutual(17))])
 
 
-begin(17,'Stability    /    A positive bound for specified probes','Which overlaps remain trustworthy?',
+begin(19,'Stability    /    A positive bound for specified probes','Which overlaps remain trustworthy?',
       'A cut can be badly determined in operator norm while its overlaps on well controlled probes stay small. The next estimate uses unit polar steps and errors in measured amplitudes.')
-p('Suppose each forbidden block on page 12 has norm at most ε at both settings, on complexified input spaces. The two blocks have orthogonal sources and ranges. Thus the norm of the entire intertwining error is at most ε. Separating the two settings by a half sum and difference gives')
+p('Suppose each forbidden block on page 14 has norm at most ε at both settings, on complexified input spaces. The two blocks have orthogonal sources and ranges. Thus the norm of the entire intertwining error is at most ε. Separating the two settings by a half sum and difference gives')
 equation(r'\|Q V_{\pm a_i}-V_{\pm a_i}P\|\leq\delta,\qquad'
          r'\delta=\epsilon/\min_i |c_i|.',16.7)
 p('Reality gives the negative shifts. Taking adjoints gives the same bounds with <i>P</i> and <i>Q</i> interchanged. To go from A to B, choose <i>m</i> and <i>n</i> signed steps of the two types with odd total length <i>N</i> = |<i>m</i>| + |<i>n</i>|. Alternate ports and telescope the intertwining errors. For unit <i>f</i> in the range of <i>P</i> with square-integrable weak derivative and unit <i>l</i> in the kernel of <i>Q</i>,')
@@ -458,25 +501,26 @@ p('Here δ = 10<super>−7</super> and the derivative norm is at most one. The s
 end([('Earlier shift approximations',coin(14)),('Meaning of the overlap',mutual(7)),('Precision limits',coin(15))])
 
 
-begin(18,'Conclusion    /    What the response identifies','Three meanings of a direct signal',
+begin(20,'Conclusion    /    What the response identifies','Three meanings of a direct signal',
       'The arithmetic model lets us distinguish an interaction term, recover a candidate order and test a possible return. The physical meaning of each inference depends on what the ports represent.')
 table([('Observation','Inference','Pages'),
        ('Mixed sign contrast at first order','All three arms enter the generator directly','3-4'),
        ('Position response at second order','A detector can miss that linear term','5'),
        ('No strict waiting interval','The internal clock gives no travel front','6-7'),
-       ('Mutual prompt influence at points','Coincidence if the causal order is closed¹','8'),
-       ('One unchanged null time','A positive flight time is still possible','9-10'),
-       ('Two-way zeros and nesting','Common cuts for the reversible steps','11-14'),
-       ('A residual raw gain','No such cut in the scalar model','15'),
-       ('Small leakage','Probe bounds without norm stability','16-17')],
-      [193,251,U-444],right=[2],row=23)
+       ('Reset and return','One phase bit can block the reply','8-9'),
+       ('Mutual prompt influence at points','Coincidence if the causal order is closed¹','10'),
+       ('One unchanged null time','A positive flight time is still possible','11-12'),
+       ('Two-way zeros and nesting','Common cuts for the reversible steps','13-16'),
+       ('A residual raw gain','No such cut in the scalar model','17'),
+       ('Small leakage','Probe bounds without norm stability','18-19')],
+      [193,251,U-444],right=[2],row=21)
 p('¹ This inference also uses antisymmetry, continuous point assignments and causal validity of the recorded signals. In particular both directions must use the same physical records.',size=11.5,lead=14.4)
 heading('What the arithmetic data have fixed')
 p('The direct term can be tested without a spatial metric, and without keeping an outcome from the two sending channels. For the specified continuous comparisons a nontrivial division with no transfer to the earlier side fixes the gains and the common support algebra. The modular motion orders its nested cuts.')
 heading('What has yet to be derived')
 p('The original linear transfer does not admit those divisions. Spectral sign is available mathematically. Its selection as a physical comparison, access to its full response and the identification of the same event on both sides of each port require independent justification. Even exact agreement on one null stream leaves room for propagation along it.')
 note('Next test',
-     'Can a record that changes the outgoing arithmetic probability be used immediately as the source of a return message to the very record that prepared it? The decisive experiment must preserve the identity and causal history of the records across both legs. Swapping the labels on two fresh inputs would leave the physical ambiguity intact.')
+     'Can the modular inclusions of the actual writing and reading operations certify that both occupy the same shrinking regions throughout the return experiment? The algebraic reset controls where the bit survives. It does not identify a physical worldline.')
 end([('Earlier question',coin(18)),('Two physical cuts',second(18)),('Common origin',origin(18)),('Local net',em(12))])
 
 c.save()
