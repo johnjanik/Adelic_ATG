@@ -74,7 +74,7 @@ def check():
     for j in range(1,91):
         a=math.lcm(a,j)
         if j>=40: t+=np.array([1.,j+1.,(j+1.)**2])/(j*a)
-    t+=2*92**2/(91*2.**90)
+    t+=3*92**2/(91*2.**90)  # Geometric ratio below 0.51 after j=90.
     assert np.all(t<np.array([5e-18,2.1e-16,8.4e-15]))
     # The total row sum of all original generator coefficients.
     norm=sum(2*coupling(F(i,j))[1] for i in range(2,37) for j in range(1,i)
