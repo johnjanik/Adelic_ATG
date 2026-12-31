@@ -1,0 +1,185 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Where does the modular current flow?},
+pdfsubject={Arithmetic inclusions, position measurements and equilibrium circulation},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}BLACK HOLE INFORMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}MODULAR CURRENT\hspace{9pt}/\hspace{9pt}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Where does the modular current flow?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{508e713}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/508e7139727a634d1ac98d1bbacdcd3b3dd78d71/#1}{\textsf{\small #2}}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\td}{\operatorname{TD}}
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+
+\newcommand{\sg}{\mathsf s}
+\newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\zh}{\widehat{\mathbb Z}}
+\newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
+\newcommand{\cycle}[1]{\bhi{autonomous-cycle}{autonomous cycle}, p.~#1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\X}{X_q}
+\newcommand{\Vi}{\mathcal V}
+\newcommand{\trigger}[1]{\bhi{resonant-trigger}{trigger study}, p.~#1}
+\newcommand{\kb}{K_{\rm c}}
+\newcommand{\upf}{P_{\rm up}}
+\newcommand{\cl}{\mathcal T}
+\newcommand{\ang}{\vartheta}
+\newcommand{\hc}{H_{\rm c}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\laststudy}[1]{\bhi{phase-return}{phase study}, p.~#1}
+\newcommand{\lh}[1]{\bhi{local-history}{local history study}, p.~#1}
+\newcommand{\mv}[1]{\bhi{moving-source}{source study}, p.~#1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\tx}[1]{\textsf{\small #1}}
+\newcommand{\rs}{\rho_s}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\memory}[1]{\bhi{phase-memory}{phase study}, p.~#1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\pair}{\mathcal B}
+\newcommand{\pinc}{\mathcal E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\begin{document}
+\color{ink}
+
+
+
+\pg{01}{Where does the modular current flow?}{THE THREE MARKS AND THE OBSERVER}
+\boxx{\tagline{A shared register exists.}On a single arithmetic record the moves $6/5$, $7/6$ and $7/5$ already meet. On two explicit families of positive probability the original pulse couples just three positions. For either order of the two short moves the prepared modular state has a strictly positive circulation in the direction shown.}
+\noindent\includegraphics[width=\linewidth]{orbit.pdf}
+
+\subh{The probabilities can still be stationary}
+At each position the incoming and outgoing currents cancel. A binary position measurement with its outcome discarded interrupts two edges. The initial slope at one of the other positions then equals the surviving signed current, provided the prepared modular clock continues to run. Resolving all three positions would erase this slope.
+
+\subh{Three separate records give a different answer}
+The earlier phase experiment used three independent records. Here the free modular symmetry singles out a two-dimensional space of equal weight. It carries the phase. Its own equilibrium position current vanishes. The pulse on independent records supplies no joint transfer.
+
+\boxx[alert]{\warn{Scope}The circulation is an equilibrium correlation of the prepared state relative to the original positions. It needs no chosen receiver. A particular experiment, an autonomous receiver and a universal direction of physical transport are three further claims.}
+
+{\small\color{grey}The proofs use the arithmetic window and pulse of the \memory{2}. Pages 3--10 treat a single record, pp.~11--15 certify calibration, pp.~16--17 give a readout and pp.~18--21 revisit independent records.}
+\pg{02}{Does the theory owe us a detector?}{PREPARATION, OBSERVATION AND PHYSICAL CLAIMS}
+A phase can be present in a preparation even if nobody has decided what to do with it. A physicist can rotate an interferometer, exchange its two output ports or leave it disconnected. A theory that predicts the port probabilities for every setting can leave the setting to the experimentalist.
+
+\subh{What can precede an observer?}
+A meter can become correlated with a system. Another interaction can copy a stable pointer value into a record. Someone may inspect that record much later. Describing the correlations, the loss of interference and the delayed readout uses no hypothesis about when a conscious observer becomes aware of a result. This calculation takes no position on interpretations of individual outcomes.
+
+\subh{Three questions with different standards of proof}
+\textbf{What is already present?} Keep the arithmetic positions, the prepared state and the orientation of modular time. Look for a signed quantity unchanged by rephasing the position basis. Pages 5--10 produce one from the modular derivation.
+
+\textbf{What would a specified test see?} Specify which distinctions the apparatus records and what happens during the wait. Two perfectly legitimate measurements give different answers here. This dependence is a prediction one can check.
+
+\textbf{What happens in the absence of a designed test?} A claim of spontaneous transfer, or of a unique macroscopic direction established before any observer, requires a mechanism or an invariant common to all allowed mechanisms. It can also depend on the initial state.
+
+\boxx{\tagline{A narrower goal}Require a unique detector only if the physical claim depends on the theory producing that detector. For the present question ask whether the original arithmetic data distinguish the two pulse polarities locally, and which accessible correlations carry that distinction.}
+\pg{03}{Keep the clock and the pulse distinct}{THE ARITHMETIC INPUT}
+On one arm of the \window{} take
+\[
+ 0<x\le1,\qquad Y\in L_{\lfloor1/x\rfloor}\zh,\qquad
+ L_n=\operatorname{lcm}(1,\ldots,n).
+\]
+The trace $\tau$ and state $\psi$ use $\dd x\,\dd Y/V$ and $\dd x\,\dd Y/(Zx)$ respectively, with Haar probability $\dd Y$ and normalizers $V,Z$. One record consists of three arms in $\psi\otimes\tau\otimes\psi$. Its density relative to the triple trace is $h=(V/Z)^2/(x_1x_3)$.
+
+For positive rational $z$, let $w_z$ compress multiplication by $z$ on both coordinates to the window. Write $\ell=\log(x_1/x_2)$ and
+\[
+\begin{aligned}
+ J_z &= w_z\otimes w_z\otimes w_{1/z^2},&
+ V_z&=e^{\ii\eps\ell\log z}J_z,\qquad h V_z=z V_z h,\\
+ b_z&=\tau(w_z^*w_z),& \lambda_z&=b_z^2 b_{z^2},\\
+ G&=\sum_{z>1}\lambda_z(V_z+V_z^*),&
+ h_s&=e^{\ii sG}h e^{-\ii sG}.
+\end{aligned}
+\]
+The sign $\eps=\pm1$ dresses the arrows. The conserved address $\ell$ makes this dressing a diagonal change of basis on each orbit. The pulse strength $s$ has its own sign.
+
+\subh{Two modular groups on the same algebra}
+Write $\omega_s$ for the prepared state. Its modular automorphisms are
+\[
+ \sigma_t^s(A)=h_s^{\ii t}A h_s^{-\ii t},\qquad
+ \delta_s(A)=\ii[\log h_s,A].
+\]
+Use the earlier positive vector convention $U(t)=e^{\ii t\log h_s}$. Thus an evolved input tests $\sigma^s_{-t}(A)$. With $\sigma^0$ as the free wait, every original position is fixed. With $\sigma^s$ the prepared state is stationary, while the positions can move. Both facts will matter.
+
+{\small\color{grey}Here $t$ is a modular parameter. Equating a particular modular group with laboratory dynamics would require a further physical argument.}
+\pg{04}{Find the common positions}{AN INTRINSIC TEST USING ORIGINAL ARROW DOMAINS}
+Write $c=6/5$, $v=7/6$, $y=7/5=cv$. For a point $\xi$ in the original window triple, form the list
+\[
+  \mathcal O_\xi=\{r\in\mathbb Q_{>0}:\xi\in\operatorname{dom}J_r\}.
+\]
+Choose $m=c$ or $v$. The projection $P_0$ on $\mathcal O_\xi=\{1,m,y\}$ uses a countable intersection of the domain tests $J_r^*J_r$ and their complements. This is the lowest position, since the list has no ratio below one. At the point $J_a\xi$ the list is $\mathcal O_\xi/a$.
+
+\subh{All the edges are already there}
+Let $r_0=1,r_1=m,r_2=y$, $F_i=V_{r_i}P_0$, $E_{ij}=F_i F_j^*$ and $P_i=E_{ii}$. The three ranges are disjoint by their lists. Thus $E_{ij}$ are matrix units. Their sum on the diagonal $P=\sum_iP_i$ contains the entire orbit of each selected source. No other pulse arrow enters or leaves. In particular $P$ commutes with $G,h,h_s$.
+
+Within $P$, the path $0\to1\to2$ equals $0\to2$ as a partial isometry. Indeed $\ell$ is unchanged and $\log m+\log(y/m)=\log y$. The two paths justify comparing the phases in a common position basis. The product of arrows around this triangle has trivial phase.
+
+\boxx{\tagline{A useful distinction}The two lists live on disjoint sectors of one record. Neither order has been declared preferable. The imaginary part calculated below comes from the coherences of the pulsed density on these positions. It would be a mistake to assign a complex phase to the bare closed arrow.}
+
+The test detects complete three-position orbits with these marks. We make no assertion about the signs on larger orbits containing these moves. Page 5 proves that both projections have positive weight.
+\pg{05}{Both orders occur with positive weight}{EXPLICIT LOWER WITNESSES IN THE ORIGINAL WINDOW}
+Take $3/5<x_1,x_2<5/7$ and $4/5<x_3<1$. Set $B=\gcd(Y_1,Y_2)$ and let $A$ be the largest integer whose square divides $Y_3$. Both are finite almost surely. Use the two following source subsets.
+\begin{center}
+\begin{tabular}{@{}lrrlr@{}}\toprule
+Middle & $A$ & $B$ & Extra requirement & Whole orbit mass\\\midrule
+$6/5$ & 42 & 5 & none & $2.37365\,10^{-7}$\\
+$7/6$ & 7 & 30 & $Y_3/49$ even & $7.83890\,10^{-8}$\\
+\bottomrule\end{tabular}
+\end{center}
+{\small\color{grey}These are rounded probabilities of the displayed subsets together with their two translates, before or after the pulse. They bound the full selected sectors from below up to rounding.}
+
+\subh{Testing every rational move}
+For a reduced $i/j$ to act, the finite coordinates require $i\mid A$ and $j\mid B$. The real coordinates give $\sqrt{4/5}<i/j<5/3$. Enumerating these divisors leaves exactly $1,m,y$ in each case. The first two output arms stay in the first shell. At $m$ so does the third, since $(4/5)/m^2>1/2$. At $y$ it stays above $1/3$ and may require evenness. This follows from $A/y=30$ in the first row and from the extra test in the second.
+
+\subh{Measuring the sources}
+The probabilities for the exact gcd and exact square part are $1/(B^2\zeta(2))$ and $1/(A^2\zeta(2))$. A squarefree residual is even with probability $(1/2-1/4)/(1-1/4)=1/3$. Integrating the three real intervals gives source mass
+\[
+ p=\frac{\log(25/21)(5/7-3/5)\log(5/4)}
+ {VZ^2(AB)^2\zeta(2)^2}
+ \begin{cases}1&m=c,\\1/3&m=v.\end{cases}
+\]
+The translates have masses $mp,yp$ by the density relation on p.~3. The invariant union has probability $S_m p$, $S_m=1+m+y$.
+\end{document}
