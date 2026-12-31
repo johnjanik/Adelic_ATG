@@ -375,7 +375,7 @@ note('What has been added?',
 end([('Original pulse',front(2)),('Position signals',front(5)),('Joint degrees',origin(2)),('Other phase records',second(14))])
 
 
-begin(14,'Reciprocal contact    /    Share the trace record without reading it','Two orientations give a positive answer',
+begin(14,'Reciprocal contact    /    Share the trace record without reading it','Two orientations reveal a correlation',
       'Let K denote the reversed joint step and G′ its weighted sum with adjoints. Use the symmetric interaction H = G + G′ on one trace slot. No adjustment of the rational weights is needed.')
 equation(r'K_t=w_{1/t^2}\otimes w_t\otimes w_t,\qquad'
          r'H=G+G^\prime,\qquad T=t^3,\qquad t>1.',16.2)
@@ -390,6 +390,7 @@ p('The reverse nesting has the same expectation by the Jacobi identity, since <i
 equation(r'\rho(e^{isH}X e^{-isH})=s^2 c_t+O(s^4),\qquad'
          r'c_t=\lambda_t^2 h_t M^2\,\frac{(t-1)^2}{t^4}>0.',16.8)
 p('For the unphased test, swapping the matter arms takes <i>X</i> to its adjoint and fixes the state and <i>H</i>. The expectation is real. Since all unphased word expectations are real it is even in strength. This proves the stated fourth-order remainder. The route phase multiplies the entire expression.')
+p('Two choices <i>t</i> = 3/2 and 4/3 now give totals 27/8 and 64/27 with incommensurate logarithms. Thus this experiment can replace the opposite-pair device in the phase tests of pages 5 and 6. It directly supplies only cube totals. Using page 7 as written requires the two-body experiment or reconstruction of missing coefficients from separately verified step data.')
 end([('Weights',front(2)),('Density ratios',em(4)),('Admitted paths',mark(3)),('Common slot example',origin(2))])
 
 
@@ -438,6 +439,46 @@ p('The 32 by 32 calculation gives 7.34942 × 10<super>−10</super> at strength 
 note('A separate check',
      'The restriction uses frequency selection and spatial projections. The estimates on page 15 require neither. The stronger restricted response is not an estimate of the unrestricted value.')
 end([('Frequency selection',detect(11)),('Cell arithmetic',em(4)),('Earlier finite contact',front(5))])
+
+
+begin(17,'Limits    /    Replication and finite precision','What survives replication?',
+      'Two routes can have the same algebraic product but different experimental visibility. It matters whether the intermediate operation is completed inside each arithmetic preparation.')
+heading('Make the product before taking a fluctuation limit')
+p('After the contact, use independent copies of the complete trial. Each raw factor of nonidentity degree has zero mean because the joint interaction preserves the product of ratios. For the split path of total <i>T</i> the three degrees are <i>d</i>, <i>T</i>/<i>d</i>, 1/<i>T</i>. If none is 1, no proper nonempty subset has product 1.')
+p('Let <i>Y</i>, <i>Z</i> be the first two factors on A and <i>W</i> the opposite factor on B. Write <i>F</i><sub>n</sub> for a sum over independent output copies divided by √<i>n</i>. Only equal copy indices contribute.')
+equation(r'\langle F_n(Y)F_n(Z)F_n(W)\rangle=\frac{\langle YZW\rangle}{\sqrt{n}},'
+         r'\qquad \langle F_n(YZ)F_n(W)\rangle=\langle YZW\rangle.',15.8)
+p('Ordinary separate fluctuations lose this phase test. The composite measurement keeps it. The replicated contact data do not prescribe the latter measurement.')
+heading('Why small absolute errors cannot ensure rigidity')
+p('Write <i>H</i>(<i>d</i>) for rational height. For the matched two-step trials, let <i>D</i> be the density of the product state against normalized product trace. It has finite square norm since the squared arithmetic density integrates, up to normalization, to the sum of reciprocals of the least common multiples. For any unitary pulse <i>U</i>,')
+equation(r'|\rho(U X U^*)|\leq\|D\|_2\sqrt{\tau^{\otimes 2}(X^*X)}'
+         r'\leq\frac{\|D\|_2}{\sqrt{V H(d)}}.',16.1)
+p('The source is inside <i>P</i><sub>d</sub>. For <i>d</i> below 1 use trace invariance under inversion. At height cutoff <i>L</i> use phase 1 up to √<i>L</i> and the phase of page 10 above it. For fixed total <i>T</i> a changed two-step signal requires <i>H</i>(<i>d</i>) &gt; √<i>L</i>/<i>H</i>(<i>T</i>). Thus even the supremum of the absolute changes tends to zero, at least as fast as a constant times <i>L</i><super>−1/4</super>.')
+p('Yet only order <i>L</i> out of order <i>L</i>² labels retain the original phase. The packet limit has the new phase. At <i>L</i> = 1024 in the band 1 &lt; <i>q</i> ≤ 4, the unweighted root mean square change is 0.39313 for λ = 0.51. The exact theorem used a fixed preparation and normalized comparisons. It did not give uniform stability for changing controls.')
+p('In particular the success of any finite list of tests cannot exclude a new preparation agreeing exactly on every tested label and taking different phases on all higher labels. Dividing by the known small responses removes this ambiguity in an exact infinite experiment and amplifies absolute errors in a finite one.')
+end([('Individual fluctuations',em(6)),('Replica limit',em(7)),('Earlier finite-precision test',second(17)),('Window',front(2))])
+
+
+begin(18,'Conclusion    /    What the arithmetic geometry can establish','The next physical test is coincidence',
+      'Arithmetic contacts can compare phases before any spatial translation is chosen.')
+table([('Data or experiment','Conclusion','Pages'),
+       ('Original orientation, trace unread','Opposite-step reading is zero','13'),
+       ('Reversed roles on fresh trace slots','Still zero','13'),
+       ('Two orientations on one trace slot','Positive second-order reading','14-16'),
+       ('Opposite pair, trace against arithmetic','Positive magnitude at first order','3-4'),
+       ('All paths and scalar unitary transfer','Common phase up to dilation','5-6'),
+       ('Rationally shifted mixed data','Disjointness in the marked coordinate','7'),
+       ('Physical disjointness forces zero tests','Common scalar chart up to scale and signs','8'),
+       ('A fixed local linear mixer alone','Relative shape can still change','10-12')],
+      [209,245,U-454],right=[2],row=23)
+heading('What was achieved without a second ruler?')
+p('The route tests require coherent control and multiple trials. For an explicit pair of pulses, using the resulting common arithmetic chart gives a shift of one quarter of the first width. The scalar phase obstruction to this calibration is detectable if it acts on the actual step coefficients.')
+heading('What is still missing?')
+p('The comparison rules permit the stationary control and the reciprocal experiment. They require neither a specific interaction nor faithful transfer into the measured continuous sector. No controlled tensor height is established for the infinite normalized family.')
+p('A physical upper bound on information still follows if an independently calibrated exterior is supplied, as in the preceding study. Physical length, total energy and thermodynamic entropy remain open.')
+note('A sharper question',
+     'Can one derive from the microscopic matter dynamics that two preparations with disjoint physical support give zero for all shifted, normalized arithmetic comparisons? The scalar uniqueness theorem on page 8 needs only that implication. A finite experiment would also need a bound on the amplification of errors when dividing by small responses.')
+end([('Earlier exterior bound',second(7)),('Second clock',second(18)),('Scalar ambiguity',origin(13)),('Current placement',em(12))])
 
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
