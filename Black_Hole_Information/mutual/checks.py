@@ -139,7 +139,113 @@ def interpolation():
     save('weights','settings pulse coefficient',
          [(m,str(Q(8*j,m)),str(a)) for m in (6,12) for j,a in enumerate(estimator(m)[0],1)])
 
+
+import numpy as np
+from scipy.linalg import eigh
+
+
+def close(x,y,tol=1e-12):
+    require(abs(x-y)<=tol*max(1e-30,abs(x),abs(y)),(x,y))
+
+
+def restricted_cell():
+    # E=(1/4,8/27], y in 24 Zhat. F=(1/2,2/3], y in 2 Zhat.
+    t=Q(3,2)
+    for low,high,b,marks in [(Q(1,4),1/t**3,24,[Q(1),t,t**2,t**3,Q(2),Q(3)]),
+                             (Q(1,2),1/t,2,[Q(1),t])]:
+        require(high<=t*low,'disjoint tower')
+        for r in marks:
+            level=math.ceil(1/(r*low))-1
+            require(high*r<=1 and (r*b)%old.lc[level]==0,'source rectangle')
+    V,Z=[float(sum(I)/2) for I in (old.V,old.Z)]
+    p=math.log(32/27)/(24*Z)
+    h=1/(12*V)
+    lam=float(sum(response(t)[1])/2)
+    t=float(t)
+    # The three labels are A, the internal trace slot and B.
+    S=np.diag(np.ones(3),-1)
+    T=np.diag(np.ones(1),-1)
+    X=S@S@S
+    kron=lambda a,b,c: np.kron(np.kron(a,b),c)
+    J=kron(S,T,(S@S).T)
+    K=kron((S@S).T,T,S)
+    M=kron(X,np.eye(2),X.T)
+    G=lam*(J+J.T)
+    R=lam*(K+K.T)
+    H=G+R
+    weights=p*t**(-np.arange(4,dtype=float))
+    law=kron(weights,[h,h],weights)
+    p0=p*p*h/t**3
+    peak=p0*(t+1/t-2)/2
+    s0=math.pi/(math.sqrt(8)*lam)
+    def comm(A,B):
+        return A@B-B@A
+    def mean(Y):
+        return np.diag(Y)@law
+    def expect(A,s):
+        v,U=eigh(A)
+        W=(U*np.exp(1j*v*s))@U.T
+        return mean(W@M@W.conj().T)
+    expected=p0*lam**2*(t+1/t-2)
+    close(-mean(comm(G,comm(R,M))),expected)
+    close(-mean(comm(R,comm(G,M))),expected)
+    close(-mean(comm(H,comm(H,M)))/2,expected)
+    rows=[]
+    for s in [8.,s0]+[j*s0/16 for j in range(1,32)]:
+        exact=peak*math.sin(math.sqrt(2)*lam*s)**2
+        z=expect(H,s)
+        close(z,exact,3.e-10)
+        control=expect(G,s)
+        require(abs(control)<1.e-17,'fixed roles')
+        rows.append([f'{s:.10f}',shape(exact),shape(z.real),shape(abs(control))])
+    save('tower','strength formula matrix fixed_role_abs',rows)
+    print(f'32-state tower. Occupation {sum(law):.10g}, response at 8 {rows[0][1]}, '
+          f'peak {peak:.10g} at {s0:.9f}.')
+    return peak
+
+
+def kappa(q):
+    return math.log(float(q))/(2*math.pi)
+
+
+def phase(k,lam):
+    return (lam-1j*k)/(lam+1j*k)
+
+
+def path_test(peak):
+    T=Q(27,8)
+    rows=[]
+    w,err=estimator(6)
+    L=float((response(Q(3,2))[-1][0]-err)/sum(map(abs,w)))
+    for d in [2,3]:
+        for lam in [.51,.6,1.,2.,4.]:
+            x=kappa(T/d)/lam
+            y=kappa(d)/lam
+            diff=phase(kappa(T/d),lam)*phase(kappa(d),lam)/phase(kappa(T),lam)
+            gap=2*abs(x*y*(x+y))/math.sqrt((1+x*x)*(1+y*y)*(1+(x+y)**2))
+            close(abs(diff-1),gap,2.e-10)
+            require(0<diff.real<1 and diff.imag<0,'oriented path')
+            rows.append([d,str(T/d),lam,*[shape(v) for v in
+                (gap,abs(diff.imag),L*abs(diff.imag),peak*abs(diff.imag))]])
+    save('phase','first second lambda distance sine weighted_signal peak_signal',rows)
+    print('Ten nonzero localized-filter phase defects. The second quadrature has one sign.')
+
+
+def product_scaling():
+    # With the same output grading, two sums have covariance of order one.
+    # For a split trial on A at ratio T, both A factors must meet B in its replica.
+    t=Q(3,2)
+    T=t**3
+    for d in [Q(2),Q(3)]:
+        labels=[T/d,d,1/T]
+        for mask in range(1,7):
+            require(math.prod(x for j,x in enumerate(labels) if mask>>j&1)!=1,
+                    'proper subset would give a separate term')
+    print('Both three-factor trials require a single common replica.')
+
 if __name__=='__main__':
     window_test()
     norm_bound()
     interpolation()
+    path_test(restricted_cell())
+    product_scaling()
