@@ -1,0 +1,217 @@
+from pathlib import Path
+import csv, tempfile
+scratch=tempfile.TemporaryDirectory(prefix='atg-causal-contact-')
+tmp=Path(scratch.name)
+import io, os
+os.environ['MPLCONFIGDIR']=str(tmp/'mpl')
+os.environ['XDG_CACHE_HOME']=str(tmp/'cache')
+import matplotlib
+matplotlib.use('Agg')
+matplotlib.rcParams.update({'pdf.fonttype':42,'mathtext.fontset':'stix','font.family':'DejaVu Serif'})
+from matplotlib.mathtext import math_to_image
+from matplotlib.font_manager import FontProperties
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase import pdfmetrics
+import fitz
+
+base=Path('/usr/share/fonts/truetype')
+for k,v in [('Ser','liberation/LiberationSerif-Regular'),('SerB','liberation/LiberationSerif-Bold'),('SerI','liberation/LiberationSerif-Italic'),('Sans','dejavu/DejaVuSans'),('SB','dejavu/DejaVuSans-Bold'),('Math','dejavu/DejaVuSerif'),('Mono','dejavu/DejaVuSansMono')]:
+    pdfmetrics.registerFont(TTFont(k,str(base/(v+'.ttf'))))
+pdfmetrics.registerFontFamily('Ser',normal='Ser',bold='SerB',italic='SerI',boldItalic='SerB')
+pdfmetrics.registerFontFamily('Sans',normal='Sans',bold='SB',italic='Sans',boldItalic='SB')
+W,H=A4
+c=canvas.Canvas(str(tmp/'body.pdf'),pagesize=A4,invariant=1)
+c.setTitle("Contact or propagation?")
+c.setAuthor("Adelic ATG · black hole information")
+c.setSubject('Causal response, modular recurrence and a test for ordered records')
+M=48; R=W-M; U=R-M
+ink='#142D42'; teal='#096B63'; orange='#97411F'; grey='#435E70';line='#C9DAD9';pale='#EDF6F4';faint='#F5F7F9';light='#F9EFE8'
+formulas=[]
+revision='0fffedbabfb832703003f30159eb79f4eb0bbec3'
+url='https://github.com/johnjanik/Adelic_ATG/blob/'+revision+'/'
+def note_link(name,page_num):
+    if name in ('emergence','bekenstein','growth','modular','marking'):
+        path='atg/'+name+'/atg-'+name
+    else:
+        path='Black_Hole_Information/'+name+'/'+name
+    return url+path+'.pdf#page='+str(page_num)
+
+def text(x,y,s,font='Sans',size=9,col=ink,align='left'):
+    w=pdfmetrics.stringWidth(s,font,size)
+    ll=x if align=='left' else x-w if align=='right' else x-w/2
+    if ll<M-2 or ll+w>R+2:raise ValueError((ll,w,s))
+    c.setFillColor(HexColor(col));c.setFont(font,size)
+    c.drawString(ll,H-y,s)
+    return w
+def bar(x,t,w,h,color):
+    c.setFillColor(HexColor(color));c.rect(x,H-t-h,w,h,fill=1,stroke=0)
+def segment(x,y,x2,y2,col=line,lw=0.7):
+    c.setLineWidth(lw);c.setStrokeColor(HexColor(col));c.line(x,H-y,x2,H-y2)
+def paragraph(s,x,t,width,font='Ser',size=12.6,leading=16.7,col=ink):
+    q=Paragraph(s,ParagraphStyle('s',fontName=font,fontSize=size,leading=leading,textColor=HexColor(col),spaceAfter=0))
+    _,h=q.wrap(width,1000);q.drawOn(c,x,H-t-h);return h
+def p(s,dy=9,size=12.6,lead=16.7):
+    global y
+    y+=paragraph(s,M,y,U,size=size,leading=lead)+dy
+def heading(s):
+    global y
+    y+=16;text(M,y,s,'SB',12,teal);y+=7
+def begin(i,section,title,sub):
+    global y,page
+    page=i
+    c.bookmarkPage('p'+str(i));c.addOutlineEntry(title,'p'+str(i),level=0)
+    text(M,36,'ADELIC  ATG     /     BLACK HOLE INFORMATION','SB',8.1,teal)
+    text(R,36,'CAUSAL RESPONSE    /   %02d  OF  18'%i,'SB',8.1,grey,'right')
+    segment(M,48,R,48,ink,1.15)
+    text(M,72,section.upper(),'SB',8.4,orange)
+    text(M,104,title,'SerB',26.8)
+    h=paragraph(sub,M,116,U,'Sans',10.2,14.2,grey)
+    y=116+h+16
+def equation(s,size=15,dy=9,top=2):
+    global y
+    bio=io.BytesIO()
+    math_to_image('$'+s+'$',bio,prop=FontProperties(size=size),dpi=72,format='pdf',color=ink)
+    pdf=bio.getvalue()
+    with fitz.open(stream=pdf,filetype='pdf') as f: w,h=f[0].rect.width,f[0].rect.height
+    scale=min(1,(U-9)/w)
+    if scale<.95:print('eqscale',round(scale,2))
+    w*=scale;h*=scale;y+=top
+    formulas.append((page-1,fitz.Rect((W-w)/2,y,(W+w)/2,y+h),pdf));y+=h+dy
+def note(tag,s,neg=False):
+    global y
+    shade=light if neg else pale
+    col=orange if neg else teal
+    style=ParagraphStyle('s',fontName='Ser',fontSize=12.5,leading=16.4,textColor=HexColor(ink))
+    q=Paragraph(s,style)
+    _,h=q.wrap(U-31,1000)
+    bar(M,y,U,h+36,shade);bar(M,y,2.5,h+36,col)
+    text(M+14,y+15,tag.upper(),'SB',8.3,col)
+    q.drawOn(c,M+14,H-y-h-24);y+=h+46
+def table(rows,widths,right=None,row=22):
+    global y
+    if right is None:right=list(range(1,len(widths)))
+    pos=[M+sum(widths[:i]) for i in range(len(widths))]
+    for j,r in enumerate(rows):
+        bar(M,y,U,row,ink if not j else faint if j%2 else '#FFFFFF')
+        for i,a in enumerate(r):
+            w=text(pos[i]+(widths[i]-9 if i in right else 9),y+row/2+3.2,a,'SB' if not j else 'Sans',8.4 if j==0 else 9.45,'#FFFFFF' if j==0 else ink,'right' if i in right else 'left')
+            if w>widths[i]-14:print('Column warning',w,widths[i],a)
+        y+=row
+    segment(M,y,R,y);y+=10
+def end(links):
+    print('Page',page,'bottom',round(y,1))
+    if y>759: print('overflow',page,round(y-759))
+    segment(M,770,R,770)
+    x=M
+    for label,target in links:
+        ww=text(x,787,label,'Sans',8.25,teal)
+        segment(x,789,x+ww,789,teal,.4)
+        c.linkURL(target,(x,H-792,x+ww,H-777),relative=0)
+        x+=ww+14
+    text(M,807,'Adelic ATG   /   Contact or propagation?','Sans',8.1,grey)
+    text(R,807,'Baseline   '+revision[:7],'Mono',8.1,grey,'right')
+    c.linkURL('https://github.com/johnjanik/Adelic_ATG/tree/'+revision,(R-104,H-812,R,H-797),relative=0)
+    c.showPage()
+em=lambda pg:note_link('emergence',pg)
+mark=lambda pg:note_link('marking',pg)
+detect=lambda pg:note_link('detectors',pg)
+front=lambda pg:note_link('fronts',pg)
+contact=lambda pg:note_link('continuous',pg)
+second=lambda pg:note_link('second-cut',pg)
+origin=lambda pg:note_link('common-origin',pg)
+def read_table(filename):
+    with open(filename+'.csv',encoding='utf8') as fd:
+        return list(csv.DictReader(fd))
+
+mutual=lambda pg:note_link('mutual',pg)
+
+coin=lambda pg:note_link('coincidence',pg)
+modular=lambda pg:note_link('modular',pg)
+
+begin(1,'Result    /    Direct coupling and the location of an event','Contact or propagation?',
+      'Can the response to an intervention tell us that two records were compared at a single physical event? The arithmetic dynamics give a direct coupling test. A single clock still leaves an ambiguity.')
+note('The main distinction',
+     'A record can influence another through one term of a generator. A second question is where the two operations occurred. A signal can follow a light ray between different events with no change in the one null coordinate being measured.')
+heading('A signal using the original arithmetic exchange')
+p('Use two independently chosen signs and a binary receiver. Compare its probabilities for equal and opposite signs. With the exchange included in the logarithm of a modular state, each arm can serve as receiver. At modular time 0.03, the following bounds use units of one part in ten million and the coupling on page 2.')
+table([('Receiver','Direct absolute contrast','Pairwise upper bound'),
+       ('Arm 1','> 1.09','< 0.328'),
+       ('Arm 2','> 6.42','< 0.463'),
+       ('Arm 3','> 1.00','< 0.925')],[106,202,U-308],row=23)
+p('These compare probabilities in specified experiments at the same interaction norm budget. Each direct contrast has a nonzero linear term. Even the original position measurement, which responds quadratically, sees a signal at arbitrarily small positive times.')
+heading('How far can causal response take us?')
+p('<b>Pages 2-7.</b> The interacting arithmetic clock is recurrent. For a large class of preparations, a response silent on an open interval remains silent forever. A uniform bound on arithmetic depth change coexists with prompt signalling.')
+p('<b>Pages 8-10.</b> A genuine return experiment between persistent point records can certify a common event under explicit assumptions about causal order. Recording the two directions of a scattering matrix is a weaker test.')
+p('<b>Pages 11-17.</b> On the continuous scalar sector we search for an ordered division of the records using two directions of measured response. For a specified class of transfers the only nontrivial solutions give a common family of cuts. The original weighted transfer has no such division. The reversible comparison does.')
+end([('Previous question',coin(18)),('Original exchange',front(2)),('Continuous profiles',mark(21)),('Two clocks',second(4))])
+
+
+begin(2,'Arithmetic model    /    Which clock is tested?','Put the exchange inside modular time',
+      'The product modular flow acts separately on the three arms. To test a clock with interactions, perturb the logarithm of its density by the actual exchange. This specifies a family of states.')
+p('Let τ be the normalized trace of the arithmetic window. For real coordinate <i>x</i> in (0,1] use the shell <i>m</i> = floor(1/<i>x</i>) and require the integral finite component to be divisible by <i>L</i><sub>m</sub> = lcm(1,...,<i>m</i>). The trace is normalized Haar measure and ψ has relative density proportional to 1/<i>x</i>. Both laws first take the identity coefficient. The arrow <i>w</i><sub>q</sub> multiplies both coordinates by <i>q</i> where the source and endpoint are in the window. Its range projection is <i>P</i><sub>1/q</sub>. Denote the source masses by')
+equation(r'P_q=w_q^*w_q,\quad h_q=\tau(P_q),\quad\mu_q=\psi(P_q),'
+         r'\qquad \mu_{1/q}=\mu_q/q.',16)
+p('Use the product trace Tr and the preparation ρ = ψ on arms one and three with τ on arm two. Let <i>R</i><sub>j</sub> = −log <i>x</i><sub>j</sub>. Up to a scalar the log density of ρ is <i>K</i><sub>0</sub> below. All sums are over reduced positive rationals greater than one.')
+equation(r'K_0=R_1+R_3,\qquad J_q=w_q\otimes w_q\otimes w_{1/q^2},\qquad'
+         r'G=\sum_{q>1} h_q^2h_{q^2}(J_q+J_q^*).',15.5)
+equation(r'K_g=K_0+gG,\qquad D_g=\frac{e^{K_g}}{\mathrm{Tr}(e^{K_g})},\qquad'
+         r'\alpha_t^g(A)=D_g^{it} A D_g^{-it}.',16.5)
+p('The trace weights λ<sub>q</sub> = <i>h</i><sub>q</sub>²<i>h</i><sub>q²</sub> are summable, with 2Σ λ<sub>q</sub> &lt; 0.027. The density exists for every real <i>g</i> by page 7. Thus this is the Tomita-Takesaki flow of a faithful normal state in a finite algebra. In the interaction picture the unperturbed flow sends <i>J</i><sub>q</sub> to exp(<i>it</i> log <i>q</i>)<i>J</i><sub>q</sub>. The change of <i>K</i><sub>0</sub> along this joint step is log <i>q</i>.')
+heading('What a response means')
+p('Prepare independent inputs, intervene before time zero, and compare the probability of a later binary effect under the same evolution. The state defining the clock stays fixed across trials. The probe state can differ from it. At <i>g</i> = 0 no such one-arm test can signal to another arm.')
+note('Choice of model',
+     'The calculations use g = 1 unless stated. Neither the perturbed clock nor its coupling is forced by the original product state. This is a test using a time-independent modular flow, without a switching schedule. Its parameter is dimensionless.',True)
+end([('Window law',em(4)),('Exchange weights',front(2)),('Norm certificate',front(7)),('Modular time',em(2))])
+
+
+begin(3,'Intervention    /    Three records and one binary effect','A direct test with two independent senders',
+      'Each sender chooses a sign. A receiver compares equal signs against opposite signs. This cancels a first-order influence that can depend on only one of the two senders.')
+p('Fix <i>b</i> = 3/2. On arms 1, 2, 3 use positive labels <i>r</i> = <i>b</i>, <i>b</i>, <i>b</i>² respectively. On each sender set <i>w</i> = <i>w</i><sub>r</sub> and choose the part of the source outside the range. In state ω on that arm write')
+equation(r'E=P_r(1-P_{1/r}),\quad e=\omega(E),\quad c=3/5,\quad d=4/5,\qquad'
+         r'L_\pm=(cI\pm d w)E.',15.5)
+p('Apply the channel with Kraus operators <i>L</i><sub>±</sub> and 1 − <i>E</i>. The two output pieces of <i>L</i><sub>±</sub> are orthogonal, so its initial projection is <i>E</i>. There is no selected outcome. The resulting state has expectations ±<i>cd e</i> on <i>w</i> and its adjoint. All other nonidentity bare label expectations vanish by degree. The norm of the difference of the two states is at most 4<i>cd e</i> by the two cross terms.')
+heading('Interchange the roles of the three arms')
+p('On receiver <i>j</i> use the positive-label effect <i>A</i><sub>j</sub> = (1 + Im <i>w</i>)/2. Keep the original ψ on receivers 1 and 3. For receiver 2 first move the tracial source along <i>w</i> with Kraus operators <i>w</i> and 1 − <i>P</i><sub>r</sub>. This gives trace density 1 − <i>P</i><sub>r</sub> + <i>P</i><sub>1/r</sub>. Write ν<sub>j</sub> for the resulting receiver law and <i>a</i>, <i>k</i> for the two senders.')
+equation(r'F_j(t)=\frac{p_{++}(t)+p_{--}(t)-p_{+-}(t)-p_{-+}(t)}{2},'
+         r'\qquad p_{uv}(t)=\omega_{uv}(\alpha_t^g(A_j)).',15)
+p('The signed input functional is half the tensor product of the two state differences and the unchanged receiver state. Its derivative test at zero only sees the <i>b</i> harmonic. Taking the commutator with the effect gives')
+equation(r'F_j^\prime(0)=g\,\lambda_b(cd)^2e_a e_k\,\nu_j(P_{r_j}-P_{1/r_j}).',17)
+p('Indeed each of <i>w</i> and its adjoint contributes the same signed projection difference divided by four in the expected commutator multiplied by <i>i</i>. The sender differences give 2<i>cd e</i> each. The three receiver differences are μ<sub>b</sub>/3, −2<i>e</i><sub>2</sub> and 5μ<sub>b²</sub>/9 respectively. The reversed third arrow in the interaction leaves this last sign positive.')
+heading('Why the mixed contrast certifies individual influence')
+p('If changing one sender never mattered at either fixed choice of the other sign, the four probabilities would cancel in pairs. A nonzero contrast therefore certifies that each sender can influence the receiver at some fixed setting of its partner. The partner can be held steady during each two-trial comparison. Combining results uses classical arithmetic after measurement.')
+p('The channels use coherent superpositions within a single arm. Their implementation and the phase convention of the receiver are choices. No entangled input or communication between the two senders is used.')
+end([('Shift channels',front(5)),('Ordered weights',em(4)),('Earlier two-body experiment',mutual(3))])
+
+
+begin(4,'Intervention    /    A finite time certificate','What a pairwise relay cannot reproduce',
+      'A nonzero derivative of the mixed contrast witnesses a term acting on all three arms. A short but finite test separates the models if their total interaction strengths are bounded.')
+p('Keep the probes of page 3. Let a competing motion have arbitrary one-arm free clocks and a possibly time-dependent interaction of norm at most <i>M</i> = 0.027, given by a sum of terms on at most two arms. In the first commutator, a term missing the receiver commutes with the effect. A term touching the receiver misses a sender, whose state difference kills it. This reasoning also permits independent auxiliary systems if no term touches all three arms and the free motion keeps their roles separate.')
+heading('A common bound for the uncomputed terms')
+p('Subtract the constant half of the effect. Its remaining norm is at most 1/2. Each commutator in the interaction picture costs at most 2<i>M</i>. With <i>z</i> = 2<i>Mt</i> &lt; 3 the contrast beyond order one in the interaction is bounded by')
+equation(r'B_j(t)=(2cd)^2 e_a e_k\,\frac{z^2}{2(1-z/3)}'
+         r'\quad\mathrm{since}\quad\sum_{n\geq2}\frac{z^n}{n!}\leq\frac{z^2}{2(1-z/3)}.',15.6)
+p('For the full exchange at <i>g</i> = 1 put ω = log <i>b</i> and <i>L</i><sub>j</sub> = <i>F</i><sub>j</sub>′(0). The first interaction term is <i>L</i><sub>j</sub> times the integral from 0 to <i>t</i> of cos(ω(<i>s</i> + <i>t</i>)), cos(ω<i>s</i>) or cos(ω(<i>s</i> − 2<i>t</i>)), in receiver order. The offset comes from the free motion of the effect. Each integral is at least <i>t</i>(1 − 2ω²<i>t</i>²).')
+table([('Arm','Source e','Signed slope','Relay cap','Signal floor')]+
+      [(a['arm'],f"{float(a['cell_mass']):.6f}",f"{float(a['slope_signed']):.6g}",f"{float(a['cap']):.6g}",f"{float(a['lower_abs']):.6g}") for a in read_table('receivers')],
+      [53,85,125,110,U-373],row=22)
+p('Values at <i>t</i> = 0.03 are rounded. The floor subtracts the error from the absolute first term. The page 1 inequalities use rational bounds on the shell sums through depth 64, the earlier tail estimates and ω &lt; 0.406.')
+note('What the comparison excludes',
+     'The derivative vanishes for every fixed bounded pairwise relay. The finite gap also uses the strength budget. Unbounded couplings, interventions that change the generator and different initial encodings lie outside this comparison. No physical distance has entered it.',True)
+end([('Integral enclosures',front(9)),('Interaction norm',front(7)),('Filtered effects',mutual(4))])
+
+c.save()
+with fitz.open(tmp/'body.pdf') as pdf:
+    for pg,rect,data in formulas:
+        with fitz.open(stream=data,filetype='pdf') as src:
+            pdf[pg].show_pdf_page(rect,src,0)
+    pdf.save('causal-contact.pdf',garbage=4,deflate=True,use_objstms=1)
+with fitz.open('causal-contact.pdf') as pdf:
+    for pg in pdf:
+        assert len(pg.get_links())>=3 and '\ufffd' not in pg.get_text()
+        assert all(ch[1] for span in pg.get_texttrace() for ch in span['chars']),pg.number+1
+scratch.cleanup()
