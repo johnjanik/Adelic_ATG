@@ -83,7 +83,7 @@ A separate validation run of 202 million addresses places a doubling calibration
 
 \boxx[alert]{\warn{Interpretation}There is no accumulation of probability at any position. A direction of circulation can be a property of a particular correlation. The calculation gives no universal direction of energy flow or physical time.}
 
-{\small\color{grey}Research baseline \texttt{9271ff3}. Pages 2--11 give definitions and proofs. Pages 12--18 develop the statistical tests. Pages 19--21 compare results and explain the scope.}
+{\small\color{grey}Research baseline \texttt{9271ff3}. Pages 2--11 give definitions and proofs. Pages 12--18 develop the statistical tests. Pages 19--24 compare the sums and derive a test using only position thresholds.}
 \pg{02}{What exactly is being summed?}{THREE WAYS OF COUNTING EDGES}
 Write $c=6/5$, $v=7/6$, $y=7/5=cv$. The previous calculation retained complete three-position orbits of ratios $1,m,y$ with $m=c$ or $v$. Now keep every arithmetic position. Compute the pulse and the modular generator on its entire orbit before reading any current.
 
@@ -362,4 +362,66 @@ For calibration center $(\real z,\imag z,a,d)$ scores at $(0,0.16,1.08,1.92)$ an
 For currents clip at $\pm3$ per marked score and $\pm9$ for the combined loop score. Take $\theta=0.8$ divided by that threshold. At 140, 400 and the seven integers 997 through 1003 there are three anchors times three scores (total, size three, larger), plus one loop score. This gives 90 quantities. No observed score required clipping.
 
 \boxx[alert]{\warn{Model qualification}The 356 tails cost at most $400e^{-13}<0.001$ under ideal independent sampling and exact arithmetic. Pseudorandom numbers and floating-point calculations implement this model. The probability bound cannot certify the implementation.}
+\pg{16}{Removing the sample restrictions}{CLIPPING, DEPTH AND COUPLING ERRORS}
+\subh{Unseen large scores}
+A single edge is bounded by $B_*$ on p.~5. The sum for both loop orders is bounded by $3B_*$. Count half the row sums at the two ends and two possible middle positions with maximal incident multiplicities $2,2,1,1$. This works also after differentiation.
+
+Round each $u_i$ up to its shell ceiling. Enlarging the interval $[l,U]$ increases the chord error. On the retained domain, sum $(B_*-3)_+$ against the exact cell law of p.~8 with these enlarged ranges. In billionths, the numerical upper estimates for the three unnormalized clipping errors are
+\[
+  c:\ 0.003385,\qquad v:\ 0.012839,\qquad y:\ 0.001084 .
+\]
+For the loop statistic use three times the last bound. The corresponding integrals of $B_*$ are below $5.154\,10^{-5},\,6.199\,10^{-5},\,1.295\,10^{-5}$.
+
+\subh{Missing source shells}
+For $k=0,1,2$ bounds on $\sum_{j\ge40}(j+1)^k/(jL_j)$ are $5\,10^{-18},\,2.1\,10^{-16},\,8.4\,10^{-15}$. Sum through 90 and bound the rest geometrically with $L_j\ge2^{j-1}$ and ratio below $0.51$.
+
+The missing event is $\max(u_1,u_2,z^2u_3)\ge40$. On arm three the target has greater state density and a larger reciprocal coordinate. Apply the tail bounds there and the original ones on arms one and two. With $V>0.6$, $Z>0.96$, $\E u_i^2<10$ by the same shell sums, independence and $B_*\le u_1^2+u_3$, the lost row integral is below $2\,10^{-14}$. Rescaling the retained conditional law costs at most the clipped threshold times the missing mass.
+
+\subh{Pulse truncation}
+The trace coefficient loses at most $5\,10^{-18}/(40V)$. For height $a$ multiply this by $3/(Va)^2$ for the product error. Sum both directions through $10^{10}$ by the harmonic bound, then use p.~5. The generator norm error is below $10^{-16}$. Duhamel's formula costs at most $4|s|\,10^{-16}B_*$ per row. The doubling source has mass above $0.00030$. With $\|R\|<40$ on retained samples and both denominators above one in the endpoint bounds, the tests allow $10^{-13}$ per unnormalized edge for depth and normalization, and $10^{-9}$ slack in the doubling ratio.
+\pg{17}{Between the sampled strengths}{INTERPOLATION OF THE POPULATION MEANS}
+The calibration strength is unknown, even after finding a crossing interval. A sign at one grid point would not decide the sign at a root. Instead enclose a whole interval for each of the four quantities in the validation.
+
+\subh{Control the seventh derivative}
+Let $M_z$ bound $\int_{\{z\in\R_\xi\}}B_*\meas$ including the tail. For the marked sum and either size class take $M=M_c+M_v+M_y$. For the loop sum take $M=3M_y$. The orbit size and domain indicators are independent of $s$. Page 5 gives the common bound
+\[
+                  |f^{(7)}(s)|\le M\,(0.16)^7.
+\]
+Here $f$ is the original, unclipped population function. Smoothness of the clipped sample curve is unnecessary.
+
+\subh{Propagate simultaneous errors}
+Write $t=s-1000$. For $k=-3,\ldots,3$ let $m_k$ and $e_k$ be the numerical estimates and simultaneous radii including the charges on p.~16. If $L_k$ are the Lagrange polynomials on those seven nodes, the error about $P(t)=\sum_k m_k L_k(t)$ is bounded by
+\[
+           \sum_k e_k|L_k(t)|+
+           \frac{M(0.16)^7}{7!}\prod_{k=-3}^{3}|t-k|.
+\]
+No choice of the unknown calibration point, including a choice based on these same samples, can evade a simultaneous enclosure.
+
+On each of the four unit intervals in $[-2,2]$, the sign of every $L_k$ is fixed in the interior. Thus the two polynomial bounds from the first term have degree at most six. Translate to $[0,1]$ and write $\sum_j a_j u^j$ in the Bernstein basis with coefficients
+\[
+              b_i=\sum_{j=0}^i a_j\binom ij\big/\binom6j.
+\]
+The polynomial lies between the extreme coefficients. Bound the remaining product by multiplying the separate endpoint maxima. The computation is in \texttt{envelope.py}, with one row per interval and statistic in \texttt{uniform.csv}.
+\pg{18}{Larger orbits decide the marked sign}{VALIDATION ON THE ENTIRE CROSSING INTERVAL}
+\noindent\includegraphics[width=\linewidth]{ranges.pdf}
+
+Each bar covers a unit interval, including both endpoints. The entries below round outwards across all four bars or the corresponding size classes. They are sampling bounds in units of $10^{-9}$, subject to the qualification on p.~15.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity&Estimate at 1000&Lower&Upper\\\midrule
+Marked, three positions&$+6.167$&$+3.67$&$+8.66$\\
+Marked, four or more&$-10.194$&$-13.10$&$-7.28$\\
+\textbf{All marked occurrences}&$\mathbf{-4.027}$&$\mathbf{-6.92}$&$\mathbf{-1.12}$\\
+\textbf{All embedded loops}&$\mathbf{+1.600}$&$\mathbf{+0.287}$&$\mathbf{+2.913}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The total uses the directly sampled marked score. Subtracting the worst extremes of the two size classes would lose the information needed to fix its sign. The three-position row includes all three-position orbits containing a mark, even if the other two marks are absent.
+
+\boxx{\tagline{The overlap question}Under the validation model every crossing in this interval gives a negative sum when all marked edges count once. Keeping every complete loop gives a positive sum. Both observations use the same arithmetic weights and the same full pulse.}
+
+The test does not exclude other calibrated strengths outside this window. Opposite pulse polarity reverses every current at the same magnitude. The calibration itself can depend on the address convention.
 \end{document}
