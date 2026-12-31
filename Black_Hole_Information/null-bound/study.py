@@ -137,7 +137,7 @@ table([('Quantity','Meaning','What is known'),
       [119,165,U-284],right=[],row=24)
 p('Bekenstein’s usual expression for an isolated, weakly self-gravitating system uses the physical total energy and circumscribing radius. In bits it reads')
 equation(r'\frac{S}{k_{\rm B}\ln 2}\ \leq\ \frac{2\pi}{\ln 2}\,\frac{E_{\rm tot}R_{\rm phys}}{\hbar c}.',17)
-p('The matching numerical factor is significant because the modular dilation law fixes it. The two statements concern different observables. A stronger coefficient is even available for coherent messages and the current algebra on page 4.')
+p('The matching numerical factor is significant because the modular dilation law fixes it. The two statements concern different observables. A tighter bound holds for coherent messages and the current algebra on page 4.')
 note('Scope of the calculation',
      'This is an application of established modular and information inequalities in one realized ATG sector. The original arithmetic state has a recurrent clock. Passage to the continuous fluctuation representation and its marked translations is essential.',True)
 end([('Bekenstein (1981)',bek),('Casini on relative entropy',casini),('Longo and Xu',longoxu),('Original comparison, p. 1',note_link('bekenstein',1))])
@@ -248,12 +248,77 @@ heading('Is the stronger coefficient sharp?')
 p('Normalize [<i>v</i>(1 − <i>v</i>)]<super>m</super> to unit energy. Beta integration gives the ratio <i>D</i><sub>N</sub>/(π<i>R E</i><sub>+</sub>) = 2(2<i>m</i> − 1)/(4<i>m</i> + 1), approaching one. Smooth compact approximants give the same supremum. For each fixed smooth profile, equally likely opposite weak displacements also approach its ratio for Holevo information by the sign-mixture theorem applied after the coordinate change. This does not prove equality for a single measurement.')
 end([('Original pulse, p. 3',note_link('modular-response',3)),('Weak mixtures, pp. 4-5',note_link('modular-response',4)),('Half-line localization, p. 12',note_link('emergence',12))])
 
+
+begin(6,'The arithmetic calculation    /    Original arrows','Return to rational dilations',
+      'The interval value π/3 can be computed as a limit of costs on the original replicated arithmetic states. The calculation uses a specific encoding of the polynomial pulse.')
+p('Work in the finite corner with trace τ, arithmetic state ψ and density <i>d</i> proportional to the inverse real coordinate. The compressed rational dilation <i>w</i><sub>q</sub> has modular frequency −log <i>q</i> and source mass μ<sub>q</sub> = ψ(<i>w</i><sub>q</sub>*<i>w</i><sub>q</sub>). Let <i>q</i> = <i>r</i>/<i>s</i> run through the <i>m</i><sub>L</sub> reduced fractions with 1 ≤ <i>s</i> &lt; <i>r</i> ≤ <i>L</i>. Put <i>k</i> = log <i>q</i> / (2π).')
+equation(r'c_q=\sqrt{\frac{q}{2\pi m_L\mu_q}}F(k),\qquad'
+         r' B_L=\sum_q(c_qw_q+\overline{c_q}w_q^*),\qquad U_n=e^{iB_L/\sqrt{n}}.',15.5)
+p('The trace study, pp. 5-8, gives the following expansion for <i>n</i> independent copies. For fixed height the error vanishes as <i>n</i> grows. It also vanishes along the schedule <i>L</i> = max(2, floor(√log <i>n</i>)) for bounded <i>F</i>. Matching labels survive the double commutator because the arrows are orthogonal.')
+equation(r'D\left((U_ndU_n^*)^{\otimes n}\Vert d^{\otimes n}\right)'
+         r'=\sum_q\mu_q|c_q|^2(\log q)(1-q^{-1})+o(1).',15.8)
+heading('Choose the interval profile before taking the limit')
+p('For the polynomial on page 5 set <i>A</i> = √(105/(2π)). The transformed test is <i>h</i>(<i>u</i>) = <i>A u</i><super>2</super>/(1 + <i>u</i>)<super>4</super>. Using the Mellin convention of the trace study and Euler’s beta function gives')
+equation(r'G(k)=\int_0^\infty u^{ik}h(u)\,\frac{du}{u}'
+         r'=A\,{\rm B}(2+ik,2-ik)=\frac{A(1+k^2)\pi k}{6\sinh(\pi k)},',15.9)
+equation(r'F(k)=-\frac{e^{\pi k/2}\Gamma(1-ik)}{\sqrt{2\pi}}G(k),\qquad'
+         r'(1-e^{-2\pi k})|F(k)|^2=k|G(k)|^2.',15.5)
+p('Here <i>F</i> is the normalized Fourier transform of the one-particle wave in log momentum with kernel exp(−<i>ik</i> log <i>p</i>). The gamma identity and its continuous limit at zero give the second line. Thus the replicated cost has the following explicit leading term.')
+equation(r'C_L=\frac{1}{m_L}\sum_q q k^2 |G(k)|^2'
+         r'=\frac{35\pi}{6m_L}\sum_q\frac{k^4(1+k^2)^2}{(1-q^{-1})^2}.',16.8)
+note('What the sum prices',
+     'It prices the full state for the transformed half-line test. Equality of the limit with the interval value follows from the explicit profile and the unitary on page 4. It does not require continuity of relative entropy under arbitrary scaling limits.')
+end([('Arithmetic state, p. 3',note_link('trace-test',3)),('Replica expansion, p. 5',note_link('trace-test',5)),('Mellin conventions, p. 8',note_link('trace-test',8))])
+
+
+begin(7,'The arithmetic calculation    /    Limit and checks','How slowly the sum converges',
+      'At height 4096, the five million reduced fractions still miss over one fifth of the limiting value. The table gives the leading replica cost at each fixed height.')
+with open('arrows.csv',encoding='utf8') as f:
+    rows=list(csv.DictReader(f))
+show=[('Height L','Primitive labels','Cost in nats','Share of limit')]
+for r in rows:
+    if int(r['height']) in (16,64,256,1024,2048,4096):
+        show.append((r['height'],f"{int(r['primitive_labels']):,}",
+                     f"{float(r['coefficient_nats']):.6f}",f"{float(r['fraction_of_limit']):.2%}"))
+table(show,[100,134,130,U-364],row=23)
+heading('The limit follows from primitive counting')
+p('Write <i>x</i> = <i>s</i>/<i>r</i> and let <i>H</i>(<i>x</i>) be the summand including 35π/6 on page 6. It decreases with <i>x</i>. Indeed <i>k</i><super>2</super>/(1 − exp(−2π<i>k</i>)) increases with <i>k</i> by exp(<i>t</i>) − 1 ≥ <i>t</i>. Near zero <i>H</i>(<i>x</i>) grows at most like 1 + |log <i>x</i>|<super>8</super>. Its integral is')
+equation(r'J=\int_0^1 H(x)\,dx=2\pi\int_0^\infty k^2 |G(k)|^2\,dk'
+         r'=2\pi^2\int_0^\infty u |h^\prime(u)|^2\,du=\pi/3.',15.2)
+p('The substitution <i>x</i> = exp(−2π<i>k</i>) cancels the factor <i>q</i>. Parseval on the logarithmic coordinate gives the third expression. The last follows by the interval substitution. Before imposing coprimality, monotonicity gives a row error bound')
+equation(r'0\leq rJ-\sum_{s=1}^{r-1}H(s/r)\leq r\int_0^{1/r}H(x)\,dx'
+         r'=O(1+\log^8 r).',15.5)
+p('Replace <i>rJ</i> by (<i>r</i> − 1)<i>J</i> at constant extra cost per row. Apply Möbius inversion to these differences, summing over common divisors <i>d</i> up to <i>L</i>. Each divisor contributes at most order (<i>L</i>/<i>d</i>)(1 + log<super>8</super>(<i>L</i>/<i>d</i>)). Since <i>m</i><sub>L</sub> is asymptotic to 3<i>L</i><super>2</super>/π<super>2</super>, we obtain')
+equation(r'C_L=\pi/3+O\left((1+\log^9 L)/L\right).',16)
+p('The asymptotic estimate proves convergence. Its constants give no useful accuracy guarantee at the displayed heights. The independent frequency integral agrees with π/3 to ten displayed decimal places.')
+end([('Primitive counting, p. 7',note_link('trace-test',7)),('Arithmetic limit, p. 6',note_link('emergence',6)),('Original entropy comparison',note_link('bekenstein',2))])
+
+
+begin(8,'Interpretation    /    The original question','From a null interval to a physical body',
+      'The coefficient 2π is fixed by the modular action. What remains is to identify the object whose size, energy and information are being compared.')
+heading('A physical test that needs no Newton constant')
+p('A common rescaling of the null length and inverse rescaling of its translation generator cancels out. The unresolved issue is how a physical body and its dynamics map into this net. For a physical memory we would need one localized experiment including any side information. A sufficient comparison would be')
+equation(r'R\,\overline{E}_+\ \leq\ \frac{R_{\rm phys}\,\overline{E}_{\rm tot}}{\hbar c}.',17)
+p('A spatial radius, rest frame and total Hamiltonian still require a bulk reconstruction. The null data admit different opposite translations. Even a physical bound on readable messages would need an entropy argument before it applied to all thermodynamic states. Newton’s constant is unnecessary for the ordinary energy-radius bound.')
+heading('What the original spectral count would require')
+p('At level <i>k</i> the maximal one-flip alphabet has log<sub>2</sub> size 2<i>k</i> − log<sub>2</sub>(2<i>k</i>) + <i>o</i>(1). Suppose a local code reads that alphabet with vanishing error and uses mean null energy at most <i>u</i> times the positive Dirac level, with <i>u</i> a fixed conversion into inverse null length. Page 3 then forces')
+equation(r'E_{k+1}=\frac{1}{2}+t(\sqrt{k+1}-1),\qquad'
+         r'\liminf_{k\to\infty}\frac{R_k u}{\sqrt{k}}\geq\frac{\ln 2}{\pi t}.',16.6)
+p('For <i>t</i> = 2<super>−20</super> the lower coefficient is about 231,353. This tests any proposed encoding. A fixed-radius realization with that energy law would fail. The labels have yet to be realized as such messages.')
+heading('Why the black-hole calculation remains separate')
+p('Substituting the Schwarzschild radius 2<i>G E</i>/<i>c</i><super>4</super> into the physical expression gives the familiar quadratic value algebraically. The independent area law supplies its physical meaning at a horizon, outside the weak-gravity argument.')
+equation(r'I_{\rm BH}=\frac{A}{4\ell_{\rm P}^{\,2}\ln2}=\frac{4\pi}{\ln2}'
+         r'\left(\frac{E}{E_{\rm P}}\right)^2\quad{\rm (Schwarzschild)}.',16.6)
+note('Verdict',
+     'Matching the one-flip count of 2<super>41</super> bits per squared ATG unit to 18.12944 bits per squared Planck energy takes a fitted unit of about 348,275 Planck energies. The null bound leaves the conversion, the area and the one-quarter law undetermined.',True)
+end([('Spectral count, p. 2',note_link('bekenstein',2)),('Other translations, pp. 8-9',note_link('modular-response',8)),('Bekenstein (1981)',bek)])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
         with fitz.open(stream=data,filetype='pdf') as src:
             pdf[pg].show_pdf_page(rect,src,0)
-    pdf.save('null-bound.pdf',garbage=4,deflate=True)
+    pdf.save('null-bound.pdf',garbage=4,deflate=True,use_objstms=1)
 with fitz.open('null-bound.pdf') as pdf:
     for pg in pdf:
         assert len(pg.get_links())>=3 and '\ufffd' not in pg.get_text()
