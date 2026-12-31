@@ -119,7 +119,7 @@ For a six-bit word $A$ of weight three, the allowed pointer positions are $C_A=\
 The doubling comparison gives this bright projection and $q=(1+3/81)/(1-1/81)$ (\loadref{3}). The supplied flag starts lower on a matched $q$ pair. Write $Q$ for its upper projection.
 
 \subh{Three independent tests}
-Let $p(t)$ be the upper probability for one bright input. Both banks active should give the negative, falling part of $\cos(\Om t)$ from the \laststudy{10},
+Let $p(t)$ be the upper probability for one bright input. Both banks active should give the negative, falling part of $\cos(\Om t)$ from the \laststudy{11},
 \[
  p_*(t)=\one_{(T/4,T/2)}(t),\qquad
  E=\frac1T\int_0^T|p(t)-p_*(t)|\,\dd t .
@@ -205,4 +205,165 @@ For pair interactions with $J=0.0224$ the tail at $R=14$ is below $0.00366$. Eve
 Even allowing arbitrary degree, p.~6 gives $J\ge0.11676487$ for the $10/7$ test and $J\ge0.08565773$ for $10/9$. These are necessary rates for pairs, obtained from $\log(1+0.98/d_1)/(4t_*)$.
 
 {\small\color{grey}The first two bars use $s=140$ and the others use $6\le s\le3290$. The illustrative $J$ is one trial budget. The counts use upper bounds on the single-record information. Access to the full triple requires its own information estimate.}
+\pg{08}{An upper level takes time to fill}{A BOUND EVEN IF EVERY RECORD CAN REACH THE FLAG}
+Let $P=I-Q$ and let $g$ bound $\|QH(t)P\|$ for the whole generator. Terms commuting with $Q$, including $\mu Q$, do not enter. If all transitions at this one flag count in $J$, then $g\le J$. All estimates apply to purifications, with any entangled reference left untouched.
+
+\boxx{\tagline{Occupation bound}For a target with the two edges on p.~3 and $g>0$ put $a=\min(T/8,\pi/(4g))$. Then
+\[
+                 E\ \ge\ \frac2T\left(a-\frac{\sin^2(ga)}{g}\right)>0 .
+\]
+At $g=0$ the lower flag never moves and $E=1/4$.}
+
+\subh{Proof}
+In the interaction picture of the diagonal blocks the cross term gives
+\[
+       |\dot p|\le2g\sqrt{p(1-p)},\qquad
+       |\arcsin\sqrt{p(t)}-\arcsin\sqrt{p(u)}|\le g|t-u|.
+\]
+Integrate on intervals with $0<p<1$ and extend by continuity at the endpoints. A full transfer takes at least $\pi/(2g)$. At times $s$ before and after a target edge, $0\le s\le a$, the two probabilities differ by at most $\sin(2gs)$ by the difference formula for squared sines. Their two absolute errors therefore sum to at least $1-\sin(2gs)$. The intervals of integration about the two edges have disjoint interiors. Integrating gives the claim.
+
+\subh{Consequences for a sequence of receivers}
+At $g=0.0224$ the mean error is at least $0.16369399$. For $gT\ge2\pi$ the lower bound is $(\pi-2)/(2gT)$. Achieving one percent mean error in that regime needs $gT\ge57.07$. Increasing the number of independent samples at fixed $gT$ cannot make the error vanish.
+
+This argument permits time-dependent control and even a joint receiver. It assumes the upper occupation is measured at the original physical flag. A different observable encoded across many sites needs a new speed estimate.
+\pg{09}{What if we ignore both switching regions?}{A STRONGER TIME TEST FOR BOUNDED AUTONOMOUS TERMS}
+The speed estimate alone allows a smooth ramp across each omitted interval. Consider an autonomous Hamiltonian with at most $k\ge2$ sites per term, including a uniform total norm $J_0$ per site \emph{with} its on-site terms. One may first remove any commuting common address energy. This covers finite lists of marked gaps with bounded residual couplings.
+
+\boxx{\tagline{No quiet interval followed by a response}If occupations tend to zero at every time of an open interval, they tend to zero uniformly on every compact time interval. In particular one cannot discard fixed neighborhoods of both edges, retain an open interval of quiet times and demand a positive limiting response at one other time.}
+
+\subh{A volume-independent analytic bound}
+Take $Q$ at a single site. In a nested commutator only terms touching the current support contribute. Each step adds at most $k-1$ sites. Thus
+\[
+ \|\operatorname{ad}_H^m Q\|
+ \le (2J_0)^m\prod_{j=0}^{m-1}\big(1+j(k-1)\big)
+ \le [2J_0(k-1)]^m m! .
+\]
+At every real center $t_0$ the $m$th derivative of $p(t)$ is bounded by this same norm by unitary evolution. Taylor series on disks of radius $1/[4J_0(k-1)]$ are bounded by two and agree on overlaps. The result for $J_0=0$ is immediate.
+
+The scalar functions form a locally bounded analytic family on a connected strip. Every subsequence has a further subsequence converging locally uniformly. Each limit vanishes on the given real interval, hence everywhere by the identity theorem. This proves the claim even for changing preparations or graphs.
+
+\boxx[alert]{\warn{Domain of this argument}The full arithmetic logarithm need not have bounded on-site norm. Finite $g$ alone gives p.~8. It does not justify the analytic strip. The independent tests using record replacement and variation of the bare gap do allow unbounded diagonal free motion.}
+\pg{10}{The return can miss the direction of time}{TWO AUTONOMOUS CONTACTS WITH IDENTICAL INTERFERENCE}
+Identify the bright and dark record spaces, suppressing the logical labels. Let $\xi$ be the purified lower input and $d=R\xi$ its dark output, where $R$ is free diagonal motion at $T$. Use a basis in which the prepared input is real. For the marked records, rephase each upper level so the rotated density is real, then purify by its real square root. This works simultaneously for active and idle records. Take $R$ to be a product on the sites, identity on the purifying reference.
+
+For conjugation $C$ in this basis put $\Theta=RC$. It squares to one, preserves $Q$ and interchanges $\xi,d$. Write
+\[
+ U(t)=e^{\ii t(H+\mu Q)},\quad c=\langle d,U(T)\xi\rangle,\qquad
+ H^\#=\Theta H\Theta^{-1}.
+\]
+Conjugating each term preserves support size, norm and diagonal free energies. For the partner contact $U^\#(t)=\Theta U(-t)\Theta^{-1}$ at every real gap. Thus
+\[
+ c^\#=\langle U(-T)d,\xi\rangle=c,\qquad
+ p^\#(t)=\|Q U(-t)d\|^2 .
+\]
+The trace distance between $d$ and $U(T)\xi$ gives
+\[
+             |p^\#(t)-p(T-t)|\le\sqrt{1-|c|^2}.
+\]
+
+\subh{A falsifiable symmetry condition}
+A contact invariant under this transformation must obey
+\[
+ p(3T/8)\ge1-e,\quad p(5T/8)\le e
+ \quad\Longrightarrow\quad |c|\le2\sqrt{e(1-e)}
+\]
+for $0\le e\le1/2$. At one percent occupation error, visibility is at most $0.19900$. Requiring $|c|\ge1-e$ forces $e\ge1/5$.
+
+\boxx{\tagline{Interpretation}The class of bounded local terms allows both partners. It need not make either invariant. Their return functions agree even in a gap sweep. An independent constraint on the allowed phases of the contacts could distinguish the two, as could a time-resolved measurement.}
+\pg{11}{The slope measures the time upstairs}{A RETURN TEST THAT LEAVES THE CONTACT UNCHANGED}
+Now allow time-dependent $H(t)$ with propagator $U_\mu(t)$ generated by $H(t)+\mu Q$, using the positive sign in the exponential. Fix unit vectors $\xi,d$ with $Q\xi=Qd=0$. The comparison output $d$ is independent of $\mu$. Neither a product structure nor the reversal symmetry is required here. Let
+\[
+ \begin{aligned}
+ \psi(\mu)&=U_\mu(T)\xi,\qquad c(\mu)=\langle d,\psi(\mu)\rangle,\\
+ p_\mu(t)&=\|Q U_\mu(t)\xi\|^2,\qquad
+ \tau_b(\mu)=\int_0^T p_\mu(t)\,\dd t .
+ \end{aligned}
+\]
+For a balanced bright--dark input with invariant branches, $c$ gives the complex interference after ignoring the records. The joint vector error relative to a common dark output is
+\[
+ \|\psi(\mu)-e^{\ii\theta}d\|^2
+     =2-2\real\big(e^{-\ii\theta}c(\mu)\big).
+\]
+A common output on every bright direction with small vector error in operator norm also controls superpositions with an arbitrary reference.
+
+\subh{The derivative identity}
+Differentiation as in the \laststudy{5} gives
+\[
+ M=-\ii U_\mu(T)^*\partial_\mu U_\mu(T)
+    =\int_0^T U_\mu(t)^*Q U_\mu(t)\,\dd t,\qquad 0\le M\le TI .
+\]
+The mean of $M$ on $\xi$ is $\tau_b$. Project $U_\mu(T)^*d$ along $\xi$ and its orthogonal complement. Cauchy--Schwarz and $M^2\le TM$ give
+\[
+ |c'-\ii c\,\tau_b|\le
+       \sqrt{1-|c|^2}\sqrt{\tau_b(T-\tau_b)}.
+\]
+Consequently at unit visibility the phase slope is exactly $\tau_b$. This identity measures the integral. It gives no time profile by itself.
+
+\boxx[alert]{\warn{A separate experimental knob}If the contact, supply, observation time or dark output tracks the gap, additional derivative terms appear. The tests on pp.~12--14 vary only the flag energy. They are conditional predictions for that probe.}
+\pg{12}{An imaginary gap tests the lower level}{A UNIFORM ESTIMATE FOR EVERY PREPARED VECTOR}
+Use a complex variable $z$ in place of the real gap in the propagator. This is a proof technique. All actual probes have real gaps. The interaction picture of the zero-gap propagator has bounded perturbation $zQ(t)$, so its ordered series is entire on every finite time interval. For $y=\imag z$,
+\[
+ \frac{\dd}{\dd t}\|U_z(t)\xi\|^2=-2y\|QU_z(t)\xi\|^2,
+ \qquad \|\psi(z)\|\le e^{T\max(0,-y)} .
+\]
+Assume the block diagonal generators admit unitary propagators and the off-diagonal block has norm at most $g$. This includes arbitrary bounded time-dependent contacts added to fixed free logarithms commuting with $Q$.
+
+\boxx{\tagline{Lower-level survival}For $z=\mu_0+\ii y$ and $y>2g$,
+\[
+ \|P\psi(z)\|\ge e^{-\gamma T},\qquad
+ \gamma=\frac{2g^2}{y+\sqrt{y^2-4g^2}} .
+\]
+The lower bound tends to one as $y$ grows. A trajectory spending a prescribed positive time upstairs would be strongly attenuated.}
+
+\subh{Proof}
+In the interaction picture of the real block diagonal part put $a(t)=\|P U_z(t)\xi\|$, $b(t)=\|Q U_z(t)\xi\|$. Norm differentiation, or the corresponding one-sided inequalities at zeros, gives
+\[
+ a'\ge-g b,\qquad b'\le ga-yb,\qquad a(0)=1,\quad b(0)=0 .
+\]
+For $g>0$ and before any zero of $a$, the ratio $r=b/a$ satisfies
+\[
+             r'\le g-yr+gr^2 .
+\]
+Comparison from zero bounds $r$ by the smaller positive root $(y-\sqrt{y^2-4g^2})/(2g)$. Hence $a'\ge-\gamma a$, which excludes a first zero and gives the result. For $g=0$ the lower level is invariant.
+
+The estimate depends only on $g,T,y$. The diagonal energies, number of sensors, graph and size of the auxiliary space do not enter.
+\pg{13}{A finite error floor over a gap interval}{WHEN THE WHOLE RETURN PHASE IS SPECIFIED}
+Let $I=[\mu_0-B,\mu_0+B]$, $B>0$, and let $\epsilon$ be the largest joint vector error on $I$ for the return $e^{\ii\mu T/4}d$. Use $y>2g$ and the $\gamma$ of p.~12. Then
+\[
+ \boxed{\displaystyle
+ \epsilon\ \ge\
+ 2\left(\frac{(e^{-\gamma T}-e^{-yT/4})_+}{2}\right)^{1/h_I},
+ \qquad h_I=\frac2\pi\arctan(B/y).}
+\]
+The expression is positive for sufficiently large $y$ at every finite $g$.
+
+\subh{Proof}
+If a vector function $F$ is analytic and bounded by $M$ in the upper half-plane, continuous up to the real axis and bounded by $\epsilon$ on $I$, then
+$\|F(\mu_0+\ii y)\|\le M^{1-h_I}\epsilon^{h_I}$. Apply the subharmonic maximum principle to the logarithm of each scalar projection. The Poisson integral of $\one_I$ at that point is $h_I$. Take the supremum over unit vectors.
+
+Use $F(z)=\psi(z)-e^{\ii z T/4}d$ and $M=2$. The reverse triangle inequality and p.~12 give $\|F(\mu_0+\ii y)\|\ge e^{-\gamma T}-e^{-yT/4}$. Rearranging proves the estimate. An additional constant phase costs nothing in this proof.
+
+\noindent\includegraphics[width=\linewidth]{floor.pdf}
+
+{\small\color{grey}Here $y=4g$. For $gT=3$ and $B=\Om$ the formula gives about $0.01040$. The vertical scale is logarithmic. Narrower intervals can give extremely small bounds. These are lower limits on worst vector error, without a claim of optimality.}
+\pg{14}{Even a free choice of phase has a limit}{UNIT VISIBILITY ON AN INTERVAL EXCLUDES A NONZERO DWELL TIME}
+\boxx{\tagline{Theorem}Fix $T$ and a uniform bound $g$ as on p.~12. Suppose $|c_n(\mu)|\to1$ on a nonempty open real interval. Then $\tau_{b,n}(\mu)\to0$ and $\sup_{0\le t\le T}p_{n,\mu}(t)\to0$ at every fixed real $\mu$. The contact and inputs may vary with $n$. For each $n$ they must be held fixed across the gap sweep.}
+
+\subh{1. Determine the possible limiting phases}
+By the growth estimate on p.~12, every subsequence has a further subsequence of entire scalar amplitudes converging locally uniformly to $c$. On the given interval $|c|=1$, so the identity theorem yields
+\[
+                      c(z)\overline{c(\bar z)}=1
+\]
+everywhere. Thus $c$ has no zeros. Reflection and the growth bound give $|\log|c(z)||\le T|\imag z|$. The harmonic function $\log|c|$ is affine, since second derivatives estimated on circles of radius $R$ are $O(1/R)$ at each fixed center. It vanishes on the real line and is nonpositive above it. Consequently $c(z)=e^{\ii\phi+\ii l z}$ with $0\le l\le T$.
+
+\subh{2. Exclude every positive slope}
+On a closed subinterval of positive width the norm of
+$F_n(z)=\psi_n(z)-c_n(z)d_n$ tends uniformly to zero for real $z$, since it is $\sqrt{1-|c_n|^2}$ there. Above the real axis it is at most one. The estimate on p.~13 therefore gives $\|F_n(\mu_0+\ii y)\|\to0$ at the center for every $y>0$. This works in varying Hilbert spaces. Page 12 now forces
+\[
+             e^{-ly}\ge e^{-\gamma T}\qquad(y>2g).
+\]
+Taking $y\to\infty$ shows $l=0$.
+
+\subh{3. Return to real time}
+On this subsequence $c'_n\to0$ and $|c_n|\to1$ at every real gap. Page 11 implies vanishing dwell. The uniform speed bound on p.~8 precludes a positive peak of vanishing width. Since every subsequence admits the same conclusion, it holds for the full sequence. A single tested gap does not give the analytic identity in step 1.
 \end{document}
