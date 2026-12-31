@@ -301,6 +301,58 @@ note('What has emerged',
      'This argument starts with transition amplitudes alone and ends with a measurable notion of disjointness. Its physical interpretation as log position is still a hypothesis. Neither a distance in metres nor a causal order follows from the multiplication algebra.')
 end([('Earlier overlap',mutual(7)),('Chart uniqueness',mutual(8)),('Position and current',second(11))])
 
+
+begin(10,'Before the packet limit    /    A discrete check','The original arrows still mix',
+      'On the original countable span, allow every rational label and its reverse. The weighted compressions alone generate all bounded operators there. Removing their weights gives a different spectrum.')
+heading('Separate individual labels using the measured losses')
+p('Work on the arrow span of page 2. All the polar permutations <i>S</i><sub>r</sub> belong to the von Neumann algebra of the <i>B</i><sub>r</sub>, since every weight is positive. Taking absolute values and conjugating by the permutations supplies the diagonal functions')
+equation(r'q\longmapsto b(r,sq),\qquad r>1,\ s>0,\qquad r,s\in\mathbb{Q}.',16.5)
+p('Suppose two distinct labels <i>q</i> and <i>uq</i>, with <i>u</i> &gt; 1, agree on every function. Set <i>r</i> = <i>u</i> and vary <i>s</i>. The sequence <i>b</i>(<i>u</i>,<i>u</i>ⁿ) is then constant, equal to <i>c</i> = <i>b</i>(<i>u</i>,1) &gt; 0. The common-source bound by the second mass gives')
+equation(r'\mu_{u^{n+1}}\geq c^2\mu_{u^n},\qquad \mu_{u^n}\geq c^{2n}.',16.5)
+p('But the window already forces the real variable 1/<i>x</i> to exceed or equal <i>u</i>ⁿ and the finite component to be divisible by the corresponding shell multiple. Thus')
+equation(r'Z\mu_{u^n}\leq\sum_{m\geq\lfloor u^n\rfloor}\frac{1}{m L_m}'
+         r'\leq C \exp(-c_0 u^n),\qquad c_0>0.',16.5)
+p('The second inequality follows, for example, from the prime number theorem applied to log <i>L</i><sub>m</sub>. This contradicts the geometric lower bound. The diagonal family separates labels and is countable. Intersections of its level projections give each point projection. Conjugation and multiplication by permutations now give every matrix unit.')
+note('Order of operations',
+     'The permutations alone have the regular representation of the discrete rational group. Their joint spectrum has Haar measure on the compact dual. Its characters continuous in log r form a set of measure zero. In particular the measurable real line on page 9 uses the scalar packet limit. It is not obtained by restricting these permutations to a nonzero continuous subspace.',True)
+end([('Polar permutations',mark(3)),('Haar spectrum',mark(9)),('Height obstruction',mark(10)),('Second polar part',mark(21))])
+
+
+begin(11,'A spectral construction    /    Recover the reversible part','A comparison from signed responses',
+      'The sign of the compressed exchange has the required transfer block. It can be approximated by a signed combination of measured time responses on any fixed compact input band.')
+p('Write <i>H</i> for the limiting two-port matrix of page 7. In each pair of fibers the eigenvectors are the symmetric and antisymmetric combinations. Their spectral signs differ by two regardless of the positive strength. There is no zero eigenspace. For the same ports,')
+equation(r'[\mathrm{sgn}(H)]_{21}=V_{\kappa_r},\qquad'
+         r'\mathrm{sgn}(H)=\mathrm{s}\!-\!\lim_{T\to\infty}\frac{2}{\pi}\int_0^T'
+         r'\frac{\sin(tH)}{t}\,dt.',17)
+p('The ordinary sine integral converges to π/2 at positive infinity. This follows by first inserting exp(−ε<i>t</i>), integrating to get the arctangent, then removing the damping using the uniform tail bound from integration by parts. Boundedness of the sine integrals and spectral calculus give the strong limit.')
+heading('How much time is enough on a band?')
+p('Let β<sub>*</sub> be the essential infimum of β<sub>r</sub> on the compact input band. The same integration by parts bounds the error at each positive spectral value <i>x</i>.')
+equation(r'\left|1-\frac{2}{\pi}\int_0^T\frac{\sin(tx)}{t}\,dt\right|'
+         r'\leq\frac{4}{\pi Tx}\leq\frac{4}{\pi T\gamma_r\beta_*},\qquad x\geq\gamma_r\beta_*>0.',16.2)
+p('Consequently one can estimate any normalized matrix element of the desired shift with this absolute error, before accounting for quadrature and statistical errors. The sine response is the off-diagonal block of the unitary evolution multiplied by <i>i</i>. Signed data processing alone gives no deterministic implementation of the sign as a coherent gate.')
+heading('Why a finite time cannot give uniform exactness')
+p('The gain has values arbitrarily near zero on sets of positive measure by pages 4–5. At fixed <i>T</i> the integral tends to zero there. The error from unit gain therefore has essential supremum at least one. More generally an odd continuous response vanishes at zero, ruling out a positive constant gain across this spectrum.')
+note('Two different times',
+     'Here t is duration under the compressed exchange. The delay s on page 6 moves one input by modular evolution. Neither parameter has been independently calibrated as a spatial distance.')
+end([('Compression order',mark(21)),('Measured correlations',mutual(7)),('Time and position',second(3))])
+
+
+begin(12,'Finite calculation    /    Controlled compression','A cancellation seen on finite records',
+      'Choose the ratio 2. Group height labels in dyadic intervals indexed by j and use the normalized positive packet on each interval. The outgoing tag shifts each interval up by one.')
+p('Use separate input and output lists of the same length. The matrix has one entry per matched pair because the shifted bins do not overlap. In [2<super>j</super>, 2<super>j+1</super>) normalize the coefficients proportional to the square root of max(<i>q</i>,1/<i>q</i>). The table gives the positive gains with the overall rate removed.')
+table([('Height L','j = −3','j = −2','j = −1','j = 0','j = 1')]+
+      [(a['height'],)+tuple(f'{float(x):.6f}' for x in list(a.values())[1:]) for a in read_table('bands')],
+      [78,84,84,84,84,U-414],row=21)
+p('At height 96 use the bins −2 and −3 in this order. Send their equal positive superposition, and test the equal difference in the two matched output bins. Let <i>b</i>₁ and <i>b</i>₂ denote the corresponding gains. In time <i>v</i> = γ<sub>2</sub><i>t</i>, the sine response is')
+equation(r'R(v)=\frac{\sin(vb_1)-\sin(vb_2)}{2},\qquad R^\prime(0)=0.087476636\ldots',16.4)
+p('The sign has matrix element exactly zero, since it sends both bins with unit gain. The middle two columns compare one evolution with the integral on page 11 through that time.')
+table([('Scaled time','Sine response','Signed integral','Error bound')]+
+      [(a['scaled_time'],f"{float(a['raw']): .6f}",f"{float(a['sign_approx']): .6f}",f"{float(a['bound']):.6f}") for a in read_table('response')[::2]],
+      [113,130,130,U-373],row=21)
+p('The window integrals use exact rational shell boundaries and rounded logarithms through 1/<i>x</i> = 64. The omitted unnormalized state mass is bounded by the sum of 1/(<i>m L</i><sub>m</sub>) from 64 onward. Six values were checked against independent fixed-point sums.')
+p('For any fixed finite mesh of bounded intervals with matched output intervals, eventually all gains are positive by page 3. Taking the matrix sign after binning gives the exact bin identification. Refining the mesh and expanding the band approximate the overlap by density of step functions. The numerical cancellation above tests only one label.')
+end([('Height packets',em(5)),('Original source law',front(2)),('Scalar overlap',mutual(7))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
