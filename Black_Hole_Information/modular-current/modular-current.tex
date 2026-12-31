@@ -39,47 +39,19 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 \newcommand{\bhi}[2]{\prev{Black_Hole_Information/#1/#1.pdf}{#2}}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
-\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
 \newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\one}{\mathbf 1}
-\newcommand{\gen}[1]{\bhi{generation}{clock study}, p.~#1}
 \newcommand{\ii}{\mathrm i}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Om}{\Omega}
-\newcommand{\td}{\operatorname{TD}}
 \newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
 
-\newcommand{\sg}{\mathsf s}
 \newcommand{\window}{\prev{atg/modular/atg-modular.pdf}{arithmetic window}}
-\newcommand{\diam}{\operatorname{diam}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\zh}{\widehat{\mathbb Z}}
 \newcommand{\loadref}[1]{\bhi{coherent-loading}{loading study}, p.~#1}
 \newcommand{\real}{\operatorname{Re}}
 \newcommand{\imag}{\operatorname{Im}}
-\newcommand{\localref}[1]{\bhi{local-flip}{local flip study}, p.~#1}
-\newcommand{\cycle}[1]{\bhi{autonomous-cycle}{autonomous cycle}, p.~#1}
 \newcommand{\dd}{\mathrm d}
-\newcommand{\X}{X_q}
-\newcommand{\Vi}{\mathcal V}
-\newcommand{\trigger}[1]{\bhi{resonant-trigger}{trigger study}, p.~#1}
-\newcommand{\kb}{K_{\rm c}}
-\newcommand{\upf}{P_{\rm up}}
-\newcommand{\cl}{\mathcal T}
-\newcommand{\ang}{\vartheta}
-\newcommand{\hc}{H_{\rm c}}
-\newcommand{\co}{\mathcal C}
-\newcommand{\laststudy}[1]{\bhi{phase-return}{phase study}, p.~#1}
-\newcommand{\lh}[1]{\bhi{local-history}{local history study}, p.~#1}
-\newcommand{\mv}[1]{\bhi{moving-source}{source study}, p.~#1}
-\newcommand{\HH}{\mathcal H}
-\newcommand{\mI}{\mathcal I}
-\newcommand{\tx}[1]{\textsf{\small #1}}
-\newcommand{\rs}{\rho_s}
-\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
 \newcommand{\memory}[1]{\bhi{phase-memory}{phase study}, p.~#1}
 \newcommand{\diag}{\operatorname{diag}}
-\newcommand{\ad}{\operatorname{ad}}
 \newcommand{\pair}{\mathcal B}
 \newcommand{\pinc}{\mathcal E}
 \newcommand{\E}{\mathbb E}
@@ -97,11 +69,11 @@ pdfauthor={Adelic ATG research study}]{hyperref}
 At each position the incoming and outgoing currents cancel. A binary position measurement with its outcome discarded interrupts two edges. The initial slope at one of the other positions then equals the surviving signed current, provided the prepared modular clock continues to run. Resolving all three positions would erase this slope.
 
 \subh{Three separate records give a different answer}
-The earlier phase experiment used three independent records. Here the free modular symmetry singles out a two-dimensional space of equal weight. It carries the phase. Its own equilibrium position current vanishes. The pulse on independent records supplies no joint transfer.
+The earlier phase experiment used three independent records. Here the free modular symmetry singles out a two-dimensional space of equal weight. It carries the phase. Its own equilibrium position current vanishes. A second round of local pulses reveals the sign in the parity of three position outcomes, without joint transfer.
 
 \boxx[alert]{\warn{Scope}The circulation is an equilibrium correlation of the prepared state relative to the original positions. It needs no chosen receiver. A particular experiment, an autonomous receiver and a universal direction of physical transport are three further claims.}
 
-{\small\color{grey}The proofs use the arithmetic window and pulse of the \memory{2}. Pages 3--10 treat a single record, pp.~11--15 certify calibration, pp.~16--17 give a readout and pp.~18--21 revisit independent records.}
+{\small\color{grey}The proofs use the arithmetic window and pulse of the \memory{2}. Pages 3--10 treat a single record, pp.~11--15 certify calibration, pp.~16--17 give a readout and pp.~18--21 revisit independent records. See pp.~22--25 for the parity test, minimal register and reversal cost.}
 \pg{02}{Does the theory owe us a detector?}{PREPARATION, OBSERVATION AND PHYSICAL CLAIMS}
 A phase can be present in a preparation even if nobody has decided what to do with it. A physicist can rotate an interferometer, exchange its two output ports or leave it disconnected. A theory that predicts the port probabilities for every setting can leave the setting to the experimentalist.
 
@@ -115,7 +87,7 @@ A meter can become correlated with a system. Another interaction can copy a stab
 
 \textbf{What happens in the absence of a designed test?} A claim of spontaneous transfer, or of a unique macroscopic direction established before any observer, requires a mechanism or an invariant common to all allowed mechanisms. It can also depend on the initial state.
 
-\boxx{\tagline{A narrower goal}Require a unique detector only if the physical claim depends on the theory producing that detector. For the present question ask whether the original arithmetic data distinguish the two pulse polarities locally, and which accessible correlations carry that distinction.}
+\boxx{\tagline{A narrower goal}A theory of spontaneous measurement would need to explain how a physical record forms. For the present question ask whether the original arithmetic data distinguish the two pulse polarities locally, and which accessible correlations carry that distinction.}
 \pg{03}{Keep the clock and the pulse distinct}{THE ARITHMETIC INPUT}
 On one arm of the \window{} take
 \[
@@ -169,7 +141,7 @@ $6/5$ & 42 & 5 & none & $2.37365\,10^{-7}$\\
 $7/6$ & 7 & 30 & $Y_3/49$ even & $7.83890\,10^{-8}$\\
 \bottomrule\end{tabular}
 \end{center}
-{\small\color{grey}These are rounded probabilities of the displayed subsets together with their two translates, before or after the pulse. They bound the full selected sectors from below up to rounding.}
+{\small\color{grey}These are rounded probabilities of the displayed subsets together with their two translates, before or after the pulse. Each full sector contains at least the corresponding unrounded mass.}
 
 \subh{Testing every rational move}
 For a reduced $i/j$ to act, the finite coordinates require $i\mid A$ and $j\mid B$. The real coordinates give $\sqrt{4/5}<i/j<5/3$. Enumerating these divisors leaves exactly $1,m,y$ in each case. The first two output arms stay in the first shell. At $m$ so does the third, since $(4/5)/m^2>1/2$. At $y$ it stays above $1/3$ and may require evenness. This follows from $A/y=30$ in the first row and from the extra test in the second.
@@ -331,7 +303,7 @@ Multiply the arm integrals with the forward move present. Subtract the same inte
 
 Use the depth-56 directed integrals of the \loadref{15}. Split at shell boundaries and bound the remaining arm tail by $4/(56\cdot2^{56})$ using $L_n\ge2^{n-1}$. The latter follows since $n\binom{n-1}k$ divides $L_n$ by prime valuations and their mean is $2^{n-1}$. The logarithms use 26 terms after reduction to $[1,2]$.
 
-\boxx{\tagline{Mass accounting}Keep 33 classes whose lower bounds are at least $10^{-4}$. Round each retained weight $p_j$ down to a multiple of $10^{-15}$. The unpaid mass $d_*=1-\sum_jp_j$ is below $0.0011$. It costs at most $13d_*/18$ in the retained model since $|w|\le1/2$ and $T\le4$.}
+\boxx{\tagline{Mass accounting}Keep 33 classes whose lower bounds are at least $10^{-4}$. Round each retained weight $p_j$ down to a multiple of $10^{-15}$. The remaining mass $d_*=1-\sum_jp_j$ is below $0.0011$. It costs at most $13d_*/18$ in the retained model since $|w|\le1/2$ and $T\le4$.}
 \pg{13}{Bound all the omitted levels}{TWO SIMULTANEOUS DIVISIBILITY TESTS}
 Let $M,l$ be the largest and smallest actual levels. The \loadref{21} and its height-84 census, rerun by \texttt{baseline.py}, give
 \[
@@ -422,7 +394,7 @@ As $\sum_a z_a=0$, the imaginary products for $10,21$ are equal and the one for 
 
 {\small\color{grey}Benchmark $s=140$, $k=2$, $i=1$. At $t=1/2$ the conditional probability differences are $1.39447\,10^{-7}$ and $1.40136\,10^{-7}$ for $6/5$ and $7/6$ first.}
 
-For every strength $1\le b\le y$ because $b$ is a diagonal entry of $R$. Using $|\sin u-u|\le |u|^3/6$ gives
+At every pulse strength we have $1\le b\le y$ because $b$ is a diagonal entry of $R$. Using $|\sin u-u|\le |u|^3/6$ gives
 \[
  \left|\frac{D(t)}{tD'(0)}-1\right|
  \le\frac{(y-1)[(\log m)^3+(\log(y/m))^3+(\log y)^3]}
@@ -528,4 +500,85 @@ The entropy formula follows from invariance of the eigenvalues. The signed respo
 Alternatively supply a contact $+\gamma X$ or $-\gamma X$. Both commute with the free weights and have the same support and norm. For $\sigma_+$ they give opposite initial slopes $\pm\gamma r$ at $Q$.
 
 \boxx{\tagline{Consequence}Modular degeneracy singles out the space of possible transfer. Choosing a real exchange with a particular sign is additional information. The example even allows leaving the records independent, in which case this transfer is absent.}
+\pg{22}{Read the phase with the original pulses}{A JOINT STATISTIC FROM THREE LOCAL POSITION TESTS}
+After the common free average on p.~18, apply the original pulse again at strengths $u_y,u_c,u_v$ on the three copies. Within each marked pair it acts as $e^{\ii u_z\lambda_z X}$. Read the three positions locally and compare the bits. Assign a separate failure outcome if any selected pair is absent. Use the same readout on the two preparations $\pm s$.
+
+\boxx{\tagline{Prediction}For an active word $x$ of weight $|x|$, the difference of unconditioned probabilities, positive preparation minus negative, is
+\[
+ \Delta p_x=(-1)^{|x|}\tfrac A2\,f,\qquad
+ f=\prod_{z=y,c,v}\sin(2\lambda_z u_z).
+\]
+Thus $\Delta p_{\rm even}=2Af$. All proper marginal contrasts vanish. No contact between the three records enters.}
+
+\subh{Proof}
+The averaged difference on the active product is $2AY$. Let $U$ be the product readout. A word at distance $d$ from $100$ has distance $3-d$ from $011$. Consequently
+\[
+ U_{x,100}\overline{U_{x,011}}=
+      \ii(-1)^d f/8 .
+\]
+The two cross terms give the formula since $(-1)^d=-(-1)^{|x|}$. The failure probability is unchanged. Every proper marginal sums over at least one cancelling bit.
+
+\subh{No infinite wait is needed}
+Among the eight weights of p.~18 there are nine distinct positive log gaps $\omega$. For each gap choose an independent fair delay of zero or $\pi/\omega$ and add the nine delays. Use this one time for all three records. The factor $(1+e^{\ii\pi})/2$ removes the corresponding frequency and the zero frequency survives. Averaging these 512 settings realizes the exact restriction on the active register, with largest delay below $194.41$. This is a finite measurement protocol. It uses a common timing choice and a classical comparison of the results.
+\pg{23}{The former current as a cubic response}{OPTIMAL PARITY READOUT AND ITS PRICE IN CONTRAST}
+For a common readout strength $u$, the contrast is cubic at the origin. Let $\gamma=\lambda_y\lambda_c\lambda_v$. The initial population rate for a supplied contact $\gamma X$ in the \memory{4} has the following exact counterpart,
+\[
+ \frac1{48}\left.\frac{\dd^3}{\dd u^3}\Delta p_{\rm even}(u)
+              \right|_{u=0}=2\gamma A .
+\]
+Indeed $f=8\gamma u^3+O(u^5)$. This recovers the same signed number from existing pulses. The linear transfer rate of the independent dynamics is still zero between the opposite words.
+
+\noindent\includegraphics[width=\linewidth]{parity-readout.pdf}
+
+The available trace distance on the active subnormalized inputs with a common failure flag is $\tfrac12\|2AY\|_1=2A$. Separate strengths $u_z=\pi/(4\lambda_z)$ attain it exactly. A common positive pulse before the first zero gives $0<f<1$. There $(\log f)'=\sum_z 2\lambda_z\cot(2\lambda_z u)$ decreases strictly from $+\infty$ to $-\infty$. The unique maximum is in $(2197.7391,2197.7393)$ with $0.35199422744<f<0.35199422745$.
+
+At $s=140$, repeating the same strength gives $\Delta p_{\rm even}\simeq2.71\,10^{-26}$, the best common pulse in this interval gives $2.89\,10^{-23}$ and separate strengths give $8.21\,10^{-23}$. Optimal discrimination within this experiment still gives a tiny absolute signal. Reversing the readout alone reverses the contrast.
+\pg{24}{One binary question generates the register}{THE SMALLEST MODULARLY INVARIANT ALGEBRA}
+Return to a single complete triangle. Fix one original position $P_i$ and a strength with $J_m\ne0$. The smallest von Neumann subalgebra containing $P_i$ and invariant under the prepared modular group is the whole position register $\A$.
+
+\subh{Proof from the modular frequencies}
+In the eigenbasis of $H$ the position projection has entries $\bar W_{ia}W_{ib}$. All three components of row $i$ are nonzero. To see this, suppose one were zero. There is a real affine function $L$ interpolating $\log r$ at the remaining two eigenvalues. Then row $i$ of $H$ equals row $i$ of $L(R)$, forcing every incident current to vanish by p.~7.
+
+The three positive gaps $\log m,\log(y/m),\log y$ are distinct in both orders. Averaging $\sigma_t^s(P_i)$ against $e^{-\ii t\log(r_a/r_b)}$ over longer and longer intervals therefore isolates the $a,b$ matrix unit times its nonzero coefficient for each $a\ne b$. Their products give the diagonal units. Conversely $\A$ is already invariant by p.~6.
+
+\boxx{\tagline{An intrinsic minimality statement}On either identified sector even one position, together with the prepared modular group, forces the full three-position algebra under modular closure. No choice of which vertex to inspect changes this algebra. The result uses the original position embedding. An abstract copy of $M_3$ with its eigenvalues alone would forget it.}
+
+\subh{Why the pair inclusions cannot all preserve the state}
+Any expectation onto $\pair_{ij}$ fixes its two blocks and kills cross terms by bimodularity, so it is $\pinc_k$. Preserving $\rho$ would require $\pinc_k(\rho)=\rho$, which makes both currents at $k$ zero. Equivalently $\pair_{ij}$ contains $P_k$ but cannot be invariant by the theorem. Requiring each pair expectation to preserve the prepared state would exclude the phenomenon. Inclusions here mean invariant finite register algebras. No half-sided inclusion is inferred.
+\pg{25}{Can the cost choose a sign?}{REVERSAL, THE RELATIVE CLOCK AND TIME ORIENTATION}
+\subh{Equal preparation cost}
+The full pulse debit is $W(s)=D(h_s\Vert h)$ in nats, using densities relative to the triple trace. Its finiteness and energy interpretation are established in the \memory{16}. On the original position representation let
+\[
+             B=\exp(\ii\eps\ell\log x_1).
+\]
+Then $B J_z B^*=V_z$ and $B$ commutes with the reference density. Removing $B$ makes the generator real symmetric in the orbit basis. Replacing $s$ by $-s$ now conjugates its exponential. The transition probabilities are identical, so the diagonal of the pulsed density and the expectation of $-\log h$ are unchanged. Entropy is invariant under both pulses. Thus
+\[
+                          W(-s)=W(s).
+\]
+The argument applies to the entire window. It also works for each complete triangle and adds over independent records. It compares preparations at equal magnitude, without assuming equal magnitudes for separately calibrated opposite solutions. Costs of setting up a meter are outside this identity.
+
+\subh{A relative modular formulation}
+On the register the relative cocycle between the two states is
+\[
+ C(t)=\rho^{\ii t}(D_m/S_m)^{-\ii t}
+       =e^{\ii tH}e^{-\ii t\log D_m}.
+\]
+Its initial generator is $H-\log D_m$. The subtracted term is diagonal in the original positions, so the edge observable on p.~7 is unchanged. The cocycle need not be a one-parameter group. This argument concerns the derivative at zero.
+
+\boxx[alert]{\warn{The direction has a reference}Changing $\eps$ changes the address gauge. Reversing the positive preparation conjugates the register and negates $J_m$. Reversing the vector convention or interchanging the two labels also negates the signed rate. With the original labels and pulse fixed, a change of basis cannot do so. The energy debit alone cannot choose the polarity.}
+\pg{26}{What can be left to the observer?}{CONCLUSIONS AND A NEXT TEST}
+\subh{A current without an apparatus}
+On either complete three-position sector, the arithmetic arrows identify the common register. The prepared modular group and any one position generate it. The original state ordering orients the edges. The calibrated positive preparation gives a strictly signed equilibrium correlation. Any nonnegative sum of the two sectors with nonzero weight preserves this sign. The probabilities at every vertex stay constant.
+
+\subh{A measurement without a joint quantum receiver}
+The separate-record experiment has a unique neutral qubit in the marked product. The signed correlation can be read with local pulses followed by comparison of classical outcomes. This uses a second pulse and an observation protocol. Even the best settings do not generate a linear population current between the independent records.
+
+\subh{The remaining physical question}
+An experimentalist can decide what to compare. The earlier requirement of a unique receiver is relevant to a stronger claim that matter autonomously collects, amplifies and exports the phase. The present results require no consciousness postulate. They also do not establish a physical time orientation, a causal spacetime net or a persistent energy flux.
+
+\boxx{\tagline{Next test}Does the sign survive a coarser arithmetic position measurement that does not test for the absence of other arrows? Sum the contributions of the marked edges over larger orbits using the original state weights. Bound the tail and check whether overlapping cycles cancel the two isolated contributions.}
+
+Exact orbit lists use countably many arithmetic tests. Positive probability and modular closure do not by themselves give a finite ATG implementation price. Any extrapolation to a macroscopic signal must account for both that price and the small weights.
+
+{\small\color{grey}Baseline \texttt{508e713}. The accompanying guide lists the interval calculations, simulation checks and scripts. The results are research claims for this preparation and these inclusions.}
 \end{document}

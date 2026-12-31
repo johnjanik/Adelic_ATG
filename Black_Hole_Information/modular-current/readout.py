@@ -68,10 +68,19 @@ def test():
             J=flux(rho,H,1,0)
             assert norm(H@rho-rho@H)<1e-14
             assert abs(J+flux(rev,K,1,0))<1e-14
+            # Simple nonzero modular gaps plus cyclicity of each position.
+            levels=[F(1),m,y]
+            assert len({a/b for a,b in permutations(levels,2)})==6
+            assert np.min(np.abs(W))>0
+            H0=np.diag(np.log(list(map(float,levels))))
+            # Energy debit relative to the original state, in nats.
+            cost=np.trace(rho@(H-H0)).real
+            assert cost>0 and abs(cost-np.trace(rev@(K-H0)).real)<1e-14
             for i,j,k in permutations(range(3)):
                 cur=flux(rho,H,i,j)
                 assert abs(cur-(J if (i,j,k) in cycle else -J))<1e-14
                 assert abs(cur-flux(gauge,L,i,j))<1e-14
+                assert abs(cur-flux(rho,H-H0,i,j))<1e-14
                 R=pinch(rho,k)
                 assert abs((1j*(H@R-R@H))[i,i]-cur)<1e-14
                 # An intrinsic expression using only the modular derivation.

@@ -5,7 +5,7 @@ from itertools import product
 import numpy as np
 from scipy.linalg import norm, expm
 from separate import X, marks, words, weights, seed, triple
-from circulation import coupling, PI, lower, upper, write
+from circulation import coupling, PI, lower, upper, write, ln
 from energy import mass
 
 
@@ -73,6 +73,7 @@ def certificate():
 def average():
     ratios=sorted({a/b for a,b in product(weights,repeat=2) if a>b})
     assert len(ratios)==9
+    assert sum(PI[1]/ln(r,0) for r in ratios)<F('194.41')
     delays=[pi/log(r) for r in ratios]
     t=np.array([sum(d*i for i,d in zip(u,delays)) for u in product([0,1],repeat=len(delays))])
     W=np.exp(1j*np.outer(t,np.log(list(map(float,weights)))))
@@ -85,6 +86,7 @@ def average():
 def check():
     mask=average()
     f=[float(sum(g)/2) for g in freq]
+    H=sum(.5*f[j]*triple([X if k==j else np.eye(2) for k in range(3)]) for j in range(3))
     count=0
     for s in [6,140,1000,2197.7392,2960]:
         rho=triple([seed(z,s) for z in marks])
@@ -92,6 +94,13 @@ def check():
         assert A>0
         diff=(rho-rho.conj())*mask
         assert abs(norm(diff,ord='nuc')/2-2*A)<1e-14*A
+        # Direct derivatives of the even probability under the sum generator.
+        d=diff
+        target=2*A*prod(x/2 for x in f)
+        for n in range(1,4):
+            d=1j*(H@d-d@H)
+            p=sum(np.diag(d)[parity==1])
+            assert abs(p-(48*target if n==3 else 0))<1e-12*target
         for times in [[u]*3 for u in [0,6,-140,s,2197.7392,2960]]+[[pi/(2*x) for x in f]]:
             U=triple([expm(.5j*x*t*X) for x,t in zip(f,times)])
             diag=np.diag(U@diff@U.conj().T).real

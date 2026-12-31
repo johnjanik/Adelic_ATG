@@ -159,9 +159,35 @@ def delay():
          [(k/5,"%g"%(k/10)) for k in range(6)],[(i/5,"%.2f"%(1+i/50)) for i in range(6)])
 
 
+def efficiency():
+    from parity import freq
+    rate=[float(sum(pair)/2) for pair in freq]
+    def contrast(u):
+        return math.prod(math.sin(u*r) for r in rate)
+    end=math.pi/max(rate)
+    peak=2197.7392
+    g=Chart("parity-readout.pdf","Fraction of the available parity contrast",198)
+    x=lambda u:49+409*u/end
+    y=lambda f:43+304*f
+    g.text(5,179,"Fraction of the available contrast with one common pulse",navy,12.6,True)
+    for step in range(5):
+        g.segment(x(0),y(step/10),x(end),y(step/10))
+        g.text(39,y(step/10)-3,str(10*step)+"%",grey,9.6,False,"right")
+    for u in [0,750,1500,2250,3000,end]:
+        g.text(x(u),27,str(round(u)),grey,9.7,False,"center")
+    g.text(250,6,"Readout strength u",navy,10,True,"center")
+    g.segment(x(peak),y(0),x(peak),y(contrast(peak)),rust,1)
+    g.curve([(x(u),y(contrast(u))) for u in [j*end/500 for j in range(501)]],teal)
+    g.dot(x(peak),y(contrast(peak)),rust)
+    g.text(x(peak)-10,109,"35.20%",rust,11,True,"right")
+    g.text(x(peak)-10,92,"at u = 2197.74",rust,10,False,"right")
+    g.finish()
+
+
 if __name__=='__main__':
     install()
     orbit()
     current()
     margins()
     delay()
+    efficiency()
