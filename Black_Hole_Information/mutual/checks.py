@@ -330,6 +330,70 @@ def sparse_test():
     print('Height 1024: '+str(rows[-1][2])+' untouched labels among '+str(rows[-1][1])+
           ', RMS phase change '+rows[-1][-1]+'.')
 
+
+def contact_kernel():
+    # Two physically separated smooth-in-the-interior probes.
+    from scipy.integrate import quad
+    def integral(fun,a,b):
+        return sum(v*quad(lambda u:part(fun(u)),a,b,epsabs=2.e-13)[0]
+                   for v,part in [(1,np.real),(1j,np.imag)])
+    def f(u,a):
+        return 30*(u-a)**2*(a+1-u)**2
+    def moment(z,a):
+        return integral(lambda u:f(u,a)*u**(z-1),a,a+1)
+    rows=[]
+    for lam in [.51,1.,2.,4.]:
+        A=2*lam*moment(-lam,1.)
+        B=2*lam*moment(-lam,3.)
+        def transformed(u):
+            return 2*lam*u**lam*integral(
+                lambda z:f(z,1.)*z**(-lam-1),u,2.)-f(u,1.)
+        for d in [1,2,3,5,17]:
+            k=kappa(d)
+            pred=B*1j*k/(2*lam-1j*k)*moment(lam-1j*k,1.)
+            value=A*B/(2*lam-1j*k)+B*integral(lambda u:
+                transformed(u)*u**(lam-1j*k-1),1.,2.)
+            require(abs(value-pred)<1.e-12,'filtered contact')
+            if d==2:
+                require(abs(pred)>0,'nonvanishing')
+            rows.append([lam,d,shape(abs(pred)),shape(abs(value)),shape(abs(pred-value))])
+    save('support','lambda shift formula direct error',rows)
+    print('Twenty tests with disjoint initial smears. Shift 2 at lambda=1: '+rows[6][2])
+
+
+def shift_quadrature():
+    # Unitary Fourier sign + for log position. The chosen spectral profiles are triangular.
+    # The cross integral is a real cubic spline, evaluable on the full frequency line.
+    from scipy.integrate import quad
+    s=kappa(2)
+    w=.18
+    def g(k):
+        return max(0,1-abs(k)/w)
+    exact=quad(lambda x:g(x)*g(x+s),-w,w,
+               points=[-s,0,w-s])[0]
+    require(abs(exact-(2*w/3-s*s/w+s**3/(2*w*w)))<2.e-15,'triangle integral')
+    rows=[]
+    for L in (12,24,48,96,192,384,768):
+        M=0
+        vals=[]
+        for a in range(2,L+1):
+            b=np.arange(1,a,dtype=float)
+            b=b[np.gcd(a,b.astype(int))==1]
+            M+=len(b)
+            q=a/b
+            k=np.log(q)/(2*math.pi)
+            for sign in (1,-1):
+                test=np.maximum(0,1-k/w)*np.maximum(0,1-np.abs(sign*k+s)/w)
+                # Total 1 has no off-diagonal signal. Its single point can be dropped.
+                if sign==-1:
+                    test[q==2]=0
+                vals.append(float(np.sum(q*test)))
+        z=math.fsum(vals)/(2*math.pi*M)
+        rows.append([L,2*M,shape(z),shape(exact),shape(abs(z-exact))])
+    require(abs(z-exact)<.0001,'quadrature')
+    save('shift','height labels sum limit abs_error',rows)
+    print('Rational-shift sum at height 768: '+rows[-1][2]+', continuum '+shape(exact)+'.')
+
 if __name__=='__main__':
     window_test()
     norm_bound()
@@ -339,3 +403,5 @@ if __name__=='__main__':
     direct_pair()
     var_defect()
     sparse_test()
+    contact_kernel()
+    shift_quadrature()
