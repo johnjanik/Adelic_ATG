@@ -187,6 +187,66 @@ note('Relation to the earlier overlap',
      'We apply this matrix to the spectral profiles used in the overlap test. If starting from a current wave, the earlier conversion to a smear profile must still be made. Existence of a scalar packet limit does not establish that every physical preparation occupies that sector.')
 end([('Height law',em(5)),('Heat law',mark(12)),('Real transport',mark(13)),('Positive compression',mark(21)),('Overlap',mutual(7))])
 
+
+begin(4,'Arithmetic estimate    /    Step 1 of 2','Why large frequencies are suppressed',
+      'The loss of amplitude in the original step has more structure than positivity. For every fixed r > 1 its limiting density has exponential moments of all orders in modular frequency.')
+equation(r'\int_{\mathbb{R}} e^{t|k|}\beta_r(k)\,dk<\infty\qquad (0\leq t<\infty).',17.5)
+p('Fix a reduced rational <i>r</i> = <i>A/B</i> &gt; 1. Write the input <i>q</i> = <i>a/d</i> in lowest terms. For large <i>q</i>, use <i>u</i> = 1/<i>x</i> and <i>n</i> = ceil(<i>q</i>). The part of the window with <i>q</i> ≤ <i>u</i> &lt; <i>q</i> + 1 has target depth one. At the source, divisibility by both <i>d</i> and <i>L</i><sub>n</sub> suffices. Consequently')
+equation(r'D_j(d)=\frac{L_j}{\gcd(d,L_j)},\qquad'
+         r' Z\mu_q\geq\frac{\log(1+1/q)}{d D_n(d)}\geq\frac{1}{2qdD_n(d)}.',16)
+p('The denominator <i>d</i>′ of <i>rq</i> divides <i>Bd</i> and is at least <i>d/A</i>. For this mark we must have <i>u</i> ≥ <i>rq</i>. Retain only integrality at the target and the full source condition. On shell <i>m</i> ≤ <i>u</i> &lt; <i>m</i> + 1 we need divisibility by lcm(<i>d</i>′,<i>L</i><sub>m</sub>). Since <i>D</i><sub>m</sub>(<i>d</i>′) ≥ <i>D</i><sub>m</sub>(<i>d</i>)/<i>B</i>,')
+equation(r'Z\mu_{rq}\leq \sum_{m\geq\lfloor rq\rfloor}\frac{1}{m d^\prime D_m(d^\prime)},\qquad'
+         r' b(r,q)^2\leq\frac{\mu_{rq}}{\mu_q}\leq 2ABq\sum_{m\geq\lfloor rq\rfloor}\frac{D_n(d)}{m D_m(d)}.',15.5)
+heading('Count primes newly required by the deeper shell')
+p('Fix 1/<i>r</i> &lt; θ &lt; 1. For sufficiently large <i>q</i>, each such <i>m</i> has <i>n</i> ≤ θ<i>m</i>. Every prime between θ<i>m</i> and <i>m</i> absent from the denominator adds an independent divisibility requirement, giving')
+equation(r'\frac{D_n(d)}{D_m(d)}\leq W_m(d)=\prod_{\theta m<p\leq m}'
+         r'\left(\frac{1}{p}+(1-\frac{1}{p})\,\mathbf{1}_{p\mid d}\right).',16)
+p('The denominator can absorb every new prime. Page 5 controls that event by averaging over the preparation. For the other tail let <i>v</i> = 1/(<i>rq</i>) be large. The change of variables by a dilation gives μ<sub>1/<i>v</i></sub> = μ<sub><i>v</i></sub>/<i>v</i>. Switching the smaller source in the bound yields')
+equation(r'b(r,q)^2\leq\mu_q/\mu_{rq}=\mu_{rv}/(r\mu_v).',16)
+heading('Example for r = 2 and θ = 3/4')
+table([('Shell m','New primes','Height bound factor','Heat bound factor')]+
+      [(a['shell'],a['primes'],a['height_factor'],a['heat_factor']) for a in read_table('primes')[::2]],
+      [88,103,159,U-350],row=20)
+p('The factors are the products of 2/p and 2/3 over the new primes, before the constants in the bounds on page 5. They illustrate the averaging step.',size=11.6,lead=14.2)
+end([('Source law',front(2)),('Common-source estimate',mark(5)),('Reflected products',mark(6))])
+
+
+begin(5,'Arithmetic estimate    /    Step 2 of 2','Average the divisibility requirements',
+      'The two preparations use quite different arithmetic weights. Both give the decay needed for an analytic response to a relative modular delay.')
+p('Use a band <i>X</i> ≤ <i>q</i> ≤ <i>eX</i> for large <i>X</i>. Let <i>N</i><sub>m</sub> be the number of primes in the product on page 4. For either packet, uniformly in its cutoff and large <i>m</i>,')
+equation(r'\sum_{X\leq q\leq eX} a_n(q)^2 W_m(d_q)\leq C(2/3)^{N_m}.',16.6)
+p('<b>Height.</b> Each weight squared is at most <i>CX/L</i>². Drop coprimality and allow <i>L</i> numerators for each denominator through <i>L/X</i>. Expand the positive product. Requiring any subset of the primes to divide the denominator reduces the count bound <i>L/X</i> by their product. This gives a bound by <i>C</i> times the product of 2/<i>p</i> − 1/<i>p</i>², sufficient for the displayed inequality.')
+p('<b>Heat.</b> Condition on all exponents except the one at 2. A unit interval of log labels admits at most two values there. Each has probability at most <i>C</i>/√<i>s</i>, by the largest Poisson atom and convolution. This cancels the packet normalization. For large <i>m</i> the remaining primes in the product are odd. Their exponents are independent, each negative with probability at most 1/2. The mean per factor is at most (1 + 1/<i>p</i>)/2 ≤ 2/3.')
+heading('Sum over the shells and pass to the limit')
+p('Use Cauchy–Schwarz in the measure on page 3. Put the squared loss on the input weight. The sum of the output weights squared is bounded on any unit log band by the same counting arguments with the product removed. For the band <i>I</i><sub>X</sub> in frequency this gives')
+equation(r'\nu_{r,n}(I_X)^2\leq C_r X\sum_{m\geq\lfloor rX\rfloor}'
+         r'\frac{(2/3)^{N_m}}{m}\leq C_r^\prime e^{-c_r\sqrt{X}}.',16.4)
+p('Indeed the prime number theorem gives <i>N</i><sub>m</sub> asymptotic to (1 − θ)<i>m</i>/log <i>m</i>, eventually larger than √<i>m</i>. Summation and any polynomial factors cost only a decrease in the positive exponent constant. Invert the labels and put the loss on the output weight for the negative tail.')
+note('Consequence',
+     'The limit has no atoms at band endpoints. Sum the resulting bounds with X = exp(j). An exponential in |k| is only a power of X on each band, proving page 4. The constants need not be uniform as r approaches one.')
+end([('Height distribution',em(5)),('Heat packets',mark(11)),('Packet normalization',mark(12))])
+
+
+begin(6,'Time dependence    /    Test the original pulse','Silence throughout a delay interval',
+      'Vary the modular delay of one preparation and take the first-order amplitude to the other one with the selected tag. Exact cancellation throughout any interval has a strong consequence.')
+p('Write <i>f</i> and <i>l</i> for the two scalar frequency profiles. Assume both are bounded and square integrable. With <i>s</i> the signed modular delay in units such that the input phase is exp(<i>isk</i>), divide the amplitude by its nonzero tag rate. The result is')
+equation(r'A_r(s)=\langle l,T_r M_{e^{isk}}f\rangle='
+         r'\int_{\mathbb{R}} e^{isk}\beta_r(k)\overline{l(k+\kappa_r)}f(k)\,dk.',16.6)
+p('By the exponential moments this extends to an entire function of complex <i>s</i>. For fixed <i>r</i> the identity theorem and uniqueness of the Fourier transform of an integrable function give')
+equation(r'A_r=0\ \mathrm{on\ an\ open\ interval}\quad\Longleftrightarrow\quad'
+         r'\overline{l(k+\kappa_r)}f(k)=0\quad\mathrm{a.e.}',15.8)
+p('Strict positivity of the source density is essential here. The reverse tag gives the negative shift with a translated positive density and has the same conclusion.')
+heading('If every tag is silent')
+p('The integral below depends continuously on the real shift <i>a</i> by continuity of translations on square-integrable functions. Vanishing for the dense set of signed shifts makes it zero everywhere. Integration over all shifts then gives, by Tonelli’s theorem,')
+equation(r'0=\int_{\mathbb{R}}da\int_{\mathbb{R}}|l(k+a) f(k)|\,dk'
+         r'=\left(\int |l|\right)\left(\int |f|\right).',16)
+p('Two nonzero inputs would give a strictly positive or infinite integral. In particular no pair of nonzero bounded profiles passes the full interval test. The delay intervals may depend on the tag.')
+heading('For compact smears even one tag suffices')
+p('Fourier transforms of nonzero, compactly supported log smears are bounded on the real line and entire, hence nonzero almost everywhere. Unimodular changes of their phases retain this property on the real line. Each fixed tag has a response with at most isolated real zeros.')
+note('Physical limit of this argument',
+     'The delay is a modular displacement of the input. A transition amplitude with a selected record is not a spacelike signalling test. This result rules out using that particular silence criterion to identify separated compact smears.',True)
+end([('First-order contact',mutual(3)),('Spatial contrast',mutual(11)),('Current and smear',mutual(7))])
+
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
