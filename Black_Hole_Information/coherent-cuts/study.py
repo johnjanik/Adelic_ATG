@@ -395,6 +395,64 @@ equation(r'p_j(a)\ \geq\ \frac{AB}{8(A+B)}\,D_j(B_i,a),\qquad j=u,v.',20)
 p('All omitted terms are nonnegative after grouping by degrees. The proof works for any rational cutoff containing 2 and passes to the infinite norm-convergent series. No additive error competes with a weak directional signal.')
 note('Identifying the contributing label','The bound guarantees a contribution from doubling. Observing success alone does not attribute the entire signal to doubling. For a separate measurement of that label one needs frequency selection or the limiting filter, as on pages 12 and 19.',True)
 end([('Degree orthogonality',response(9)),('Replica observations',repl(9)),('Signal in each direction',response(6))])
+
+
+begin(17,'Arithmetic constants   /   What the original state pays','The retained fraction on every arm','Write μ and h for the arithmetic and tracial source masses. The untouched ordinary arm has to double from the strip (1/4,1/2]. The third arm has to divide by four.')
+equation(r'\Delta h=h_2-h_4,\qquad \Delta\mu=\mu_2-\mu_4,\qquad \lambda_2=h_2^2h_4=0.00024882239\ldots',16.3)
+p('On the square arm the source has probability μ<sub>4</sub>/4 and the range has probability μ<sub>4</sub>. On the ordinary arm the trace is unchanged while the weighted range is half the weighted source. This gives the two partner masses.')
+table([('Target','Source m+','Range m−','Source value','Range value'),
+       ('1 or 3','Δh μ₄ / 4','Δh μ₄','0.00103090','0.00412359'),
+       ('2','Δμ μ₄ / 4','Δμ μ₄ / 2','0.00165321','0.00330641')],[78,107,100,107,U-392],right=[3,4],row=23)
+heading('With at least 64 matched cells')
+p('These are conservative lower bounds on the coefficient of the directional mismatch D<sub>j</sub>(B<sub>i</sub>,a). The averaged column uses s = 1/2 and the crossed column s = 1. Both use the norm cap on page 14. The partner probabilities are included.')
+table([('Target','Crossed','Averaged','Averaged, ready partners'),
+       ('1 or 3','4.21 × 10⁻⁷','2.64 × 10⁻⁸','0.00508'),
+       ('2','5.42 × 10⁻⁷','3.40 × 10⁻⁸','0.00508')],[85,106,113,U-304],row=23)
+p('One can instead condition B on the source of V<sub>2,m</sub> and C on its range. These are diagonal events on untouched arms. This preserves degree orthogonality, leaves the target in its original law and replaces both masses by one. It gives the last column per prepared pair.')
+equation(r'\mathbb{E}\,[\mathrm{inputs\ per\ ready\ pair}]=1/m_++1/m_-<1214.',17.5)
+p('The last count assumes independent retries and storage of each successful partner. The original-state guarantee needs neither conditioning nor storage across retries.')
+note('Meaning of the small constants','These are existence bounds. They do not forecast the actual count rate. Other labels can contribute and false attribution would matter if success were used to certify which label moved.',True)
+end([('Crossing masses',response(10)),('Arithmetic calibration',front(7)),('State preparation',prep(3))])
+
+
+begin(18,'Implementation   /   The role of the controls','How much depends on normalization?','A positive fraction already survives at one matched pair of input and output cells without dividing by the small label coefficient. Its size is very different from the normalized result.')
+p('Use a scale N with norm of the filtered interaction at most N. Replace η everywhere by λ<sub>2</sub>/N. For one cell, sandwich G between the upper-half output and the strip input. The whole pulse has norm below 0.027 by the earlier sum bound. Either of the first two scale choices below is therefore valid.')
+table([('Scale N','Cells','Lower factor for s = 1/2'),
+       ('1, unscaled operator','1','1.27 × 10⁻²²'),
+       ('0.027, full pulse cap','1','2.39 × 10⁻¹⁶'),
+       ('λ₂ + ε₆₄, filtered cap','64','2.50 × 10⁻⁸')],[218,67,U-285],row=23)
+heading('From histories to a derivative')
+p('Take p to be the single projection of the whole input strip. F<sub>m</sub>([G,p]) = F<sub>m</sub>(G). Put M = 0.027. The free clock K<sub>0</sub> = R<sub>1</sub> + R<sub>3</sub> acts on J<sub>q</sub> with frequency log q. Page 14 gives absolute convergence also with this logarithmic weight.')
+equation(r'L_1=2\sum_{q>1}\lambda_q\log q,\qquad \Vert[K_0,G]\Vert\leq L_1<\infty.',16.8)
+p('The first derivative is i[G,p]. The second derivative has norm at most 2L<sub>1</sub>+4M² by the two commutators, since p commutes with the free clock. This gives a norm estimate for any nonzero internal duration t.')
+equation(r'\left\Vert\frac{F_m(\alpha_t(p)-p)}{itN}-\frac{F_m(G)}{N}\right\Vert\leq\frac{|t|}{N}(L_1+2M^2).',17)
+note('Where extra operational input enters','The bound controls absolute error. A fixed time resolution need not retain a fixed fraction of an arbitrarily weak signal. Coherent subtraction of histories, implementation of a normalized contraction and access to the full matched comparison all require justification. No uniform ATG price or autonomous switching protocol follows here.',True)
+end([('Full pulse cap',response(10)),('Summability',front(9)),('Internal time',write(2)),('Orders of measurement',rec(3))])
+
+
+begin(19,'Interpretation   /   Which position information?','A lower bound along each line','The denominator in the result is the mismatch of the same bit on the same axis. This makes the conditional lower bound stable even when the weaker axis carries very little variance.')
+p('With the averaged 64-cell construction in the original product preparation, for each i and j we have')
+equation(r'p_{i,j}(a)\geq 2.5\times10^{-8} D_j(B_i,a).',20)
+equation(r'\liminf_{L\to\infty}\frac{1}{L}\int_0^L p_{i,j}(a)\,da\ \geq\ 5\times10^{-8} d_j(B_i).',18)
+p('Both inequalities hold for any fixed probability mixture over i if the same weights are used on the two sides. The second follows by averaging the first. Refining the rational cutoff or the matched bins preserves these estimates once doubling and the indicated controls are retained.')
+heading('What can be learned about an individual arrow?')
+p('As m increases, the filtered exchange differs in norm from its restricted doubling term by at most ε<sub>m</sub>. That term is independent of the subdivision. Even a single partner thus gives the ordered correlation on page 12 in the limit, with the restricted mass m<sub>+</sub> in place of its full counterpart. With an average, first reconstruct the crossed operator by the linear identity on page 11.')
+p('If a finer source event E lies inside P<sub>2</sub>, then W<sub>2</sub>E has source E. The same two-test argument applies if one can attach the target selector to the crossed transition and translate them together. This is a further specification of the available controlled operations.')
+note('Two distinct limits','A fixed share of d<sub>j</sub> can tend to zero in absolute terms when a second cut is generated by an increasingly rare cell. Nothing here requires a positive share of the full variance on both axes. A uniform estimate for every real position threshold would also need a new argument.',True)
+p('The two cuts are named and act on the same inputs throughout. The result does not calibrate a physical spatial radius, a common length scale or the energy in a Bekenstein bound.')
+end([('Rare cell',response(16)),('Fixed observations',response(18)),('Physical radius',bound(3)),('Independent calibration',cut(3))])
+
+
+begin(20,'Interpretation   /   A different real threshold','A limit on the unscaled exchange','For the bit x ≤ 3/4 there are placements in which every bounded-height pulse step misses the moving part. The infinite tail is too weak to give a uniform fraction by a direct comparison of the raw pulse.')
+p('On the tracial second arm, take an integer H ≥ 2. Exclude finite divisibility by all primes at most H on the open upper half. Since the top shell imposes no finite restriction,')
+equation(r'D_H=\{x>1/2,\ v_p(y)=0\ (p\leq H)\},\qquad \tau(D_H)=\frac{1}{2V}\prod_{p\leq H}(1-1/p)\geq\frac{1}{2VH}.',15.5)
+p('The last inequality follows by including all integers 2 through H in the product. A rational multiplier with numerator and denominator at most H needs a forbidden divisor unless integral. Any integer above one overshoots the window. This excludes inverse moves as well, including the corresponding squares.')
+p('Split D<sub>H</sub> at 3/4 into two equal-trace pieces and use matrix units in the finite factor. As on page 6, transfer that index to an independent v qubit, now tracial. Keep the other arms on u. For B = 1{x ≤ 3/4}, one obtains d<sub>v</sub>(B) = τ(D<sub>H</sub>)/4. The entire truncated pulse and free clock stay on u.')
+equation(r'\Lambda_H=2\sum_{a>H}\ \sum_{d<a,\ (a,d)=1}\lambda_{a/d}\ \leq\ \frac{1}{V^3H^2}.',17)
+p('For a v displacement the norm of the difference of G and its translate is at most 2Λ<sub>H</sub>. The analogous bound for the pulse unitary at fixed internal time t is 2|t|Λ<sub>H</sub> by bounded perturbation. In particular,')
+equation(r'\frac{\Vert(G^\prime-G)\Omega\Vert^2}{d_v(B)}\leq\frac{4\Lambda_H^2}{d_v(B)}\leq\frac{32}{V^5H^3}\ \longrightarrow\ 0.',17.5)
+note('Scope','The placements vary with H. This excludes a universal raw-pulse estimate for this event. It leaves open a detector using a different transition for each cell, or a protocol that rescales or repeats the weak tail at a price.',True)
+end([('Upper shell',response(16)),('Tail estimates',front(9)),('Alternative measurements',response(19))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
