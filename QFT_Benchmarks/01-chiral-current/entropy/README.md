@@ -44,6 +44,10 @@ The [two-bump example](shear_check.py) has a slope of 0.07369021919 nats per uni
 
 The [cycle test](replica.csv) estimates entropy from moments of a finite doubling block using up to 13 copies per cyclic observable. The [truncation proof](entropy.pdf#page=11) needs a density bound for uniform accuracy. An explicit diffuse-shell example gives order-one entropy loss invisible in the limit to any fixed number of copies. This obstruction allows arbitrary preparation complexity.
 
+## From one cut to two
+
+The [next study](../second-law/README.md) derives a nonnegative balance for nested observations from the entropies of replica mixtures. The signed states here leave the entire intervening matter algebra unchanged while changing the exterior entropy.
+
 ## Reproduce
 
 In a copy of this directory, with its parent study available, use Python 3.12, NumPy, SciPy and ReportLab. The TeX build uses pdfLaTeX with the usual mathematics, fonts, graphics and recommended packages. Run from this directory.

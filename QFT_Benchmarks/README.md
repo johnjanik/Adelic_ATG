@@ -24,4 +24,6 @@ The roadmap orders eleven tests by the amount of new theory and computation they
 
 The [chiral entropy study](01-chiral-current/entropy/README.md) treats mixed sources and pure perturbations with signed stress. It gives a conditional prediction for the change of geometric entropy between two cuts.
 
+The [nested entropy study](01-chiral-current/second-law/README.md) recovers the modular correction by forgetting where a signal was placed among reference copies. The resulting entropy gain is nonnegative. An independent physical area response remains open.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

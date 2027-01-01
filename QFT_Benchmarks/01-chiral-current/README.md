@@ -29,6 +29,10 @@ For the sign mixture the one-mode density matrices are mixed before taking the l
 
 The [entropy study](entropy/README.md) identifies the missing term in the fair-sign control as a limit of von Neumann entropy differences. In a centered Gaussian mixture at variance 0.0001, the weighted profile error was 90.75% using relative entropy alone and 0.383% after restoring the entropy change. The [signed perturbation](entropy/entropy.pdf#page=7) tests a proposed geometric entropy response without assuming an area coefficient.
 
+## Does restriction give a second law?
+
+The [nested entropy study](second-law/README.md) places one signal among reference copies. The loss of information about its position increases to the relative entropy drop, including the change in matter entropy. A [pair of obstructions](second-law/second-law.pdf#page=10) limits proposed geometric explanations.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.
