@@ -28,4 +28,6 @@ The [nested entropy study](01-chiral-current/second-law/README.md) recovers the 
 
 The [boundary study](01-chiral-current/boundary/README.md) tests what relativistic field axioms fix, constructs a shared entropy readout and recovers the arithmetic transverse fractions with signed uniform probes.
 
+The [overlapping cuts study](01-chiral-current/overlaps/README.md) proves a three-cut factorization and separates modular consistency from entropy calibration. It also tests a continuous binary record in the original arithmetic corner.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

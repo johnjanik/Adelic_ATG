@@ -33,6 +33,10 @@ This is a signed quantity. Adding the matter entropy increment gives the nonnega
 
 The finite Gaussian test uses full retained covariances across the cells. Its absolute compensation values refer to those oscillator algebras. The continuum response calculation uses the stress formula in the [earlier entropy study](../entropy/entropy.pdf#page=7). These are synthetic calculations with no statistical sampling.
 
+## Consistency across multiple cuts
+
+The [next study](../overlaps/README.md) makes the same intermediate state available to every comparison. It tests three noncommuting matter clocks, constructs a continuous record inside the original arithmetic factor and derives a necessary input-copy bound.
+
 ## Reproduction
 
 Use Python with NumPy, SciPy and ReportLab. Versions in this run were 2.3.5, 1.17.0 and 4.4.9 respectively. Keep the sibling [Gaussian calculation](../second-law/current.py) in place. From this directory run

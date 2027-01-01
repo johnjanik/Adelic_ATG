@@ -37,6 +37,10 @@ The [nested entropy study](second-law/README.md) places one signal among referen
 
 The [boundary study](boundary/README.md) gives a shared arithmetic register that reproduces the compensation. A pulse beyond both cuts rules out an explanation confined to the intervening matter. A collective signed perturbation recovers transverse fractions for a uniform probe, with a nonuniform control through 96 residue cells.
 
+## Does a third cut select the record?
+
+The [overlap study](overlaps/README.md) compares the same intermediate states and modular phases across multiple paths. Three cuts constrain the count ratios while leaving their dependence on the local labels free. A separate entropy test selects the reference ratios in a connected spectral model.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.
