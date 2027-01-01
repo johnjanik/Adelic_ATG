@@ -177,7 +177,121 @@ def echo():
     require(sign > Q("8.6e-10") and derivative > Q("3e-10"), "short-time bounds")
 
 
+def graph_check():
+    """Use several overlapping paths. Matrix weights are for this example only."""
+    import numpy as np
+    from scipy.linalg import expm
+
+    labels = tuple(map(Q, ("1", "3/2", "9/4", "27/8", "2", "3")))
+    n = len(labels)
+    I = np.eye(n)
+    b = Q(3, 2)
+    marks = sorted({a/d for a in labels for d in labels if a > d})
+
+    def shift(r):
+        return np.array([[float(y == r*x) for x in labels] for y in labels])
+
+    def weight(r):
+        return (shift(r).sum()/n)**3
+
+    def product(a, y, z):
+        return np.kron(a, np.kron(y, z))
+
+    def state(power):
+        p = np.array([float(x**(-power)) for x in labels])
+        return np.diag(p/p.sum())
+
+    def norm(x):
+        return np.linalg.norm(x, 2)
+
+    X, Y, Z = [state(i) for i in (1, 0, 2)]
+    w = shift(b)
+    p = w.T@w
+    q = w@w.T
+    e = p@(I-q)
+    T = w@e
+    f = T@T.T
+    H = w@f
+    C = (w+w.T)/4
+    require(norm(H) == 1 and norm(H@H) == 0, "second step")
+    # The third arm labels are squared, so its b^(-2) arrow has matrix w.T.
+    G = sum(weight(r)*product(shift(r), shift(r), shift(r).T) for r in marks)
+    G += G.T.copy()
+    K = np.diag(np.log(np.diag(product(X, Y, Z))))
+    R = np.diag(-np.log(np.array(labels, dtype=float)))
+    require(norm(K@G-G@K+product(R, I, I)@G-G@product(R, I, I)) < 1e-13,
+          "modular detuning")
+
+    def prepare(r, sign):
+        A = 0.6*e + sign*0.8*T
+        return A@r@A.T+(I-e)@r@(I-e)
+
+    bias = w@Y@w.T+(I-p)@Y@(I-p)
+    third = prepare(Z, 1)
+    delta = prepare(X, 1)-prepare(X, -1)
+    a1 = 0.48*np.trace(X@e)
+    a3 = 0.48*np.trace(Z@e)
+    D1 = np.trace(X@(p-q))
+    D2 = np.trace(bias@(p-q))
+    de = np.trace(X@(e-f))
+    other = prepare(Y, 1)
+
+    def slices(op):
+        m = op.reshape((n,)*6)
+        return (np.einsum('eb,fc,abcdef->ad', Y, Z, m),
+                np.einsum('da,fc,abcdef->be', X, third, m),
+                np.einsum('da,eb,abcdef->cf', X, other, m))
+
+    def brackets(a, b, state):
+        return np.trace(1j*state@(a@b-b@a)).real
+
+    def leading(D, at, scale, directed):
+        omega = np.log(float(b))
+        z = np.exp(1.5j*omega*at)*np.sinc(at*omega/(2*np.pi))
+        return (-1j*weight(b)*scale*D*at/4)*(z*directed-z.conjugate()*directed.T)
+
+    rows = []
+    for t in (.002, .01, .05, .25, .5, 1., 2., 3.):
+        u = expm(1j*t*(K+G))
+        inv = u.conj().T
+        writers = slices(inv@product((T+T.T)/4,I,I)@u)
+        reads = slices(u@product(C,I,I)@inv)
+        means = [brackets(x,y,st) for x,y,st in zip(writers,reads,(X,bias,Z))]
+        for j, scale, op in [(1, a3, w), (2, .48*np.trace(Y@e), w.T)]:
+            require(norm(reads[j]*(1-w-w.T)) < 1e-13, "read grades")
+            require(norm(writers[j]*(1-w-w.T)) < 1e-13, "write grades")
+            if t == .002:
+                require(norm(reads[j]/t-leading(D1,t,scale,op)/t)<1e-6, "read first term")
+                require(norm(writers[j]/t-leading(de,-t,scale,op)/t)<1e-6, "writer first term")
+        result = inv@product(delta,bias,third)@u
+        middle = np.einsum('abcaec->be',result.reshape((n,)*6))
+
+        def pulse(theta):
+            phase = np.diag(np.exp(1j*theta*np.diag(e)))
+            out = phase@middle@phase.conj().T
+            forward = inv@product(X,out,third)@u
+            full = np.trace(product(C,I,I)@forward).real
+            require(abs(full-np.trace(reads[1]@out))<1e-13, "forward vs return")
+            return full
+
+        plain = pulse(0)
+        odd = (pulse(np.pi/2)-pulse(-np.pi/2))/2
+        require(abs(odd-brackets(middle,reads[1],e))<1e-14, "odd commutator")
+        require(abs((pulse(.71)-pulse(-.71))/2-odd*np.sin(.71))<1e-14, "one sine")
+        if t <= 1:
+            require(means[0]>0 and means[1]<0 and means[2]<0 and odd>0 and plain<0, "directions")
+        for x,y,st,m in zip(writers,reads,(X,bias,Z),means):
+            def prob(a):
+                require(norm(a)<=1+1e-13,"an effect")
+                return np.trace(st@a.conj().T@a).real
+            require(abs(prob(x+1j*y)-prob(x-1j*y)-2*m)<1e-13,"binary commutator")
+        rows.append([fmt(x) for x in (t, *means, plain, odd, odd/t**3)])
+    table("graph", "duration first second third original odd cubic", rows)
+    print("216-state model: signs, two grades, two-phase identity and direct density calculation checked.")
+
+
 if __name__ == "__main__":
     weights()
     slices()
     echo()
+    graph_check()
