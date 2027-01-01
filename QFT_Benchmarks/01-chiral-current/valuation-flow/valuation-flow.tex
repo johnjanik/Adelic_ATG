@@ -1,0 +1,454 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Stationary information in a closed adelic pulse},
+pdfsubject={Quantum correlations and ballistic valuation spreading},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.N}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Stationary information in a closed adelic pulse\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{9038670}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/9038670b6227bb59a994c43d77b74ff31161420a/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/valuation-flow/#1}{#2}}
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared pulses, #1}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/three-record/three-record.pdf}{Three records, #1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\mt}[1]{\prev{QFT_Benchmarks/01-chiral-current/marked-transfer/marked-transfer.pdf}{Marked transfer, #1}}
+\newcommand{\Af}{\mathbb A_f}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Mcal}{\mathcal M}
+\begin{document}
+\color{ink}
+\pg{01}{Can a closed adelic system stay locally quantum?}{THE RESULT AND ITS LIMITS}
+\boxx{\tagline{Yes for a fixed algebra of valuation measurements.}
+One closed pulse on three full arms produces a stationary limiting state with recoverable three-party entanglement. Each arm's distribution spreads indefinitely. No new arm, reset or stream of fresh inputs appears in this evolution.}
+
+The previous \mt{pp.~14--16} experiment sent independent outer partners past an uncompressed middle. Here we remove that supply entirely. Keep the original arithmetic coefficients and uncompress all three translations. Use the original product preparation once. This is a definite extension of the measured model. Choosing it as time evolution is an additional dynamical decision.
+
+\subh{Three meanings of local information}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \slink{05}{A bounded region of the adèles.} Every fixed compact position detector on one arm loses its probability. Even a detector with sublinear growth of its log height cannot retain a positive fraction.
+\item \slink{06}{Local operations on the three arms.} Compare finite labels that group infinitely many valuation levels. The limiting state on these measurements is stationary. The accepted qubits have fidelity above $0.504$ with a Greenberger--Horne--Zeilinger state. An additional local filter raises that lower bound above $0.722$.
+\item \slink{15}{Continual delivery to new systems.} With fixed arms and total original pulse strength $S$, distinct neutral outputs receive at most $O((1+S)^{1/3})$ nats for the regular preparations below. The full algebra permits a different shift at unbounded arithmetic cost.
+\end{itemize}
+\subh{A finite test}
+At strength $180$, one fixed pair of levels on each arm already gives a Mermin expectation above $2.33$ with acceptance above $19.65\%$. See \slink{10}{pp.~10--11} for rigorous bounds with every rational mark included.
+
+\boxx[alert]{\warn{Energy and time}
+The conserved energy is the sum of the original marked logarithms. Individual contributions have no lower bound. Neither a positive local physical energy nor the identification of pulse time with physical time follows here.}
+\pg{02}{Three arms, prepared once}{A SPECIFIED CLOSED EVOLUTION}
+On each positive arm use $(x,y)\in(0,\infty)\times\Af$, $k=-\log x$, additive Haar trace and the positive rational crossed product. Write $U_q$ for multiplication of coordinates by $q$, unitary by the product formula. In the original window $W$,
+\[
+ v=1/x\ge1,\quad y\in L_{\lfloor v\rfloor}\Zhat,\qquad
+ L_j=\operatorname{lcm}(1,\ldots,j).
+\]
+The states $\psi,\tau$ integrate the identity coefficient over $W$ with $\dd v\,\dd y/(Zv)$ and $\dd v\,\dd y/(Vv^2)$ respectively. The measures on $\Zhat$ are normalized. Here $Z=0.96857439\ldots$, $V=0.60240889\ldots$. Start with $\rho_0=\psi\otimes\tau\otimes\psi$ on the full algebra by compression.
+
+\subh{Extend the moves and keep the weights}
+Put $w_q=1_W U_q1_W$, $b_q=\tau(w_q^*w_q)$ and $\lambda_q=b_q^2 b_{q^2}$. With $\eps=\pm1$ and $\ell=\log(x_1/x_2)$ take
+\[
+ T_q=\e^{\ii\eps\ell\log q}(U_q\otimes U_q\otimes U_{q^{-2}}),
+ \quad G=\sum_{q\in\Q,\ q>1}\lambda_q(T_q+T_q^*).
+\]
+For reduced $q=a/b>1$, $\lambda_q\le a^{-4}V^{-3}$ by \res{p.~2}. The series converges in norm even after weighting by $\log^j a$ for any fixed $j$. Use $U(s)=\exp(\ii sG)$, $\alpha_s(A)=U(s)^*A U(s)$.
+
+Because the two forward arms move together, $\ell$ is invariant and $T_qT_z=T_{qz}$. The product unitary
+\[
+ D=\exp\{\ii\eps[(\log x_1)^2-(\log x_2)^2]/2\}
+\]
+conjugates the undressed shifts to the $T_q$. We use these dressed local axes throughout. The product preparation is diagonal and unaffected by this convention.
+
+\boxx{\tagline{Which dynamics?}
+Compression recovers the original generator. It need not recover the full evolution followed by compression. Tomita--Takesaki motion of the marked weight alone fixes all positions. The closed evolution analysed here uses the marked matter pulse instead.}
+\pg{03}{Exact conservation and moving valuations}{THE FULL RATIONAL SPECTRUM}
+Write $N_{i,p}=\nu_p(y_{i,p})$ and $l_i=\log x_i$. Valuations are finite almost everywhere at each fixed prime. A move multiplies the increments $(\log q,\nu_p(q))$ by $b_i=1,1,-2$ on the three respective arms. Consequently $G$ strongly commutes with
+\[
+ K=l_1+l_2+l_3,\qquad Q_p=N_{1,p}+N_{2,p}+N_{3,p}
+ \quad\text{for every }p .
+\]
+Here $K$ is minus the log of the common marked density up to a constant. Its full probability distribution is conserved, as are those of the $Q_p$. The bounded pulse generator is conserved as well.
+
+\subh{A Fourier representation without a truncation}
+The group $\Q_{>0}^{\times}$ is the direct sum of the prime exponent groups. On its compact dual with normalized Haar angles $\theta_p$, write
+\[
+ \chi_q=\exp(\ii\textstyle\sum_p\nu_p(q)\theta_p),\qquad
+ g=2\sum_{q>1}\lambda_q\Re\chi_q .
+\]
+The $T_q$ have the regular spectral measure class. Indeed in the crossed-product representation the rational slots split into cosets of the subgroup $(q,q,q^{-2})$. Removing the product gauge and using the regular slots gives copies of the regular representation. For our diagonal seed the law on this algebra is precisely Haar since $\rho_0(T_q)=0$ for $q\ne1$.
+
+For $c(q)=\nu_p(q)$ or $\log q$, let $N$ be the corresponding coordinate on arm 1 and set
+\[
+ V_c=-2\sum_{q>1}\lambda_q c(q)\Im\chi_q.
+\]
+From $[N,T_q]=c(q)T_q$, the first commutator gives $V_c$ and the next vanishes. Thus on the coordinate domain
+\[
+ \boxed{\alpha_s(N)=N+sV_c .}
+\]
+For arm $i$ the velocity is $b_iV_c$. The product formula gives $V_{\log}=\sum_p(\log p)V_p$ in norm, with $V_p=V_{\nu_p}$. Opposite displacements compensate exactly inside the three arms.
+\pg{04}{The spreading law}{BALLISTIC MOTION WITH ZERO MEAN DRIFT}
+For every finite set of coordinates, the displacements divided by $s$ converge jointly in law to their velocities as $s\to+\infty$. For example
+\[
+ \alpha_s(\e^{\ii tN/s})=
+ \exp\{\ii s[g(\theta+tc/s)-g(\theta)]\}\,\e^{\ii tN/s}
+ \longrightarrow \e^{\ii tV_c}
+\]
+strongly, since differentiation of the Fourier series is uniform. The same formula works for any finite linear combination. For a diagonal start there is also an exact representation of the position law. Draw one rational $q$ with probability $|\widehat{\e^{\ii s g}}(q)|^2$, independently of the initial positions, and apply its three moves. This follows by dropping all unequal final arrows in the diagonal expectation. It describes one-time statistics only.
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{valuation.pdf}
+\end{center}
+{\small Numerical Fourier calculation for three strengths. The two sides have equal probability by inversion symmetry. The vertical scale is logarithmic. Method and cutoffs are on \slink{12}{p.~12}.}
+
+\subh{No atom at zero}
+Each $V_c$ is analytic in any finite subset of angles, holding the others fixed, by the decay on p.~2 and $\sum_p|\nu_p(q)|\log p\le2\log a$. A level set therefore has conditional probability zero or one given the remaining angles, by real analytic uniqueness. The event is measurable modulo null sets outside every finite set of primes. The independent tail law makes its probability zero or one. The latter is excluded by the positive variance
+\[
+ \E V_c=0,\qquad \E V_c^2=2\sum_{q>1}\lambda_q^2c(q)^2 .
+\]
+These moments use Haar angles. Absence of atoms also holds for any normal seed by absolute continuity. At three the variance is between $6.30\,10^{-5}$ and $6.95\,10^{-5}$.
+\pg{05}{Where the information can be found}{COMPACT DETECTORS AND RELATIVE OBSERVABLES}
+Define the log height of one arm by
+\[
+ L=(\log x)_++\sum_p(-\nu_p(y_p))_+\log p.
+\]
+For a bounded height range the allowed denominators are bounded and $x$ is bounded above. Its closure including real zero is compact. Conversely every compact set of adèles has bounded height.
+
+\subh{The height needed to follow the state}
+For arm $i$ the limiting law of $L_i/s$ is that of $|b_i|B$, where
+\[
+ \boxed{B=\tfrac12\big(|V_{\log}|+\textstyle\sum_p |V_p|\log p\big)>0
+ \quad\text{almost surely}.}
+\]
+Use joint convergence for finitely many primes. The commutator norm for the denominator tail $L_{>P}$ is bounded by
+$2|b_i|\sum_{q>1}\lambda_q\sum_{p>P}|\nu_p(q)|\log p$, tending to zero. Apply the same bound to bounded truncations of $L_{>P}$, integrate in time and use Markov's inequality. The original seed has no denominators. Compact-lattice approximation gives the same convergence for arbitrary fixed normal seeds. Restoring all primes gives the formula for $B$ by the product formula.
+
+Thus any $o(s)$ log-height cut captures vanishing mass. By Cauchy--Schwarz on finite arrow sums and norm approximation, expectations of every fixed observable of $C_0(\mathbb A)\rtimes\Q^\times$ on a participating arm vanish, including with bounded tests on the others. No normal one-arm equilibrium is obtained.
+
+\subh{An exact quantum memory on two moving arms}
+For a prime $p$ put $d=N_{1,p}-N_{2,p}$ and $Z_0=(-1)^{\lfloor d/2\rfloor}$. Write $P=(1+Z_0)/2$ and $Q=D(U_p\otimes U_{1/p}\otimes I)D^*$. Then $Q$ commutes with all $T_q$, preserves $K$ and raises $d$ by two. Hence $X_0=QP+PQ^*$ and $Z_0$ are anticommuting self-adjoint unitaries fixed by the evolution. Their qubit retains even entanglement with a reference. It lies in the measured algebra and follows the common displacement. This is storage. The next test generates entanglement from the product input.
+\pg{06}{Which local measurements become stationary?}{A LIMIT FOR NONCOMMUTING EXPERIMENTS}
+Fix $N_i=N_{i,3}$, $V_3$ the first arm velocity at three and $r=3/2$. On the separate arms take local position projections onto signs and periodic subsets of the integers $N_i$, along with the dressed rational shifts. Let $\mathcal B$ be the norm-closed algebra generated by these operators. It contains every $T_q$ and $G$. It is invariant under $\alpha_s$.
+
+\boxx{\tagline{Stationarity theorem}
+The expectations $\rho_0(\alpha_s(A))$ converge for every $A\in\mathcal B$. Their limit is a stationary state on $\mathcal B$. This covers finite words at fixed time delays as well as simultaneous measurements.}
+
+\subh{Proof}
+Move all shifts to the right in a generator word. The remaining diagonal functions are products of signs with fixed integer offsets and periodic functions. The shifted sign projections converge strongly under $\alpha_s$ to the corresponding signs of $b_iV_3$, by p.~4 and absence of a zero atom. In a normal expectation they can be replaced on the left of bounded sequences by these limits, by Cauchy--Schwarz. The right-hand shifts commute with the dynamics.
+
+Expand a periodic factor as a sum of $M=\exp(\ii\sum_i\alpha_i N_i)$. Write $\eta=\alpha_1+\alpha_2-2\alpha_3$. Then
+\[
+ \alpha_s(M)=\e^{\ii s[g(\theta+\eta e_3)-g(\theta)]} M .
+\]
+For $\eta=0\bmod 2\pi$ it is fixed. Otherwise the exponent difference is nonconstant because its $r$ coefficient is nonzero. Its distribution is absolutely continuous. To see this, condition on the other angles and use the one-variable change of variables on intervals with nonzero derivative. The first harmonic in $\theta_3$ cannot vanish, by the dominance proved on p.~8. The same holds for finite spectral measures with an $L^1$ density relative to Haar. Riemann--Lebesgue therefore kills the oscillatory term in every normal matrix element.
+
+Approximation extends the result to $\mathcal B$. Stationarity follows by translating $s$ by a fixed amount in the limit. This local state cannot extend normally to the full position algebra with those same probabilities, since all bounded valuation intervals have lost their mass.
+\pg{07}{A local readout of three qubits}{HERALD BEFORE CHOOSING SETTINGS}
+The global motion adds $(d,d,-2d)$ to the initial three valuations at three, with $d=\nu_3(q)$. Use the following pairs of levels on each arm. The indices $j_i$ are positive integers. The bits $a,b,c$ each take values zero and one.
+\[
+ \begin{aligned}
+ N_1&=-2j_1+a,\qquad N_2=-2j_2+b,\\
+ N_3&=4j_3-2c+e,\qquad e=0,1.
+ \end{aligned}
+\]
+The third arm keeps both parities $e$ without reading which bit. Each arm first rejects positions outside these ranges, then reports only $j_i\bmod L$. Accept matching labels. For $L=4$ this uses two bits per accepted local report. Projection onto a label retains coherence between its bit values.
+
+\subh{Which matrix units are measured?}
+Let $P_{i,0}$ be the bit-zero projection in one label. Raising on this block is $D_i U_{r^{b_i}}D_i^*P_{i,0}$, where $D=\bigotimes_i D_i$ on p.~2. The range is precisely the bit-one projection. Thus each accepted arm has Pauli matrices in $\mathcal B$. The product of the three raises is $T_r$ restricted to the $000$ event. Define $X$ as raise plus lower and $Y$ as $\ii$ times raise minus $\ii$ times lower.
+
+In any expectation starting from the diagonal seed, a monomial in local shifts requires its net arrow to belong to the subgroup of the $T_q$. It follows that the only possible off-diagonal entries of this three-bit state are $000,111$ and its adjoint. Their phase is a joint measurement of the original $3/2$ mark.
+
+\subh{Optional local filter}
+Before the final settings, apply the success operators $\diag(1,f),\diag(1,f),\diag(f^2,1)$ with $0<f\le1$ on the three qubits. Keep only joint successes. This multiplies each diagonal mass by $f^{2(a+b+2(1-c))}$ and the coherence by $f^4$.
+
+\boxx[alert]{\warn{What is specified}
+The projection, classical comparison and filters are a test of the evolved state. They are not operations applied to keep it evolving. A finite number of reported labels does not cap the physical range of the detector.}
+\pg{08}{Why the full pulse retains a signed phase}{A UNIFORM LOWER BOUND WITH ALL MARKS}
+Use $\phi=\theta_3-\theta_2$, uniform at fixed other angles, and write $\lambda=\lambda_{3/2}$. We need the dimensionless integral
+\[
+ m=\E[\sgn(-V_3)\sin\phi].
+\]
+Set $H=-V_3/(2\lambda)$. Its main term is $\sin\phi$. All other terms with $|\nu_3(q)|=1$ sum to $\Im(z\e^{\ii\phi})$ for a complex coefficient $z$ depending on the remaining angles. Write $h=\sum_{|\nu_3|\ge2}|\nu_3|\lambda_q/\lambda$ and let $R=|z|+h$. The \code{spectrum.py}{directed sums} give
+\[
+ \E|z|^2<0.10,\quad h<0.17,\quad R<0.74,\quad
+ \sum_{q\ne r,\ q>1}\nu_3(q)^2\lambda_q/\lambda<0.89 .
+\]
+For the first inequality the residual characters are orthogonal after orienting each to frequency $+1$. Coincidence would require equal or reciprocal positive labels. Also $|z|<0.59$, justifying first harmonic dominance on p.~6.
+
+\subh{Pair opposite angles}
+For $0<\phi<\pi$ the last bound implies $H(\phi)>H(-\phi)$ since $|\sin(n\phi)|\le|n|\sin\phi$. The paired contributions to $m$ are nonnegative. Where $\sin\phi>R$, both signs agree with their respective main terms. Integrating gives
+\[
+ m\ge\frac2\pi\E\sqrt{1-R^2}
+ \ \ge\ \frac7{11}\left(1-\frac{(0.317+0.17)^2}{1.67}\right)>0.545 .
+\]
+The second step uses $1-\sqrt{1-R^2}=R^2/(1+\sqrt{1-R^2})$ and the $L^2$ triangle inequality.
+
+\subh{Tail of the derivative sum}
+For $a>N=128$, drop coprimality and count $3^j$ dividing numerator or denominator with weight $2j-1$. The tail before division by $\lambda$ is at most
+\[
+ V^{-3}\left(N^{-2}+16N^{-3}+\tfrac54\sum_{j\ge5}(2j-1)3^{-3j}\right).
+\]
+Indeed the denominator count is at most $a/3^j$. For numerator multiples with $j\le4$, sum $a^{-3}$ by a first term and integral, giving $N^{-3}+1/(2\cdot3^jN^2)$. For larger $j$ use $\zeta(3)<5/4$.
+\pg{09}{The limiting density matrix}{THE ORIGINAL PRODUCT SEED}
+Let $A,B,C$ be the laws modulo $2L$ of the initial valuations on arms 1 and 2 and the initial half-valuation rounded down on arm 3, respectively. Define
+\[
+ W_{abc}=\sum_{l\bmod 2L}A_{a-l}B_{b-l}C_{l-c}.
+\]
+Indeed matching the three block labels requires the initial integers $u,v,w$ (third halved) to satisfy $a-u=b-v=w+c=l\bmod 2L$. The shift $d$ needs parity $l$ and the outgoing branch $V_3<0$. By p.~6 the parity restriction contributes $1/2$ and by symmetry the branch contributes $1/2$. Thus each unnormalized diagonal entry is $W_{abc}/4$.
+
+For the $000$ to $111$ raise replace the branch integral by $\E[\chi_r\Id_{V_3<0}]=\ii m/2$. The real part is zero by angle inversion and zero unconditional mean. Here $m$ is the signed integral from p.~8, with $\phi=\theta_3-\theta_2$. The limiting pre-filter state has
+\[
+ \rho_{000,111}=\ii m W_{000}/4,\qquad W_{111}=W_{000}.
+\]
+Equivalently one can condition on the initial position and expand the displacement parity into its constant and alternating modes. The alternating integral vanishes by p.~6. This also explains why discarding the branch sign would lose the phase.
+
+\subh{Bounds after local comparison}
+Take $L=4$. Let $P_f$ be the total acceptance probability after filtering. For $|g\rangle=(|000\rangle-\ii|111\rangle)/\sqrt2$ and
+$\mathcal M=YYY-YXX-XYX-XXY$,
+\[
+ \mathcal F_f=\frac{f^4 W_{000}(1+m)}{4P_f},\qquad
+ \langle\mathcal M\rangle_f=\frac{8 f^4 W_{000}m}{4P_f}.
+\]
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$f$ & $P_f$ (rounded) & Fidelity exceeds & Mermin exceeds\\
+\midrule
+$1$ & $0.26599460$ & $0.5043$ & $1.423$\\
+$1/2$ & $0.01203119$ & $0.6968$ & $1.966$\\
+$2/5$ & $0.00475420$ & $0.7223$ & $2.038$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The greatest squared Schmidt coefficient of $|g\rangle$ across each cut is $1/2$. Convexity therefore excludes every biseparable state even at $f=1$. Local preparation of the accepted sample cannot turn a biseparable input into this conditional state.
+\pg{10}{A finite experiment at one fixed block}{NO INFINITE ARRAY OF VALUATION LEVELS}
+Use only $j_1=j_2=j_3=1$ on p.~7. The first two arms accept valuations $-2,-1$, the third $2,3,4,5$. These are finite local tests at three. Write $A_j,B_j,C_j$ for the exact initial probabilities as on p.~9 but without reduction modulo any integer. With $a_q=\widehat{\exp(\ii s g)}(q)$ define
+\[
+ p_d=\sum_{\nu_3(q)=d}|a_q|^2,\qquad
+ C^{\rm hop}_d=\sum_{\nu_3(q)=d}\overline{a_{rq}}a_q,\qquad
+ I=\Im C^{\rm hop}_{-2}.
+\]
+The raise from $000$ to $111$ advances the rational by $r$. The only allowed shifts are $-2,-1$. For $-2$ the initial triple is $(a,b,0)$ and $c=0$. For $-1$ it is $(0,0,1-c)$ and $a=b=1$. Put $w=A_0B_0C_0$. Thus
+\[
+\begin{aligned}
+ D_f=P_f/f^4
+ &=(A_0+f^2 A_1)(B_0+f^2 B_1)C_0 p_{-2}\\
+ &\quad + A_0B_0(C_0+f^4 C_1)p_{-1},\\
+ \mathcal F_f&=w[(p_{-2}+p_{-1})/2+I]/D_f,\qquad
+ \langle\mathcal M\rangle_f=8w I/D_f .
+\end{aligned}
+\]
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$s$& $f$ & Acceptance interval & Fidelity exceeds & Mermin exceeds\\
+\midrule
+140 & 1 & $[.16258,.17201]$ & .6429 & 2.195\\
+140 & $1/2$ & $[.00828,.00871]$ & .7937 & 2.710\\
+180 & 1 & $[.19655,.20888]$ & .6323 & 2.336\\
+180 & $1/2$ & $[.00950,.01007]$ & .8203 & 3.030\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\boxx[alert]{\warn{Interpretation}
+The local deterministic bound of two follows by inserting six signs into $\mathcal M$. Heralding precedes the choice of settings. The sum is neutral. Individual local $X,Y$ axes require coherent access to the indicated arrows and compatible phases. The bounds describe an operator experiment. They certify neither spacelike separation nor availability of a physical reference frame.}
+\pg{11}{Certifying the finite pulse}{ERROR ACCOUNT FOR EVERY RATIONAL MARK}
+The \code{finite_proof.py}{finite calculation} bounds $p_{-2},p_{-1},I$ separately. Resolve $\phi$ first, leaving the other angles as parameters $\eta$. A partial Fourier coefficient of $\e^{\ii s g(\phi,\eta)}$ at $d$ gives $a_d(\eta)$. Parseval gives $p_d=\E|a_d(\eta)|^2$ and $C^{\rm hop}_d=\E[\bar a_{d+1}(\eta)a_d(\eta)]$. All frequency-zero terms in $\phi$ cancel exactly.
+
+\subh{Two different remainder estimates}
+Keep first the marks supported on primes $2,3,5,7$. The omitted real symbol $h$ has zero conditional mean over the other prime angles. In each matrix entry the two phase factors occur at angles $\phi,\phi'$ with common $\eta$. Taylor expansion of $\exp(\ii s(h(\phi)-h(\phi')))$ has zero averaged linear term. The absolute integrated remainder is at most $s^2\E h^2$ because $h$ has zero mean in $\phi$. We bound $\E h^2<1.307\,10^{-8}$ by orthogonality.
+
+Of the four-prime marks retain numerators at most 16. The remaining $L^2$ norm including coefficient rounding is below $1.492\,10^{-5}$. The Lipschitz bound for the exponential and Cauchy--Schwarz cost at most twice $s$ times this norm per entry. Both estimates use directed coefficients through numerator 64 and the common variance tail $1/(3\cdot64^6 V^6)$, from summing $2a^{-7}V^{-6}$.
+
+\subh{Finite polynomial}
+The retained symbol has 62 signed terms. Compute the degree-21 exponential by integer convolution with scale $10^{19}$, tracking every discarded coefficient in $\ell^1$. The next step multiplies the previous error by $s\|g_{\rm kept}\|_{\ell^1}/n$ before adding its rounding and discard cost. The Taylor remainder on the real axis is at most $(s\|g_{\rm kept}\|_{\ell^1})^{22}/22!$. An amplitude error $\delta$ costs at most $2\delta+\delta^2$ per entry.
+
+At $180$ the polynomial gives $(.13457056,.28654847,.18149593)$, each with full error below $.005795$. At $140$ the error is below $.004434$. On shell $j$, $\nu_3(y)=\lfloor\log_3 j\rfloor+N$ with $\Pr(N=n)=2/3^{n+1}$ for $n\ge0$. Directed shell sums through $55$ enclose each residue law with missing mass below $10^{-14}$. Taking residues modulo 40 approximates the required small exact values to within $10^{-12}$ by the same tail estimate. The \code{certified.csv}{reported bounds} include the residual tails.
+\pg{12}{How the time dependence looks}{NUMERICAL DIAGNOSTIC FOR THE FOUR-LABEL TEST}
+\begin{center}
+\includegraphics[width=.98\linewidth]{mermin.pdf}
+\end{center}
+This plot uses the four-label comparison of p.~9, which accepts infinitely many valuation pairs. The separate finite certificate on p.~10 accepts just one pair per arm. Its numbers need not lie on either curve.
+
+\subh{Independent numerical route}
+The \code{walk.py}{Fourier experiment} conditions on the non-three angles, uses a 512-point discrete transform in $\phi$ and averages over scrambled Sobol points. Numerator cutoffs $16,32,48$ use $512,1024,2048$ samples respectively. The largest cutoff gives the following estimates with $f=0.4$.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Strength & Acceptance & Fidelity & Mermin\\
+\midrule
+140 & .003497 & .8486 & 2.897\\
+180 & .004180 & .8848 & 3.238\\
+500 & .004388 & .7631 & 2.341\\
+1000 & .004603 & .7704 & 2.408\\
+2960 & .004702 & .7615 & 2.348\\
+5000 & .004724 & .7604 & 2.341\\
+\bottomrule
+\end{tabular}
+\end{center}
+The estimate of $m$ at cutoff 48 is $0.6203$. The proof uses only the smaller certified bound $m>0.545$. The curves are samples without a uniform quadrature guarantee. The exact limiting result follows from the spectral argument and the error bounds on p.~8.
+\pg{13}{What conservation does and does not imply}{MODULAR ENERGY AND THE COST OF OBSERVATION}
+The whole preparation has fixed total $K$, in the sense that its spectral law stays unchanged. No matter or energy is imported during the pulse. For this diagonal seed, each arm even has zero change of mean $\log x$ by the symmetry of the displacement law. The change in the distribution is substantial. The variance of the first log coordinate grows by $s^2\E V_{\log}^2$ and that of the third by four times this amount.
+
+\subh{Why a positive local interpretation is difficult}
+Suppose nonnegative local energies summing to the initial finite energy controlled $|\log x_i|$ from below up to a fixed additive and multiplicative constant. Their bounded mean would imply tightness of every $\log x_i$. Page~4 contradicts this. A nonnegative shifted version of the bounded generator, such as $\|G\|I-G$, generates the same evolution up to phase in the usual Schrödinger convention. That observation supplies neither a local energy density nor the relation to a stress tensor.
+
+\subh{Resolution at a finite place}
+Along the selected negative branch at three, arm 3 has positive valuation growing linearly with $s$. Resolving which of its paired levels is occupied by an ordinary congruence measurement requires modulus exponent at least comparable to that valuation. At fixed exponent $J$, all sufficiently high valuations have the same residue zero modulo $3^J$. In contrast, the fixed experiment at $j_i=1$ needs only the indicated finite levels. It eventually stops firing.
+
+The periodic projections defining $\mathcal B$ are bounded measurable operations, including a readout with a fixed number of classical outcomes. Implementing them at late times using positional residues has growing precision cost. Counting output bits alone misses it. The height theorem on p.~5 separately controls the support range even if the comparison can be made coherently.
+
+\boxx[alert]{\warn{Locality in this result}
+The three arms are tensor sites. Sending a few classical labels between them is allowed for the witness. Neither a spacetime separation nor a causal net has been reconstructed. The result is a test of the arithmetic matter model used in the chiral-current program.}
+\pg{14}{Can distinct outputs be replenished?}{A NORMAL REFERENCE FOR ALL FINITE PLACES}
+Now allow a fixed number $m_0$ of full arms, arbitrary overlaps and total absolute pulse strength $S$. Include finite neutral output systems initialized independently in the trace. We allow diagonal controls and neutral matrices multiplying the marked moves, provided their norms are at most the corresponding $\lambda_q$. Count each contact separately. All valuation-carrying systems stay among the $m_0$ arms.
+
+\subh{A family of comparison densities}
+Put $T=1+S$, $b_p=\log(1+p^3/T)$ and $a_p=\min(b_p,\log p)$. For $n_p=\nu_p(y)$ use the unnormalized single-arm density relative to the ambient Haar trace
+\[
+ h_T=\exp(k-|k|/T)
+ \prod_p p^{n_p}\exp\{-a_p(n_p)_+-b_p(-n_p)_+\}.
+\]
+For all sufficiently large primes $a_p=\log p$. Almost every coordinate is integral outside finitely many primes, so the displayed product is well defined. These are comparison states, with no modified dynamics.
+
+\subh{Mass and initial divergence}
+The real mass is $2T$. Each valuation shell has measure $(1-p^{-1})p^{-n_p}$. Summing gives
+\[
+ Z_p=(1-p^{-1})\left(1+\frac1{\exp(a_p)-1}+\frac{T}{p^3}\right),
+ \qquad 1\le Z_p\le1+\frac{2T}{p^3}.
+\]
+The product of masses is finite, by increasing finite sets of allowed denominators and Haar integration. Write $\sigma_T$ for the normalized density.
+
+For the original window seed, $k\ge0$ and $n_p\ge0$, so $\log h_T\ge0$ on its support. Its relative entropy against $\sigma_T^{\otimes m_0}$ is at most a fixed constant plus
+\[
+ m_0\left[\log(2T)+\sum_p\log(1+2T/p^3)\right].
+\]
+The same upper bound with a seed-dependent constant holds for bounded densities on bounded real log intervals and fixed denominator lattices. The negative terms in $\log h_T$ are bounded below there uniformly in $T$.
+\pg{15}{An information bound for the closed arms}{THE PRODUCT FORMULA IN THE ENTROPY ACCOUNT}
+On any marked arrow the increments of the real logs and each valuation sum to zero over the arms. In the change of $\sum_i\log h_T^{(i)}$ the linear terms therefore cancel, evaluated as differences on that arrow. The remaining absolute change is bounded by
+\[
+ 4T^{-1}\log q +4\sum_p b_p |\nu_p(q)|.
+\]
+The factor four is the sum of the absolute slot multiplicities. Only finitely many primes move per arrow. Including adjoints costs another factor of two.
+
+\subh{Sum the changes over the full pulse}
+For every prime,
+\[
+ \sum_{q>1}\lambda_q|\nu_p(q)|
+ \le\frac{\zeta(3)+1/2}{V^3(p^3-1)} .
+\]
+For a numerator divisible by $d=p^j$ bound the denominator count by the numerator and sum $(dn)^{-3}$. For denominator multiples count at most $a/d$ with numerator $a>d$ and integrate $a^{-3}$. Sum both bounds over $j\ge1$.
+
+The resulting commutator with the log reference is bounded by absolute convergence. Integrating along the pulses changes the joint divergence by at most
+\[
+ C S\left[T^{-1}+\sum_p\frac{\log(1+p^3/T)}{p^3-1}\right]
+\]
+for a fixed $C$. Indeed entropy is invariant under unitaries, leaving just the log-density expectation. The bounded commutator controls that difference on the log domain and by approximation on the original seed. Replacing prime sums by integer sums, comparison with integrals after scaling $p=T^{1/3}u$ gives $O(T^{1/3})$ for this cost and for the normalization on p.~14.
+
+\boxx{\tagline{Distinct output theorem}
+For the stated regular seeds and delivered ports with trace references $\tau_j$,
+\[
+ \sum_j D(\rho_j\Vert\tau_j)\ \le\ O_{m_0,\rho_0}((1+S)^{1/3}).
+\]
+Use data processing followed by the relative entropy chain rule. Correlations among the ports cannot reduce their summed marginal cost. A fixed nonzero bias per port therefore requires at least cubic total pulse strength in the number of ports.}
+
+Fresh valuation-carrying partners as in \mt{p.~14} fall outside this bound.
+\pg{16}{The full algebra contains an internal supply}{A CONTROL EXAMPLE AT LARGE PRIMES}
+A blanket impossibility claim for all neutral unitaries would be false. To see why, let $n=N_{1,p}$, $Z_p=+1$ on $n=0,1\bmod4$ and $-1$ otherwise. Here $Z_p$ denotes a Pauli operator, replacing the normalization notation on p.~14. Set
+\[
+ X_p=T_p\Id_{n\ \mathrm{odd}}+T_p^*\Id_{n\ \mathrm{even}},
+ \qquad Y_p=\ii X_p Z_p .
+\]
+The paired levels are $2j-1,2j$. Thus $X_p$ interchanges the two eigenspaces of $Z_p$ and squares to identity. All these matrices commute with $K$ and every total valuation. Different prime qubits commute because the $T_p$ commute and each leaves the other valuations unchanged.
+
+\subh{Asymptotic purity already in the seed}
+For Haar $y_1\in\Zhat$, the probability of $Z_p=-1$ is $1/(p^2+1)$. More generally only finitely many primes have a negative valuation, and only finitely many divide the integral part twice, almost surely under Haar measure on any finite denominator lattice. Hence the projection that every prime above $P$ has $Z_p=+1$ tends strongly to identity as $P\to\infty$. This applies to every fixed normal input.
+
+Every finite block beyond $P$ therefore approaches the all-plus product state in trace distance, uniformly in its length. For example the squared overlap is at least the expectation of the all-plus tail projection. This purity is present initially and encodes localization of the finite coordinates. It was never created by a stream of resets.
+
+\subh{A neutral step using only internal registers}
+Order the primes increasingly. First swap indices $(1,2),(3,4),\ldots$ and then $(2,3),(4,5),\ldots$. Each infinite layer is a strong limit of unitaries with strongly convergent adjoints. Its omitted swaps act identically on an all-plus tail, proving convergence. The resulting permutation sends even indices toward the first site and odd indices outwards.
+
+After each step rotate site one by $\exp(\pm\ii\pi X_2/4)$, where the subscript 2 is the prime. At step $j$ the incoming spin was originally at index $2j$. At late times any fixed outgoing block of odd indices approaches the product of the corresponding $\pm Y$ states.
+\pg{17}{Why the internal shift is a different evolution}{ACCESS TO THE PRIME REGISTERS}
+The permutation and rotation define a single discrete unitary with constant step rule. The construction uses no extra systems and exactly conserves the marked energy and every total valuation. Both choices of rotation have the same cost. A bounded self-adjoint logarithm exists by functional calculus, but this gives no bound on its arithmetic propagation.
+
+\subh{An obstruction at a particular prime}
+The $Z_p$ of p.~16 changes only under marks moving the first arm at $p$. For the original single triple,
+\[
+ \|[G,Z_p]\|\le4\sum_{q>1}\lambda_q|\nu_p(q)|
+ \le\frac{4(\zeta(3)+1/2)}{V^3(p^3-1)} .
+\]
+Other contacts satisfy the same order bound. Thus changing its mean by order one takes total strength $\Omega(p^3)$. In the permutation model the spin at odd index $2j-1$ after $j$ steps carries the first rotated output. Even if the first incoming spin is imperfect, choose a fixed sufficiently late incoming site and follow its output to arbitrarily large odd indices. The initial mean there tends to one and the rotated mean is close to zero. Strength proportional to the number of steps cannot implement these changes. An exact shift layer also moves arbitrarily high prime labels in one step.
+
+\subh{What the two bounds cover}
+The prime bound addresses specified internal registers. The entropy theorem addresses general external neutral outputs at bounded total marked action. Neither bound charges a mere change of mathematical encoding. A regulator argument for a fixed normal seed outside the finite-entropy class still gives zero mean squared output bias at linear strength. Approximate the seed in trace norm by regular seeds on finite strips and lattices. For each approximant the sum of squared biases is at most twice the p.~15 bound by Pinsker's inequality. Each individual bias changes by at most the approximation error. Take the large number of outputs limit first.
+
+\boxx[alert]{\warn{The distinction}
+There is a closed stationary limit in the original continuous pulse and a different closed stationary output in the prime permutation. Only the latter routes previously unused registers in from infinity. Counting a strong limit of infinitely many swaps as one physical interaction would assume the very access under investigation.}
+\pg{18}{What survives the test?}{CONCLUSIONS AND VERIFICATION}
+\boxx{\tagline{A concrete positive answer}
+The full lift of the original matter pulse admits an entangled stationary limit on a fixed noncommuting algebra. It needs one normal product preparation. Global valuation spreading is essential to the chosen asymptotic measurement. Neither the interaction nor the registers need refreshing for this statement about a limit of states.}
+
+\subh{Where the claim ends}
+The signal escapes every compact detector. Reading the limiting state at a prime and converting it into separate usable records are different tasks. The modular logarithm is conserved and can redistribute without bound among the arms. The model has no derived local positive-energy condition. The extension, its use as continuous matter time and the chosen experiment remain choices. Pure modular evolution of the marked reference does not produce this transport.
+
+\subh{How to check the calculation}
+The \code{checks.txt}{run log} accompanies the following independent checks.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \code{spectrum.py}{Full velocity bound} uses the \prev{Black_Hole_Information/direction/arithmetic.py}{directed shell integrals} and a tail through all rational labels beyond numerator 128.
+\item \code{witness.py}{Local block test} enumerates 23,584 valuation comparisons and checks the three-qubit matrices and the deterministic Mermin bound. \code{finite_proof.py}{Finite certificate} uses integer convolutions and rational remainders.
+\item \code{walk.py}{Finite-time diagnostics} check the single-mark Bessel solution and compare three spectral resolutions. \code{resources.py}{Internal supply} checks the prime rules and comparison density.
+\end{itemize}
+The arithmetic definitions are those of \meas{pp.~2--7}, \res{pp.~2--3} and \mt{pp.~13--16}. For the underlying three-party inequality see N.~D.~Mermin, \href{https://doi.org/10.1103/PhysRevLett.65.1838}{\textit{Extreme quantum entanglement in a superposition of macroscopically distinct states}}, Phys. Rev. Lett. 65 (1990), 1838--1840.
+
+\boxx{\tagline{Next test}
+Can an algebra of relational measurements defined by the original transverse metric capture a nonzero entanglement witness at late times with bounded instrument cost? The present theorem rules out sublinear log-height support and leaves open a detector that moves with the records.}
+\end{document}
