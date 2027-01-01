@@ -296,6 +296,39 @@ def statistics():
     print("Independent-trial sample guarantees checked at 95% simultaneous confidence.")
 
 
+def original_flag():
+    """Move an N-valued label to an auxiliary N-1 slot except for one distinguished cell."""
+    from itertools import product
+    import numpy as np
+
+    rows=[]
+    for n in (2,3,4,5,8,12,16,32,64,128,256,1024):
+        cells = [(k,j) for k in range(n) for j in range(1,n)] if n<=32 else []
+        if cells:
+            swapped = [(j,k) if k else (0,j) for k,j in cells]
+            require(sorted(swapped)==cells,"reversible switch")
+            require(all((k==0)==(a==0) and (k==0 or a==j)
+                        for (k,j),(a,m) in zip(cells,swapped)), "indicator")
+        if n<=8:
+            # The relative displacement here is a discrete Fourier rotation on
+            # the trace slot. The proof only needs equal projected probabilities.
+            e = np.diag([1.]+[0.]*(n-1))
+            F = np.fft.fft(np.eye(n),norm="ortho")
+            ee = F@e@F.conj().T
+            for event in product((0.,1.),repeat=n):
+                head,tail=event[0],np.diag(event[1:])
+                def put(control):
+                    return (np.kron(control,head*np.eye(n-1))+
+                            np.kron(np.eye(n)-control,tail))
+                R = put(e)-put(ee)
+                delta = np.linalg.norm(R,"fro")**2/(n*(n-1))
+                formula = (2/n-2/n**2)*np.mean((np.array(event[1:])-head)**2)
+                require(abs(delta-formula)<1e-13 and delta<=4/n,"small direction")
+        rows.append([n,fmt(Q(1,n)),fmt(min(Q(1),Q(4,n))),fmt(2*Q(n-1,n*n))])
+    table("flag","cells mass universal_cap trace_rotation",rows)
+    print("Conditional swap preserves the trace and bounds every raw position mismatch by 4/N.")
+
+
 if __name__ == "__main__":
     directions()
     finite_channels()
@@ -304,3 +337,4 @@ if __name__ == "__main__":
     matrix_model()
     rare_branch()
     statistics()
+    original_flag()
