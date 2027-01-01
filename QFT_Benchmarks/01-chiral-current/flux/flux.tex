@@ -1,0 +1,483 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Stationary information flux and arithmetic time},
+pdfsubject={Adelic crossings, modular inclusions and stationary neutral exchanges},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.K}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Stationary information flux and arithmetic time\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{fd404aa}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/fd404aa9696fc3f36d2c8e2c7280721e29bf8e36/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/flux/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\newcommand{\bdy}[1]{\prev{QFT_Benchmarks/01-chiral-current/boundary/boundary.pdf}{Boundary study, #1}}
+\newcommand{\prevflow}{\prev{Black_Hole_Information/overlap/overlap.pdf}{Overlapping modular clocks}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\I}{\mathrm I}
+\newcommand{\dif}{\Delta}
+\newcommand{\hx}{\mathbb H}
+\newcommand{\dlog}{\mathcal D}
+
+\newcommand{\old}[1]{\prev{QFT_Benchmarks/01-chiral-current/overlaps/overlaps.pdf}{Overlapping cuts, #1}}
+\newcommand{\M}{\preceq_{\rm M}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\refine}[1]{\prev{QFT_Benchmarks/01-chiral-current/refinement/refinement.pdf}{Refinement, #1}}
+\newcommand{\silent}[1]{\prev{Black_Hole_Information/silence/silence.pdf}{Equality detector, #1}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\e}{\mathrm{e}}
+
+\newcommand{\match}[1]{\prev{QFT_Benchmarks/01-chiral-current/matched-pairs/matched-pairs.pdf}{Matched pairs, #1}}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\kl}{D_{\rm bit}}
+\newcommand{\diss}{\mathcal L}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\qref}{\sigma}
+
+\newcommand{\alignstudy}[1]{\prev{QFT_Benchmarks/01-chiral-current/autonomous-alignment/autonomous-alignment.pdf}{Autonomous alignment, #1}}
+\newcommand{\phase}[1]{\prev{Black_Hole_Information/phase-memory/phase-memory.pdf}{Phase memory, #1}}
+\newcommand{\curr}[1]{\prev{Black_Hole_Information/modular-current/modular-current.pdf}{Arithmetic current, #1}}
+\newcommand{\coh}[1]{\prev{Black_Hole_Information/coherent-loading/coherent-loading.pdf}{Coherent loading, #1}}
+\newcommand{\orb}[1]{\prev{Black_Hole_Information/orbit-sum/orbit-sum.pdf}{Orbit sum, #1}}
+\newcommand{\mi}{\mathcal I}
+\newcommand{\ch}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sT}{\mathsf T}
+
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared arm, #1}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\core}[1]{\prev{atg/modular/atg-modular.pdf}{Modular time, #1}}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Trp}{\operatorname{Tr}}
+\newcommand{\w}{\omega}
+\newcommand{\sig}{\sigma}
+\pg{01}{Can arithmetic time supply a steady current?}{QUESTION AND RESULTS}
+\boxx{\tagline{No intrinsic source or direction follows.}
+The adelic window has a calculable flow of positions under changes of scale. One sampling rule even gives the trace law exactly. Its doubling transition fails a necessary test for a quantum trace record with the original modular frequency.}
+
+In the \res{pp.~3--10} experiment two copies of the arithmetic interaction use one shared arm. A middle arm prepared in the trace $\tau$ can emit coherence between two words of equal marked modular energy. Reuse with equilibrium partners drives the arm to the arithmetic state $\psi$. This study asks whether the geometry itself replaces what is spent.
+
+\subh{Three tests of a proposed source}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item \slink{03}{Where do fresh records come from?} The modular phases of any finite set of arrows return arbitrarily close to their starting values. The dual scale action moves through the window, with a different conservation law. Even a one-sided state-preserving endomorphism of a single arithmetic arm is onto.
+\item \slink{06}{Which reference arrives?} Sorting independent positions gives the trace distribution at unit entrance density, with only logarithmic total relative entropy error. Keeping the original quantum arrows requires more than these position statistics.
+\item \slink{13}{Can a stationary input pay for a direction?} Yes, conditional on its preparation. We give two streams with identical one-record and two-record states, identical costs and opposite outputs of the same contact. Both have the same equilibrium middle arm at every encounter.
+\end{enumerate}
+
+\subh{The decisive distinction}
+Stationarity under a prescribed product clock permits hidden correlations. Invariance of each commuting record factor under the \emph{actual joint modular group} forces independence. A \slink{12}{finite-time estimate} bounds how much a fixed pulse can reveal when these clocks nearly agree.
+
+All rates below are per specified sample or unit of logarithmic scale. The model provides no conversion into laboratory power or gravitational entropy.
+\pg{02}{What counts as replenishment?}{A RATE FOR A STATIONARY INPUT}
+Let $\sigma$ be the chosen equilibrium reference for one incoming cell. It can include several arms. For a stationary sequence $\Omega$ of locally normal states define the available divergence rate in nats
+\[
+ D_n=D(\Omega_{1:n}\Vert\sigma^{\otimes n}),\qquad
+ d_{\rm in}=\lim_{n\to\infty}D_n/n=\sup_n D_n/n .
+\]
+The chain rule gives $D_{m+n}=D_m+D_n+I(1{:}m\,;\,m+1{:}m+n)$, so superadditivity proves the limit, possibly infinite. The rate vanishes exactly when all finite blocks have the product reference law. Uniform one-cell marginals alone leave the mutual information terms open.
+
+\subh{A ledger valid with memory}
+Start a device $R$ independently of the inputs, at finite divergence $F_R$ against its own reference. Include all blank data and memory. For a product-reference-preserving channel delivering distinct ports $O_i$ with references $\sigma_i$,
+\[
+ \sum_{i=1}^n D(O_i\Vert\sigma_i)
+      \le F_R+D_n-D(R_{\rm out}\Vert\sigma_R).
+\]
+Use data processing followed by the chain rule. A conserving unitary gives equality after including discarded records and all remaining correlations. With initial device correlations add their mutual information on the right. This bounds the information \emph{delivered} even when the outputs are correlated. It gives no automatic conversion of all incoming divergence.
+
+If a port changes a binary probability by $g_i$, Pinsker gives $2g_i^2\le D(O_i\Vert\sigma_i)$. If the port must retain $N$ independent blank positions of $X$ and agree with them at mean mismatch $\delta$, the cost is at least $N[H(2/3)-H(\delta)]$ by \alignstudy{p.~5}. Here $H$ is binary entropy in nats.
+
+\boxx{\tagline{Numerical scale}
+A fresh trace arm supplies $F_0=D(\tau\Vert\psi)=0.0563133113895$ nats against the marked reference. Restoring such an arm on an independent output port each tick requires at least that much input per tick. One persistent device of bounded initial resource contributes zero to the limiting rate.}
+\pg{03}{Modular time and changes of scale}{TWO ACTIONS ON THE SAME ARITHMETIC CORE}
+Use the positive reduction $U=(0,\infty)\times\Zh$ of the rational adelic action as in \core{pp.~3--5}. Set $k=-\log x$, with $x>0$ the real coordinate. On integrated positions the Haar trace and lifted weight are
+\[
+ \dd\Tr=\e^{-k}\dd k\,\dd y,\qquad \dd\Psi=\dd k\,\dd y
+\]
+with Haar probability on $\Zh$. A rational arrow $w_q$ sends $(k,y)$ to $(k-\log q,qy)$ where defined. The Tomita--Takesaki group of $\Psi$ and the dual action obey
+\[
+\begin{array}{lll}
+ \sigma_t^\Psi(f)=f,&\sigma_t^\Psi(w_q)=q^{-\ii t}w_q,&\Tr\circ\sigma_t^\Psi=\Tr,\\
+ \theta_s f(k,y)=f(k-s,y),&\theta_s(w_q)=w_q,&\Tr\circ\theta_s=\e^{-s}\Tr .
+\end{array}
+\]
+Both preserve $\Psi$. Only $\theta$ translates the support of a position strip.
+
+\subh{A recurrence obstruction}
+For any fixed sampling step $\Delta$ there are integers $n_j\to\infty$ with $q^{-\ii n_j\Delta}\to1$ simultaneously for all rational labels. Use simultaneous recurrence in each finite torus and diagonalize. The orthogonal rational Fourier decomposition then gives strong recurrence of the implementing unitaries, also on any fixed finite number of replicas.
+
+Suppose distinct sampled copies of a port algebra commute. For $A,B$ in the port, $[A,\sigma_{n_j\Delta}^\Psi(B)]=0$ implies $[A,B]=0$ by the strong limit. Such a port cannot be a fresh noncommutative record. Even for commuting $l$-outcome measurements in the normalized stationary corner the Shannon rate is zero. At a return lag $m$, the probability $\epsilon$ of disagreement with the original reading tends to zero by recurrence. In fact, for commuting readouts with projections $P_i$, $\epsilon=\frac12\sum_i\|\sigma_{m\Delta}(P_i)-P_i\|_{2,\psi}^2$. Predict each later reading from its predecessor $m$ steps back. The entropy of $n$ readings is at most
+\[
+ m\log l+(n-m)[H(\epsilon)+\epsilon\log(l-1)] .
+\]
+Take $n\to\infty$ first. This concerns a commuting process. A destructive measurement and its new apparatus require their own account. Shannon rate alone does not bound the divergence rate of p.~2.
+\pg{04}{Is there a hidden one-way shift?}{RIGIDITY OF A SINGLE ARM}
+\subh{Continuous motion on the positive core}
+Consider a normal automorphism commuting with the full modular group on $U$. Its action on positions is a pullback by an invertible measurable map $S$ since positions are exactly the fixed algebra. The $q$ eigenspace consists of diagonal multiples of $w_q$ by Fourier uniqueness. Its maximum initial projection is the domain $P_q$ of the arrow. Hence all $P_q$ are fixed and each arrow changes only by a phase on its range. Covariance gives $S(qX)=qS(X)$ on every admissible rational move.
+
+The ratios of the real and each finite coordinate of $S(X)$ to those of $X$ are invariant and thus constant by ergodicity of the reduction. Zero coordinates are null. The domains $P_{1/p^j}$ fix all finite valuations. Ergodicity here follows by saturating an invariant set in the rational relation, which gives a central projection in the ambient factor. Consequently $S(x,y)=(a x,u y)$ for $a>0$, $u\in\Zh^\times$. In a continuous one-parameter group the unit part is trivial by projection to finite quotients, and $a=\e^{ct}$. Phases on arrows can remain.
+
+For nonzero drift there is no invariant normal probability on $U$. Equal translates of one log strip partition the space. Even an invariant singular state normal on the arithmetic window gives that window zero weight, by covering it by countably many bounded strips. The invariant $\Psi$ is a weight of infinite total mass.
+
+\subh{A stronger result on the finite window}
+Write $R$ for the finite factor on the window of p.~5 and $h=\dd\psi/\dd\tau\in L^2(\tau)$. Any normal unital $\psi$-preserving endomorphism $\alpha$ preserves the unique normalized trace. It fixes $h$, since $\tau(h\alpha(h))=\psi(\alpha(h))=\psi(h)=\tau(h^2)$ by truncation and $\|\alpha(h)\|_2=\|h\|_2$. It therefore commutes with modular time.
+
+Now $\alpha(P_q)\le P_q$ and trace gives equality. The domains recover the valuations by \meas{pp.~4--5}. The same covariance argument works even for a possibly many-to-one $S$. Its real coordinate is fixed by $h$ and its finite coordinate differs by a fixed unit. Hence the diagonal image is onto. Undo each arrow phase using that image. The endomorphism is onto as well. This excludes a proper unilateral shift of the original arm, leaving extensions with new records open.
+\pg{05}{A real throughput of adelic positions}{WHERE THE POSITIVE CONSTRUCTION STARTS}
+With $L_j=\operatorname{lcm}(1,\ldots,j)$ let
+\[
+ T(y)=\inf_p(1+v_p(y_p))\log p,\qquad
+ W=\{(k,y):0<k<T(y)\}.
+\]
+The choice of endpoints is immaterial. The class-space cutoff of \core{p.~4} implies $\Prb(T>k)=1/L_{\lfloor\e^k\rfloor}$ for $k\ge0$. The arithmetic state and the trace on $R=1_W M1_W$ have position laws
+\[
+ \dd\psi=1_W\dd k\,\dd y/Z,\qquad
+ \dd\tau=1_W\e^{-k}\dd k\,\dd y/V.
+\]
+Here $M$ denotes the positive core, $Z=\E T=0.96857439\ldots$ and $V=\E(1-\e^{-T})=0.60240889\ldots$. The trace density relative to $\psi$ is $Z\e^{-k}/V$.
+
+\subh{Entry and departure}
+Take the support translation toward increasing $k$ at unit speed. A position with mark $y$ spends time $T(y)$ in the window. For $s>0$,
+\[
+ \Psi(W\setminus\theta_s W)=\Psi(\theta_s W\setminus W)
+ =\E\min(s,T)=s\qquad(0<s\le\log 2)
+\]
+where the last equality uses $T\ge\log 2$. This is a genuine crossing rate of one Haar unit per unit of scale. Stationary residence gives $\psi$. The normalized trace gives less weight to older residents.
+
+\boxx{\tagline{A possible source without a separate waiting clock}
+Give each trajectory a predecessor and a successor. At the next entrance read the trajectory just ending its wait, provided it is still in $W$. The next entrance supplies the timing. The remaining question is what law describes the spacings.}
+
+A weight of trajectories determines their mean measure. A stationary random array of entrances, its density and the choice of neighbor require separate examination. For example, a unit lattice with uniformly random origin and independent Haar marks has the same intensity as a unit Poisson process, but every successive gap is exactly one.
+\pg{06}{The nearest entrance gives the trace law}{A CONDITIONAL STATIONARY CONSTRUCTION}
+Take $N$ independent replicas of $\Psi$ restricted and normalized on a log strip of length $L=N/\eta$. Sort by entrance time. The ordered marks are still independent Haar. Any fixed number of internal spacings converge jointly to independent exponentials of rate $\eta$ by the simplex law on p.~7. Equivalently, bounded counts about a bulk location tend to the independent counts of a stationary marked Poisson process by the multinomial limit.
+
+\subh{Read the previous trajectory once}
+In event order, starting at an entrance, a gap $k$ and the preceding mark $y$ have law $\eta\e^{-\eta k}\dd k\,\dd y$. Accept if $k<T(y)$. Write
+\[
+ Z_\eta=\int_W\e^{-\eta k}\dd k\,\dd y,\quad
+ \dd\mu_\eta=Z_\eta^{-1}1_W\e^{-\eta k}\dd k\,\dd y .
+\]
+The probability of acceptance is $\eta Z_\eta$, the rate per unit of scale is $\eta^2 Z_\eta$, and the accepted labels in event order are independent with law $\mu_\eta$. Their values need not be independent of the arrival times. At $\eta=1$ the accepted rate is $V$ and $\mu_1=\tau$ on positions.
+
+\subh{How much of the rule is determined?}
+Among renewal inputs with positive gaps independent of Haar marks, the accepted law is exactly $\tau$ only for unit exponential gaps. Indeed the accepted gap distribution is the original gap law times $\Prb(T>k)$ up to normalization. This factor is everywhere positive. Cancellation and normalization give $\e^{-k}\dd k$. Reading at the second successor even at unit density gives instead the weight $k\e^{-k}$ before restriction. That rule is equally translation covariant.
+\[
+ D(\mu_\eta\Vert\psi)=\log(Z/Z_\eta)+\eta\,\partial_\eta\log Z_\eta,\quad
+ \partial_\eta D=\eta\,\operatorname{Var}_{\mu_\eta} k .
+\]
+\boxx{\tagline{Calibration}
+The trace law identifies the spacing law within this class if the output is prescribed. The one-body invariant measure does not prescribe independent entrances or their intensity. Reversing the Poisson line gives the same spacing statistics.}
+\pg{07}{The price of changing the reference}{A FINITE REPLICA TEST}
+At unit density let $P_N$ retain each of the $N-1$ successive labels or its failure flag. Let $Q_\tau,Q_\psi$ be independent-slot models with the same success probability $V$, and respective conditional position laws $\tau,\psi$. We obtain
+\[
+ D(P_N\Vert Q_\tau)=O(\log N),\qquad
+ \frac1N D(P_N\Vert Q_\psi)\longrightarrow V F_0=0.0339236393\ldots .
+\]
+For $m$ gaps of total length $s$ the simplex density is
+$N![(N-m)! L^m]^{-1}(1-s/L)_+^{N-m}$.
+The sum fraction $s/L$ is beta distributed with parameters $m,N+1-m$. Its mean and log complement give the divergence against $m$ independent exponential gaps,
+\[
+ K_{N,m}=\log\frac{N!}{(N-m)!N^m}
+ +(N-m)(H_{N-m}-H_N)+\frac{Nm}{N+1},
+\]
+with $H_n$ harmonic numbers. At $m=N-1$ this is $\tfrac12\log(2\pi N)-1-\gamma_{\rm E}+o(1)$. Data processing gives the first bound. Change reference by adding $\E_{P_N}\sum_{\rm success}[\log(Z/V)-k]$. The single-gap density $(1-k/N)_+^{N-1}$ and dominated convergence give the second limit.
+\begin{center}
+\includegraphics[width=.96\linewidth]{spacing.pdf}
+\end{center}
+At $N=4096$ the trace bound is $0.000855$ nat per replica. The arithmetic divergence lies between $0.03391$ and $0.03477$. The plot uses \code{gaps.csv}{numerical evaluations of the bounds}. Relative to the actual image of the initial reference the input has zero divergence. Replacing that image by independent arithmetic blanks creates the apparent credit. A small divergence per replica alone gives no global approximation in trace distance.
+\pg{08}{Why the quantum doubling test fails}{THE MISSING PART OF A TRACE RECORD}
+Let $\Phi$ be a faithful normal reference on the input, for instance the product of the normalized strip states. On the diagonal no frequency test is visible. To use the same marked quantum transition $q>1$, an implementation $A$ must also retain its frequency under the source clock. The modular identity for such an eigenoperator gives
+\[
+ \sigma_t^\Phi(A)=q^{-\ii t}A
+ \quad\Longrightarrow\quad
+ \Phi(AA^*)=\Phi(A^*A)/q .
+\]
+The trace on the destination arm demands equal nonzero source and target masses $m$. If the frequency is exact, both tests cannot be within $\epsilon$ of $m$ unless
+\[
+ \epsilon\ \ge\ m\,\frac{q-1}{q+1}.
+\]
+Indeed $m-\epsilon\le(m+\epsilon)/q$. This obstruction survives every number of replicas. It applies to a unital representation carrying the tested products, or directly to a proposed transition with its two measured masses.
+
+\subh{If the frequency is allowed to move}
+Extract the $q^{-\ii t}$ component $A_q$ by modular averaging. Fourier orthogonality in both state norms gives
+\[
+ \Phi((A-A_q)(A-A_q)^*)=
+ \Phi(AA^*)-\Phi(A_q^*A_q)/q
+ \ \ge\ \Phi(AA^*)-\Phi(A^*A)/q .
+\]
+The equal-mass implementation must carry at least a fraction $1-1/q$ of its target weight outside the prescribed frequency.
+
+\boxx{\tagline{Doubling}
+For the compressed $w_2$ the \code{stream.py}{window integral} gives $m=\tau(w_2^*w_2)=0.1699989660655\ldots$. Pure doubling requires error at least $0.0566663220$ in one of the tests. With exact masses at least half the target weight has another frequency.}
+
+A proposed second use of the gap labels faces another difficulty. Moving one sorted endpoint by $-\log q$ changes the two neighboring spacings by opposite amounts until the order changes. Independent position statistics alone give no independent actions on those labels.
+
+A neutral encoding with compensating arrows may represent an abstract tracial slot. Its energy action has changed. To couple it as the original bare arm one must account for those arrows and their records. This argument does not forbid all state preparation after the gap measurement.
+\pg{09}{Can distant primes keep paying?}{A SHARP HEIGHT TEST ON ONE ARM}
+Let $\sa_{P,B}$ be the unital von Neumann algebra generated by the bare $w_{a/b}$ with reduced numerator and denominator at most $B$ and all prime factors at least $P$. Allow arbitrary words in the generators. As $P\to\infty$ with $B\ge P$ and $\log B/\log P\to\alpha\in[1,\infty]$,
+\[
+ \boxed{\displaystyle
+ D(\tau|_{\sa_{P,B}}\Vert\psi|_{\sa_{P,B}})
+ \longrightarrow (1-1/\alpha)F_0 .}
+\]
+This is a maximum generator height test. It grants free access to the algebra they generate.
+
+\subh{The part the arrows cannot see}
+Put $v=\e^k$. On $S=\{v<P,\ p\nmid y\text{ for all primes }P\le p\le B\}$ all nonidentity generators and their adjoints vanish. A denominator must divide $y$, and an integer multiplier at least $P$ would leave the real window. Enlarge the algebra to scalars on $S$ and the full corner on its complement. The divergence lost there is $\tau(S)D(\tau_S\Vert\psi_S)$ for normalized restrictions, since the two densities are diagonal. Below $P$ the indicated primes are independent of $v$. Thus $\tau(S)\to1/\alpha$ by Mertens' product theorem and $D(\tau_S\Vert\psi_S)\to F_0$. This proves the upper bound.
+
+\subh{Recover a real depth or an erasure}
+Observe the largest allowed $q>1$ whose domain contains the point, or one if none. This cannot exceed $v$. On $1+\epsilon<v<K$, any prime $b\in[P,B/K]$ dividing $y$ allows a prime numerator $a$ with $v-\epsilon<a/b<v$ for large $P$ by the prime number theorem, uniformly on a compact interval. The denominator exceeds the shell index, so all required small divisibilities survive. The real shell requirement only weakens.
+
+The probability of no such divisor tends to $1/\alpha$ for $\alpha>1$, just as for $[P,B]$. Let $\epsilon\downarrow0$ and $K\uparrow\infty$. Under either law the observation converges in distribution to its $v$ marginal with probability $1/\alpha$ replaced by an independent erasure at one. Since $v$ has no atom there and carries the full likelihood ratio, lower semicontinuity gives the matching bound. For $\alpha=1$ the upper bound suffices.
+\boxx{\tagline{One resource seen at many heights}
+At $\alpha=2$ the limiting fraction is one half. Full recovery requires $\log B/\log P\to\infty$. Arbitrarily many such readings on one arm still observe a single depth likelihood. They do not add independent copies of $F_0$. See the \code{tail.csv}{finite upper estimates}.}
+\pg{10}{What actual modular inclusions require}{FULL FACTORS VERSUS A PRESCRIBED CLOCK}
+The prime test recovers the same depth repeatedly. There is only one divergence $F_0$ on that arm. A proposal for independent arrivals therefore needs additional record factors. What if the full preparation determines their modular clocks?
+
+\boxx{\tagline{Independence theorem}
+Let $A_i$ be mutually commuting factors in a von Neumann algebra $M$ with faithful normal state $\Omega$. If every $A_i$ is globally invariant under $\sigma_t^\Omega$, the joint state on every finite collection is product.}
+Takesaki's conditional expectation theorem gives an $\Omega$-preserving expectation $E_i$ onto $A_i$. For $b$ in the other factors, bimodularity gives $E_i(b)\in A_i\cap A_i'=\mathbb C$. Hence $\Omega(ab)=\Omega(a)\Omega(b)$ for $a\in A_i$. Induct. If each restricted clock is the prescribed arithmetic clock, its state is $\psi$ by uniqueness on the factor. Thus $d_{\rm in}=0$. Preserving only the global state under the \emph{reference} product group is weaker.
+
+\subh{A one-sided inclusion already suffices for split finite arms}
+Suppose $M=A_i\bar\otimes B$ with $A_i$ finite factorial. Relative to any faithful normal product state the Connes cocycle implements the difference of modular groups. At a forward time the inclusion implies $u(A_i\otimes1)u^*\subseteq A_i\otimes1$ for a unitary $u$ in $M$. Write $u(a\otimes1)=(\alpha(a)\otimes1)u$. Some normal slice $v$ of $u$ on $B$ is nonzero. Then $va=\alpha(a)v$, so $v^*v$ is scalar. Finiteness makes the normalized isometry unitary, and $\alpha$ is onto. Invariance at all forward times thus gives full invariance. No such split hypothesis is imposed on general quantum field nets.
+
+\subh{What about an infinite supply?}
+In the product representation an invariant normal state for the bilateral shift equals the product state. A translated local observable tends weakly to its scalar expectation, by testing on finite excitations and using the uniform norm bound. Normality passes this to the state. A different stationary stream can still exist as a locally normal preparation in another representation. A supply built from infinitely many trace arms is a new global input even though the trace of a single arm is canonical.
+\pg{11}{Testing a source with two replicas}{QUANTITATIVE LOCAL CONSISTENCY}
+For a finite block state $\Omega$ take two independent replicas and exchange just record $i$ between them, writing $S_i$ for this automorphism. The arithmetic comparison of \prev{atg/inclusions/atg-inclusions.pdf}{Replicated inclusions, pp.~12--13} uses the specified average $(1+S_i)/2$. Preservation of the replicated state by this average forces $\Omega=\Omega_i\otimes\Omega_{\ne i}=:\pi_i$, since this is the first marginal after the exchange. Conversely a product across that cut passes.
+
+\subh{The price of a failed swap}
+For faithful finite matrices, with the same formulas under finite logarithmic integrability, put
+\[
+ J_i=D(\Omega^{\otimes2}\Vert S_i(\Omega^{\otimes2}))
+     =2[D(\Omega\Vert\pi_i)+D(\pi_i\Vert\Omega)] .
+\]
+Move the involution from the logarithm to the state. Each exchanged marginal is $\pi_i$, and $\Omega,\pi_i$ give the same mean of $\log\pi_i$. The chain rule and data processing therefore give
+\[
+ D_n\le\sum_i D(\Omega_i\Vert\sigma_i)+\tfrac12\sum_i J_i .
+\]
+Exchanging entire independent cells can pass while the individual records inside fail. The physical choice of the replicated unit matters.
+
+\subh{A uniform error in the modular generators}
+In finite matrices write $K=\log\Omega-\log\bigotimes_i\sigma_i$. Suppose $\|[K,u_i]\|\le\epsilon_i$ for every local unitary. Haar averaging over that site gives $K_i$ on the complement with $\|K-K_i\|\le\epsilon_i$. Normalize $\exp(\log\bigotimes_i\sigma_i+K_i)$ to obtain $\pi=\sigma_i\otimes\pi_{\ne i}$. With $z=\|\Omega-\pi\|_1$,
+\[
+ D(\Omega\Vert\pi)\le \epsilon_i z-z^2/2\le\epsilon_i^2/2 .
+\]
+Indeed the symmetrized divergence is bounded by $\epsilon_i z$ and Pinsker bounds the reverse term. The left side covers the local marginal cost plus mutual information with the rest. Summing gives $D_n\le\frac12\sum_i\epsilon_i^2$ with no dimension factor. In particular an error vanishing in root mean square over sites excludes a positive supply rate for this test. The next page needs only a fixed receiver.
+\pg{12}{What a finite-time receiver can detect}{A MODULAR STABILITY ESTIMATE}
+For a faithful state of trace density $h$ in a finite factor, a bounded self-adjoint generator $G$ and $U_s=\e^{\ii sG}$, set
+$e(t)^2=\|\sigma_t^h(G)-G\|_{2,h}^2$ with $\|A\|_{2,h}^2=\tau(h A^*A)$. Then
+\[
+ \frac12\|U_s h U_s^*-h\|_1
+ \le |s|\|[G,\sqrt h]\|_2
+ \le |s|\left(\int_{-1}^1 e(t)^2\dd t\right)^{1/2}.
+\]
+The first step factors the difference of the two squares and integrates the commutator. For the second use the joint spectral measure of left and right multiplication by $h$ on $G$. Self-adjointness symmetrizes the two levels $a,b>0$. With $x=\log(a/b)$ their commutator weight is $(a+b)(1-\sech(x/2))$. The time average has weight $(a+b)(1-\sin(x)/x)$. For $|x|\le2$ the first parenthesis is at most $x^2/8$, the second at least $2x^2/15$. Otherwise the second is at least $1/2$. This proves the bound, including the factor of two from integration instead of averaging. The \code{clocks.py}{matrix tests} also check the exact identity
+\[
+ \|[G,\sqrt h]\|_2^2=\int_{\mathbb R}\sech(\pi t)e(t)^2\dd t
+\]
+by the Fourier transform of the hyperbolic secant.
+
+\subh{Hidden resources can escape a finite list}
+For any finite list of tested primes, choose more unused odd primes than tests. The signs of the unit digits modulo the unused primes, according to whether they are squares, are independent fair bits even conditional on depth. Choose a nonempty product trivial on all tested prime multipliers by linear dependence over $\mathbb F_2$. The density $1+\delta f_1 f_2 f_3$ using independent copies of this product preserves every proper marginal and leaves all tested arrow clocks unchanged, yet has positive divergence for $0<|\delta|<1$.
+
+If the list grows to all marks, every fixed bounded-strength arithmetic pulse becomes insensitive to such a moving source. Its reference clock fixes it, and the norm-summable generator tail tends to zero. More generally convergence of the actual clocks on the fixed pulse in the displayed mean square forces vanishing new contrast.
+For example, the \code{clocks.py}{finite construction} uses the signs at $13,17,19$ to hide a bit from all multipliers of numerator and denominator at most ten. It hides from the original position clock as well. Revealing it with a new receiver is a different test.
+\pg{13}{A stationary source with equilibrium marginals}{CONSTRUCTION WITH AN EXPLICIT INCOMING COST}
+We now give a positive model. Its purpose is to isolate exactly which incoming information can replace the depleted trace arm. Use a single persistent middle arm in $\psi$. At every encounter supply two outer records independently of the past as one joint cell, plus a flag record. Each outer record consists of arms 1 and 3, with marginal $\mu=\psi\otimes\psi$. The flag is a fair diagonal sign $F=\pm1$ in a further $\psi$ arm, for instance the first unit digit at three interpreted as a sign.
+
+\subh{A reducing two-level cell}
+Use $r=6/5$, $v_i=\e^{k_i}$ and the lower positions
+\[
+ r<v_1<2,\quad 1<v_3<4/3,\qquad
+ \gcd(y_1,60)=5,\qquad y_3=36z\quad(z\ \text{squarefree}).
+\]
+The upper positions are obtained by $(r,r^{-2})$. Only these two positions can communicate from the lower one through any original pulse mark. A reduced ratio $d/e$ must have $d\mid6$, $e\mid y_1$ and $\sqrt3/2<d/e<2$, leaving only $1,r$. Both endpoints satisfy the window tests. As in \res{p.~4}, the lower and upper masses are $a,ra$ with
+\[
+ a=\frac{\log(5/3)\log(4/3)}{15\cdot36\,\zeta(2) Z^2}.
+\]
+Let $f=1$ on the lower level, $-1/r$ on the upper and zero elsewhere. Its mean is zero. Prepare each cell with density against the product reference
+\[
+ \boxed{H_\delta=1+\delta F f(X_1)f(X_2),\qquad |\delta|<1.}
+\]
+Here $X_1,X_2$ label outer records. This diagonal tilt commutes with the reference density, is faithful and leaves every proper subset of the three records exactly at product equilibrium. The cells are independent and identically distributed. Hence the stream is stationary under translation of cells and reference modular time.
+
+\boxx{\tagline{What is supplied}
+The correlation and the order of encounters are explicit input choices. No middle reset, conditional pulse strength or extra phase standard is supplied. The actual joint clock changes with the tilt.}
+\pg{14}{The original generator converts the correlation}{ONE SHARED ARM AND TWO OUTER RECORDS}
+On each triple use the original pulse generator in \res{p.~2},
+\[
+\begin{aligned}
+ G&=\sum_{z>1}\lambda_z(V_z+V_z^*),\qquad
+ \lambda_z=\tau(w_z^*w_z)^2\tau(w_{z^2}^*w_{z^2}),\\
+ V_z&=\e^{\ii\eps\log(x_1/x_2)\log z}\,w_z\otimes w_z\otimes w_{1/z^2}.
+\end{aligned}
+\]
+Here $\eps=\pm1$ is fixed. Run $\exp[\ii s(G_1+G_2)]$ on the two triples sharing arm 2. The common marked modular energy is conserved. In the dressed outer basis the selected move raises one outer level with middle operator $B=x_2^{-\ii\eps\log r} w_r$. Set
+\[
+ P=B^*B,\quad Q=BB^*,\quad b=\psi(P),\quad
+ \psi(Q)=b/r,\quad j=\psi(PQ),\qquad t=s\lambda_r .
+\]
+Unlike the trace calculation these two middle domain weights differ.
+
+\subh{A conditional excess of symmetric outcomes}
+At flag $F$, set $d=\delta F$. The four incoming masses in units of $a^2$ are $(1+d,r-d,r-d,r^2+d)$. Only the symmetric combination of $01,10$ couples to the other two levels. The antisymmetric mass stays $a^2(r-d)$. The symmetric mass minus that mass is
+\[
+\begin{aligned}
+ E_d&=a^2d\,A(t),\\
+ A(t)&=\big[(1+1/r)(b-j)+(1+r)(b/r-j)\big]\sin^2(\sqrt2\,t)\\
+ &\hspace{12pt}+\tfrac12(2+r+1/r)j\sin^2(2t).
+\end{aligned}
+\]
+On $P\setminus Q$ the symmetric state couples to $11$ with amplitude $\sqrt2$ in coupling units. Its incoming partner weighs $(r^2+d)/r$ after pulling back the middle measure. Subtract $r-d$. On $Q\setminus P$ the partner weighs $r(1+d)$. On $PQ$ their average couples with amplitude two. This gives the formula including every spectator address in this sector.
+
+Since $0<j<b/r$ and the frequencies are incommensurable, $A(t)>0$ for every nonzero strength. The conditional sign is exactly the input sign $d$.
+\boxx{\tagline{Where the coherence lives}
+Exchange symmetry rules out a preference for $01$ over $10$ in this experiment. The probability difference $E_d$ instead gives twice the real off-diagonal element between the words in the dressed basis. They have the same product of level ratios, so a common marked modular delay leaves this element invariant.}
+\pg{15}{The same exchange can run either way}{A FIXED CONTACT ON NEUTRAL WORDS}
+On a fair active data bit, good denotes agreement with a retained record and bad the opposite order. The two have equal energy. At flag $+1$ exchange $(\mathrm{bad},+)$ with $(\mathrm{good},-)$, where the second symbol is the symmetric or antisymmetric outcome. At flag $-1$ exchange the opposite pair. Leave everything else alone. This fixed controlled SWAP is an explicitly chosen neutral comparator.
+
+Read $W=F(\Pi_+-\Pi_-)$ on the pulse output, with zero off the two-word event. Its expectation $g=a^2\delta A(t)$ gives a good probability shift $g/2$ after the comparator. Without the flag the mean excess vanishes. For two independent blank sites in each bank with upper probability $2/3$, the active event has probability $16/81$.
+\begin{center}
+\includegraphics[width=.97\linewidth]{directions.pdf}
+\end{center}
+At $s=1000$, $\lambda_r=0.000422141397\ldots$, $b=0.164862423\ldots$ and $j=0.021565408\ldots$. For $\delta=1/2$ the gain on active data is $1.460503\,10^{-9}$. Including inactive bank positions gives $2.884944\,10^{-10}$. Replacing $\delta$ by $-\delta$ reverses the direction at equal cost under precisely the same pulse and comparator.
+
+\boxx{\tagline{What persists}
+The claim is a nonzero stationary bias for fresh tests. Its size is small and a fixed bias alone does not give vanishing alignment error. It provides a recurring source for a neutral register. Identifying a contact that couples it to a particular comparison is a separate physical requirement.}
+\pg{16}{One middle arm works indefinitely}{WHY MARGINAL RESET IS ENOUGH FOR THIS TEST}
+Tracing out the flag leaves the two outer records in the exact product $\mu^{\otimes2}$. Together with the middle in $\psi$ this is the invariant marked product. Only the comparator sees the flag. With no feedback, tracing out the spent records and data returns the middle marginal to $\psi$. Future cells remain independent of it. Past outputs can remain correlated.
+
+\subh{A stationary two-sided realization}
+At each tick apply the contact and shift the line by one. For a past of length $n$, run $n$ encounters starting from $\psi$ and attach an independent future. Tracing off the oldest output gives the prescription for $n-1$ since the middle marginal returns to $\psi$. These consistent marginals define an invariant state for the update. The translation, fresh input law and encounter unit are specified here.
+
+\subh{Does the time average see the bias?}
+The measurement of $W$ gives a stationary classical process. The state and measured effects commute with the marked reference clock. Therefore each conditioned middle state remains diagonal if the initial middle is diagonal, since its centralizer is position. The measurement has positive transition kernels $T_w$ for $w=0,\pm1$ on middle positions. Write $T=\sum T_w$, $T_W=\sum wT_w$. The averaged transition $T$ preserves $\psi$.
+
+There is a positive $\psi$ probability $h_*$ that the second outer record's third finite coordinate is squarefree. Then its third real reciprocal coordinate is below four. No nonidentity mark acts on that triple, since the numerator must be one and a denominator at least two violates the real window. Thus
+\[
+ T=h_* T_1+(1-h_*)T_2 ,
+\]
+where $T_1$ is exactly the \res{pp.~7--8} single-pulse middle kernel and $T_2$ is Markov preserving $\psi$. The reduction uses the unflagged product input. For $s\ne0$ only constants are fixed by $T_1$. Strict convexity in $L^2(\psi)$ and contraction then give the same result for $T$.
+
+For lag $k\ge1$, $\E W_0W_k=\psi(T_W T^{k-1}T_W1)$. The mean ergodic theorem makes the Ces\`aro covariance vanish. Summing covariances with triangular weights proves
+\[
+ n^{-1}\sum_{\ell=1}^n W_\ell\ \longrightarrow\ g
+ \quad\text{in }L^2\text{ and almost surely}.
+\]
+Almost sure convergence uses the pointwise ergodic theorem and uniqueness of the limit. This gives no uniform mixing time.
+\pg{17}{The stationary supply has a price}{THE COMPLETE INPUT AND THE TWO CLOCKS}
+In one cell the three incoming records have product reference $\sigma$. Their joint divergence comes entirely from the three-record correlation. Conditioning on the flag gives the incoming cost per encounter
+\[
+\begin{aligned}
+ d_{\rm in}&=\tfrac12[D(\delta)+D(-\delta)],\\
+ D(d)&=a^2\big[(1+d)\log(1+d)+2(r-d)\log(1-d/r)\\
+ &\hspace{75pt}+(r^2+d)\log(1+d/r^2)\big].
+\end{aligned}
+\]
+The blank middle adds zero. The whole marked unitary preserves the marked energy and the von Neumann entropy. For $n$ encounters the divergence of the final joint state from the product reference is exactly $n d_{\rm in}$ if all outputs are retained and the comparator is unitary. Every marginal, correlation and unused sector shares that budget.
+
+\subh{The clock of the actual preparation}
+Let $\Omega_d$ denote the tilted input at one fixed flag including the middle. Its modular automorphisms acquire the extra conjugation by $H_d^{\ii t}$ with $H_d=1+d f(X_1) f(X_2)$. A transition changing one factor sees a phase controlled by the other. For $U$ the pulse alone, the cost $D(U\Omega_d U^*\Vert\Omega_d)$ equals the change in its own modular energy. Write $g_0=1+d$, $g_b=1-d/r$, $g_2=1+d/r^2$, and $B_{ij}=(g_i-g_j)\log(g_i/g_j)$. Divided by $ra^2$ this cost is
+\[
+\begin{aligned}
+ &\sin^2(\sqrt2\, t)\big[(b-j)B_{b2}+(b/r-j)B_{b0}\big]\\
+ &\qquad+j\left[\tfrac12\sin^2(2t)(B_{b0}+B_{b2})+\sin^4(t)B_{02}\right].
+\end{aligned}
+\]
+The first terms pair the symmetric state with each partner as on p.~14. On the intersection the two partners also exchange with probability $\sin^4 t$. The unchanged complement contributes zero. Thus the pulse changes the actual modular energy for every $s\delta\ne0$.
+
+This quantity compares to a different reference. Adding it to $d_{\rm in}$ would count the same experiment twice. These single-encounter statements use the marginal with earlier outputs set aside.
+\pg{18}{What the stationary calculation establishes}{CHECKS, SOURCES AND LIMITS}
+At $\delta=1/2$ and $s=1000$, the independent cell and reused middle give the following figures in nats per encounter. The last two rows concern active fair data.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Incoming correlation $d_{\rm in}$ & $1.3505791\,10^{-8}$\\
+Change in the preparation's own modular energy & $2.6275123\,10^{-9}$\\
+Information in the sign with the branch retained & $5.7171564\,10^{-11}$\\
+Information in the pooled data bit & $4.2661383\,10^{-18}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $d_2(z)=\log 2-H((1+z)/2)$, the last two costs are $m d_2(g/m)$ and $d_2(g)$, $m=2ra^2$. The branch flag records whether the one-upper sector occurred. The control sign has been used and then averaged out. These are alternative readouts. Each is below the total supply. A small per-encounter cost can support a small persistent signal only with continued arrivals.
+
+\subh{Verification}
+The \code{checks.txt}{run log} includes \code{crossings.py}{spacing integration}, \code{stream.py}{168 direct pulse and comparator tests}, and \code{clocks.py}{modular, prime and finite-time checks}. The matrices include overlapping source and target positions. The \code{signal.csv}{signal table} uses the arithmetic window on the selected reducing sector. No claim about a sum over other sectors is needed. Numerical quadrature and finite matrices illustrate the analytic results.
+
+For modular expectations see M.~Takesaki, \did{10.1016/0022-1236(72)90004-3}{Conditional expectations in von Neumann algebras}, J. Funct. Anal. 9 (1972), 306--321. The measured core and the original pulse conventions are linked on pp.~3 and 14. The prime estimate uses the prime number theorem and Mertens' product theorem.
+
+\boxx{\tagline{Next test}
+Can the original overlapping interaction produce the incoming three-record correlation from an explicitly identified larger state while paying its divergence rate? A proposed answer must identify the conserved reference on that larger system, the rate at which it loses information, and which neutral coupling reads the sign.}
+\end{document}
