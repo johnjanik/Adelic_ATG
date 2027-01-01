@@ -1,0 +1,371 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the field axioms produce a boundary entropy?},
+pdfsubject={Free fields, shared arithmetic records and a locality test for modular compensation},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.E}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Boundary entropy and modular compensation\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{e4a1199}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/e4a1199e9650928b4270d5e2b1d79d678e15d9c5/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/boundary/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\pg{01}{Can field axioms produce boundary entropy?}{RESULTS AND SCOPE}
+For the two cuts $M_b\subset M_a$, we seek a shared physical system whose entropy change from the reference reproduces the signed modular compensation. The target from \last{pp.~2--3} is
+\[
+ L_{a,b}=\K_a-\K_b,\qquad
+ \Delta S_b-\Delta S_a+L_{a,b}=D_a-D_b\ge0 .
+\]
+All changes are taken from the same reference. $\K_x$ is the change in one-sided modular energy, $\Delta S_x$ the matter entropy excess and $D_x$ the relative entropy. The split requires finite terms or justified limits.
+
+\boxx{\tagline{Answer}The Wightman and Osterwalder--Schrader frameworks constrain the field theory. They leave the area response undetermined. We construct a shared record whose entropy change equals $L_{a,b}$ on regulated systems. For a uniform probe the signed response follows the transverse arithmetic measure. No observable confined to shrinking collars of the cuts works in the selected current.}
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{experiments.pdf}
+\end{center}
+{\small A. Both matter marginals stay fixed. Retaining the measurement labels gives the target exactly. B. At fixed mean energy the required response is one bit. The upper bound for any two outputs of dimension $2^{16}$ from one copy tends to zero.}
+
+\subh{The useful distinction}
+An entropy readout, an independently localized degree of freedom and a gravitational area have different tests. Pages 2--5 give obstructions. Pages 6--9 give constructions. Pages 10--14 test covariance, resources and transverse geometry. Units are $\hbar=c=k_{\rm B}=1$. Entropies use nats unless marked in bits.
+
+
+\pg{02}{What the two axiom systems establish}{A RELATIVISTIC CONTROL MODEL}
+Wightman theory describes vacuum fields on Minkowski space using Hilbert space positivity, covariance, the spectrum condition, locality and regularity of field distributions. The Osterwalder--Schrader (OS) framework reconstructs a relativistic theory from suitable Euclidean correlations. It uses reflection positivity as well as Euclidean symmetry, permutation symmetry, regularity and clustering in the vacuum setting. Reconstruction requires the appropriate growth hypotheses.
+
+They are related formulations for specified classes of theories. General curved spacetimes need not admit the global structures of either. Imposing the four-dimensional formulations at the outset would supply a background dimension and metric structure. The arithmetic construction of \emerge\ gives a selected chiral net on a line. This study makes no claim of four-dimensional reconstruction from that net.
+
+\subh{A theory satisfying both frameworks}
+Consider a free massive real scalar in four spacetime dimensions. Its Euclidean covariance is $(-\partial^2+m^2)^{-1}$. For a test supported at positive Euclidean times the reflected quadratic form equals
+\[
+ \int\frac{\dd^3p}{(2\pi)^3\,2\omega_p}
+ \left|\int_0^\infty e^{-\omega_p t}\widetilde f(t,\mathbf p)\dd t\right|^2\ge0,
+ \qquad \omega_p=\sqrt{|\mathbf p|^2+m^2}.
+\]
+Wick expansion gives Gaussian reflection positivity. The reconstructed Wightman field has the positive mass shell as its one-particle spectrum. Independent copies preserve these properties.
+
+\boxx{\tagline{What is fixed}Under the Bisognano--Wichmann hypotheses the vacuum modular group of a wedge implements Lorentz boosts, with rapidity $-2\pi t$ in a common convention. This fixes the boost normalization, once the wedge and Lorentz structure are given. It supplies no gravitational field equation.}
+
+{\small \did{10.1007/BF01645738}{OS I} and \did{10.1007/BF01608978}{OS II}. For the correction and growth conditions see \source{2104.02090}{Kravchuk, Qiao and Rychkov, \S9}. See \did{10.1063/1.522898}{Bisognano and Wichmann} and \source{1803.04993}{Witten, \S5.3} for the wedge result.}
+
+
+\pg{03}{An area divergence and a physical area}{TWO INDEPENDENT CHECKS}
+\tagline{A surface term can appear}In the free scalar control model, introduce a plane of transverse area $A$ and a proper-time cutoff $\epsilon^2$. For the usual flat-space entanglement entropy, the leading term obtained from the heat kernel is
+\[
+ S_{\rm matter}=\frac{A}{48\pi}\int_{\epsilon^2}^\infty
+                  \frac{e^{-m^2s}}{s^2}\dd s
+           =\frac{A}{48\pi\epsilon^2}+O(A m^2|\log(m\epsilon)|).
+\]
+This uses the given transverse metric, a particular regulator and a large planar patch, ignoring perimeter effects. With $N$ independent scalars the result multiplies by $N$. Neither the geometry nor the boost normalization changes. A dependence on the area of a supplied surface can reflect short-distance correlations across it.
+
+\subh{Identical flat scalar correlations allow different responses}
+Extend this same scalar to backgrounds with scalar curvature $\mathcal R$ using a term $\xi\mathcal R\phi^2/2$ in the Euclidean action. Every choice of $\xi$ gives identical flat scalar correlations. The metric variation, including the choice of improved stress tensor, depends on $\xi$. In the same proper-time prescription the leading one-loop shift in the gravitational entropy density is
+\[
+ \delta\!\left(\frac1{4G}\right)_{\!\rm div}
+       =\frac{1-6\xi}{48\pi\epsilon^2}.
+\]
+In particular, $\xi=0$ and $1/6$ have different responses despite agreeing on all flat correlations of $\phi$. See \source{1104.3712}{Solodukhin, Eqs.~(30)--(31), (141)--(142)}. Contact terms, entropy associated with curvature couplings and a bare gravitational action matter when comparing generalized entropies. This example concerns the information supplied by the flat scalar field alone.
+
+\boxx[alert]{\warn{Consequence for ATG}Even exact reconstruction of such a field would leave a choice of coupling to a dynamical metric. To obtain $A/(4G)$, one still needs a physical area, its response and a comparison with a separately measured long-range coupling.}
+
+
+\pg{04}{A sharp boundary can be empty}{A RINDLER PLANE AND TWO CHIRAL CUTS}
+\tagline{The four-dimensional example}Let $M$ be the right wedge algebra of the free scalar on p.~2. Wedge duality gives $M'$ as the left wedge algebra. The center of $M$ is scalar. Indeed a central element is fixed by the modular group, so its vacuum vector is boost invariant. On every positive-particle sector the boost shifts all longitudinal rapidities by the same amount. An invariant square-integrable wave function must vanish. The vacuum separates $M$.
+
+An operator in every shrinking spacetime collar of the bifurcation plane commutes with every compact region strictly inside either wedge, by spacelike separation for a sufficiently thin collar. Thus it lies in $(M\vee M')'=\mathbb C\one$. This theory passes the axioms without a sharp shared matter algebra on the plane. For wedge duality see \source{math-ph/9910032}{Gaier and Yngvason, Theorem 5.3}.
+
+\subh{The ATG current gives a direct test}
+In the selected chiral vacuum representation the one-particle norm for a real smear is $\int_0^\infty p|\widehat f(p)|^2\dd p$. Smooth compact smears avoiding the two cut points are dense in this norm. To see it, extend $f$ smoothly with compact support into the closed upper half-plane. Around one cut use
+\[
+ \chi_\epsilon(r)=
+ \begin{cases}
+  1&r\le\epsilon^2,\\
+  \log(\epsilon/r)/\log(1/\epsilon)&\epsilon^2<r<\epsilon,\\
+  0&r\ge\epsilon .
+ \end{cases}
+\]
+Its Dirichlet energy is $\pi/\log(1/\epsilon)$. Multiplying the extension by $\chi_\epsilon$ gives energy tending to zero by the product rule. The homogeneous trace inequality controls the boundary norm by this energy, as seen by minimizing with the harmonic extension. Remove both small pieces and smooth away from the cuts.
+
+By locality, an observable confined to every shrinking joint collar commutes with the Weyl operators of these dense smears. Strong continuity and vacuum Fock irreducibility force it to be scalar. The same applies to spectral projections of an affiliated observable. This argument concerns the original net. New constraints, a different representation or an extended algebra require separate analysis.
+
+
+\pg{05}{Three meanings of a shared degree of freedom}{WHY THE DISTINCTION MATTERS}
+Define the excess entropy difference of candidate systems $B_a,B_b$ by
+\[
+ F(\rho)=[S(B_b^\rho)-S(B_a^\rho)]-[S(B_b^\sigma)-S(B_a^\sigma)] .
+\]
+The target $F=L_{a,b}$ is affine in $\rho$ wherever the modular expectations exist. For the next two arguments use finite matrices on the entire convex input space. Keep the channels fixed and take finite entropies.
+
+\subh{One output channel and a fixed initial record}
+If $S(T\rho)-S(T\sigma)$ is affine, the concavity gap for any pair of inputs is zero. For outputs $u,v$ and $m=(u+v)/2$ this gap equals
+\[
+ S(m)-[S(u)+S(v)]/2=[D(u\Vert m)+D(v\Vert m)]/2.
+\]
+It vanishes exactly when $u=v$. Hence $T$ is constant on the family. One ordinary output entropy with a fixed starting record cannot give a nonzero $L$ on that family. Pure states alone would be a different test.
+
+\subh{Two subalgebras of the original matter}
+Now let the outputs be restrictions to two unital subalgebras with the inherited trace. Affineness of $F$ implies equality of the two concavity gaps for every pair. Hence two states agree on the first subalgebra exactly when they agree on the second. Test states $\one/d\pm tH$ with arbitrary traceless Hermitian $H$ and small $t$. The two self-adjoint subspaces have equal orthogonal complements under the trace pairing. They coincide, so $F=0$.
+
+Allowing two traces on the same algebra can add a term $(\rho-\sigma)(\log z)$, where the second trace has central density $z$ relative to the first. It vanishes on a factor. Allowing arbitrary output channels instead leaves room for different conditional multiplicities.
+
+\boxx{\tagline{A shared record with two resolutions}A common classical flag can carry the same information at both cuts. Additional conditional randomness can then give different entropies. The following construction realizes this option. It uses replicas for incompatible measurements, outside the single-copy hypotheses above.}
+
+
+\pg{06}{A shared register from reference probabilities}{EXACT CONSTRUCTION FOR RATIONAL SPECTRA}
+At each cut $x$ use a faithful reference density $\sigma_x=\sum_i\lambda_{x,i}P_{x,i}$ in ordinary matrix trace convention. Combine equal eigenvalues into one projector. First suppose $m_{x,i}=D\lambda_{x,i}$ are integers for a common denominator $D$. These are counts per eigenvector. A rank-$r$ eigenspace accounts for $r m_{x,i}$ of the $D$ reference atoms.
+
+\subh{A fixed experiment for arbitrary inputs}
+Measure the spectral labels of the two references on independently prepared copies, one per cut. The shared record is $\alpha=(i_a,i_b)$ with probability $p_\alpha$. Its two marginals are $\rho_x(P_{x,i})$. These marginals suffice even with a different joint coupling. A single input need not admit a joint sharp measurement.
+
+Retain $\alpha$ at both ends. Given $\alpha$, a second coordinate at cut $x$ is uniform on $m_{x,i_x}$ residues. Use the same independent Haar draw $z\in\widehat{\mathbb Z}$, reading $z\bmod m_{x,i_x}$ at each end. Both readouts are thus functions of the same record. The initial readout need not determine the final one. To compute both, a lift modulo the least common multiple of the two counts suffices.
+
+\boxx{\tagline{Entropy identity}The diagonal pointer state is a direct sum with blocks $p_\alpha\one_{m_{x,i_x}}/m_{x,i_x}$. Thus
+\[
+ \begin{aligned}
+ S(B_x^\rho)&=H(p)+\log D+\rho_x(\log\sigma_x),\\
+ S(B_b^\rho)-S(B_a^\rho)&=\rho_b(\log\sigma_b)-\rho_a(\log\sigma_a).
+ \end{aligned}
+\]
+After subtracting the same difference on $\sigma$ we get exactly $F=\K_a-\K_b$. No expectation value of the target is supplied as input.}
+
+\subh{What would force these counts?}
+Resolve each rank-$r$ label with an additional uniform sublabel among $r$ choices, kept at both ends. At the reference, each resolved label at cut $x$ has probability $\lambda_{x,i}$. If that label together with its residue must be flat over the allowed pairs, each pair has probability $\lambda_{x,i}/m_{x,i}$, forcing $m_{x,i}\propto\lambda_{x,i}$. The converse holds as well.
+
+This condition identifies a particular lift of the modular state with a trace. Having both functionals does not require such a lift or retention of both labels. Multiplying all counts at one cut by an integer leaves $F$ fixed. Squaring the counts doubles it.
+
+
+\pg{07}{A test with unchanged matter marginals}{NONCOMMUTING CUT MEASUREMENTS}
+Let $M_a$ be two qubits $A,B$ and $M_b$ the second qubit. The intervening algebra is $A$. For Pauli matrices $X,Z$ set
+\[
+ q=\frac{\one+Z/3}{2},\quad
+ r=\frac{\one+(\sqrt{15}X-Z)/12}{2},\quad
+ \sigma=\frac23|0\rangle\langle0|\otimes q+
+         \frac13|1\rangle\langle1|\otimes r.
+\]
+This test rotates one conditional doubling state. It is a chosen reference, with no claim that ATG selects the rotation. The joint eigenvalues are $(4,2,2,1)/9$ and the marginal eigenvalues on $B$ are $(11,7)/18$. The lifted reference logarithms fail to commute. Their commutator has Frobenius norm $0.2398144$.
+
+\subh{Change only the correlations}
+Take $\rho_t=\sigma+tZ\otimes Z/4$, $|t|\le0.4$. Positivity follows from $1/9>0.4/4$. Both marginals are constant. In the two blocks, the nonscalar parts of the reference logarithm are $(\log 2)Z/2$ and $(\log 2)(\sqrt{15}X-Z)/8$. Hence
+\[
+ L(t)=-\frac{5\log 2}{16}t .
+\]
+With $D=18$ the distinct counts are $8,4,2$ and $11,7$. Directly summing the entropies of the two resulting distributions gives the following nats.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$t$ & Target & Shared labels & Labels erased\\\midrule
+$-0.4$ & $0.086643$ & $0.086643$ & $0.073591$\\
+$-0.2$ & $0.043322$ & $0.043322$ & $0.034770$\\
+$0.2$ & $-0.043322$ & $-0.043322$ & $-0.031043$\\
+$0.4$ & $-0.086643$ & $-0.086643$ & $-0.058608$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Erasing means retaining just the residue value padded into the common alphabet. The \code{register.py}{calculation} also tests 100 complex input states and denominator doubling. In this run the retained-label gains agree to within $2\times10^{-15}$ nats. See the \code{register.csv}{table} and \code{checks.txt}{log}. The irrational bases cost additional precision in a real arithmetic implementation.
+
+
+\pg{08}{From weights to a common Haar record}{INFINITE SPECTRA AND APPROXIMATION}
+\tagline{Finite trace version}Take faithful densities $h_x$ relative to normalized traces and jointly record their positive spectral values $s_a,s_b$ on two copies. Let $\nu$ be the joint label distribution on the reference copies, and $q$ that on the signal copies. Assume finite relative entropy $D(q\Vert\nu)$ and integrable logarithms under both laws. Define
+\[
+ w_x=\frac{s_x}{\max(s_a,s_b)}.
+\]
+On the common label space times a uniform unit interval with trace measure $\nu\otimes\dd u$, give the extra coordinate the conditional uniform law on $[0,w_x]$. Both are obtained by scaling the same Haar uniform variable. The trace entropy of this distribution is
+\[
+ S_\tau(B_x^\rho)=-D(q\Vert\nu)+\int\log w_x\dd q .
+\]
+Subtracting first across cuts and then from the reference gives exactly $L$. The label is an external record of two measurements. Even if the diffuse probability algebra embeds in the original finite corner, the preparation of this law is a separate operation. For arithmetic expectations preserving both trace and state, $L=0$ already by \last{p.~5}.
+
+\subh{Ordinary entropy for the oscillator regulators}
+For countable eigenvalues $\lambda_{x,i}$ in ordinary trace convention, keep $\alpha$ as before. Put $u_x=\log_p(\lambda_{x,i_x}/\min_y\lambda_{y,i_y})$ for a prime $p$. Round each $u_x$ up or down to adjacent integers $k_x$ with conditional mean $u_x$. Retain both integers in the common flag. Read the first $k_x$ digits of the same independent Haar $p$-adic integer. The entropy is
+\[
+ H(\alpha,k_a,k_b)+\mathbb E[k_x]\log p .
+\]
+The common terms cancel again. The identity is exact for finite label entropy and finite mean lengths. Bounded mean reference surprisal at each cut suffices by the classical relative entropy inequality. Any prime works.
+
+For the finite-mode regulators in \prior{pp.~4--8}, each reference is thermal after a canonical change of modes. The excess differences converge to $L$ on the coherent mixtures and signed shears studied there. This proves convergence of numbers. Existence of a single limiting degree of freedom with finite entropy or compatible readouts under refinement remains open.
+
+
+\pg{09}{A detector that leaves the interval untouched}{ONE COPY AND TWO SILENT FAMILIES}
+Let $\iotaI=M_a\cap M_b'$ and $d=b-a>0$. A coherent pulse $W(h)\Omega$ with smooth support strictly beyond $b$ has the vacuum state on $\iotaI$. By the coherent formula $L=2\pi d E_h$ with $E_h=\pi\int |h'|^2$. A more stringent test uses
+\[
+ \Psi_\epsilon=e^{\ii\epsilon\Phi(g)\Phi(h)}\Omega
+\]
+with $g$ strictly left of $a$. The unitary commutes with $\iotaI$, including all products of interval observables. Put $N_g=\int_0^\infty p|\widehat g(p)|^2\dd p$. With the Hilbert transform $Hf(v)=\pi^{-1}{\rm pv}\int f(u)/(v-u)\dd u$, the right stress change from \prior{pp.~7--10} is
+\[
+ \delta T(v)=-\epsilon\pi h'(v)Hg'(v)
+              +\epsilon^2\pi N_g |h'(v)|^2,\qquad v>a .
+\]
+The one-sided boost weights differ by $2\pi d$ throughout this right support. Thus $L=2\pi d\int_b^\infty\delta T(v)\dd v$, with both signs possible. The two-bump derivative at cuts 0 and 1 is $0.07369021919$ nats.
+
+\subh{An exterior measurement}
+Fix a compact window $J\subset(b,\infty)$ for $h$, and take $w$ smooth with compact support in $(b,\infty)$, equal to $2\pi d$ on $J$. The current stress $Q=T(w)$ is affiliated with $M_b$ by the local Sugawara construction, see \source{math/0306425}{Carpi, \S4, Proposition 4.1}. Its vacuum-subtracted mean equals $L$ on both families and their mixtures. Smooth smears have finite second moments here. Conjugation on this support adds a smooth displacement or a smooth multiple of the commuting $\Phi(g)$ to the current. Wick expansion then gives finite norms on the vacuum.
+
+Measure the effects $(1-|Q/\log 2-k|)_+$ for $k\in\mathbb Z$. They sum to one and interpolate the spectral value with mean $k$ equal to $\ip{Q}/\log 2$. Keep $k$ and read $(-k)_+$ Haar bits first, $(k)_+$ bits second. The common flag entropy is finite by the finite first moment. Its cancellation gives the desired difference. The nonselective square-root instrument fixes $\iotaI$ pointwise by commutation. This detector uses a selected exterior window and gain, with no autonomous write at the earlier cut.
+
+
+\pg{10}{Why the detector cannot simply be shrunk}{LOCALIZATION AND VACUUM NOISE}
+\tagline{No finite collar is enough}Put the previous supports outside any prescribed bounded neighborhoods of both cuts and of the intervening interval. The joint unitary commutes with their entire matter algebra. Every channel fed only by this restriction, including arbitrarily many independent copies, sees the vacuum input. Its reference-subtracted response is exactly zero. The nonzero $L$ on p.~9 rules it out, even with unbounded output dimension. This concerns a record reconstructed from those observations. An independently evolving record could already carry exterior information.
+
+\tagline{A separate test for arbitrary inputs}If a joint matter and pointer channel leaves every interval observable unchanged for all inputs, its unital Heisenberg map fixes that algebra. It then preserves multiplication by interval operators on either side, by equality in the Schwarz inequality. All resulting pointer effects commute with $\iotaI$. A Weyl pulse supported inside $(a,b)$ leaves these effects at vacuum values but has $L=2\pi^2\int_a^b(v-a)|f'(v)|^2\dd v>0$. Universal nondisturbance is stronger than the silent-state test.
+
+\subh{Why a sharp stress integral needs care}
+A tempting single observable for all profiles is the stress smeared with
+\[
+ w_0(v)=2\pi[(v-a)_+-(v-b)_+] .
+\]
+In the current normalization $T=(4\pi)^{-1}{:}J^2{:}$, the vacuum two-point kernel of $J$ is $\int_0^\infty p\,e^{-\ii p(v-u)}\dd p$. For smooth compact $w$, Wick contraction gives
+\[
+ {\rm Var}_\omega T(w)=\frac1{8\pi^2}\iint_{p,q>0}
+ pq|\widehat w(p+q)|^2\dd p\dd q
+ =\frac1{48\pi^2}\int_0^\infty k^3|\widehat w(k)|^2\dd k .
+\]
+Taper the constant tail smoothly far to the right. The second derivative contains $2\pi(\delta_a-\delta_b)$ plus a smooth compact term. The two corners alone contribute at frequency cutoff $\Lambda$
+\[
+ \frac16\int_0^\Lambda\frac{1-\cos(kd)}k\dd k
+ =\tfrac16\log(\Lambda d)+O(1).
+\]
+The smooth taper changes the ultraviolet result by a bounded term. For $d=1$ the last doubling in the \code{variance.csv}{numerical check} gives slope $0.1666648$ versus $1/6$. A formal difference of one-sided boost integrals can have finite means while this vacuum variance diverges.
+
+\boxx[alert]{\warn{Domain of the result}This excludes a direct finite-variance sharp smearing in the vacuum. It does not exclude a quadratic form, a regulated difference of entropies, or a different algebra of gravitational observables.}
+
+
+\pg{11}{Two obstructions even with global access}{CONSISTENCY AND MEMORY}
+\subh{A stationary finite record on the whole line}
+Suppose each cut $x$ has one ordinary entropy $S_x^\rho\ge0$ independent of which other cut it is paired with. Assume $S_x^\omega$ is finite and stationary, as for a translation-covariant record with invariant vacuum. Fix one right pulse of energy $E>0$, with $S_b^\rho<\infty$ for a cut before the pulse. The entire family $a<b$ lies in vacuum as far as intervening observations are concerned. Exact compensation requires
+\[
+ S_a^\rho=S_b^\rho-2\pi(b-a)E .
+\]
+Sending $a$ to $-\infty$ is impossible. Even a law on successive pairs of fixed spacing would telescope to the same contradiction. A finite range of cuts, a changing background or an entropy with no lower bound evades this argument. The paired apparatus on pp.~6--9 need not give the same $B_a$ when its partner cut changes.
+
+\subh{Fixed memory on a single pair of cuts}
+Mix the vacuum with probability $1-t$ and a coherent pulse strictly right of $b$ of energy $E_*/t$ with probability $t$. Every interval measurement still gives vacuum statistics. The mean energy is $E_*$ and $L=2\pi d E_*$ for all $t>0$. For $m$ copies, the trace distance from the vacuum input is at most $r=1-(1-t)^m$ by separating the all-vacuum term. For any two output channels of dimension at most $D$ and $r\le1/2$, entropy continuity gives
+\[
+ |F|\le 2[H_2(r)+r\log(D-1)]\longrightarrow0
+\]
+for fixed $D\ge2,m$. Here $H_2$ is binary entropy in nats. The bound applies to fixed auxiliary states and deterministic readouts. See \source{quant-ph/0610146}{Audenaert}.
+
+\boxx{\tagline{One-bit test}Set $d=1$, $E_*=\log 2/(2\pi)$, $m=1$ and $t=1/1024$. Even $16$ bits at each end give $|F|\le0.053598$ bits. Exact equality requires $\log_2 D\ge500.558$. These are necessary bounds. The \code{capacity.csv}{table} also tests two and eight copies. A fixed budget on every branch would change this family.}
+
+
+\pg{12}{How far toward area can we go?}{A SIGNED TRANSVERSE RESPONSE}
+The arithmetic marking already yields a transverse probability $\nu$ on the inverse limit $X$ of primitive residue pairs. A cell at modulus $m$ has mass $1/N_m$, where $N_m=m^2\prod_{\ell\mid m,\,\ell\ {\rm prime}}(1-\ell^{-2})$. The selected one-particle space is $L^2(X,\nu)\otimes L^2(\R_+,\dd p/p)$. See \horizon{pp.~3--5}.
+
+\subh{Use a single collective perturbation}
+Take a real cylinder profile $e$ with $\int e^2\dd\nu=1$. In the shear on p.~9 replace both smears by $e\otimes g,e\otimes h$. Move the cut from $a$ to $a+d$ only on a clopen set $C$. Both supports stay outside the full intervening interval. On the state and regulator families of p.~9, the compensation obeys
+\[
+ \boxed{L(C)=2\pi d\left[\int_b^\infty\delta T(v)\dd v\right]
+                         \int_C e(z)^2\dd\nu(z),\qquad b=a+d.}
+\]
+
+\tagline{Proof}Refine the cells so $e$ and $\one_C$ are constant on each. The collective smear is a sum over orthogonal normalized cell modes with coefficients $e_j\sqrt{\nu_j}$. On the right of $a$, conjugating a cell current adds the displacement due to $h$ times this coefficient and the collective $\Phi(e\otimes g)$. In the linear stress term the vacuum contraction with this field gives a second copy of the coefficient. In the quadratic term the square already occurs and the collective variance is $N_g$. Each stress change is therefore $e_j^2\nu_j\,\delta T$. Vacuum modular expectations add over product cells even for the correlated input. The coherent polarization computation in \prior{pp.~7--8} applies componentwise. Subtract the cut weights and sum on $C$.
+
+For $e=1$ and $L(X)\ne0$ the ratio $L(C)/L(X)=\nu(C)$ holds for either sign, with the same result after refinement. For example the cell with even first coordinate modulo two carries one third. The resulting signed measure depends on the perturbation. No uniform finite resource claim enters this direct limit.
+
+
+\pg{13}{A numerical check under refinement}{THE INTERVENING MODE STAYS FIXED}
+Put three oscillators in each residue cell. The smears are translates of $(1-u^2)_+^4$ and its negative derivative centered at $-2.5,0,2.5$. The cuts are at $-1.25$ and $1.25$. We reuse the normalization and Gibbs matrix calculation from \last{p.~12}. The reference is the current vacuum on each triple, independent across cells. Each oscillator has infinitely many occupation levels.
+
+For normalized real weights $c_j$ act with
+\[
+ \exp\!\left(\ii\epsilon\bigg[\sum_j c_j X_{{\rm left},j}\bigg]
+                          \bigg[\sum_j c_j X_{{\rm right},j}\bigg]\right).
+\]
+The middle algebra is unchanged because its observables commute with both collective positions. The early observer keeps middle and right modes. Moving the cut on $C$ drops the middle modes there. The \code{cells.py}{calculation} constructs the joint symplectic shear and computes modular energies from the full retained covariance, keeping correlations across cells.
+
+\subh{Change the profile while keeping the cells fixed}
+Take $C$ to mean an even first coordinate. Exactly one third of primitive pairs are in $C$ for each tested modulus. We use equal amplitudes and, separately, twice the amplitude inside $C$, renormalizing the total norm each time.
+\begin{center}
+\begin{tabular}{rrrcc}
+\toprule
+Modulus & Cells & In $C$ & Uniform & Doubled in $C$\\\midrule
+2 & 3 & 1 & 0.333333 & 0.666667\\
+4 & 12 & 4 & 0.333333 & 0.666667\\
+6 & 24 & 8 & 0.333333 & 0.666667\\
+8 & 48 & 16 & 0.333333 & 0.666667\\
+12 & 96 & 32 & 0.333333 & 0.666667\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both signs $\epsilon=\pm0.001$ give the displayed fractions. The \code{cells.csv}{20 comparisons} differ from the prediction by at most $5.70\times10^{-11}$. Total compensation at negative and positive $\epsilon$ is approximately $-4.509$ and $4.540$ millionths of a nat. The corrected gains remain positive. These are finite probe results. Their absolute values need not coincide with the full field values on p.~9.
+
+
+\pg{14}{What would turn the response into area?}{INTERPRETATION AND NEXT TEST}
+\tagline{A relative measure is available}Uniform probes turn the signed response into a positive fraction after division by its total. Both the longitudinal current normalization and the perturbation strength cancel. The nonuniform control on p.~13 shows why specifying the probe matters.
+
+\subh{The field tests do not select transverse lengths}
+Let $n$ be the first modulus distinguishing two residue points, and $L_m=\operatorname{lcm}(1,\ldots,m)$. The \horizon{p.~5} compares two lengths on the same marks,
+\[
+ d_{\rm ATG}=\frac{1}{1+\log n},\qquad d_c=\frac1{L_{n-1}}.
+\]
+For the first, every set of positive mass has infinite Hausdorff $s$-measure for every finite $s>0$. The second has $\HH^2_{d_c}(C)=\nu(C)/\zeta(2)$ with the diameter convention used there. Raising $d_c$ to $0<\alpha<1$ gives dimension $2/\alpha$. All have the same cylinder measurements. The longitudinal correlation functions and their time reflection tests are insensitive to these changes. A full spacetime covariance requirement would have to specify how transverse displacements act on the fields.
+
+\subh{An independent target for a boundary theory}
+For an independently defined boundary algebra and dynamics, evaluate the same state at each cut with no knowledge of its comparison partner. Test the following properties together.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Recover the two signed responses while all local interval statistics remain unchanged. Give a causal account of how exterior information enters.
+\item On triples of cuts, identify the same intermediate boundary state in both comparisons. Test the arithmetic refinements with both profiles on p.~13.
+\item Explain the entropy subtraction or physical range of cuts that avoids p.~11. Compute the geometric response independently of the target and compare its normalization with far-field gravity.
+\end{enumerate}
+\boxx{\tagline{Conclusion}ATG supplies a family of exact entropy readouts and a signed transverse response. A sharp local carrier fails. A physical boundary carrying a constraint or a renormalized entropy remains a candidate. Its emergence and the coefficient $1/(4G)$ are open.}
+
+\end{document}
