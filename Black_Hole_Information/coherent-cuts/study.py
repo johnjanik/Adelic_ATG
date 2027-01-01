@@ -63,10 +63,11 @@ def heading(s):
     y+=16;text(M,y,s,'SB',12,teal);y+=7
 def begin(i,section,title,sub):
     global y,page
+    assert c.getPageNumber()==i
     page=i
     c.bookmarkPage('p'+str(i));c.addOutlineEntry(title,'p'+str(i),level=0)
     text(M,36,'ADELIC  ATG     /     BLACK HOLE INFORMATION','SB',8.1,teal)
-    text(R,36,'COHERENT TRANSITIONS    /   %02d  OF  22'%i,'SB',8.1,grey,'right')
+    text(R,36,'COHERENT TRANSITIONS    /   %02d  OF  24'%i,'SB',8.1,grey,'right')
     segment(M,48,R,48,ink,1.15)
     text(M,72,section.upper(),'SB',8.4,orange)
     text(M,104,title,'SerB',26.8)
@@ -153,12 +154,12 @@ begin(1,'Result   /   Directional information in an arithmetic exchange','A cohe
 note('An obstruction and a conditional construction','The original dynamics do not force this. They hide a transition even when all position histories are given. With an independently addressable exchange of matching records between replicas, a forward test and a return test recover a fixed share of the directional signal of the original doubling bit.')
 p('An accessible transition can have almost no response in the reference state while its source projection has a large response.')
 table([('Question','Finding','Pages'),
-       ('Can the old data identify an arrow?','An internal sign prevents identification','2–4'),
-       ('Can position weight be missed?','Over one eighth in a fixed example','5–6'),
+       ('Can the old data identify an arrow?','A sign hides every new label','4, 21'),
+       ('Can position weight be missed?','Over one eighth in a fixed example','5–6, 20'),
        ('Does normalizing cure weak response?','A direct test can lose almost everything','7–8'),
        ('What protects the signal?','Compare a forward and a return test','9–10'),
        ('Can the exchange supply these?','Yes, given a specified replica operation','11–18'),
-       ('How much geometry follows?','The bound concerns particular sources','19–22')],[205,239,U-444],right=[2],row=23)
+       ('How much geometry follows?','The bound concerns particular sources','19–24')],[205,239,U-444],right=[2],row=23)
 heading('The bound at the center of the construction')
 p('For a transition W with source P = W*W, let W′ be its translate by either cut and P′ its translated source. In the common vacuum Ω, an equal mixture of two coherent success tests has probability at least')
 equation(r'\frac{1}{16}\Vert(P-P^\prime)\Omega\Vert^2.',19)
@@ -204,7 +205,7 @@ p('Both H and S are unchanged when the product of the multipliers is one. The si
 heading('Change the record embeddings by conjugation with U')
 p('The diagonal unitary preserves the product reference state and fixes every position, G, K and their internal histories pointwise. Any products of cut translates of these same fixed operators agree as well. The statement remains true on independent copies with U on each, including permutations of whole copies.')
 equation(r'U w_2^{(1)} U^*=w_2^{(1)} S.',19)
-p('In the first realization w<sub>2</sub> on arm one is invariant along v. In the second realization its v vacuum slice vanishes by the third sign. Its v weight becomes its entire source mass ψ(P<sub>2</sub>), approximately 0.28436. The same argument applies to a real quadrature. Thus even the relative cut response can differ with the old observations held fixed.')
+p('In the first realization w<sub>2</sub> on arm one is invariant along v. In the second realization its v vacuum slice vanishes by the third sign. Its v weight becomes its entire source mass ψ(P<sub>2</sub>), approximately 0.28436. The same argument applies to a real quadrature. Page 21 covers every individual rational label outside the old powers. Thus even the relative cut response can differ with the old observations held fixed.')
 note('Boundary of the example','Tests include the displayed positions, joint pulses, old marked preparations and ordered histories of those operators. Applying a separately specified operation that exchanges one arm between copies can distinguish the realizations. Whether this operation is available is exactly the issue on page 11.',True)
 end([('Earlier sign',response(13)),('Fair digits',origin(3)),('Original preparations',write(2)),('Replica averaging',repl(9))])
 
@@ -233,7 +234,7 @@ equation(r'B_3\longmapsto (B_3-E)\otimes 1+H_0\otimes e,\qquad d_v(B_3)=\psi(H_0
 p('Every nontrivial third square step kills H<sub>0</sub> on both sides. The steps, all the J<sub>q</sub> and G remain entirely on u. The free diagonal need not stay there. It commutes with positions on the isolated block, where G vanishes.')
 heading('A quantitative separation')
 equation(r'\frac{d_v(B_3)}{\psi(B_3)(1-\psi(B_3))}=0.125056327\ldots>\frac{1}{8},\qquad d_v(J_q)=0.',17.2)
-p('At twice the localization width of e, the mismatch of B<sub>3</sub> is that of e multiplied by ψ(H<sub>0</sub>). The earlier spectral estimate gives a mismatch above 0.0462. The placement works at every rational cutoff and for the infinite pulse.')
+p('At twice the localization width of e, the mismatch of B<sub>3</sub> is that of e multiplied by ψ(H<sub>0</sub>). The earlier spectral estimate gives a mismatch above 0.0462. The placement works at every rational cutoff and for the infinite pulse. Page 20 gives a smaller block that also misses every power of the earlier 3/2 step.')
 note('Both axes are available','The two ambient current inclusions can be kept fixed. If the full finite-coordinate position algebra is observed, H₀ is available as a limit. Its u boost history generates a factor, as on page 17 of the cut study. Sandwich H₀ times e by that factor. Full central support then gives e itself, with no need for a translated probe.')
 end([('Local representation',detect(20)),('Oscillator',detect(8)),('Spectral estimate',response(5)),('History proof',response(17))])
 
@@ -443,7 +444,33 @@ p('The two cuts are named and act on the same inputs throughout. The result does
 end([('Rare cell',response(16)),('Fixed observations',response(18)),('Physical radius',bound(3)),('Independent calibration',cut(3))])
 
 
-begin(20,'Interpretation   /   A different real threshold','A limit on the unscaled exchange','For the bit x ≤ 3/4 there are placements in which every bounded-height pulse step misses the moving part. The infinite tail is too weak to give a uniform fraction by a direct comparison of the raw pulse.')
+begin(20,'Testing the obstruction   /   Grant all the old marks','What if every old power is available?','Give the observer all single-arm shifts by integer powers of b = 3/2, on every arm, as well as all the joint exchanges. There is a common example in which none of the old single-arm shifts on the third record sees its v variance.')
+p('Replace the region E on page 5 by the following smaller one. Require squarefreeness everywhere and impose three particular valuations.')
+equation(r'E_*=\{1/4<x\leq1/3,\ v_2(y)=v_3(y)=1,\ v_{13}(y)=0,\ v_p(y)\leq1\ \forall p\}.',15.4)
+p('The window requires divisibility by 6 here. Multiplication by b takes the real coordinate into the shell requiring 2, but removes its only factor of 2. Division by b takes it below 1/3 and removes its only factor of 3. Larger powers in either direction require a square denominator. Thus even direct compressed shifts by those powers vanish on this region in both orientations.')
+equation(r'F_*=(13/6)E_*,\qquad 13/24<x^\prime\leq13/18.',17.4)
+p('The image has neither a factor of 2 nor a factor of 3. It stays squarefree because the input had no factor of 13. It too admits no nontrivial b power. Every square multiplier is silent on both regions by page 5. The 13/6 arrow only identifies the equal-trace matrix corners in the proof.')
+heading('The lost fraction remains strictly positive')
+equation(r'c_*=\frac{1}{4}\frac{2}{9}\frac{12}{13}\prod_{p\geq5,\ p\ne13}(1-p^{-2})=\frac{13}{28\pi^2},\quad \psi(E_*)=\frac{c_*\log(4/3)}{Z}.',16.4)
+p('Repeat the swap of page 6 with weights 13/19 and 6/19, using a local oscillator of ratio 6/13. Every nonidentity third-arm b power remains on u. Its two tests on v both vanish, while')
+equation(r'd_v(B_3)=\frac{6}{19}\psi(E_*)>0.004412,\qquad \frac{d_v(B_3)}{\mathrm{Var}_\psi(B_3)}>0.02168.',17)
+note('A remaining possibility','Could one use a different single-arm label, chosen after learning all of these histories? The next page applies a family of symmetries to this very example.',True)
+end([('Old preparations',write(2)),('Matrix units',response(16)),('Local modes',detect(8))])
+
+
+begin(21,'Testing the obstruction   /   Every other rational label','No choice of a new label fixes it','In the placement of page 20 use a separate v channel for the entire first arm and keep the second on u. The third record and its measured position variance are unchanged. Hold the same cut actions fixed throughout.')
+p('Fix any rational q outside the powers of b. Choose an integer valuation sum l that vanishes on b and has l(q) ≠ 0. If a prime p ≥ 5 occurs in q, take its valuation. Otherwise take the sum of the 2 and 3 valuations. Failure of both choices would mean q was a power of b.')
+heading('A phase tailored to the label after the data are fixed')
+p('Use the three quadratic characters on leading unit digits at 5,7,11. Some nonempty product χ takes value +1 on both q and b. These are two homogeneous equations on three binary exponents. Any nonempty product remains fair on the arithmetic window by independence of the unit digits.')
+equation(r'H_q=\exp\left(\frac{i\pi\sum_i l(y_i)}{l(q)}\right),\quad S=\prod_i\chi(y_i),\quad U_q=\frac{1+S}{2}+H_q\frac{1-S}{2}.',16)
+p('In the arithmetic algebra the diagonal unitary U<sub>q</sub> fixes all positions, old powers and every joint exchange in any internal ordering. It preserves the state. Composing the old placement with this conjugation leaves all their cut histories unchanged. On a single third-arm q step the phase H<sub>q</sub> changes sign while S stays fixed.')
+equation(r'U_q w_q^{(3)}U_q^*=w_q^{(3)}S.',18.4)
+p('The new v vacuum slice vanishes because the independent first-arm sign has mean zero. The old slice was nonzero. Compress both ends to x ≤ 1/4 on arm three. This is a u projection outside the swapped block. The compressed shift lives on u and is nonzero by taking a sufficiently small real shell and sufficiently divisible finite input.')
+note('Quantifiers in the conclusion','At these same observed data every old power on arm three is silent along v. For each other proposed label there exists a second placement with a different v weight and identical data. The second placement may depend on the proposed label. The result concerns the identification of individual transitions, leaving joint neutral observables available.')
+end([('Original sign test',response(13)),('Quadratures',response(14)),('Independent channels',detect(20))])
+
+
+begin(22,'Interpretation   /   A different real threshold','A limit on the unscaled exchange','For the bit x ≤ 3/4 there are placements in which every bounded-height pulse step misses the moving part. The infinite tail is too weak to give a uniform fraction by a direct comparison of the raw pulse.')
 p('On the tracial second arm, take an integer H ≥ 2. Exclude finite divisibility by all primes at most H on the open upper half. Since the top shell imposes no finite restriction,')
 equation(r'D_H=\{x>1/2,\ v_p(y)=0\ (p\leq H)\},\qquad \tau(D_H)=\frac{1}{2V}\prod_{p\leq H}(1-1/p)\geq\frac{1}{2VH}.',15.5)
 p('The last inequality follows by including all integers 2 through H in the product. A rational multiplier with numerator and denominator at most H needs a forbidden divisor unless integral. Any integer above one overshoots the window. This excludes inverse moves as well, including the corresponding squares.')
@@ -453,6 +480,39 @@ p('For a v displacement the norm of the difference of G and its translate is at 
 equation(r'\frac{\Vert(G^\prime-G)\Omega\Vert^2}{d_v(B)}\leq\frac{4\Lambda_H^2}{d_v(B)}\leq\frac{32}{V^5H^3}\ \longrightarrow\ 0.',17.5)
 note('Scope','The placements vary with H. This excludes a universal raw-pulse estimate for this event. It leaves open a detector using a different transition for each cell, or a protocol that rescales or repeats the weak tail at a price.',True)
 end([('Upper shell',response(16)),('Tail estimates',front(9)),('Alternative measurements',response(19))])
+
+
+begin(23,'Verification   /   Analytic bounds and finite matrices','Checks on the calculation','The supplied script separates arithmetic enclosures from finite matrix experiments. The matrix examples test the probability identities independently of the arithmetic window integrals.')
+heading('Arithmetic computations')
+p('The shared integration routine subdivides the window through shell 64, rounds each endpoint integral outwards and bounds the remaining tail. The two special regions also use Machin’s formula for π with alternating rational bounds. All threshold comparisons are made before decimal formatting.')
+p('The unit character checks run through numerator 100. The real bin test enumerates reduced fractions through numerator 159. The proofs on pages 14 and 21 cover all labels. The coefficient and time estimates use the original coupling and the earlier bound on the sum of the exchange coefficients.')
+heading('A finite experiment with two fresh partners')
+p('Use the four labels 1/4, 1/2, 3/4, 1 on ordinary arms and their squares on the third, with inverse-position or uniform probabilities as appropriate. If an ordinary shift has matrix S, the third arm uses its transpose. This multiplies squared labels by 1/q². Assign each label the cube of the fraction of allowed ordinary starts, then normalize the retained coefficients by their sum.')
+p('Compare the target with a unitary conjugate and evaluate the two success effects directly. The first row has both 3/2 and 2 in the bin. The second isolates doubling. These rows use the tracial target and the original partners with the averaged operation.')
+rows=[r for r in data('experiment') if r['operation']=='averaged' and r['arithmetic_target']=='0' and r['ready']=='0']
+table([('Cells','Full success','Retained pairs','Doubling floor')]+
+      [(r['bins'],*(f"{float(r[k]):.9f}" for k in ('full','paired_terms','doubling_floor'))) for r in rows],
+      [77,141,138,U-356],row=23)
+p('All 16 combinations of bin count, match, target law and partner preparation pass. Two further models test the small direct norm on page 8 and the two-return failure on page 10.')
+note('Interpretation','The finite unitaries test the algebraic inequalities. They are not half-sided modular translations. The arithmetic constants come from the window calculations and the analytic estimates.')
+end([('Arithmetic integrals',front(9)),('Previous finite model',response(20)),('Phase convention',write(2))])
+
+
+begin(24,'Conclusion   /   What arithmetic dynamics supply','The missing comparison','With the original positions, pulse, cuts and earlier single-arm preparations, individual coherent transitions need not be identifiable with a fixed share of the directional position signal.')
+table([('Available data or operation','Implication','Pages'),
+       ('Positions and joint histories','An internal phase hides the response','3–4'),
+       ('All old powers on single arms','A fixed positive share can escape them','20–21'),
+       ('Direct tests on the initial state','Even normalized arrows can be weak','7–8'),
+       ('Forward and return comparison','At least 1/16 of the source mismatch','9'),
+       ('A specified full factor match','Recover the ordered correlation','11–12'),
+       ('Two fresh partners and 64 cells','A fixed fraction on each named axis','13–19'),
+       ('A general real threshold','No universal raw-pulse estimate','22')],[209,237,U-446],right=[2],row=23)
+heading('What distinguishes the successful experiment')
+p('The two endpoints of a single transition share a source projector. Comparing both the outward path and its return transfers the change of this projector into a probability. The partner carries the other rational degrees required by the exchange. Moving only the target makes the correlation observable without an absolute phase standard.')
+p('Equality of the arithmetic states provides a natural possible match. Once its fixed algebra is specified the conditional expectation is unique. The pulse histories alone leave its action on the coherent operators undetermined. An observer may choose to test the correlation, but predicting its value from the original observations requires a physical relation between the copies.')
+note('Next question','Can the original arithmetic preparation and joint pulse histories determine the replicated inclusion on off-diagonal operators, including the match between the square arm of one copy and an ordinary arm of another, at controlled arithmetic cost?')
+p('A solution would have to distinguish the realizations on page 21, or give an invariant alternative using only joint observations. Even then, the measured directional fraction and the absolute size of the weaker direction would remain separate questions.')
+end([('Original problem',response(21)),('Replica inclusions',inc(12)),('Measurement closure',repl(9)),('Null information',bound(2))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
