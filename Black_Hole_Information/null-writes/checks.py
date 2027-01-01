@@ -153,6 +153,31 @@ def slices():
     print("Unit legs: absolute commutator means above .009, 7.5e-11, 4.2e-11.")
 
 
+def echo():
+    # Earliest edges in the middle record. nu(F)-nu(E) >= 2*tau(E)-tau(PQ).
+    lower_edge = d2-win.mass(b, 1/b)[0][1]
+    require(lower_edge > Q(".4012"), "shifted middle mass")
+    rows = []
+    for t in map(Q, (".002", ".01", ".05", ".1", ".25", ".5", "1", "1.5", "2", "2.5", "3")):
+        common = lam**2*a1*a3**2*dp*t*t
+        envelope = sinc_low(t)**2
+        unchanged = common*d2*(envelope*cos_low(t)-err(t,t,d2,dp))
+        odd = common*lower_edge*(envelope*sin_low(t)-err(t,t,lower_edge,dp))
+        rows.append([fmt(x) for x in (t,unchanged,odd,2*odd)])
+        if t == 1:
+            require(unchanged > Q("8.6e-10") and odd > Q("3e-10"), "unit-time reply")
+    table("return", "duration minus_original odd_part two_phase_difference", rows)
+    for eta in (Q(".25"), Q(".5"), Q(".75"), Q("1")):
+        r = ratio(Q(1))
+        require(err(eta, eta, lower_edge, dp) <= eta*err(1, 1, lower_edge, dp), "error scaling")
+    q = lam**2*a1*a3**2*dp
+    sign = q*d2*(sinc_low(1)**2*cos_low(1)-err(1,1,d2,dp))
+    derivative = q*lower_edge*(sinc_low(1)**2*sin_low(1)-err(1,1,lower_edge,dp))
+    print("For equal legs up to one, floors divided by t^2 and t^3:", fmt(sign), fmt(derivative))
+    require(sign > Q("8.6e-10") and derivative > Q("3e-10"), "short-time bounds")
+
+
 if __name__ == "__main__":
     weights()
     slices()
+    echo()
