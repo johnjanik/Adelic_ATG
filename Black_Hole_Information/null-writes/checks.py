@@ -290,8 +290,55 @@ def graph_check():
     print("216-state model: signs, two grades, two-phase identity and direct density calculation checked.")
 
 
+def placements():
+    import numpy as np
+    # Common-time observables on the first arm tested after rotating one of two tags.
+    # These lower bounds use the actual window. The following six-dimensional
+    # calculation verifies the block identities on a separate finite model.
+    qlow = a1*cos_low(1)/4-H(1)/2
+    lower = de*sin_low(2)/16-(2*H(1)+H(1)**2)/4
+    require(qlow>Q(".035") and lower>Q(".004") and
+            2*qlow**2>Q(".00245"), "tag bounds")
+    e = np.diag([1.,0,0,1,0,0])
+    w = np.eye(6,k=-1)
+    w[3,2] = 0
+    T = w@e
+    I = np.eye(2)
+    z = np.diag([1.,-1.])
+    x = np.array([[0., 1.], [1.,0.]])
+    free = np.exp(1j*np.log(1.5))
+    early = (free*T+free.conjugate()*T.T)/4
+    late = (free.conjugate()*w+free*w.T)/4
+    rows = []
+    for theta in [0, 1, .25, .01, .0001]:
+        rotated = np.cos(theta)*z+np.sin(theta)*x
+        U = np.kron(np.eye(6)-T@T.T,I)
+        for i, ctrl in [(1,z),(4,rotated)]:
+            U[2*i:2*i+2,2*i:2*i+2] = ctrl
+        def image(op):
+            return U@np.kron(op,I)@U
+        require(np.linalg.norm(U@U-np.eye(12))<1e-13,"unitary tag")
+        require(np.linalg.norm(image(early@late)-image(early)@image(late))<1e-13,
+                "same logical products")
+        def slice_at(test, j):
+            h = np.zeros(6)
+            h[j], h[j+1] = .6, .8
+            return np.einsum("a,c,abcd->bd", h,h,image(test).reshape(6,2,6,2))
+        a, d = slice_at(early,0),slice_at(late,3)
+        scale = .24*free.real
+        require(np.linalg.norm(a-scale*z)+np.linalg.norm(d-scale*rotated)<1e-13,
+                "two control slices")
+        comm = np.linalg.norm(a@d-d@a, 2)
+        require(abs(comm-2*scale**2*abs(np.sin(theta)))<1e-13,"sine law")
+        rows.append([fmt(y) for y in (theta, lower, 2*float(qlow)**2*np.sin(theta),
+                                     min(2.,8*theta),comm)])
+    table("tags","angle first_floor other_floor other_cap finite_pair", rows)
+    print("Fixed internal statistics, variable second-line slices: checked both tag controls.")
+
+
 if __name__ == "__main__":
     weights()
     slices()
     echo()
     graph_check()
+    placements()
