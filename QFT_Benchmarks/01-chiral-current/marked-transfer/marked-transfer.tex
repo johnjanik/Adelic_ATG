@@ -1,0 +1,440 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Polarization and the cost of renewal},
+pdfsubject={Marked arithmetic coupling and the full adelic extension},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.M}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Polarization and the cost of renewal\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{9821094}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/9821094f13cd6fcbd9e2803ca833a2490f4a0ba5/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/marked-transfer/#1}{#2}}
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared pulses, #1}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/three-record/three-record.pdf}{Three records, #1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Id}{\mathbf 1}
+\begin{document}
+\color{ink}
+\pg{01}{Can arithmetic supply its own polarization?}{QUESTION AND RESULTS}
+\boxx{\tagline{The original pulses can generate a signed phase and convert it into order.}
+A sustained supply has a separate cost. In the measured window, a closed device with finite initial resources cannot keep exporting biased neutral spins. Giving one arm access to all finite adèles permits repeated emission, at the expense of unbounded drift of that very arm.}
+
+\subh{What is new}
+Two copies of the same interaction on four arms generate a relative phase around a square. On another finite orbit, four copies produce all five coefficients of the two-qubit Hamiltonian used in \last{pp.~12--17}, on one sector of its modular response. Even the bare pulse converts an input polarization into a signed population difference. Neither calculation requires putting a phase into a new elementary contact.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+\textbf{At strength 1000 and positive dressing} & \textbf{Result}\\
+\midrule
+\slink{05}{Polarization conditional on the neutral pair} & $-1.91376\,10^{-3}$\\
+Contribution per raw four-arm preparation & $-3.83741\,10^{-13}$\\
+\slink{08}{Order response per unit supplied polarization} & $+4.69021\,10^{-6}$\\
+\slink{14}{Four-arm contribution with the middle uncompressed} & $-2.08052\,10^{-10}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subh{Which part is intrinsic?}
+The interaction fixes the response after the overlap and the measured sector are given. It does not assign the finite digit in the previous experiment to one of the output ports. Nor does it specify a supply of new records. We prove the sign obstruction on \slink{02}{p.~2} and an information bound on \slink{13}{p.~13} that still holds with an unlimited real coordinate and fresh equilibrium partners.
+
+\boxx[alert]{\warn{Scope}
+The source and the order experiment use different arithmetic addresses. We calculate both and price the hypothetical signal if connected. A physical interface between them has yet to be derived. All energies are dimensionless modular quantities.}
+\pg{02}{What the original arrows can distinguish}{THE PULSE AND ITS EXACT SYMMETRY}
+On a positive arm let $v=1/x$, $k=\log v$, $y\in\Zhat$ and $L_j=\operatorname{lcm}(1,\ldots,j)$. In the window $W$ use
+\[
+ v\ge1,\quad y\in L_{\lfloor v\rfloor}\Zhat,\qquad
+ \dd\tau=\frac{\dd v\,\dd y}{Vv^2},\qquad
+ \dd\psi=\frac{\dd v\,\dd y}{Zv}.
+\]
+Haar probability gives $V=0.60240889\ldots$, $Z=0.96857439\ldots$. For $w_q$ the compression of multiplication by $q$ on $(x,y)$, put $b_q=\tau(w_q^*w_q)$ and $\lambda_q=b_q^2 b_{q^2}$. Each ordered triple has generator
+\[
+ G=\sum_{q>1}\lambda_q(V_q+V_q^*),\quad
+ V_q=\e^{\ii\eps\log(x_1/x_2)\log q}
+              (w_q\otimes w_q\otimes w_{q^{-2}}).
+\]
+The sum is over positive rationals, $\eps=\pm1$ is the dressing, and simultaneous contacts use $\exp(\ii s\sum G)$. The three depth increments are $(-1,-1,2)\log q$. The common marked reference is the product of $\psi$'s. The usual input instead puts the trace on slot two. See \res{pp.~2--3}.
+
+\subh{A finite digit cannot be supplied by a radial phase}
+Let $\Gamma$ multiply the finite coordinates by the unit $-1$ at three and $+1$ elsewhere, simultaneously on all arms. It fixes every displayed pulse, real coordinate, valuation test, modular translate for the original references and copy permutation. It reverses $F$, the first nonzero unit digit sign at three. Thus the generated algebra of these controls is even. The statement includes arbitrary strong limits.
+
+In the previous Hamiltonian write $H_{\rm target}=H_{\rm even}+a' F X_b$, with neutral memory and the other tests fixed by $\Gamma$. For any even $H$,
+\[
+ \|H_{\rm target}-H\|\ \ge\
+ \| (1-\Gamma)(H_{\rm target}-H)/2\|=|a'|.
+\]
+Equality is possible if the even remainder is granted. This also excludes a nonzero mean for the odd current on invariant preparations.
+
+\boxx[alert]{\warn{Qualification}
+Full position measurements include $F$. Using it as a control, marking additional residues, or choosing an encoding that changes under $\Gamma$ changes the problem. The obstruction concerns the specified pulses and invariant controls. See \meas{pp.~5--7}.}
+\pg{03}{A square in the original four arms}{TWO PULSES THAT SHARE TWO SITES}
+Use $G_\alpha$ on $(1,2,3)$ and $G_\beta$ on $(3,2,4)$. Both use the same trace arm 2. The others have state $\psi$. Their net multipliers on the four arms are
+\[
+ (u,uw,w/u^2,w^{-2}),\qquad u,w\in\Q_{>0}.
+\]
+Set $r=6/5$. Consider the following lower addresses, with $\ell_i$ squarefree in $\Zhat$ (no prime square divides it).
+\[
+\begin{array}{ccl}
+ \text{arm}&\text{reciprocal interval}&\text{finite condition}\\
+ 1&(6/5,3/2)& 5\mid y_1,\quad 7\nmid y_1\\
+ 2&(36/25,3/2)&25\mid y_2\\
+ 3&(6/5,25/18)&y_3=180\ell_3,\quad \gcd(\ell_3,30)=1\\
+ 4&(1,49/36)&y_4=36\ell_4
+\end{array}
+\]
+
+\subh{Why no other marks are omitted}
+Even if arm 2 can move freely, the complete orbit on these addresses consists of the four choices $u,w\in\{1,r\}$. Write $u=A/B$, $w=C/D$ in lowest terms. Arm 4 forces $C\mid6$ and $w>6/7$. Arm 3 requires $A^2\mid180\ell_3 C$, hence $A\mid6$. Also $u^2>w/v_3$, so $3/4<u<3/2$. Arm 1 excludes denominator seven. This leaves $u=1,r$.
+
+Now $w<u^2v_3<2$. The possibilities are $1,r,3/2$. The last requires $u=r$, but then $y_3/u^2=125\ell_3$ is odd. All four other combinations obey the finite conditions and stay in the first real shell, including arm 2 when compressed. This proves reduction under the full sum.
+
+\subh{State and probability}
+Order the words $00,10,01,11$ by the two bits choosing $u,w$. The common marked state gives equal densities by conservation of total depth. Replacing arm 2 by the trace multiplies the weight by $uw$ relative to $00$. The normalized initial state is
+\[
+ P=\diag(1,r,r,r^2)/(1+r)^2 .
+\]
+The orbit selection is for calculation and readout. No projection is applied during the pulse.
+\pg{04}{A phase around two paths}{HOW THE COUPLING APPEARS}
+Let $\ell=\log r$, $\phi=\eps\ell^2$. Raising $\alpha$ after $\beta$ changes $\log(x_1/x_2)$ by $-\ell$. Raising $\beta$ after $\alpha$ changes $\log(x_3/x_2)$ by $-3\ell$. Thus the phase for $\alpha$ then $\beta$, divided by that for the other order, is
+\[
+ \e^{-2\ii\phi}.
+\]
+This ratio is invariant under rephasing the four position vectors. No extra phase was added to either path.
+
+\subh{A neutral phase convention from the paths}
+Between $10$ and $01$ use the polar part of the sum of the transports through $00$ and $11$ to define the real Pauli axis $X$. The sum has nonzero modulus $2\cos\phi$. Order $10$ first and $01$ second, and define $Y_{12}=-\ii$ on that pair. With endpoints first and the pair second, the generator in units of $\lambda_r$ becomes
+\[
+ H=\begin{pmatrix}0&B^*\\B&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}\e^{-\ii\phi}&\e^{\ii\phi}\\1&1\end{pmatrix}.
+\]
+The two words have the same depth on arm 2 and the same total marked energy. The observable $Y$ is neutral for both reference clocks.
+
+\subh{Exact evolution}
+Write $z=s\lambda_r$, $S=\sin(z\sqrt{BB^*})/\sqrt{BB^*}$ with the continuous value at zero. The amplitude from endpoints to pair is $\ii S B$. Subtract the common density $rI/(1+r)^2$ before evolving. The remaining contribution to the pair is
+\[
+ S B\diag(1-r,r^2-r)B^*S/(1+r)^2 .
+\]
+The real symmetric $S$ multiplies the imaginary antisymmetric part by $\det S$. With
+\[
+ a=\sin(2z\cos(\phi/2)),\qquad b=\sin(2z\sin(\phi/2)),
+ \qquad 2\sin\phi\det S=ab,
+\]
+the generated polarization per square is $y=-(r-1)ab/(r+1)$. Conversely, sending $(I+pY)/2$ from the pair into the same pulse shifts $\Pr(00)-\Pr(11)$ by $pab$ relative to $p=0$, by $S Y S=(\det S)Y$.
+\pg{05}{What a raw preparation delivers}{THE SIGN, THE EVENT AND THE INFORMATION}
+\begin{center}
+\includegraphics[width=.97\linewidth]{polarization.pdf}
+\end{center}
+Since $2(3290)\lambda_r<\pi$, the polarization has strict sign $-\eps$ throughout $0<|s|\le3290$. It is even in the pulse strength. This mechanism differs from an odd response under pulse reversal. The two position orders remain equally probable. Changing the order convention reverses the signed quadrature.
+
+\subh{Include the event mass}
+Let $M$ be the probability of this square on the three outer arms and $m$ the trace mass of the lower middle condition. The outer weights sum to $(1+r)^2$ times the lower one. Haar independence and squarefree density give
+\[
+ \begin{aligned}
+ M&=\frac{(1+r)^2\log(5/4)\log(125/108)\log(49/36)}{Z^3}
+ \frac{6}{35}\frac{5/12}{180\cdot36\,\zeta(2)^2},\\
+ m&=\frac{25/36-2/3}{25V},\qquad
+ M=2.1822353\,10^{-7},\quad Mm=4.0250168\,10^{-10}.
+ \end{aligned}
+\]
+The factor $5/12$ imposes coprimality with 30 conditional on squarefreeness. For the original middle window the complete square has probability $Mm$.
+
+At $s=1000$, $\eps=+1$, the doublet mass within the square is $0.49817698$. Its conditional mean is $-0.0019137562$. Measuring zero outside the doublet yields $Mm\,y=-3.83741\,10^{-13}$ per raw input. The \code{square.csv}{table} includes both normalizations.
+
+\boxx{\tagline{Extraction}
+Mixing identity and conjugation by $Y$ with equal probabilities removes the other Bloch components. Sending a fair spin on failure gives the pooled mean. This prescription for a receiver is optional and consumes a prepared interface.}
+\pg{06}{An arithmetic orbit for the two-qubit test}{FOUR ORIGINAL CONTACTS ON NINE ARMS}
+Use four triples on nine arms, with a trace in slot two of each. Their net positive labels are $a,b,c,d$ in the displayed order.
+\[
+ (B,M,D_1),\quad (B',M,D_2),\quad (N,M,D_3),\quad (N,M',D_4).
+\]
+The two trace arms are $M,M'$. Write $r=6/5$, $v_*=7/5$, $t=7/6$. To specify addresses, start with the following coordinate ranges. Each $D_i$ has $1<v_i<50/49$, and $y_i=h_i^2 z_i$ for squarefree $z_i$, with $h=(6,42,7,7)$.
+\[
+\begin{array}{ccl}
+ B,B'&(7/5,9/5)&\gcd(y,L_{50})=5\\
+ M,M'&(5/3,7/4)&\gcd(y,L_{50})=30\\
+ N&(7/6,3/2)& 6\mid y,\quad5,7\nmid y
+\end{array}
+\]
+Multiply the coordinates $(x,y)$ at $B,B',M,M',N$ by $a,b,abc/r,d,cd/t$ respectively and at $D_i$ by the inverse square of label $i$. The starting ranges are bookkeeping coordinates. Only admissible tuples are physical.
+
+\subh{Complete enumeration}
+A private third arm forces each label above $\sqrt{49/50}$ with numerator dividing $h_i$. Denominators are at most $h_i$. The first two addresses then allow $a\in\{1,r\}$ and $b\in\{1,r,v_*\}$. The last two labels are at least one, and $cd<7/4$ from $N$. Its finite coordinate excludes $v_*$ and the combination $c=d=1$. Thus $c,d\in\{1,t\}$ with at least one $t$.
+
+On $M$, $a=b=1$ would give a nonintegral move when $c=t$, or an odd finite coordinate in the second shell when $c=1$. Also $(a,b,c)=(1,v_*,t)$ fails integrality. All remaining multipliers on $M$ lie in $\{1,t,r,v_*,49/30\}$ and pass. The result has thirteen words. Two words are joined precisely when one label changes. The graph is connected and has \code{edges.csv}{22 edges}.
+
+The dressing is a diagonal gauge here. Its exponent is $\ii\eps/2$ times the sum of squared $\log x$ on $B,B',N$ minus that on $M,M'$. Its increment gives exactly the edge phase. Hence every edge can be taken real with the original positive coefficient.
+\pg{07}{Where the five coefficients come from}{EXACT NEUTRAL MODULAR RESPONSE}
+In the real gauge write $G$ for the sum on this orbit. The heterogeneous modular Hamiltonian $K=-\log\rho$ has relative energies $-\log(abcd/(rt))$. Its zero space in the order $(00,01,10,11)$ is
+\[
+ (r,1,1,t),\quad (r,1,t,1),\quad (1,r,1,t),\quad(1,r,t,1).
+\]
+Call the two qubits $c_0,m_0$. Use Pauli axes $X_b=Z_{m_0}$, $Z_b=X_{m_0}$, $Y_b=-Y_{m_0}$. Denote the code projection by $P$.
+
+\subh{A two-time observable}
+Let $\mathcal E$ average over the modular time of $\rho$, equivalently retaining equal-energy entries. For delay $u$ take
+\[
+ C(u)=\mathcal E\left(\frac{[G,\e^{-\ii uK}G\e^{\ii uK}]}{2\ii}\right),
+ \quad A_z=\lambda_z^2\sin(u\log z).
+\]
+On the code each intermediate word contributes $-\sin(uK_j)G_{ij}G_{jk}$. The two shared $r$ paths and the two shared $t$ paths give the first two terms below. Extra visits to the $v_*$ level give the diagonal correction, directly from \slink{06}{the graph}.
+\[
+ PC(u)P=A_r(I+X_{c_0})+A_t(I+X_{m_0})
+       +\diag(A_{v_*},A_{v_*},A_t,0).
+\]
+This is a reducing block. After subtracting a scalar it is exactly
+\[
+ g X_{c_0}+c' Z_{c_0}+d' Z_{c_0} X_b+a' X_b+b' Z_b,
+\quad
+\begin{aligned}
+ g&=A_r,\quad b'=A_t,\\
+ c'&=A_{v_*}/2-A_t/4,\\
+ a'&=-d'=A_t/4 .
+\end{aligned}
+\]
+At $u=1$ all five are nonzero and $c'<0$. Integrating $C(u)$ with $\e^{-\nu u}$ for $u>0$, then sending $\nu\downarrow0$, replaces $A_z$ by $\lambda_z^2/\log z$. In this limit $(g,c',d',a',b')$ in units of $10^{-6}$ is $(0.97741,-0.25869,-0.27012,0.27012,1.08048)$.
+
+\boxx[alert]{\warn{What this recovers}
+This is the five-term block of \last{p.~16}. The other sign sectors and a flag-controlled assignment of their coefficients do not follow from this compression.}
+\pg{08}{What the bare pulse does}{NO MODULAR AVERAGING IN THE DYNAMICS}
+Let $O=Z_{c_0}$ and $T=Y_b$ on the code, extended by zero. Feed $(P+pT)/4$ into $U=\exp(\ii sG)$. With leakage counted as zero the mean order changes by $pR(s)$ from the $p=0$ baseline, where
+\[
+ R(s)=\tfrac14\Tr(O U T U^*)=
+ \frac{\lambda_r^3\lambda_t^3\lambda_{v_*}}{80}s^7+O(s^9).
+\]
+The \code{order.py}{commutator expansion} cancels every lower order. The degree-nine term is the displayed leading term times
+$-s^2(43\lambda_r^2+86\lambda_t^2+28\lambda_{v_*}^2)/126$.
+The \slink{11}{interval certificate} proves $R(s)>0$ for $0<s\le3290$. At $5000$ the sign reverses.
+\begin{center}
+\includegraphics[width=.96\linewidth]{transfer.pdf}
+\end{center}
+At $1000$ the unpolarized baseline is $0.02701315$, loss probability $0.31453$ and slope $4.69021\,10^{-6}$. Inserting the conditional polarization from p.~5 would shift the mean by $-8.97591\,10^{-9}$, given an identification of the spin axes and a prepared code. Equal and opposite inputs isolate this small difference.
+
+\subh{A separate autonomous limit}
+Choosing $K+\kappa G$ yields the Abel block of p.~7 at second order. Indeed $PGP=0$ and the Schur complement gives $PG(1-P)(-K|_{P^\perp})^{-1}(1-P)GP$ as coefficient of $\kappa^2$. The gap to the other nine levels is positive, so the spectral subspace changes by $O(\kappa)$ and the block remainder is $O(\kappa^3)$. At fixed slow time $T_0$ the compressed evolution for duration $T_0/\kappa^2$ has $O_{T_0}(\kappa)$ error. Adding this Hamiltonian is a choice. The plotted result uses $G$ alone.
+\pg{09}{The original three marks can share a middle}{A SECOND DIRECT TEST WITH ALL MIDDLE POSITIONS}
+To keep the earlier identity $7/5=(6/5)(7/6)$ visible, take three separate outer pairs with the same middle arm, one copy of $G$ per pair. Write
+\[
+ (r_1,r_2,r_3)=(7/5,6/5,7/6).
+\]
+For each $r_i=A/B$ choose a lower outer address with
+\[
+ r_i<v_1<2,\quad1<v_3<4/3,\quad
+ \gcd(y_1,840)=B,\qquad y_3=A^2 z .
+\]
+Here $z$ is squarefree and also even for $i=1$. An admissible $d/e$ in lowest terms has $d\mid A$, $\sqrt3/2<d/e<2$ and $e\le8$, hence $e\mid B$. Only $1,r_i$ survive. Evenness ensures the $7/5$ target on arm 3 passes the possible second shell. These are reducing outer conditions independent of the middle.
+
+\subh{Exactly which paths survive?}
+For a word $w\in\{0,1\}^3$ put $q_w=\prod_i r_i^{w_i}/r_1$. Positions $100,011$ have the same middle address $X$. A different word exists precisely when $q_w X\in W$. The six multipliers are
+\[
+ \begin{array}{c|rrrrrr}
+ w&000&001&010&101&110&111\\
+ \hline
+ q_w&5/7&5/6&6/7&7/6&6/5&7/5 .
+ \end{array}
+\]
+For each subset $M$ of available extra words use the induced cube with edge $\lambda_{r_i}$ for flipping bit $i$. The same squared-log gauge as p.~6 removes all phases. With a trace middle the input weights are $q_w$ in units of the mass at $100$. For an arithmetic middle they are equal.
+
+For $\eta=\tau,\psi$ compute $w_M^\eta$ by inclusion-exclusion on $\eta\{X:q_wX\in W,\ w\in S\}$. The \code{masks.csv}{64 cases} include disconnected graphs and zero masses. No condition on the middle is discarded. The common endpoint factor is $A_0=r_1\prod_i\psi^2(L_i)=6.40950091\,10^{-13}$ where $L_i$ denotes the chosen lower event. Samples never reaching either word contribute zero.
+\pg{10}{Conversion with the same middle arm}{SEPARATING GENERATION AND READOUT}
+Order the selected pair $100,011$ and use its Pauli $Y,Z_c$, zero elsewhere. For graph $M$ write $U_M=\exp(\ii sG_M)$, $D_M=\diag(q_w)$ on its words. Define
+\[
+ y_M=\Tr(Y U_M D_M U_M^*),\qquad
+ t_M=\tfrac12\Tr(Z_c U_M Y U_M^*).
+\]
+The first is generated polarization in endpoint units. The second converts a supplied polarization into an order difference. Let $y=\sum w_M^\tau y_M$, $t_\eta=\sum w_M^\eta t_M$. The next page certifies
+\[
+ \boxed{y<0,\qquad t_\tau,t_\psi>0,\qquad
+        B=\sum_M w_M^\tau y_Mt_M<0,\quad 0<s\le3290 .}
+\]
+For instance at $s=1000$, the two cases numbered 5 and 10 in the table give $y_M=-0.002087$ and $+0.004745$ respectively. The sign of the total is a weighted result. The output from an all-$\psi$ input is exactly zero because it is constant on each graph.
+
+\subh{An intervention to isolate the phase}
+After one pulse keep the doublet coherently or distinguish its two words and forget which. Count failure as zero. Apply the same pulse again and measure $Z_c$. On the bipartite cube the off-diagonal entry between opposite parities is purely imaginary, since even powers of $G_M$ stay in one parity. Thus the two intermediate preparations differ by $y_M Y/2$ in endpoint units, with the same middle address. The raw difference is $A_0 B$.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$s$ & Conditional $Y$ & $t_\psi$ & $B$ & Raw difference\\
+\midrule
+140 & $-2.53\,10^{-8}$ & $5.65\,10^{-6}$ & $-2.11\,10^{-12}$ & $-1.35\,10^{-24}$\\
+1000 & $-1.38\,10^{-5}$ & $1.84\,10^{-3}$ & $-3.56\,10^{-7}$ & $-2.28\,10^{-19}$\\
+2960 & $-1.01\,10^{-3}$ & $1.96\,10^{-2}$ & $-4.23\,10^{-4}$ & $-2.71\,10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Conditional $Y$ divides $y$ by the mean doublet mass in endpoint units. Replacing the middle by an independent $\psi$ arm gives $A_0 y t_\psi$ instead. The comparison requires the intermediate measurement choice. It measures a coherent contribution, with no assumption that the full pulse enacts that measurement by itself.
+\pg{11}{How the signs were certified}{DIRECTED INTEGRATION AND EXACT POLYNOMIALS}
+Set $u=s/3290$, $x=u^2$. In each finite matrix replace $3290\lambda_z$ by its nearest working value on the $10^{-16}$ grid. The \code{certify.py}{certificate} checks the error is below $10^{-15}$ using the \prev{Black_Hole_Information/direction/arithmetic.py}{rational window integrals}. These intersect the divisibility conditions on a common real shell partition. They enclose the remaining tail beyond depth $v=56$ using $L_j\ge 2^{j-1}$. Inclusion-exclusion and grid rounding cost less than $10^{-14}$ in total absolute error for either middle probability vector.
+
+\subh{Remove the exact zeros before bounding the error}
+For $H=3290 G$, expand conjugation on a matrix $D$ by iterating $D\mapsto\ii[H,D]$ and dividing the $n$th iterate by $n!$. Real matrices and parity give odd responses. The cube terms start at degree three by distance. The product $B$ starts at order six. The \code{order.py}{symbolic expansion} on the thirteen words cancels all orders below seven for arbitrary values of the three rates.
+
+Use degree 47 on the cube and 79 on the order orbit. The norm of the commutator map is bounded by twice the maximum absolute row sum, below $6.1$ and $14$ respectively. After division by $u^3$ or $u^7$ the omitted operator series costs at most $\|D\|R^{n+1}/(n+1)!$ for truncation at $n$ and bound $R$, by Taylor's integral remainder and unitary invariance. For the retained terms, telescoping powers costs at most $\|D\|\|\Delta{\rm ad}_H\|\exp R$ after the same division. The perturbation factors are below $6\,10^{-15}$ and $10^{-14}$ respectively.
+
+\subh{Positive Bernstein coefficients}
+For $\sum_{i=0}^n a_i x^i$ compute $b_k=\sum_{i\le k}a_i\binom{k}{i}/\binom{n}{i}$. The Bernstein basis is nonnegative with sum one. Rounded down, the minima are
+\[
+\begin{array}{c|ccccc}
+ &-y/u^3&t_\tau/u^3&t_\psi/u^3&-B/u^6&R(s)/u^7\\\hline
+ \min b_k\ \text{exceeds}&.000649&.01993&.02114&.000353&.002337
+\end{array}
+\]
+The absolute errors are below $10^{-7}$, including weights and products. Indeed the cube responses divided by $u^3$ are bounded by $2.8(6.1)^3/6$ and $(6.1)^3/6$ by third-order remainder. Their individual matrix errors are below $10^{-11}$. On the order code $\|O\|_1/4=\|T\|=1$.
+\pg{12}{A polarization is an information resource}{WHAT COUNTS AS REPLENISHMENT}
+A stationary expectation on one retained qubit can persist indefinitely. The stronger operational request is to replace a consumed spin or to deliver a new biased output at each use. To test it, provide independent equilibrium systems and count every exported port. A pre-existing seed may include correlations and an arbitrary apparatus.
+
+\subh{In the original window}
+Let $F$ be the joint input relative entropy against the product marked reference. Every original pulse preserves that reference, including overlaps and any sequence of times. Data processing, followed by the relative entropy chain rule, gives for output spin means $p_i$ measured against the neutral trace
+\[
+ \sum_{i=1}^n d(p_i)\le F-D(\rho_{\rm rem}\Vert\sigma_{\rm rem}),
+\quad
+ d(p)=\tfrac12\big[(1+p)\log(1+p)+(1-p)\log(1-p)\big].
+\]
+The subscript $\rm rem$ denotes the retained device. Each measurement is a channel to a biased coin compared with a fair one. Dropping the correlations only weakens the bound. More generally replace $d$ by the divergence of a delivered block against its product reference, including the three-record state of \last{p.~2}.
+
+For a single trace arm the \res{pp.~3 and 9} calculation gives $F_0=D(\tau\Vert\psi)=0.05631331139$ nats. A spin at $|p|=1/2$ requires $0.13081203594$ nats. A single arm cannot even deliver one such spin deterministically by these operations. If a success flag is retained, its probability and the conditional state enter the joint divergence.
+
+\subh{Why repeated observation is different}
+For a closed neutral unitary, entropy is conserved. Relative entropy against the product marked state is conserved as well. If the device returns exactly to its initial marginal after interacting with independent equilibrium partners, the entire outgoing batch is equilibrium and independent of the device. Any restoring operation has to be included in this accounting.
+
+\boxx{\tagline{Implication for a stationary process}
+If a stationary output differs from equilibrium on some fixed block, use disjoint copies of that block as ports. Even with correlations between them a positive divergence per block is required. No finite initial budget can supply it. Reading a single stored signal more than once is a different experiment.}
+\pg{13}{Unlimited real depth still gives zero rate}{A BOUND UNIFORM IN THE REAL CUTOFF}
+Grant $m$ persistent arms in $U=(0,\infty)\times\Zhat$. On each, $\dd\Tr=\e^{-k}\dd k\,\dd y$ and the marked weight has density $\e^k$. Optionally enlarge the finite lattice to $D_i^{-1}\Zhat$, of measure $D_i$. Allow arbitrarily many fresh normalized equilibrium partners. Keep all gates neutral for the product marked weight and use the original arrow strengths. Define
+\[
+ H=\sum_{i=1}^m |k_i|,\quad h_{\beta,i}=\frac{\beta}{2D_i}\e^{k_i-\beta|k_i|},
+ \qquad 0<\beta\le1 .
+\]
+These are normalized reference densities. They are comparison tools only.
+
+\subh{Proof of the logarithmic bound}
+For a fixed regular seed let $F_1$ be its divergence at $\beta=1$, with the other references unchanged. Initially $F_\beta=F_1+m\log(1/\beta)-(1-\beta)\langle H\rangle$. For a unitary circuit $\Delta F_\beta=\beta\Delta\langle H\rangle$ by entropy conservation and conservation of the sum of log marked densities. All these identities hold for finite entropy and finite first log moments. For the same seed in larger lattices $F_1$ increases by $\sum_i\log D_i$ from the original lattice.
+
+For one pulse $\|[G,H]\|\le8\sum_{q>1}\lambda_q\log q=:C$. Indeed a term shifts the included coordinates by at most $4\log q$ in total. For reduced $q=a/b$, $\lambda_q\le a^{-4}/V^3$ by \res{p.~2}, so $C\le8(\zeta(2)-1)/V^3<23.61$. The bound passes from finite sums to the full generator by absolute convergence of the commutators. Integrating along the unitary gives $|\Delta\langle H\rangle|\le CS$ for total absolute pulse strength $S$ summed over contacts. Choose $\beta=(1+CS/m)^{-1}$. Then
+\[
+ \boxed{\sum_i d(p_i)\le F_1+m\log(1+CS/m)+m .}
+\]
+For example $S=O(n)$ gives at most $O(\log n)$ total information for fixed regular seeds. A nonzero cost per port then requires at least linear growth of $\sum_i\log D_i$ if the finite lattices are enlarged with $n$ from a fixed seed.
+
+A fixed normal seed on fixed lattices can be approximated in trace norm within $\eta$ by cutting to bounded depths and bounding the density there. Its approximant has finite moments and entropy. Each output mean changes by at most $\eta$. Apply the bound to $\tfrac12\sum_i(|p_i|-\eta)_+^2$, take $n\to\infty$ at $\log(1+S)=o(n)$ after division by $n$, then $\eta\downarrow0$. This proves zero mean square rate even for singular tails of normal seeds.
+\pg{14}{The full adèles admit a persistent output}{REMOVE ONLY THE MIDDLE COMPRESSION}
+Keep arms 1, 3 and 4 in $W$. On arm 2 allow all $x>0,\ y\in\mathbb A_f$. Extend the middle moves to full rational unitaries $U_q$, retaining the same $\lambda_q$ and the same two triples as on p.~3. This is an extension of the pulse. Its generator compresses to the original generator. Exponentiating and compressing need not commute.
+
+\subh{Why the initial middle state drops out}
+With $L=\log q$ the shared factor is
+\[
+ B_q=\e^{-\ii\eps(\log x_2)L}U_q,\qquad
+ B_q B_z=\e^{\ii\eps L\log z}B_{qz}.
+\]
+Thus $D_q=\e^{\ii\eps L^2/2}B_q$ obeys the group law. Absorb the inverse scalar into the outer edge. On the square both moves have the same $r$, so both use the same middle unitary. A path from word $j$ to word $i$ contributes $B_r^{n_i-n_j}$ with $n=(0,1,1,2)$. All paths between the same endpoints have that factor. The four-by-four coefficients are the scalar square evolution on p.~4 in the corresponding gauge.
+
+Two final words with the same $n_i$ therefore have exactly their scalar density entries after tracing out the middle. This holds for any normal middle state, even when correlated with earlier outputs. To see independence, insert any bounded observable of the past. In the partial trace the equal powers cancel and leave the original expectation of that observable. The coherent doublet and the failure flag thus have a constant output law independent of the past.
+
+\subh{A repeated experiment}
+At each encounter supply fresh independent outer arms in $\psi$ and retain the same middle. Use only the square on the outer arms for reporting. Its reduction did not require a test on arm 2. With the spin extraction of p.~5 the outputs are independent and identically distributed with
+\[
+ \boxed{p_{\rm out}=M y=-2.08051977\,10^{-10}
+ \quad(s=1000,\ \eps=+1).}
+\]
+The gain relative to the compressed event comes from removing the factor $m$. The encounter rule, outer supply and decoder remain specified. No fresh trace or polarized spin is inserted here. The state of the middle changes at every use in distribution for the full channel, as the next calculation shows.
+\pg{15}{The output stays fixed as the middle drifts}{THE FULL CHANNEL INCLUDING UNREPORTED ORBITS}
+On almost every outer address the complete orbit is finite. For net labels $u=A/B,w=C/D$, $C^2$ divides $y_4$ and $A^2$ divides $C y_3$. A Haar finite coordinate has a finite largest square divisor almost surely, since $\sum_p p^{-2}<\infty$. Real lower bounds for $w,u$ then bound $D,B$. This proof includes all the other marks.
+
+\subh{The depth follows a random walk}
+On one orbit write $z_i=u_iw_i$ relative to a base. A path from $i$ to $j$ carries the middle unitary $D_{z_j/z_i}$ of p.~14. All scalar phases remain in a finite unitary matrix $U$ since conjugation by the diagonal of the $D_{z_i}$ removes the middle. Outer equilibrium has probabilities $\pi_i\propto z_i$ by the depth shifts. Discarding the initially diagonal outer system after the pulse applies the mixture of middle conjugations with probabilities $\pi_i|U_{ji}|^2$. The probabilities are independent of the middle state.
+
+The depth step is $L_{ij}=\log(z_i/z_j)$. With $T_{ji}=|U_{ji}|^2$,
+\[
+ \E\e^{-L}=1,\qquad
+ \E L=D(T\pi\Vert\pi)+H(T\pi)-H(\pi)\ge0 .
+\]
+Here $H$ is Shannon entropy. The first identity uses the row sums. The second follows by expanding the divergence and using double stochasticity. On the square $\E L=\log r\,\Tr[J(UPU^*-P)]$ with $J=\diag(1,0,0,-1)$. At $1000$ this is $0.00556430$, yielding a lower bound $1.21426\,10^{-9}$ per raw encounter on the full drift. It is strictly positive throughout the interval because the square connects levels of unequal weight.
+
+\boxx{\tagline{No stationary normal middle state}
+Fresh contacts repeat the same convolution on $k$. The increments have finite first moment as shown overleaf. Their positive mean implies escape to $+\infty$ in probability. Equivalently a stationary probability would have a characteristic function nonzero near zero and invariant under multiplication by the step characteristic function. That forces a zero step almost surely.}
+\pg{16}{Which part of the adèles pays?}{ESCAPE AT A FINITE PLACE}
+A positive log-depth drift might seem to use the real coordinate alone. In fact at least one finite-place denominator must grow exponentially in the repeated full experiment.
+
+\subh{Integrability of the arithmetic step}
+Write $M(y)$ for the largest positive integer $m$ with $m^2\mid y$. For Haar $y\in\Zhat$, $\Pr(M(y)\ge n)\le\sum_{m\ge n}m^{-2}$, giving a finite logarithmic moment. Conditional on shell $j$ the coordinate is $L_j$ times a Haar variable. Multiplication by $L_j$ increases $\log M$ by at most $\log L_j$. The shell law is proportional to $\log(1+1/j)/L_j$, so this moment remains finite.
+
+Take the sampled initial position as base for the net step of p.~15. Then
+\[
+ C\le M(y_4),\quad A\le C M(y_3),\qquad
+ D\le C\sqrt{v_4},\quad B\le A\sqrt{v_3}\,v_4^{1/4}.
+\]
+The first two bounds use divisibility. The others follow from $w\ge v_4^{-1/2}$ and $u\ge\sqrt{w/v_3}$. Hence $\E\log(ABCD)<\infty$.
+
+\subh{A prime with a definite drift}
+For $q=uw$ reduced, $\sum_p|\nu_p(q)|\log p\le\log(ABCD)$. We may interchange the sum and expectation in the rational product formula
+\[
+ \sum_p \E\nu_p(q)\log p=\E\log q=-\E L<0 .
+\]
+Choose a prime with $\E\nu_p(q)<0$. At that place $\nu_p(y)$ changes by $\nu_p(q)$ per step. The random-unitary representation gives independent identically distributed increments. A normal initial position has finite valuation almost surely, so the strong law gives linear negative valuation drift on this realization of the marginal laws. In particular every fixed denominator cutoff loses probability asymptotically.
+
+\boxx[alert]{\warn{Interpretation}
+The marked modular Hamiltonian on that arm is $-k$ up to a constant. It runs toward $-\infty$. The uncompressed geometry supplies an unbounded direction in which to spend modular energy. An actual reservoir restored to its initial state would have to recover that lost energy and its correlations.}
+\pg{17}{What is established and what remains}{DECISION AND REPRODUCTION}
+\boxx{\tagline{Answer to the intrinsic question}
+Overlap and the original phases suffice for concrete orientation-sensitive matrix elements. The specified operations do not force their assignment to the flag or a renewable polarization in a stationary closed preparation. The strongest positive example uses the full ambient arm as an unbounded source.}
+
+\subh{Three different experiments}
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item \slink{03}{The four-arm square} produces a signed quadrature from the relative phase of two paths. Its sign is relative to the ordered words and the dressing.
+\item \slink{06}{The thirteen-state orbit} converts an incoming quadrature to an order difference and determines the five coefficients on one sector. Joining the square to this code requires an identification of two different doublets. If the pooled window spin were supplied to one such receiver at strength $1000$, the order shift would be $-1.800\,10^{-18}$ per prepared receiver. This multiplication of efficiencies does not establish an arithmetic wiring.
+\item \slink{09}{The three-mark overlap} generates a phase and detects its effect on the same addresses with an intermediate comparison. It needs no identification between orbits. The raw probability difference is small.
+\end{itemize}
+
+\subh{Checks and sources}
+The \code{checks.txt}{calculation log} includes 6,400 cube tests, 200 square gauge checks, twelve middle-shift checks with a reference, the symbolic commutator calculation, rational sign certificates and the random walk. The \code{cube.py}{cube}, \code{square.py}{square}, \code{order.py}{order} and \code{renewal.py}{renewal} scripts use the measured window of \meas{pp.~2--7}. The input convention and resource ledger are from \res{pp.~2--4} and \flux{pp.~2--4}. The comparison Hamiltonian is from \last{pp.~12--17}. No calculation here identifies a physical time unit, a gravitational source or an optimal implementation cost.
+
+\boxx{\tagline{Next discriminating test}
+Can the same addressed records carry the square phase into a neutral order measurement under one fixed pulse network, with no intermediate selection of a qubit? A positive signal would settle the interface problem. To evade the separate renewal bound one would still have to identify and account for the incoming information or the change of the ambient state.}
+\end{document}
