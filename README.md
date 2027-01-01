@@ -16,7 +16,7 @@
 
 **Question** · Can the arithmetic geometry derive horizon area, a gravitational response and the Bekenstein–Hawking coefficient from the same dynamics?
 
-[Read the fifty-eight gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/record-region/record-region.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the record localization tests](Black_Hole_Information/record-region/README.md)
+[Read the fifty-nine gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/null-writes/null-writes.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the two-line tests](Black_Hole_Information/null-writes/README.md)
 
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
@@ -113,6 +113,8 @@ The [coincidence study](Black_Hole_Information/coincidence/coincidence.pdf) test
 The [causal response study](Black_Hole_Information/causal-contact/causal-contact.pdf) detects a direct interaction among three arithmetic records and traces a [reply through one surviving record](Black_Hole_Information/causal-contact/causal-contact.pdf#page=8). Mutual influence at arbitrarily short delays would identify a common event if writing and reading each record shared a persistent point. With only one modular coordinate, [a light signal between distinct events](Black_Hole_Information/causal-contact/causal-contact.pdf#page=11) can produce the same observations.
 
 The [record localization study](Black_Hole_Information/record-region/record-region.pdf) identifies a common transition between writing and reading. A [reduced reader](Black_Hole_Information/record-region/record-region.pdf#page=8) in the writer algebra retains 80.83% of the leading reply. The remaining transitions can [depend on a distant interval](Black_Hole_Information/record-region/record-region.pdf#page=12) while preserving the observed modular histories. Shrinking the writer in the selected current net has a [minimum null energy cost](Black_Hole_Information/record-region/record-region.pdf#page=15).
+
+The [two-line study](Black_Hole_Information/null-writes/null-writes.pdf) finds one [measurable phase](Black_Hole_Information/null-writes/null-writes.pdf#page=9) that responds to each of the three arithmetic records. Every division of whole records between two occupied lines yields [noncommuting tests on each side](Black_Hole_Information/null-writes/null-writes.pdf#page=6). The same internal statistics allow [arbitrarily weak participation of the second line](Black_Hole_Information/null-writes/null-writes.pdf#page=12). In a separate reciprocal field, a [normalized wave reader](Black_Hole_Information/null-writes/null-writes.pdf#page=18) requires a writing energy of order $\ell^{-5}$ for fixed contrast across two intervals of equal shrinking width $\ell$.
 
 **Question** · Can arithmetic data distinguish a black-hole singularity in boundary observations or prescribe one interior operator on a space of states?
 
