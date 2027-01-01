@@ -30,6 +30,8 @@ For a coherent pulse, the relative entropy $D(a)$ on the **right half-line** sho
 
 **Nested cuts** · The [fourth study](../QFT_Benchmarks/01-chiral-current/second-law/README.md) derives an entropy law by comparing replicated states on nested algebras. A proposed physical correction must respond even when every intervening matter observable has its vacuum statistics.
 
+**Boundary entropy** · The [fifth study](../QFT_Benchmarks/01-chiral-current/boundary/README.md) gives a shared arithmetic readout of modular compensation. The vacuum field axioms allow an empty sharp boundary algebra. Uniform signed perturbations recover a transverse measure. The physical metric and gravitational response remain open.
+
 ### 2. [Critical Ising and XX chains](../QFT_Benchmarks/02-critical-chains/README.md) — can the replicas actually compare quantum states?
 
 Use these spin chains as lattice regulators for the Majorana and Dirac conformal field theories. Take the XX chain at half filling. Compare the [arithmetic replica operations](../atg/replicas/README.md) with an independent calculation from the spin ground state. For a single contiguous block $A$ of length $L$ in a large periodic chain of length $N$, the exact quantum swap between two independent copies has expectation $P(L)=\mathrm{Tr}\,\rho_A^2$. In the ground-state scaling regime $1\ll L\ll N$,

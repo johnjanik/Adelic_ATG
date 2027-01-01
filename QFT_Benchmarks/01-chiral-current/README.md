@@ -33,6 +33,10 @@ The [entropy study](entropy/README.md) identifies the missing term in the fair-s
 
 The [nested entropy study](second-law/README.md) places one signal among reference copies. The loss of information about its position increases to the relative entropy drop, including the change in matter entropy. A [pair of obstructions](second-law/second-law.pdf#page=10) limits proposed geometric explanations.
 
+## Can the field axioms produce boundary entropy?
+
+The [boundary study](boundary/README.md) gives a shared arithmetic register that reproduces the compensation. A pulse beyond both cuts rules out an explanation confined to the intervening matter. A collective signed perturbation recovers transverse fractions for a uniform probe, with a nonuniform control through 96 residue cells.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.

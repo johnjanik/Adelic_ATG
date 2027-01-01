@@ -37,6 +37,10 @@ Here $D_x$ compares the perturbed state to its reference and $\mathcal K_x$ is t
 
 The second row uses the finite mixture correction. Other rows use modular expectations. The [small ensembles](slots.csv) include noncommuting inputs. The Gaussian probes are genuinely nested by discarding a mode. None of the computations estimates geometric area.
 
+## Is the compensation the entropy of a physical boundary?
+
+The [next study](../boundary/README.md) constructs a shared register, tests its dependence on the retained labels and proves restrictions on local, finite and stationary boundary proposals.
+
 ## Reproduce
 
 Use Python with NumPy, SciPy and ReportLab. This run used versions 2.3.5, 1.17.0 and 4.4.9 respectively. Building the study uses pdfLaTeX. From this directory run the following commands.
