@@ -79,6 +79,61 @@ def finite_channels():
     print("Three translated currents at 16 widths give half-mismatch error below .0071.")
 
 
+def envelopes():
+    """Enclose the inverse-symmetric weight majorants used by the unitary series."""
+    weights = {}
+    for n in range(2, 33):
+        for d in range(1, n):
+            if gcd(n, d) != 1:
+                continue
+            r = Q(n,d)
+            x = win.mass(r)[0][1]**2*win.mass(r*r)[0][1]
+            weights[r] = weights[1/r] = x
+    V = win.V[0]
+    mass = sum(weights.values())+1/(V**3*32**2)
+    omitted = 1/(V**3*33**4)
+    square = sum(x*x for x in weights.values()) + mass*omitted
+    paired = sum(x*weights.get(b/r,0) for r,x in weights.items())+2*mass*omitted
+    require(len(weights)==646 and mass<M and square<S and paired<L,"unitary envelopes")
+    require(lo < log_bounds(3,2)[0] < log_bounds(3,2)[1] < hi, "log frequency")
+    print("Signed sums bounded with all paths, including the rational tail beyond 32.")
+
+
+def sinc_lower(t):
+    x = t*hi/2
+    require(0<x<2, "sinc interval")
+    return 1-x*x/6+x**4/120-x**6/5040
+
+
+def transfer():
+    """Probability of a monotone position change from the unassisted unitary."""
+    envelopes()
+    h,m,k = [pair[0] for pair in win.mass(b)]
+    h3,m3,k3 = [pair[0] for pair in win.mass(b*b)]
+    k2 = 1/(12*win.V[1])
+    lam = h*h*h3
+    pref = [(b-1)*a/(b*b) for a in (k*h*m3,m*k2*m3,m*h*k3)]
+    rows = []
+    for kind in ["K","G"]:
+        for t in map(Q, [".01",".1",".5","1","2","4","6","7","7.75","8"]):
+            # Lower bound on |amplitude|/t, valid on the entire source, up to time t.
+            loss = L*t/2+S*M*t*t/(6*(1-M*t/4))
+            main = lam*(sinc_lower(t) if kind=="K" else 1)
+            net = main-loss
+            lower = [x*net**2 for x in pref]
+            require(net>0 and min(lower)>Q("1.4e-8"), "uniform short-time transfer")
+            if t<=1:
+                require(all(x>Q(y)*Q("1e-8") for x,y in zip(lower,("4.98","4.52","9.05"))),
+                        "unit-time movement")
+            if t==8:
+                require(min(lower)*64>Q("1e-6"), "common finite pulse")
+            rows.append([kind,fmt(t),fmt(main),fmt(loss),*(fmt(x*t*t) for x in lower)])
+    table("transfer","generator time leading_rate error_rate arm1 arm2 arm3",rows)
+    print("One interacting clock pulse moves the three half-window probabilities by (+,+,-).")
+    print("The magnitude on every arm exceeds 1e-6 at t=8, uniformly in the cutoff.")
+
+
 if __name__ == "__main__":
     directions()
     finite_channels()
+    transfer()
