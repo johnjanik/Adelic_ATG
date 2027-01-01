@@ -85,8 +85,9 @@ def shell(n,j,k,r):
     a,b=min(j,k),n-max(j,k)
     m=np.arange(min(a,b)+1)
     d=abs(j-k)
-    g=np.array([comb(j,a-i)*comb(n-j,k-a+i) for i in m],float)
-    assert g.sum()==comb(n,k)
+    counts=[comb(j,a-i)*comb(n-j,k-a+i) for i in m]
+    assert sum(counts)==comb(n,k)
+    g=np.array(counts,float)
     p=g/g.sum()
     down=m*(m+d)/n
     up=r*(a-m)*(b-m)/n
