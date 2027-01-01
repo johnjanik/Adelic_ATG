@@ -48,13 +48,15 @@ def constants():
     a1, a2, a3 = (Q(12, 25)*e[0] for e in (e1, e2, e3))
     de, dp = e1[0]/3, mu[0]/3
     d2, d3 = 2*e2[0], Q(5, 9)*mu3[0]
+    # Absolute bias for the unsliced pair 23. The third density increases by b^2.
+    d23 = (2*h[0]-(1+b**(-2))*cross[1])*mu3[0]
     lo, hi = win.log_box(2, 3)
     require(u < Q(lo, win.D) < Q(hi, win.D) < v, "log b")
     require(a1 > Q(".15776") and a2 > Q(".11162") and a3 > Q(".05578"), "amplitudes")
-    return lam[0], a1, a2, a3, de, dp, d2, d3
+    return lam[0], a1, a2, a3, de, dp, d2, d3, d23
 
 
-lam, a1, a2, a3, de, dp, d2, d3 = constants()
+lam, a1, a2, a3, de, dp, d2, d3, d23 = constants()
 
 
 def weights():
@@ -129,7 +131,8 @@ def slice_bounds(t, s):
     scale = sinc_low(t)*sinc_low(s)*sine - err(t, s, de, dp)
     two = d2*(lam*a3)**2*de*dp*t*s*scale/8
     three = d3*(lam*a2)**2*de*dp*t*s*scale/8
-    return one, two, three
+    both = d23*lam**2*de*dp*t*s*scale/8
+    return one, two, three, both
 
 
 def slices():
@@ -139,7 +142,7 @@ def slices():
         values = slice_bounds(t, s)
         require(min(values) > 0, "three records")
         rows.append([fmt(a) for a in (t, s, *values)])
-    table("slices", "past future first second third", rows)
+    table("slices", "past future first second third joint23", rows)
     # For t,s in (0,1], compare with t+s and ts(t+s) respectively.
     r = ratio(Q(1))
     f1 = de*sin_low(2)/16-H(1)*(1+H(1)/2)/4
@@ -148,9 +151,9 @@ def slices():
     f3 = d3*(lam*a2)**2*de*dp*factor/8
     print("Uniform coefficients for the three commutators:", *(fmt(f) for f in (f1, f2, f3)))
     require(f1>Q(".0044") and f2>Q("3.6e-11") and f3>Q("2e-11"), "uniform slices")
-    one, two, three = slice_bounds(Q(1), Q(1))
-    require(one>Q(".009") and two>Q("7.5e-11") and three>Q("4.2e-11"), "unit legs")
-    print("Unit legs: absolute commutator means above .009, 7.5e-11, 4.2e-11.")
+    one, two, three, both = slice_bounds(Q(1), Q(1))
+    require(one>Q(".009") and two>Q("7.5e-11") and three>Q("4.2e-11") and both>Q("3e-9"), "unit legs")
+    print("Unit legs: absolute commutator means above .009, 7.5e-11, 4.2e-11, 3e-9.")
 
 
 def echo():
@@ -238,9 +241,15 @@ def graph_check():
 
     def slices(op):
         m = op.reshape((n,)*6)
+        # The last three columns are unsliced pairs 23, 12 and 13.
         return (np.einsum('eb,fc,abcdef->ad', Y, Z, m),
                 np.einsum('da,fc,abcdef->be', X, third, m),
-                np.einsum('da,eb,abcdef->cf', X, other, m))
+                np.einsum('da,eb,abcdef->cf', X, other, m),
+                np.einsum('da,abcdef->bcef', X, m).reshape(n*n,n*n),
+                np.einsum('fc,abcdef->abde', Z, m).reshape(n*n,n*n),
+                np.einsum('eb,abcdef->acdf', Y, m).reshape(n*n,n*n))
+
+    states = (X,bias,Z,np.kron(bias,Z),np.kron(X,Y),np.kron(X,Z))
 
     def brackets(a, b, state):
         return np.trace(1j*state@(a@b-b@a)).real
@@ -256,7 +265,7 @@ def graph_check():
         inv = u.conj().T
         writers = slices(inv@product((T+T.T)/4,I,I)@u)
         reads = slices(u@product(C,I,I)@inv)
-        means = [brackets(x,y,st) for x,y,st in zip(writers,reads,(X,bias,Z))]
+        means = [brackets(x,y,st) for x,y,st in zip(writers,reads,states)]
         for j, scale, op in [(1, a3, w), (2, .48*np.trace(Y@e), w.T)]:
             require(norm(reads[j]*(1-w-w.T)) < 1e-13, "read grades")
             require(norm(writers[j]*(1-w-w.T)) < 1e-13, "write grades")
@@ -279,14 +288,14 @@ def graph_check():
         require(abs(odd-brackets(middle,reads[1],e))<1e-14, "odd commutator")
         require(abs((pulse(.71)-pulse(-.71))/2-odd*np.sin(.71))<1e-14, "one sine")
         if t <= 1:
-            require(means[0]>0 and means[1]<0 and means[2]<0 and odd>0 and plain<0, "directions")
-        for x,y,st,m in zip(writers,reads,(X,bias,Z),means):
+            require(means[0]>0 and means[1]<0 and means[2]<0 and means[3]<0 and min(means[4:])>0 and odd>0 and plain<0, "directions")
+        for x,y,st,m in zip(writers,reads,states,means):
             def prob(a):
                 require(norm(a)<=1+1e-13,"an effect")
                 return np.trace(st@a.conj().T@a).real
             require(abs(prob(x+1j*y)-prob(x-1j*y)-2*m)<1e-13,"binary commutator")
         rows.append([fmt(x) for x in (t, *means, plain, odd, odd/t**3)])
-    table("graph", "duration first second third original odd cubic", rows)
+    table("graph", "duration first second third joint23 joint12 joint13 original odd cubic", rows)
     print("216-state model: signs, two grades, two-phase identity and direct density calculation checked.")
 
 
