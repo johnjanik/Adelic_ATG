@@ -22,6 +22,10 @@ At unit couplings and replacement rate, a spin with $Y$ polarization $p=+1/2$ gi
 
 The auxiliary systems, oriented couplings and refresh process are explicit model choices. Equilibrium on proper subsystems refers to the three observed records. The results concern the finite arithmetic geometry and its specified extensions. They do not establish physical energy transport or a preferred sign in continuum field theory.
 
+## Can the original pulses generate the coupling?
+
+The [next study](../marked-transfer/README.md) derives the five coefficients on one sector, measures the direct order response and finds how a repeating source changes the ambient state. The original flag assignment and a stationary closed supply remain unresolved by these couplings.
+
 ## Reproduction
 
 Use Python with NumPy, SciPy, SymPy and ReportLab, plus pdfLaTeX. Keep assertions enabled. The calculation imports [the arithmetic stream](../flux/stream.py), [table helpers](../flux/crossings.py), [pulse](../replenishment/pulse.py) and [window integrator](../../../Black_Hole_Information/direction/arithmetic.py). It reads the [independent-mark phase](../../../Black_Hole_Information/modular-current/independent.csv). From this directory run

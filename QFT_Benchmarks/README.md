@@ -42,4 +42,6 @@ The [stationary flux study](01-chiral-current/flux/README.md) compares modular t
 
 The [three-record study](01-chiral-current/three-record/README.md) proves an equilibrium extension theorem for overlapping regions and gives a joint modular measurement of the sign. A driven model creates the correlation while preserving every observed pair state.
 
+The [marked interaction study](01-chiral-current/marked-transfer/README.md) derives polarization and a transfer to order from overlapping original pulses. It proves a logarithmic information bound at unrestricted real depth and shows how unbounded denominators change the conclusion.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

@@ -65,6 +65,10 @@ The [stationary flux study](flux/README.md) derives trace position statistics fr
 
 The [three-record study](three-record/README.md) proves uniqueness of equilibrium under full modular invariance on two overlapping regions. It gives a linear test of the hidden sign using the joint clock and a fixed pair interaction that produces a stationary signal with a renewed auxiliary spin.
 
+## Can the original pulses supply polarization and transfer it to order?
+
+The [marked interaction study](marked-transfer/README.md) computes a phase around a four-arm square and derives a two-qubit response on thirteen arithmetic states. A repeated source in the full adèles sends the middle arm toward unbounded finite-place denominators.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.
