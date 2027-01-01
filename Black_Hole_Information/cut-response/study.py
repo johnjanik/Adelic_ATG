@@ -266,6 +266,70 @@ equation(r'6\exp(-2n\cdot 0.118^2)<0.05\qquad (n=172).',17.5)
 note('The promise matters','A small nonzero response cannot be distinguished uniformly from zero by finite sampling without some lower bound. The decision rule separates the two pure alternatives. It cannot certify purity against arbitrary mixed competitors.',True)
 p('If the cut comparison does not give a width bound, exact zeros still have the meaning on page 4. A distance-doubling search can find a strong active response on a pure interval, with no universal stopping distance in uncalibrated units.')
 end([('Resolution caveat',cut(17)),('Earlier trial counts',write(8)),('Calibration issue',front(13))])
+
+
+begin(9,'The matter pulse   /   A signed law for all rational paths','One exchange moves all three bits','Return to the original three-arm interaction and the vacuum restriction ρ = ψ tensor τ tensor ψ. Here t is an internal duration. The state is evolved from ρ under the interacting clock.')
+equation(r'h_q=\tau(P_q),\quad J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad G=\sum_{q>1} h_q^2 h_{q^2}(J_q+J_q^*).')
+equation(r'R=-\log x,\quad K=R_1+R_3+G,\quad U_t=e^{-itK},\quad X_i(t)=U_t^* B_i U_t.',15.8)
+p('Use the previous unit coupling. The reference ρ is stationary for the free part. The state with density proportional to exp(K) would be stationary for K itself and would give no change in a one-time probability. The initial product state matters here.')
+heading('Exact sign by pairing source and target')
+p('Write z for the three starting positions and qz for their joint image by the multipliers q, q and 1/q². Let f<sub>q</sub>(t,z) be the coefficient of U<sub>t</sub> from z to qz. Integrate over the admissible sources for each q. Then')
+equation(r'\rho(X_i(t)-B_i)=\sum_{q>1}\int (1-q)\, |f_q(t,z)|^2\, [B_i(qz)-B_i(z)]\,d\rho(z).',15.6)
+p('Indeed successive arrows multiply their labels and the free phases are diagonal. The interaction-picture expansion is absolutely summable in norm. Distinct joint labels are orthogonal under the diagonal expectation. Unitarity gives a probability distribution on the outputs for almost every input.')
+p('The compressed arrows have real unit matrix elements and K has a real diagonal. Transposition, the linear anti-automorphism interchanging each arrow with its adjoint and fixing diagonal functions, therefore fixes U<sub>t</sub>. Reverse transitions have equal amplitude. This also follows by reversing paths and their dwell times in the series. The product trace is invariant under each partial change of variables. The ρ density gains a factor q.')
+note('No cancellation between endpoints','For q &gt; 1 the first two x coordinates increase and the third decreases. The half-window probability therefore increases weakly on arms one and two and decreases weakly on three. Interference within a single endpoint is still possible. Page 10 controls it.')
+end([('Same generator',write(2)),('Exchange weights',front(7)),('Position response',detect(10))])
+
+
+begin(10,'Uniform lower bounds   /   Interference at a single endpoint','Keep one label and control all the others','Assign l(q) = l(1/q) = h<sub>q</sub>² h<sub>q²</sub> for q &gt; 1 and l(1) = 0. Put b = 3/2, λ = l(b), β = log b. The earlier rational enclosures are checked again here.')
+equation(r'\sum l<M=.027,\quad \sum l^2<S=7.27\,10^{-5},\quad \sum_q l(q)l(b/q)<L=2.7\,10^{-6}.',14.8)
+p('For 0 &lt; t ≤ 8 define the rate below. The first insertion has phase integral of magnitude t sinc(βt/2), with sinc z = sin(z)/z. Two insertions cost at most Lt²/2 for the specified endpoint. For n ≥ 3 use the convolution bound S M<super>n−2</super> by Cauchy–Schwarz and the simplex volume t<super>n</super>/n!. Sum using the largest successive ratio in the tail.')
+equation(r'|f_b(t,z)|\geq t\,A(t),\qquad A(t)=\lambda\,{\rm sinc}(\beta t/2)-\frac{Lt}{2}-\frac{SMt^2}{6(1-Mt/4)}.',15.8)
+p('The bound is pointwise on the b source. Define μ<sub>q</sub> = ψ(P<sub>q</sub>) and k<sub>q</sub> = ψ(P<sub>q</sub> with x ≤ 1/2 &lt; qx). Let s and c list the three source masses and the parts crossing the threshold.')
+equation(r's=(\mu_b,h_b,\mu_{b^2}/b^2),\qquad c=(k_b,1/(12V),k_{b^2}/b^2).',16)
+p('On arm two the crossing strip is 1/3 &lt; x ≤ 1/2 with even finite coordinate. On arm three use the forward b² change of variables in reverse. For a set I of tested arms define m(I) as the product of c<sub>j</sub> on I and s<sub>j</sub> elsewhere. The magnitude on arm i is at least (b − 1)m({i}) t² A(t)².')
+table([('Pulse duration','Arm 1 increase','Arm 2 increase','Arm 3 decrease'),
+       ('1','5.00 × 10⁻⁸','4.53 × 10⁻⁸','9.08 × 10⁻⁸'),
+       ('4','7.80 × 10⁻⁷','7.07 × 10⁻⁷','1.41 × 10⁻⁶'),
+       ('8','1.20 × 10⁻⁶','1.09 × 10⁻⁶','2.19 × 10⁻⁶')],[122,123,125,U-370],row=21)
+p('The entries are conservative lower bounds. With G alone replace sinc by one. Both estimates hold for every symmetric interaction cutoff containing b and for the infinite exchange. The sign of the change alone carries no line label.')
+end([('Convolution bounds',write(4)),('Arithmetic window',front(7)),('Earlier experiment',front(5))])
+
+
+begin(11,'Operational commutator   /   Three projective readings','One evolved reader disturbs every arm','Ask the same position question twice on arm j. In between, measure the half-window on arm i after the interaction, using the inverse to return to the original representation.')
+bar(M,y,U,66,faint)
+for i,(lab,sub) in enumerate([('Measure Bⱼ','Save the bit'),('Measure Xᵢ(t)','Pulse, read, reverse'),('Measure Bⱼ','Count a flip')]):
+    xx=M+75+i*(U-150)/2
+    text(xx,y+25,lab,'SB',10.2,ink,'center')
+    text(xx,y+46,sub,'Sans',9.3,teal,'center')
+arrow(M+129,M+182,y+24,orange)
+arrow(R-182,R-129,y+24,orange)
+y+=79
+p('Write B = B<sub>j</sub> and X = X<sub>i</sub>(t). For the first outcome one and last outcome zero the middle outcomes give opposite transition vectors (1−B)XBΩ and −(1−B)XBΩ. The other flip direction is analogous. The probability is exactly')
+equation(r'F_{ij}(t)=2\Vert [X_i(t),B_j]\Omega\Vert^2.',18)
+heading('A lower bound for all nine choices')
+p('The b component of X starts with i times the integrated exchange phase times λ[B<sub>i</sub>(z) − B<sub>i</sub>(bz)]. Commuting with B<sub>j</sub> adds its endpoint difference. On the common crossing set both have magnitude one. The higher commutators have up to 2<super>n</super> words per tuple. Thus the following is a lower bound on the directed amplitude divided by t.')
+equation(r'A_*(t)=\lambda\,{\rm sinc}(\beta t/2)-2Lt-\frac{4SMt^2}{3(1-Mt/2)}.',16.5)
+p('The reverse component has the same magnitude by adjunction. Its mass is b times the forward mass. All remaining squared terms are nonnegative by the diagonal reference. Use the crossing product on page 10, counting a repeated index only once.')
+equation(r'F_{ij}(t)\geq 2(1+b)\,m(\{i,j\})\,t^2 A_*(t)^2.',17)
+note('Uniform result','For 0 &lt; t ≤ 1 the probability exceeds 2.3 × 10<super>−7</super> t². Up to t = 8 it exceeds 7.8 × 10<super>−8</super> t². At t = 8 the sharper direct evaluation gives more than 5.0 × 10<super>−6</super> for every ordered pair.')
+p('This test uses ideal Lüders instruments. Reversing the pulse or measuring X directly requires control. The unmodified one-time probabilities on page 10 need no such reversal.')
+end([('Directed labels',write(5)),('Return and reset',rec(3)),('Coherent controls',write(3))])
+
+
+begin(12,'Localization consequence   /   One reader, two measured directions','When the reader must use both lines','Suppose the cut data have identified at least one nonconstant position bit purely on u and another purely on v. Assume the three bits and the evolved reader are local in a common bounded product rectangle.')
+p('Choose any of the three evolved readers and keep that choice fixed. The measured flip rates for that reader are positive against both position bits at the original cut. A reader supported only on u would commute with the v bit, and conversely. This proves that the evolved reader uses both directions.')
+table([('Repeated bit','At alignment','Reader moved past u','Reader moved past v'),
+       ('Purely on u','Positive flip','Zero','Unconstrained'),
+       ('Purely on v','Positive flip','Unconstrained','Zero')],[103,105,142,U-350],right=[],row=23)
+p('A displacement past the indicated interval separates that projected coordinate. The corresponding bit then commutes with every slice of the reader by locality. When each bit and the reader have their own known intervals, the nonzero results force overlap on the respective axes. This uses no promise about the rest of any record.')
+heading('A displacement bound in a prepared state')
+p('Let Y be the displaced X commuting with B. First read B without retaining its outcome. In this state the probability of a mismatch between subsequent tests X and Y obeys')
+equation(r'\sum_{C=B,\,1-B}\Vert(X-Y)C\Omega\Vert^2\ \geq\ \sum_{C=B,\,1-B}\Vert(1-C)XC\Omega\Vert^2=\frac{F_{ij}}{2}.',15.3)
+p('Projecting onto the opposite B branch removes Y and gives the inequality. The lower bound is above 2.5 × 10<super>−6</super> on each named direction at t = 8. The two tests can use different first measurements. The state after the first reading matters for this estimate.')
+note('Precisely what has been located','This determines the directional participation of X and gives a noncommuting write and read test on each occupied axis. The original read effect, the physical switching equipment and the individual arithmetic transitions need not share this assignment.',True)
+p('If only a single position bit is known to be pure, this argument establishes one direction. Two proper families of cuts alone do not supply a pure bit of substantial weight on each.')
+end([('Earlier two-line criterion',rec(16)),('Conditional assignments',write(10)),('Operational limits',write(9))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
