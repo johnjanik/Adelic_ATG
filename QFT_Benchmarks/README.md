@@ -40,4 +40,6 @@ The [replenishment study](01-chiral-current/replenishment/README.md) derives neu
 
 The [stationary flux study](01-chiral-current/flux/README.md) compares modular time with scale crossings. It tests a trace sampling rule against the quantum doubling arrow and constructs stationary streams with the same proper marginals and opposite neutral signals.
 
+The [three-record study](01-chiral-current/three-record/README.md) proves an equilibrium extension theorem for overlapping regions and gives a joint modular measurement of the sign. A driven model creates the correlation while preserving every observed pair state.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

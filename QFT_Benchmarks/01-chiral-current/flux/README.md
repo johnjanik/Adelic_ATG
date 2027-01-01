@@ -23,6 +23,10 @@ At $s=1000$ and $\delta=\pm1/2$ the good probability changes by $\pm1.460503\tim
 
 The incoming state is stationary under the prescribed reference clock. Its own modular action changes local arrow phases. That difference explains how the construction avoids the product-state theorem. The supply, the encounters and the sign-sensitive contact are assumptions of the example. This calculation does not derive a physical clock or gravitational power.
 
+## What could generate this input?
+
+The [next study](../three-record/README.md) tests overlapping modular inclusions, derives a signed response from the doubling arrow and constructs a stationary source with an explicit spin budget. Reversing the source polarization reverses the current.
+
 ## Reproduction
 
 Use Python with NumPy, SciPy and ReportLab, plus pdfLaTeX. Keep assertions enabled. The pulse calculation uses [the previous study](../replenishment/pulse.py) and its [rational window integrator](../../../Black_Hole_Information/direction/arithmetic.py). From this directory run
