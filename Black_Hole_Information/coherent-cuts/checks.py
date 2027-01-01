@@ -140,13 +140,13 @@ def finite_reflection():
         require(abs(weights@np.diag(P)-.5)<1e-12,"restricted law")
         pos = sq(P-tag(P))
         direct = sq(A-B)
-        reverse = sq((A.T-B.T)@A)+sq((A.T-B.T)@B)
+        reverse = sq((A.T-B.T)@A)
         require(pos>=1-2.**(-d)-1e-12 and direct<=2*2.**(-d)+1e-12,
                 "placement")
-        require(reverse>=pos-1.e-12,"return estimate")
-        rows.append([d,fmt(pos),fmt(direct),fmt(reverse/8),fmt(pos/8)])
-    table("reflection","low_modes source_mismatch direct_arrow return_success minimum",rows)
-    print("Matrix placements preserve the tracial law. The two reverse tests retain the source change.")
+        require(direct+reverse>=pos/2-1.e-12,"combined estimate")
+        rows.append([d,fmt(pos),fmt(direct),fmt((direct+reverse)/8),fmt(pos/16)])
+    table("reflection","low_modes source_mismatch direct_arrow combined_success minimum",rows)
+    print("Matrix placements preserve the tracial law. The forward and return tests retain the source change.")
 
 
 def hidden_sign():
@@ -196,16 +196,165 @@ def partner_rates():
             tail = 5/(6*V**3*m**3)
             scale = lam/(lam+tail)
             # ratio using lower lambda is conservative, not a normalization prescription
-            direct = scale**4*mplus*mminus/8
-            average = direct/16
+            def floor(r,a,b):
+                f = r*r*a
+                g = f*r*r*b
+                return f*g/(8*(f+g))
+            direct = floor(scale,mplus,mminus)
+            average = floor(scale/2,mplus,mminus)
+            ready = floor(scale/2,1,1)
             if m==64:
-                require(average>Q("2.5e-8") and scale**4/128>Q(".0062"),"finite-bin retention")
+                require(average>Q("2.5e-8") and ready>Q(".005"),"finite-bin retention")
                 require(1/mplus+1/mminus<1214, "expected preparation budget")
             if m==128:
                 require(average>Q("3.1e-8"),"higher resolution retention")
-            rows.append([i,m,*(fmt(x) for x in (source,full,mplus,mminus,tail,scale,direct,average,scale**4/128,1/mplus+1/mminus))])
+            rows.append([i,m,*(fmt(x) for x in (source,full,mplus,mminus,tail,scale,direct,average,ready,1/mplus+1/mminus))])
     table("retention","arm cells source full_partner plus minus tail_cap scale_floor crossed averaged ready_averaged expected_inputs_cap",rows)
     print("At 64 cells every averaged success bound exceeds 2.5e-8 times the directional mismatch.")
+
+
+def finite_crossed_experiment():
+    """Two fresh partners for the two coherent tests. Contract C before forming the product with B."""
+    import numpy as np
+    from scipy.linalg import expm
+
+    rng = np.random.default_rng(3719)
+    labels = tuple(map(Q,("1/4","1/2","3/4","1")))
+    n = len(labels)
+    x = np.array([float(y) for y in labels])
+    I = np.eye(n)
+
+    def dist(k):
+        a = x**(-k)
+        return a/a.sum()
+
+    def shift(q):
+        return np.array([[float(z==q*y) for y in labels] for z in labels])
+
+    def block(a,k,f,r):
+        return np.kron(np.kron(a,k),np.kron(f,r))
+
+    def weighted(M,rho):
+        return (abs(M)**2).sum(axis=0)@rho
+
+    def value(A,Ar,rho):
+        return (weighted(A-Ar,rho),weighted((A-Ar).T.conj()@A,rho))
+
+    def partial(A,rho):
+        t=A.reshape(n,n**3,n,n**3)
+        return np.einsum("brcr,r->bc",t,rho)
+
+    ratios = sorted({z/y for z in labels for y in labels if z>y})
+    rows=[]
+    for cells in [1,2]:
+        def bin_id(x):
+            return int(np.ceil(2*cells*(x-Q(1,2))))
+        def mask(q):
+            return np.array([[float(z==q*y and Q(1,4)<y<=Q(1,2) and z>Q(1,2)
+                                    and bin_id(z)==bin_id(2*y)) for y in labels] for z in labels])
+
+        terms=[(q,shift(q),mask(q)) for q in ratios if mask(q).any()]
+        require((len(terms)==2 if cells==1 else len(terms)==1),"alias count")
+        rate={q:(s.sum()/n)**3 for q,s,f in terms}
+        denom=sum(rate.values())
+        crossed=sum(rate[q]/denom*block(s,I,f,s.T) for q,s,f in terms)
+        ordinary=sum(rate[q]/denom*block(I,s,f,s.T) for q,s,f in terms)
+        for kind,weight in (("crossed",1.),("averaged",.5)):
+            L = weight*crossed+(1-weight)*ordinary
+            require(np.linalg.norm(L,2)<=1+1e-12,"valid contraction")
+            for mode in [0,1]:
+                # Target t and matching copy k have identical law, f is the other ordinary record.
+                t,k,f0,r0 = dist(mode),dist(mode),dist(1-mode),dist(2)
+                for ready in (0,1):
+                    f1,f2 = f0.copy(),f0.copy()
+                    r1,r2 = r0.copy(),r0.copy()
+                    if ready:
+                        s = shift(2)
+                        for h,mx in [(f1,mask(2)),(f2,mask(2).T),(r1,s.T),(r2,s)]:
+                            h *= mx.sum(axis=0)
+                            h /= h.sum()
+                    B = np.kron(k,np.kron(f1,r1))
+                    C = np.kron(k,np.kron(f2,r2))
+                    h = rng.normal(size=(n,n))+1j*rng.normal(size=(n,n))
+                    u = expm(.7j*(h+h.T.conj()))
+                    Ua = block(u,I,I,I)
+                    moved = Ua@L@Ua.conj().T
+                    diff = L-moved
+                    # Trace out C in (L-L') (L-L')*, using the untouched partners.
+                    H = partial(diff@diff.T.conj(),C)
+                    rho = np.kron(t,B)
+                    signal = (weighted(diff,rho)+(np.diag(L.T.conj()@np.kron(H,np.eye(n**3))@L)@rho).real)/8
+                    def mass(X,f,r,inverse):
+                        if inverse:
+                            f,r=f.T,r.T
+                        return (np.kron(f,r).sum(axis=0)@X.reshape(n,n*n).sum(axis=0))
+                    lower = 0
+                    for q,s,f in terms:
+                        mplus = mass(B,f,s.T,False)
+                        mminus = mass(C,f,s.T,True)
+                        z = u@s@u.conj().T
+                        proj=s.T@s
+                        mismatch=weighted(proj-u@proj@u.conj().T,t)
+                        forward,reverse=value(s,z,t)
+                        require(forward+reverse>=mismatch/2-1e-12,"projector estimate")
+                        fcoef=(weight*rate[q]/denom)**2*mplus
+                        rcoef=fcoef*(weight*rate[q]/denom)**2*mminus
+                        lower+=(fcoef*forward+rcoef*reverse)/8
+                        if q==2:
+                            bound=fcoef*rcoef*mismatch/(8*(fcoef+rcoef))
+                    require(signal>=lower-1e-12 and lower>=bound-1e-12 and bound>0,"two fresh partners")
+                    if cells==2 and weight==1:
+                        require(abs(signal-lower)<1e-12,"isolated term")
+                    rows.append([cells,kind,mode,ready,fmt(signal),fmt(lower),fmt(bound)])
+    table("experiment","bins operation arithmetic_target ready full paired_terms doubling_floor",rows)
+    print("All 16 finite tests retain the doubling term, with or without overlapping labels.")
+
+
+def return_only():
+    """A diagnostic for noncommuting source projections, without assuming a local net."""
+    import numpy as np
+    e,g,z=np.eye(3)
+    A=np.outer(z,e)
+    rows=[]
+    for c in (.1,.5,.9,.99,.999,.9999):
+        s=np.sqrt(1-c*c)
+        f=c*e+s*g
+        psi=(e-f)/np.sqrt(2-2*c)
+        u=np.array([[-c,-s,0],[-s,c,0],[0,0,-1.]])
+        B=u@A@u.T
+        require(np.linalg.norm(B-np.outer(z,f))<1.e-14 and
+                np.linalg.norm(u@psi-psi)<1.e-12,"invariant state")
+        D=np.linalg.norm((A.T@A-B.T@B)@psi)**2
+        r=sum(np.linalg.norm((A-B).T@Y@psi)**2 for Y in (A,B))
+        forward=np.linalg.norm((A-B)@psi)**2
+        single=np.linalg.norm((A-B).T@A@psi)**2
+        require(abs(r/D-2*(1-c)/(1+c))<1.e-11 and forward+single>=D/2,
+                "return alone can miss a change")
+        rows.append([fmt(c),fmt(D),fmt(r/D),fmt((forward+single)/(8*D))])
+    table("return_only","overlap source_mismatch reverse_sum_ratio combined_ratio",rows)
+    print("Noncommuting source example rejects a uniform reverse-only argument.")
+
+
+def bins():
+    """Check the finite bin rule on a rational grid. The tail proof covers every label."""
+    from math import gcd
+    rows=[]
+    for m in (1,4,16,64,128):
+        counts=0
+        for a in range(2,160):
+            for d in range(1,a):
+                if gcd(a,d)!=1:
+                    continue
+                # Preimage of an output cell and its halved input overlap in positive length.
+                matched=any(a*j<2*d*(j+1) and 2*d*j<a*(j+1) for j in range(m,2*m))
+                if a==2*d:
+                    require(matched,"doubling selected")
+                elif matched:
+                    counts+=1
+                    require(a>m and abs(a-2*d)*m<a,"near-label strip")
+        rows.append([m,counts,fmt(5/(6*win.V[0]**3*m**3))])
+    table("bins","cells competing_labels_below_160 tail_cap",rows)
+    print("All binned labels through numerator 159 obey the strip and the doubling arm remains.")
 
 
 if __name__ == "__main__":
@@ -214,3 +363,6 @@ if __name__ == "__main__":
     finite_reflection()
     hidden_sign()
     partner_rates()
+    finite_crossed_experiment()
+    return_only()
+    bins()
