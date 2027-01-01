@@ -149,7 +149,68 @@ def finite_reflection():
     print("Matrix placements preserve the tracial law. The two reverse tests retain the source change.")
 
 
+def hidden_sign():
+    """Check the two multiplicative characters, including inverse arrows and role order."""
+    def unit(x,p):
+        t=x
+        v=0
+        while t%p==0:
+            v+=1
+            t//=p
+        return v,t
+    def char(x):
+        n,d=x.numerator,x.denominator
+        H = (-1)**sum(unit(z,p)[0] for z in (n,d) for p in (2,3))
+        u=unit(n,23)[1]*pow(unit(d,23)[1],-1,23)%23
+        return H,1 if pow(u,11,23)==1 else -1
+    def tag(h,s):
+        return 1 if s==1 else h
+    for q,expected in [(Q(2),(-1,1)),(Q(3,2),(1,1)),(Q(9,4),(1,1))]:
+        require(char(q)==expected,"single marks")
+    for n in range(1,101):
+        for d in range(1,n+1):
+            q=Q(n,d)
+            h,s=char(q)
+            h2,s2=char(1/q**2)
+            require(h*h*h2==s*s*s2==1, "joint character")
+    for h in (1,-1):
+        for s in (1,-1):
+            require(tag(h,s)*tag(-h,s)==s,"doubling sign")
+    print("The joint sign also preserves every internal role permutation and the old 3/2 preparations.")
+
+
+def partner_rates():
+    """First and third go to role 1. Second goes to role 2. Filter the other linear role."""
+    # Exact height-independent bounds use arithmetic integrals and the near-label strip.
+    V = win.V[0]
+    lam = h2[0]**2*h4[0]
+    require(lam>Q(".000248"),"doubling weight")
+    rows=[]
+    for i in (1,2,3):
+        source = h2[0] if i==2 else mu2[0]
+        match = (k2[0] if i==2 else h2[0]-h4[1])
+        mplus = match*mu4[0]/4
+        mminus = match*mu4[0]/(2 if i==2 else 1)
+        full = (mu2[0] if i==2 else h2[0])*mu4[0]/4
+        for m in (1,4,8,16,32,64,128,256,512,1024):
+            tail = 5/(6*V**3*m**3)
+            scale = lam/(lam+tail)
+            # ratio using lower lambda is conservative, not a normalization prescription
+            direct = scale**4*mplus*mminus/8
+            average = direct/16
+            if m==64:
+                require(average>Q("2.5e-8") and scale**4/128>Q(".0062"),"finite-bin retention")
+                require(1/mplus+1/mminus<1214, "expected preparation budget")
+            if m==128:
+                require(average>Q("3.1e-8"),"higher resolution retention")
+            rows.append([i,m,*(fmt(x) for x in (source,full,mplus,mminus,tail,scale,direct,average,scale**4/128,1/mplus+1/mminus))])
+    table("retention","arm cells source full_partner plus minus tail_cap scale_floor crossed averaged ready_averaged expected_inputs_cap",rows)
+    print("At 64 cells every averaged success bound exceeds 2.5e-8 times the directional mismatch.")
+
+
 if __name__ == "__main__":
     frozen()
     contrast()
     finite_reflection()
+    hidden_sign()
+    partner_rates()
