@@ -1,0 +1,586 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Overlapping clocks and three-record currents},
+pdfsubject={Stationary triple correlations in arithmetic modular geometry},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.L}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Overlapping clocks and three-record currents\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{5ea9898}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/5ea98982fd64393db05c121693a95266a5e566ee/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/three-record/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\newcommand{\bdy}[1]{\prev{QFT_Benchmarks/01-chiral-current/boundary/boundary.pdf}{Boundary study, #1}}
+\newcommand{\prevflow}{\prev{Black_Hole_Information/overlap/overlap.pdf}{Overlapping modular clocks}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\I}{\mathrm I}
+\newcommand{\dif}{\Delta}
+\newcommand{\hx}{\mathbb H}
+\newcommand{\dlog}{\mathcal D}
+
+\newcommand{\old}[1]{\prev{QFT_Benchmarks/01-chiral-current/overlaps/overlaps.pdf}{Overlapping cuts, #1}}
+\newcommand{\M}{\preceq_{\rm M}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\refine}[1]{\prev{QFT_Benchmarks/01-chiral-current/refinement/refinement.pdf}{Refinement, #1}}
+\newcommand{\silent}[1]{\prev{Black_Hole_Information/silence/silence.pdf}{Equality detector, #1}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\e}{\mathrm{e}}
+
+\newcommand{\match}[1]{\prev{QFT_Benchmarks/01-chiral-current/matched-pairs/matched-pairs.pdf}{Matched pairs, #1}}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\kl}{D_{\rm bit}}
+\newcommand{\diss}{\mathcal L}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\qref}{\sigma}
+
+\newcommand{\alignstudy}[1]{\prev{QFT_Benchmarks/01-chiral-current/autonomous-alignment/autonomous-alignment.pdf}{Autonomous alignment, #1}}
+\newcommand{\phase}[1]{\prev{Black_Hole_Information/phase-memory/phase-memory.pdf}{Phase memory, #1}}
+\newcommand{\curr}[1]{\prev{Black_Hole_Information/modular-current/modular-current.pdf}{Arithmetic current, #1}}
+\newcommand{\coh}[1]{\prev{Black_Hole_Information/coherent-loading/coherent-loading.pdf}{Coherent loading, #1}}
+\newcommand{\orb}[1]{\prev{Black_Hole_Information/orbit-sum/orbit-sum.pdf}{Orbit sum, #1}}
+\newcommand{\mi}{\mathcal I}
+\newcommand{\ch}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sT}{\mathsf T}
+
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared arm, #1}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\core}[1]{\prev{atg/modular/atg-modular.pdf}{Modular time, #1}}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Trp}{\operatorname{Tr}}
+\newcommand{\w}{\omega}
+\newcommand{\sig}{\sigma}
+
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\triple}{\mathsf T}
+\newcommand{\IS}{\mathsf I}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\pov}{\mathcal P}
+\newcommand{\op}{\operatorname{osc}}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\red}{\mathcal R}
+\newcommand{\RR}{\mathscr R}
+\newcommand{\gen}{\mathcal L}
+\newcommand{\bk}{\mathsf B}
+\newcommand{\loc}{\mathrm{loc}}
+\pg{01}{Can overlap supply the missing correlation?}{QUESTION AND MAIN RESULTS}
+\boxx{\tagline{Overlap alone does not select a current.}
+When the actual modular groups preserve the overlapping full record algebras, the arithmetic equilibrium extension is unique. With only the proper regional states specified, positive, negative and zero currents all remain possible.}
+
+\subh{What becomes possible with an additional resource}
+There is a constructive result between these two statements. One fixed Hamiltonian built from pair interactions can convert a supply of polarized auxiliary spins into a stationary three-record correlation. Every observed proper marginal remains exactly at equilibrium, including during formation. For unit couplings and replacement rate, reversing the spin polarization from $+1/2$ to $-1/2$ changes the stationary coefficient from $-0.04790985$ to $+0.04790985$.
+
+We also derive a signed test using the existing arithmetic doubling arrow. The actual joint clock permits detection on one pair at third order. Combining two overlapping pairs gives a first-order signal. The distinction matters because a test that detects a sign need not explain why this sign was prepared.
+
+\subh{Guide to the results}
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \slink{02}{The arithmetic test} and \slink{03}{the modular extension theorem} identify the information missing from the proper regions. Central and noncommuting examples clarify the scope.
+\item \slink{06}{Local generators} cannot select a hidden stationary state under the stated hypotheses, even with overlapping and noncommuting terms.
+\item \slink{09}{Two-time measurements} locate the sign and measure its resource. \slink{12}{The driven example} gives a stationary state, a separate stream of outputs and the role of the earlier arithmetic phase.
+\item \slink{18}{Reversible preparations} and \slink{20}{a stationary line of overlapping triples} test what changes when memory or measured histories are allowed.
+\end{itemize}
+
+\boxx[alert]{\warn{Meaning of intrinsic}
+A result is intrinsic here if the existing states, inclusions and marked dynamics require it. The constructions specify their additional couplings, information supplies and readouts. The current is a signed probability difference in a degenerate modular sector. There is no conversion to physical power.}
+\pg{02}{The three original records}{FIXING THE EQUILIBRIUM AND THE RECEIVER}
+Use the measured factor $R$ and arithmetic state $\psi$ of \meas{pp.~2--5}. A position has reciprocal real coordinate $v\ge1$ and $y\in L_{\lfloor v\rfloor}\widehat{\mathbb Z}$ with $L_n=\operatorname{lcm}(1,\ldots,n)$. The probability measure is $\dd v\,\dd y/(Zv)$ on this window, $Z=0.96857439\ldots$. The trace uses $\dd v\,\dd y/(Vv^2)$, $V=0.60240889\ldots$. For the compressed rational move $w_q$ the modular multiplier is $q^{-\ii t}$.
+
+Record $A$ carries the sign $F$ of the first nonzero unit digit at three. It is fair at every valuation and doubling flips it. Each of $B,C$ is an outer pair with law $\mu=\psi^{\otimes2}$. The pair test of \flux{pp.~13--15} has lower, upper and remaining positions $L,U,O$. At $r=6/5$ the lower positions satisfy
+\[
+ r<v_1<2,\quad 1<v_3<4/3,\quad
+ \gcd(y_1,60)=5,\qquad y_3=36z,\quad z\ \text{squarefree}.
+\]
+The upper positions are their $(r,r^{-2})$ images. The probabilities are $a,ra,1-(1+r)a$ with $a=0.00017635072667\ldots$. Use $f=(1,-1/r,0)$, so $\mu(f)=0$.
+
+\subh{An invisible three-record family}
+Write $\sigma=\psi\otimes\mu\otimes\mu$ and use densities relative to normalized traces. For $|\delta|<1$ put
+\[
+ \triple=F f(B) f(C),\qquad \rho_\delta=\sigma(1+\delta\triple).
+\]
+Every proper marginal is the original product, even on all noncommuting observables within each retained factor. The reference modular group fixes the density. The actual modular group also contains the phase $(1+\delta\triple)^{\ii t}$.
+
+The shared pulse couples the symmetric combination of $01,10$ to the other levels. A flag-controlled exchange converts the excess over the antisymmetric outcome into a change $G_s\delta$ in agreement probability on fair active data. With $t=s\lambda_r$,
+\[
+\begin{aligned}
+ 2G_s/a^2&=[(1+1/r)(b-j)+(1+r)(b/r-j)]\sin^2(\sqrt2\,t)\\
+ &\quad+\tfrac12(2+r+1/r)j\sin^2(2t).
+\end{aligned}
+\]
+Here $b=0.164862423\ldots$ and $j=0.021565408\ldots$ are the middle arrow's domain and domain-range intersection masses, $\lambda_r=0.000422141397\ldots$. Thus $G_s>0$ for $s\ne0$ and $G_{1000}=2.92100602551\,10^{-9}$. We fix this readout convention. Proper subsystems refer to the three \emph{observed records}. Extra systems are counted separately.
+\pg{03}{When overlapping modular clocks determine a state}{AN EXTENSION THEOREM WITHOUT A TENSOR ASSUMPTION}
+Let $N_j$ be overlapping von Neumann subalgebras generating $M$. Let $\Phi$ and $\Omega$ be faithful normal states whose restrictions to each $N_j$ coincide. Require each $N_j$ to be invariant under both actual modular groups. They may have nontrivial intersections, and the different $N_j$ need not commute.
+
+\boxx{\tagline{Uniqueness up to the center}
+In a factor $\Omega=\Phi$. In general $\Omega=\Phi(h\,\cdot)$ for a positive density $h$ affiliated with the center and normalized by $\Phi(h)=1$. Its regional restrictions satisfy $E_j^\Phi(h)=1$.}
+
+By modular invariance the restricted modular group is the modular group of the restricted state. Thus the two groups agree pointwise on every generator, and by normality on $M$. The Connes cocycle $(D\Omega:D\Phi)_t$ consequently implements the identity and is central. The modular action fixes the center, so the cocycle is a group $h^{\ii t}$. The density assertion follows by the Radon--Nikodym theorem for weights. The state-preserving conditional expectations given by Takesaki give the last condition, interpreted by truncation for unbounded $h$. Conversely any faithful normalized central tilt with these restrictions works.
+
+\subh{Apply it to the arithmetic records}
+Take the full overlapping regions $AB$ and $BC$ in the product of the three factors. Their common $B$ can be arbitrarily large. They generate the whole product, and $\sigma$ preserves them under its modular group. An extension of the two equilibrium states preserving both regions under its own modular group is exactly $\sigma$. The extra pair $AC$ is unnecessary.
+
+For the family on p.~2 even all three restricted clocks agree, as each pair has the same density for every $\delta$. The inclusion of each pair into the \emph{whole} is what fails for nonzero $\delta$. Taking intersections or comparing the pair modular groups only where they overlap cannot see this failure.
+
+\boxx[alert]{\warn{Scope}
+Without a compatible reference extension the theorem gives at most uniqueness. It does not assert existence. It also does not equate arbitrary noncommuting observables with three independently transferable records.}
+\pg{04}{A forward inclusion already suffices}{FINITE REGIONS WITH A REFERENCE EXPECTATION}
+Could a proper half-sided inclusion evade the preceding result? Let $N\subset M$ be finite with a faithful normal tracial state $\tau_N$ and some faithful normal conditional expectation $E:M\to N$. These hypotheses hold for arbitrary subalgebras of our finite arithmetic factor by trace-preserving expectation. They also allow an infinite ambient algebra when such an expectation is available.
+
+\boxx{\tagline{One-sided theorem}
+For any faithful normal state $\Omega$ on $M$, if $\alpha_t=\sigma_t^\Omega$ satisfies $\alpha_t(N)\subset N$ for all $t\ge0$, then $\alpha_t(N)=N$ for every real $t$. No tensor complement is required.}
+
+Set $\Phi=\tau_N\circ E$. Its modular group fixes $N$ pointwise. Therefore $u_t=(D\Omega:D\Phi)_t$ implements $\alpha_t$ on $N$. Put $v_t=E(u_t)$. For $a\in N$ and $t\ge0$, bimodularity gives
+\[
+ v_t a=\alpha_t(a)v_t,\qquad v_t^*v_t\in Z(N).
+\]
+The polar partial isometry of $v_t$ has central initial projection $p_t$. Its final projection is dominated by $p_t$ and has the same trace, hence equals $p_t$. The intertwining relation gives $\alpha_t(p_t)\ge p_t$. Equality follows by invariance and faithfulness of $\Omega$. Thus $\alpha_t$ acts on $Np_t$ by a unitary in that corner and maps it onto itself.
+
+For fixed $s>0$, taking $n$ powers shows $\alpha_s(N)$ contains $Np_{s/n}$. Strong continuity of the cocycle at zero gives
+\[
+ \tau_N(1-p_t)\le\|1-v_t\|_{2,\tau_N}^2
+       \le\Phi((1-u_t)^*(1-u_t))\longrightarrow0 .
+\]
+Every $a\in N$ is the bounded strong limit of $a p_{s/n}$ in the finite representation. The image algebra is weakly closed, giving the claim.
+
+\subh{Physical qualification}
+The proof concerns expected finite regions. General quantum field algebras can lack these hypotheses. In particular it does not exclude a nontrivial half-sided inclusion after a change of representation in a continuum limit.
+\pg{05}{What a central correlation can do}{A NONCOMMUTING EXAMPLE AND AN EXACT INFORMATION COST}
+Use $M=M_2\oplus M_2$ and Pauli matrices $X,Y,Z_0$. Put
+\[
+ \gamma_1=X\oplus X,\quad\gamma_2=Y\oplus Y,\quad
+ \gamma_3=Z_0\oplus(-Z_0),\qquad
+ C=-\ii\gamma_1\gamma_2\gamma_3=I\oplus(-I).
+\]
+Each pair generates a matrix factor. Its two block representations are unitarily equivalent and have identical normalized traces. Giving the two blocks weights $(1\pm d)/2$ preserves all pair states and modular actions while $\langle C\rangle=d$. Tensoring independent equilibrium arithmetic factors onto the slots adds the arithmetic clocks without changing this ambiguity.
+
+Here $C$ is central. Any internal unitary preserving the reference with an independent blank commutes with the central multiplier $1+d C$. It preserves the tilted state as well. A central triple moment can survive exact overlapping inclusions, but its sign is unspecified and it cannot by itself bias that blank in a neutral internal contact. Selecting just one irreducible block fixes a multiplication relation among incompatible observables.
+
+\subh{The exact price for three genuine tensor records}
+Let $\rho$ have all pair marginals equal to the product equilibrium $\sigma$. In finite matrices, or with finite entropies in the tracial convention used here,
+\[
+ I_\rho(A:C\mid B)=D(\rho\Vert\sigma)=:D_* .
+\]
+Expand $S(AB)+S(BC)-S(B)-S(ABC)$. The first three terms combine to the sum of the three individual entropies. Any reconstruction acting just on the overlap $B$ has output $\sigma_A\otimes\mathcal R(\sigma_B)$ from input $\rho_{AB}$. Consequently
+\[
+ D\big(\rho\Vert(\mathrm{id}_A\otimes\mathcal R)(\rho_{AB})\big)
+ =D_*+D(\sigma_{BC}\Vert\mathcal R(\sigma_B)).
+\]
+The optimal missed divergence is exactly $D_*$, attained by appending an independent $C$. This includes the equilibrium Petz reconstruction. A channel with access to a correlated auxiliary or a second copy of a shared record changes the problem.
+\pg{06}{Can overlapping interactions make the state?}{CLOSED DYNAMICS AND OPEN MARKOV DYNAMICS}
+\subh{Closed evolution}
+Start the three records in $\sigma$. A unitary on them preserves joint entropy. Returning just the individual equilibrium states fixes the mean of $-\log\sigma$, which is additive. Thus $D(\rho_{\rm out}\Vert\sigma)=0$. This works even for noncommuting, time-dependent gates. A tracially bistochastic channel only increases entropy and gives the same conclusion.
+
+Likewise, if a candidate equilibrium has $\log\rho-\log\sigma$ equal to a sum of operators on proper subsets, all its proper marginals agreeing with $\sigma$ implies
+\[
+ D(\rho\Vert\sigma)+D(\sigma\Vert\rho)
+ =\Tr[(\rho-\sigma)(\log\rho-\log\sigma)]=0 .
+\]
+A two-body Gibbs description cannot select the hidden correlation by taking noncommuting pair terms.
+
+\subh{A stronger stationary obstruction}
+In finite matrices consider a Markov generator
+\[
+ \gen(x)=-\ii[K,x]+\mathcal D(x),\qquad
+ \mathcal D(x)=\sum_j\left(V_jxV_j^*-\tfrac12\{V_j^*V_j,x\}\right).
+\]
+Each jump acts on a proper subset. The coherent part obeys $[K,\sigma]=0$. The jumps need not preserve the equilibrium separately. Suppose a faithful $\rho$ is stationary and all its proper marginals agree with $\sigma$.
+
+\boxx{\tagline{Stationary theorem}
+Then $\gen(\sigma)=0$. A nonproduct stationary state cannot be uniquely selected. Starting from equilibrium the dynamics never reaches it. This conclusion also covers hidden coherences that fail to commute with $\sigma$.}
+
+In fact locality is used only to make $D\log_\sigma[\gen(\sigma)]$, the derivative of the logarithm, a sum of proper operators. Indeed a term on $S$ changes the product by $x_S\otimes\sigma_{S^c}$. Differentiate the logarithm of $(\sigma_S+t x_S)\otimes\sigma_{S^c}$ at zero. It follows that
+\[
+ \left.\partial_t D(\e^{t\gen}\rho\Vert\e^{t\gen}\sigma)\right|_{0}
+ =-\Tr\rho\,D\log_\sigma[\gen(\sigma)]=-\Tr\gen(\sigma)=0 .
+\]
+The next step extracts the equality conditions in this instantaneous entropy contraction.
+\pg{07}{Proof of the stationary theorem}{RESOLVENT AND DISSIPATION}
+For $u>0$, the maximum over all matrices $X$ of
+\[
+ 2\Re\Tr(\rho X)-\Tr(\sigma XX^*)-u\Tr(\rho X^*X)
+\]
+is attained at $\sigma X_u+uX_u\rho=\rho$. With spectral projections $P_a$ of $\sigma$ and $Q_b$ of $\rho$, the maximizer is
+$X_u=\sum_{a,b}(a/b+u)^{-1}P_aQ_b$.
+The maximum is $\Tr(\rho X_u)$. Subtract $1/(1+u)$ and integrate from zero to infinity. Spectral expansion gives $D(\rho\Vert\sigma)$.
+
+\subh{What zero derivative implies}
+Differentiate the optimum along both evolved states at zero. The variation in $X$ vanishes at the optimum, so one may subtract the variation for $\dot X=\gen^*(X)$. The remaining derivative of the integrand is
+\[
+ -\Tr\sigma\,\Gamma(X_u^*)-u\Tr\rho\,\Gamma(X_u),\qquad
+ \Gamma(X)=\sum_j[V_j,X]^*[V_j,X].
+\]
+This follows by expanding $\gen^*(X^*X)-\gen^*(X^*)X-X^*\gen^*(X)$. Faithful finite matrices give bounded integrands near zero and integrable derivatives at infinity from $X_u=I/u+O(u^{-2})$. Thus p.~6 forces every $V_j$ and $V_j^*$ to commute with all $X_u$.
+
+The distinct poles separate the sums of $P_aQ_b$ at each ratio $a/b$. Therefore the jumps and adjoints commute with $\sigma^{\ii t}\rho^{-\ii t}$ for all $t$. Evaluating the finite spectral expansion at complex times shows that conjugation of a jump by $\rho$ or by $\sigma$ gives the same answer, and likewise for their inverses.
+
+\subh{Finish the argument}
+Put $h=\rho\sigma^{-1}$. Each jump commutes with $h$. So does its conjugate $\sigma V_j\sigma^{-1}=\rho V_j\rho^{-1}$. Expanding the dissipator gives
+\[
+ B=\mathcal D(\sigma)\sigma^{-1}=\mathcal D(\rho)\rho^{-1},\quad
+ [B,h]=0,\qquad 0=-\ii[K,h]+Bh .
+\]
+Since $h$ is similar to a positive matrix, its eigenspaces split the commutator into off-diagonal blocks while $Bh$ is block diagonal. Thus $B=0$ and $[K,h]=0$, proving the theorem.
+\pg{08}{The arithmetic family without a cutoff}{THE FINITE FACTOR AND THE HIDDEN MEMORY}
+For the actual tilt on p.~2, $h=1+\delta\triple$ commutes with $\sigma$, is bounded above and away from zero and has finite spectrum $\sum h_i P_i$. The following proof works directly in the tracial arithmetic factor with bounded jumps, a bounded marked-neutral Hamiltonian and a finite sum of proper local terms. The state densities can be unbounded in $L^1$.
+
+Stationarity gives $\tau(\gen(\rho)\log h)=0$ for $\rho=h\sigma$. Also $\tau(\gen(\sigma)h)=0$ by product locality and vanishing conditional mean of $\triple$ on each proper region. Subtract the second equality from the first. Hamiltonian contributions vanish by commutation with the respective test densities. The remaining equality is
+\[
+ 0=-\sum_{V,i,j}\tau(\sigma P_i V^*P_j V P_i)
+      \left[h_i\log(h_i/h_j)-h_i+h_j\right].
+\]
+The bracket is strictly positive at unequal values. Faithfulness forces every jump to commute with $h$. Hence $\mathcal D(\rho)=h\mathcal D(\sigma)$ is block diagonal, whereas $[K,\rho]=[K,h]\sigma$ is off block. Both vanish. In particular if one $\delta\ne0$ is stationary, the entire affine family is stationary, including the opposite sign.
+
+\subh{If all proper states must stay fixed during formation}
+Even without marked neutrality there is a shorter obstruction for a closed equation on the observed records. Let $E_i$ replace site $i$ by $\sigma_i$ after tracing it out and $Q=\prod_i(1-E_i)$. Put $\Delta(t)=\rho(t)-\sigma$. Exact equilibrium on every proper subsystem means $Q\Delta=\Delta$. For any bounded time-dependent sum of proper local generators, $Q\gen_t\sigma=0$ because every term leaves some site untouched. Thus
+\[
+ \dot\Delta=Q\gen_t\Delta,\qquad\Delta(0)=0 ,
+\]
+whose only solution is zero.
+
+\boxx{\tagline{A route around the hypothesis}
+A larger apparatus can store correlations and make the observed trajectory depend on its history. The observed three-record equation then need not be a sum of local Markov generators. Pages~12--19 give explicit examples and include the supplied information.}
+\pg{09}{A signed test with the doubling arrow}{DETECTION BY THE ACTUAL JOINT CLOCK}
+All static regional data of $\rho_\delta$ match the equilibrium. To see what changes with time use $P_\eta=1_{F=\eta}$ for $\eta=\pm1$ and $D=w_2$ on the flag. The marked doubling domain has equally many signs since its finite conditions concern valuations. Put $G=f(B) f(C)$. The departure from the reference character $2^{-\ii t}$ is computable because the arrow takes $F$ to $-F$.
+
+\subh{One flag}
+For $V_\eta=DP_\eta$, the normalized two-time amplitude is
+\[
+ C_\eta(t)=
+ 2^{\ii t}\frac{\rho_\delta(V_\eta^*\sigma_t^{\rho_\delta}(V_\eta))}
+                   {\rho_\delta(V_\eta^*V_\eta)}
+ =\E_{\mu^2}(1+\eta\delta G)\e^{-2\ii t\eta\atanh(\delta G)}.
+\]
+The factor on the right is the ratio of target and source tilt densities raised to imaginary time, times the original source weight. Set $x_j=2t\atanh(\delta/r^j)$. The signed response is
+\[
+ -\tfrac12\Im(C_+-C_-)=a^2[\sin x_0-2r\sin x_1+r^2\sin x_2].
+\]
+At $t=1/16$ it has the sign of $\delta$ throughout $0<|\delta|\le1/2$. Indeed at positive $\delta$, $\E\atanh(\delta G)\ge a^2\delta^3(1-r^{-2})^2/3$ by the odd series, since $\E G^{2j+1}$ is a square and $\E G=0$. Use $|\atanh z|\le4|z|/3$ there and $|\sin w-w|\le |w|^3/6$. The error is dominated since
+$(1-r^{-2})^2>2t^2(4/3)^3(1+r^{-2})^2$.
+
+\subh{One pair}
+Insert $1_{B\in L}$ in $V_\eta$, and call the resulting normalized functions $C_\eta^L$. Now $G=f(C)$ conditionally. Hence
+\[
+ -\tfrac12\Re(C_+^L-C_-^L)=a\delta(\cos x_1-\cos x_0).
+\]
+This has the sign of $\delta$ for $0<2|t|\atanh|\delta|\le\pi$. Both tests require the actual joint evolution between insertions. A proper region's restricted state by itself gives no such sign.
+\pg{10}{What using both overlaps buys}{A LINEAR RESPONSE IN PLACE OF A CUBIC ONE}
+Keep $V_\eta=DP_\eta1_{B\in L}$ on $AB$. Insert $1_{B\in L} f(C)$ from $BC$ on the right in the numerator of the two-time amplitude. Keep the same denominator. Denote the result by $C_\eta^{L,f}$. Then
+\[
+ -\tfrac12\Im(C_+^{L,f}-C_-^{L,f})
+  =a(\sin x_0+\sin x_1)
+  =2at(1+1/r)\delta+O(\delta^3).
+\]
+Thus two regional operations can access the sign at first order. Together they probe all three records. Even a static full three-way measurement could detect $\delta$ via $\rho_\delta(\triple)=\delta\,\mu(f^2)^2$.
+
+\subh{Why every single proper region loses first order}
+For any bounded observable $B_0$ in a fixed proper region,
+\[
+ \left.\partial_\delta\sigma_t^{\rho_\delta}(B_0)\right|_{\delta=0}
+    =\ii t[\triple,\sigma_t^\sigma(B_0)] .
+\]
+Differentiate the state expectation of any fixed finite word of such translates. Each term contains one $\triple$ surrounded by proper regional operators because the product clock preserves the region. Conditional expectation onto that region kills it. This argument requires bounded fixed tests and fixed times.
+\begin{center}
+\includegraphics[width=.94\linewidth]{detector.pdf}
+\end{center}
+The \code{clocks.csv}{computed conditional amplitudes} at $\delta=1/2$ are $2.3961\,10^{-11}$ for the flag at $t=1/16$, $1.5578\,10^{-5}$ for one pair and $2.9379\,10^{-4}$ for both at $t=1$. For one sign the flag source has probability $0.142182$. Requiring the lower level as well in the pair and joint tests reduces this to $0.000025074$. The slopes do not account for sampling cost.
+\pg{11}{Can the clock price the hidden resource?}{A POSITIVE DEFECT AND AN ORIENTATION SYMMETRY}
+Omit the sign projection from $V_\eta$ on p.~9 and write $C(t)$ for the resulting amplitude. Averaging over the fair signs gives $\Re C(t)=\E\cos(2t\atanh z)$ where $z=\delta f(B)f(C)$. The Fourier transform of $\sech(\pi t)$ is $\sech(\omega/2)$ at angular frequency $\omega$. Consequently
+\[
+ \begin{aligned}
+ \Delta&=\int_\mathbb R \sech(\pi t)[1-\Re C(t)]\dd t
+          =\E[1-\sqrt{1-z^2}],\\
+ D_*&=\E d(z),\qquad
+ d(z)=\tfrac12[(1+z)\log(1+z)+(1-z)\log(1-z)],\\
+ (\log 2)\Delta&\le D_*\le\Delta.
+ \end{aligned}
+\]
+The scalar derivative ratio for the two functions $d(z)$ and $1-\sqrt{1-z^2}$ is $u/\sinh u$ at $z=\tanh u$. It decreases for $u>0$, so the ratio of the functions decreases from one to $\log 2$. Restriction to $|t|\le T$ loses at most $(8/\pi)\e^{-\pi T}$. At $\delta=1/2$ the defect is $1.3740566\,10^{-8}$ and the input divergence is $1.3505791\,10^{-8}$ nats.
+
+\subh{The undetermined orientation}
+Multiply the flag's finite coordinate by the unit that is $-1$ at three and $1$ elsewhere. It preserves the measured window, Haar trace, arithmetic state, every valuation test, real depth and rational arrow. It sends $F$ to $-F$ and $\rho_\delta$ to $\rho_{-\delta}$. The individual proper reference states and the unsigned defect are unchanged. A covariant preparation using invariant resources has zero expectation for an odd current.
+
+\boxx{\tagline{Sign convention}
+This symmetry statement concerns the measured structure. An independently oriented flag, a selected embedding with additional marks or a sign-sensitive receiver may break it. The earlier intrinsic odd phase on other records does not, by itself, fix its coupling to this sign. The next model makes that coupling explicit.}
+\pg{12}{A fixed interaction that does generate the triple}{A CONSTRUCTIVE TEST WITH AN AUXILIARY SPIN}
+Use the observed $A,B,C$ of p.~2, a spare $B'$ identical to $B$ and a four-level memory consisting of a fair sign $S$ and a qubit $b$. Start the observed and spare records at independent equilibrium. Write $X_b,Y_b,Z_b$ for the Pauli matrices and
+\[
+ \omega_p=(I+pY_b)/2,\qquad -1<p<1 .
+\]
+Both memory levels of the qubit have equal marked energy. Only $\omega_p$ carries an initial bias. The sign $S$ is conserved.
+
+\subh{Represent the level test by a sign}
+Attach independent uniform twelve-way tags to $B,B',C$. At each record let $u$ be $+1$ on $L$, positive on one tag out of twelve on $U$ and on six out of twelve on $O$, negative otherwise. This gives a fair sign with conditional mean $f$. The tags can be separate neutral records, grouped into the corresponding site. For positional statistics one can also use the first unit digit modulo thirteen, independent of the valuation and shell tests. We use separate tags so that forgetting them leaves exactly the original full records.
+
+\subh{The autonomous Hamiltonian}
+Let $W$ exchange $B,B'$ including their tags, and $D=(u_B-u_{B'})/2$. With the sign and qubit treated as one memory site use
+\[
+ \boxed{\mathcal H=W+SD+SD X_b+F X_b+S u_C Z_b.}
+\]
+All terms act on at most two enlarged sites after expanding $D$. All preserve the equilibrium reference with memory in the trace. The coefficients specify a model, in units where the spin replacement rate below is one. We use $\exp(\ii t\mathcal H)$.
+
+The exchange lives in the permutation extension by the order-two swap. Its canonical expectation onto the unswapped algebra kills terms with one $W$. The extension uses the product reference composed with that expectation. It supplies a neutral exchange even in a diffuse factor, where a tensor flip need not be inner.
+
+\boxx{\tagline{Extra ingredients}
+The memory, tags, exchange extension and couplings are given here. They demonstrate feasibility under explicit assumptions. The modular inclusions do not uniquely prescribe this Hamiltonian.}
+\pg{13}{Why every observed pair stays in equilibrium}{AN EXACT FOUR-DIMENSIONAL REDUCTION}
+When $u_B=u_{B'}$, $D=0$. The swap commutes with the remaining memory evolution and leaves the records unchanged. When $u_B=-u_{B'}$, the two orders are initially fair. Write $Z_c=D$ and $X_c=W$ on this order qubit. With $F=\eta$, $u_C=u$ and $S=s$, the Hamiltonian is
+\[
+ H_{\eta,u,s}=X_c+sZ_c+sZ_c X_b+\eta X_b+su Z_b .
+\]
+Identity factors are implicit. For each such block run
+\[
+ \dot x=\ii[H_{\eta,u,s},x]+\Tr_b(x)\otimes\omega_p-x,\qquad
+ x(0)=I_c/2\otimes\omega_p .
+\]
+The last two terms reset just $b$ at independent unit-rate Poisson times. This is an open process with a paid spin input.
+
+\subh{Exact symmetries}
+Let $R_t(p)$ be the order expectation $\Tr(Z_c x(t))$ at $+,+,+$.
+Conjugating by $X_c$ removes a negative $s$, reverses the observed order and changes $u$ to $su$. Conjugating by $X_b$ changes $u$ and $p$ to their negatives. Finally complex conjugation followed by $Y_c X_b$ flips $\eta$ and the readout, preserving the initial and reset spin. The change in sign of $\ii$ is canceled by the sign change of the Hamiltonian after this transformation. Thus averaging $s$ gives
+\[
+ \E[Z_c\mid \eta,u,\text{opposite}]
+      =\tfrac12\eta u\,[R_t(p)-R_t(-p)] .
+\]
+Half the sign pairs are opposite. The equal-sign cases cancel in their mean. Forgetting $B'$ and the memory gives the relative weight $1+\delta_t F u_B u_C$ on the tagged records, with
+\[
+ \boxed{\delta_t=[R_t(p)-R_t(-p)]/4.}
+\]
+Within each sign class the position law remains its conditional input law. Off-diagonal order terms vanish under the permutation expectation. Averaging the independent tags yields precisely $\rho_{\delta_t}$ on the full observed records. In particular every proper marginal stays fixed at every time, before any stationary limit.
+\pg{14}{The stationary coefficient in closed form}{LOCAL RENEWAL OF ONE SPIN}
+The order and spin in each opposite-sign sector have a unique attracting state for $|p|<1$. Indeed a stationary density exists by finite-dimensional compactness. Its support is invariant under the reset jumps $I\otimes\sqrt{w_i}|i\rangle\langle j|$, with $w_i>0$ the spin eigenvalues. These span the full spin matrix algebra. Since their summed squared norm operator is identity, the support is also invariant under the Hamiltonian. Its order projection must commute with both $Z_c$ and $X_c$, so the density is faithful.
+
+For a Heisenberg eigenoperator of purely imaginary eigenvalue, the dissipation form on p.~7 has zero stationary expectation. The operator therefore commutes with the jumps and is an order matrix tensored with identity. Its commutator with $Z_c$ must vanish to eliminate the spin coefficient. The $X_c$ term then forces a scalar. Contractivity rules out peripheral Jordan blocks, proving convergence.
+
+\subh{Solving the linear equations}
+With row-major vectorization of $x$, start with the matrix
+\[
+ L=\ii(H\otimes I_4-I_4\otimes H^{\mathsf T})-I_{16}
+ \quad(H=H_{+,+,+}).
+\]
+In row $(im,jn)$ add $(\omega_p)_{mn}$ to each column $(il,jl)$ for $l=0,1$. Replace the first row by the trace functional and solve against the first unit vector. The determinant is $16(936p^2-200p-10949)$. Exact elimination in \code{autonomous.py}{the symbolic calculation} yields
+\[
+ \begin{aligned}
+ R_\infty(p)&=\frac{8p(74p+257)}{936p^2-200p-10949},\\
+ \delta_\infty(p)&=\frac{4p(255352p^2-2813893)}
+ {(936p^2-200p-10949)(936p^2+200p-10949)} .
+ \end{aligned}
+\]
+\boxx{\tagline{Direction}
+For every $0<|p|<1$ the stationary coefficient has sign $-\operatorname{sgn}p$. Keeping the spin preparation fixed but interchanging the roles of the retained and spare records also reverses the sign. The two records entered with identical arithmetic states.}
+\pg{15}{The energy and information account}{WHAT THE STEADY STATE CONSUMES}
+\begin{center}
+\includegraphics[width=.98\linewidth]{steady.pdf}
+\end{center}
+At $p=1/2$, $\delta_\infty=-0.04790985462\ldots$. Using an extracted copy of this marginal in the \flux{p.~15} exchange at strength $1000$ shifts the active success probability by $-1.39945\,10^{-10}$. The opposite polarization gives the opposite result. All the calculations use the same sign convention.
+
+\subh{Where the information enters}
+Implement each reset by swapping $b$ with an independent spin prepared in $\omega_p$ and retaining the spent spin. All gates commute with the total marked energy and conserve total entropy. Against the product equilibrium each fresh spin costs $d(p)$ nats. For a fixed schedule with $n$ replacements, including the first spin gives
+\[
+ (n+1)d(p)=D(A_{\rm out}\Vert\sigma_A)+D(B_{\rm out}\Vert\sigma_B)
+    +I(A_{\rm out}:B_{\rm out}).
+\]
+Here $A_{\rm out}$ includes the apparatus and records and $B_{\rm out}$ all spent spins. The schedule can be averaged with its own independent law. Omitting it can only decrease accessible divergence. The mean input rate is $d(p)$ in the chosen units. For $p=1/2$ this is $0.1308120$ nat per unit time. The stationary observed triple contains $1.2000\,10^{-10}$ nat.
+
+\boxx[alert]{\warn{An inventory and a rate}
+A stationary marginal does not grant unlimited independent copies of it. Destructive sampling may change the state. The input rate above is the cost of the specified replacement protocol, with no claim of optimality. The next experiment provides a distinct stream of independent outputs.}
+\pg{16}{A stream without choosing a readout phase}{INDEPENDENT RESIDENCE TIMES}
+Start each encounter with a fresh spin and fresh equilibrium records. Run the fixed Hamiltonian alone for an independent exponential time of rate $\nu>0$. Export the observed triple and start again. A two-sided Poisson schedule makes arrivals stationary. In event order the exported records form independent cells. The schedule and fresh preparation are open-system inputs.
+
+\subh{The order response at arbitrary couplings}
+In the $+,+,+$ block allow real couplings
+\[
+ H=gX_c+c Z_c+d Z_cX_b+a'X_b+b'Z_b,\qquad
+ R(t)=\tfrac14\Tr[Z_c\e^{\ii tH}Y_b\e^{-\ii tH}].
+\]
+Use the same sign multipliers as on p.~13 for other sectors. The order qubit starts fair and the closed response is linear in $p$. With $A=a'^2+b'^2$, $B=c^2+g^2$, $C=d^2$ write
+\[
+ S_0=A+B+C,\quad M=AB+C(a'^2+c^2),\quad Q=S_0^2-3M .
+\]
+If $\lambda_i$ are the four eigenvalues, the exact average $\overline R_\nu=\E R(t)$ is
+\[
+ \boxed{\displaystyle
+ \overline R_\nu=
+ \frac{-256\nu\,a'b'c\,d^2g^2(7\nu^4+16S_0\nu^2+16Q)}
+ {\prod_{i<j}(\nu^2+(\lambda_i-\lambda_j)^2)} .}
+\]
+In fact $Q=\tfrac12[(A-B)^2+(B-C)^2+(C-A)^2]+3C(b'^2+g^2)$. Thus every positive rate and every mixture of positive exponential rates gives the same strict sign for nonzero couplings. The delivered tilt is $\delta=p\overline R_\nu/2$.
+
+\boxx{\tagline{Conditional robustness}
+The sign is $-\operatorname{sgn}(p a'b'c)$. It survives changes in all coupling magnitudes. Reversing $c$ reverses the signal. A long uniform time average gives zero because $R$ is a finite sum of sines. An exponential time conditional on survival in an arithmetic window need not retain the assumed independent law.}
+\pg{17}{Deriving the sign and using the earlier phase}{A FINITE POLYNOMIAL CERTIFICATE}
+The generator on p.~16 is real. Since $Y_b$ is purely imaginary, $R(t)$ is odd. Its Laplace transform is a sum of at most six terms with denominators $\nu^2+(\lambda_i-\lambda_j)^2$. After clearing their product the numerator is an even polynomial of degree at most ten.
+
+\subh{Six derivatives suffice}
+Write $T_0=Y_b,\ T_{n+1}=\ii[H,T_n]$. The exact \code{couplings.py}{Pauli calculation} gives the odd derivatives $R^{(n)}(0)=\Tr(Z_c T_n)/4$, for $n=1,3,\ldots,11$, as
+\[
+ 256a'b'c d^2g^2\big(0,0,0,-7,96S_0,-176(5S_0^2+M)\big).
+\]
+The denominator begins $\nu^{12}+16S_0\nu^{10}+32(3S_0^2-M)\nu^8$. Use $\Tr H=0$, $\Tr H^2=4S_0$, $\Tr H^4=4(S_0^2+4M)$. Multiply by the large-$\nu$ expansion $\sum R^{(n)}(0)/\nu^{n+1}$ and keep nonnegative powers. This determines the numerator exactly. Multiplication by $\nu$ converts the Laplace transform to the exponential average. Continuity covers degeneracies.
+
+\subh{A previously available polarized input}
+At unit couplings and rate, $\overline R_1=-50944/672113$. The \res{p.~12} pulse on the independent marks $7/5,6/5,7/6$ has a neutral doublet $100,011$. Its conditional density is $(I+b_0 Z_b-r_0Y_b)/2$ and its mass is $\pi_0$. An equal mixture of identity and $Y_b$ conjugation removes $b_0$. Use a fair spin on failure. The resulting pooled polarization is $p=-\pi_0 r_0$.
+
+The \prev{Black_Hole_Information/modular-current/independent.csv}{previous calculation} at strength $1000$ gives $p\simeq-2.364\,10^{-20}$ and delivered $\delta\simeq8.959\,10^{-22}$. This uses a real arithmetic phase but still needs its ongoing preparation, the doublet identification, the averaging operation and the chosen orientation. Its tiny size also precludes claiming practical detection from the sign alone.
+\boxx{\tagline{What the sign result costs}
+In the independent encounter model a spin prepared directly in $\omega_p$ supplies $d(p)$ nats per output, or $\nu d(p)$ per unit time on average. Producing it by pooling the arithmetic pulse requires accounting for the entire pulse preparation and its discarded records. The sign calculation makes no efficiency assumption.}
+\pg{18}{Can the previous calibration be reached exactly?}{A SCHEDULED PAIRWISE PREPARATION}
+The stationary example had a small coefficient. An independent control reaches $\delta=1/2$ with a time-ordered sequence of pair interactions. It gives a comparison for the cost of producing the same law. Take the original $A,B,C$, a spare $B'$ and a neutral spin with initial density $(I+pZ_b)/2$. Put
+\[
+ \alpha(x)=\arcsin f(x),\qquad h=\mu(O)=1-(1+r)a .
+\]
+
+First flip the spin when $F=-1$. Apply a spin rotation around $Y_b$ by $\pi/2-\alpha(B)+\alpha(B')$, implemented as three separate rotations. Finally rotate around $X_b$ by $\arccos f(C)$. Each controlled rotation uses only the spin and one record. The resulting spin $Z_b$ expectation conditional on the records is
+\[
+ p F \sin(\alpha(B)-\alpha(B')) f(C).
+\]
+All record states remain product after tracing the spin during these rotations. They are diagonal controls and the input density commutes with the control projections.
+
+\subh{An exchange interferometer using pair operations}
+Let $W$ exchange $B,B'$ as before and $V$ apply $Z_b$ when $B\notin O$. Use
+\[
+ U(v)=\e^{\ii vW}V\e^{-\ii\pi W/4} V^*,\qquad 0\le v\le\pi/4 .
+\]
+On pairs with exactly one member in $O$, $VWV^*=Z_b W$. In spin level $z=\pm1$ the swap probability there is $\sin^2(v-z\pi/4)$. On the other pairs it is independent of the spin. Compare the two equally weighted input orders. Their opposing sine biases give a transfer proportional to $\sin(2v)$. Integrating out $B'$ on the mixed cells gives $h f(B)$ since $\mu(f)=0$.
+
+\boxx{\tagline{Exact path}
+The observed density is $\rho_{hp\sin(2v)}$. The preceding phase and exchange steps keep the observed marginal at equilibrium, since the bare exchange preserves the unconditioned input and terms with one swap vanish on restriction. Thus the measured pairs stay fixed even at intermediate times. Taking $p=1/(2h)=0.5001940611\ldots$ reaches the earlier calibration at cost $d(p)=0.13091866\ldots$ nat.}
+\pg{19}{A reversible alternative with finite controls}{A SHARP BOUND WITH TWO CANDIDATES}
+The following preparation avoids calibrated spin rotations. Take an independent fair neutral sign $z_2$ and a neutral sign of mean $p$. Multiply the latter by $F z_2$ in two reversible controlled flips to give $z_1$. The signs $F,z_1,z_2$ have relative density $1+pFz_1z_2$. The flag itself remains an original arithmetic observable.
+
+For each $z_i$ take two independent $\mu$ records $x,y$ and one uniform twelve-way seed. Use the following antisymmetric kernel in order $L,U,O$,
+\[
+ K=\frac1{12}
+ \begin{pmatrix}0&12&12\\-12&0&-10\\-12&10&0\end{pmatrix},
+ \qquad \E_y K(x,y)=(1-a) f(x).
+\]
+Keep the sign with probability $(1+K)/2$ and flip it otherwise using the seed. Exchange $x,y$ exactly when the resulting sign is negative. Keep all outputs including the seed. This is a permutation since the final sign first undoes the exchange and the recovered original pair and seed undo the flip.
+
+\subh{Why the coefficient is optimal for this operation}
+With input $z$, the first record has relative density $1+z(1-a)f$ by antisymmetry. For any scheme selecting one of two independent candidates to obtain a law $1+z\beta f$, the probability of $L$ at $z=-1$ is at least $a^2$, the event that both candidates are lower. Thus $a(1-\beta)\ge a^2$ and $\beta\le1-a$. Our rule saturates it.
+
+The two branches yield $\rho_{p(1-a)^2}$. Replacing the two full swaps by controlled partial swaps of angles $v_1,v_2$ multiplies the coefficient by $\sin^2 v_1\sin^2 v_2$. Each intermediate observed pair remains at equilibrium. The controls and swaps commute with marked energy. The seed can be implemented by the first unit digit at thirteen on an independent equilibrium arm.
+
+\boxx{\tagline{Input cost}
+At $\delta=1/2$ the required $p=0.5001763974\ldots$ costs $0.13090895\ldots$ nat, compared with $1.3505791\,10^{-8}$ nat retained in the triple. The remainder stays in auxiliary records and correlations. The optimality assertion concerns only the two-candidate coefficient.}
+\pg{20}{When the triples themselves overlap}{A SHARP STATIONARY LIMIT FOR BINARY HISTORIES}
+A different interpretation uses the same measured record in neighboring triples. If $A,B,C$ are independent fair arithmetic signs, the three overlapping readings $AB,BC,CA$ are pairwise independent and their product is $+1$. Negating all three readings gives product $-1$ with the same symmetry under permutations. One can choose equality as the positive outcome at every vertex. The positive sign then follows from that convention.
+
+\subh{A sliding line has an additional constraint}
+Let $X_i$ be a stationary sequence of fair signs, with every two distinct signs independent. Put $T_i=X_iX_{i+1}X_{i+2}$ and $m=\E T_i$. Since $T_iT_{i+1}=X_iX_{i+3}$, adjacent $T$ signs have zero correlation. Thus
+\[
+ \Prb(T_i=u,T_{i+1}=v)=\frac{1+m(u+v)}4,
+ \qquad \boxed{|m|\le1/2}.
+\]
+In particular every consecutive triple has relative density $1+m X_i X_{i+1}X_{i+2}$ against fair signs.
+
+\subh{Attainment with finite memory and exact mixing}
+Use eight uniform states $(A_i,X_i,X_{i+1})$ with $A_i=0,1$. Draw a fresh fair bit $A_{i+1}$. Put $T_i=-1$ exactly when $(A_i,A_{i+1})=(0,1)$, positive otherwise, and write $X_{i+2}=T_i X_i X_{i+1}$. Move to $(A_{i+1},X_{i+1},X_{i+2})$. This gives $m=1/2$. Global reversal of the displayed $X$ signs gives $m=-1/2$.
+
+Let $P$ be the transition matrix and $x$ the column of first displayed signs. Direct integer multiplication of the \code{transition.csv}{two choices per row} gives
+\[
+ (2P)^6=8\,\one\one^{\mathsf T},\qquad
+ x^{\mathsf T}(2P)^k x=0\quad(1\le k\le6).
+\]
+Here $\one$ denotes the eight-entry column of ones. Each column of $2P$ sums to two. These finite identities prove stationarity and pair independence at every lag. The triple law is the same at every origin, with no alternating origin variable.
+\pg{21}{What does this history cost to write?}{ENTROPY RATE AND TRANSFER TO THE ARITHMETIC TEST}
+The binary history is a measurement process. The update using a fresh arithmetic digit $b$ can be made a reversible permutation by putting the old digit $a$ on the outgoing wire,
+\[
+ (a,x,y,b)\mapsto (a,b,y,T(a,b)xy).
+\]
+One can reconstruct $x$ from the outputs. But a history of observed $x$ values is different from a set of independent physical output wires. Copying into fresh blank bits would consume their initial purity.
+
+\subh{A quantitative distinction}
+The $X$ and $T$ processes have identical entropy rates since two initial signs suffice to invert any block. Occurrences of $01$ in fair digits form a renewal process. Successive distances $L$ are sums of two independent geometric run lengths. Hence $\Prb(L=l)=(l-1)2^{-l}$ for $l\ge2$, and $\E L=4$. The entropy per site is $H(L)/4$ by coding the distances, with sublinear endpoint cost. The divergence rate against independent fair blanks is therefore
+\[
+ \log2-H(L)/4
+ =\tfrac14\sum_{l\ge2}(l-1)2^{-l}\log(l-1)
+ =0.2232854552\ldots\ \text{nats}.
+\]
+Every process attaining $m=1/2$ costs at least $0.2159903349$ nats per site. In fact, for the Markov approximation with the same adjacent $T$ law, the transition rows are $(2/3,1/3),(1,0)$. It gives $\E T_0T_1T_3T_4=1/27$, whereas the actual product equals $X_0X_6$ with mean zero. The five-site divergence to that approximation is at most $3[H(T_1|T_0)-h(T)]$ by the chain rule. It is at least $-\tfrac12\log(1-27^{-2})$ by reading this one sign. Rearranging gives the bound. The exact optimum is open.
+
+\subh{Using disjoint tests}
+Triples starting at $7k$ are independent since each is determined by states $7k,7k+1$ and $P^6$ is uniform. Encode their signs locally by conditional densities $1+xF,1+yf(B),1+zf(C)$ against the respective equilibria. The result is exactly $\rho_m$. These are specified preparation channels. Treating measured histories as free fresh quantum records would miss the cost just calculated.
+\pg{22}{Which conclusion survives?}{SCOPE, REPRODUCTION AND NEXT TEST}
+\boxx{\tagline{The answer to the intrinsic question is negative.}
+The actual modular inclusions at full finite equilibrium give no hidden current. In weaker models overlap can reveal a sign, propagate a sign or conceal a sign from every proper subsystem. Neither the nonzero preparation nor the assignment of a direction follows from regional equilibrium.}
+\subh{What was checked}
+The \code{checks.txt}{run log} accompanies the proofs. The \code{signclock.py}{clock calculation} compares three formulas with direct finite matrix amplitudes. The \code{rigidity.py}{generator checks} integrate the entropy derivative on 24 genuinely noncommuting states. The \code{autonomous.py}{stationary calculation} solves the spin equations symbolically and tests transients, the equal and opposite orders and tag removal. The \code{couplings.py}{residence calculation} verifies the general polynomial identities and compares 500 matrix resolvents.
+
+The \code{coherent.py}{scheduled interferometer} checks 1,728 intermediate and final matrix cases. The \code{assembly.py}{finite permutation} verifies all 216 branch inputs and 256 pairs of intermediate angles and biases. The \code{sliding.py}{stationary history} checks the integer transition identities and entropy estimates. These computations do not claim finite-shot detectability or bounded arithmetic circuit cost.
+
+\subh{Mathematical inputs}
+The state-preserving expectation theorem used on pp.~3--4 is M.~Takesaki, \did{10.1016/0022-1236(72)90004-3}{Conditional expectations in von Neumann algebras}, J. Funct. Anal. 9 (1972), 306--321. For the cocycle derivative and central densities see M.~Takesaki, \emph{Theory of Operator Algebras II}, Chapter VIII. For the arithmetic conventions see \core{pp.~3--5}, \meas{pp.~2--5}, \res{pp.~4 and 12} and \flux{pp.~13--17}.
+
+\boxx[alert]{\warn{Remaining physical test}
+The autonomous model isolates a required input, a signed polarization together with a coupling to the retained order. A candidate arithmetic origin must produce both with a common orientation and pay for continued arrivals. A useful test is to derive the order-sensitive coupling from the original marked interactions on the same addressed records, before assuming a fresh reservoir.}
+\end{document}
