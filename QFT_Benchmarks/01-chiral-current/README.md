@@ -25,11 +25,11 @@ The input covariance includes the prescribed added noise in the entropy calculat
 
 For the sign mixture the one-mode density matrices are mixed before taking the logarithm. A Gaussian formula applied just to the averaged first moments would give a false zero. The [field theorem](../../Black_Hole_Information/modular-response/README.md) gives suppression of the quadratic term at a fixed cut. The finite-mode calculation cannot establish a field-wide fourth-order bound.
 
-## Arithmetic cost is unresolved
+## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.
 
-The next test should preassign a resource ceiling and finite sampling precision, then use a fresh pulse. This run establishes neither intrinsic selection of the real position map nor a physical gravity law.
+The [fixed-budget follow-up](budget/README.md) uses replicated low-ratio transitions, a supplied vacuum and two finite counts per frequency. All 320 simulated reconstructions across 20 fresh pulses passed the 5% test. The median error was 0.611%. The [phase control](budget/PHASE.md) shows why the arithmetic clock alone cannot guarantee this performance. The cost of learning the wide-band vacuum from data is open.
 
 ## Reproduction
 
