@@ -270,6 +270,65 @@ heading('A conservative counting experiment')
 p('For an odd contrast at least c, estimate each of four probabilities within c/4. Hoeffding’s inequality and a union bound give error at most c/2 with 95% confidence using at least 8 log(160)/c² independent trials per setting, rounded up. At c = 3 × 10<super>−10</super>, about 4.52 × 10<super>20</super> per setting suffice.')
 note('How to interpret the count','This sufficient sample size is based on the certified floor. It gives no lower bound on the resources of a better experiment. The result also assumes that the middle phase and the prescribed preparations are available.',True)
 end([('Original readout',rec(8)),('Finite precision',rec(10)),('Earlier contrast',prior(8))])
+
+
+begin(9,'Geometry I   /   Independent current channels','When two directions really are present','The arithmetic construction supplies independent currents from disjoint marked residue cells. A choice of two coordinates makes them into a product net on a longitudinal spacetime.')
+equation(r'\mathcal{D}(I,J)=\mathcal{A}_u(I)\,\overline{\otimes}\,\mathcal{B}_v(J),\qquad u=T+X,\quad v=T-X.',17)
+p('Use the right half-line in u and the left half-line in v. The wedge vacuum acts by opposite dilations. The individual translations are positive. Local commutation on each line is enough for the overlap argument, independently of how the wedge is interpreted physically.')
+heading('A sufficient realization')
+p('Each interval can contain an arithmetic factor with vacuum restriction ψ or τ. The earlier construction uses a thermal oscillator and an independent continuous label, with the finite factor represented by left multiplication. Use disjoint copies for whole records. A faithful normal embedding preserves all products and norms. Normal tests on the image extend to normal states of the ambient algebra.')
+table([('u carries','v carries','u test, |m| above','v test, |m| above'),
+       ('1','2 and 3','0.009','3.0 × 10⁻⁹'),
+       ('1 and 2','3','0.009','4.2 × 10⁻¹¹'),
+       ('1 and 3','2','0.009','7.5 × 10⁻¹¹'),
+       ('1, 2 and 3','No record','Use full algebra','Exactly zero')],[102,107,146,U-355],right=[2,3],row=23)
+p('The first three rows use unit legs. They also work with the two coordinates exchanged. If an interval bound is already given for each history, the distances between its write and read centers on each axis are at most the sums of the respective half-widths. Affine rescaling preserves these internal tests.')
+note('A missing implication','The fourth placement uses exactly the same writer, generator, reset and reader. All second-line slices are scalar. Permitting a second vacuum inclusion does not require the records to use it. The interaction alone therefore cannot force the first three rows.',True)
+p('In all rows an embedding into a local algebra is an existence statement. Generating the embedded operations with available physical controls is a further dynamical problem.')
+end([('Residue cells',em(17)),('Embedding',detect(20)),('Oscillators',detect(8)),('Two coordinates',rec(16))])
+
+
+begin(10,'Nonuniqueness   /   Histories under the shared boost','What can a common dilation distinguish?','Even adding all vacuum correlations under the common wedge modular flow can leave the assignment of currents to the two lines undetermined.')
+p('Use identical current copies for the second record on u and a spare channel on v. Include a spare copy for each component of its oscillator and classical label realization. Place the active apparatus in a bounded interval strictly inside the positive u half-line.')
+heading('An explicit interchange of chiral channels')
+p('On real current smears away from zero use the increasing projective map j(x) = −1/x. It interchanges the two half-lines. The following quadratic and antisymmetric forms, up to fixed factors, determine the one-particle inner product.')
+equation(r'\int_{\mathbb{R}^2}\frac{|f(x)-f(y)|^2}{(x-y)^2}\,dx\,dy,\qquad \int_{\mathbb{R}} f(x)g^\prime(x)\,dx.',16.2)
+p('Both are invariant. In the first, the two Jacobians cancel the change of the denominator. In the second, one derivative cancels the substitution. Thus sending f to its composition with j extends by complex linearity and density to a unitary. The complex span on either open half-line is dense by positive-frequency uniqueness. Applying j twice gives the inverse.')
+equation(r'j(e^s x)=e^{-s}j(x).',19)
+p('Lift the interchange with j in both directions to the symmetric Fock spaces. It fixes the vacuum, sends the product wedge to itself and intertwines its common boost. Compact interval supports map to compact interval supports away from zero. The transported apparatus now has record two on the other line.')
+heading('What stays fixed under this operation?')
+p('Conjugate all logical preparations, instruments and comparisons together. Every vacuum expectation of products at arbitrary common boost parameters agrees, including those with the transported arithmetic interaction inserted. Yet one placement has only first-line slices and the other has the split 13 | 2.')
+note('What would detect the change','Independently anchored translations would see the difference. Inversion conjugates a translation into a different projective motion. This argument fixes the origin wedge and its clock and does not claim invariance under all named displaced cuts.',True)
+end([('Current normalization',em(11)),('Half-line generation',cut(11)),('Histories',rec(11)),('Opposite clocks',paired(3))])
+
+
+begin(11,'Nonuniqueness   /   Both lines participate','A second line can be arbitrarily weak','The failure is quantitative. A second line may carry part of the operations at every resolution while its largest available commutator tends to zero.')
+p('Start with the three records on u and a tracial Pauli pair Z, X on v. Split E into E<sub>0</sub>, E<sub>1</sub> by the first nonzero 3-adic unit digit. The source conditions depend on valuations, so the halves have equal ψ-mass. Put F<sub>j</sub> = wE<sub>j</sub>w*. Use the following controlled unitary and logical embedding.')
+equation(r'Z_\theta=\cos\theta\, Z+\sin\theta\, X,\quad U_\theta=(1-F)\otimes 1+F_0\otimes Z+F_1\otimes Z_\theta.')
+equation(r'\iota_\theta(A)=U_\theta(A\otimes 1)U_\theta^*,\qquad 0\leq\theta\leq 1.',17)
+p('The unitary preserves the product reference density since the controls are diagonal and the extra pair is tracial. Transport all logical operations through this same embedding. The entire internal experiment, including its modular dynamics and probabilities, is unchanged.')
+heading('Upper and lower bounds on the second line')
+p('At zero angle the writer still acts on v, but every slice on v lies in the abelian algebra generated by Z. Since the norm change of U is at most θ, any unit-ball slice changes by at most 2θ. Every pair of such v slices therefore has commutator norm at most 8θ.')
+p('For a lower bound at unit legs take the two u slices with τ and ψ on arms two and three. On arm one use a plus preparation restricted to E<sub>0</sub> for the earlier operator and E<sub>1</sub> for the later one, keeping the complementary branch. Only degrees b and 1/b remain after the two diagonal slices. Only the chosen edge contributes to the plus state.')
+equation(r'X_v=k_0Z,\quad Y_v=k_1Z_\theta,\qquad k_j\geq a_1\cos\omega/4-H(1)/2>.035.')
+p('Thus a Pauli eigenstate detects a magnitude above 0.00245 sin θ for positive angle. On u use the Z-positive v state. The free edges have factors 1 and cos θ. The mean is d<sub>E</sub> sin(2ω)(1 + cos²θ)/16 up to the error on page 6, hence exceeds 0.004.')
+note('Refinement','Taking θ to zero along the resolutions removes any uniform second-line floor. This varies the embedding with resolution. A single fixed abelian choice at zero already defeats necessity.',True)
+end([('Arithmetic sign',origin(3)),('Placement freedom',rec(12)),('Vacuum preparation',detect(20))])
+
+
+begin(12,'Cost   /   Positive translation energy','What does spatial refinement cost?','An algebraic embedding can be compressed by dilation. A fixed contrast on a shrinking interval requires a corresponding change in energy or in the state used to test it.')
+p('On either chiral line let P generate positive translations and Ω be the invariant vacuum. For a vector ζ write Q(ζ) = ‖P<super>1/2</super>ζ‖², allowing infinity. Let X, Y be bounded self-adjoint operators in one interval of width ℓ. Translate Y by ℓ to a commuting interval, taking a limit from larger displacements if necessary.')
+equation(r'|\langle\Omega,[X,Y]\Omega\rangle|\leq 2\ell\sqrt{Q(X\Omega)Q(Y\Omega)}.',18)
+p('Indeed the expectation is twice the imaginary part of the inner product of XΩ and YΩ. The translated inner product is real. Subtract and use |1 − exp(iℓp)| ≤ ℓp and spectral Cauchy–Schwarz.')
+heading('What if the test state itself carries energy?')
+p('For a unit vector χ, replacing the translated operator applied to χ by the translated vector Yχ also changes the input vector by a translation. Its norm difference is at most the square root of 2ℓQ(χ) by the spectral theorem. Thus')
+equation(r'|\langle\chi,[X,Y]\chi\rangle|\leq 2\ell\sqrt{Q(X\chi)Q(Y\chi)}+2\Vert X\Vert\Vert Y\Vert\sqrt{2\ell Q(\chi)}.',15.4)
+p('The same proof works with an inert purifying system. This accounts for the distinction between a vacuum test and the biased test on the second arithmetic arm. If all three energies stay bounded as ℓ tends to zero, the mean must vanish.')
+heading('A bound for the actual arithmetic preparation')
+p('In the original single-current realization with vacuum restriction ψ, the preceding study bounded the mean positive translation energy of the two signs averaged over all Kraus branches. With e = ψ(E) its result was')
+equation(r'\ell\,\overline{\mathcal{E}}_+\geq\frac{4d^2 e}{3}\sqrt{\frac{\pi}{1+1/b}}>.38507.',17)
+p('This estimate uses the original local sign Kraus operators. It does not give the energy of an arbitrary instrument realizing the same statistics. None of these positive generators has yet been identified with energy in joules or with ATG tensor height.')
+end([('Energy proof',rec(15)),('Shrinking a history',rec(14)),('Positive momentum',em(12))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
