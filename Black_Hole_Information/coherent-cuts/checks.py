@@ -1,7 +1,7 @@
 """Coherent transitions at two modular cuts. Run with python3 -B checks.py.
 
 Arithmetic bounds use rational enclosures. Finite matrices and sampling scales
-are diagnostics. Run with the adjacent fronts directory and NumPy available.
+are diagnostics. Run with the adjacent fronts directory, NumPy and SciPy available.
 """
 import csv
 from fractions import Fraction as Q
@@ -203,13 +203,20 @@ def partner_rates():
             direct = floor(scale,mplus,mminus)
             average = floor(scale/2,mplus,mminus)
             ready = floor(scale/2,1,1)
+            # The full pulse has norm below 0.027, also after a single compression.
+            # These two choices avoid using the narrower m-dependent cap as the scale.
+            raw = floor(lam/2,mplus,mminus)
+            full_norm = floor(lam/Q(".054"),mplus,mminus)
+            require(raw>Q("1.27e-22") and full_norm>Q("2.39e-16"), "unscaled and full-norm bounds")
             if m==64:
+                require(direct>Q("4.2e-7") and scale>Q(".94478"), "crossed at 64 cells")
                 require(average>Q("2.5e-8") and ready>Q(".005"),"finite-bin retention")
                 require(1/mplus+1/mminus<1214, "expected preparation budget")
             if m==128:
                 require(average>Q("3.1e-8"),"higher resolution retention")
-            rows.append([i,m,*(fmt(x) for x in (source,full,mplus,mminus,tail,scale,direct,average,ready,1/mplus+1/mminus))])
-    table("retention","arm cells source full_partner plus minus tail_cap scale_floor crossed averaged ready_averaged expected_inputs_cap",rows)
+            rows.append([i,m,*(fmt(x) for x in (source,full,mplus,mminus,tail,scale,direct,average,ready,1/mplus+1/mminus,raw,full_norm))])
+    table("retention","arm cells source full_partner plus minus tail_cap scale_floor crossed averaged ready_averaged expected_inputs_cap raw_averaged full_norm_averaged",rows)
+    print("With one pair of bins even the unscaled averaged operator gives a factor above 1.27e-22.")
     print("At 64 cells every averaged success bound exceeds 2.5e-8 times the directional mismatch.")
 
 
