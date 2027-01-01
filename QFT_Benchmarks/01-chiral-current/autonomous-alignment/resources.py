@@ -33,7 +33,7 @@ def price(n):
     mean=p@cost@p/n
     exact=log2(comb(n,n//2))/n
     assert mean<=min(exact,binary_h(Q))+1e-10
-    return [n,mean,exact,binary_h(Q),2*(1-V)**n-(1-2*V)**n]
+    return [n,mean,exact,binary_h(Q),n*log2(1-V)+log2(2-((1-2*V)/(1-V))**n)]
 
 
 def resource_check():
@@ -131,7 +131,7 @@ def coherence(m,r,x):
 if __name__=="__main__":
     resource_check()
     costs=[price(2**i) for i in range(13)]
-    save("memory.csv","n mean_bits_per_site exact_bits_per_site limiting_mean blank_terminal",costs)
+    save("memory.csv","n mean_bits_per_site exact_bits_per_site limiting_mean log2_blank_terminal",costs)
     for n,avg,exact,limit,_ in costs[::3]:
         print(f"n={n} mean {avg:.8f} exact {exact:.8f} bits per site")
     for k in (1,3,5,7):
