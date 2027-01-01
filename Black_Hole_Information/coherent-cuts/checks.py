@@ -1,0 +1,90 @@
+"""Coherent transitions at two modular cuts. Run with python3 -B checks.py.
+
+Arithmetic bounds use rational enclosures. Finite matrices and sampling scales
+are diagnostics. Run with the adjacent fronts directory and NumPy available.
+"""
+import csv
+from fractions import Fraction as Q
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "fronts"))
+import check_fronts as win
+
+
+def require(ok, label):
+    if not ok:
+        raise ArithmeticError(label)
+
+
+def table(name, columns, rows):
+    with open(name+".csv", "w", newline="", encoding="utf8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(columns.split())
+        w.writerows(rows)
+
+
+def fmt(x):
+    return f"{float(x):.12g}"
+
+
+def log_bounds(a, d):
+    x, y = win.log_box(d, a)
+    return Q(x, win.D), Q(y, win.D)
+
+
+def product(x, y):
+    return x[0]*y[0], x[1]*y[1]
+
+
+def quotient(x, y):
+    return x[0]/y[1], x[1]/y[0]
+
+
+def variance(x):
+    require(0<x[0]<=x[1]<Q(1,2), "probability")
+    return tuple(a*(1-a) for a in x)
+
+
+def pi_interval():
+    # Machin's formula with alternating one-term enclosures.
+    def atan(d):
+        def partial(n):
+            return sum(Q((-1)**k, (2*k+1)*d**(2*k+1)) for k in range(n))
+        return partial(14), partial(15)
+    a,b = atan(5),atan(239)
+    return 16*a[0]-4*b[1],16*a[1]-4*b[0]
+
+
+pi = pi_interval()
+h2, mu2, k2 = win.mass(Q(2))
+h4, mu4, _ = win.mass(Q(4))
+gamma = log_bounds(4,3)[1]/pi[0]
+
+
+def frozen():
+    # y is squarefree, has valuation 1 at 2, valuation 0 at 3.
+    density = quotient((Q(3,2),)*2,product(pi,pi))
+    source = quotient(product(log_bounds(3,2), density),win.Z)
+    ran = product(source,(Q(2,3),)*2)
+    zone = product(source,(Q(5,3),)*2)
+    visible = product(zone,(Q(6,25),)*2)
+    fraction = quotient(visible,variance(mu2))
+    require(fraction[0]>Q(1,8) and visible[0]>Q(".02544"),"inert mass")
+    mismatch = product(visible,(2*(1-gamma),)*2)
+    require(mismatch[0]>Q(".0462"),"two-width signal")
+    source_t = quotient(product(density,(Q(1,6),)*2),win.V)
+    require(source_t[0]>Q(".042"),"tracial source")
+    rows = []
+    for name, interval in [
+        ("finite_density",density),("psi_source",source),("psi_range",ran),
+        ("psi_both",zone),("tau_source",source_t),("position_variance",variance(mu2)),
+        ("directional_variance",visible),("fraction",fraction),
+        ("two_width_floor",mismatch)]:
+        rows.append([name,fmt(interval[0]),fmt(interval[1]-interval[0])])
+    table("frozen","quantity approximate_lower width",rows)
+    print("Frozen third-arm block: more than 1/8 of the half-window variance, mismatch above .0462.")
+
+
+if __name__ == "__main__":
+    frozen()
