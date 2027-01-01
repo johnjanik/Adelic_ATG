@@ -1,0 +1,421 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Refinement of arithmetic boundary records},
+pdfsubject={Tensor comparison, conditional counts and a growing preparation in Haar corners},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.G}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Refinement of arithmetic boundary records\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{1ac4374}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/1ac4374456c793192f8abbb1d2f7c8ee1413bbf6/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/refinement/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\newcommand{\bdy}[1]{\prev{QFT_Benchmarks/01-chiral-current/boundary/boundary.pdf}{Boundary study, #1}}
+\newcommand{\prevflow}{\prev{Black_Hole_Information/overlap/overlap.pdf}{Overlapping modular clocks}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\I}{\mathrm I}
+\newcommand{\dif}{\Delta}
+\newcommand{\hx}{\mathbb H}
+\newcommand{\dlog}{\mathcal D}
+
+\newcommand{\old}[1]{\prev{QFT_Benchmarks/01-chiral-current/overlaps/overlaps.pdf}{Overlapping cuts, #1}}
+\newcommand{\M}{\preceq_{\rm M}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\pg{01}{Does refinement select boundary entropy?}{QUESTION AND ANSWER}
+\boxx{\tagline{No under the current comparison rule.}A growing record can keep every shared label, admit exact maps back to earlier observations and commute with changes of cut. Its entropy response can still vanish, equal the modular compensation, or double it. These alternatives already occur in one equivalence class of arithmetic tensors.}
+
+The physical question is whether repeating an experiment and resolving more arithmetic digits makes the missing boundary term unavoidable. There are two positive results.
+
+\subh{A test for the desired multiplicities}
+Count pairs of microscopic outcomes whose visible labels agree. At fixed resolution one direction of an ATG comparison between three such counts forces reference proportions exactly. The opposite direction is automatic. We identify which direction would need a physical explanation and show why a vanishing cost along growing formats can miss a finite entropy signal.
+
+\subh{A construction with the original arithmetic state}
+One chosen measurement of the chiral current drives a nested family in growing tensor powers of the Haar corner. Vacuum goes to the original product state at every cut. The measured label becomes readable and the difference of trace entropy changes tends to the modular target. Reversing the assignment of arithmetic depths reverses the answer while keeping the same information. The construction uses a chosen calibration.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Pages & What is tested\\\midrule
+\slink{02}{2--5} & Fixed tensor powers, fully shared symbols and arithmetic residues\\
+\slink{06}{6--8} & Exact agreement counts, growing formats and rare outcomes\\
+\slink{09}{9--10} & Arithmetic depth and signed maps preserving both weight vectors\\
+\slink{11}{11--14} & One measurement, exact refinement and the cost of more outputs\\
+\slink{15}{15--16} & Numerical controls and the next physical test\\
+\bottomrule
+\end{tabularx}
+\end{center}
+This study continues \old{pp.~10--16}. All unmarked logarithms are natural. Divide entropies in nats by $\log 2$ for bits.
+\pg{02}{What ATG compares}{QUANTIFIERS AND THE PHYSICAL TARGET}
+Fix dyadic tensors $X,Y$ in specified bases on the same set of at least two sites. The order $X\M Y$ requires that for every $\epsilon>0$ and positive integer $c$, all sufficiently large powers $n$ admit
+\[
+ X^{\otimes n}=P_n+G_n+L_n,\qquad (G_n)_i\in 2^{cn}\mathbb Z,\quad
+ |(L_n)_i|\le 2^{-cn}.
+\]
+Here $P_n$ is obtained by local linear maps on at most $2^{\epsilon n}$ direct copies of $Y^{\otimes n}$. An entry of height $h$ has absolute value and reduced denominator at most $2^h$. Heights may grow as $O_{X,Y,c,\epsilon}(n)$. Maps can mix replicas at their own site. Signs are allowed.
+
+See the \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{ATG definition and flattening lemma} and \prev{atg/inclusions/atg-inclusions.pdf}{Arithmetic inclusions, pp.~2, 19--20}. Every bipartite flattening rank is monotone, including with these two errors. A chosen demand to recover $n$ independent $d$-letter equality records thus requires rank at least $d^n$ up to subexponential overhead. The order does not specify that demand, a persistent output site, or maps intertwining successive powers.
+
+\subh{Which entropy should respond?}
+For an earlier cut $x$ and later cut $y$, write $\Delta$ for signal minus reference. The target and proposed readout are
+\[
+ L_{xy}=\Delta\ip{K_x}-\Delta\ip{K_y},\qquad
+ F_{xy}=\Delta S(B_y)-\Delta S(B_x).
+\]
+In finite dimensions $K_x=-\log\sigma_x$. With this sign, $F=L$ makes the change of matter plus boundary entropy equal the relative entropy drop. On the current we use the independently evaluated modular differences of \bdy{pp.~8--9}. No field density matrix is presumed.
+
+We distinguish two limits. At fixed resolution we can take arbitrary tensor powers. A sequence of different resolutions has no automatic uniform height or error constants. Even a successful comparison at every resolution does not specify how to return from one to the previous one.
+
+The fixed comparisons below concern encoding tensors. A probability vector can be contracted into an external leg. Its entries need not themselves occur in the dyadic maps.
+\pg{03}{The same information at three different gains}{EXACT POSITIVE MAPS ON A SINGLE RECORD SITE}
+Let $i=(i_1,i_2)$ be two independent binary flags. Reference probabilities of one are $(1/3,1/3)$, signal probabilities $(1/2,3/4)$. Write $q,p$ for the joint laws. Cuts $a,b,c$ retain both flags, the second, and neither on the matter side. Every boundary keeps $i$. Let $\ell_x(i)$ count zeros among the flags still on the matter side. The corresponding reference eigenvalue is proportional to $2^{\ell_x(i)}$.
+
+For $r=0,1,2$, encode $i$ uniformly on $(i,z)$ with $1\le z\le 2^{r\ell_x(i)}$. Denote this stochastic matrix by $E_x$ and summation over $z$ by $D_x$. Then $D_x E_x=I$ and
+\[
+ (E_z D_y)(E_y D_x)=E_z D_x,\qquad
+ S(B_x;p)=H(p)+r(\log 2)\E_p\ell_x .
+\]
+Here the subscript $z$ denotes a third cut. Every likelihood ratio is $p_i/q_i$. The common Shannon term cancels between cuts. The exact responses in bits are
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cut pair & $L/\log 2$ & $r=0$ & $r=1$ & $r=2$\\\midrule
+$a,b$ & $1/6$ & 0 & $1/6$ & $1/3$\\
+$b,c$ & $5/12$ & 0 & $5/12$ & $5/6$\\
+$a,c$ & $7/12$ & 0 & $7/12$ & $7/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any dyadic tensor $T$ with this label leg, apply $E_x$ there and keep every other leg intact. Any two encodings convert exactly by decoding then encoding. Powers use one direct copy, height at most $4n$ and zero errors. They commute with deletion of any trial and permutation of trials. Return is exact on the encoded family.
+
+A common fair tape per trial supplies all the prefixes. Retaining the entire tape and exchanging prefixes with local blank bits uses controlled permutations. The entropy of that entire reversible record stays fixed. The displayed entropy belongs to the visible subsystem. See \code{maps.py}{exact maps}.
+\pg{04}{What if both sites see every symbol?}{EXACT SIGNED RESTRICTIONS WITH FIXED SUPPORT}
+Simply copying every uniform microstate of p.~3 to a second site exposes its count as a rank. A stronger example keeps the entire shared alphabet fixed and changes the probabilities within it.
+
+Both sites carry $i$ and the same four eight-valued symbols. Given $i$, draw the symbols independently. Use the law $u$ in the first $r\ell_x(i)$ positions and $v$ elsewhere, where
+\[
+ u=\tfrac18(1,1,1,1,1,1,1,1),\qquad
+ v=\tfrac1{64}(32,16,8,4,1,1,1,1).
+\]
+The entropies are three and two bits. The constant eight bits cancel from the response, giving precisely the table on p.~3. The labels can also be copied to an untouched third site.
+
+\subh{A two-sided ATG witness}
+For a shared slot its joint probability matrix is $\diag(v)$. Write $d=u/v$ componentwise and let $\one$ be the column of ones. Set
+\[
+ A=I+(u-v)\one^\top,\qquad B=\diag(d)+u(\one-d)^\top .
+\]
+Both matrices have column sums one, carry $v$ to $u$ and have inverses given by swapping $u,v$. Multiplication gives $A\diag(v) B^\top=\diag(u)$. Use the appropriate blocks controlled by $i$ independently at each site. Tensor powers have height at most $36n$. Summing out a trial commutes with these maps even off the encoded family. All cut ranks agree.
+
+\boxx[alert]{\warn{Scope}These witnesses are signed. They establish exact ATG equivalence. They give no reversible physical channel on arbitrary states.}
+
+A pure-state check also works. The Schmidt probabilities with three entries of $1/4$, three of $1/16$ and four of $1/64$ have entropy $21/8$ bits. Two entries of $1/4$ and eight of $1/16$ give three bits. The square roots are dyadic and the diagonal amplitude ratios in both directions have height one. See \code{checks.txt}{verification}.
+\pg{05}{Exhausting the original arithmetic digits}{A RESIDUE EXPERIMENT WITH TWO ENTROPY CONVENTIONS}
+In the first arithmetic shell restrict the $2$-adic coordinate to valuations $v=0,d$ with $d\ge1$. Conditional Haar probability of $d$ is $q=1/(1+2^d)$. Change it to $p$, keeping the conditional digits uniform. The depth distribution is unchanged. At precision $N\ge d+2$, use orbits under multiplication by
+\[
+ 1+2^{N-h}\mathbb Z_2,\qquad 0\le h\le d .
+\]
+The product of a number of valuation $v$ with this group fills its residue class modulo $2^{N-h+v}$, truncated at $N$. Each orbit has $2^{(h-v)_+}$ residues. There are
+\[
+ m_{N,h,v}=2^{N-1-\max(h,v)}
+\]
+visible orbits at valuation $v$. Unit averaging belongs to the arithmetic geometry of \prev{atg/sufficiency/README.md}{arithmetic sufficiency}. It leaves the reference measures invariant. The averaging subgroup varies with the level.
+
+\subh{Every earlier answer can be recovered}
+At fixed $h$ the next level gives one more digit in each branch. All these filtrations recover the full original coordinate in the limit. At a given level one can drop the last hidden digits or resample them uniformly on this family. Both operations are local on the residue site, with dyadic height at most $h$. The choices even have the same leading count rate.
+
+For ordinary counting entropy on the visible cells the difference of excesses between lag $h$ and lag zero is $(p-q)h$ bits. This ranges from zero to the full binary modular variation $(p-q)d$ bits. For $d=2$ the intermediate experiment gives exactly half.
+
+\boxx[alert]{\warn{Keep the trace convention fixed.}With the inherited normalized Haar trace, the tilted density relative to Haar only depends on $v$. Its trace entropy excess is $-D_{\rm bin}(p\Vert q)$ at every lag. There is no modular loss of the binary signal in this restriction. The counting calculation measures the choice of visible cells.}
+
+The \code{orbits.csv}{54 finite orbit counts} are enumerated directly. Pages 9--14 keep the original trace throughout.
+\pg{06}{One comparison would fix the proportions}{A CONDITIONAL RIGIDITY THEOREM}
+Fix a finite resolved label set with positive rational reference eigenvalues $\lambda_i$. Clear denominators, $r_i=D\lambda_i\in\mathbb N$. Let $m_i>0$ count boundary microstates, uniform given $i$. Build $C(u,v)$ by taking two microscopic labels with the same coarse $i$ and copying the complete ordered pair to both sides of a cut. Its matrix is an identity of size $\sum_i u_i v_i$. Use unweighted counts.
+
+\boxx{\tagline{Theorem}At this fixed resolution the comparison
+\[
+ C(m,m)\otimes C(r,r)\ \M\ C(m,r)^{\otimes 2}
+\]
+holds exactly when $m_i/r_i$ is independent of $i$.}
+By flattening rank the left size $A=\norm m_2^2\norm r_2^2$ must be at most $B=(m\cdot r)^2$. But
+\[
+ A-B=\sum_{i<j}(m_i r_j-m_j r_i)^2 .
+\]
+Consequently $A=B$ and the vectors are proportional. Conversely equal sizes give a permutation. Projection always gives the reverse comparison. For identity tensors the infimal direct-copy exponent in the displayed direction is
+$\delta=\log_2(A/B)$. Indeed $\lceil(A/B)^n\rceil$ copies suffice. A smaller exponent leaves an exponentially small fraction of the required rank, so the determinant proof of the flattening lemma on p.~2 still applies.
+
+\subh{From counts to the sign of the compensation}
+Apply the test at each cut on the same resolved flags. Pull back the relevant reference eigenvalues $\lambda_x(i)$ to those flags. Then
+\[
+ F_{xy}=\sum_i(p_i-q_i)\log\frac{m_y(i)}{m_x(i)}
+       =\sum_i(p_i-q_i)\log\frac{\lambda_y(i)}{\lambda_x(i)}=L_{xy}.
+\]
+The last equality assumes these flags resolve the modular expectations. The comparison itself needs a physical reason.
+
+\subh{An exact test of the response alone}
+Instead feed the theorem $u_i=m_y(i)r_x(i)$ and $v_i=m_x(i)r_y(i)$ in place of $m,r$. They count pairs at each label. Proportionality now permits any common label factor. It is equivalent to $F_{xy}=L_{xy}$ for \emph{every} input law $p$, since testing all point masses forces $\log(u_i/v_i)$ to be constant. With a connected graph of cuts the edge tests therefore suffice for every pair. See the \code{collision.py}{nine relative tests} with common factors $(3,1,7,4)$.
+\pg{07}{A vanishing comparison price can mislead}{THE LIMIT OF GROWING ALPHABETS}
+Normalize $w_i=r_i^2/\norm r_2^2$ and $g_i=(m_i/r_i)/\E_w(m/r)$. Direct expansion gives $\E_w(g-1)^2=2^\delta-1$. If $g_i\ge a>0$, then $a\le1$ and the log error at one cut satisfies
+\[
+ \left|\sum_i (p_i-q_i)\log g_i\right|
+ \le \frac{\sqrt{2^\delta-1}}{a}
+       \left(\sum_i\frac{(p_i-q_i)^2}{w_i}\right)^{1/2}.
+\]
+This follows by the mean value theorem and Cauchy--Schwarz. Small price is useful for a fixed finite alphabet. The constants can diverge when the format grows.
+
+\subh{An exhaustive record with a half-bit error per trial}
+Let $X$ be a stream of flags, fair under $q$ and independently zero with probability $7/8$ under $p$. A second stream $Z$ is independent and fair in both. Record A reads $n$ flags and $n$ tape bits. Record B reads all flags and the first $n-h_n$ tape bits, where $k$ counts zero flags and
+\[
+ h_n=\min\{\lfloor n/2\rfloor,(3k-2n)_+\}.
+\]
+In one step $h_n$ increases by at most one. Each record retains all its previous answers, and every tape bit eventually appears on every path. On each level resampling the missing fair bits is exact on the family, of height at most $n/2$. The likelihood ratio is retained.
+
+Use the flag strings as labels and counts $2^n$ and $2^{n-h_n}$. Then
+\[
+ \delta_n=\log_2\frac{\E_q 2^{-2h_n}}{(\E_q2^{-h_n})^2}\longrightarrow 0,\quad
+ \frac{F_{AB}}{n\log 2}=\frac{\E_q h_n-\E_p h_n}{n}\longrightarrow-\tfrac12 .
+\]
+Indeed $q(h_n>0)\le e^{-n/18}$ by Hoeffding's bound, whereas $p(k/n\ge5/6)\to1$. The desired response for identical reference proportions is zero. This is a sequence of changing formats. Each fixed nontrivial format fails the exact comparison on p.~6. In particular, $\delta_n$ is the price \emph{per block} when that particular block is repeated. Sending the block size to infinity afterwards cannot reverse a failed fixed comparison.
+\pg{08}{Even a bounded signal can leave a finite error}{ONE FIXED PREPARATION AND SUBLINEAR HEIGHT}
+The previous signal has extensive relative entropy. Now change only the first flag, from fair to zero with probability $3/4$. The remaining flags and all tape bits stay fair. Include a separate independent uniform binary fraction $U$, revealed progressively. At level $n\ge1$ put
+\[
+ m=\lfloor\sqrt n\rfloor,\quad j=\lfloor\log_2 n\rfloor,\qquad
+ \theta_n=2^{-j}\lceil 2^j/m\rceil .
+\]
+Read the first $j$ bits of $U$ and the $n$ flags in both records. If $X_1=0$ and $U<\theta_n$, hide the last $m$ of $n$ fair tape bits in record B only. Use the usual half-open dyadic cells. The rule uses only the revealed digits.
+
+Since the dyadic meshes refine and $1/m$ decreases, $\theta_n$ never increases. The visible tape prefix can only grow, and reaches every digit. Resampling the missing bits has height at most $\sqrt n$. Even the maximum branchwise log count discrepancy is $o(n)$.
+
+\subh{The entropy defect survives}
+The event has reference probability $w=\theta_n/2$ and signal probability $3\theta_n/4$. The resolved common labels include the $U$ prefix. Thus
+\[
+ \delta_n=\log_2\frac{1-w+w\,2^{-2m}}{(1-w+w\,2^{-m})^2}\to0,\qquad
+ F_{AB}/\log 2=-m\theta_n/4\to-1/4 .
+\]
+Here $1\le m\theta_n<1+m2^{-j}$. The divergence stays equal to that of a single tilted bit, and the likelihood ratio is bounded between $1/2$ and $3/2$. See \code{rare.csv}{the square subsequence}.
+
+\boxx{\tagline{What would suffice?}For the normalized counts on p.~7, convergence $g\to1$ in probability under both laws, plus uniform integrability of $|\log g|$ under both, gives a vanishing excess error. A rare event violates the second requirement here. No rate bound on tensor powers alone supplies it.}
+
+\subh{When exact level tests do extend}
+For comparison, suppose normalized reference masses on nested partitions are consistent. Choose integer denominators at successive levels clearing all masses, each divisible by its predecessor. For counts equal to denominator times mass, the children over any parent have total count equal to the old count times the denominator ratio. Group them evenly over old microstates to preserve the uniform reference. Signal recovery also needs compatible conditional laws. For entropy convergence it suffices that the log ratios on p.~6 converge in $L^1(p+q)$ after subtracting level constants.
+\pg{09}{Moving one bit through arithmetic depth}{THE ORIGINAL TRACE AND MODULAR STATE}
+In the finite Haar corner $(R,\tau,\psi)$ of \prev{atg/measured/atg-measured.pdf}{Foundations 20}, set $s=-\log x_\infty$ and $h=\dd\psi/\dd\tau=(V/Z)e^s$. Here $V,Z$ normalize $e^{-s}\dd s\dd y$ and $\dd s\dd y$ on the arithmetic window. The normalized residue in each shell supplies a uniform $U$ independent of $s$ under either law. See \old{p.~10} for the shell formula.
+
+Take $w=\log(5/4)$ and $f(s)=(4,-9,5)/9$ successively on the first three bands of width $w$, starting at zero. Put $f=0$ elsewhere. These bands lie in the first shell. Their $\psi$ masses are equal and their $\tau$ masses are proportional to $(25,20,16)$. Thus
+\[
+ \tau(f)=\psi(f)=0,\qquad \psi(sf)=w^2/(9Z)=\gamma\simeq0.00571207.
+\]
+For $|u|\le1$ define $Z^u=2\one_{\{U\le(1-u f(s))/2\}}-1$. This sign is fair for both laws and $\psi(s Z^u)=-\gamma u$.
+
+\subh{The identity for correlated signs}
+Use $N$ independent corners plus an auxiliary corner of neutral digits independent of depth. Let $\Psi=\psi^{\otimes(N+1)}$. On the signs and a finite partition of those digits change their joint law from $Q_0$ to any $P\ll Q_0$, multiplying the product density by $P/Q_0$ on each cell. Conditional on the labels keep the reference. For the resulting state $\beta_u$,
+\[
+ \boxed{\ \Delta S_{\tau^{\otimes(N+1)}}(\beta_u)
+ =-D(P\Vert Q_0)+\gamma u\,\E_P\sum_{\ell=1}^N Z_\ell .\ }
+\]
+Indeed $S_\tau(b)=-\tau(b\log b)$ for density $b$. The log likelihood gives the first term. The change in the negative log reference density gives the second, since $\E_\psi[s\mid Z^u]=\psi(s)-\gamma u Z^u$. No independence under $P$ is needed.
+\pg{10}{Height zero with two marked weight vectors}{WHAT SIGNED ARITHMETIC MAPS PRESERVE}
+Take $d=32\cdot2^j$, $|k|\le2^j$, $u=9k/d$. Split each band into $2d$ equal digit bins. Relative masses are $\one$ and $t$ with band entries $25,20,16$ for $\psi$ and $\tau$. Plus counts change from $(d,d,d)$ to $(d-4k,d+9k,d-5k)$. Swap the opposite changes in pairs by a permutation $\Pi$. It preserves the uniform vector and generally moves $t$.
+
+\subh{Correct the trace vector by a signed map}
+There are $9|k|$ moved rows per target sign. With $\delta=t-\Pi t$, each sign has total defect zero by balance. For all but one moved row $i$ per sign, put $N_i=e_a^\top-e_b^\top$ on two unused fixed bins of that sign with $t_a=t_i$, $t_b=(\Pi t)_i$. Each band has at least $d-9|k|$ fixed bins of either sign. Put the last row equal to minus the sum of the preceding rows for that sign. Other rows are zero. Take $N=0$ for $k=0$.
+
+Then $N^2=0$, $Nt=\delta$, $N\one=N^\top\one=0$ and $N$ commutes with the target sign projections. For $A=(I+N)\Pi$,
+\[
+ A^{-1}=\Pi^\top(I-N),\quad At=t,\quad A\one=A^\top\one=\one,\quad
+ A D_{0,\pm}=D_{u,\pm}A .
+\]
+Here $D$ projects onto the indicated bins. The rows of $N$ only use fixed columns, with each pair chosen disjointly. Both matrices have entries $0,\pm1$ and height zero on every power. The unchanged remainder uses the identity. On tensor powers these maps act independently per sign and commute with deleting factors. The conditional $\psi$ laws on each sign move correctly, yet p.~9 detects different depth moments. The signed restrictions transport even the postselected mass vectors. The pointwise square $t^2$ would detect the move since $4(25)^2-9(20)^2+5(16)^2=180$.
+
+\boxx[alert]{\warn{These are cell comparisons.}They preserve selected columns and readouts. They need neither be positive nor preserve pointwise multiplication. Quantum channels preserving the whole trace state and recovering the family in both directions would keep $D(\beta\Vert\tau)=-S_\tau(\beta)$ fixed by data processing.}
+\pg{11}{One measurement can feed a growing record}{A CONSTRUCTION FOR THE CHIRAL CURRENT}
+Consider a fixed interval of cuts $[A,B]$, with $A<B$, and the silent coherent pulses and signed shear perturbations from \old{p.~15}. On this family the right stress change has a common compact support window beyond $B$. Any left change lies below $A$. Let $Q$ be stress smeared with a smooth function supported beyond $B$ that equals one on the right window. On these inputs and their finite mixtures,
+\[
+ L_{xy}=2\pi(y-x)\Delta\ip Q .
+\]
+Measure once with effects $(1-|2\pi(B-A)Q/\log2-j|)_+$ for $j\in\mathbb Z$, using spectral calculus. Linear interpolation gives a normalized measurement with mean $2\pi(B-A)\ip Q/\log2$. Write $K$ for the outcome, $q,p$ for its vacuum and input laws. Assume finite absolute first moments and $p\ll q$. Omit null outcomes. Put
+\[
+ f_j=(j-\E_q K)\log2,\qquad
+ L_{xy}=\frac{y-x}{B-A}\sum_j p_j f_j .
+\]
+The measurement, support window and scale are physical inputs to this example. What follows is a classical channel after that measurement.
+
+\subh{Organize the output copies by distance from a pivot}
+Choose an outcome $*$ of positive vacuum mass with $r=1-q_*\in(0,1)$. A deterministic outcome needs no construction. Band zero contains outcomes at distance one from $*$. Band $b\ge1$ contains $2^{b-1}<|j-*|\le2^b$. Write $b(j)$ for the band. For each nonempty band allocate a separate odd number $n_b$ of fair arithmetic signs from p.~9. Let $S_b$ be their sum. At cut $x$ encode every sign at
+\[
+ u_x=\alpha\eta\left(2\frac{x-A}{B-A}-1\right),\qquad
+ \eta=9/32,\qquad -1\le\alpha\le1.
+\]
+All cuts will see the same law of abstract flags. Only their arithmetic depth assignments vary.
+\pg{12}{Prepare a conditional arithmetic law}{THE CHANNEL AND EXACT COMPATIBILITY}
+For odd $n$, a sum $S$ of $n$ independent fair signs obeys
+\[
+ a_n=\E |S|=n\binom{n-1}{(n-1)/2}2^{1-n}\sim\sqrt{2n/\pi}.
+\]
+Each sign contributes to $\E[S\sgn S]$ when the others tie. Choose $n_b$ large enough that every nonpivot outcome in its band satisfies
+\[
+ \epsilon_j=\frac{r f_j}{2\gamma\eta a_{n_b}},\qquad
+ |\epsilon_j|\le\min(r,q_*).
+\]
+This permits $n_b=O(4^b)$ for fixed vacuum law and pivot.
+
+\subh{First define a reference coupling}
+Independently of the signs draw $J=j\ne *$ with probability $q_j/r$ and $U'$ uniform on $[0,1]$. Use disjoint neutral digit streams. Declare a latent label
+\[
+ K'=\begin{cases}
+ J & U'\le r+\epsilon_J\sgn S_{b(J)},\\
+ * & \text{otherwise}.
+ \end{cases}
+\]
+Its law is $q$, since the majority sign is fair. On observed input $K=k$, prepare this reference law conditional on $K'=k$. The channel is fixed independently of $p$. Mixing over inputs tilts the joint law by $p_{K'}/q_{K'}$. Vacuum gives precisely the unmodified product state.
+
+\subh{Finite stages}
+At radius $T=2^b$ retain all sign blocks up to $b$. If $|J-*|\le T$, retain $J$ and the interval of $U'$ cut out by $r\pm\epsilon_J$. Otherwise retain just a tail symbol. Use the resulting finite joint distribution as $P$ on p.~9. To pass back, sum out later blocks and merge later neutral cells. This exactly recovers every earlier law. Within the neutral corner reset the finer digits conditionally to the old reference, keeping depth. This also recovers the earlier diagonal density. Changing cut by reading the same flags and preparing their conditional references commutes with this reduction on the encoded states.
+\pg{13}{The retained information and its entropy}{CONVERGENCE WITH AN UNDETERMINED GAIN}
+Let $I_T$ contain the active nonpivot outcomes. On $J\in I_T$ the finite record determines $K'$ exactly. The probability of an unresolved label is
+\[
+ \sum_{j\notin I_T,\ j\ne *}\left(p_j+\frac{p_*}{r}q_j\right)\longrightarrow0 .
+\]
+Only the measured classical information is recovered. The full field state and its entanglement with a quantum reference need not survive.
+
+For each retained block, condition on $J=j$ and integrate over $U'$. The constant terms have zero mean against $S_b$, and $S_b\sgn S_b=|S_b|$. Thus
+\[
+ \E_P S_b=\sum_{j:\,b(j)=b}\frac{q_j}{r}\epsilon_j a_{n_b}
+       \left(\frac{p_j}{q_j}-\frac{p_*}{q_*}\right).
+\]
+The divergence on p.~9 cancels between cuts, including at finite radius. Substitution yields the exact difference
+\[
+ F^{(T)}_{xy}=\alpha\frac{y-x}{B-A}
+ \sum_{j\in I_T} f_j\left(p_j-\frac{p_*}{q_*}q_j\right)
+ \ \longrightarrow\ \alpha L_{xy}.
+\]
+Centering under $q$ supplies the missing pivot contribution. The error is bounded by the omitted absolute sum with the minus replaced by plus and $f_j$ by $|f_j|$. This bound is $O(1/T)$ on families with uniformly bounded second moments and fixed reference. The construction uses at most $O(T^2)$ sign copies plus one neutral corner. The limit concerns differences of finite entropies.
+
+\boxx{\tagline{What growth buys}With $\alpha=1$ each cut has one partner-independent state, the background is the original product reference, and the target is recovered. With $\alpha=0$ or $-1$ the same information, refinement, reference and copy counts give zero or the opposite response. The normalization and sign entered through the assignment of arithmetic depths.}
+\pg{14}{What must grow, and at what cost?}{INFORMATION SATURATION AND IMPLEMENTATION}
+Let a finite stage already recover the entire measured label for signal and reference. Suppose the fine stage is generated from that same label and its blank is $\Psi_C\otimes\Psi_E$. If the coarse record is its literal marginal on $C$, then for finite divergences
+\[
+ D(\beta_{CE}\Vert\Psi_C\otimes\Psi_E)
+ =D(\beta_C\Vert\Psi_C)+D(\beta_{CE}\Vert\beta_C\otimes\Psi_E).
+\]
+This follows by adding and subtracting the log product density in the finite trace formula. The coarse term already equals $D(p\Vert q)$ by recovery. The left side is at most this by data processing. Hence $\beta_{CE}=\beta_C\otimes\Psi_E$. Extra copies cannot then supply any new entropy difference. In the construction each finite stage may still leave the tail unresolved.
+
+\subh{A cost bound independent of the construction}
+Suppose the input to the preparation is a classical label of law $p$ or $q$ and $\chi^2=\sum_j(p_j-q_j)^2/q_j$ is finite. Suppose the output on $q$ is $\psi^{\otimes M}$. At each cut use the joint law of the label and a measurement of total depth on its conditional output. With $V_s=\operatorname{Var}_\psi(s)<\infty$,
+\[
+ \left|\Delta\ip{\textstyle\sum_\ell s_\ell}\right|
+ \le \sqrt{\chi^2 M V_s}.
+\]
+This is Cauchy--Schwarz under the reference coupling. When the two output divergences agree, $|F_{xy}|\le2\sqrt{\chi^2 M V_s}$. The estimate bounds copy count for a specified signal. It gives no claim of optimality for the block design.
+
+\boxx[alert]{\warn{ATG accounting}The signed bin comparisons on p.~10 are exact. The full channel uses stress measurement, vacuum probabilities, conditional draws and generally nondyadic thresholds. Its finite formats and number of output sites change. We have no single linear-height ATG implementation of this whole procedure. The obstruction for a single fixed output in \old{pp.~12--14} remains in force.}
+\pg{15}{Two independent numerical checks}{REPRODUCIBLE CONTROLS}
+\includegraphics[width=\linewidth]{experiments.pdf}
+
+\tagline{A \enspace Growing agreement counts}The left plot uses the exact integer binomial sums from p.~7. Subtract the two integer ranks before taking the logarithm to avoid cancellation. At 256 flags the comparison price is $3.46\times10^{-8}$ bits while the entropy error is $-0.49934$ bits per flag. At 4,096 flags the price is about $3.23\times10^{-103}$ bits. A small positive price at each level still fails the fixed test.
+
+\tagline{B \enspace Fixed reference in a growing output}The right plot tests the channel with an illustrative law on $j\ge0$. Set $q_0=1/2$, $p_0=1/4$ and $q_j=2^{-j-1}$, $p_j=3\cdot2^{-j-2}$ for $j>0$. Take pivot zero. The unresolved mass is $2^{-T}$. Summing p.~13 gives endpoint response $\alpha[1-(T+1)2^{-T}]/2$ bits. The three curves take $\alpha=1,0,-1$ from top to bottom. These are test probabilities, independent of the actual field vacuum.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Radius $T$ & Sign copies & Divergence, bits & Gain $+1$, bits\\\midrule
+ 2 & 73,106 & 0.141541 & 0.125000\\
+ 4 & 731,041 & 0.176927 & 0.343750\\
+ 8 & 4,313,124 & 0.187985 & 0.482422\\
+16 & 20,761,457 & 0.188719 & 0.499870\\
+32 & 91,014,114 & 0.188722 & 0.500000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\code{native.py}{The code} integrates majority signs and threshold intervals by conditional means. It checks the formula using compressed sums, without constructing millions of tensor factors. For the copy counts take the smallest positive odd $n_b\ge(\pi/2)(\max_j |f_j|/(2\gamma\eta))^2$ in each band. This suffices here since $q_*=r=1/2$ and $a_n/\sqrt n$ decreases to $\sqrt{2/\pi}$ by the binomial formula. The last error before rounding is $3.84\times10^{-9}$ bits.
+\pg{16}{Where an intrinsic derivation would have to start}{CONCLUSIONS AND A FALSIFIABLE NEXT TEST}
+\tagline{The comparison order alone leaves three choices open.}The physics must explain which observations are retained, which records are identified between resolutions and how a visible label is assigned to microscopic states. Even requiring the first two explicitly leaves exact examples with different answers to the third.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.41\linewidth}X@{}}
+\toprule
+Hypothesis & Consequence\\\midrule
+Exact two-way ATG comparison, replica symmetry and consistent deletion &
+One shared record can give gains zero, one and two.\\\addlinespace[5pt]
+Both weight vectors marked and the sign resolved &
+Signed maps of height zero can still move the sign through arithmetic depths.\\\addlinespace[5pt]
+Reversible channels preserving the full trace state &
+Trace entropy cannot change on the recoverable family.\\\addlinespace[5pt]
+The specified agreement comparison at each fixed format &
+Reference proportions are forced for uniform conditional cells.\\\addlinespace[5pt]
+Vanishing comparison price along changing formats &
+A finite or even extensive discrepancy can remain.\\\addlinespace[5pt]
+A chosen stress measurement and growing arithmetic outputs &
+The desired response can be approached, including both signs of the field perturbation.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subh{A test that does not assume an area law}
+Can the original interaction, with a reference replica available, implement the specific conversion on p.~6 at every fixed arithmetic resolution? Use the relative version with $u_i=m_y(i)r_x(i)$ and $v_i=m_x(i)r_y(i)$ to avoid fixing any absolute multiplicity. It would have to identify the same coarse label on independent microscopic samples, keep both copies of the matched pair, and exchange the two mixed pairs for the two like pairs at zero direct-copy rate. Establish the operation on independently defined records before inferring multiplicities. Check separately which trace represents their physical entropy.
+
+This is a proposed test. No area observable, area coefficient, universal field channel or geometric second law has been derived. The \code{checks.txt}{test log}, \code{collision.csv}{agreement counts} and \code{native.csv}{arithmetic control} accompany the arguments.
+\end{document}
