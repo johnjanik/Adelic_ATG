@@ -32,4 +32,6 @@ The [overlapping cuts study](01-chiral-current/overlaps/README.md) proves a thre
 
 The [refinement study](01-chiral-current/refinement/README.md) tests whether arithmetic tensor comparison selects the boundary entropy. It gives an exact criterion for relative multiplicities and a growing construction with the original product reference.
 
+The [matched-pair study](01-chiral-current/matched-pairs/README.md) tests the arithmetic pulse at fixed resolution and derives the entropy response under a connected modular resonance condition. A binary feedback experiment reaches the limiting response while keeping every occupation sector.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

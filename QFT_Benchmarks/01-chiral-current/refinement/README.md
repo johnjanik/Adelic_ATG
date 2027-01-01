@@ -33,6 +33,10 @@ is equivalent to the correct entropy response for every input distribution. Flat
 
 The last construction retains a measured classical label in the limit. Its stress window, calibration, conditional draws and generally nondyadic thresholds remain chosen. No full linear-height ATG implementation or geometric area law has been obtained.
 
+## Follow-up
+
+The [matched-pair study](../matched-pairs/README.md) tests the proposed comparison on the original arithmetic levels. It also constructs a separate preparation using only level comparisons and controlled exchanges on measured records.
+
 ## Reproduce
 
 Use Python with NumPy, SciPy and ReportLab, and a LaTeX installation with pdfLaTeX. Keep [corner.py](../overlaps/corner.py) and [arithmetic_check.py](../entropy/arithmetic_check.py) at their sibling paths. From this directory run
