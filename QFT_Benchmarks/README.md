@@ -30,4 +30,6 @@ The [boundary study](01-chiral-current/boundary/README.md) tests what relativist
 
 The [overlapping cuts study](01-chiral-current/overlaps/README.md) proves a three-cut factorization and separates modular consistency from entropy calibration. It also tests a continuous binary record in the original arithmetic corner.
 
+The [refinement study](01-chiral-current/refinement/README.md) tests whether arithmetic tensor comparison selects the boundary entropy. It gives an exact criterion for relative multiplicities and a growing construction with the original product reference.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

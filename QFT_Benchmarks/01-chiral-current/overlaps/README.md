@@ -31,6 +31,10 @@ This factorization depends on the specified common observables. Arithmetic weigh
 - [Exact ranks](ranks.csv) give solution dimensions 13, 23 and 41 for three, four and five binary cuts. The two-cut comparison leaves one extra direction. The calculation also checks a different, single-copy measurement that attains the same entropy target.
 - The [original corner](corner.csv) calculation integrates against both arithmetic laws and tests 4,913 paths through 17 cuts. The [copy bound](cost.csv) concerns the required initial slope for weak mixtures. With pure-branch compensation 1,024 nats and relative entropy 2,048 nats, at least 118 input copies are necessary under the hypotheses on p. 12. This is a lower bound only.
 
+## Follow-up
+
+The [refinement study](../refinement/README.md) allows the number of output copies to grow. It constructs compatible states with the original product reference and tests which entropy responses ATG can distinguish.
+
 ## Reproduce
 
 Use Python with NumPy, SciPy, SymPy and ReportLab. The run used versions 2.3.5, 1.17.0, 1.14.0 and 4.4.9 respectively. Keep the sibling [arithmetic integrals](../entropy/arithmetic_check.py) in place. From this directory run

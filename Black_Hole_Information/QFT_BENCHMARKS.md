@@ -34,6 +34,8 @@ For a coherent pulse, the relative entropy $D(a)$ on the **right half-line** sho
 
 **Overlapping cuts** · The [sixth study](../QFT_Benchmarks/01-chiral-current/overlaps/README.md) constructs partner-independent records and tests what fixes their entropy response. The original arithmetic reference imposes a quantitative obstruction on finite-copy readout.
 
+**Growing records** · The [seventh study](../QFT_Benchmarks/01-chiral-current/refinement/README.md) constructs compatible boundary states in growing arithmetic factors. A specific comparison of pairs with matching labels would fix the entropy response. Ordinary tensor comparison leaves this operation open.
+
 ### 2. [Critical Ising and XX chains](../QFT_Benchmarks/02-critical-chains/README.md) — can the replicas actually compare quantum states?
 
 Use these spin chains as lattice regulators for the Majorana and Dirac conformal field theories. Take the XX chain at half filling. Compare the [arithmetic replica operations](../atg/replicas/README.md) with an independent calculation from the spin ground state. For a single contiguous block $A$ of length $L$ in a large periodic chain of length $N$, the exact quantum swap between two independent copies has expectation $P(L)=\mathrm{Tr}\,\rho_A^2$. In the ground-state scaling regime $1\ll L\ll N$,
