@@ -86,5 +86,70 @@ def frozen():
     print("Frozen third-arm block: more than 1/8 of the half-window variance, mismatch above .0462.")
 
 
+def contrast():
+    """Thermal placement for the trace arm. Variance estimate is exact before formatting."""
+    rows = []
+    for d in (4,8,16,32,64,128,256):
+        m = d
+        n = int(m*h2[0])
+        require(n==int(m*h2[1]),"single cut cell")
+        remainder = (m*h2[0]-n,m*h2[1]-n)
+        deficit = product(remainder,(1-remainder[1],1-remainder[0]))[1]/m
+        after = (1-Q(1,2**d))*(variance(h2)[0]-deficit)
+        fraction = after/variance(h2)[1]
+        cap = Q(1,2**d)
+        if d==64:
+            require(fraction>Q(".98") and cap<Q("5.5e-20"),"normalized contrast")
+        rows.append([d,m,fmt(after),fmt(fraction),fmt(cap),fmt(4*cap)])
+    table("contrast","low_modes position_cells position_floor fraction_floor arrow_share_cap mismatch_cap",rows)
+    print("64 low modes: more than 98 percent of the trace bit variance and <5.5e-20 of every off-diagonal norm squared.")
+
+
+def finite_reflection():
+    """Finite placement check. The external sign reversal is a diagnostic, not a null translation."""
+    import numpy as np
+
+    rows = []
+    for d in (2,4,8):
+        m = 4
+        n = d*m
+        idx = np.arange(n)
+        walsh = np.array([[(-1)**((s&t).bit_count()) for t in idx] for s in idx])
+        basis = np.array([np.roll(np.diag(w),shift,axis=0).ravel() for shift in range(n)
+                          for w in walsh],dtype=float)/np.sqrt(n)
+        require(np.max(abs(walsh@walsh.T-n*np.eye(n)))==0, "Walsh transform")
+        weights = 2.**(-np.arange(1,n*n+1,dtype=float))
+        weights /= weights.sum()
+        sign = np.ones(n*n)
+        sign[d:n] = -1
+
+        def rep(x):
+            return (basis@np.kron(x,np.eye(n)))@basis.T
+
+        def tag(x):
+            return sign[:,None]*x*sign[None,:]
+
+        def sq(x):
+            return weights@(abs(x)**2).sum(axis=0)
+
+        a = np.eye(n,k=-n//2)
+        A = rep(a)
+        P = rep(a.T@a)
+        B = tag(A)
+        require(np.max(abs(B.T@B-tag(P)))<1e-12,"conjugation")
+        require(abs(weights@np.diag(P)-.5)<1e-12,"restricted law")
+        pos = sq(P-tag(P))
+        direct = sq(A-B)
+        reverse = sq((A.T-B.T)@A)+sq((A.T-B.T)@B)
+        require(pos>=1-2.**(-d)-1e-12 and direct<=2*2.**(-d)+1e-12,
+                "placement")
+        require(reverse>=pos-1.e-12,"return estimate")
+        rows.append([d,fmt(pos),fmt(direct),fmt(reverse/8),fmt(pos/8)])
+    table("reflection","low_modes source_mismatch direct_arrow return_success minimum",rows)
+    print("Matrix placements preserve the tracial law. The two reverse tests retain the source change.")
+
+
 if __name__ == "__main__":
     frozen()
+    contrast()
+    finite_reflection()
