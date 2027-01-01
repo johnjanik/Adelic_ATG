@@ -44,4 +44,6 @@ The [three-record study](01-chiral-current/three-record/README.md) proves an equ
 
 The [marked interaction study](01-chiral-current/marked-transfer/README.md) derives polarization and a transfer to order from overlapping original pulses. It proves a logarithmic information bound at unrestricted real depth and shows how unbounded denominators change the conclusion.
 
+The [closed valuation study](01-chiral-current/valuation-flow/README.md) derives a stationary quantum limit and finite three-arm entanglement tests for the full pulse. All prime totals are conserved, compact detectors lose the signal, and the information available to new outputs grows sublinearly in total pulse strength.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

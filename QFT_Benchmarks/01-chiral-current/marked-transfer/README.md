@@ -20,6 +20,10 @@ The [entropy bound](marked-transfer.pdf#page=12) applies to distinct outputs eve
 
 In the [full ambient extension](marked-transfer.pdf#page=14) a single middle arm and fresh equilibrium outer partners yield independent neutral readouts with pooled mean $-2.08052\times10^{-10}$ per raw contact at the same strength. The state of the middle arm has no stationary normal law. The product formula implies linear negative valuation drift at some prime. This example assumes a different domain for the middle arrows, a stream of outer records, an overlap and a readout. Its repetition depends on an unbounded resource.
 
+## What if no new outer arms arrive?
+
+The [closed valuation study](../valuation-flow/README.md) uses a single product preparation, keeps all three arms and follows the spreading valuations. It gives an entanglement witness and a resource bound for distinct outputs.
+
 ## Reproduction
 
 Keep assertions enabled. Use Python with NumPy, SciPy, SymPy, mpmath and ReportLab, plus pdfLaTeX. The scripts import the [pulse definitions](../replenishment/pulse.py) and [directed window integrator](../../../Black_Hole_Information/direction/arithmetic.py). Run from this directory.
