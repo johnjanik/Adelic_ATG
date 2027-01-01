@@ -1,0 +1,421 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Shared records on overlapping modular cuts},
+pdfsubject={Three-cut rigidity, arithmetic depth and the limits of an intrinsic entropy response},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.F}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Overlapping cuts and the shared record\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{eb36b94}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/eb36b94fb3ac06d9bf65dd03144e2b851b9f4314/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/overlaps/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\newcommand{\bdy}[1]{\prev{QFT_Benchmarks/01-chiral-current/boundary/boundary.pdf}{Boundary study, #1}}
+\newcommand{\prevflow}{\prev{Black_Hole_Information/overlap/overlap.pdf}{Overlapping modular clocks}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\I}{\mathrm I}
+\newcommand{\dif}{\Delta}
+\newcommand{\hx}{\mathbb H}
+\newcommand{\dlog}{\mathcal D}
+
+\pg{01}{What does a third modular cut determine?}{RESULT AND LIMITS}
+Can the same boundary state work at the middle cut whether we reach it from the left, continue to the right or insert another comparison? Can consistency alone fix how many arithmetic residues it must reveal?
+
+\boxx{\tagline{Answer}Partner-independent records exist. In a specified model, comparing coherent transitions on three overlaps forces the ratio of two multiplicities to depend only on the two relevant labels. The dependence on each label remains free. Constant counts, reference counts and their squares pass the same modular tests and yield three different entropy responses.}
+
+\begin{center}\includegraphics[width=.99\linewidth]{experiments.pdf}\end{center}
+{\small A. On a triple with noncommuting matter clocks, the three choices give zero, the target and twice the target. B. A continuous record inside the original arithmetic factor has the same reference at every cut. Both trace and reference assign the bit probability $1/2$. Here $p$ is its signal probability.}
+
+\subh{Where a shared record really is forced}
+Exact compensation on all inputs forces any finite classical readouts of one copy to have a common underlying measurement. Within a specified spectral experiment the reference ratios follow under a connectivity condition. These conclusions use the entropy requirement. The modular comparisons alone admit other choices.
+
+\subh{Where exact compensation fails}
+With the original arithmetic state as output reference, no fixed finite number of early-exterior copies can supply the required response on a continuum of weak coherent mixtures. The obstruction uses the measured depth distribution. It persists for bounded ranges of amplitudes. See pp.~12--14 for the precise domain.
+
+
+\pg{02}{Agreement of what, on which algebra?}{SETTING THE TEST}
+For two matter cuts $M_y\subset M_x$ restrict the same input $\rho$ and reference $\sigma$. For a matrix model write $K_x=-\log\sigma_x$ lifted to the full input by tensoring identities. The modular compensation derived in \last{pp.~2--3} is
+\[
+ L_{xy}=(\rho-\sigma)(K_x-K_y),\qquad
+ \Delta S_y-\Delta S_x+L_{xy}=D_x-D_y\ge0 .
+\]
+Here $\Delta S_x$ is the matter entropy excess and $D_x$ the relative entropy. On the chiral half-line we use the controlled one-sided expectation differences in \prior{pp.~4--8}. There is no absolute density-matrix entropy of a local type III factor. All logarithms use base $e$.
+
+\tagline{One state per cut}Specify $B_x^\rho$ once. Require a comparison involving $y$ or $z$ to use exactly this state, including the observables measured on its record. Put $F_{xy}=\Delta S(B_y)-\Delta S(B_x)$ with the same reference subtraction. Now $F_{xy}+F_{yz}=F_{xz}$ identically. Testing this one equation cannot establish the existence of compatible states.
+
+\tagline{Consistent transport}One can ask for channels taking $B_x^\rho$ to $B_y^\rho$ for every allowed input, with direct and indirect transitions agreeing. Recovering each encoded state is weaker than invertibility on the entire matrix algebra. The latter would preserve ordinary entropy under a unitary identification.
+
+\tagline{Agreement of clocks}Compare the actual modular actions on specified common observables, computing each action in its own region first. Restricting states to the overlap before computing the flow could make the comparison automatic. Ordinary modular flows, state-to-state relative cocycles and the comparison with the trace are distinct tests. See \prevflow.
+
+\tagline{Entropy calibration}Ask whether $F_{xy}=L_{xy}$. This is an independently computable target. Agreement of two paths does not set the value of either path.
+
+\boxx{\tagline{Quantifiers}A fixed finite list of cuts allows one global apparatus. Inserting further cuts can change that apparatus. Pages 10--11 give a single continuous family that needs no such change. The test on p.~14 quantifies over a whole family of input states.}
+
+
+\pg{03}{What the third coordinate removes}{A RIGIDITY RESULT FOR COHERENT OVERLAPS}
+Suppose there are $n$ cuts and a full Cartesian list of labels $\alpha=(i_1,\ldots,i_n)$. At each cut $x$ use a density with eigenvalue $q_\alpha/m_x(\alpha)$ on each of $m_x(\alpha)$ equal-weight cells. Here $q_\alpha>0$ is the common probability of the label. For two cuts $x,y$, compare coherences between two labels $\alpha,\beta$ that differ in a single coordinate other than $x,y$.
+
+This comparison presupposes the corresponding matrix units, or identified transitions with those phases, at both cuts. An abelian label algebra alone lacks such tests. In the full matrix representation the reference modular multiplier at $x$ is
+\[
+ \left(\frac{q_\alpha m_x(\beta)}{q_\beta m_x(\alpha)}\right)^{it}.
+\]
+Agreement for every real $t$ at $x$ and $y$ is equivalent to $d_{xy}=\log m_x-\log m_y$ being unchanged along each such edge. Thus $d_{xy}$ depends only on $i_x,i_y$.
+
+\boxx{\tagline{Theorem}For $n\ge3$, these comparisons on all pairs are equivalent to
+\[
+                 m_x(\alpha)=c(\alpha)a_x(i_x),\qquad c,a_x>0 .
+\]
+The factors need not be integers separately. Only the actual counts must be integral.}
+
+\subh{Proof}
+Fix a base tuple $\alpha^0$ and define $b_x=\log m_x(\alpha^0)$. In a triple of distinct cuts, write $d_{xy}=d_{xz}-d_{yz}$. Varying $i_x$ from its base value changes $d_{xy}$ by an amount independent of $i_y$ and equal to the change in $d_{xz}$, independent of $i_z$. Call that amount $f_x(i_x)$. Antisymmetry gives the other change with the opposite sign. Hence $d_{xy}=b_x+f_x(i_x)-b_y-f_y(i_y)$. Take $a_x=\exp(b_x+f_x)$ and divide. The common remainder is $c$. The converse follows by substitution.
+
+For binary labels the \code{ranks.csv}{exact linear test} gives $13,23,41$ free log parameters on three, four and five cuts, exactly $2^n+2n-1$. With two binary coordinates, $m_1=2^{i_1i_2}$ and $m_2=1$ evade this separation. There is no third coordinate to test. Full support and the identified coherent transitions are substantive assumptions.
+
+
+\pg{04}{One joint realization of all the overlaps}{A COUNTEREXAMPLE WITH COMMON OBSERVABLES}
+Take $m_x(\alpha)=a_x(i_x)$ for arbitrary positive integers $a_x$. Choose $R_x$ divisible by all counts at site $x$. The joint space has one label and one auxiliary register per site,
+\[
+ \bigotimes_x(\mathbb C^{d_x}\otimes\mathbb C^{R_x}).
+\]
+Give the labels the diagonal distribution $p_\alpha$, with reference $q_\alpha$, and take independent maximally mixed auxiliaries. This is one global state for the entire list.
+
+At cut $x$ keep the full label matrices at every other site and ignore their auxiliaries. At site $x$ keep the algebra
+\[
+ \bigoplus_i |i\rangle\langle i|\otimes
+ \big(M_{a_x(i)}\otimes\one_{R_x/a_x(i)}\big)
+\]
+using the indicated factorization within each label. In the intersection of two such algebras, sites $x,y$ retain their diagonal labels and all other sites keep their full label matrices. These are literal common observables. The restrictions of the global state agree there.
+
+\subh{Modular tests}
+At cut $x$ the global modular flow preserves the algebra. On the shared matrix units the multiplier is $(q_\alpha/q_\beta)^{it}$ because $i_x$ stays fixed. State-to-state Connes cocycles are common diagonal operators with entries $(p_\alpha/q_\alpha)^{it}$ for faithful inputs. Dephase the chosen site, take the appropriate partial traces and replace discarded factors by identities to get trace-preserving conditional expectations. They preserve both global states. They commute since tracing out a whole auxiliary and retaining a label commutes with the controlled partial trace and label dephasing. Their products give the intersection expectations.
+
+\boxx[alert]{\warn{The trace convention matters}Counting visible matrix levels with the ordinary block trace gives $S_x=H(p)+\mathbb E_p\log a_x(i_x)$. With the single normalized trace inherited from the ambient matrix algebra the densities are instead $(\prod_j d_j)p_\alpha$ on every label. Its trace entropy is $H(p)-\log\prod_j d_j$ at every cut. Full preservation of this inherited trace produces zero change.}
+
+
+\pg{05}{Transporting the whole encoded state}{WHAT MODULAR SUFFICIENCY CAN MISS}
+On the visible Hilbert space write the encoded state as
+\[
+ B_x(p)=\bigoplus_\alpha p_\alpha\frac{\one_{m_x(\alpha)}}{m_x(\alpha)} .
+\]
+One common Haar integer, read modulo the desired counts, realizes these marginals jointly. A second, channel-based description reads $\alpha$ and resamples the destination cell uniformly. Let $D_x$ decode the flag and $E_x$ prepare the blocks. Then $D_xE_x$ is the identity on flag laws. The channels $T_{yx}=E_yD_x$ satisfy
+\[
+ T_{zy}T_{yx}=T_{zx},\qquad T_{yx}B_x(p)=B_y(p),\qquad
+ D(B_x(p)\Vert B_x(q))=D(p\Vert q).
+\]
+A return recovers every encoded state. On arbitrary matrices the return is a projection onto the encoded family. These are statements about states. The channels need not restore the original sampled auxiliary variable or an unknown quantum coherence between labels.
+
+\subh{What a comparison with the trace adds}
+With $r_x=\sum_\alpha m_x(\alpha)$, the normalized visible trace assigns weights $m_x(\alpha)/r_x$. Its relative modular cocycle with the reference has entries
+\[
+ [D B_x(q):D\tau_x]_t(\alpha)
+       =\big[q_\alpha r_x/m_x(\alpha)\big]^{it}.
+\]
+Matching these on the entire flag for all $t$ forces $m_x(\alpha)/r_x$ to be independent of $x$. All excess differences then vanish. Comparing ordinary phases on a connected graph of \emph{all} label transitions also forces proportional counts. This is stronger than the overlap test on p.~3.
+
+\boxx{\tagline{Consequence}State-to-state cocycles, consistent transport and the coherent overlaps of p.~4 permit arbitrary local counts. Requiring the full trace comparison to agree removes the response. To obtain specific nonzero compensation one needs a relation between the count ratios and the matter reference.}
+
+
+\pg{06}{When the reference ratios are forced}{A CONDITIONAL UNIQUENESS THEOREM}
+Suppose the common labels on p.~3 have the prescribed spectral marginals $p_x(i)=\rho(P_{x,i})$. Here $\sigma_x=\sum_i\lambda_{x,i}P_{x,i}$ is the matter reference at cut $x$, with projectors lifted to the common matrix input. This can use a separate replica per cut. Take equal conditional cell weights and ordinary entropy. Then
+\[
+ F_{xy}=(\rho-\sigma)(A_y-A_x),\qquad
+ A_x=\sum_i\log a_x(i) P_{x,i}.
+\]
+Both $H(p)$ and the term involving $c(\alpha)$ cancel. Thus $F$ is affine even if the joint law was obtained from multiple copies.
+
+\subh{Which freedom remains after matching the target?}
+Exact compensation for every input is equivalent to
+\[
+ H_x-H_y\in\R\one,\qquad
+ H_x=\sum_i\log\!\left(\frac{a_x(i)}{\lambda_{x,i}}\right)P_{x,i}.
+\]
+Indeed the traceless input directions separate all nonscalar parts. Comparisons on the edges of any connected cut graph suffice. Subtract scalar offsets to get one common operator diagonal in every spectral resolution.
+
+Join $(x,i)$ to $(y,j)$ when $\Tr(P_{x,i}P_{y,j})>0$. A common operator has equal eigenvalues on adjacent vertices, since eigenspaces with different eigenvalues are orthogonal. Conversely, the sum of the projectors of a component at any cut projects onto the same space, by completeness and orthogonality to every other component. Thus a connected graph forces
+\[
+ \boxed{m_x(\alpha)=c(\alpha)\,b_x\,\lambda_{x,i_x}.}
+\]
+The common factor and cut scales remain undetermined. If the graph disconnects, one common offset per component is also possible. Integer counts can require commensurate ratios. Connectivity by itself imposes no entropy calibration.
+
+\boxx{\tagline{A weaker-looking premise}For nested edges a universal inequality $\Delta S_y-\Delta S_x+F_{xy}\ge0$ also suffices here. On both signs of a small traceless perturbation of the faithful reference, $D_x-D_y$ is second order. The linear part of $F-L$ must vanish. Affineness finishes the proof. This uses an entropy requirement independent of the modular agreement tests.}
+
+
+\pg{07}{Three noncommuting matter clocks}{AN EXPLICIT CONTROL}
+Use the nested cuts $a=ABC$, $b=BC$, $c=C$ of three qubits. Let $X,Z$ be Pauli matrices, $N(v)=\sin(v)X+\cos(v)Z$ and $\cos\theta=2/3$. In the two sign labels of $A,B$, choose
+\[
+ \sigma=\bigoplus_{s,t\in\{\pm1\}}\frac{\one+N((s+t)\theta)/3}{8}.
+\]
+Averaging over each sign multiplies the Bloch length by $2/3$. The distinct reference eigenvalues and the chosen counts are
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Cut & Eigenvalues & Ranks & Counts\\\midrule
+$a$ & $(2,1)/12$ & $(4,4)$ & $(2,1)$\\
+$b$ & $(11,7)/36$ & $(2,2)$ & $(11,7)$\\
+$c$ & $(31,23)/54$ & $(1,1)$ & $(31,23)$\\\bottomrule
+\end{tabular}
+\end{center}
+All cross-cut projection overlaps are at least $2/3$. The three commutator norms of the lifted logarithms are $0.33024,0.20562,0.14221$ in Frobenius norm. Measure one spectral label per independent copy. Raise each count to the same power $r=0,1,2$. Every version has well-defined intermediate states and the same phases on the overlaps. The response is $rL$.
+
+\subh{Test the signs}
+Use $\rho_t=\sigma+t Z\otimes\one\otimes X/8$. Both later restrictions stay unchanged. At $t=-0.1$ the first target $L_{ab}$ is $0.0172214$ nats. Reversing $t$ reverses this target. The corrected gains are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$t$ & Constant counts & Reference counts & Squared counts\\\midrule
+$-0.1$ & $-0.011870$ & $0.005352$ & $0.022573$\\
+$+0.1$ & $0.022714$ & $0.005492$ & $-0.011729$\\\bottomrule
+\end{tabular}
+\end{center}
+Across seven perturbations and 100 complex random inputs, the maximum discrepancy of the \emph{whole} transported state, in trace norm, was below $7\times10^{-16}$. The \code{triple.py}{calculation} checks the \code{triple.csv}{responses} from actual distributions. The reference is a finite test model. No exact arithmetic synthesis of its rotated measurements is assumed.
+
+
+\pg{08}{Is some shared record necessary?}{A CLASSIFICATION FOR ONE COPY}
+Now drop the assumed spectral labels. Each cut measures an arbitrary fixed finite positive operator-valued measure (POVM) on one input matrix. Suppose the differences of the output Shannon entropies are affine for all inputs, as exact compensation requires. The measurements can be different and need no prescribed relation.
+
+\boxx{\tagline{Theorem}After proportional effects are merged, every cut has exactly the same POVM up to relabeling. Each output is equivalent to this common measurement followed by splitting its outcomes with state-independent conditional probabilities.}
+
+\subh{Proof by the curvature of entropy}
+Drop zero effects. For input dimension $d$ write each effect as $qA$, with $q=\Tr(E)/d$, $A=E/q$ and $\Tr A=d$. Group equal $A$ and denote their total weights by $q_x(A)$. Along $\rho=\one/d+tH$ for traceless Hermitian $H$, the negative entropy second derivative is
+\[
+ \sum_A q_x(A)\frac{f_A^2}{1+t f_A},\qquad f_A=\Tr(AH).
+\]
+These rational functions agree near zero and hence identically. For any two finite lists choose $H$ off the finitely many hyperplanes of collisions or zeros, except for $A=\one$. Distinct nonscalar $A$ give distinct poles $-1/f_A$ with residues $q_x(A) f_A$. Pole matching identifies the same matrices with the same weights. The weights sum to one, fixing the remaining scalar term. Merging and resplitting proves the claim.
+
+The result forces a common \emph{statistical experiment}. It does not imply that the same microscopic outcome occurred on two independent runs. The conditional entropies of the splits still have to satisfy the operator equations for the desired response. This proof concerns classical outputs.
+
+\subh{The common measurement need not be the spectral list}
+On p.~7 choose one cut $J$ uniformly, measure only its label $i$ and retain $(J,i)$ at every cut. At $x=J$ expose a uniform residue with the original count cubed. Else expose one value. The probability $1/3$ cancels the exponent 3. This single-copy global instrument gives the exact response. It is tied to the chosen list. The \code{labels.py}{numerical test} finds errors below $3\times10^{-15}$ nats. Adding a cut would change both the lottery and the exponent.
+
+
+\pg{09}{Locality and equality of clocks}{STRONGER TESTS CAN EXCLUDE THE RESPONSE}
+\tagline{Local inputs}For fixed one-copy quantum channels $T_x$, affine differences of output entropies imply that their kernels on traceless inputs coincide. Indeed the entropy concavity gaps for any two states agree, and a gap vanishes exactly when the two outputs coincide. Thus all channels distinguish the same input directions.
+
+If the last channel sees only $M_c$, equality of last-cut inputs forces equality of all the outputs. Exact compensation requires every $K_x-K_c$ to lie in $M_c$. For a nested matrix chain all lifted reference densities then lie in $M_c$. With the inherited normalized traces they restrict by trace-preserving expectation and therefore coincide. Ordinary density conventions change only additive constants in $K$. All $L$ vanish. Nonzero compensation on all states needs information beyond this local channel model.
+
+\subh{Even covariance on one reference orbit is restrictive}
+Let the first cut be the full matrix input. Suppose $T_y$ sends $U\sigma U^*$ to the same output as $\sigma$ for $U=e^{itK_y}$ and all real $t$. This would follow from covariance for the lifted inner flow and the output reference clock. The common kernel argument forces the first output to agree as well. Therefore
+\[
+ 0=(U\sigma U^*-\sigma)(K_a-K_y)
+   =D(U\sigma U^*\Vert\sigma).
+\]
+Here the first expression uses state evaluation. The last equality uses invariance of entropy and $[U,K_y]=0$. It forces $[\sigma,K_y]=0$. The example on p.~7 violates this condition. At $y=b,t=1$ its relative entropy is $0.006445$ nats. These two channel arguments concern deterministic one-copy channels and finite output entropies.
+
+\subh{The selected chiral current}
+The modular unitaries of the half-lines satisfy $\Delta_b^{it}\Delta_a^{-it}=T((1-e^{-2\pi t})(b-a))$ by \emerge, pp.~10--13. If the two actions agree on the very same $O\in M_b$ at any $t\ne0$, the image in $M_a$ commutes with a nonzero translation. Applied to the vacuum it gives an invariant vector. On each positive-particle sector a fixed total momentum phase of one occurs on a countable union of null hyperplanes. Only the vacuum survives. Separation forces $O$ scalar. Transporting observables by $T(b-a)$ instead intertwines the clocks and composes on triples, leaving multiplicities unspecified.
+
+
+\pg{10}{A continuous record in the original factor}{THE ARITHMETIC WINDOW}
+In \prev{atg/measured/atg-measured.pdf}{Foundations 20}, pp.~2--3, the Haar corner $R$ carries the normalized trace $\tau$ and arithmetic state $\psi$. On its diagonal the measures are $e^{-s}\dd s\dd y/V$ and $\dd s\dd y/Z$ on the same window. The density $h=\dd\psi/\dd\tau=(V/Z)e^s$ defines modular time. In shell $n$ the allowed $y$ form $L_n\widehat{\mathbb Z}$ with $L_n=\operatorname{lcm}(1,\ldots,n)$. Reading the binary digits of $y/L_n$ as a binary fraction gives a uniform $U$ under either measure conditional on $s$.
+
+Take $w=\log(5/4)$ and set $f=(4,-9,5)/9$ respectively on the three bands $[jw,(j+1)w)$ for $j=0,1,2$, zero elsewhere. Since $3w<\log2$, these bands sit inside the first shell. Their lengths are equal and their Haar masses are proportional to $1,4/5,(4/5)^2$. Hence
+\[
+ \psi(f)=\tau(f)=0,\qquad \psi(sf)=\frac{w^2}{9Z}=:\gamma>0.
+\]
+For every $u\in[-1,1]$ define a projection and an encoded trace density
+\[
+ P_u=\one_{\{U\le(1-u f(s))/2\}},\qquad
+ r_u(p)=2h\,[pP_u+(1-p)(1-P_u)] .
+\]
+Both $\tau(P_u)$ and $\psi(P_u)$ equal $1/2$. The reference $r_u(1/2)=h$ is literally the same state for all $u$. Reading $P_u$ recovers the probability $p$. The family is continuous, since $\|r_u(p)-r_v(p)\|_{1,\tau}/2=|2p-1||u-v|w/Z$.
+
+\boxx{\tagline{The entropy can still move}With $S_\tau(r)=-\tau(r\log r)$,
+\[
+ S_\tau(r_u(p))-S_\tau(h)
+ =-D_{\rm bin}(p\Vert1/2)+(2p-1)\gamma u .
+\]
+Indeed $\tau(r_u(p)s)=\psi(s)-(2p-1)\gamma u$ and the relative entropy is the binary divergence at every cut. The change comes from which depths carry the bit. This trace entropy is a finite-factor quantity, with no assertion of an ordinary density-matrix entropy on the field.}
+
+
+\pg{11}{What this moving bit can do}{EXACT COMPATIBILITY AND A LIMITED REALIZATION}
+Measure $P_u$, then prepare the reference conditioned on $P_v$ or its complement according to the bit. The resulting normal channels map $r_u(p)$ to $r_v(p)$ and compose through any intermediate cut. On the family they are reversible. They commute with the arithmetic modular flow because all projections are in its centralizer and each conditional state is invariant. For $0<p,q<1$ the cocycle of $r_u(p)$ relative to $r_u(q)$ is
+\[
+ (p/q)^{it} P_u+[(1-p)/(1-q)]^{it}(1-P_u).
+\]
+The flag identification transports this formula exactly. All the states live on the same $R$. The embedded projection carrying the flag moves. The construction does not identify different projections as the same fixed matter observable.
+
+\subh{The free response and the price of trace preservation}
+Inserting new cuts changes none of the old states. The \code{corner.py}{17-cut check} evaluates 4,913 compositions, with maximum row error below $4\times10^{-16}$. The \code{corner.csv}{entropy gain} from 0 to 1 at $p=0.8$ is $0.00342724$ nats. Replacing $u$ by $\alpha u$ for $|\alpha|\le1$ multiplies it by $\alpha$, including zero, preserving all the preceding comparisons.
+
+These channels send the full trace state to $\psi$, since the input bit is fair under $\tau$. They preserve the trace law of the flag only. If channels preserved the entire trace state and could recover each encoded state by trace-preserving channels, monotonicity in both directions would keep $D(r\Vert\tau)=-S_\tau(r)$ constant. No nonzero response would survive.
+
+\subh{An exact limited match to the earlier signed experiment}
+Choose finitely many silent field states with stress change confined on the right to a common compact window beyond the cuts, as on \bdy{p.~9}. Include vacuum. Let $Q$ be stress smeared with a smooth right test equal to one there. A bounded Hermitian $C$ in that right algebra has the same expectations on this list. Indeed bounded truncations converge in each mean, and the real linear image of bounded observables in a finite list of means is closed. Center on vacuum. Measure $\one/2+\delta C$ for small $\delta>0$. With $u(x)=\pi(x-x_0)/(\delta\gamma)$ in $[-1,1]$, the entropy difference is $2\pi(y-x)\Delta\ip{Q}=L_{xy}$ on their convex hull. The test, slope and short interval are chosen.
+
+
+\pg{12}{A depth bound for the original reference}{WHY A FINITE LIST AND A FAMILY DIFFER}
+Now require the same apparatus to work on a continuum of matter preparations. Use $m$ independent copies of the early current algebra $M_a$, with vacuum $\omega$. At each cut a fixed normal quantum channel maps the inputs to one copy of $R$ and sends $\omega^{\otimes m}$ to the original $\psi$. The channels may access all of $M_a$, need not be modular covariant and need not factor through the later algebra. We ask for the actual difference of trace entropy excesses on their outputs.
+
+\subh{Arithmetic depth has a thin tail}
+Write $c=(\log2)/2$. From the shell probabilities in \prev{atg/measured/atg-measured.pdf}{Foundations 20} and $L_n\ge 2^n/(n+1)$,
+\[
+ M=\psi(\exp(c e^s))
+ \le\frac1Z\sum_{n\ge1}\frac{\log(1+1/n)}{L_n}e^{c(n+1)}
+ \le\frac{2e^c}{\log2}\frac{1}{e^{\log2-c}-1}<10 .
+\]
+Here $Z\ge\log 2$. For any output state $\beta$ with finite relative entropy to $\psi$, measure $s$, apply the classical entropy variational bound to truncations of $c e^s$, and use Jensen. Specifically $c\exp(\beta(s))\le c\beta(e^s)\le D(\beta\Vert\psi)+\log M$. This gives
+\[
+ 0\le\beta(s)\le \log\!\left(\frac{D(\beta\Vert\psi)+\log 10}{c}\right).
+\]
+In particular the trace entropy is finite and satisfies
+\[
+ \Delta S_\tau(\beta)=-D(\beta\Vert\psi)+\psi(s)-\beta(s).
+\]
+The last equation also holds for nondiagonal outputs by the trace-density identity of \prior{p.~2}, since $\log h$ is integrable.
+
+\boxx{\tagline{Scope of the bound}The depth cost is controlled by relative entropy to the actual arithmetic state. It uses a channel defined on the early algebra. A global channel on all bounded operators with the pure vacuum as reference need not obey a finite input divergence bound. Replacing the output reference or allowing unboundedly many resources also changes the problem.}
+
+
+\pg{13}{Why rare signals exhaust the depth budget}{A NECESSARY COPY COUNT}
+Take a nonzero smooth real pulse $f$ compactly supported beyond $b>a$. For amplitude $R_0$ let $\rho$ be its coherent state and $\rho_t=(1-t)\omega+t\rho$. All intermediate matter measurements remain at vacuum. By \prior{p.~4},
+\[
+ D=D_a(\rho\Vert\omega)=2\pi^2 R_0^2\int (v-a)|f'(v)|^2\dd v,\qquad
+ L=2\pi^2(b-a)R_0^2\int |f'|^2\dd v .
+\]
+The mixture target is $tL$. For each fixed pulse $D_a(\rho_t\Vert\omega)=o(t)$ at zero. Indeed the ensemble identity bounds it above by $t[D-D_a(\rho\Vert\rho_t)]$, and lower semicontinuity gives the result.
+
+\subh{Only one occupied position contributes at first order}
+Write $\beta_x(t)$ for the output at $x$. By data processing $D(\beta_x(t)\Vert\psi)=o(t)$. Write $\bar\beta_x$ for the average output with one pulse among $m-1$ blanks. By convexity and additivity $D(\bar\beta_x\Vert\psi)\le D$. Each branch with $k$ pulses has divergence at most $kD$ and hence a finite depth mean by p.~12. Expanding the product mixture at fixed $m$ gives
+\[
+ \beta_x(t)(s)=\psi(s)+mt[\bar\beta_x(s)-\psi(s)]+O_{D,m}(t^2).
+\]
+The bounds on both remainders are uniform over such channels. Exact matching for arbitrarily small mixing probabilities implies
+\[
+ \boxed{ L=m[\bar\beta_a(s)-\bar\beta_b(s)]
+ \ \le\ m\log\!\left(\frac{D+\log 10}{c}\right). }
+\]
+The target grows quadratically with amplitude, while the bound for fixed $m$ grows logarithmically. No fixed finite $m$ works for all these mixtures, even at a fixed positive mean energy cap since $t$ can be arbitrarily small.
+
+For pulses centered symmetrically at $2b-a$, $D=2L$. A pure-branch value $L=1,024$ nats requires at least 118 input copies for the weak-mixture slope. See \code{cost.csv}{necessary counts}. This concerns exact calibration. It is neither a sufficient budget nor an ATG map-height estimate.
+
+
+\pg{14}{Even a bounded amplitude interval is a test}{ANALYTIC CONTINUATION OF THE RESPONSE}
+The large-amplitude contradiction extends to any real interval of amplitudes with nonempty interior, provided mixtures arbitrarily close to vacuum are included at every amplitude. The channels must be defined on the full early algebra as on p.~12. Here are the details.
+
+Let $\eta$ denote the one-particle displacement of $f$, so the normalized vector at amplitude $z\in\mathbb C$ is $e^{-|z|^2\|\eta\|^2/2}\operatorname{Exp}(z\eta)$, using Fock exponential vectors. Its relative entropy on $M_a$ is bounded by $C_f|z|^2$. Indeed the two real smears are $f$ and its Hilbert transform, up to convention. The weighted derivative integrals are finite and the coherent formula extends by truncation as in \prior{p.~7}. Lower semicontinuity alone suffices for the upper bound.
+
+\subh{From bounded probes to the depth}
+Compose the channel with insertion of the other vacuum copies, averaged over the occupied slot. Pull back $s\wedge n$ to a bounded positive operator $A_n$ on $M_a$. With inner product linear in its second entry, the function
+\[
+ g_n(z)=e^{-z^2\|\eta\|^2}
+ \langle\operatorname{Exp}(\bar z\eta), A_n\operatorname{Exp}(z\eta)\rangle
+\]
+is entire. Cauchy--Schwarz for $A_n$, applied to the two normalized coherent vectors, and p.~12 give
+\[
+ |g_n(z)|\le e^{2(\operatorname{Im}z)^2\|\eta\|^2}
+      \log[(C_f|z|^2+\log10)/c].
+\]
+The bound is local-uniform in $z$ and independent of the channel and $n$. On the real axis $g_n$ tends to $\bar\beta_x(s)$. By the normal family theorem and uniqueness, this mean has an entire extension with the same bound. Equality of the difference on p.~13 with the target quadratic on any real interval would extend to the whole real axis, a contradiction.
+
+\boxx{\tagline{Uniform accuracy}For fixed $m$, a sequence with uniform error tending to zero on these mixtures would have a subsequence of entire first-order responses converging on compact sets. At each fixed amplitude first take the sequence limit at fixed $t$, then $t\downarrow0$, using the uniform remainder on p.~13. Its limiting response would again be the quadratic. This argument gives no numerical error floor on a short interval.}
+
+
+\pg{15}{One record for every cut in a bounded interval}{WHAT CHANGES IF THE REFERENCE CAN MOVE}
+For comparison, take a fixed range $[A,B]$ and the coherent pulses and signed shears of \bdy{p.~9}. Their right stress changes have a common compact support window strictly beyond $B$, and any left bump lies below $A$. Let $Q$ be the stress smeared with a smooth function supported beyond $B$ and equal to one throughout that window. Put $u_x=(x-A)/(B-A)$. For all these states and their finite mixtures,
+\[
+ L_{xy}=2\pi(y-x)\Delta\ip{Q}.
+\]
+Make one measurement with effects $(1-|2\pi(B-A)Q/\log 2-k|)_+$ indexed by integers $k$. They interpolate between adjacent integers, so $(\log 2)\mathbb E k=2\pi(B-A)\ip{Q}$. Finite first absolute moment implies finite Shannon entropy of $k$ by comparison with an exponential law.
+
+\subh{Keep a shared random threshold}
+Take one independent uniform $U$ on $[0,1]$ and an independent infinite stream of Haar bits. At cut $x$ retain $(k,J_x)$ with $J_x=\one_{\{U\le u_x\}}$. Reveal the first $|k|$ bits if $k>0,J_x=1$ or $k<0,J_x=0$. Otherwise reveal none. With $k_\pm=\max(\pm k,0)$ the resulting ordinary entropy is
+\[
+ S(B_x)=H(k)+H_2(u_x)+(\log 2)\mathbb E
+                 [u_x k_++(1-u_x)k_-].
+\]
+The binary threshold entropy cancels under vacuum subtraction. Thus $F_{xy}=L_{xy}$ for every pair, and all finite joint distributions are marginals of the same random record. The trace distance between readouts at two cuts for fixed input is $|u_x-u_y|$, by the shared threshold coupling and its binary marginal. The record can be resampled through $k$, preserving the encoded family on every path.
+
+\boxx[alert]{\warn{Why this evades the obstruction}The reference distribution changes with $x$. The apparatus uses the chosen window, conversion factor and unbounded lengths. It defines simultaneous readouts from a shared seed. It supplies no causal evolution of an autonomous boundary. Doubling all revealed lengths preserves consistency and doubles the compensation.}
+
+
+\pg{16}{What is intrinsic, and what would decide it?}{CONCLUSIONS AND NEXT TEST}
+\tagline{The question has three parts}A common state can be assigned independently of comparison partners. Clock compatibility can relate its different presentations. The value of its entropy response requires a further identification.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.44\linewidth}X@{}}
+\toprule
+Test & What follows\\\midrule
+All three overlapping clocks on the specified common transitions &
+A factorization of count ratios, leaving a free function per cut.\\\addlinespace[6pt]
+Sufficient transport of the encoded states and their relative cocycles &
+No selection of the counts. Direct and indirect paths can coincide for every input.\\\addlinespace[6pt]
+Full preservation of the same trace in both directions &
+The trace entropy stays fixed.\\\addlinespace[6pt]
+Exact compensation on every input with classical readouts of one copy &
+A shared measurement up to splitting of its outcomes. Its physical realization remains open.\\\addlinespace[6pt]
+Universal entropy inequality in the spectral model of p.~6 with connected overlaps &
+Reference-weighted ratios up to common and cut-dependent factors.\\\addlinespace[6pt]
+Fixed finite input copies and the original arithmetic output reference &
+No universal readout on the weak coherent mixtures of pp.~12--14.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subh{A concrete next question}
+Can a growing arithmetic preparation produce compatible encodings of one and the same boundary across refinements? Require a map back to the coarser record, agreement of the intermediate state along both paths, and an independently computed first variation in the signed states. Track the number of input copies, the boundary reference, and the height of the actual preparation separately. The bound on p.~13 tests any fixed-reference proposal. A proposal with a moving reference must account for its background entropy.
+
+The calculations here use ordinary von Neumann entropy, trace entropy of the arithmetic corner and controlled field entropy differences in separate settings. None identifies a physical area, its normalization, or an independent gravitational degree of freedom. The \code{checks.txt}{numerical log} and \code{ranks.csv}{exact ranks} accompany the proofs.
+
+\end{document}
