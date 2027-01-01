@@ -264,6 +264,63 @@ table([('d = m','Position share above','Direct arrow share at most')]+
 p('At 64 modes more than 98.8% of the position variance is on v. The v weight of any normalized off-diagonal transition is below 5.5 × 10<super>−20</super>. The estimate includes arbitrary linear combinations with zero diagonal, even when coefficients are rescaled.')
 note('Limit of the argument','This rules out a universal direct comparison on the initial state. The same small bound need not hold after the transition has acted. That distinction gives the positive result on the next page.',True)
 end([('Directional variance',response(6)),('Weak placements',write(12)),('Arithmetic factors',detect(20))])
+
+
+begin(9,'Positive result   /   A general inequality','Use the forward and the return together','There is a way to retain the signal with no commutativity assumption and no lower bound on the weight of the input. It compares two orders of the same transition.')
+p('Let W be a partial isometry, P = W*W, and use the translated W′ and P′ in the same representation. Test two squared norms on the reference vector.')
+equation(r'f=\Vert(W-W^\prime)\Omega\Vert^2,\qquad r=\Vert(W^*-W^{\prime *})W\Omega\Vert^2.',17)
+p('One compares the outgoing amplitudes directly. The other first applies W, then compares the two returns. No normalization of the post-transition state occurs. The exact factorization is')
+equation(r'P-P^\prime=(W^*-W^{\prime *})W+W^{\prime *}(W-W^\prime).',18)
+p('Since W′ is a contraction, the triangle inequality gives √D ≤ √r + √f with D = D<sub>j</sub>(P,a). Apply weighted Cauchy–Schwarz for any positive coefficients A and B.')
+equation(r'\frac{Af+Br}{8}\ \geq\ \frac{AB}{8(A+B)}D.',21)
+heading('A probability including the cost of the first transition')
+p('Choose one of the following success operators with equal probability. Each is a contraction, hence defines an effect by taking its adjoint times itself. Complete it to an instrument with the square root of the complementary effect.')
+equation(r'M_1=\frac{W-W^\prime}{2},\qquad M_2=\frac{(W^*-W^{\prime *})W}{2}.',18)
+p('The overall success probability is (f+r)/8 ≥ D/16. Its long-step Cesàro average is at least d<sub>j</sub>(P)/8 in the sense of a lower limit. A common scalar phase of W and its translate affects neither probability. The phases of the two arms of each comparison must be consistent.')
+note('What is proved','This is a bound for realizable effects in the algebra containing the indicated operators. A physical implementation must still be supplied. It need not follow from a device reporting only the two separate transition probabilities.')
+end([('Position mismatch',response(4)),('Ordered statistics',rec(3)),('Pulse returns',write(9))])
+
+
+begin(10,'Positive result   /   Why the order matters','The return alone can also fail','The example on page 8 defeats a forward-only bound. An elementary calculation explains why reversing the transition on both possible outputs is insufficient as a general repair.')
+p('Choose orthonormal e,g,z. Put h = ce + √(1−c²)g with 0 &lt; c &lt; 1. Use the two partial isometries and the following input.')
+equation(r'W=|z\rangle\langle e|,\qquad W^\prime=|z\rangle\langle h|,\qquad \xi=\frac{e-h}{\sqrt{2-2c}}.',18)
+p('The orthogonal map taking e to −h, h to −e and z to −z carries W to W′ and fixes ξ. The two source projections P,Q do not commute. Their squared difference acts by 1−c² on the plane of e and g.')
+equation(r'D=1-c^2,\qquad \frac{\sum_{X=W,W^\prime}\Vert(W^*-W^{\prime *})X\xi\Vert^2}{D}=\frac{2(1-c)}{1+c}.',17)
+p('Indeed each output has squared norm (1−c)/2, while the difference of the two return vectors from z has squared norm 2(1−c). The ratio tends to zero. The forward contribution is 2(1−c).')
+rows=data('return_only')
+table([('Overlap c','Source mismatch','Both returns / D','Combined success / D')]+
+      [(r['overlap'],r['source_mismatch'],f"{float(r['reverse_sum_ratio']):.6f}",f"{float(r['combined_ratio']):.6f}") for r in rows[1:5]],
+      [88,125,130,U-343],row=23)
+p('One must distinguish two experiments. A Lüders mismatch uses P(1−Q)P + (1−P)Q(1−P) = (P−Q)². Replacing the second term by Q(1−P)Q can lose the entire uniform bound.')
+note('Scope of the check','This three-dimensional example tests an operator argument. It does not purport to be a half-sided modular inclusion. The general inequality on page 9 applies also to the noncommuting cut translates of the current model.',True)
+end([('Lüders mismatch',response(4)),('Record algebra',rec(4)),('Cut data',cut(3))])
+
+
+begin(11,'Reconstruction   /   Separate one arm','Which replica operation would suffice?','The product state itself provides a match for every role. The operational question is whether one can address the matched factors before comparing the two cuts.')
+p('Use independent copies A and B of the three-arm system. On the target choose arm i in A. Exchange that entire factor with an ordinary arm k of B having the same state. Leave the other ordinary arm l and the square arm of B untouched.')
+table([('Target i','Its state','Exchange with k','Filter on l','Role change'),
+       ('1','ψ','1','2','No'),('2','τ','2','1','No'),('3','ψ','1','2','Yes')],[80,80,116,103,U-379],right=[],row=23)
+p('Write Σ for this involutive automorphism of the tensor product. It preserves the trace and the product arithmetic state and intertwines its modular group. Its fixed algebra has a unique state-preserving conditional expectation.')
+equation(r'\mathcal{E}(X)=\frac{X+\Sigma(X)}{2}.',19)
+p('Averaging gives a positive unital bimodule projection. For uniqueness, pair the difference between any two such outputs with its adjoint in the fixed algebra. Bimodularity and faithfulness give zero squared norm. This uniqueness concerns a specified inclusion.')
+heading('How to address the desired operator')
+equation(r'L_q=\Sigma(1\otimes J_q)=W_{i,q}^{A}\otimes V_q^B,\qquad V_q=w_q^{(l)}w_{1/q^2}^{(3)}.',16)
+p('Here W<sub>i,q</sub> is w<sub>q</sub> acting on the selected target arm and V<sub>q</sub> is the identity on k. Subtract the original exchange on B from twice its average to recover L<sub>q</sub> by linear observations. The last row of the table uses equality of the two ψ laws across different roles.')
+note('The exact premise','The earlier site inclusions admit this full-factor construction for specified matches. Their restriction to classical labels alone does not furnish the operation on coherences. A permutation of whole copies also fails to supply it. No claim of an inner swap in a finite factor is needed.',True)
+end([('Site inclusions',inc(12)),('Observation closure',repl(9)),('Conditional expectations',takesaki)])
+
+
+begin(12,'Reconstruction   /   Exact label access','Read a correlation across either cut','Translate the entire target copy A along a named cut. Leave the partner B fixed. The translation may mix all three arms of A. No separate motion of a single arm inside A is needed.')
+p('Take W = W<sub>i,q</sub>, L = L<sub>q</sub> and m<sub>+</sub> = ρ<sub>B</sub>(V<sub>q</sub>*V<sub>q</sub>). The latter is a known positive probability. For a rational q, small intervals inside individual real shells and sufficiently divisible finite coordinates give positive source measures. Product preparation gives the ordered complex correlation')
+equation(r'\omega(L^*L^\prime)=m_+\,\omega_A(W^*W^\prime),\qquad L^*L=P_{i,q}^A\otimes V_q^*V_q.',16.4)
+p('Thus a correlation of the joint operators reads out the single transition relative to its own translate. The common phase cancels. Applying page 9 to L gives a success probability at least m<sub>+</sub>D<sub>j</sub>(P<sub>i,q</sub>,a)/16, including the partner probability. For q = 2 the smallest m<sub>+</sub> exceeds 0.00108.')
+heading('Where the specified label comes from')
+p('With access to the marked diagonal flow on ordinary arm l, conjugation multiplies J<sub>r</sub> by exp(−it log r). Cesàro selection therefore yields')
+equation(r'\lim_{T\to\infty}\frac{1}{T}\int_0^T e^{it\log q}e^{itR_l}G e^{-itR_l}\,dt=\lambda_q J_q.',18)
+p('Absolute summability permits the norm limit, even though labels accumulate. This is a limiting observation with a known nonzero coefficient. The finite-resolution construction below avoids the need to resolve every nearby frequency.')
+note('Linear reconstruction and ordered data','For a word with n occurrences of L or its adjoint the substitution on page 11 has sum of absolute coefficients at most 3<super>n</super>. It recovers that word if the corresponding mixed orders are available. Measuring just the marginal output of an averaged channel does not in general supply those products.')
+p('The total rational degree is still conserved across copies. The construction reads a relative phase, leaving the absolute phase of an isolated charged arrow undetermined.')
+end([('Marking',mark(3)),('Replicated observations',repl(9)),('Two-copy statistics',prep(3)),('Pulse',response(9))])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
