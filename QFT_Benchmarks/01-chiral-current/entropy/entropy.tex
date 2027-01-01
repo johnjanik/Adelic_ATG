@@ -1,0 +1,336 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Entropy and the energy of a chiral current},
+pdfsubject={Trace entropy, finite-mode limits and the generalized second law},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.C}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Entropy and modular energy\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{0ff8bff}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/0ff8bff27aaed2330ca934a06e614f6a90a83e60/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/entropy/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\pg{01}{Entropy and the energy of a chiral current}{WHAT CHANGES WHEN THE STATE IS MIXED?}
+A receiver can see less of a signal even though the signal carries the same energy. In Adelic ATG the distinction becomes quantitative. We can measure it in the arithmetic corner, control its limit for selected current states and use it to test a proposed law for a horizon.
+
+\boxx{\tagline{Main result}At a fixed cut and with a fixed reference $\sigma$, retain three numbers in nats,
+\[
+  \boxed{\quad\K=\Delta\ip{K_\sigma}=D(\rho\Vert\sigma)+\Delta S.\quad}
+\]
+The first is the change in one-sided modular energy. The second measures distinguishability. The last is the change in the entropy of the restricted state. For the families below each term has a separate construction.}
+
+\subh{What can be calculated now}
+\tagline{Arithmetic geometry}The measured trace and the arithmetic state already determine a trace entropy and its first law. Their Hamiltonian is minus the logarithmic depth up to a constant. Preserving both reference laws under coarse graining can transfer relative entropy into entropy change while keeping the sum fixed. See pp.~2--3.
+
+\tagline{Chiral field}The earlier fair-sign experiment already identified a Holevo term. We show that it is the limit of ordinary von Neumann entropy differences for this family. A second test uses a centered Gaussian mixture on 64 probes. At variance $10^{-4}$ the relative entropy alone misses the energy profile by $90.75\%$. Adding a separately evaluated entropy change gives $0.383\%$ error. See pp.~4--6.
+
+\tagline{A signed test}In the selected current representation a unitary on two disjoint smears can generate an arbitrary smooth first-order stress profile on the future side of a cut. The earlier side compensates its integrated energy to first order. The state is globally pure. Its entropy change across the cut can have either sign. See pp.~7--8.
+
+\boxx[alert]{\warn{Conditional gravitational consequence}If a stationary horizon obeys the generalized second law for both signs of these perturbations, the geometric entropy response between two cuts must have the boost weight on p.~9. No area law enters that argument. Identifying this entropy with physical area and determining Newton's constant require independent geometric input.}
+
+{\small The calculations use natural logarithms and $\hbar=c=k_{\rm B}=1$. The first numerical experiment reuses the \prev{QFT_Benchmarks/01-chiral-current/README.md}{archived chiral pulse}. This study is a theoretical and numerical check, with no new blind data or physical detector run.}
+
+
+\pg{02}{An entropy intrinsic to the arithmetic corner}{THE FINITE FACTOR}
+Let $R$ be the finite corner of the Haar crossed product, $\tau(1)=1$ its trace and $\psi$ its arithmetic state. Write $s=-\log x_\infty$ in the window. With $V,Z$ as in \prev{atg/measured/atg-measured.pdf}{Foundations 20}, pp.~2--3, their densities obey
+\[
+ h=\frac{\dd\psi}{\dd\tau}=\frac VZ e^s,\qquad
+ K_\psi=-\log h=\log(Z/V)-s,\qquad
+ \sigma_t^\psi(A)=e^{-\ii tK_\psi} A e^{\ii tK_\psi}.
+\]
+Take a normal state with trace density $r\ge0$, $\tau(r)=1$. Require $\tau(r\log r)$ and $\tau(rs)$ finite, interpreting the latter as an expectation. Put $0\log0=0$. In a single fixed corner define
+\[
+ S_\tau(r)=-\tau(r\log r),\quad
+ D(r\Vert h)=\tau(r\log r)-\tau(r\log h),\quad
+ \K_\psi=\psi(s)-\rho(s).
+\]
+Subtract the reference terms to get $\K_\psi=D(r\Vert h)+S_\tau(r)-S_\tau(h)$. This holds also for noncommuting densities. No spacetime interpretation of $s$ is needed.
+
+\boxx{\tagline{Which entropy?}Here $S_\tau(r)=-D(\rho\Vert\tau)\le0$. On a $d$-dimensional matrix block with normalized trace it equals the usual von Neumann entropy minus $\log d$. Rescaling a trace by $c$ and the densities by $1/c$ shifts both entropies by $\log c$. The difference is invariant. Comparing different corners needs a common normalization.}
+
+\subh{A first law entirely within ATG}
+Let $P=\one_{\{s<\log2\}}$, $p=\psi(P)=\log2/Z$ and $r_t=h[1+t(P-p)]$ for $|t|<1$. This tilt changes the mass of the first shell. Its mean depth conditioned on $P$ is $(\log2)/2$. Direct integration gives
+\[
+ \K_\psi(t)=t p\left[\psi(s)-\tfrac12\log2\right],\qquad
+ D(r_t\Vert h)=\tfrac12 t^2 p(1-p)+O(t^3).
+\]
+Thus $\partial_t S_\tau(r_t)|_{t=0}=\K_\psi'(0)=0.1364679251$, while $D'(0)=0$. For $t=-0.1$ the modular change is negative and the relative entropy is positive. The sign convention matters even in this commuting example.
+
+{\small \code{arithmetic_check.py}{Shell computation} and \code{arithmetic.csv}{results}. The shell weights are $\log(1+1/n)/(Z\,{\rm lcm}(1,\ldots,n))$. We obtain $\psi(s)=0.5372680649$ and $S_\tau(h)=-0.0623792054$.}
+
+
+\pg{03}{What arithmetic conditioning preserves}{INFORMATION LOST AND ENERGY RETAINED}
+Let $E:R\to N$ be a normal trace-preserving conditional expectation that also preserves $\psi$. Then $E(h)=h$ in trace $L^1$, by testing against bounded observables. The spectral projections of $h$ belong to $N$. In particular $E$ preserves the expectation of $K_\psi$ whenever finite. Write $r_N=E(r)$.
+
+\boxx{\tagline{An exact compensation law}With the common trace and the finiteness conditions on p.~2,
+\[
+ \K_N=\K_R,\qquad
+ D_R-D_N=S_\tau(r_N)-S_\tau(r)=D(r\Vert r_N)\ge0 .
+\]
+Here $D_N$ compares the restricted states. Pair $\log h$ and $\log r_N$ with $r$ or $r_N$ to get the same result. This follows first for bounded truncations and then by integrability. Convexity ensures finite entropy of $r_N$.}
+
+The arithmetic diagonal expectation satisfies both conditions. It can erase phases. Even complete loss of phase leaves the arithmetic depth mean unchanged. This result does not identify that mean with a chiral boost. In particular it does not recover missing quadratures in the \prev{QFT_Benchmarks/01-chiral-current/budget/PHASE.md}{finite-count readout}. An expectation preserving only one of the two reference laws needs its own analysis.
+
+\subh{Can correlations alone give a nonzero source?}
+For a product reference the modular Hamiltonian is additive. At fixed local states, mutual information $I$ increases the joint relative entropy by $I$ above the sum of the marginal values and reduces the joint entropy by exactly $I$ below the sum. Consider two conditioned doubling blocks, each with probabilities $(2/3,1/3)$. Compare the product to the pure state $\sqrt{2/3}\,|00\rangle+\sqrt{1/3}\,|11\rangle$ and to its diagonal mixture.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+State & $D$ & $\Delta S$ & $\K$\\ \midrule
+Product reference & 0 & 0 & 0\\
+Diagonal mixture & 0.636514 & $-0.636514$ & 0\\
+Pure entangled pair & 1.273028 & $-1.273028$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Same marginals, different entanglement, identical modular energy. This is a state comparison, with no preparation protocol assumed. The same cancellation applies to independent transverse current channels with a product vacuum. A coupling term in the reference Hamiltonian could change the conclusion.
+
+
+\pg{04}{An entropy difference on a chiral half-line}{A CONTROLLED LIMIT}
+We now use the continuous fluctuation representation of \emerge. Its right algebra $M_a$ is a local field algebra. Absolute von Neumann entropy is unavailable in type III. The finite arithmetic trace does not pass automatically to this algebra. We use the vacuum $\omega$, the positive-phase Fourier convention and one normalized transverse channel.
+
+Take increasing finite nondegenerate symplectic spaces dense in the real space of $M_a$. Their Weyl algebras $N_n$ exhaust $M_a$ as in \resp, p.~5. The restricted vacuum is a faithful finite product of thermal oscillator states after a linear canonical change of variables. Each oscillator still has infinitely many levels. Write $S_n$ for ordinary von Neumann entropy, $K_n=-\log\omega_n$ in density notation, and $D_n=D(\rho_n\Vert\omega_n)$.
+\[
+ \Delta S_{a,n}=S_n(\rho_n)-S_n(\omega_n)
+               =\Tr[(\rho_n-\omega_n)K_n]-D_n .
+\]
+When the limits are finite and independent of these exhaustions, use $\Delta S_a=\lim_n\Delta S_{a,n}$ and $\K_a=\lim_n\Delta\ip{K_n}$. Relative entropy increases to the Araki value. The full generator $-\log\Delta_\omega$ acts on both sides of a cut and is a different object.
+
+\subh{A theorem for mixtures of coherent pulses}
+Let $\omega_i$ be displacements by real smooth compact profiles $f_i$, $\rho=\sum p_i\omega_i$ a finite mixture. The covariances are identical at every $n$. Each displaced branch is unitarily equivalent to $\omega_n$, so its entropy change vanishes. Expanding the mixture entropy gives
+\[
+ \Delta S_{a,n}=\sum_i p_i D(\omega_{i,n}\Vert\rho_n)
+ \ \uparrow\ \chi_a=\sum_i p_iD_{M_a}(\omega_i\Vert\rho).
+\]
+This uses continuity from below for each relative entropy and $\chi_a\le H(p)$. By the half-line coherent formula and the ensemble chain rule,
+\[
+ \boxed{\quad D_a+\Delta S_a=\sum_i p_i Q_a(f_i),\qquad
+ Q_a(f)=2\pi^2\int_{\R}(v-a)_+|f'(v)|^2\dd v.\quad}
+\]
+This proves independence within the stated class of mode exhaustions. The entropy gained by mixing includes classical uncertainty. Only for a pure global state with a specified split does reduced entropy directly measure bipartite entanglement. A general ensemble also contributes the average of the branch entropy changes.
+
+
+\pg{05}{Evaluating each entropy separately}{THE SIGN CONTROL AND A GAUSSIAN EXTENSION}
+In the original sign test at $a=1$, probes 0 and 1 form one oscillator. We diagonalized the two displaced thermal states and their equal mixture, using 40 and 72 levels. The reference populations give $\K$ directly. Eigenvalues give $S$, and the overlaps between the reference and state eigenvectors give $D$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+State & $\K$ & $D$ & $\Delta S$\\ \midrule
+Either sign, unit amplitude & 5.928375 & 5.928375 & 0\\
+Fair mixture, unit amplitude & 5.928375 & 5.236386 & 0.691990\\
+Fair mixture, amplitude $0.01$ & $5.9284\,10^{-4}$ & $3.7497\,10^{-7}$ & $5.9246\,10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \code{mode.csv}{48 finite checks} include thermal shifts with a nonzero first derivative. For the half-line, the weak fair-sign theorem of \resp\ gives $D_a=o(\lambda^2)$ and $\Delta S_a=\lambda^2 Q_a(f)+o(\lambda^2)$. The fourth-order oscillator fit need not hold uniformly in the field limit.
+
+\subh{An exact calculation for a different mixture}
+Let one real Gaussian amplitude of mean zero and variance $t$ multiply a pulse. In a finite probe system write $V+\ii\Omega$ for the ordered vacuum covariance and $m$ for the displacement at amplitude one. The centered mixture is Gaussian with real covariance $V+tmm^T$. Put $x(u)=t\,m^T(V+\ii u\Omega)^{-1}m$. Then
+{\small\[
+ \K=\tfrac12\int_0^1 x(u)\dd u,\qquad
+ \Delta S=\tfrac12\int_0^1\log(1+x(u))\dd u,\qquad
+ D=\tfrac12\int_0^1[x(u)-\log(1+x(u))]\dd u.
+\]}
+\tagline{Derivation}For fixed nondegenerate $\Omega$, the Gaussian entropy equals $\tfrac12\int_0^1\log\det(V+\ii u\Omega)\dd u$ plus a constant. Indeed in a canonical pair with variance $\nu>1$ and unit skew entry the derivative in $\nu$ is $\int_0^1\nu/(\nu^2-u^2)\dd u=\operatorname{atanh}(1/\nu)$, the thermal entropy derivative. Symplectic changes preserve volume. Use the rank-one determinant identity for $\Delta S$. The vacuum log density is quadratic, so $\K$ is linear in $t$ and equals the tangent of the entropy at zero. Subtract to obtain $D$.
+
+{\small \tagline{Beyond Gaussian states}If $\rho$ has the same first two moments as a faithful Gaussian $G$, both $\log G$ and $\log\omega$ have matching expectations in $\rho$ and $G$. Thus $D(\rho\Vert\omega)=D(G\Vert\omega)+D(\rho\Vert G)$ and $S(\rho)=S(G)-D(\rho\Vert G)$ for finite costs. The two corrections cancel in $\K$. This applies to a fair sign and a Gaussian amplitude with the same variance.}
+
+
+\pg{06}{Reconstructing a signal with zero mean}{ALL 401 CUTS}
+Use the \prev{QFT_Benchmarks/01-chiral-current/records.npz}{archived moments} for a single log-coordinate pulse. At each cut give the calculation only the vacuum, the prescribed $10^{-9}$ relative covariance noise and the rank-one increment at unit variance. The linear displacement averages to zero. A single random amplitude applies to the whole pulse.
+
+Compute $D$ by the last integral on p.~5. Independently diagonalize $\ii V^{-1/2}\Omega V^{-1/2}$ for each of the two covariances. For each positive eigenvalue $s$ sum the oscillator entropy with occupation $(1/s-1)/2$. Subtract the reference value to obtain $\Delta S$. Agreement with the logarithmic integral is within $1.2\times10^{-13}$ nats in this run.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+ & \multicolumn{1}{c}{$\Delta S/\K$} & \multicolumn{3}{c}{Weighted profile error}\\
+\cmidrule(lr){3-5}
+Variance & at $a=1$ & $D$ only & $\Delta S$ only & $D+\Delta S$\\
+\midrule
+$1$ & $12.87\%$ & $3.01\%$ & $99.35\%$ & $0.383\%$\\
+$10^{-1}$ & $44.97\%$ & $19.04\%$ & $94.79\%$ & $0.383\%$\\
+$10^{-2}$ & $80.03\%$ & $52.10\%$ & $78.16\%$ & $0.383\%$\\
+$10^{-3}$ & $95.51\%$ & $76.35\%$ & $49.30\%$ & $0.383\%$\\
+$10^{-4}$ & $99.35\%$ & $90.75\%$ & $19.21\%$ & $0.383\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first percentage concerns one cut. The others compare the second divided difference in physical cut position, divided by $2\pi$, to $t\pi|f'|^2$. They use the original 399 interior nodes, half-neighbor spacings and weighted absolute error. The spatial density enters only for grading.
+
+\boxx{\tagline{Why the combined answer stays fixed}The modular expectation at every cut is exactly $t$ times the original coherent answer before numerical errors. The shape is therefore predicted to agree. This is a check of separate entropy computations and the curvature estimator. It is not an independent discovery of the normalization.}
+
+\tagline{Experimental limitation}These input covariances are synthetic. The \prev{QFT_Benchmarks/01-chiral-current/budget/README.md}{earlier finite budget} priced a mean measurement with supplied vacuum calibration. It has not been shown to retain second moments or to measure a general non-Gaussian entropy. See the \code{profiles.csv}{scores}, \code{cuts.csv}{cut data} and \code{current_check.py}{calculation}.
+
+
+\pg{07}{A pure state with a signed entropy change}{TWO SEPARATED CURRENT OBSERVABLES}
+Let $W(\xi_f)=e^{\ii\Phi(f)}$ and $\xi_f(p)=\ii p\widehat f(p)$ with $\widehat f(p)=\int e^{\ii pv}f(v)\dd v$, $p>0$, measure $\dd p/p$. Set $N_f=\|\xi_f\|^2$. Use real smooth compact smears $g,h$ with a gap, $g$ strictly left of $a$ and $h$ right of $g$. Their fields commute strongly by the Weyl relations, so joint functional calculus defines
+\[
+ U_\eps=\exp(\ii\eps\Phi(g)\Phi(h)),\qquad \Psi_\eps=U_\eps\Omega_0 .
+\]
+Here $\Omega_0$ is the field vacuum. This joint operation belongs to any earlier half-line algebra containing both supports. Its implementation by the original finite arithmetic interaction is open.
+
+\subh{How the covariance changes}
+For a test vector $\eta$, put $m_f(\eta)=2\,{\rm Im}\langle \xi_f,\eta\rangle$. This is the coherent mean of $G=\Phi(\eta)$. With $Hf(v)=\pi^{-1}{\rm pv}\int f(w)/(v-w)\dd w$, we have $\xi_{Hf}=\ii\xi_f$ and $m_{Hf}=-2\,{\rm Re}\langle\xi_f,\eta\rangle$. The nested commutators vanish after one step. Equivalently, translate the two joint spectral variables by a Weyl operator and differentiate. This gives
+\[
+ U_\eps^*G U_\eps=G+\eps[m_g(\eta)\Phi(h)+m_h(\eta)\Phi(g)].
+\]
+For tests to the right of $x\ge a$, $m_g=0$. The change of the second moment is $-\eps\,m_h m_{Hg}+\eps^2 N_g m_h^2$. The reference log density on each finite-mode algebra is quadratic. Its change of expectation for a displacement with mean $m_f$ is the corresponding coherent relative entropy $Q_{x,n}(f)$. Polarize this quadratic form, $B_x(f,k)=[Q_x(f+k)-Q_x(f-k)]/4$. Passing to the limit gives
+\[
+ \boxed{\K_x=-\eps B_x(h,Hg)+\eps^2 N_g Q_x(h).} \tag{1}
+\]
+{\small\tagline{Tail check}The coherent half-line formula extends to $Hg$. Its tail and derivative are $O(|v|^{-1})$ and $O(|v|^{-2})$. Smooth truncations converge in $H^1$, hence in one-particle norm, and in the weighted derivative seminorm of $Q_x$. Each finite-mode mean is continuous in one-particle norm. For truncations $u_R$, $\sup_n Q_{x,n}(Hg-u_R)\le\liminf_{L\to\infty}Q_x(u_L-u_R)\to0$. Apply the triangle inequality for the square roots. This also proves convergence of the polarized terms.}
+
+
+\pg{08}{Shaping the stress on one side of a cut}{A TWO-SIDED FIRST LAW}
+Choose $c<a$ strictly left of both supports. At $c$ choose a mode exhaustion containing both smears from its first step. The unitary acts inside each algebra, so the entropy change is zero there. In the full covariance expansion on p.~7 the linear contribution is
+\[
+ -\eps[B_c(g,Hh)+B_c(h,Hg)]=0.
+\]
+Indeed $B_c(f,Hf)=0$ for $f$ supported above $c$. Antisymmetrizing the kernel in $\int (v-c)f'Hf'$ gives $(\int f')^2/(2\pi)=0$. Polarize. The quadratic cross term contains $B_c(g,h)=0$ by disjointness. Consequently
+\[
+ 0\le D_x\le D_c=\eps^2\big[N_h Q_c(g)+N_g Q_c(h)\big]\qquad(x\ge a).
+\]
+Monotonicity and (1) therefore prove that the ordinary entropy differences on p.~4 have an exhaustion-independent limit for these pure states, with
+\[
+ \Delta S_x=\K_x-D_x=-\eps B_x(h,Hg)+O(\eps^2).
+\]
+\subh{Constructing a prescribed first variation}
+In the current normalization $\En_f=\pi(f')^2$, the first variation of the vacuum-subtracted quadratic stress is
+\[
+ T^{(1)}(v)=-\pi[g'(v)Hh'(v)+h'(v)Hg'(v)].
+\]
+Indeed the change of the symmetric two-point function is a sum of smooth polarized coherent products. Taking its diagonal in the current square gives this expression. Its integral is zero by skew symmetry of $H$. Equation (1) gives the same right-hand profile by two cut derivatives.
+
+\boxx{\tagline{Construction}Fix $g\ge0$, nonzero, strictly left of $a$. To its right,
+\[
+ L(v)=-\pi Hg'(v)=\int \frac{g(w)}{(v-w)^2}\dd w>0 .
+\]
+Given a restriction $\varphi$ of any smooth compact test to $[a,\infty)$, set $h'=\varphi/L$ there. Extend using the original test and a smooth cutoff that vanishes near and left of the support of $g$. Add a bump in the gap before $a$ to make $\int h'=0$. Then $h$ is smooth and compact, the smears stay disjoint and $T^{(1)}=\varphi$ on $[a,\infty)$.}
+
+{\small This uses a joint interaction across locations. Its earlier compensation and possible large preparation cost are essential. It gives no operation confined to the past that signals into the future algebra.}
+
+
+\pg{09}{What a generalized second law would force}{A CONDITIONAL RESPONSE THEOREM}
+Fix $a<b$. Denote the change from vacuum in the geometric entropy at cut $x$ by $F_x(\eps)$. No functional form for $F$ or physical area is prescribed. Suppose a physical interpretation provides these three conditions.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item The background saturates the generalized second law between the cuts.
+\item Both signs of the perturbations on p.~7 are admissible. The difference $F_b-F_a$ is differentiable at zero.
+\item The entropy of the exterior matter changes by the quantity on p.~8, with the same cuts and subtraction, and $F_b-F_a+\Delta S_b-\Delta S_a\ge0$.
+\end{enumerate}
+At the minimum the first derivative vanishes. Use $D_a,D_b=O(\eps^2)$ and (1). For every future profile constructed on p.~8 this yields
+\[
+ \boxed{\left.\partial_\eps(F_b-F_a)\right|_0
+  =2\pi\int_a^\infty\big[(v-a)_+-(v-b)_+\big]\,\varphi(v)\dd v.} \tag{2}
+\]
+The weight grows linearly between cuts and is constant beyond $b$. No linear response kernel was assumed. To transfer (2) to other preparations one needs the response to be the same when their first-order future stress agrees, or a separate first-law proof. Testing a single residue channel at a time requires a normalized mode in each cell and the corresponding cut algebras.
+
+\subh{What would fix one quarter?}
+If the independent geometric calculation gives $A'_b-A'_a=\eta\int[(v-a)_+-(v-b)_+]\varphi(v)\dd v$ and $F'_x=s_A A'_x$ at the background, (2) forces $s_A\eta=2\pi$. Thus an independently derived $\eta=8\pi G_{\rm far}$ would imply $s_A=1/(4G_{\rm far})$. These are derivatives at one background. Integration across backgrounds and the additive constant require further input.
+
+\boxx[alert]{\warn{Why the arithmetic data alone cannot separate them}The replacements $\eta\mapsto c\eta$, $s_A\mapsto s_A/c$ for $c>0$ preserve (2) and all matter measurements. Even imposing monotonicity gives only the geometric entropy difference. Physical horizons, area response and the far-field normalization remain open.}
+
+
+\pg{10}{Testing the two signs}{A REPRODUCIBLE EXAMPLE}
+Place the cuts at 0 and 1. Take positive bumps $g$ and $h$ on $(-2,-1)$ and $(2,3)$ respectively. Both use $\exp[1-1/(1-u^2)]$ in the affine coordinate $-1<u<1$, extended by zero. Each integrated first variation has magnitude $0.01172816264$. Their signs are opposite.
+\begin{center}
+\includegraphics[width=.99\linewidth]{stress.pdf}
+\end{center}
+Since the weight is constant across the later bump, integration by parts on the two disjoint intervals gives
+\[
+ \left.\partial_\eps(\K_0-\K_1)\right|_0
+ =4\pi\iint\frac{g(x)h(y)}{(y-x)^3}\dd x\dd y
+ =0.07369021919\ldots
+\]
+A direct Hilbert transform calculation agrees at both quadrature resolutions. Reversing the sign of $h$ reverses this slope. There is no stress between the cuts in the example. A measurement limited to that interval would miss the response.
+
+\subh{A profile crossing the second cut}
+For a second run prescribe $\varphi(v)=e^{1-1/(1-u^2)}[1-5(v-1)]$ on $(1/2,3/2)$ with $u=2v-2$. Use the same $g$. Construct $h'$ from $L$ on p.~8 and a compensating bump on $(-3/4,-1/4)$. Evaluate $Hg'$ separately using the derivative of $g$. The largest discrepancy at the sampled points was below $6\times10^{-15}$. The weighted slope was $3.09987242536$.
+
+{\small \code{shear_check.py}{Two quadrature checks} and \code{checks.txt}{log}. These are numerical checks of the stress integral. The entropy estimate follows analytically from the inclusion bound. Neither number measures an area.}
+
+
+\pg{11}{What finite arithmetic measurements can learn}{A READOUT AND A LIMIT}
+For a chosen matrix block of dimension $d$, ordinary density matrix $p$ and normalized trace density $r=dp$, a cyclic permutation of $k$ independent copies has expectation $\Tr p^k$. The Hermitian part has the same real expectation. Thus $\tau(r^k)=d^{k-1}\Tr p^k$. This uses a specified full quantum permutation on the block. A diagonal coincidence test reads different moments in general.
+
+\subh{A convergent entropy estimate}
+Suppose $\tau(1)=1$ and $0\le r\le L\one$, with $\tau(r)=1$. A matrix block always admits $L=d$. For $m\ge1$ set
+\[
+ S^{(m)}=-\log L+\sum_{j=1}^m\frac{\tau[r(1-r/L)^j]}{j}.
+\]
+For $0<x\le L$, the omitted series is bounded by
+\[
+ x\sum_{j>m}\frac{(1-x/L)^j}{j}
+ \le\frac{L}{m+1}(1-x/L)^{m+1}.
+\]
+At zero use continuity of $x\log x$. Integration gives $0\le S_\tau(r)-S^{(m)}\le L/(m+1)$. This handles spectral zeros. The polynomial uses moments through order $m+1$. The bound is on truncation. A type II factor need not supply a full internal swap.
+
+{\small\tagline{Doubling block}With $L=d=2$ and $m=12$, add $\log 2$ to recover ordinary entropy. The \code{replica.csv}{cycle check} gives $0.636164$ for a rotated block (exact $0.636514$), and $0.693130$ after pinching (exact $\log2$). The worst amplification of bounded errors in the nontrivial moments is $\sum_{j=1}^{12}(2^j-1)/j=761.72$. No shot bound follows.}
+
+\subh{Why a fixed number of copies cannot suffice in general}
+In the first arithmetic shell choose a diagonal projection $P$ of $\psi$-mass $p=e^{-1/t}$ for small positive $t$. The shell is diffuse. Form $\rho_t=(1-t)\psi+t\psi(\,\cdot\,|P)$ by conditioning with $P$. Its depth mean changes by $O(t)$, since the conditional depth is bounded there. Its relative entropy is exactly the binary divergence
+\[
+ D(\rho_t\Vert\psi)=q\log(q/p)+(1-q)\log[(1-q)/(1-p)]\to1,
+ \qquad q=p+t(1-p).
+\]
+Consequently $\Delta S_\tau\to-1$ nat while $\K_\psi\to0$. Any joint measurement of $M$ copies has output total variation distance at most $Mt$ from the reference experiment, by the product expansion. At fixed $M$ no uniform recovery of both entropy terms is possible over this class. The preparation complexity of the shrinking projection is unrestricted.
+
+
+\pg{12}{Which physical conclusions follow?}{SOURCES AND LIMITS}
+\tagline{The boost weight}Bisognano--Wichmann fixes the modular boosts for suitable wedge vacua. A one-sided boost expectation is a weighted stress integral. Einstein's local source is the renormalized stress tensor, whereas an integrated boost is a particular moment of it. In the selected current the half-line formula uses \source{2107.00039}{Morinelli, Tanimoto and Wegener}, \S2.4 and Prop.~5.3, with normalization in \resp, pp.~3 and 13. The second derivative in (1) recovers a null component. No four-dimensional stress tensor is constructed.
+
+\tagline{Gravity and normalization}\source{2510.24491v3}{Dorau and Much}, Eqs.~(19)--(28), introduce a metric response and use the area formula to fix its normalization. \source{2606.10924v2}{Mohan and Thorlacius}, Eqs.~(2.27)--(2.34), work in a perturbative gravitational crossed product with a clock and coherent excitations. Their Eq.~(2.28) prints $4G_N$ in the area denominator while (2.32) prints $4\pi G_N$. We use neither to calibrate ATG. We fix the order $D(\rho\Vert\sigma)$, subtract the reference and orient the cuts toward the future. See also \source{2306.01837v3}{Jensen, Sorce and Speranza}, Eqs.~(5.31)--(5.36), for the role of the gravitational constraint.
+
+\tagline{Direction of inference}\source{1105.3445}{Wall} uses relative entropy monotonicity with gravitational and horizon input to establish a generalized second law. Our reverse test on p.~9 takes that law as a physical premise. If one simply assigns $F_b-F_a=\K_a-\K_b$, the generalized entropy increase equals $D_a-D_b\ge0$. This identity is useful but supplies no independent geometry.
+
+\tagline{Squeezes and domains}The corrected \source{2511.11203v3}{Cadamuro, Fr\"ob, Katsinis and Mandrysch}, \S\S3--4 and Theorem~3, distinguish instantaneous space-local squeezing with divergent energy from smooth spacetime smearing with finite wedge cost under their hypotheses. Their massive scalar construction differs from the finite-rank current operation on p.~7. We use no subtraction of infinite costs.
+
+\tagline{Limits of extrapolation}\source{1508.00897}{Lashkari and Van Raamsdonk} identify a relative entropy Hessian with canonical energy in a holographic setting. \source{1505.04753}{Jacobson} and \source{1601.00528}{Casini, Galante and Myers} discuss extra scalar contributions and low-dimension deformations in small balls. No corresponding universality across matter theories is assumed here.
+
+\boxx{\tagline{Next physical measurement}Use the same arithmetic interaction to generate a signed perturbation and an independently measured transverse response. Compare the responses for both signs before fitting any coefficient. The entropies provide the prediction to test.}
+
+\end{document}
