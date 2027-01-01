@@ -1,0 +1,546 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can the arithmetic pulse replenish its reservoir?},
+pdfsubject={Shared arithmetic pulses, neutral exchange and the entropy budget},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.J}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can the arithmetic pulse replenish its reservoir?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{d3bbb60}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/d3bbb6056624319dee75ae5bdb3b18ac56848e6e/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\newcommand{\bdy}[1]{\prev{QFT_Benchmarks/01-chiral-current/boundary/boundary.pdf}{Boundary study, #1}}
+\newcommand{\prevflow}{\prev{Black_Hole_Information/overlap/overlap.pdf}{Overlapping modular clocks}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\I}{\mathrm I}
+\newcommand{\dif}{\Delta}
+\newcommand{\hx}{\mathbb H}
+\newcommand{\dlog}{\mathcal D}
+
+\newcommand{\old}[1]{\prev{QFT_Benchmarks/01-chiral-current/overlaps/overlaps.pdf}{Overlapping cuts, #1}}
+\newcommand{\M}{\preceq_{\rm M}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\refine}[1]{\prev{QFT_Benchmarks/01-chiral-current/refinement/refinement.pdf}{Refinement, #1}}
+\newcommand{\silent}[1]{\prev{Black_Hole_Information/silence/silence.pdf}{Equality detector, #1}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\e}{\mathrm{e}}
+
+\newcommand{\match}[1]{\prev{QFT_Benchmarks/01-chiral-current/matched-pairs/matched-pairs.pdf}{Matched pairs, #1}}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\kl}{D_{\rm bit}}
+\newcommand{\diss}{\mathcal L}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\qref}{\sigma}
+
+\newcommand{\alignstudy}[1]{\prev{QFT_Benchmarks/01-chiral-current/autonomous-alignment/autonomous-alignment.pdf}{Autonomous alignment, #1}}
+\newcommand{\phase}[1]{\prev{Black_Hole_Information/phase-memory/phase-memory.pdf}{Phase memory, #1}}
+\newcommand{\curr}[1]{\prev{Black_Hole_Information/modular-current/modular-current.pdf}{Arithmetic current, #1}}
+\newcommand{\coh}[1]{\prev{Black_Hole_Information/coherent-loading/coherent-loading.pdf}{Coherent loading, #1}}
+\newcommand{\orb}[1]{\prev{Black_Hole_Information/orbit-sum/orbit-sum.pdf}{Orbit sum, #1}}
+\newcommand{\mi}{\mathcal I}
+\newcommand{\ch}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sT}{\mathsf T}
+\pg{01}{Can the arithmetic pulse replenish its reservoir?}{QUESTION AND RESULTS}
+\boxx{\tagline{It can create a neutral signal.}When two copies of the original interaction share one trace arm, the outgoing records develop coherence at zero total modular frequency. The trace arm pays for this signal. With fresh equilibrium partners, repeated use drives that arm to equilibrium.}
+
+The question comes from the entropy test in \alignstudy{pp.~3--5}. At reference, two independent binary banks have upper probability $q=2/3$. Retain bank $X$ and rearrange $Y$ into $Z$ at fixed occupation. Tilt just the first bit of $X$ to probability $p$. With signal and blank laws $P_Z,Q_Z$, the measured entropy response and target in nats are
+\[
+ F=H(p)-H(q)+D(P_Z\Vert Q_Z),\qquad L=(q-p)\log 2 .
+\]
+Here $H$ is binary entropy. For permutation-equivariant comparison, $F\to L$ even at one fixed $p\ne q$ requires the blank fraction of mismatches to vanish. At $p=1/2$ the target is $1/6$ bit.
+
+\subh{Three different senses of direction}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A \slink{04}{fixed sum of two pulses} favors the symmetric combination of the two opposite orders. Both position orders remain equally likely.
+\item \slink{05}{Using the arm in succession} also favors one temporal order. Interchanging which record comes first interchanges the favored labels.
+\item A preference for correcting a disagreement with $X$ requires a coupling to that record. \slink{12}{Two real Hamiltonians} give opposite responses to the same signed phase with identical position transition probabilities.
+\end{itemize}
+
+\subh{What the whole cycle costs}
+One middle arm initially in the trace supplies at most $0.081243$ bit against the common arithmetic reference. Under \slink{07}{literal reuse}, its remaining resource tends to zero for every fixed nonzero strength. There is no uniform spectral gap. A \slink{10}{closed cycle} returning all resources cannot export a positive amount of alignment.
+
+A separate \slink{13}{collective calculation} determines the ideal information rate for independently pulsed triples with fixed orbit addresses. At weak strength the leading preparation cost is usable. None of these rates prices a local arithmetic circuit or derives a horizon area.
+\pg{02}{Which energy is conserved?}{THE ORIGINAL THREE ARMS}
+On one arm use the measured window of \prev{atg/measured/atg-measured.pdf}{Measured geometry, pp.~2--4}. With $v=1/x$ and $k=\log v$, write
+\[
+ v\ge1,\quad y\in L_{\lfloor v\rfloor}\widehat{\mathbb Z},\qquad
+ L_j=\operatorname{lcm}(1,\ldots,j),\qquad
+ \dd\tau=\frac{\dd v\,\dd y}{Vv^2},\quad
+ \dd\psi=\frac{\dd v\,\dd y}{Zv}.
+\]
+Here $\dd y$ is Haar probability, $V=0.6024088881\ldots$ and $Z=0.9685743910\ldots$. The same letter $Z$ denotes a bank only in the comparison test. The marked density is $\e^{k-c}$ with $c=\log(Z/V)$. We use $K=-\log(\text{density})$ and the normalized product trace for all densities. Energies are dimensionless.
+
+\subh{The interaction}
+Let $w_r$ compress multiplication of $(x,y)$ by $r>0$ rational to this window, $b_r=\tau(w_r^*w_r)$ and $\ell=\log(x_1/x_2)$. Use exactly the signs of \curr{p.~3},
+\[
+\begin{aligned}
+ J_r&=w_r\otimes w_r\otimes w_{1/r^2},&
+ V_r&=\e^{\ii\eps\ell\log r}J_r,\qquad\eps=\pm1,\\
+ G&=\sum_{r>1}\lambda_r(V_r+V_r^*),&
+ \lambda_r&=b_r^2 b_{r^2},\qquad U_s=\e^{\ii sG}.
+\end{aligned}
+\]
+The sum converges in norm. For $r=a/b>1$ reduced, $b_r\le1/(aV)$ by divisibility and real length. Thus $\lambda_r\le a^{-4}V^{-3}$.
+
+\boxx{\tagline{Two references}
+Put $\rho=\psi\otimes\tau\otimes\psi$, $\sigma=\psi^{\otimes3}$. The depth increment on an arrow is $(-1,-1,2)\log r$. Hence $[G,K_\sigma]=0$, whereas $\rho V_r=rV_r\rho$ in density notation. The input density relative to $\sigma$ is $\exp(c-k_2)$.}
+
+Neither the modular automorphisms of $\rho$ nor those of $U_s\rho U_s^*$ can change their own reference state. The pulse parameter $s$ is a separate choice.
+\subh{Why the reference matters to a neutral contact}
+In the original occupation basis two exchanged words can have the same product weight. A pulse can split the eigenvalues of their conditional state. Taking that new state for the reference would turn a swap of its unequal weights into an energy-changing operation. Throughout we state the reference before the gate and include preparation of the input in the accounts.
+\pg{03}{One pulse, two exact accounts}{ENERGY AND VON NEUMANN ENTROPY}
+Set $\rho_s=U_s\rho U_s^*$, $\rho_{s,i}$ its marginals and $D_i=D(\rho_{s,i}\Vert\rho_i)$. Entropy is $S=-\tau(h\log h)$ for density $h$, so changes are independent of additive trace conventions. All logarithms are natural unless bits are indicated. The window tail $L_j\ge2^{j-1}$ gives finite depth moments.
+\[
+\begin{aligned}
+ D(\rho_s\Vert\sigma)&=D(\tau\Vert\psi)=c-\E_\tau k=:F_0,\\
+ W(s)=D(\rho_s\Vert\rho)&=\Delta\ip{K_\rho}=\Delta\ip{k_2},\\
+ (\Delta\ip{k_i})_{i=1}^3&=(W,W,-2W).
+\end{aligned}
+\]
+Entropy is constant under conjugation. Both $k_1-k_2$ and $2k_2+k_3$ are conserved. These facts prove the identities, including the signs.
+
+\subh{Where the information goes}
+Every nonidentity net arrow moves all three arms. Tracing out even one removes every off-diagonal term. Let $\chi=S(\diag\rho_s)-S(\rho_s)$ in the position basis, and $I_{\rm pos}$ be the classical total correlation of the three positions. Relative entropy against a product splits exactly,
+\[
+ W=D_1+D_2+D_3+I_{\rm pos}+\chi,\qquad
+ (\Delta S_i)=(-W-D_1,-D_2,2W-D_3).
+\]
+In particular the third arm gains at least $W$ in entropy. For the middle arm,
+\[
+ D(\rho_{s,2}\Vert\psi)=F_0-W+D_2 .
+\]
+The actual decrease against $\psi$ pays for the two outer divergences and all correlations, including the coherence. Spending $W$ and also counting $F_0$ as an independent supply would double count.
+
+\boxx{\tagline{Numerical budget}
+$F_0=0.0563133113895$ nats, or $0.08124293508$ bit per trace arm. The \code{pulse.py}{shell integrals} use directed bounds. Page~\pageref{sec09} follows the same arm through an unlimited stream.}
+\subh{What is being generated}
+Two independent pulses on disjoint triples preserve independence between them. Throwing away the middle of each leaves only diagonal outer states. A shared arm changes that conclusion, even under a time-independent sum of the original interaction terms. The next two experiments keep the sharing explicit.
+\pg{04}{One shared arm creates a neutral signal}{A TIME-INDEPENDENT SUM OF ORIGINAL INTERACTIONS}
+Give two independent outer pairs in $\psi\otimes\psi$ the same middle arm in $\tau$. Apply $\exp[\ii s(G_1+G_2)]$. Choosing this overlap specifies a geometry of connections. Once chosen, the calculation uses no timed gate, extra phase source or new coupling constant.
+
+\subh{An exact two-level part of the full pulse}
+Take $r=6/5$. On each outer pair let the lower address satisfy
+\[
+ r<v_1<2,\quad 1<v_3<4/3,\qquad
+ \gcd(y_1,60)=5,\quad y_3=36k',\quad k'\text{ squarefree}.
+\]
+Squarefree means no prime square divides $k'$. A possible reduced ratio $d/e$ has $d\mid6$, $e\mid y_1$, $d/e>\sqrt{3}/2$ and $d/e<2$. Hence $e\le6$, $e\mid5$, and only $1,r$ survive. The $r$ target satisfies both window tests. Composition of rational moves excludes any further exits from that target. The lower mass and upper mass are
+\[
+ a=\frac{\log(5/3)\log(4/3)}{15\cdot36\,\zeta(2) Z^2},\qquad ra.
+\]
+Factor $V_r$ on this part as $A\otimes B$ in outer, middle order. $A$ raises the outer pair and includes $x_1^{\ii\eps\log r}$, $B=x_2^{-\ii\eps\log r}w_r$. Put $P=B^*B,\ Q=BB^*,\ b=\tau(P),\ j=\tau(PQ)$ and $t=s\lambda_r$.
+
+\subh{Symmetric and antisymmetric outcomes}
+The antisymmetric state of $01,10$ decouples. The symmetric state connects to $11,00$ through $\sqrt2 B,\sqrt2 B^*$ in coupling units. Its squared generator on the middle is $2(P+Q)$. Thus the symmetric probability exceeds the unchanged antisymmetric probability $ra^2$ by
+\[
+ \boxed{E=a^2(r-1)^2\big[(b-j)\sin^2(\sqrt2 t)+\tfrac j2\sin^2(2t)\big].}
+\]
+On $P-QP$ and $Q-PQ$ the incoming weights are $r^2a^2$ and $a^2$. On $PQ$ use their average. Subtract $ra^2$ in each case. These are unconditioned masses.
+\boxx{\tagline{Why this is neutral}
+The two words have the same product of level ratios $r$. Their off-diagonal entry is $E/2$ and is invariant under a common modular delay. The position probabilities are equal by exchange symmetry. The conditions on the outer addresses select a reducing sector for calculation. They require no intervention during the evolution.}
+\pg{05}{A temporal order appears on reuse}{TWO SUCCESSIVE PULSES ON THE SAME MIDDLE ARM}
+Take the same input and use $U_2U_1$ instead. The order is now specified. We compute the reduced two-record state before any comparison to $X$. In the same phase convention let $L$ be its $01,10$ entry, $D=p_{01}-p_{10}$ and $M=p_{01}+p_{10}$. Write $u=\sin^2 t,\ h=\cos t$. Then
+\[
+\begin{aligned}
+ L&=a^2(r-1)^2u h [b-(1-h)j],\\
+ D&=a^2(r^2-1)u^2(b-j),\\
+ M&=a^2[2r+(r-1)^2(2ub-u^2(b+j))].
+\end{aligned}
+\]
+Here $01$ means lower in the first output and upper in the second. The two words have equal marked modular energy. The opposite moves also cancel on the middle arm. One outer record by itself has no such coherence.
+
+\subh{Derivation including overlap}
+In the dressed basis the single gate is
+\[
+ \begin{pmatrix}F&\ii\sin t\,B^*\\ \ii\sin t\, B&H\end{pmatrix},
+ \qquad F=1-(1-h)P,\qquad H=1-(1-h)Q .
+\]
+After reading the first output, the unnormalized middle densities for $0,1$ in units of $a$ are $1+(r-1)uP$ and $r-(r-1)uQ$. The second readout effects in those units are $1+u(rQ-P)$ and $r+u(P-rQ)$. Trace the products to get $D,M$.
+
+The first $10$ matrix element on the middle is $\ii a(1-r)h\sin t\, B$. The second $01$ readout on a middle input $T$ is
+$\ii a\sin t\,\tau(r B^*T H-F T B^*)$. Substitution gives $L$, real in this basis. The $j$ terms retain the intersections of successive moves.
+
+\boxx{\tagline{Order is a resource for interpretation.}
+Swapping the route changes $D$ to $-D$ and leaves $L$ fixed. Reversing the sign of both pulses changes neither. The simultaneous experiment has $D=0$ by swap symmetry.}
+This is a preparation of correlations between two fresh records. No initially readable bank has yet been protected. In particular a choice of which output is first does not encode any information about an independent retained target.
+\pg{06}{How large is the emitted preference?}{A RESOLVED PART OF THE ORIGINAL ARITHMETIC WINDOW}
+For $r=6/5$, $a=0.0001763507\ldots$, $b=0.1454044\ldots$, $j=0.01996655\ldots$ and $\lambda_r=0.00042214139674\ldots$. Both $L$ and $D$ are strictly positive for $6\le |s|\le3290$ since $0<|t|<1.5$. The simultaneous excess $E$ is strictly positive for every $s\ne0$ since the two sine arguments have irrational ratio and both coefficients are positive.
+\begin{center}
+\includegraphics[width=.97\linewidth]{experiments.pdf}
+\end{center}
+At $s=1000$, the sequential difference $D=4.83685\,10^{-11}$ favors $01$ and $2L=5.47287\,10^{-11}$ favors the symmetric state. The simultaneous excess is $5.62527\,10^{-11}$. These values refer to the displayed positions before normalizing by the success probability. They are not estimates for the sum over other positions.
+
+\subh{Information in this readout}
+Write $d(z)=\log 2-H((1+z)/2)$ with $H$ binary entropy in nats. For a neutral two-level sector with its flag retained, the information above its conditional trace is
+\[
+ M\,d\big(\sqrt{D^2+4L^2}/M\big),\qquad
+ (2ra^2+E)\,d\big(E/(2ra^2+E)\big)
+\]
+for the successive and simultaneous cases respectively. At $s=1000$ these are $5.152\,10^{-14}$ and $3.056\,10^{-14}$ bits after conversion. The starts use a single trace arm each. The rest of its budget includes unused records, populations, flags and correlations. See \code{emission.csv}{measurements} and \code{reuse.py}{matrix checks}.
+\pg{07}{What if we keep using the same arm?}{THE LITERAL REPEATED INTERACTION}
+Keep one middle arm. Each step brings two independent fresh $\psi$ arms and runs the full $U_s$ once. Store both outer outputs away from the next interaction. There is no measurement or feedback on the middle. This model grants a stream of equilibrium partners and a repeated encounter. It is more generous than free modular motion.
+
+\boxx{\tagline{Relaxation theorem}
+For every fixed $s\ne0$, the middle density relative to $\psi$ converges from $\tau$ to $1$ in $L^2(\psi)$, hence also in total variation and relative entropy. The transition operator has no uniform spectral gap.}
+
+\subh{The middle transition}
+The marginal stays diagonal. A nonidentity rational displacement would move both outer arms and disappears under their trace. For a diagonal input, the position rule averages the transition probabilities $|U_s(\eta,\xi)|^2$ over those two incoming arms. Call its Markov operator on functions $T$.
+
+Triple position orbits are finite almost everywhere. See \orb{pp.~3--4}. In a reduced ratio the numerator squared divides $y_3$ and the denominator divides both $y_1,y_2$. The corresponding square and common divisors are bounded almost surely by summability conditional on the shells. On an orbit, the phase dressing is a diagonal gauge and $G$ becomes real symmetric. Thus the transition probabilities are symmetric. The reference $\sigma$ is uniform conditional on each orbit. Integrating out the outer arms gives detailed balance for $\psi$, so $T=T^*$ on $L^2(\psi)$ and densities obey $f_n=T^nf_0$ with $f_0=\e^{c-k}$.
+
+\subh{A uniform chance of no move}
+If $y_3$ is squarefree, only numerator one is possible and $v_3<4$. Any denominator at least two would leave the real window. This gives a common holding probability at least
+\[
+ h_*=\frac{\log 2+\log(3/2)/3+\log(4/3)/12}{Z\zeta(2)}
+       =0.534932\ldots .
+\]
+On the squarefree event, divisibility by a prime $p$ has probability $1/(p+1)$ independently. Sum the first three shells. Thus $T=h_*I+(1-h_*)T'$ with $T'$ reversible Markov and $T\ge (2h_*-1)I$.
+\pg{08}{Why no charged part stays trapped}{CONNECTIVITY AND SLOW PRIME OBSERVABLES}
+\subh{Every sufficiently small consecutive ratio occurs}
+Fix $s\ne0$. For every large $n$, $z=(n+1)/n$ satisfies $0<|s|\lambda_z<\pi/2$. At almost every middle point admitting $z$, choose $v_1$ slightly above $z$ and $v_3$ slightly above one, with $v_1,z^2v_3<2$. Require $\gcd(y_1,y_2)=n$ and $y_3=(n+1)^2k'$ with $k'$ squarefree. The first requirement has positive conditional probability since $n\mid y_2$ and $\sum_{p\mid y_2}1/p<\infty$ almost surely by shellwise expectation. All consecutive marks have positive coupling since the outer and middle window domains have positive measure for these small shifts.
+
+Possible moves have numerator dividing $n+1$ and denominator dividing $n$. Only $1,z$ lie in $[1,z]$, since a ratio above one with denominator at most $n$ is at least $z$. Choose the real intervals close enough to exclude the other finitely many candidates. On this two-point orbit the transition probability is $\sin^2(s\lambda_z)>0$.
+
+\subh{These arrows generate the measured relation}
+Almost surely $y/L_{\lfloor v\rfloor}$ has arbitrarily large integer divisors $m$ by independence of prime divisibility and the second Borel--Cantelli lemma, since $\sum_p1/p=\infty$. Follow the multipliers $k/m$, starting at $k=m$, until $vm/k$ lies in $(1,2)$. Divisibility by the original shell modulus persists and the requirement weakens. Within shell one, join rationally related points of ratio $a/b>1$ by taking $m$ large dividing $y/b$ and walking from $bm$ to $am$ in unit steps. All intermediate points stay in shell one.
+
+Consequently $Tf=f$ forces invariance on the full rational relation by the Dirichlet form and reversibility. Its ergodicity follows from the measured corner factor, \prev{atg/measured/atg-measured.pdf}{p.~4}. Only constants survive. Positivity and the spectral theorem now give $T^nf_0\to1$. Use $D\le\|f_n-1\|_2^2$.
+
+\subh{No gap}
+For $E_p=1_{p\mid y_2}$ only marks of numerator height at least $p$ can cross. Thus $\|[U_s,E_p]\|\le2|s|V^{-3}\sum_{a\ge p}a^{-3}\le|s|V^{-3}/(p-1)^2$. The exit probability is bounded by its square. Divide by $1-\psi(E_p)\to1$ to bound the centered Rayleigh quotient of $I-T$ by a quantity tending to zero.
+This rules out a uniform exponential mixing estimate over all initial $L^2$ perturbations. It gives no lower bound on the decay time for the particular trace input.
+\pg{09}{Follow the entropy all the way out}{REUSE WITH NO FEEDBACK FROM EMITTED RECORDS}
+Let $\mu_n=f_n\psi$ be the middle state, $F_n=D(\mu_n\Vert\psi)$ and $O_n$ the two outer arms leaving encounter $n$. Keep the entire stream if desired. The common marked energy and joint entropy are conserved. The chain rule gives both accounts
+\[
+\begin{aligned}
+ F_{n-1}-F_n
+   &=D(O_n\Vert\psi^{\otimes2})+I(M_n:O_n),\\
+ F_0-F_n
+   &=D(O_{1:n}\Vert\psi^{\otimes 2n})+I(M_n:O_{1:n}).
+\end{aligned}
+\]
+$M_n$ denotes the outgoing middle. In the first line we use the two marginals and their joint state at that step. They see fresh inputs irrespective of earlier entanglement. In the second line correlations across encounters remain available. These are alternative decompositions of the same expenditure.
+
+\subh{A finite gross energy and a smaller net supply}
+Let $w_n$ be the change of $\ip{K_\rho}$ in encounter $n$. Each step has $w_n=\E_{\mu_n}k-\E_{\mu_{n-1}}k$. Only the first starts in $\rho$. Telescoping and $k\in L^2(\psi)$ give
+\[
+\begin{aligned}
+ \sum_{n\ge1}w_n
+   &=\E_\psi k-\E_\tau k=0.118692516812\ldots,\\
+ S(\psi)-S(\tau)&=-D(\psi\Vert\tau)=-0.062379205423\ldots,\\
+ \sum_{n\ge1}(F_{n-1}-F_n)&=0.056313311389\ldots .
+\end{aligned}
+\]
+The middle marked energy falls by the first number. Its entropy falls too, accounting for the difference. The gross sum converges absolutely by applying $\sum_{n\ge0}x^n(1-x)\le1$ on the spectrum of $T$ to the cross spectral measure of $f_0-1$ and $k$.
+
+\boxx{\tagline{The late stream cannot hide another supply.}
+For any number of further fresh encounters, even the divergence of their joint output is at most $F_n\to0$ when earlier outputs are set aside. Access to the entire past still permits at most $F_0$ in total.}
+A useful check is to sum the first line. The sum of the single-encounter coherence terms $\chi_n$ from position dephasing is bounded by $F_0$ because the middle and outer marginals are diagonal and hence $\chi_n\le I(M_n:O_n)$. Counting the emitted pair coherences once more as independent credits would violate the second line.
+\pg{10}{Can another closed routing restore the arm?}{A GENERAL CYCLIC OBSTRUCTION}
+Let $R$ include all internal resources and $B$ all input and output ports, including memory and discarded records. Fix one product reference $\sigma_R\otimes\sigma_B$. A unitary preserving it satisfies
+\[
+ D(R_{\rm in}\Vert\sigma_R)-D(R_{\rm out}\Vert\sigma_R)
+ =\Delta D(B\Vert\sigma_B)+I_{\rm out}(R:B)-I_{\rm in}(R:B).
+\]
+For a reference-preserving channel the left side bounds the right from above. Incoming correlations have a price. Returning the separate initial marginals of an initially independent device cannot help, since final correlations only increase its divergence against the product.
+
+\subh{A consequence at blank input}
+For $N$ fresh positions and retained $X$, average mismatch $\delta$ implies
+\[
+ D(B_{\rm out}\Vert\sigma_B)\ge I(X:Z)
+  \ge N[H(q)-H(\delta)].
+\]
+Use the binary error bound site by site and concavity. Repeated exports to separate fresh banks add at least their individual divergences. Thus the infimal trace-arm supply per aligned position is bounded below by $H(q)/F_0=11.3030854\ldots$ under marked conservation. A finite device with no incoming resource has zero sustained rate. Even approximate restoration to a fixed initial state in trace norm cannot leave a positive limiting yield, by lower semicontinuity. Growing devices require a uniform accounting.
+
+\subh{Changing what counts as the free Hamiltonian}
+If $K=-\log\sigma_{\rm tot}$ and a closed device runs with $K+V'$ for bounded static interaction $V'$, then
+\[
+ \Delta D(\cdot\Vert\sigma_{\rm tot})=\Delta\ip K
+ =-\Delta\ip{V'}\le 2\|V'\|.
+\]
+This cannot fund a steady export at fixed interaction norm either. Running $G$ alone conserves $K_\sigma$ here. It does not conserve $K_\rho$.
+
+\boxx[alert]{\warn{Scope}
+A stationary transport line can import fresh trace arms and export spent ones indefinitely. Its incoming flux is a boundary condition. Applying $U_s^*$ recovers the original arm when the original joint state is available, undoing the exported correlations in that reversal.}
+\pg{11}{Which way does a neutral swap run?}{A PREFERENCE AND ITS ASSIGNMENT}
+The reused arm does have a measurable arrow. Let $J(\dd x,\dd y)=\tau(\dd x)T(x,\dd y)$ on middle positions, and let $J^\top$ transpose it. Detailed balance gives
+\[
+ \log\frac{\dd J}{\dd J^\top}=k(y)-k(x),\qquad
+ D(J\Vert J^\top)=W(s).
+\]
+The initial non-equilibrium density distinguishes transitions between unequal depths. For a stationary reference and a neutral move $B$ in its centralizer, $\varphi(B^*B)=\varphi(BB^*)$. On a fair two-level data sector a trace-preserving unital contact gives equal transition probabilities both ways. A stationary modular weight cannot favor correction there.
+
+\subh{What the simultaneous signal would do}
+Take two sites of $X$ with opposite bits, and the corresponding sites of $Y$ with opposite bits. Conditional on those events in the blank product, the two orders of $Y$ are fair. Call them good and bad according to agreement with $X$. The event has probability $[2q(1-q)]^2=16/81$. The reference energies coincide.
+
+In the emitted sector on p.~4 the symmetric and antisymmetric probabilities are $ra^2+E$ and $ra^2$. Exchange $(\mathrm{bad},+)$ with $(\mathrm{good},-)$, doing nothing elsewhere. The conditional ratio of undoing to correcting probabilities is
+\[
+ \frac{ra^2}{ra^2+E}<1 .
+\]
+At a fair active encounter the data's good probability gains $E/2$ before conditioning on emission. The sign becomes fair on success. Interchanging the sign assignment reverses the gain and preserves the energy, branch weight and entropy cost.
+
+\boxx{\tagline{A real preference with no specified comparison}
+This is a SWAP of two encoded bits. At fixed nonzero strength it gives a finite bias. A fixed positive reverse fraction fails the vanishing-error test in the two-site model of \alignstudy{p.~7}. The original independent pulses have no access to the retained label that defines good. The shared extension creates a resource for comparison.}
+If one ignores the flag, the information in the resulting data is smaller by data processing. Keeping the flag restores access to the conditional contrast. Preparing a new sign to repeat the biased transfer consumes fresh information in either description.
+\pg{12}{Even a signed phase permits both responses}{A REAL TIME-INDEPENDENT CONTACT}
+The older signed observable should not be lost in a position-only argument. For the independent marks $(7/5,6/5,7/6)$ the words $100,011$ have the same reference energy since $7/5=(6/5)(7/6)$. On this ordered pair the pulsed state conditional on the flag of mass $\pi_0$ is
+\[
+ \eta=(I+b_0 Z_0-r_0Y_0)/2,
+ \qquad X_0,Y_0,Z_0\ \text{the standard Pauli matrices}.
+\]
+Here $r_0>0$ on $6\le s\le3290$ and is odd under reversal, by \phase{p.~3}. On fair data ($Z_0=+1$ good) and this record set
+\[
+ H_\kappa=\kappa(X_0\otimes I+Z_0\otimes X_0)-X_0\otimes Z_0,
+ \qquad U=\e^{\ii t H_\kappa}.
+\]
+It vanishes outside the chosen neutral sectors. The last product commutes with both summands in parentheses, which anticommute and square to one. Expanding the two exponentials gives
+\[
+ \tfrac12\Tr_{\rm data}\!\left[U^*(Z_0\otimes I)U\right]
+       =-Y_0\sin(2t)\sin^2(\sqrt2\kappa t).
+\]
+Even $\kappa=1$ gives a positive signal throughout $0<t<\pi/2$. Conjugate $H_\kappa$ by $I\otimes Z_0$ while keeping the input and readout fixed. The response reverses, with the same spectrum and all position transition probabilities unchanged. Only the relative coupling phase has changed. The arithmetic pulse is held fixed.
+
+\subh{Full accounting at a transfer time}
+At $\kappa=\sqrt2,t=\pi/4$ the output is
+\[
+ [I\otimes I+b_0 Y_0\otimes Y_0+r_0 Z_0\otimes I]/4 .
+\]
+The reservoir is fair. The data get $d(r_0)$ and the mutual information gets $d(\sqrt{b_0^2+r_0^2})-d(r_0)$. With the \prev{Black_Hole_Information/modular-current/independent.csv}{earlier values} at $s=1000$ the good probability shifts by $\pm\pi_0r_0/2\simeq\pm1.182\,10^{-20}$. Neutrality permits both real interactions. Neither is a term of $G$.
+\pg{13}{What can a fresh preparation deliver?}{INDEPENDENT TRIPLES AND UNRESTRICTED COLLECTIVE CONTROL}
+Return to independent triples prepared once each by $U_s$. We can go beyond the bound from the initial trace supply. The following capacity concerns a specified processor, with no bound on circuit complexity or preparation time.
+
+\subh{Allowed operations}
+Retain each triple's orbit address. Within these fibres allow arbitrary joint unitaries that conserve the original total $K_\rho$, keep $X$ fixed and preserve the occupation of $Y$. They also conserve $K_\sigma$ since it is scalar on each orbit. Include independent neutral randomness for simultaneous permutation averaging. No other resource enters the processor.
+
+Order the rational levels of an orbit from its minimum as $\mathcal O=\{1,r_2,\ldots,r_k\}$. The type is this finite list, of probability $\eta_{\mathcal O}$ under $\rho$. There are countably many. After the diagonal gauge,
+\[
+ p_i=\frac{r_i}{\sum_j r_j},\qquad
+ R_{\mathcal O}=U_{s,\mathcal O}\diag(p)U_{s,\mathcal O}^*,\qquad
+ b=\diag R_{\mathcal O}\ \text{as a probability vector}.
+\]
+Write $H$ for Shannon entropy. Conditional states and controls below use the corresponding dressed matrix units. Define the rate in nats per raw triple
+\[
+ \boxed{\displaystyle
+ C_*(s)=\inf_\theta \sum_{\mathcal O}\eta_{\mathcal O}
+       D\big(R_{\mathcal O}\Vert\diag(g_{\theta,\mathcal O})\big),\qquad
+ g_{\theta,i}=\frac{\exp(\theta(r_i))}{\sum_j\exp(\theta(r_j))}.}
+\]
+Here $\theta$ is any real additive function under multiplication of positive rationals, specified by one real coefficient per prime. These are trial references used for bounds. No physical state selection is assumed.
+
+\boxx{\tagline{Rate theorem}
+For a positive rate $C_*$ the infimal asymptotic number of raw triples per bank position is $H(q)/C_*$. Any strict surplus allows complete removal of opposite disagreements with probability tending to one. Any strict deficit prevents vanishing mismatch. If $C_*=0$, no finite supply ratio suffices.}
+\pg{14}{Why rational charges enter the rate}{CONVERSE AND FINITE SETS OF ORBITS}
+Conditional on the addresses, total modular energy fixes the product of the selected rational levels. Thus every trial product $g_\theta$ on p.~13 is scalar in each permitted sector. The banks' blank product and independent randomness are invariant under the allowed controls with that reference. By data processing and the bound on p.~10, for $m$ raw triples,
+\[
+ N[H(q)-H(\delta)]\le m C_*(s).
+\]
+Using each diagonal as a separate trial distribution gives a lower bound on the infimum, and $\theta(r)=\log r$ an upper bound,
+\[
+ C(s):=\sum_{\mathcal O}\eta_{\mathcal O}\big[H(b)-H(p)\big]
+ \ \le C_*(s)\le W(s).
+\]
+Indeed each summand splits as $H(b)-H(p)+D(b\Vert g_\theta)$. A second upper bound is the mean divergence against uniform within each orbit, at most $F_0$ by the chain rule against $\sigma$. The orbit probabilities themselves remain frozen.
+
+\subh{The finite optimization}
+For a finite collection $\mathcal F$, keep its original weights, without renormalizing. Write $A_i$ for the integer vector of prime valuations of $r_i$ on all primes occurring in the collection. Among distributions $u_{\mathcal O}$ maximize
+\[
+ \sum_{\mathcal F}\eta_{\mathcal O}H(u_{\mathcal O})
+ \quad\text{subject to}\quad
+ \sum_{\mathcal F}\eta_{\mathcal O}\sum_i
+       (u_{\mathcal O,i}-b_{\mathcal O,i}) A_i=0 .
+\]
+The feasible point $b$ is strictly positive. The maximizer is interior by the infinite inward entropy derivative, and the multipliers give $u=g_\theta$. Redundant charges can be dropped. The optimal entropy minus $\sum_{\mathcal F}\eta_{\mathcal O}H(p)$ equals the finite infimum $C_{\mathcal F}$ by substituting the matched means into the divergence.
+
+\boxx{\tagline{Operational meaning}
+Exact conservation of one real logarithmic energy forces all the integer charge constraints by unique factorization. Separate conservation of every level count is more restrictive. It gives $C(s)$ by the same argument with one count per level and type.}
+\pg{15}{How to fit the target inside each sector}{ATTAINABILITY AND THE COUNTABLE LIMIT}
+\subh{From the continuum to finite types}
+Exhaust the positive-mass types by finite collections. The increasing $C_{\mathcal F}$ converge to $C_*$. Indeed they are bounded by $W$. For any fixed included type the corresponding minimizing distributions stay bounded away from zero in each entry, by bounded divergence and full support. Since level one occurs, their log ratios bound $\theta(r_i)$ for every fixed label. Take a diagonal subsequence. Every finite multiplicative relation persists in the limit. Extend the resulting linear functional on the rational span of valuation vectors to the whole direct sum over primes by extending a basis. Fatou's lemma gives a trial value at most the increasing limit. The reverse inequality is immediate.
+
+\subh{A dimension argument at strict surplus}
+Choose a finite collection whose rate still suffices and ignore other triples. With probability tending to one, the type counts are $m\eta_{\mathcal O}+o(m)$. Conditional on the addresses, typical eigenvectors span a space of dimension at most $\exp[m\sum_{\mathcal F}\eta H(p)+o(m)]$. Project this space into each total charge sector. The projected ranks cannot increase, and the direct sum captures the original typical space.
+
+The position counts are themselves typical for $b$ with probability tending to one. For any charge attained by such counts $n$, its sector has dimension at least $\exp[m\sum_{\mathcal F}\eta H(g_\theta)-o(m)]$. To see this, the shift $m\eta(g_\theta-b)$ is in the real kernel of the integer matrix of charges and type totals. Round its coefficients in a fixed integral basis spanning that kernel. The change is bounded independently of $m$ and the shifted counts remain positive. They have exactly the original totals and charge. Apply Stirling's formula to their multinomial multiplicity.
+
+\subh{Put the banks back}
+At typical fixed $X,K$ the input $Y$ space has dimension $\exp[NH(q)+o(N)]$ and at least one word clears every opposite disagreement. When $m C_{\mathcal F}>NH(q)$ by a linear margin, each projected input space tensored with the bank fits into the cleared subspace times the full charge sector. Rotate separately and extend to unitaries. Average over simultaneous permutations as in \alignstudy{p.~12}. The blank output is uniform at each $K$. A one-bit signal has likelihood ratio at most three and preserves high success.
+\pg{16}{A finite-strength check on two triangles}{SAME ARROWS AND A CHOSEN MIXTURE OF TYPES}
+Take equal frequencies of the two actual lists
+\[
+ (1,c',y),\quad (1,v',y),\qquad
+ c'=6/5,\quad v'=7/6,\quad y=c'v'=7/5
+\]
+from \curr{pp.~4--5}. Their two independent exponents suffice for the combined charge. In each list the off-diagonal generator entry is $\lambda_{r_j/r_i}$ for $r_j>r_i$. Exponentiate each three-dimensional matrix and solve for two matched mean exponents. The equal weighting is an example conditional on supply. It does not give the frequencies in the full window.
+\begin{center}
+\includegraphics[width=.98\linewidth]{capacity.pdf}
+\end{center}
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Strength & Counts $C$ & Charge $C_*$ & Debit $W$\\
+\midrule
+140 & 0.000069735 & 0.000069735 & 0.000069868\\
+1000 & 0.003114407 & 0.003114828 & 0.003435465\\
+2000 & 0.008220853 & 0.008224326 & 0.012264612\\
+3290 & 0.008197455 & 0.008201595 & 0.025515948\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two attainable rates almost overlap, with a strict difference at $s=2000$. The excess $C_*-C$ is the mean $D(b\Vert g_\theta)$. The remaining $W-C_*$ is the mean $D(g_\theta\Vert p)$ by charge matching. Both identities are checked numerically in \code{capacity.py}{the finite calculation}. Large changes of modular energy can sit in populations constrained by the charges.
+\pg{17}{The leading debit is usable}{ALL ORBITS IN THE WEAK PULSE LIMIT}
+Pair the two orientations in the trace on each orbit as in \phase{p.~17}. Let $\D_r$ denote the domain of $J_r$. The squared amplitude from $\xi$ to $r\xi$ uses the joint action. Symmetry after the gauge gives
+\[
+ W(s)=\sum_{r>1}(r-1)\log r\int_{\D_r}|U_s(r\xi,\xi)|^2\dd\rho(\xi),
+ \qquad
+ c_2=\sum_{r>1}\rho(\D_r)(r-1)\log r\,\lambda_r^2.
+\]
+Then $W(s)=c_2s^2+O(s^4)$. Indeed $[G,\log\rho]$ is bounded by absolute summability of $\lambda_r\log r$, so all higher nested commutators are bounded. The function is even and the second coefficient comes from the direct matrix elements.
+
+\subh{What survives neutral processing}
+In each type $b=p+O_{\mathcal O}(s^2)$ so $D(b\Vert p)=O_{\mathcal O}(s^4)$. The summands of $(W-C)/s^2$ are dominated after weighting by the uniform second commutator bound. Thus $C(s)\sim C_*(s)\sim c_2s^2$. First take many copies at a fixed strength, then take $s\to0$.
+
+For the first $r$ edge use $P_r=J_r^*J_r(1-J_rJ_r^*)$ with mass $p_r=\rho(P_r)$. Its lower and upper levels are disjoint. Group them in the dressed basis using $V_rP_r$, tracing the addresses. The two-by-two block has populations $p_r,rp_r$ up to $O(s^2)$ and coherence of modulus $p_r(r-1)\lambda_r|s|+O(s^2)$. Diagonalizing gives the count rate per raw triple
+\[
+ p_r(r-1)\log r\,\lambda_r^2 s^2+o(s^2).
+\]
+Indeed the second-order eigenvalue shift from an off-diagonal $z$ is $\pm|z|^2/[p_r(r-1)]$. The count construction of p.~15 applies to these flagged qubits.
+
+\boxx{\tagline{Full window}
+$4.0650635\,10^{-8}<c_2<4.0650962\,10^{-8}$ nats. Just the first dressed $3/2$ edge retains between $98.3808\%$ and $98.3817\%$ of this leading coefficient. The first doubling edge retains about $0.0326\%$.}
+Consequently the infimal supply ratio grows as $H(q)/(c_2s^2)$, about $1.566\,10^7/s^2$. This efficiency compares to the pulse debit $W(s)$. The original trace preparation still costs $F_0$ per incoming arm when priced against $\psi$.
+\pg{18}{A bound at finite strength}{LEAKAGE INTO EVERY OTHER RATIONAL MOVE}
+We give a sufficient supply at $s=140$ without extrapolating the weak expansion. Write $r=3/2$, $m_0=0.706$, $u=\sin^2(s\lambda_r)$. Both sine and cosine exceed $m_0$. For a first edge let $P$ project onto its endpoints and $\beta^2=\|(1-P)GP\|_{\rm HS}^2$. The Duhamel estimate in \phase{pp.~17--18} gives
+\[
+ \|PU_sP-\e^{\ii sPGP}P\|\le s^2\beta^2/2,\qquad
+ \int_{P_r}\beta^2\dd\rho\le 2.883909773\,10^{-8}=:B.
+\]
+The second bound even includes all $r$ sources. Each of the four squared amplitudes is at least $(1-s^2\beta^2/m_0)_+$ times its ideal value, since $(a-e)_+^2\ge a^2-2ae$.
+
+\subh{Keep only two entries of each of two rows}
+On each orbit let $T_{ji}=|U_{ji}|^2$. The entropy gain $H(Tp)-H(p)$ is a sum of row gaps for $\phi(x)=x\log x$. The gap of a weighted list is $\inf_{y>0}\sum_i t_i[x_i\log(x_i/y)-x_i+y]$. Thus reducing weights or discarding terms cannot increase it. A common scaling of the values scales the gap by the same factor. First edges have disjoint endpoints, so these retained rows never repeat.
+
+With lower mass as the common factor, the ideal two-row gap is
+\[
+ J(u)=(1+r)\bigg[H\bigg(\frac{1+(r-1)u}{1+r}\bigg)
+              -H\bigg(\frac1{1+r}\bigg)\bigg].
+\]
+By symmetry and concavity it exceeds or equals $J(m_0^2)$. Hence
+\[
+ C(140)\ge (p_r-s^2B/m_0)J(m_0^2)>0.00027483 .
+\]
+The earlier commutator bound gives $W(140)\le0.000857982331$.
+
+\boxx{\tagline{Raw triples per position}
+The infimal asymptotic rate at this strength lies between $741.87$ and $2316.02$. Thus $2317$ suffice with the collective operations on p.~13. This includes unused positions. The local gate count remains open.}
+\pg{19}{What changes when only signs are kept?}{TWO COPIES VERSUS COLLECTIVE USE}
+At the earlier first doubling calibration write the unnormalized two-level block as
+\[
+ R=\begin{pmatrix}\alpha&z\\ \overline z&\delta\end{pmatrix},
+ \qquad x=\frac{|z|^2}{\alpha\delta}=\frac1{81}.
+\]
+In two independent copies the one-upper branch has probability $2\alpha\delta$. Its symmetric sign has probability $(1+x)/2$. The relative information per accepted pair is $d(x)/\log 2=0.00010994755\ldots$ bit. This calculation discards all other data.
+
+\subh{Count the failed preparations}
+By \coh{pp.~21--22}, $\alpha+\delta<3.37p_2$ for the first doubling source of mass $p_2=0.0003087884369\ldots$. The diagonal estimate there uses spectral bounds independent of the chosen pulse time. Thus
+\[
+ 2\alpha\delta \le (3.37p_2)^2/2 <5.41442\,10^{-7}.
+\]
+If the only usable resource is the accepted sign, a supply of $m$ raw triples yields at most $m\alpha\delta\, d(x)$ nats on average. The necessary rate exceeds $3.08\,10^{10}$ raw triples per position. The earlier $8352.13$ count was in \emph{accepted pairs}. These figures refer to a different readout and calibration from p.~18.
+
+\subh{Why the weak powers differ}
+With a nonzero first-order amplitude, $x=O(s^2)$ while $d(x)=x^2/2+O(x^4)$. Separate sign extraction therefore spends a quadratic preparation to yield at most quartic information. Keeping all the projected typical spaces in the joint occupation sector preserves the quadratic term. The simultaneous signal on p.~4 has the same quartic information behavior on its selected flag.
+
+\boxx{\tagline{Limits of these comparisons}
+No choice of classical postprocessing of the signs can exceed their joint relative entropy. The full outgoing stream can carry other information, as p.~9 shows. A putative autonomous model must specify which variables enter the next interaction and include the cost of restoring them.}
+\pg{20}{Certificates and scope}{REPRODUCTION AND NEXT TEST}
+\subh{Arithmetic bounds}
+The \code{pulse.py}{directed sum} uses the \prev{Black_Hole_Information/direction/arithmetic.py}{window integrator} through numerator 48, with shell cutoff 56, exact rational endpoints and outward log bounds. For the two mean depths the discarded raw integrals are below $4/2^{56}$ by $\log(j+1)\le j$ and $L_j\ge2^{j-1}$. For $r=a/b>1$ the first and third inputs require $b\mid y_1$ and $a^2\mid y_3$. Use
+\[
+ \psi(m\mid y)\le\frac{1+\log m}{mZ}.
+\]
+Here the left side means probability of divisibility by $m$. Sum shells $j<m$ using Haar mass at most $1/m$. For $j\ge m$, $\sum 1/(j2^{j-1})\le1/m$ for $m\ge2$. The case $m=1$ is immediate.
+
+Combine this with the middle bound $1/(aV)$, $\lambda_r^2\le 1/(a^8 V^6)$ and $\sum_{b\ge1}(1+\log b)/b^2\le3$. The remainder of $c_2$ is bounded by
+\[
+ \frac{3}{V^7 Z^2}\int_{48}^\infty(2\log^2 t+\log t)t^{-10}\dd t
+ <3.260\,10^{-13}.
+\]
+The \code{finite.py}{finite-strength bounds} use alternating sine and cosine series and the earlier \prev{Black_Hole_Information/phase-memory/energy.txt}{leakage certificate}. The \code{checks.txt}{run log} separates arithmetic intervals from numerical matrix tests. Those tests include 92 shared-arm examples, 204 signed contacts, and two-type charge optimization. They check the formulas independently of the infinite-volume proofs.
+
+\subh{What a next mechanism would have to explain}
+A candidate steady source must exhibit its incoming non-equilibrium flux or a change of the conserved reference with its energy account. A candidate comparator must explain which interaction associates the favored sign with correcting the retained record. An informative next calculation is the rate attainable by bounded local interactions on a specified stationary stream, with all spent arms included.
+
+\boxx[alert]{\warn{Physical scope}
+The obstruction concerns retained arithmetic records and the stated reference. No conversion to physical stress energy, geometric area or black-hole entropy follows from this calculation.}
+\end{document}
