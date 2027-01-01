@@ -20,6 +20,10 @@ The arithmetic state is $\psi$ and the trace is $\tau$. The input to one pulse i
 
 A retained blank bank with upper probability $2/3$ requires at least 0.918296 bit per position as its mismatch vanishes. That cost differs from the entropy response of $1/6$ bit at signal probability $1/2$. The bounds concern statistical resources, with the local ATG circuit cost and physical energy scale still open.
 
+## Can the larger geometry supply the missing resource?
+
+The [stationary flux study](../flux/README.md) tests the dual action on the adelic core, the remote prime algebras and the actual modular groups of incoming records. It gives a stationary source at a specified correlation cost without resetting the middle arm.
+
 ## Reproduction
 
 Run in this directory in the repository with Python, NumPy, SciPy, ReportLab and pdfLaTeX. Leave assertions enabled. The directed arithmetic imports the [window integrator](../../../Black_Hole_Information/direction/arithmetic.py). The finite estimate uses the [previous leakage bounds](../../../Black_Hole_Information/phase-memory/energy.txt). The signed contact reads the [independent record table](../../../Black_Hole_Information/modular-current/independent.csv).

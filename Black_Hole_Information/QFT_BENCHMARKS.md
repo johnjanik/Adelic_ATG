@@ -42,6 +42,8 @@ For a coherent pulse, the relative entropy $D(a)$ on the **right half-line** sho
 
 **Reservoir and direction** · The [tenth study](../QFT_Benchmarks/01-chiral-current/replenishment/README.md) derives a neutral preference from two original interactions sharing a trace arm. It proves that reuse with equilibrium partners exhausts the supply, and bounds the number of independent preparations needed for alignment.
 
+**Stationary information flux** · The [eleventh study](../QFT_Benchmarks/01-chiral-current/flux/README.md) separates geometric crossings from usable information. A stationary correlation can sustain the pulse with one shared arm, and full local modular invariance rules out that correlation.
+
 ### 2. [Critical Ising and XX chains](../QFT_Benchmarks/02-critical-chains/README.md) — can the replicas actually compare quantum states?
 
 Use these spin chains as lattice regulators for the Majorana and Dirac conformal field theories. Take the XX chain at half filling. Compare the [arithmetic replica operations](../atg/replicas/README.md) with an independent calculation from the spin ground state. For a single contiguous block $A$ of length $L$ in a large periodic chain of length $N$, the exact quantum swap between two independent copies has expectation $P(L)=\mathrm{Tr}\,\rho_A^2$. In the ground-state scaling regime $1\ll L\ll N$,
