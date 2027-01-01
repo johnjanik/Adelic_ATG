@@ -1,0 +1,277 @@
+from pathlib import Path
+import csv, tempfile
+scratch=tempfile.TemporaryDirectory(prefix='atg-coherent-cuts-')
+tmp=Path(scratch.name)
+import io, os
+os.environ['MPLCONFIGDIR']=str(tmp/'mpl')
+os.environ['XDG_CACHE_HOME']=str(tmp/'cache')
+import matplotlib
+matplotlib.use('Agg')
+matplotlib.rcParams.update({'pdf.fonttype':42,'mathtext.fontset':'stix','font.family':'DejaVu Serif'})
+from matplotlib.mathtext import math_to_image
+from matplotlib.font_manager import FontProperties
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase import pdfmetrics
+import fitz
+
+base=Path('/usr/share/fonts/truetype')
+for k,v in [('Ser','liberation/LiberationSerif-Regular'),('SerB','liberation/LiberationSerif-Bold'),('SerI','liberation/LiberationSerif-Italic'),('Sans','dejavu/DejaVuSans'),('SB','dejavu/DejaVuSans-Bold'),('Math','dejavu/DejaVuSerif'),('Mono','dejavu/DejaVuSansMono')]:
+    pdfmetrics.registerFont(TTFont(k,str(base/(v+'.ttf'))))
+pdfmetrics.registerFontFamily('Ser',normal='Ser',bold='SerB',italic='SerI',boldItalic='SerB')
+pdfmetrics.registerFontFamily('Sans',normal='Sans',bold='SB',italic='Sans',boldItalic='SB')
+W,H=A4
+c=canvas.Canvas(str(tmp/'body.pdf'),pagesize=A4,invariant=1)
+c.setTitle("A coherent transition at two cuts")
+c.setAuthor("Adelic ATG · black hole information")
+c.setSubject('Arithmetic exchanges, independent replicas and directional variance')
+M=48; R=W-M; U=R-M
+ink='#142D42'; teal='#096B63'; orange='#97411F'; grey='#435E70';line='#C9DAD9';pale='#EDF6F4';faint='#F5F7F9';light='#F9EFE8'
+formulas=[]
+revision='f9f4cc94db5ee15103e34b952a6e69a9c0f8e221'
+url='https://github.com/johnjanik/Adelic_ATG/blob/'+revision+'/'
+def note_link(name,page_num):
+    if name in ('emergence','bekenstein','growth','modular','marking','inclusions','replicas','preparation','compatibility'):
+        path='atg/'+name+'/atg-'+name
+    else:
+        path='Black_Hole_Information/'+name+'/'+name
+    return url+path+'.pdf#page='+str(page_num)
+
+def text(x,y,s,font='Sans',size=9,col=ink,align='left'):
+    w=pdfmetrics.stringWidth(s,font,size)
+    ll=x if align=='left' else x-w if align=='right' else x-w/2
+    if ll<M-2 or ll+w>R+2:raise ValueError((ll,w,s))
+    c.setFillColor(HexColor(col));c.setFont(font,size)
+    c.drawString(ll,H-y,s)
+    return w
+def bar(x,t,w,h,color):
+    c.setFillColor(HexColor(color));c.rect(x,H-t-h,w,h,fill=1,stroke=0)
+def segment(x,y,x2,y2,col=line,lw=0.7):
+    c.setLineWidth(lw);c.setStrokeColor(HexColor(col));c.line(x,H-y,x2,H-y2)
+def paragraph(s,x,t,width,font='Ser',size=12.6,leading=16.7,col=ink):
+    q=Paragraph(s,ParagraphStyle('s',fontName=font,fontSize=size,leading=leading,textColor=HexColor(col),spaceAfter=0))
+    _,h=q.wrap(width,1000);q.drawOn(c,x,H-t-h);return h
+def p(s,dy=9,size=12.6,lead=16.7):
+    global y
+    y+=paragraph(s,M,y,U,size=size,leading=lead)+dy
+def heading(s):
+    global y
+    y+=16;text(M,y,s,'SB',12,teal);y+=7
+def begin(i,section,title,sub):
+    global y,page
+    page=i
+    c.bookmarkPage('p'+str(i));c.addOutlineEntry(title,'p'+str(i),level=0)
+    text(M,36,'ADELIC  ATG     /     BLACK HOLE INFORMATION','SB',8.1,teal)
+    text(R,36,'COHERENT TRANSITIONS    /   %02d  OF  22'%i,'SB',8.1,grey,'right')
+    segment(M,48,R,48,ink,1.15)
+    text(M,72,section.upper(),'SB',8.4,orange)
+    text(M,104,title,'SerB',26.8)
+    h=paragraph(sub,M,116,U,'Sans',10.2,14.2,grey)
+    y=116+h+16
+def equation(s,size=15,dy=9,top=2):
+    global y
+    bio=io.BytesIO()
+    math_to_image('$'+s+'$',bio,prop=FontProperties(size=size),dpi=72,format='pdf',color=ink)
+    pdf=bio.getvalue()
+    with fitz.open(stream=pdf,filetype='pdf') as f: w,h=f[0].rect.width,f[0].rect.height
+    scale=min(1,(U-9)/w)
+    if scale<.95:print('eqscale',page,round(scale,2))
+    w*=scale;h*=scale;y+=top
+    formulas.append((page-1,fitz.Rect((W-w)/2,y,(W+w)/2,y+h),pdf));y+=h+dy
+def note(tag,s,neg=False):
+    global y
+    shade=light if neg else pale
+    col=orange if neg else teal
+    style=ParagraphStyle('s',fontName='Ser',fontSize=12.5,leading=16.4,textColor=HexColor(ink))
+    q=Paragraph(s,style)
+    _,h=q.wrap(U-31,1000)
+    bar(M,y,U,h+36,shade);bar(M,y,2.5,h+36,col)
+    text(M+14,y+15,tag.upper(),'SB',8.3,col)
+    q.drawOn(c,M+14,H-y-h-24);y+=h+46
+def table(rows,widths,right=None,row=22):
+    global y
+    if right is None:right=list(range(1,len(widths)))
+    pos=[M+sum(widths[:i]) for i in range(len(widths))]
+    for j,r in enumerate(rows):
+        bar(M,y,U,row,ink if not j else faint if j%2 else '#FFFFFF')
+        for i,a in enumerate(r):
+            w=text(pos[i]+(widths[i]-9 if i in right else 9),y+row/2+3.2,a,'SB' if not j else 'Sans',8.4 if j==0 else 9.45,'#FFFFFF' if j==0 else ink,'right' if i in right else 'left')
+            if w>widths[i]-14:print('Column warning',page,w,widths[i],a)
+        y+=row
+    segment(M,y,R,y);y+=10
+def end(links):
+    print('Page',page,'bottom',round(y,1))
+    if y>759: print('overflow',page,round(y-759))
+    segment(M,770,R,770)
+    x=M
+    for label,target in links:
+        ww=text(x,787,label,'Sans',8.25,teal)
+        segment(x,789,x+ww,789,teal,.4)
+        c.linkURL(target,(x,H-792,x+ww,H-777),relative=0)
+        x+=ww+14
+    text(M,807,'Adelic ATG   /   A coherent transition at two cuts','Sans',8.1,grey)
+    text(R,807,'Baseline   '+revision[:7],'Mono',8.1,grey,'right')
+    c.linkURL('https://github.com/johnjanik/Adelic_ATG/tree/'+revision,(R-104,H-812,R,H-797),relative=0)
+    c.showPage()
+
+em=lambda pg:note_link('emergence',pg)
+window=lambda pg:note_link('modular',pg)
+detect=lambda pg:note_link('detectors',pg)
+front=lambda pg:note_link('fronts',pg)
+prior=lambda pg:note_link('causal-contact',pg)
+cut=lambda pg:note_link('second-cut',pg)
+origin=lambda pg:note_link('common-origin',pg)
+paired=lambda pg:note_link('paired-cuts',pg)
+bound=lambda pg:note_link('null-bound',pg)
+mark=lambda pg:note_link('marking',pg)
+takesaki='https://doi.org/10.1016/0022-1236(72)90004-3'
+az='https://arxiv.org/abs/math/0412061'
+def data(filename):
+    with open(filename+'.csv',encoding='utf8') as fd:
+        return list(csv.DictReader(fd))
+
+def arrow(x0,x1,t,col):
+    segment(x0,t,x1,t,col,1.3)
+    segment(x1-4,t+3,x1,t,col,1.3)
+    segment(x1-4,t-3,x1,t,col,1.3)
+
+
+rec=lambda pg:note_link('record-region',pg)
+
+write=lambda pg:note_link('null-writes',pg)
+
+response=lambda pg:note_link('cut-response',pg)
+repl=lambda pg:note_link('replicas',pg)
+inc=lambda pg:note_link('inclusions',pg)
+prep=lambda pg:note_link('preparation',pg)
+
+begin(1,'Result   /   Directional information in an arithmetic exchange','A coherent transition at two cuts','Can the same matter dynamics expose an individual rational transition while retaining a fixed fraction of the position signal along each reconstructed null direction?')
+note('An obstruction and a conditional construction','The original dynamics do not force this. They hide a transition even when all position histories are given. With an independently addressable exchange of matching records between replicas, a forward test and a return test recover a fixed share of the directional signal of the original doubling bit.')
+p('An accessible transition can have almost no response in the reference state while its source projection has a large response.')
+table([('Question','Finding','Pages'),
+       ('Can the old data identify an arrow?','An internal sign prevents identification','2–4'),
+       ('Can position weight be missed?','Over one eighth in a fixed example','5–6'),
+       ('Does normalizing cure weak response?','A direct test can lose almost everything','7–8'),
+       ('What protects the signal?','Compare a forward and a return test','9–10'),
+       ('Can the exchange supply these?','Yes, given a specified replica operation','11–18'),
+       ('How much geometry follows?','The bound concerns particular sources','19–22')],[205,239,U-444],right=[2],row=23)
+heading('The bound at the center of the construction')
+p('For a transition W with source P = W*W, let W′ be its translate by either cut and P′ its translated source. In the common vacuum Ω, an equal mixture of two coherent success tests has probability at least')
+equation(r'\frac{1}{16}\Vert(P-P^\prime)\Omega\Vert^2.',19)
+p('The estimate includes preparation probabilities and holds even when P and P′ fail to commute.')
+note('What the result costs','Arithmetic comparisons allow a matched swap of equally prepared records. The existing Hamiltonian does not implement that swap by itself. Access to ordered observations and the ability to implement a specified coherent instrument are distinct requirements.',True)
+end([('Starting question',response(21)),('Original return',write(9)),('Position tests',response(4)),('Replica comparisons',inc(12))])
+
+
+begin(2,'Definitions   /   Which variance is being preserved?','Fix the observable and the comparison','Use two named cut translations on the same measured system. The result compares a transition to its own source on each axis separately. No common physical length scale is required.')
+p('Write T<sub>j</sub>(a) = exp(iaP<sub>j</sub>) for the group recovered from the modular comparisons in direction j = u,v. It fixes the reference vector Ω. Write A′ for its conjugation of A. For a position projection B, two ordered Lüders readings disagree with probability')
+equation(r'D_j(B,a)=\Vert (B^\prime-B)\Omega\Vert^2=\Vert(T_j(a)-1)B\Omega\Vert^2.',16.5)
+p('A single vacuum histogram is invariant. The mismatch sees the motion. Its average determines the directional variance d<sub>j</sub>. Use the same squared-vector definition for any bounded X.')
+equation(r'd_j(X)=\Vert(1-\mathbf{1}_{\{0\}}(P_j))X\Omega\Vert^2,\quad d_j(B)=\lim_{L\to\infty}\frac{1}{2L}\int_0^L D_j(B,a)\,da.',15.8)
+p('This is the mean ergodic theorem. In the product of two current nets the invariant part is the vacuum slice over the translated line. Thus d<sub>j</sub>(B) is the squared norm of the part exciting that line. It can be less than the variance p(1−p), p = ω(B). A part exciting both lines contributes to both directional variances.')
+heading('Three distinct standards of success')
+table([('Standard','Meaning'),
+       ('Relative observation','Recover the ordered correlation of W with its translate.'),
+       ('Signal retention','Bound success below by a fixed multiple of D on each axis.'),
+       ('Absolute sensitivity','Give a positive signal even as the apparatus is refined.')],[142,U-142],right=[],row=23)
+p('Relative observation can quantify invariance as well as motion. A fractional bound gives no positive absolute detection rate on an axis where the source does not move. For a pure bit localized within one interval, the earlier spectral estimate gives D at two widths above 1.81 times its variance.')
+note('Data used throughout','The reference states and marked position events are those of the original window. Counterexamples use allowed placements in the product current net. The main two-test inequality itself uses no product structure on the two directions.')
+end([('Directional weights',response(6)),('Two-width estimate',response(5)),('Modular steps',cut(4)),('Product currents',em(17))])
+
+
+begin(3,'Arithmetic input   /   The original experiment','What the joint exchange generates','The arm labels are distinguished. Use ψ on arms one and three and the normalized trace τ on arm two. Both states first take the coefficient of the identity arrow.')
+p('In the following window y has finite Haar measure normalized on the profinite integers. Write L<sub>n</sub> for the least common multiple up to n. Constants V and Z normalize the two measures.')
+equation(r'0<x\leq1,\quad y\in L_{\lfloor 1/x\rfloor}\widehat{\mathbb{Z}},\qquad d\tau=\frac{dx\,dy}{V},\qquad d\psi=\frac{dx\,dy}{Zx}.',16.3)
+p('The partial isometry w<sub>q</sub> multiplies both coordinates by q where both ends remain admissible. Let P<sub>q</sub> be its source, Q<sub>q</sub> its range and h<sub>q</sub> the trace of the source. Haar measure is invariant on the arrow. The ψ density gains the factor 1/q. For positive integers n the source is exactly x ≤ 1/n.')
+equation(r'J_q=w_q\otimes w_q\otimes w_{1/q^2},\quad \lambda_q=h_q^2 h_{q^2},\qquad G=\sum_{q>1}\lambda_q(J_q+J_q^*).',15.8)
+equation(r'R=-\log x,\quad K=R_1+R_3+G,\quad B_i=P_2^{(i)}.',16.5)
+p('Keep the unit coupling and the same internal modular evolution. The symbol P with a numeric rational subscript denotes an arithmetic source, distinct from the generators on page 2.')
+heading('There is a selection rule')
+p('Products of positions and the joint arrows have degrees (r,r,1/r²). The degree projections are normal Fourier projections for the rational action. Bounded strong closure cannot create a missing degree. Even allowing all permutations of the roles inside one copy, the product of the three labels remains one.')
+p('In particular the single-arm transition of degree (2,1,1) is missing. The selection rule alone concerns the internal algebra. The cut translations may act outside it. To establish nonidentification with the cut histories also given, one needs the stronger example on page 4.')
+note('What we seek','The operator w<sub>2</sub> has exactly the earlier half-window bit as its source. This makes it the first natural candidate for a quantitative comparison on each of the three arms.')
+end([('Window',window(3)),('Position source',response(3)),('Pulse',response(9)),('Joint label rule',response(14))])
+
+
+begin(4,'First obstruction   /   Two realizations of the same data','A hidden sign survives the old controls','The example fixes all joint exchanges, all role orderings inside the same copy, and the earlier 3/2 and 9/4 single-arm preparations. Both ambient cut families stay fixed.')
+p('Place the first two arms on u and the third on v. On each finite coordinate let χ be the quadratic sign of its first nonzero unit digit modulo 23. Its mean is zero because the window depends only on valuations. Define two signs on the original records.')
+equation(r'H=(-1)^{\sum_i(v_2(y_i)+v_3(y_i))},\qquad S=\prod_i \chi(y_i),\qquad U=\frac{1+S}{2}+H\frac{1-S}{2}.',15.7)
+p('Both H and S are unchanged when the product of the multipliers is one. The sign χ is multiplicative on nonzero 23-adic coordinates after removing the valuation. Both 2 and 3 are squares modulo 23, witnessed by 5 and 7. Multiplication by 3/2 preserves both signs on any single arm. Multiplication by 2 preserves S and reverses H.')
+heading('Change the record embeddings by conjugation with U')
+p('The diagonal unitary preserves the product reference state and fixes every position, G, K and their internal histories pointwise. Any products of cut translates of these same fixed operators agree as well. The statement remains true on independent copies with U on each, including permutations of whole copies.')
+equation(r'U w_2^{(1)} U^*=w_2^{(1)} S.',19)
+p('In the first realization w<sub>2</sub> on arm one is invariant along v. In the second realization its v vacuum slice vanishes by the third sign. Its v weight becomes its entire source mass ψ(P<sub>2</sub>), approximately 0.28436. The same argument applies to a real quadrature. Thus even the relative cut response can differ with the old observations held fixed.')
+note('Boundary of the example','Tests include the displayed positions, joint pulses, old marked preparations and ordered histories of those operators. Applying a separately specified operation that exchanges one arm between copies can distinguish the realizations. Whether this operation is available is exactly the issue on page 11.',True)
+end([('Earlier sign',response(13)),('Fair digits',origin(3)),('Original preparations',write(2)),('Replica averaging',repl(9))])
+
+
+begin(5,'Second obstruction   /   A fixed positive share','Where the third arm cannot move','On the third arm the actual exchange uses only squares of rational multipliers. There is a region of positive measure on which every such nonidentity transition vanishes in both orientations.')
+p('Call a finite coordinate squarefree when its valuation is at most one at every prime. Start above x = 1/4. For a reduced square (a/d)² to act with d &gt; 1 one needs divisibility by a prime square. With d = 1 and a ≥ 2 the real output is above one. The same reasoning includes the inverse multipliers.')
+heading('An explicit matrix corner crossing the half-window')
+equation(r'E=\{1/3<x\leq1/2,\ v_2(y)=1,\ v_3(y)=0,\ v_p(y)\leq1\ (p\geq5)\}.',15)
+p('These points are admissible since the required finite divisor is 2. Send them by 3/2 to a set F in the top shell. This removes the 2 and adds one 3. The image is again squarefree. Thus E and F lie on opposite sides of the original bit and both are missed by every third-arm step.')
+equation(r'T=w_{3/2}E,\qquad T^*T=E,\quad TT^*=F,\quad H_0=E+F.',17)
+p('The indicated partial isometry identifies the equal-trace corners. It belongs to the arithmetic algebra. It is not a square step of this pulse. By independence of Haar coordinates, the finite density of E and the two weighted masses are')
+equation(r'c=\frac{1}{4}\frac{2}{3}\prod_{p\geq5}(1-p^{-2})=\frac{3}{2\pi^2},\quad \psi(E)=\frac{c\log(3/2)}{Z},\quad \psi(F)=\frac{2}{3}\psi(E).',16.8)
+table([('Quantity','Value to nine decimals'),
+       ('Haar density of the finite condition', '0.151981775'),
+       ('Trace of either subprojection', '0.042048344'),
+       ('Arithmetic probability of their union', '0.106037815'),
+       ('Arithmetic probability of E given the union','0.600000000')],[300,U-300])
+note('Scope of this obstruction','Here the tested transitions are those in the displayed exchange with fixed roles. Relabeling the third arm as an ordinary arm can remove this obstruction. The symmetry on page 4 survives such internal relabeling.',True)
+end([('Arithmetic window',window(3)),('Exchange',response(9)),('Role of 3/2',write(2))])
+
+
+begin(6,'Second obstruction   /   A fixed positive share','A moving bit with silent pulse steps','Begin with the three complete records on the u line. Use the product current realization, with the original arithmetic state as the vacuum restriction. Place an independent two-level system on v.')
+p('Inside H<sub>0</sub> the matrix units E,F,T,T* split off a two-dimensional index. The conditional arithmetic state factors as diag(3/5,2/5) times the normalized state of the E corner. Off-diagonal blocks have zero expectation. Transport by T multiplies every diagonal expectation there by 2/3, by the density rule on page 3.')
+p('Use the same two weights on v. A local thermal oscillator of geometric ratio 2/3 gives these weights on the parity index after grouping levels 2n and 2n+1. Write e for the even projection. Swap these two matrix indices only on H<sub>0</sub>, leaving its complement alone. This conjugation embeds every arithmetic operator and preserves its state, including the vanishing of inter-block means.')
+equation(r'B_3\longmapsto (B_3-E)\otimes 1+H_0\otimes e,\qquad d_v(B_3)=\psi(H_0)\frac{6}{25}.',16)
+p('Every nontrivial third square step kills H<sub>0</sub> on both sides. The steps, all the J<sub>q</sub> and G remain entirely on u. The free diagonal need not stay there. It commutes with positions on the isolated block, where G vanishes.')
+heading('A quantitative separation')
+equation(r'\frac{d_v(B_3)}{\psi(B_3)(1-\psi(B_3))}=0.125056327\ldots>\frac{1}{8},\qquad d_v(J_q)=0.',17.2)
+p('At twice the localization width of e, the mismatch of B<sub>3</sub> is that of e multiplied by ψ(H<sub>0</sub>). The earlier spectral estimate gives a mismatch above 0.0462. The placement works at every rational cutoff and for the infinite pulse.')
+note('Both axes are available','The two ambient current inclusions can be kept fixed. If the full finite-coordinate position algebra is observed, H₀ is available as a limit. Its u boost history generates a factor, as on page 17 of the cut study. Sandwich H₀ times e by that factor. Full central support then gives e itself, with no need for a translated probe.')
+end([('Local representation',detect(20)),('Oscillator',detect(8)),('Spectral estimate',response(5)),('History proof',response(17))])
+
+
+begin(7,'Third obstruction   /   The state on which the test acts','Expose even the individual arrows','Suppose an instrument can use every single-arm dilation and both of its quadratures. Direct comparison on the initial reference vector alone can still have arbitrarily small relative sensitivity.')
+p('Use the second arm with its trace τ. Represent its finite factor on its tracial Hilbert space by left multiplication. Identify an orthonormal basis of unitary elements with the number basis of a local oscillator on u having vacuum weights 2<super>−n−1</super> for n ≥ 0. Each basis element presents the state τ for left multiplication. Thus the oscillator mixture gives exactly τ.')
+heading('Choose the low modes of this representation')
+p('Take powers of two d,m ≥ 2. Split the real position into m equal trace bins s in increasing order. Divide each into d equal parts r. Use the dm diagonal Walsh signs on these cells, where u and v below denote real characters of binary vector spaces.')
+equation(r'e_{k l}=u_k(r)v_l(s),\qquad 0\leq k<d,\quad 0\leq l<m,\quad v_0=1.',16)
+p('Complete these to a unitary orthonormal basis. Equal-trace cells give matrix units. Use products of a cyclic shift with the diagonal signs in that matrix factor and tensor with finite Pauli strings in the hyperfinite corner. Orthogonality follows by taking the trace first over the shifted cells.')
+p('Put the d signs with l = 0 in the lowest modes. Let L project onto the other d(m−1) displayed signs. Choose a fair local sign S on the independent v line. Conjugate the embedding by the unitary')
+equation(r'\mathcal{U}=(1-L)\otimes 1+L\otimes S.',19)
+p('It preserves the product restriction to the oscillator and sign algebra since L is diagonal in the number basis. The other arms use independent u channels. Changing d and m varies the embedding, with the same original arithmetic law and ambient cuts.')
+note('Why this choice matters','The lowest d modes carry total probability 1−2<super>−d</super>. Multiplying by a position event can send these vectors into L. An operator with zero arithmetic diagonal cannot do so.')
+end([('Oscillator',detect(8)),('Trace representation',detect(20)),('Other placements',response(16))])
+
+
+begin(8,'Third obstruction   /   Response after normalization','How much of the signal can disappear?','For a left multiplication operator A, the part tagged by the fair sign is precisely the part crossing between L and its complement. Its squared norm in the oscillator state gives the v weight.')
+equation(r'C_A=LA(1-L)+(1-L)AL,\qquad d_v(A)=\omega_u(C_A^*C_A).',16.3)
+p('If the conditional expectation of A onto the position algebra vanishes, Ae<sub>k0</sub> is orthogonal to every diagonal function. This follows by bimodularity of the expectation. Hence C<sub>A</sub> kills the lowest d modes. On every other basis vector its squared norm is bounded by τ(A*A). For every cut step a,')
+equation(r'd_v(A)\leq2^{-d}\tau(A^*A),\qquad \Vert(A^\prime-A)\Omega\Vert^2\leq4d_v(A)\quad(j=v).',16)
+p('For B = B<sub>2</sub>, put p = τ(B) and δ = mp − floor(mp). On each low mode the projection LB e<sub>k0</sub> is u<sub>k</sub> times the centered bin means of B. Only one bin can have internal variance. Dropping the higher modes gives')
+equation(r'd_v(B)\geq (1-2^{-d})\left[p(1-p)-\frac{\delta(1-\delta)}{m}\right].',18)
+rows=data('contrast')
+table([('d = m','Position share above','Direct arrow share at most')]+
+      [(r['low_modes'],f"{100*float(r['fraction_floor'])//.01/100:.2f}%",'2^−'+r['low_modes']) for r in rows[1:6]],
+      [80,198,U-278],row=21.5)
+p('At 64 modes more than 98.8% of the position variance is on v. The v weight of any normalized off-diagonal transition is below 5.5 × 10<super>−20</super>. The estimate includes arbitrary linear combinations with zero diagonal, even when coefficients are rescaled.')
+note('Limit of the argument','This rules out a universal direct comparison on the initial state. The same small bound need not hold after the transition has acted. That distinction gives the positive result on the next page.',True)
+end([('Directional variance',response(6)),('Weak placements',write(12)),('Arithmetic factors',detect(20))])
+c.save()
+with fitz.open(tmp/'body.pdf') as pdf:
+    for pg,rect,data in formulas:
+        with fitz.open(stream=data,filetype='pdf') as src:
+            pdf[pg].show_pdf_page(rect,src,0)
+    pdf.save('coherent-cuts.pdf',garbage=4,deflate=True,use_objstms=1)
+with fitz.open('coherent-cuts.pdf') as pdf:
+    for pg in pdf:
+        assert len(pg.get_links())>=3 and '\ufffd' not in pg.get_text()
+        assert all(ch[1] for span in pg.get_texttrace() for ch in span['chars']),pg.number+1
+scratch.cleanup()
