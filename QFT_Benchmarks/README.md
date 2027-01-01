@@ -1,0 +1,25 @@
+# QFT benchmarks
+
+[Adelic ATG](../README.md) · [Benchmark roadmap and references](../Black_Hole_Information/QFT_BENCHMARKS.md) · [Arithmetic fluctuation representation](../atg/emergence/README.md)
+
+The roadmap orders eleven tests by the amount of new theory and computation they need. Each folder holds one study. Comparisons 02 and 06 separate the model calculations into subfolders so a reference calculation can be checked independently.
+
+| Study | Quantity to predict |
+| --- | --- |
+| [01 · Free chiral current](01-chiral-current/README.md) | Energy profile from relative entropy at moving cuts |
+| [02 · Critical chains](02-critical-chains/README.md) · [Ising](02-critical-chains/ising/README.md) · [XX](02-critical-chains/xx/README.md) | Block purity and sensitivity to a phase on one copy |
+| [03 · Rindler detector](03-rindler/README.md) | Excitation and de-excitation spectra |
+| [04 · Many currents](04-many-currents/README.md) | Effective channel count from stress and thermal flux |
+| [05 · Klein–Gordon field](05-klein-gordon/README.md) | Timelike response from two null translations |
+| [06 · Disjoint intervals](06-disjoint-intervals/README.md) · [Fermion](06-disjoint-intervals/fermion/README.md) · [Current](06-disjoint-intervals/current/README.md) | Modular transport between separated intervals |
+| [07 · Moving mirror](07-moving-mirror/README.md) | Energy flux around a radiation entropy maximum |
+| [08 · Schwinger model](08-schwinger/README.md) | Neutral mass and gauge-invariant correlations |
+| [09 · Transverse scalar field](09-transverse-scalar/README.md) | Separation and enclosing radius of two packets |
+| [10 · Sinh-Gordon theory](10-sinh-gordon/README.md) | Scattering phase and three-particle factorization |
+| [11 · JT gravity with a bath](11-jt-bath/README.md) | Radiation entropy and information recovery during evaporation |
+
+## Reading the results
+
+Start with [01](01-chiral-current/README.md). The later study briefs describe proposed tests. Their target formulas come from the reference theories.
+
+For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.
