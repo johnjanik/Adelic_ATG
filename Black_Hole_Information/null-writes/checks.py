@@ -292,21 +292,28 @@ def graph_check():
         odd = (pulse(np.pi/2)-pulse(-np.pi/2))/2
         require(abs(odd-brackets(middle,reads[1],e))<1e-14, "odd commutator")
         require(abs((pulse(.71)-pulse(-.71))/2-odd*np.sin(.71))<1e-14, "one sine")
-        def clock(u1, u2, early3, late3):
+
+        def clock(u1, u2, early3, late3, binary=False):
             def turn(density, amount):
-                diagonal = np.exp(1j*amount*np.diag(R))
+                diagonal = np.exp(1j*amount*np.diag(e if binary else R))
                 return diagonal[:,None]*density*diagonal.conj()[None,:]
 
-            stated = product(turn(delta,u1),bias,turn(third,2*early3))
+            # Third record has twice the log weight, but the same 0/1 projection.
+            factor = 1 if binary else 2
+            stated = product(turn(delta,u1),bias,turn(third,factor*early3))
             first = inv@stated@u
             kept = np.einsum('abcaec->be',first.reshape((n,)*6))
-            final = inv@product(X,turn(kept,u2),turn(third,2*late3))@u
+            final = inv@product(X,turn(kept,u2),turn(third,factor*late3))@u
             return np.trace(product(C,I,I)@final).real
 
         omega = np.log(1.5)
         quadrature = clock(0,np.pi/(2*omega),0,0)
         require(abs(quadrature-2*np.trace((reads[1]*w)@middle).imag*(-1))<1.e-13,
                 "signed orientation")
+        for shifts, weight in [((1,0,0,0),-1),((0,0,1,0),1),((0,0,0,1),-1)]:
+            value = clock(*shifts,binary=True)
+            want = plain*np.cos(1.)+weight*quadrature*np.sin(1.)
+            require(abs(value-want)<1e-13, "two-valued launch phase")
         for shifts in [(1.,0,0,0),(0,1.,0,0),(0,0,1.,0),(0,0,0,1.),
                        (1.,1.,0,0),(0,0,.8,.8),(.3,-.4,.1,-.51)]:
             phase = omega*np.dot(shifts,[-1,1,2,-2])
@@ -452,11 +459,20 @@ def precision():
     """Illustrative simultaneous Hoeffding guarantees, not optimal sample costs."""
     from math import ceil, log
     rows = []
-    for c in (.01, .001, 1.e-6, 3.e-10):
+    for c in (.01, .001, 1.e-6, 3.e-10, 1.4e-10):
         # Four probabilities each within c/4 imply half-difference error <= c/2.
         n = ceil(8*log(8/.05)/c**2)
         rows.append([fmt(c),fmt(n),fmt(4*n)])
     table("precision","certified_floor shots_per_setting shots_total", rows)
+    # Trace-square estimate for any of the phase probes, cf. record-region p. 10.
+    N = win.N
+    mass = sum(Q(1, win.lc[j]) for j in range(1, N+1))+Q(N+3, 2**N)
+    density = 16*(win.V[1]*mass/win.Z[0]**2)**2
+    omitted = 1/(b**11*win.lc[int(b**11)]*win.V[0])
+    # Two signs, then a half difference of two settings.
+    require(density<Q("21.087") and 4*density**2*omitted/8 < Q("7.28e-19")**2,
+            "uniform phase truncation")
+    print("Eleven reader transitions keep the odd response within 7.28e-19.")
     print("Four-setting confidence budgets computed at 95 percent for independent trials.")
 
 
