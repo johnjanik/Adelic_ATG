@@ -330,6 +330,77 @@ p('Projecting onto the opposite B branch removes Y and gives the inequality. The
 note('Precisely what has been located','This determines the directional participation of X and gives a noncommuting write and read test on each occupied axis. The original read effect, the physical switching equipment and the individual arithmetic transitions need not share this assignment.',True)
 p('If only a single position bit is known to be pure, this argument establishes one direction. Two proper families of cuts alone do not supply a pure bit of substantial weight on each.')
 end([('Earlier two-line criterion',rec(16)),('Conditional assignments',write(10)),('Operational limits',write(9))])
+
+
+begin(13,'Nonuniqueness I   /   All position histories held fixed','A transition can change its direction','Grant both cut families as fixed operators in the same ambient product net. Even grant every joint rational term separately. There is still freedom in assigning individual coherent transitions.')
+p('Put the first two records on u and the third on v. Let H be the parity of the sum of the 2-adic valuations on the first two records, taking values ±1. Let S be the sign of the leading nonzero 3-adic unit digit on the third. Values on the null sets of zero coordinates are immaterial.')
+equation(r'H=(-1)^{v_2(y_1)+v_2(y_2)},\qquad S=\chi_3(y_3),\qquad \chi_3(1)=1,\quad\chi_3(2)=-1.',15.1)
+p('Here the last two values refer to the unit modulo three. Its sign is fair under the third state, since the window restricts only valuations. H acquires twice the same valuation increment along every joint exchange. S is unchanged by multiplication by a square. Both signs commute with every J<sub>q</sub>.')
+heading('Conjugate the record embeddings')
+equation(r'W=\frac{1+H}{2}\otimes 1+\frac{1-H}{2}\otimes S,\qquad \widetilde\iota(A)=W\iota(A)W^*.',17)
+p('The signs are in the original arithmetic product. The self-adjoint unitary W centralizes the product density and fixes the position algebra pointwise. It fixes G, K and the position observables evolved under K at every duration. Hence products of any cut translates of these operators also agree exactly. The ambient translations are held fixed throughout.')
+p('An individual b = 3/2 step on the first arm changes the parity H. In the first placement it acts only on u. Its image in the second placement is')
+equation(r'W(w_b^{(1)}\otimes 1)W^*=w_b^{(1)}\otimes S.',18)
+note('Same observations, different records','The projection directions, their joint histories and the common exchange remain identical. One arithmetic record is purely on u in the first placement and uses both lines in the second. This example needs no added external sign. It does not move a nonconstant pure position bit to the opposite axis.',True)
+end([('Conserved signs',origin(3)),('Earlier placement freedom',rec(12)),('Original exchange',write(2))])
+
+
+begin(14,'What would distinguish the two realizations?   /   Coherent access','A test that sees the hidden sign','The unseen part of the first record has substantial weight. Changing its location is detectable if an individual transition can be compared with a cut.')
+p('Take the self-adjoint contraction C = (w<sub>b</sub> + w<sub>b</sub>*)/2 on arm one. Before the change it is invariant under the v translations. Afterwards it becomes C tensor S. Since S has zero mean and square one, the noninvariant v weight is now')
+equation(r'\Vert (1-\mathbf{1}_{\{0\}}(P_v))(C\otimes S)\Omega\Vert^2=\psi(C^2)=\frac{1+b^{-1}}{4}\psi(P_b)>0.169.',17)
+p('The last identity uses the two diagonal terms in C². No position-only comparison on page 13 can constrain this difference. A channel that measures the individual transition coherently and compares it to the independently moved copy would be additional data.')
+heading('A sufficient family of measurements')
+p('Suppose that in addition to the original position observables the real quadrature of every required single-arm rational transition is accessible. The ordered two-point version of the zero criterion extends to any self-adjoint operator, by testing the squared norm of the translated difference on Ω.')
+equation(r'e^{iuR} C_q e^{-iuR}=\frac{q^{-iu}w_q+q^{iu}w_q^*}{2},\qquad C_q=\frac{w_q+w_q^*}{2}.',16.5)
+p('With u log q = π/2 the missing imaginary quadrature follows. Thus if the full position algebra and each such C<sub>q</sub> are fixed by one translation, their generated arithmetic factor is fixed by that translation. Normal closure is enough for exact identification.')
+heading('Why measuring more joint transitions does not supply this')
+p('Products of positions and joint exchanges have only degrees (r,r,1/r²) before taking any external slices. Each single-degree projection is normal, so strong bounded limits cannot create a missing degree. A first-arm shift has degree (b,1,1). Extracting it by slicing with already identified full arms presupposes part of the structure at issue.')
+note('Scope of the ambiguity','A record equipped with separately addressable coherent arrows permits strictly more tests. Even then, rare arrows need not have a common positive weight over an increasing list of labels.',True)
+end([('Arithmetic phases',rec(2)),('Individual generators',rec(9)),('Interaction slices',detect(13))])
+
+
+begin(15,'Nonuniqueness II   /   Strength of an occupied direction','A second line of arbitrarily small weight','An exact second direction can be weak for every original position test. First consider a simple placement, then use a real cell of the original trace record to generate the second cut itself.')
+p('Use two copies of the same apparatus, one per line, with the prescribed reference law on each. Let D be an independent projection on u with probability ε strictly between zero and one. For any logical observable A use the embedding')
+equation(r'\Pi(A)=(1-D)A_u\otimes 1+D\otimes A_v.',18)
+p('Each component is a unital representation on its own block. Products, reference expectations and internal dynamics transported by Π are unchanged. In particular the exchange and any of its internal position histories have the same arithmetic statistics.')
+heading('Compare with the v cut')
+p('For a position projection B the directional mismatch is exactly ε times the mismatch of the pure v copy. This holds at every displacement. The same identity applies to any projection obtained from B by the internal evolution.')
+equation(r'D_v^{\Pi(B)}(a)=\epsilon\,D_v^{B_v}(a)\leq\epsilon.',18)
+p('Yet at the operator level, averaging its u translates gives the following weak limit in the product current model.')
+equation(r'\lim_{A\to\infty}\frac{1}{A}\int_0^A\!{\rm Ad}\,T_u(a)(\Pi(B))\,da=(1-\epsilon)p\,1+\epsilon B_v.',16.6)
+p('For a u-local operator, far translates commute with every fixed bounded u interval. Weak cluster points are scalar by irreducibility of the union, and the vacuum fixes the scalar. Apply this to each of the two coefficients.')
+table([('Weight ε','Raw mismatch at most','Gain to recover B on v'),
+       ('1/4','0.25','4'),
+       ('1/256','0.00390625','256'),
+       ('1/1,048,576','0.000000954','1,048,576')],[129,178,U-307],row=21)
+p('The projection can therefore be recovered algebraically for every nonzero ε. The inverse operation is poorly conditioned for small ε. This first example uses an independent control. The next construction identifies a pure v probe directly among the original positions.')
+end([('Interval embedding',detect(20)),('Earlier weak placement',write(12)),('Current multiplicity',em(17))])
+
+
+begin(16,'A cut generated by an original event   /   The tracial arm','Send one arithmetic cell to the other line','Use the second arm with its original trace. Take N ≥ 2 equal-probability real position cells with the first cell at the top of the window. The first shell has full finite-coordinate measure.')
+equation(r'p_0=\mathbf{1}_{\{x>1-V/N\}},\qquad \tau(p_0)=1/N.',18)
+p('Complete the partition by real quantiles. Equal-trace projections in the finite factor give matrix units. Identify this arm with M<sub>N</sub> tensor its first corner, with normalized product trace. Every original position projection commutes with the cells and therefore has a block diagonal form with entries B<sub>k</sub> in that corner.')
+heading('A reversible placement preserving the whole record')
+p('Place the matrix index k on v. Place the corner and a tracial auxiliary index j taking N−1 values on u, with independent vacuum restrictions as in the earlier local embedding. Use this permutation of basis states to conjugate the representation tensored with the auxiliary identity.')
+equation(r'(0,j)\longmapsto (0,j),\qquad (k,j)\longmapsto (j,k)\quad (1\leq k,j\leq N-1).',16)
+p('The permutation preserves the product trace and defines the embedding on every coherent matrix entry. Keep the first and third arms on u. With e the zero-index projection on v, each original position event, including joint events, now has the following form for two projections on u.')
+equation(r'\Pi(B)=B_0\otimes e+B_1^{\rm rest}\otimes(1-e),\qquad \Pi(p_0)=1\otimes e.',16)
+p('The second coefficient uses the j-indexed blocks. Therefore the change under any v translation is the product of the difference of the u projections and the difference of e and its translate. The first difference has norm at most one. The vacuum norm of the second is at most 2/√N.')
+equation(r'\sup_{B\ {\rm position}}\ \sup_a D_v^{\Pi(B)}(a)\leq 4/N.',18)
+note('An original projection remains visible','The cell p<sub>0</sub> itself lies entirely on v and has nonzero variance. The estimate holds for all original position events simultaneously. The auxiliary index implements a permitted placement. No arithmetic rule choosing this placement is assumed.')
+end([('Real measurement',detect(13)),('Matrix units and trace',detect(20)),('Window measure',window(3))])
+
+
+begin(17,'Reconstruction   /   No translation needed to isolate the rare event','Both cuts really can be reconstructed','In the example on page 16 start with the product origin wedge, its common vacuum boost and the full histories of the position measurements under that boost. No displaced translation is needed in this step.')
+p('Place the u coefficients inside a bounded positive interval and e inside a bounded negative v interval. Let A<sub>v</sub> be generated by the boost copies of the original cell e. This is a factor on its observed space. Indeed modular restriction identifies its vacuum flow with the restricted boost. A central element is fixed by that flow. A dilation-invariant vector is translation invariant by scaling the displacement to zero, hence is a vacuum multiple on the v line. Separation proves factoriality.')
+p('Both e and 1−e have full central support in A<sub>v</sub>. Multiplying a position by e isolates B<sub>0</sub> tensor e. The weak span of A<sub>v</sub> e A<sub>v</sub> contains the identity. The observed algebra therefore contains B<sub>0</sub> tensor 1 and likewise the other coefficient. The full boost history is exactly A<sub>u</sub> tensor A<sub>v</sub>, with A<sub>u</sub> generated by the coefficient histories. It includes the first arm’s nonconstant bit.')
+heading('Recover a nested cut on each observed factor')
+p('For each side take its initial probe algebra C, orient the scale parameter to contract towards zero for negative values, and form')
+equation(r'\mathcal{A}=\bigvee_s C_s,\quad \mathcal{P}=\bigvee_{s\leq0}C_s,\quad N=\mathcal{A}\cap\mathcal{P}^\prime.',16.7)
+p('The ambient exterior beyond the bounded interval commutes with the past and has cyclic vacuum. The history theorem gives a standard half-sided inclusion on the observed space. Reflect the left ray, reversing the modular sign. The inclusion is proper. Otherwise the past would be central and, by scaling, all copies would be central, contrary to factoriality and a nonconstant bit.')
+p('The two reconstructed groups act on separate observed factors. The 4/N bound still holds because only the product state and invariance of the vacuum were used. At its own intrinsic step the seed e lies in the gap A<sub>v</sub> intersected with N′. All translates by at least one step into the exterior commute with e.')
+note('Calibration limit','The construction uses the chosen continuous placement. The recovered groups need not equal independently marked physical translations. The bound holds for the recovered groups as well as the original ambient ones.',True)
+end([('History theorem',cut(3)),('Intrinsic step',cut(4)),('Exterior witness',cut(11)),('Modular restriction',takesaki)])
 c.save()
 with fitz.open(tmp/'body.pdf') as pdf:
     for pg,rect,data in formulas:
