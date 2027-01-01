@@ -382,7 +382,12 @@ def reciprocal():
     rows = []
     for width in (1.,.5,.25,.125,.0625,.03125,.015625,.0078125,.00390625,.001953125):
         r = width**2
-        direct = pi*r*weights@j0(2*np.sqrt(r*cells))@weights
+        bessel = j0(2*np.sqrt(r*cells))
+        direct = pi*r*weights@bessel@weights
+        # Moment reproduced by the tail on (0,width), kappa=1.
+        slope = -width*(bessel@weights)
+        require(np.max(np.abs(slope)) <= 2*width/pi, "local tail slope")
+        require(abs(pi*width*(weights@slope)+direct)<1e-13*r, "local tail phase")
         series = 0.
         term = 1.
         for n in range(25):
@@ -404,9 +409,12 @@ def reciprocal():
         re = -pi*r*weights@y0(2*np.sqrt(r*cells))@weights
         vac = 2*exp(-1-re)*np.sin(sig)
         require(0<vac<=cap and abs(contrast(1.))<2*imag*exp(-.5), "vacuum bound")
-        rows.append([fmt(l) for l in (width,r,rho,cap,vac,contrast(1.),alpha,contrast(alpha),energy)])
-    table("reciprocal","width area norm_cap vacuum_bound vacuum_pair unit_signal amplitude scaled_signal energy",rows)
-    print("Reciprocal field: Bessel signs, separable kernel, wave normalization and inverse fifth power checked.")
+        # Any deterministic local writer, normalized Weyl effect, target 1/2.
+        energy_floor = max(0, .5/(2*sqrt(8/pi)*r)-1)**2/width
+        require(contrast(alpha)>.5 and energy>energy_floor, "energy floor")
+        rows.append([fmt(l) for l in (width,r,rho,cap,vac,contrast(1.),alpha,contrast(alpha),energy,energy_floor)])
+    table("reciprocal","width area norm_cap vacuum_bound vacuum_pair unit_signal amplitude scaled_signal energy energy_floor_half",rows)
+    print("Reciprocal field: Bessel signs, separable kernel, local tail, normalization and energy bounds checked.")
 
 
 def precision():
