@@ -357,6 +357,26 @@ def bins():
     print("All binned labels through numerator 159 obey the strip and the doubling arm remains.")
 
 
+def high_shell():
+    """All ordinary shifts of bounded height are silent on part of the top real shell."""
+    from math import isqrt
+    rows=[]
+    for h in (4,8,16,32,64,128,256,512,1024,2048):
+        a = Q(1)
+        for p in range(2,h+1):
+            if all(p%d for d in range(2,isqrt(p)+1)):
+                a *= Q(p-1,p)
+        require(a>=Q(1,h),"top shell")
+        mass = a/(2*win.V[1])
+        direction = mass/4
+        tail = 1/(win.V[0]**3*h**2)
+        ratio = 4*tail**2/direction
+        require(ratio<=32*win.V[1]/(win.V[0]**6*h**3),"tail ratio")
+        rows.append([h,fmt(mass),fmt(direction),fmt(tail),fmt(ratio)])
+    table("ceiling","height cell_mass_floor position_floor tail_cap ratio_cap",rows)
+    print("The unscaled full pulse need not control the directional variance of the 3/4 event.")
+
+
 if __name__ == "__main__":
     frozen()
     contrast()
@@ -366,3 +386,4 @@ if __name__ == "__main__":
     finite_crossed_experiment()
     return_only()
     bins()
+    high_shell()
