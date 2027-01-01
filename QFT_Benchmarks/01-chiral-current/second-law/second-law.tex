@@ -1,0 +1,381 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={An entropy law for nested arithmetic observations},
+pdfsubject={Replica entropy, half-sided translations and the limits of a gravitational interpretation},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.D}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Nested observations and the second law\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{54b9d05}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/54b9d059a7c7d6f8f5f1cee639c64d392c3bee76/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/second-law/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+\pg{01}{A second law from nested observations}{THE RESULT AND ITS LIMIT}
+What can Adelic ATG derive before it has a metric area? Fix a state, a common reference and two nested algebras of accessible observations. The later algebra contains fewer observables. We derive an entropy balance by asking how much information about the position of one perturbed copy is lost under restriction.
+
+\boxx{\tagline{Result}For every finite number of independent replicas the loss is nonnegative. As the number of possible positions increases it converges to
+\[
+ \underbrace{\Delta S_b-\Delta S_a}_{\text{change of matter entropy excess}}
+ +\underbrace{\K_a-\K_b}_{\text{correction from replica entropies}}
+ =D_a-D_b\ \ge 0 .
+\]
+Here $\Delta S$ is measured from the reference at each cut, $\K$ is the one-sided modular energy change and $D$ is relative entropy. The split requires finite terms. The information argument works even when the split is unavailable.}
+
+\begin{center}
+\includegraphics[width=\linewidth]{checks.pdf}
+\end{center}
+{\small Panel A uses the arithmetic doubling state. Panel B uses two current modes with exact nesting. The matter contribution can have either sign. The two tests have distinct preparations. Points are calculations, lines guide the eye.}
+
+\subh{What remains to be explained}
+The result is an intrinsic law of restriction for a fixed experiment. Neither proper half-sided translations on the original finite corner nor a physical horizon follow. No function of the intervening matter state normalized to zero in vacuum can always supply the correction. A reconciliation with gravity needs a response extending beyond those observables. The proofs and checks below use nats and $\hbar=c=k_{\rm B}=1$.
+
+
+\pg{02}{An entropy experiment with no area input}{HIDE THE LOCATION OF ONE SIGNAL}
+Let $N=M_b\subset M=M_a$ for $a<b$, with a common unit. Restrict the same normal states $\rho,\sigma$ to each algebra $X$ and take $\sigma$ faithful. Put $D_X=D(\rho_X\Vert\sigma_X)$, assuming $D_M<\infty$. The labels $a,b$ denote the order of access. No elapsed time appears.
+
+\subh{Compare the perturbed record with blank copies}
+On $X^{\bar\otimes n}$ put $\rho_X$ at position $i$ and $\sigma_X$ in every other position. Call this product state $r_i^X$ and its uniform average $u_n^X$. We can form the average by a common cyclic permutation of all parts of each record. The same average results from forgetting a uniform position label.
+\[
+ r_i^X=\sigma_X^{\otimes(i-1)}\otimes\rho_X\otimes\sigma_X^{\otimes(n-i)},
+ \qquad u_n^X=\frac1n\sum_{i=1}^n r_i^X .
+\]
+First use ordinary density matrices with finite entropies. Write $\Delta S_X=S(\rho_X)-S(\sigma_X)$ and let $B_{X,n}=S(u_n^X)-nS(\sigma_X)$. Subtract the average branch entropy from the entropy of the mixture. The resulting Holevo information about the position is
+\[
+ \chi_{X,n}=B_{X,n}-\Delta S_X
+            =\frac1n\sum_{i=1}^n D(r_i^X\Vert u_n^X).
+\]
+The last expression defines $\chi$ for arbitrary von Neumann algebras. It measures classical--quantum mutual information. A single measurement need not extract all of it.
+
+\boxx{\tagline{Finite-replica law}Restrict each branch to $N^{\bar\otimes n}$. The average restricts to its corresponding average. Data processing gives
+\[
+ 0\le \G_n=\chi_{M,n}-\chi_{N,n}
+ =\Delta S_N-\Delta S_M+\underbrace{B_{M,n}-B_{N,n}}_{C_n}.
+\]
+Thus the compensating term is itself obtainable from entropy differences on two specified mixtures, before introducing any modular Hamiltonian.}
+
+In a matrix inclusion that discards system $A$ and retains $B$, $\G_n$ is the conditional mutual information $I(i:A^n\mid B^n)$. At $n=1$ the label is known and $\G_1=0$. The nontrivial test is the limit.
+
+
+\pg{03}{Why the limit is exact}{ONE SIGNAL, TWO ALGEBRAS}
+Define $R_{X,n}=D(u_n^X\Vert\sigma_X^{\otimes n})$. Donald's ensemble identity, additivity on product states and permutation symmetry give
+\[
+ D_X=\chi_{X,n}+R_{X,n},\qquad
+ \chi_{X,n}=D(r_1^X\Vert u_n^X).
+\]
+All terms are finite. Restrict the last comparison to the first position. Then
+\[
+ D_X\ \ge\ \chi_{X,n}\ \ge\
+ D\!\left(\rho_X\ \middle\Vert\ (1-1/n)\sigma_X+\rho_X/n\right).
+\]
+The right side tends to $D_X$ by lower semicontinuity and the upper bound. Hence $R_{X,n}\to0$. This proof needs neither a trace nor an inverse density. For finite matrices the single-algebra limit is the result of \source{0704.0046}{Csisz\'ar, Hiai and Petz}, Theorem~1.
+
+\subh{The loss increases with the number of positions}
+For any pair of nested algebras, denote the relative entropy drop from the larger to the smaller by $G(\rho)$, keeping the reference fixed. For a finite ensemble with average $\bar\rho$, subtract Donald's identities on the two algebras to obtain
+\[
+ \sum_i p_i G(\rho_i)-G(\bar\rho)=\chi_M-\chi_N\ge0 .
+\]
+Thus $G$ is convex. The residual $R_{M,n}-R_{N,n}$ is precisely this drop for the averaged state on $n$ copies. Append a blank slot. The drop is unchanged by additivity. Average over the location of this extra blank. The result is $u_{n+1}$, so convexity makes the residual decrease.
+\[
+ \boxed{0=\G_1\le\G_n\le\G_{n+1}\ \uparrow\ D_M-D_N.} \tag{1}
+\]
+At every fixed $n$ the gain telescopes along nested chains. For product experiments, the limiting gain adds by additivity of relative entropy. A shared position can correlate different experiments at finite $n$.
+
+\boxx{\tagline{Recovering the correction}Whenever the entropy differences exist, $B_{X,n}\to\Delta S_X+D_X=\K_X$. For matrices the last equality follows by expanding the logarithms with $K_X=-\log\sigma_X$. Thus $C_n\uparrow\K_M-\K_N$. The cut potential $\Delta S_X-\K_X=-D_X$ is normalized to zero on the reference.}
+
+
+\pg{04}{What replication costs and when it converges}{PRECISION AND UNIFORMITY}
+\tagline{The limit tolerates biased positions}For weights $p_i$, let $u_p=\sum p_i r_i$. The residual at the larger algebra obeys
+\[
+ R_{M,p}\le \sum_i p_i\big[D_M-D(\rho\Vert(1-p_i)\sigma+p_i\rho)\big].
+\]
+Restrict each comparison to its own signal slot. The bound tends to zero for a fixed pair of states whenever $\max_i p_i\to0$. If $\rho\le c\sigma$ as positive functionals, order in the second argument and homogeneity inside the logarithm bound each bracket by $\log[1+(c-1)p_i]$. Jensen's inequality gives
+\[
+ 0\le (D_M-D_N)-\G_p\le R_{M,p}
+ \le\log\left[1+(c-1)\sum_i p_i^2\right].
+\]
+
+\subh{A low-height average on finite registers}
+Take $n=2^k$. Each local cyclic shift of replica registers is a basis permutation of dyadic height zero. With one common $k$-bit random seed across sites the average on density matrices is
+\[
+ \mathcal T_n=n^{-1}\sum_{j=0}^{n-1}
+ \bigotimes_s\operatorname{Ad}P_{s,j}.
+\]
+Here $P_{s,j}$ shifts site $s$ by $j$ positions. The largest entry height of this density map is at most $k$ in bits. Across a split with at least one two-level register on each side its product expansion needs exactly $n$ terms. A marker on each side gives the diagonal probability matrix $I_n/n$ of rank $n$. Independent shifts instead give rank one and agreement $1/n$.
+
+This is a shared operation, with $\log_2 n$ common bits and $n$ product terms. Its logarithmic price per replica vanishes. The finite gain per signal can itself disappear after division by $n$. The \prev{atg/inclusions/atg-inclusions.pdf}{ATG height condition} alone neither enforces this comparison nor pays for measuring all entropies.
+
+\boxx[alert]{\warn{Order of limits}In the half-line theory put a coherent pulse $\sqrt n f$ between the cuts with probability $1/n$, otherwise vacuum. Mean energy is fixed. If $d=D_a(\omega_f\Vert\omega)>0$, the drop is at least $d-H_2(1/n)$ by the binary mixing bound and locality at $b$. Yet revealing the independent activity flag bounds the position information by $(\log n)/n$. Thus convergence is not uniform even at fixed mean energy. Here $H_2$ uses nats.}
+
+
+\pg{05}{When the matter term suffices by itself}{THE ORIGINAL ARITHMETIC CORNER}
+Let $M$ be finite with normalized trace $\tau$ and unital inclusion $N\subset M$. Write $E$ for the trace-preserving conditional expectation onto $N$. Write $r,h$ for the trace densities of $\rho,\sigma$ respectively. Restriction gives densities $Er,Eh$ in $N$. Use finite entropies and integrable logarithms in the pairings below. Put
+\[
+ S_\tau(r)=-\tau(r\log r),\qquad J(r)=S_\tau(Er)-S_\tau(r).
+\]
+Since $\tau(r\log Er)=\tau(Er\log Er)$ by spectral truncation, $J(r)=D(r\Vert Er)\ge0$. Thus absolute trace entropy increases on restriction. On matrices with normalized trace $S_\tau$ equals ordinary von Neumann entropy minus $\log d$ for dimension $d$. This offset cancels in the excess at a given cut.
+
+\boxx{\tagline{Criterion}For the excess over the arithmetic reference,
+\[
+ \delta S:=\Delta S_N-\Delta S_M=J(r)-J(h).
+\]
+Assume the trace is an allowed input. Then $\delta S\ge0$ for every input in the domain if and only if $Eh=h$, equivalently $\sigma\circ E=\sigma$. Indeed $r=\one$ gives $-J(h)$, forcing equality of the two densities. The converse follows from $J(r)\ge0$.}
+
+The replica argument uses product traces, so it gives the same correction with this entropy convention. Explicitly,
+\[
+ L:=\K_M-\K_N=(\rho-\sigma)(\log Eh-\log h).
+\]
+When $Eh=h$, $L=0$ and the entire gain equals $J(r)$. In the \prev{atg/measured/atg-measured.pdf}{arithmetic window}, $s=-\log x_\infty\ge0$, $h=(V/Z)e^s$ with finite mean depth, and $K_\sigma=\log(Z/V)-s$. The lower bound on $h$ and trace integrability allow the trace test.
+
+\subh{Which inclusions pass?}
+The \prev{atg/sufficiency/README.md}{arithmetic expectations of Foundations 24} preserve both laws by construction. Their ranges pass the criterion. Invariance under the modular group alone only guarantees an expectation preserving $\sigma$ under the usual Takesaki hypotheses. It need not be the trace expectation. A proper half-sided translation with a standard vacuum cannot arise on this recurrent corner by the argument of \emerge, pp.~2--3.
+
+
+\pg{06}{Two doubling records give opposite signs}{FINITE COMPUTATION}
+Use two conditioned doubling blocks $A,B$ with $q=\operatorname{diag}(2,1)/3$ and reference $q\otimes q$. Restrict from $AB$ to $B$. The later algebra is invariant under the reference modular group for all times. Averaging $A$ with $q$ preserves the reference, while averaging with $\one/2$ preserves the trace. They differ.
+
+Expanding the product logarithm gives a useful independent check. With $p$ the probability of level 1 on $A$,
+\[
+ L=(p-1/3)\log 2,\qquad
+ \delta S+L=D(\rho_A\Vert q)+I_\rho(A:B).
+\]
+The gain vanishes precisely for $q\otimes\rho_B$, including changes visible at $B$. The correlation term can carry the entire gain.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Preparation & $\delta S$ & $L$ & Gain\\
+\midrule
+Maximally mixed $A$ & $-0.056633$ & $0.115525$ & $0.058892$\\
+$p=0.1$ on $A$ & $0.311431$ & $-0.161734$ & $0.149697$\\
+Change only $B$ & $0$ & $0$ & $0$\\
+Classical correlations & $0.123969$ & $0$ & $0.123969$\\
+Bell mixture & $0.760444$ & $0.092420$ & $0.852863$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows are diagonal products with $B$ unchanged. The classical mixture puts half its weight on the reference and half on perfectly matched $q$ labels. The final state puts $80\%$ on $|\Phi^+\rangle$ and $20\%$ on the reference. The \code{blocks.py}{matrix calculation} checks both expressions for the gain within $3\times10^{-16}$ nats.
+
+\subh{Forget the location of the maximally mixed record}
+For the first row, $\G_n$ at $n=1,2,4,16$ is $0,0.028317,0.043394,0.054991$. At $65\,536$ positions the value is $0.05889056$, within $9.54\times10^{-7}$ of the limit. The \code{slots.py}{replica calculation} groups strings by the number of excited labels and checks small samples against density matrices. No fit enters the limit.
+
+{\small \code{blocks.csv}{State table}\quad \code{slots.csv}{Small ensembles}\quad \code{powers.csv}{Powers of two}\quad \code{checks.txt}{Checks and precision}}
+
+
+\pg{07}{How much of the correction is forced?}{EXPECTATIONS AND NONLINEAR ALTERNATIVES}
+The replica protocol gives $L$ without assuming that the correction is a mean observable. We can separately ask whether any other observable could work on the same inputs.
+
+\boxx{\tagline{Affine uniqueness}On finite matrices with faithful reference, let $F$ depend affinely on the input, vanish on $\sigma$ and obey $\delta S+F\ge0$ for all inputs. Then $F=L$. In particular the expectation of a fixed operator is determined up to its reference offset.}
+
+\subh{Proof by rare mixing}
+Write $G=D_M-D_N$ and $r_t=(1-t)\sigma+t\rho$ in state notation. The mixture identity gives
+\[
+ 0\le G(r_t)\le D_M(r_t\Vert\sigma)
+ \le t\,[D_M(\rho\Vert\sigma)-D_M(\rho\Vert r_t)]=o(t).
+\]
+The last step uses lower semicontinuity at $t=0$ and finiteness of $D_M$. Consequently
+\[
+ 0\le G(r_t)+t(F-L)(\rho)\qquad\Longrightarrow\qquad F(\rho)\ge L(\rho).
+\]
+If $\rho\le c\sigma$, take $0<u<1/c$ and use the same result on $(\sigma-u\rho)/(1-u)$. Its convex combination with $\rho$ gives $\sigma$, so both inequalities are equalities. This covers all matrix states. For the arithmetic window on p.~5, $h\ge c_0\one$ also gives equality on all bounded densities. For a fixed observable with absolutely integrable means, normalize $r\wedge k\one$ and let $k\uparrow\infty$. Monotone convergence against the positive and negative parts of each observable extends equality to the integrable domain.
+
+For the doubling product with $p=1/3\pm10^{-4}$, testing both signs restricts a coefficient multiplying $L$ to approximately $[0.99967541,1.00032462]$. The gain starts at $(9/4)(p-1/3)^2$, while $L$ is linear. The interval shrinks to one point.
+
+\boxx[alert]{\warn{What positivity leaves open}For any $\lambda\ge0$ the correction $F_\lambda=L+(\lambda-1)G$ gives gain $\lambda G$. These choices telescope, add on independent systems, vanish on the reference and agree to first order on smooth matrix perturbations. They generally depend nonlinearly on the state. The inequality by itself leaves this freedom.}
+
+
+\pg{08}{What survives at a chiral cut}{TYPE III AND COMMON TRACES}
+In the continuous fluctuation representation selected in \emerge, pp.~10--13, the multiplication operator $p>0$ on one-particle profiles generates translations. Let $P_+$ be its second quantization as an additive generator. Then
+\[
+ T(x)=e^{\ii xP_+},\qquad M_x=T(x)M_0 T(x)^*,\qquad M_b\subsetneq M_a .
+\]
+The vacuum is translation invariant, cyclic and separating. The modular group of $M_0$ scales translation parameters by $e^{-2\pi t}$. This gives a proper half-sided modular family with the chosen right orientation. The discrete arithmetic clock alone does not select this representation.
+
+\subh{How to include the von Neumann term}
+Equations on pp.~2--3 using relative entropy hold directly for normal states of the type III algebras. An absolute density-matrix entropy of $M_x$ is unavailable. To resolve the two contributions, exhaust each cut by increasing finite symplectic mode algebras as in \prior{pp.~4--8}. At fixed $n$, tensor the exhaustions and use continuity of Araki relative entropy from below for every branch. With $j$ the mode cutoff,
+\[
+ \lim_{j\to\infty} B_{x,n,j}=\Delta S_x+\chi_{x,n}
+ \quad\text{whenever}\quad \lim_{j\to\infty}\Delta S_{x,j}=\Delta S_x
+\]
+with finite regulated terms. Now let $n\to\infty$. The earlier study gives this split for finite coherent mixtures and the shears on p.~10. For other states the split requires proof. The two mode grids need not be nested across cuts. Apply data processing to the actual nested algebras. For a different regulator see \source{2312.07646}{Kudler-Flam et al., Theorem II.3}.
+
+\subh{Why a common crossed-product trace is delicate}
+For the usual single chiral current on the compactified line, \source{1706.06070}{Longo, Tanimoto and Ueda, Appendix A} exclude a faithful normal expectation between properly nested interval algebras. This rules out a unital normal embedding of their continuous cores extending the inclusion, intertwining the dual actions and preserving the semifinite traces.
+
+Indeed the restricted larger trace would be semifinite, giving a unique trace-preserving expectation. The dual actions scale both traces equally. Conjugation therefore preserves the expectation by uniqueness. Restricting to fixed points would give the forbidden expectation. This argument leaves room for weights or additional degrees of freedom.
+
+
+\pg{09}{A rate fixed by half-sided translations}{ENERGY OF THE LEAST COSTLY EXTENSION}
+Assume the vacuum translation family on p.~8, a normal state $\rho$ on $B(\Ha)$ and $D_a<\infty$. Let $\Theta_\rho(x)$ be the infimum of $\|P_+^{1/2}\xi\|^2$ over all unit vectors inducing the same state as $\rho$ on $M_x$. Use $+\infty$ outside the form domain.
+
+\boxx{\tagline{Imported result}Theorem 1 of \source{2611.11920v1}{Faulkner, arXiv 2611.11920v1}, a preprint, gives
+\[
+  D_a-D_b=2\pi\int_a^b \Theta_\rho(x)\dd x .
+\]
+The asymptotic relative entropy is finite by monotonicity. On $x>a$, $\Theta_\rho$ is finite, continuous and nonincreasing. Thus the potential $-D_x$ has nonnegative, nonincreasing derivative. The sign and the replica limit on pp.~2--3 are independent of this theorem.}
+
+\subh{Convergence of the replica rates}
+Translate all $n$ copies together. The vacuum tensor power is again cyclic and separating, and the positive generator is $\sum_i P_{+,i}$. Form the global mixture $u_n$ as on p.~2. Its restriction has relative entropy $R_{x,n}\le D_x$. Applying the same theorem to this family yields
+\[
+ g_n(x):=-\partial_x\chi_{x,n}
+ =2\pi[\Theta_\rho(x)-\Theta^{(n)}_{u_n}(x)] .
+\]
+The integral of $g_n$ on any subinterval of $(a,\infty)$ is the finite-replica gain. By (1) these integrals increase with $n$ from zero. Continuity gives the pointwise ordering. Moreover, by monotonicity of the second minimum,
+\[
+ 0\le 2\pi\Theta_\rho(x)-g_n(x)
+ \le \frac{R_{a,n}-R_{x,n}}{x-a}
+ \le \frac{R_{a,n}}{x-a}.
+\]
+So the rates converge uniformly on $x\ge a+\delta$ for every $\delta>0$. This controls derivatives without formally differentiating a limit.
+
+\tagline{Meaning}Where the entropy split holds, $\partial_x(\Delta S_x-\K_x)=2\pi\Theta_\rho(x)$ as a combined derivative. For a coherent pulse the minimum equals the remaining integrated null energy by differentiating its boost integral. In general this minimum need not equal the energy of the actual preparation or a local flux.
+
+
+\pg{10}{The interval between cuts cannot suffice}{AN EXACT OBSTRUCTION}
+Could an entropy functional of all matter between $a$ and $b$ supply the correction? Consider the relative commutant $I=M_a\cap M_b'$. For the chiral vacuum take nonzero, nonnegative smooth bumps $g,h$ with compact supports strictly left of $a$ and strictly right of $b$, respectively. Prepare
+\[
+ \Psi_\eps=U_\eps\Omega,\qquad
+ U_\eps=\exp\!\big(\ii\eps\Phi(g)\Phi(h)\big).
+\]
+The two fields commute strongly. Their bounded spectral functions belong to $M_a'$ and $M_b$ respectively. Both commute with $I$, so joint spectral calculus gives
+\[
+ \langle\Psi_\eps,O\Psi_\eps\rangle=\langle\Omega,O\Omega\rangle
+ \qquad(O\in I,\ \eps\in\R).
+\]
+Even the full restricted state is unchanged. The construction works for an enlarged bounded interval around the cuts by choosing the supports farther out.
+
+\subh{The exterior entropy change is linear and signed}
+Use the shear computation in \prior{pp.~7--10}. A cut $c$ before both supports has $D_c=O(\eps^2)$ because the unitary acts inside and the linear modular term cancels. Thus $0\le D_b\le D_a\le D_c$. To the right of $a$ the first variation of the stress is
+\[
+ t(v)=h'(v)\int \frac{g(u)}{(v-u)^2}\dd u.
+\]
+The difference of the two boost weights is constant on the support of $h$. Integration by parts gives
+\[
+ L'(0)=2\pi(b-a)\int t(v)\dd v
+ =4\pi(b-a)\iint\frac{g(u)h(v)}{(v-u)^3}\dd u\dd v>0 .
+\]
+Hence $\delta S=-\eps L'(0)+O(\eps^2)$. At cuts 0 and 1 the earlier example gives $L'(0)=0.07369021919\ldots$.
+
+\boxx[alert]{\warn{Consequence}Every correction depending only on this interval state and vanishing in vacuum fails for small positive $\eps$, even if nonlinear. A constraint carrying exterior information could evade this test. The joint unitary defines field states. Its availability under a fixed arithmetic preparation budget remains open.}
+
+
+\pg{11}{A bounded observable cannot do the job}{RARE PREPARATIONS AT FIXED MEAN ENERGY}
+Even access to the whole field leaves a constraint on a proposed measuring device. Assume it outputs the expectation change of a fixed bounded self-adjoint $W$. Allow finite mixtures of vacuum and gap-supported coherent pulses, with mean translation energy at most $E_*>0$. Can the output compensate the entropy of every such input?
+
+\subh{Test with a weakly populated strong pulse}
+Take $f$ smooth, real, nonzero and supported strictly between $a$ and $b$. For the displacement $\rho_R=\omega_{Rf}$ we have
+\[
+ E_R=R^2\pi\int |f'|^2,\qquad
+ d_R=D_a(\rho_R\Vert\omega)=2\pi^2 R^2\int (v-a)|f'(v)|^2\dd v .
+\]
+The later state is vacuum by locality. In $\rho_{R,t}=(1-t)\omega+t\rho_R$ take $0<t<1$ with $t E_R\le E_*$. The actual matter term follows from \prior{p.~4},
+\[
+ \delta S(\rho_{R,t})=-t d_R+D_a(\rho_{R,t}\Vert\omega)
+                     =-t d_R+o_R(t).
+\]
+Indeed the entropy at $a$ is exactly the Holevo information of the two branches. The rare mixing bound on p.~7 controls the last term for each fixed $R$. A putative compensation would give
+\[
+ 0\le t[(\rho_R-\omega)(W)-d_R]+o_R(t).
+\]
+First take $t\downarrow0$. Thus $2\|W\|\ge(\rho_R-\omega)(W)\ge d_R$ for every finite $R$. Now let $R$ grow. This contradicts boundedness.
+
+\boxx{\tagline{Scope}No fixed bounded expectation, even on the global Hilbert space, restores the exact inequality on this class. A finite outcome measurement with fixed finite scores also gives such an expectation. The pulse at full amplitude need never be used as a standalone budgeted input.}
+
+A mean energy bound leaves these rare branches available. A uniform branch bound, a restricted arithmetic preparation class, nonlinear processing or approximation at fixed absolute tolerance changes the problem. The contradiction takes two successive limits. It supplies no uniform finite error threshold.
+
+
+\pg{12}{A numerical test with nested current modes}{EXACT INCLUSION AT FINITE RESOLUTION}
+Choose two oscillator pairs from the current, centered at $-1.25$ and $1.25$. In the local coordinate $u$ use $f=(1-u^2)_+^4$ and $-f'$. Rescale to $[X_j,P_j]=2\ii$ and vacuum covariance $\nu\one$ on each pair. An early cut before both supports admits $A,B$. A later cut in the gap retains $B$. Dropping $A$ gives a true inclusion of probe algebras. These cuts differ from those on p.~10.
+
+For positive-frequency norm $\int_0^\infty p|\widehat f(p)|^2\dd p$, the transform is $768j_4(p)/p^4$ with spherical Bessel function $j_4$. Between the two supports the covariance kernel is $-1/(v-u)^2$ in common spatial coordinates. We find
+\[
+ \nu=1.11745241865,\qquad
+ w=\operatorname{Cov}(X_A,P_B)=0.01129093649.
+\]
+Act with $e^{\ii\eps X_A X_B}$. The two momenta shift by $2\eps$ times the other position. The joint entropy is unchanged. At the later cut its derivative is $2w\operatorname{arctanh}(1/\nu)=0.032652662$ by the thermal one-mode first law.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\eps$ & $\delta S$ & $L$ & Gain\\\midrule
+$-0.0010$ & $-29.42608$ & $35.90918$ & $6.48310$\\
+$-0.0001$ & $-3.23300$ & $3.29783$ & $0.06483$\\
+$\phantom{-}0.0001$ & $3.29753$ & $-3.23270$ & $0.06483$\\
+$\phantom{-}0.0010$ & $35.87871$ & $-29.39615$ & $6.48256$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small All entropy columns are in $10^{-6}$ nats. See \code{current.py}{calculation} and \code{current.csv}{full table}.}
+
+\subh{Independent evaluation of the two terms}
+For covariance $V$ and commutator matrix $2\ii\Omega$, choose $RVR^T=\one$. Positive eigenvalues $s$ of $H=\ii R\Omega R^T$ give occupations $(1/s-1)/2$. Sum the oscillator entropies. Separately, the reference Gibbs form gives $\K=\frac12\Tr[R^T f_0(H)R\,\delta V]$ with $f_0(s)=\operatorname{arctanh}(s)/s$, using the reference $V$. The measured central slope was $0.032652659$. This checks a nested pair, without estimating the full half-line values.
+
+
+\pg{13}{Where the gravitational question begins}{INTERPRETATION AND TESTS}
+\tagline{What has been derived}For a given nested experiment, copies and a common reference give an entropy difference with a fixed sign. The replica construction derives its correction from von Neumann entropy excesses alone wherever these exist. Its limit equals a modular expectation difference. This conclusion uses standard quantum information identities. It is available in ATG and applies beyond it.
+
+\tagline{What is chosen}The direction of restriction, the states and the experiment must be specified. Reversing access reverses the difference. Replacing the state at the second cut by a fresh preparation, or independently refitting the reference, invalidates the restriction argument. The law concerns excesses. An absolute entropy change also contains the change on the background. Stationarity of that background would remove this offset.
+
+\subh{A test for an independent proposal}
+Let $F_{a,b}$ be a proposed change of a second entropy contribution, measured from a background with stationary total entropy. The physical inequality for the same matter states requires exactly
+\[
+ F_{a,b}\ \ge\ L-(D_a-D_b).
+\]
+Matching $L$ suffices and yields the full predicted gain. The signed states on p.~10 force $F'_{a,b}(0)=L'(0)$ for any differentiable candidate vanishing on the vacuum. The independent finite-matrix test on p.~7 fixes all orders for expectation changes. Applying either test requires a candidate calculated without using the target inequality to define it.
+
+\boxx{\tagline{Next test}Seek an arithmetic constraint or shared boundary observable with the response on p.~10 even though all intervening matter observables are unchanged. Then test preparations with identical local energies and different correlations, as on p.~6. For a product reference, changing correlations at fixed marginals leaves the correction fixed while the gain changes.}
+
+If geometry supplies area response $\eta$ to the weighted stress and entropy density $s_A$, the linear test yields $s_A\eta=2\pi$ as in \prior{p.~9}. It does not separate these constants, identify Newton's constant or derive a horizon. For comparison, \source{1105.3445}{Wall} uses a physical horizon and gravitational focusing. \source{2405.00847}{Faulkner and Speranza} study gravitational algebras with additional constraints and discuss operator-valued weights. Neither identification follows from the replica loss alone.
+
+\end{document}
