@@ -336,9 +336,87 @@ def placements():
     print("Fixed internal statistics, variable second-line slices: checked both tag controls.")
 
 
+def reciprocal():
+    """Opposite null intervals on the same massive sector. No finite-graph data."""
+    import numpy as np
+    from math import exp, log, pi, sqrt
+    from scipy.special import j0, y0, kv, spherical_jn
+    from scipy.integrate import quad
+    from numpy.polynomial.legendre import leggauss
+
+    # Normalized polynomial current f=2x(1-x) on (0,1).
+    # Its Fourier transform is 2*exp(ip/2)*j1(p/2)/p.
+    def abs_ft(p):
+        return 2*spherical_jn(1,p/2)/p
+    for p in (.01, 1., 3., 20.):
+        value = quad(lambda x:2*x*(1-x)*np.cos((x-.5)*p),0,1)[0]
+        require(abs(value-abs_ft(p))<1e-13, "polynomial transform")
+    # Integral to 2A with the exact Bessel boundary term.
+    A = 60.
+    n2 = quad(lambda p:p*abs_ft(p)**2, 0, 2*A, limit=200)[0]
+    require(abs(n2+spherical_jn(0,A)**2+spherical_jn(1,A)**2-1)<1e-12, "unit norm")
+    for z in [1.,.25,.01,.001,.0001,1.e-6]:
+        ans = 2*kv(0,2j*sqrt(z))
+        require(abs(ans+pi*y0(2*sqrt(z))+1j*pi*j0(2*sqrt(z)))<1.e-13,"imaginary sign")
+        series = 0j
+        term = 1.
+        harm = 0.
+        for n in range(24):
+            series += term*(2*harm-2*np.euler_gamma-log(z)-1j*pi)
+            harm += 1/(n+1)
+            term *= -z/((n+1)**2)
+        require(abs(ans-series)<1e-13, "separable coefficients")
+    x,w = leggauss(90)
+    x,w = (x+1)/2, w/2
+    weights = w*2*x*(1-x)
+    cells = np.outer(x,x)
+    rows = []
+    for width in (1.,.5,.25,.125,.0625,.03125,.015625,.0078125,.00390625,.001953125):
+        r = width**2
+        direct = pi*r*weights@j0(2*np.sqrt(r*cells))@weights
+        series = 0.
+        term = 1.
+        for n in range(25):
+            series += term*(6/((n+2)*(n+3)))**2
+            term *= -r/((n+1)**2)
+        sig = pi*r*series/9
+        require(abs(direct-sig)<1.e-13*r and 1-r/4<=series<=1, "two kernel integrals")
+        rho = 4*r*exp(r)*(abs(log(r))+8+2*r)/pi**2
+        imag = 4*r*exp(r)/pi
+        z = exp(2)*rho
+        # Use sharper first-order factor from the sandwich derivative.
+        cap = min(2.,2*imag*(1+exp(2)*((1-z)**(-2)-1))) if z<1 else 2.
+        alpha = 9/(4*r)
+        contrast = lambda a:exp(-.5)*np.sin(2*a*sig)
+        energy = alpha**2*4*pi/(3*width)
+        require(abs(contrast(alpha)-exp(-.5)*np.sin(pi*series/2))<1e-14, "amplified pulse")
+        require(abs(energy*width**5-27*pi/4)<1.e-13, "inverse fifth power")
+        # Exact vacuum commutator for the normalized Weyl pair.
+        re = -pi*r*weights@y0(2*np.sqrt(r*cells))@weights
+        vac = 2*exp(-1-re)*np.sin(sig)
+        require(0<vac<=cap and abs(contrast(1.))<2*imag*exp(-.5), "vacuum bound")
+        rows.append([fmt(l) for l in (width,r,rho,cap,vac,contrast(1.),alpha,contrast(alpha),energy)])
+    table("reciprocal","width area norm_cap vacuum_bound vacuum_pair unit_signal amplitude scaled_signal energy",rows)
+    print("Reciprocal field: Bessel signs, separable kernel, wave normalization and inverse fifth power checked.")
+
+
+def precision():
+    """Illustrative simultaneous Hoeffding guarantees, not optimal sample costs."""
+    from math import ceil, log
+    rows = []
+    for c in (.01, .001, 1.e-6, 3.e-10):
+        # Four probabilities each within c/4 imply half-difference error <= c/2.
+        n = ceil(8*log(8/.05)/c**2)
+        rows.append([fmt(c),fmt(n),fmt(4*n)])
+    table("precision","certified_floor shots_per_setting shots_total", rows)
+    print("Four-setting confidence budgets computed at 95 percent for independent trials.")
+
+
 if __name__ == "__main__":
     weights()
     slices()
     echo()
     graph_check()
     placements()
+    reciprocal()
+    precision()
