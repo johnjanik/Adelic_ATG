@@ -1,7 +1,61 @@
-# 01 · Free chiral U(1) current
+# 01 · Reading a chiral pulse
 
-[QFT benchmarks](../README.md) · [Roadmap](../../Black_Hole_Information/QFT_BENCHMARKS.md) · [Selected representation](../../atg/emergence/README.md) · [Earlier pulse checks](../../Black_Hole_Information/null-bound/README.md)
+[Eight-page study](chiral-current.pdf) · [Protocol](PROTOCOL.md) · [All QFT benchmarks](../README.md) · [Roadmap](../../Black_Hole_Information/QFT_BENCHMARKS.md)
 
-Can ordered arithmetic correlations recover the local energy of an undisclosed coherent pulse? Use a fixed preparation and vary the right half-line accessible to the probes. Infer the relative entropy at each cut before differentiating. Use the analytic energy density only for scoring. Compare with an equal mixture of the two signs of the pulse, whose mean energy is unchanged.
+**The held-out numerical test passed.** The 64-probe receiver estimated the energy density of an asymmetric coherent pulse with **0.382624% weighted absolute error** across 399 interior cuts. The target was below 5%. Two small negative estimates were retained. This measures recovery from synthetic ordered moments in the [selected continuous representation](../../atg/emergence/README.md).
 
-The [existing interval tests](../../Black_Hole_Information/null-bound/results.txt) give $\pi/3$ and $\pi/3+133/(144\pi)$ nats. These calibrate the normalization. The moving right half-line experiment uses a different receiver.
+## What the receiver saw
+
+[Commit 5360fb4](https://github.com/johnjanik/Adelic_ATG/commit/5360fb47d70e7fd7448cc7bb22eb5f2a12f930c0) fixed the estimator, pulse-file digest, primary settings and scoring rule before the independently prepared pulse was opened. The sign pattern and family of profiles were known in advance. The specific parameters and reference density were withheld.
+
+1. [Prepare](prepare.py) a single coherent source across 401 cuts. Its Fourier data in log position generate a calibrated ordered vacuum matrix and first moments of the translated Laguerre probes. The [record file](records.npz) contains these observations, the cut locations and a noise parameter.
+2. [Read](readout.py) those records without the source file. The [receiver](receiver.py) computes relative entropy in each finite Gaussian probe algebra from the symplectic spectrum. It estimates the density by differencing those relative entropies in the physical cut coordinate $a$, with $D''(a)=2\pi\mathcal E(a)$ as the normalization. No integral of the spatial stress enters inference.
+3. [Score](audit.py) the [predictions](prediction.csv) against $\pi |f'(a)|^2$ from the [disclosed pulse](pulses.py). The [reference](grading.csv) also compares the discrete readout with the full right-half-line modular integral. The maximum absolute entropy discrepancy on the grid was 0.01276 nats.
+
+The input covariance includes the prescribed added noise in the entropy calculation. It is a deterministic regularization. The benchmarks use exact simulated moments in the Gaussian fluctuation limit, with no finite-shot sampling.
+
+## What else passed and where it failed
+
+| Check | Result |
+| --- | --- |
+| [Two interval calibrations](calibration.csv) | The polynomial and sine spectral answers were within $3\times10^{-9}$ nats of $\pi/3$ and $\pi/3+133/(144\pi)$ respectively. These use the interval modular spectrum separately. |
+| [One-mode fair sign](sign_control.csv) | Mixing preserves excess occupation. Halving the amplitude from 0.01 to 0.005 divides branch relative entropy by 4 and mixed relative entropy by 15.989. Both Fock cutoffs agree. |
+| [Resolution and noise](sensitivity.csv) | At fixed bandwidth one bin per octave gave 99.28% error, eight gave 0.383%. Twelve probes failed badly. Some finer grids gave larger errors. |
+| [Individual means](means.csv) | The highest probe at $a=1$ missed its approximately zero spatial answer by 0.002478 at the primary resolution. Profile accuracy does not certify each probe. |
+
+For the sign mixture the one-mode density matrices are mixed before taking the logarithm. A Gaussian formula applied just to the averaged first moments would give a false zero. The [field theorem](../../Black_Hole_Information/modular-response/README.md) gives suppression of the quadratic term at a fixed cut. The finite-mode calculation cannot establish a field-wide fourth-order bound.
+
+## Arithmetic cost is unresolved
+
+The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.
+
+The next test should preassign a resource ceiling and finite sampling precision, then use a fresh pulse. This run establishes neither intrinsic selection of the real position map nor a physical gravity law.
+
+## Reproduction
+
+Use Python 3.12, NumPy and SciPy for the calculations. The PDF also uses ReportLab, Matplotlib, PyMuPDF and Liberation and DejaVu fonts in the Linux system font directory. Run inside this folder. To check the prediction with no pulse file accessible to the reader, copy just the following three files into a fresh directory.
+
+~~~sh
+set -eu
+export OPENBLAS_NUM_THREADS=1
+d=$(mktemp -d)
+cp receiver.py readout.py records.npz "$d/"
+(cd "$d" && python3 -B readout.py)
+cmp "$d/prediction.csv" prediction.csv
+~~~
+
+To regenerate the records, predictions, controls and paper, run the following in a copy of the folder. The pulse digest assumes the committed LF line endings. Linear algebra libraries can change the last digits.
+
+~~~sh
+set -eu
+export OPENBLAS_NUM_THREADS=1
+python3 -B pulses.py
+python3 -B prepare.py
+python3 -B readout.py
+python3 -B audit.py > audit.txt
+python3 -B controls.py > controls.txt
+python3 -B sign_control.py > sign_control.txt
+python3 -B study.py
+~~~
+
+[Score log](audit.txt) · [Calibration checks](controls.txt) · [Sign control](sign_control.txt) · [Study generator](study.py) · [Coherent relative entropy](https://arxiv.org/abs/2012.14401)

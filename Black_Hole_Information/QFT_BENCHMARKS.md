@@ -16,6 +16,8 @@ The starting point is the [selected continuous fluctuation representation](../at
 
 ### 1. [Free chiral U(1) current](../QFT_Benchmarks/01-chiral-current/README.md) — can we read the energy profile from moving cuts?
 
+**First result** · The [blind numerical study](../QFT_Benchmarks/01-chiral-current/chiral-current.pdf) recovered the asymmetric energy profile with 0.383% weighted absolute error in the selected representation. The [controls](../QFT_Benchmarks/01-chiral-current/README.md) quantify the preparation and resolution limitations.
+
 The [existing null-interval calculation](null-bound/README.md) gives two regression values. At unit energy in $(0,1)$ the polynomial pulse gives $\pi/3$ nats of interval relative entropy and the sine pulse gives $\pi/3+133/(144\pi)$. Reserve a third, asymmetric pulse as a blind test.
 
 For a coherent pulse, the relative entropy $D(a)$ on the **right half-line** should satisfy $D''(a)=2\pi\,\mathcal E(a)$, where $\mathcal E$ is its null energy density. Estimate the left side from arithmetic correlations at successive cutoffs. Compare with energy calculated independently from the profile. Differentiating the continuum formula used to generate the data would be circular.

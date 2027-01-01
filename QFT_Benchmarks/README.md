@@ -20,6 +20,6 @@ The roadmap orders eleven tests by the amount of new theory and computation they
 
 ## Reading the results
 
-Start with [01](01-chiral-current/README.md). The later study briefs describe proposed tests. Their target formulas come from the reference theories.
+[01 · Chiral current](01-chiral-current/chiral-current.pdf) passed its held-out profile test at 0.383% weighted absolute error. The cost of preparing the wide frequency range is open. The later study briefs describe proposed tests. Their target formulas come from the reference theories.
 
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.
