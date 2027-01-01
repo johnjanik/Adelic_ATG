@@ -82,7 +82,20 @@ def frozen():
         ("directional_variance",visible),("fraction",fraction),
         ("two_width_floor",mismatch)]:
         rows.append([name,fmt(interval[0]),fmt(interval[1]-interval[0])])
+    # Blind to all powers of 3/2 and all rational squares simultaneously.
+    # E: x in (1/4,1/3], v_2=v_3=1, v_13=0, squarefree everywhere.
+    # 13/6 sends E to a squarefree part of x>1/2 with v_2=v_3=0.
+    c=quotient((Q(13,28),)*2,product(pi,pi))
+    e=quotient(product(log_bounds(4,3),c),win.Z)
+    f=product(e,(Q(6,13),)*2)
+    visible=product(e,(Q(6,19),)*2)
+    fraction=quotient(visible,variance(mu2))
+    require(fraction[0]>Q(".02168") and visible[0]>Q(".004412"),"all old powers")
+    for name,interval in (("powers_density",c),("powers_source",e),("powers_range",f),
+                          ("powers_visible",visible),("powers_fraction",fraction)):
+        rows.append([name,fmt(interval[0]),fmt(interval[1]-interval[0])])
     table("frozen","quantity approximate_lower width",rows)
+    print("All 3/2 powers and all square steps can miss more than 2.168 percent of the bit variance.")
     print("Frozen third-arm block: more than 1/8 of the half-window variance, mismatch above .0462.")
 
 
@@ -173,6 +186,28 @@ def hidden_sign():
             h,s=char(q)
             h2,s2=char(1/q**2)
             require(h*h*h2==s*s*s2==1, "joint character")
+    # For an arbitrary prescribed label outside the old powers, choose a product
+    # of three independent quadratic characters killing that label and 3/2.
+    def unit_sign(x,p):
+        a=unit(x.numerator,p)[1]*pow(unit(x.denominator,p)[1],-1,p)%p
+        return 1 if pow(a,(p-1)//2,p)==1 else -1
+    def signs(x):
+        return tuple(unit_sign(x,p) for p in (5,7,11))
+    def killed(vec,bits):
+        return sum(bit for i,bit in enumerate((b<0 for b in vec)) if bits>>i&1)%2==0
+    def valuation(x,p):
+        return unit(x.numerator,p)[0]-unit(x.denominator,p)[0]
+    b=Q(3,2)
+    from math import isqrt
+    primes=[p for p in range(5,101) if all(p%d for d in range(2,isqrt(p)+1))]
+    for a in range(2,101):
+        for d in range(1,a):
+            q=Q(a,d)
+            require(any(killed(signs(q),k) and killed(signs(b),k) for k in range(1,8)),
+                    "common character")
+            vals=[valuation(q,2)+valuation(q,3)]+[valuation(q,p) for p in primes]
+            require(any(vals)==(q!=b**valuation(q,3)), "separating valuation")
+    print("Common unit signs and separating valuations checked through numerator 100.")
     for h in (1,-1):
         for s in (1,-1):
             require(tag(h,s)*tag(-h,s)==s,"doubling sign")
