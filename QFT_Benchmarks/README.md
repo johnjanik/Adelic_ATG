@@ -34,4 +34,6 @@ The [refinement study](01-chiral-current/refinement/README.md) tests whether ari
 
 The [matched-pair study](01-chiral-current/matched-pairs/README.md) tests the arithmetic pulse at fixed resolution and derives the entropy response under a connected modular resonance condition. A binary feedback experiment reaches the limiting response while keeping every occupation sector.
 
+The [autonomous alignment study](01-chiral-current/autonomous-alignment/README.md) derives two kinetic thresholds and an information lower bound for retaining the first record. It tests the sign bias of the original pulsed pairs and a separate coherent preparation.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

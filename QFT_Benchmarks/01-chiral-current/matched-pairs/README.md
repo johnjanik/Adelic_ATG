@@ -30,6 +30,10 @@ A simultaneous boundary and matter transition from label $i$ to $j$ at one cut a
 - [Preserving both states](matched-pairs.pdf#page=13) fixes total depth. On the previous 192-cell arithmetic signs, the two matched events can have identical counts but distinct depth laws even when both microscopic records are duplicated.
 - [Matching disagreements](matched-pairs.pdf#page=18) gives 0.162363 of the target 1/6 bit at 2,048 sites per bank with signal probability 1/2 and reference probability 2/3. The limit is uniform over signal probabilities for this fixed reference. The controller operates on classical records. This calculation gives no coherent recovery of arbitrary quantum inputs and no area law.
 
+## Follow-up
+
+The [autonomous alignment study](../autonomous-alignment/README.md) replaces the comparison schedule with a time-independent open process. It checks the energy and information budgets, and distinguishes an unchanged physical input from a comparison with its earlier value.
+
 ## Reproduce
 
 Use Python with NumPy and ReportLab, plus pdfLaTeX. The checks use integer and rational counts, floating point phase integrals, binomial sums and arithmetic shell sums. From this directory run
