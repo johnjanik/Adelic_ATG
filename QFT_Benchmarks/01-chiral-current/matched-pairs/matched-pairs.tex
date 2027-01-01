@@ -1,0 +1,452 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Matched pairs and the arithmetic pulse},
+pdfsubject={Modular resonance, charge conservation and the boundary entropy test},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.H}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Matched pairs and the arithmetic pulse\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{201be98}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/201be983bfb8d972e0eb967a20d2ec1d96120c23/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/matched-pairs/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\newcommand{\bdy}[1]{\prev{QFT_Benchmarks/01-chiral-current/boundary/boundary.pdf}{Boundary study, #1}}
+\newcommand{\prevflow}{\prev{Black_Hole_Information/overlap/overlap.pdf}{Overlapping modular clocks}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\I}{\mathrm I}
+\newcommand{\dif}{\Delta}
+\newcommand{\hx}{\mathbb H}
+\newcommand{\dlog}{\mathcal D}
+
+\newcommand{\old}[1]{\prev{QFT_Benchmarks/01-chiral-current/overlaps/overlaps.pdf}{Overlapping cuts, #1}}
+\newcommand{\M}{\preceq_{\rm M}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\refine}[1]{\prev{QFT_Benchmarks/01-chiral-current/refinement/refinement.pdf}{Refinement, #1}}
+\newcommand{\silent}[1]{\prev{Black_Hole_Information/silence/silence.pdf}{Equality detector, #1}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\e}{\mathrm{e}}
+\pg{01}{Can the arithmetic pulse convert matched pairs?}{RESULT AND SCOPE}
+\boxx{\tagline{The existing operations do not force the conversion.}Opposite rational arrows can detect equal levels and exchange two aligned labels. A permitted arithmetic record has nine mixed matches and ten required outputs. The missing outcome persists under refinement and tensor powers.}
+
+The question comes from the boundary entropy test in \refine{p.~6}. If the proposed comparison worked on every fixed set of resolved microscopic records, the reference weights would follow from a rank identity. The gap is whether the dynamics supplies that comparison.
+
+\subh{What the calculation adds}
+\textbf{A physical example.} Four position cells in the original matter triple suffice. We exhibit the missing record explicitly. Even when both spaces have four matches, their total $5$-adic valuations can differ. For a closed system the error in preparing the target can approach one.
+
+\textbf{A shorter route to calibration.} A simultaneous transition of each boundary label and its corresponding matter state has a modular frequency equal to the difference of two local entropy errors. A connected set of zero-frequency transitions would force the response. The bare exchange tests a different frequency.
+
+\textbf{A test of the meaning of cost.} Conserving the complete label histogram gives a sharp error estimate uniform in resolution. Conserving just a sum of marked energies can lose that estimate. We compute both costs.
+
+\textbf{A constructive alternative.} A feedback rule using only equality tests and exchanges approaches the binary compensation with the original blank law and no occupation postselection. The rule itself and the decision to discard its history remain choices.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Pages & Main question\\\midrule
+\slink{02}{2--5} & What do equality, exchange and the replicated inclusions supply?\\
+\slink{06}{6--7} & Which modular transitions would determine the entropy?\\
+\slink{08}{8--10} & How much shared information does conservation require?\\
+\slink{11}{11--12} & Can a closed pulse or fresh reservoir carry the missing charge?\\
+\slink{13}{13--14} & What if both the trace and arithmetic state must be preserved?\\
+\slink{15}{15--19} & Numerical controls, two preparations and a physical test\\
+\bottomrule
+\end{tabularx}
+\end{center}
+All examples use the specified finite observations or the arithmetic corner. No geometric area or black-hole entropy formula is assumed.
+\pg{02}{The direction that matters}{RECORDS, ENTROPY AND TENSOR RANK}
+At cuts $x,y$ let $i$ be a shared resolved label with law $q_i>0$ under the reference and $p_i$ under the signal. The boundary keeps $i$ and is uniform on $m_x(i)$ microstates given $i$ at $x$, and similarly at $y$. Suppose the labels resolve the matter modular expectations with reference eigenvalues $\lambda_x(i)$ and $\lambda_y(i)$. In this finite model
+\[
+ F_{xy}=\sum_i(p_i-q_i)\log\frac{m_y(i)}{m_x(i)},\qquad
+ L_{xy}=\sum_i(p_i-q_i)\log\frac{\lambda_y(i)}{\lambda_x(i)} .
+\]
+Here $F$ is the later minus earlier change in boundary entropy, relative to the reference. $L$ is the earlier minus later modular energy variation. Entropies are in nats. We ask for $F=L$ for every signal law.
+
+Clear denominators of positive rational spectra, $r_x=D_x\lambda_x$ and $r_y=D_y\lambda_y$. Define cell lists $U,V$ of sizes
+\[
+ u_i=m_y(i)r_x(i),\qquad v_i=m_x(i)r_y(i),\qquad t_i=u_i/v_i .
+\]
+In the four slots $U,V,U,V$ keep both complete microscopic pairs. With $E_{ab}$ equality of coarse labels in slots $a,b$, set
+\[
+ M=E_{12}E_{34},\quad L=E_{13}E_{24},\qquad
+ |M|=(u\cdot v)^2,\quad |L|=\norm u_2^2\norm v_2^2 .
+\]
+$L$ alone denotes the like-pair event. $L_{xy}$ denotes energy. Copy each allowed quadruple onto two separated tensor legs. This gives identity matrices $I_{|M|}$ and $I_{|L|}$. The required direction is $I_{|L|}\M I_{|M|}$. By rank it requires
+\[
+ |L|-|M|=\sum_{i<j}(u_i v_j-u_j v_i)^2=0.
+\]
+This is equivalent to constant $t$, hence to $F_{xy}=L_{xy}$ for all $p$. The equality tensors count alternatives with unit coefficients. Sampling one random valid quadruple is a different task. Creating new common randomness on the two legs can increase the rank, so it must be priced as a shared resource.
+\pg{03}{Four cells from the original matter interaction}{THE MARK AND A CONSERVED ARITHMETIC ADDRESS}
+Use the arithmetic window of \prev{atg/measured/atg-measured.pdf}{Foundations 20, pp.~3--4}. In the shell $1/(j+1)<x_\infty\le1/j$ the finite coordinate belongs to $\operatorname{lcm}(1,\ldots,j)\widehat{\mathbb Z}$. The three arms have trace product and reference $\psi\otimes\tau\otimes\psi$, with density $h\propto(x_1x_3)^{-1}$. As in \silent{pp.~2--3}, the original marked terms satisfy
+\[
+ J_a=w_a\otimes w_a\otimes w_{1/a^2},\qquad hJ_a=aJ_a h .
+\]
+For every prime $\ell$, the sum $T_\ell=\sum_{b=1}^3 v_\ell(y_{b,\ell})$ is conserved. A move changes its summands by $(d,d,-2d)$ with $d=v_\ell(a)$. Diagonal phases and domain restrictions commute with its spectral projections. Thus the whole pulse conserves these sums even though individual $J_a$ change the reference modular energy.
+
+\subh{A finite observation at five}
+Restrict the lower level to
+\[
+ x_1,x_2\in(1/3,1/2],\quad x_3\in(4/5,1],\quad
+ y_1,y_2\in2\widehat{\mathbb Z},\quad y_3\in48\widehat{\mathbb Z}.
+\]
+The $J_2$ image belongs to shells $1,1,4$, and the source is outside the range since $x_3>1/4$. At five require $y_2,y_3$ units and $y_1\equiv1$ or $5\bmod25$. Denote these cells by $P_0,P_1$ and set $Q_c=J_2P_cJ_2^*$.
+
+The subscript $c$ is exactly $T_5$. The two choices of $c$ have equal conditional mass. The four cells have equal trace by partial isometry, and reference masses in the ratio $1:1:2:2$ in order $P_0,P_1,Q_0,Q_1$. The windows are chosen observations of the given dynamics. The particular masks are not selected by the pulse. The clock of $h$ differs from the simultaneous marked clock on three $\psi$ arms, as in \prev{Black_Hole_Information/matter/matter.pdf}{Matter interaction, pp.~2--4}. The valuation calculation uses only the arrows.
+\pg{04}{The tenth record}{A COUNTEREXAMPLE WITH A REVERSIBLE EXCHANGE}
+Set $P=P_0+P_1$, $V_*=J_2P$, $Q=V_*V_*^*$. On the active levels $P+Q=1$, use opposite arrows on slots $a,b$,
+\[
+ X_{ab}=V_{*,a}V_{*,b}^*+V_{*,a}^*V_{*,b},\qquad
+ E_{ab}=1-X_{ab}^2,\qquad S_{ab}=E_{ab}+X_{ab}.
+\]
+$E_{ab}=P_aP_b+Q_aQ_b$ detects equality. $S_{ab}$ is a self-adjoint unitary exchanging the levels and keeping the matched addresses. The modular phases cancel. With identical binary lists and no extra tags, $S_{23}MS_{23}=L$.
+
+Now take $U=\{P_0,Q_0,Q_1\}$ and $V=\{P_0,Q_0\}$. Thus $u=(1,2)$ and $v=(1,1)$. Middle exchange alone lands inside the desired list on eight of nine inputs. Grant a stronger control on the ambient active space. If slot 3 has tag one apply $S_{14}$, otherwise apply $S_{23}$. Both leave the control tag fixed. The resulting involution covers exactly nine outcomes.
+
+\includegraphics[width=\linewidth]{coverage.pdf}
+
+The two tag columns refer to slots 1 and 3. All four pairs of tags are available in the second row. The missing word has both $U$ tags equal to one and both $V$ levels lower. On the two-excitation sector alone four inputs would have to cover five outputs. A controlled injection realizes the easy tensor restriction by projecting away the unused entry. No linear local maps on the two legs can expand the copied rank from nine to ten without additional shared supply. We grant access to the selected arrows and controls in the comparison. Their availability in the algebra does not establish their autonomous synthesis. See \code{exchange.py}{the full basis check}.
+\pg{05}{Why additional replicas leave the gap}{COMPATIBLE INCLUSIONS AT EVERY RESOLUTION}
+Take the earlier matter reference on the active bit, $\lambda_x=(1,2)/3$, and a later scalar with $\lambda_y=1$ pulled back to both labels. A common inert matter factor can be kept. Both boundaries retain the original bit and use one cell per label. This is the $u,v$ example on p.~4 after representing the reference counts by the chosen arithmetic cells. For $q_1=2/3$ and $p_1=1/2$,
+\[
+ F_{xy}=0,\qquad L_{xy}=(\log 2)/6 .
+\]
+The probability of a reference label and the list of microstates used to count it are separate data. Loading an independent reference list with its own physical weights need not produce the common law $q$ after matching.
+
+\subh{Add all the finite comparisons}
+The level and tag masks commute with the reference. Pinching by their joint cells, and averaging permutations of identical replicas, each preserve the reference and trace. On the diagonal, conditioning to the residue partitions works for both measures when the real coordinate is retained. Products give the same operations on arbitrary replicas. Refine $y_1$ at five in the lower cells modulo $5^{2+k}$ and transport the refinement by $J_2$. Each old cell has $s=5^k$ equal children. Reduction of the suffix preserves every preceding answer. With the same level test the ranks become $9s^4$ and $10s^4$.
+
+Even if finer addresses must themselves be compared, appending the same independent suffix to the coarse label replicates each label class $s$ times. The ranks are then $9s^2$ and $10s^2$. Both tests fail separately at every fixed $k$.
+
+\boxx{\tagline{The role of the inclusions}The tests of \prev{atg/inclusions/atg-inclusions.pdf}{Foundations 22, pp.~12--16} constrain locality of candidate maps. The range of an independent swap average is specified in \prev{atg/replicas/atg-replicas.pdf}{Foundations 34}. These operations also exist before the $U,V$ masks are imposed. They supply no extra shared microscopic alternative for free. Exchanging whole arms can move the masks, which changes the requested output.}
+\pg{06}{A modular frequency measures the entropy error}{A CONDITIONAL POSITIVE THEOREM}
+In the finite model of p.~2 the boundary reference on a microscopic state of label $i$ is $b_x(i)=q_i/m_x(i)$. Pair a boundary copy with an independent matter reference at the \emph{same} cut, then do this at the other cut. The product weights on the corresponding label blocks are
+\[
+ d_x(i)=b_x(i)\lambda_x(i),\qquad
+ \frac{d_x(i)}{d_y(i)}=\frac{D_y}{D_x}\,t_i .
+\]
+The extra matter copies provide the frequencies in this diagnostic. They need not be the physical source of the counting lists.
+
+\subh{Which transition should survive?}
+Assume matrix units between the indicated labels exist. At $x$ change the boundary and corresponding matter labels $i\to j$, at $y$ change both $j\to i$. A repeated matter state at one cut needs only a diagonal projector. For any such block $W_{ij}$, the reference modular flow is
+\[
+ \sigma_s(W_{ij})=
+ \left(\frac{d_x(j)d_y(i)}{d_x(i)d_y(j)}\right)^{\!is}W_{ij}
+ =\exp\{is(\Omega_j-\Omega_i)\}W_{ij},\qquad
+ \Omega_i=\log t_i .
+\]
+Consequently the infinite time average retains a nonzero block exactly when $\Omega_i=\Omega_j$. A coupling commuting with the product reference has this same selection rule on each nonzero block.
+
+\boxx{\tagline{Resonance criterion}If such transitions survive on a connected graph of resolved labels, $F_{xy}=L_{xy}$ for every signal. Indeed
+\[
+ F_{xy}-L_{xy}=\sum_i(p_i-q_i)\Omega_i
+\]
+and the graph makes $\Omega$ constant. Conversely a calibrated finite model makes every available transition of this form resonant.}
+
+One surviving block per edge suffices to fix the ratios. This implication does not synthesize all the permutations of microscopic addresses. In particular, averaging a candidate interaction can simply erase an edge.
+\pg{07}{Bare exchange tests a different clock}{BINARY EXPERIMENT AND STABILITY}
+Use the earlier bit and later scalar of p.~5. Take $m_x=(1,2^a)$ and $m_y=(1,1)$. For $i=0,j=1$ the bare two-boundary exchange has eigenvalue ratio $2^{-a}$. Including the matter transition at $x$ multiplies it by two. A ratio of one means a stationary block.
+\begin{center}\small
+\begin{tabular}{@{}crrrrc@{}}
+\toprule
+$a$ & Mixed & Like & Bare ratio & With matter & $F_{xy}/\log 2$\\\midrule
+0 & 9 & 10 & 1 & 2 & 0\\
+1 & 25 & 25 & $1/2$ & 1 & $1/6$\\
+2 & 81 & 85 & $1/4$ & $1/2$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $p_1=1/2$. The \code{clocks.csv}{three matrix checks} distinguish the two tests. In the first row an actual bare exchange survives. The additional transition that would detect the error is removed by modular averaging. An overlap test seeing only coordinates unaffected by either cut also misses this edge, as in \old{p.~3}.
+
+\subh{How accurate must a real experiment be?}
+Let $D$ be the product reference density and $A$ the observed interaction. If $\norm{[\log D,A]}\le\epsilon$ and every required block has norm at least $b>0$, compressing the commutator to each such block gives $|\Omega_i-\Omega_j|\le\epsilon/b$. Thus for graph diameter $d$,
+\[
+ |F_{xy}-L_{xy}|\le\TV(p,q)\,d\,\epsilon/b,\qquad
+ \TV(p,q)=\tfrac12\sum_i|p_i-q_i|.
+\]
+A single modular time cannot rule out phases wrapping around the circle. Small commutator alone allows vanishing blocks. The graph and contrast must be checked as the resolution grows. A compensating pointer frequency would also enter the commutator. Its state and frequency must be accounted for before drawing an inference about the records.
+\pg{08}{Three prices for nine versus ten}{EXTRA DIRECT COPIES IN BITS PER BLOCK}
+The \refine{pp.~2, 6} rank argument applies with both dyadic error types in the \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L925-L1064}{ATG definition}. For unrestricted local linear restrictions on the copied records the price is $\log_2(10/9)$. Each charged calculation below adds an explicit conservation requirement on both local maps. A direct-copy index carries no charge.
+
+\subh{Count the number of upper levels}
+Divide total occupation by two on the matched words. One-block counts by this integer have generating functions
+\[
+ M(z)=(1+2z)^2,\qquad L(z)=1+5z+4z^2 .
+\]
+If every block must preserve its own occupation, the worst ratio is $5/4$, giving price $\log_2(5/4)$. With only the sum conserved the exact rank ratio needed at power $n$ is
+\[
+ R_n=\max_k \frac{[z^k]L(z)^n}{[z^k]M(z)^n}.
+\]
+Round up to obtain the number of direct copies for exact conversion. Within each sector identical row selectors on both legs achieve the bound at height zero. They need not belong to the native pulse algebra.
+
+\subh{The collective cost}
+At $z=1/2$ the ratio $L/M$ is $9/8$, hence $R_n\ge(9/8)^n$. To bound the opposite direction, expand $L^n=(M+z)^n$. The ratio at $k$ is
+\[
+ \sum_{j=0}^n \binom nj 2^{-j}
+ \frac{\binom{2n-2j}{k-j}}{\binom{2n}{k}} .
+\]
+Each summand peaks at $k=n$ since the variable factors are $(k-\ell)(2n-k-\ell)$ for $0\le\ell<j$, with invalid terms zero. The central term of $M^n$ at $z=1/2$ has at least $1/(2n+1)$ of the total. Hence $R_n\le(2n+1)(9/8)^n$. The limiting price is $\log_2(9/8)$.
+\pg{09}{Keeping the full histogram controls entropy}{A UNIFORM ESTIMATE ACROSS FINITE FORMATS}
+Mark each distinct label separately and preserve the total count of each label across all replicas. This agrees with occupation conservation for a binary mark. Write $a_i=u_i v_i$, $t_i=u_i/v_i$, and $l=\min t_i$, $h=\max t_i$. For nonnegative indeterminates $z_i$, the polynomials counting the two events are
+\[
+ M(z)=\left(\sum_i a_i z_i\right)^2,\qquad
+ L(z)=\left(\sum_i u_i^2 z_i\right)\left(\sum_i v_i^2 z_i\right).
+\]
+With $\pi_i=a_i z_i/\sum_j a_j z_j$, their ratio is $\E_\pi t\,\E_\pi(1/t)$. Since $t+lh/t\le l+h$, the maximum ratio is
+\[
+ K=\frac{(l+h)^2}{4lh},
+\]
+attained by assigning equal mass to the two extremes. This is the scalar Kantorovich inequality.
+
+\subh{From evaluation to the exact exponent}
+The largest coefficient ratio of $L^n$ to $M^n$ is at least $K^n$. For a histogram $k$ of size $2n$ put $z_i=k_i/(2na_i)$. Then $M(z)=1$, and the contribution of this term to $M^n$ is the multinomial probability at its mean. It is a mode, hence at least $(2n+1)^{-|I|}$ for $|I|$ labels. The corresponding term in $L^n$ is at most $K^n$. This proves the sharp price $c=\log_2 K$ at each fixed format.
+
+\boxx{\tagline{Uniform consequence}Since $K=\cosh^2((\log h-\log l)/2)$,
+\[
+ |F_{xy}-L_{xy}|\le 2\,\TV(p,q)\operatorname{arcosh}(2^{c/2}).
+\]
+This bound uses no minimum cell probability. Even rare labels are covered if the full histogram price goes to zero.}
+
+Neither independent replica permutations nor cancellation of rational frequencies by itself demands conservation of each label count.
+\pg{10}{What a single conserved sum can miss}{RESONANT LABELS AND THE ATG ERRORS}
+For a fixed format attach integer charge vectors $g_i$ to the labels. Prime exponents of finitely many positive rationals are one example. Substitute $z_i=\exp(\theta\cdot g_i)$ on p.~9. If only the total charge is conserved the price is
+\[
+ c_g=\log_2\sup_\theta L(z)/M(z).
+\]
+Evaluation gives the lower bound. For the upper bound consider a feasible charge $b$ at power $n$. Maximize $H(\pi)+\sum_i\pi_i\log a_i$ at mean $b/(2n)$. The maximum is the exponential tilt above, normalized, on the smallest face containing that mean. Lagrange multipliers give the tilt on the face. A large exposing normal suppresses other labels in the limit.
+
+\subh{Why a charge at the tilted mean has polynomial mass}
+Let $x=2n\pi$ and let $A$ have columns $(1,g_i)$. Among nonnegative integer $y$ with $Ay=Ax$ choose one nearest to $x$ in $\ell^1$. The cone of $\ker A$ in the orthant of $y-x$ is generated by finitely many fixed integral rays, by rational polyhedrality. Decompose $y-x$ in those rays. No coefficient can reach one, since subtracting that ray from $y$ would move toward $x$ coordinatewise. Thus $\norm{y-x}_1=O_A(1)$. The log multinomial weight at $y$ differs from $2n$ times the maximum above by $O_A(\log n)$ by Stirling and the $O(\delta |\log\delta|)$ modulus of $-s\log s$. The exponential factor is constant at fixed charge, proving the polynomial bound needed as on p.~9.
+
+\subh{The rank lower bounds tolerate ATG errors}
+In a deficient sector project onto its target rows and columns. If the supplied rank fraction is exponentially small, the target identity minus the high error has odd integral determinant. All but that fraction of singular values are at most $D_n 2^{-cn}$ with sector dimension $D_n\le C^n$. The rest are at most exponential by linear height at fixed accuracy. For $c>\log_2 C+1$ their product tends to zero, impossible. This also justifies pp.~8--9 for approximate charged restrictions with exact sector preservation.
+\pg{11}{Equal ranks can hide an inaccessible sector}{A TEST OF THE ACTUAL THREE-ARM PULSE}
+Take $T=T_5$ from p.~3, summed over all triples. This charge is conserved by all the $J_a$ terms, opposite exchanges, permutations of complete arms, and diagonal readouts. We assume a closed experiment or a channel whose Kraus operators commute with $T$. A reservoir can invalidate conservation on the observed records alone.
+
+\subh{Counting with the arithmetic tag}
+For the example on p.~4 the polynomials by total tag are
+\[
+ M_T(z)=4+4z+z^2,\qquad L_T(z)=4+4z+2z^2.
+\]
+The top coefficient at $n$ blocks demands $2^n$ copies. Conversely $L_T\le 2M_T$ coefficientwise. The sharp cost in the class of arbitrary restrictions preserving only this charge is one bit per block. If total occupation is conserved too, the maximal-tag input forces all levels upper, but the target allows the missing word on p.~4. No number of uncharged copies can fill an absent sector.
+
+\subh{Reverse the correlation between tag and level}
+Now use $U=\{P_0,Q_1\}$ and $V=\{P_1,Q_0\}$. Both lists have one cell of each level. Their uncharged comparison passes. Every mixed match has tag sum one. Thus $M$ has charge two exactly. On $L$ the two repeated levels are independent under the conditional trace. The charge is twice a binomial variable with parameters $2,1/2$. At $n$ blocks the target mass on the only reachable charge $2n$ is
+\[
+ p_{\rm reach}=\binom{2n}{n}4^{-n}\sim(\pi n)^{-1/2}.
+\]
+The trace distance from the desired conditional state is at least $1-p_{\rm reach}$ by measuring that charge. The bound tends to one. This example is a test of physical synthesis even when the ordinary ATG ranks agree. It uses the same fixed cells at every power. It does not claim that the theory mandates this particular embedding of the lists.
+\pg{12}{How much can fresh matter absorb?}{THE COST OF CHANGING AN UNOBSERVED RECORD}
+For the opposite tags of p.~11, with upper to lower cell weight $b$, the two repeated levels on $L$ have upper probability $s=b^2/(1+b^2)$. The reachable mass is the probability that two independent $\operatorname{Bin}(n,s)$ counts agree. It tends to zero for $0<s<1$ since no binomial atom retains positive mass. Here $b=2$ for the arithmetic reference. Conditioning two independent copies to agree on every cell gives $b=4$ and doubles the conserved charge. The conclusion still holds.
+
+\subh{A spent reservoir}
+Suppose $m$ fresh individual arms are supplied independently of the $n$ blocks. The complete operation conserves $T$ and all residual charges are nonnegative. For the first example on p.~11, under the arithmetic product reference of p.~3, the generating polynomials before normalization become
+\[
+ M_\psi=(5+4z)^2,\qquad L_\psi=5[1+4(1+z)^2].
+\]
+The mean tag increases from $8/9$ to $16/17$. Even for trace distance $o(1)$ the target mean per block must be recovered, since charge on the specified output cells is bounded by two per block. Use a truncated observable if leakage outside the cells is allowed. Fresh arms of mean $\mu$ therefore require
+\[
+ \liminf m/n\ \ge\ \frac{8}{153\mu}.
+\]
+From \prev{atg/measured/atg-measured.pdf}{the shell law}, $v_5$ given shell $j$ has mean $\lfloor\log_5 j\rfloor+1/4$. For $\psi$ the weights are proportional to $\log(1+1/j)/\operatorname{lcm}(1,\ldots,j)$. This gives $\mu\simeq0.256352$ and at least $0.20396$ arms per block.
+
+For the opposite-tag example with uniform weights, applying $3^T$ to an \emph{exact} conversion yields $3^{2n}(\E 3^{v_5})^m\ge 5^{2n}$. With fresh $\psi$ arms this costs at least $1.4475$ arms per block. Here $\E_\psi 3^{v_5}\simeq2.025408$ since the conditional moment is $2\cdot 3^{\lfloor\log_5 j\rfloor}$. The \code{charges.py}{calculation} sums 160 shells, with the tail controlled by $\operatorname{lcm}(1,\ldots,j)\ge 2^j/(j+1)$. These are necessary supply rates. They are distinct from ATG direct-copy prices.
+\pg{13}{Two preserved states fix the total depth}{AN EXACT CRITERION FOR TRANSPORTING AN EVENT}
+Now use identical Haar corners with trace $\tau$ and arithmetic state $\psi$, taking products on every arm. The product density is a constant times $\exp H$ with $H=\sum s_j$ the total real depth. Suppose a normal unital completely positive map $\Phi$ on observables preserves both product functionals. It fixes every spectral projection of $H$.
+
+Indeed for density $h$ and $P=\one_{h>b}$, put $A=\Phi(P)$. Both terms on the right vanish since
+\[
+ 0=\tau((h-b)(P-A))=\tau((h-b)_+(1-A))+\tau((b-h)_+A).
+\]
+Thus $A=1$ on $P$ and $\tau(A)=\tau(P)$ gives $A=P$. This is the replicated argument of \prev{atg/selection/atg-selection.pdf}{Foundations 23, p.~21}.
+
+\subh{How far a positive reconstruction can go}
+For diagonal match projections $M,L$ of equal positive reference probability, write $\psi_M$ and $\psi_L$ for the normalized restrictions. Let $E$ be trace conditioning onto functions of $H$. The existence of such a map with $\psi_M\circ\Phi=\psi_L$ is equivalent to
+\[
+ E(M)=E(L)=p(H).
+\]
+Necessity follows by measuring total depth, since the density is positive and depends only on $H$. For sufficiency take
+\[
+ \Phi(A)=M\frac{E(LAL)}{p(H)}
+       +(1-M)\frac{E((1-L)A(1-L))}{1-p(H)}.
+\]
+Terms on null branches are set to zero. For positive $A$ each quotient is bounded by $\norm A$. The range is abelian, so the positive map is completely positive. Applying $E$ gives $E(A)$, which preserves both functionals. Conditioning on $M$ gives exactly $\psi_L$.
+
+This map resamples within events. It gives no reversible address permutation. The hypothesis concerns every arm of the closed channel. Discarding an active trace-prepared arm of a heterogeneous matter gate need not preserve the arithmetic state on the remaining arms.
+\pg{14}{A test on the original arithmetic signs}{THE 192 CELLS OF THE PRECEDING STUDY}
+On the same support let $U_i,V_i$ partition an arm. Set $A_i(t)=\psi(U_i\e^{-ts})$ and $B_i(t)=\psi(V_i\e^{-ts})$. If both events have equal probability, total-depth equality on p.~13 requires
+\[
+ (\textstyle\sum_i A_i B_i)^2=(\textstyle\sum_i A_i^2)(\textstyle\sum_i B_i^2)
+ \qquad(t\ge0).
+\]
+The sums of $A_i$ and $B_i$ agree. Proportionality thus gives $A_i=B_i$ for every $t$, hence equal depth laws per label by uniqueness of the Laplace transform. Equal counts alone cannot guarantee this.
+
+\subh{A bounded measurement distinguishes the matches}
+Condition on the first three bands of width $w=\log(5/4)$ in \refine{pp.~9--10}. Divide each into 64 equal digit bins. Use plus counts $(28,41,27)$ for $U$ and $(36,23,37)$ for $V$. Both signs are fair under $\tau$ and $\psi$. The bands have equal $\psi$ mass and $\tau$ masses proportional to $(25,20,16)$. All 96 bins per sign count equally for ATG.
+
+At $t=\pi/w$, the unconditional depth phase is $a=\E_\psi\e^{its}=2\ii/(3\pi)$. Its signed expectation for the two lists is $\pm b$, $b=3\ii/(8\pi)$, by summing the three integrals. The phase means conditional on $M,L$ are respectively $(a^2-b^2)^2$ and $(a^2+b^2)^2$. Thus the trace distance after any channel on p.~13 is at least
+\[
+ \tfrac12|4a^2b^2|=\frac{1}{8\pi^4}.
+\]
+For two copies agreeing on each band and bin, include both depth offsets independently. At $t=\pi/(2w)$ each band contributes $(-1)^j[(2+2\ii)/\pi]^2$ for $j=0,1,2$. This gives $a=8\ii/(3\pi^2)$, $b=3\ii/(2\pi^2)$ and the stronger eight-arm bound $32/\pi^8$. See \code{depth.py}{the cell sums}.
+
+The gap also survives collective channels. In units of $w$ the two one-block total depth variances are $6911/2304$ and $6913/2304$ on four arms. The means agree. At $n$ blocks measure total depth within $\sqrt{3n}$ of its common mean. The central limit theorem gives a limiting difference about $7.00\times10^{-5}$ in the probabilities of that event. The \code{depth.csv}{variance check} includes the continuous offsets.
+\pg{15}{Two different effects of replication}{CONSERVATION COST AND PHYSICAL ERROR}
+\includegraphics[width=\linewidth]{experiments.pdf}
+
+\tagline{A \enspace Collective occupation}The maximum logarithmic sector ratio from p.~8 falls from $\log_2(5/4)$ at one block to $0.170091$ bits per block at 512. The asymptotic cost is $0.169925$ bits. The unrestricted tensor price is $0.152003$ bits. Only the imposed charge restriction changes.
+
+\tagline{B \enspace Closed matter pulse}The opposite-tag experiment of p.~11 passes the plain rank test. At 256 blocks the charge measurement bounds the error below by $0.96476$ for the trace and $0.92484$ for complete duplication under the arithmetic reference. At 1,024 blocks the bounds are $0.98237$ and $0.96251$. Trace distance uses the one-half convention.
+
+\subh{Why a sum can miss a rare label}
+Consider labels $i=0,\ldots,2m$ with marked charges $g_i=i$. Give every label $u_i=v_i=1$ except $u_m=2$. In the tilt of p.~10 the central mass $\pi_m$ is at most $1/(m+1)$ by pairing opposite displacements from $m$. Equality holds at zero tilt. Now
+\[
+ 2^{c_g}=\max_\theta\big[1+\tfrac12\pi_m(1-\pi_m)\big]
+ =1+\frac{m}{2(m+1)^2}.
+\]
+The charge price tends to zero while the histogram price remains $\log_2(9/8)$. Moving a fixed amount of probability onto the middle label retains a fixed entropy error. This compares successively larger fixed formats. It gives no exact zero-cost conversion at any one of them.
+
+The \code{checks.txt}{numerical checks} use integer sector counts, finite cell tables and arithmetic shell sums. None of the figures fits parameters to observed black-hole data.
+\pg{16}{Where the right multiplicity actually occurs}{A POSITIVE RESULT IN AN OCCUPATION SECTOR}
+Take $N$ copies of the original active bit under the reference with upper probability $q=2/3$. On the subspace of $K=k$ upper levels the reference is tracial on level words. Read one designated site as the logical bit. The two counts of words over that site are
+\[
+ m(0)=\binom{N-1}{k},\qquad m(1)=\binom{N-1}{k-1},\qquad
+ \frac{m(1)}{m(0)}=\frac{k}{N-k}.
+\]
+For three replicas and two upper levels, the words $011,101,110$ give exactly $1:2$. With an earlier boundary encoded uniformly within these two classes and a later bare record, $F_{xy}=(q-p)\log 2$ for signal upper probability $p$. Two identically addressed copies of this list admit the whole middle-word swap. It is a product of the binary exchanges on p.~4. The complete swap preserves the two equal occupation constraints, although individual steps can temporarily move out of a block.
+
+\subh{What selects the occupation?}
+Within a single complete sector the requirement that one site's marginal remain the reference fixes $k=Nq$. For $N$ divisible by three this is also the unique mode under the product reference. More generally suppose the selected complete sectors have probability $\exp[-o(N)]$, one sector for each $N$. The binomial bound
+\[
+ \Pr_q(K=k)\le \exp[-N D_{\rm bin}(k/N\Vert q)]
+\]
+forces $k/N\to q$ and therefore the count ratio tends to two. Stirling gives probability of order $N^{-1/2}$ at the mode.
+
+\boxx[alert]{\warn{The qualification}The arithmetic state assigns probabilities to all sectors. An instruction to isolate one tracial sector, keep its complete multiplicity and tolerate only subexponential preparation losses is extra. A sampling probability is not an ATG direct-copy rate. The next experiment keeps all sectors.}
+\pg{17}{Using every sector without knowing the weights}{TWO INDEPENDENT BANKS AND A CHOSEN CONTROLLER}
+Let $X$ be a bank of $N$ bits. Its first bit $I$ has signal upper probability $p$ and the others have reference probability $q$. Independently draw a bank $Y$ of $N$ reference bits. Use the following classical feedback on the measured levels.
+
+\boxx{\tagline{Rule}Visit each unordered pair of sites in a uniformly permuted order of the sites. If both positions disagree between banks and the two $Y$ bits differ, exchange those two $Y$ bits. Keep the updated bank $Z$.}
+The test uses only the equalities of p.~4. Each exchange fixes two disagreements and creates none. With $J=|X|$ and $K=|Y|$ the output has $|Z|=K$, and exactly $|J-K|$ disagreements remain. This is minimal among rearrangements of $Y$. No reference probability or entropy enters the rule.
+
+\subh{The blank output is exactly the product reference}
+At $p=q$ the procedure is permutation equivariant in law. Conditional on $K$, $Z$ is uniform on all words of weight $K$. Consequently $Z$ has the original product law. At arbitrary $p$ the law of $K$ is unchanged. The rule is equivariant on the remaining $N-1$ sites. Given $K$ and $Z_1$, the rest are uniform within that sector.
+
+At reference, the mismatch probability at any one site is
+\[
+ \delta_N=\Pr_q(I\ne Z_1)=\E_q|J-K|/N
+       \le\sqrt{2q(1-q)/N}.
+\]
+Both bit marginals equal $q$. Hence for a general signal the first output bit has upper probability $q+c_N(p-q)$ with $c_N=1-\delta_N/[2q(1-q)]$. The slope tends to one. For fixed $q\in(0,1)$ the probability of an incorrect readout goes to zero uniformly in $p$.
+
+The chosen output is one classical bank. The two input records, the controller and the discarded history are not all recovered from it. Doing nothing also respects the occupation and replica symmetries. It has slope zero. Achieving maximal agreement is a choice of feedback.
+\pg{18}{An entropy limit from matching disagreements}{THE COST AND THE ERROR OF THE PREPARATION}
+Use the updated bank as the earlier boundary and the original signal bit as the later record. Write $P_Z,Q_Z$ for the output laws. The bare bit obeys $\Delta H_{\rm bit}=(q-p)\log 2-D_{\rm bin}(p\Vert q)$ at $q=2/3$. The log of the blank product law is affine in $K$. Since the occupation law is unchanged,
+\[
+ \Delta S(Z)=-D(P_Z\Vert Q_Z),\qquad
+ L_{xy}-F_{xy}=D_{\rm bin}(p\Vert q)-D(P_Z\Vert Q_Z).
+\]
+Reading the first site and applying data processing in both steps yields
+\[
+ D_{\rm bin}(q+c_N(p-q)\Vert q)
+ \le D(P_Z\Vert Q_Z)\le D_{\rm bin}(p\Vert q).
+\]
+Thus $F_{xy}\to L_{xy}$ uniformly in $p$ by continuity on a compact interval. This is a binary classical preparation. Successive bank sizes need not give restrictions of a single infinite output.
+
+\subh{A finite computation and a finite coin budget}
+For $K=k$, at reference $\Pr(I=1,Z_1=1\mid K=k)=\E\min(J,k)/N$ by maximal agreement. This determines the binary conditional channel. Average its divergence at each $k$ against the binomial law to obtain the full divergence. The \code{alignment.py}{enumeration} checks every input and order through four sites. For $p=1/2$ the target is $1/6$ bit.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & Signal slope & Response in bits & Deficit in bits\\\midrule
+16 & 0.703722 & 0.127462 & 0.039205\\
+128 & 0.894344 & 0.150580 & 0.016086\\
+512 & 0.947123 & 0.158257 & 0.008410\\
+2,048 & 0.973556 & 0.162363 & 0.004304\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equivalently choose which majority disagreements to fix uniformly, matching every minority site. For $D\le 2^N$ choices, divide $2^{N+s}$ fair coin words into equal groups and leave $Y$ unchanged on the remainder. Failure is below $2^{-s}$. This variant preserves symmetry and the exact blank. The resolved stochastic matrix has dyadic height at most $N+s$. This excludes the cost of input banks, control and disposal.
+\pg{19}{What would complete a physical derivation?}{A CONCRETE NEXT TEST}
+\boxx{\tagline{Answer}The known matter terms supply equality on the active levels and a neutral exchange on matched addresses. Replicated modular inclusions alone do not require the conversion of two mixed matches into every like match. Even a successful rank test leaves the physical charge and depth distributions to be checked.}
+
+\subh{A sufficient protocol with additional structure}
+If the counts are proportional write $u_i=a d_i$ and $v_i=b d_i$ with integers $a,b,d_i>0$ by reducing the common ratio. Given a physical identification of the $d_i$ addresses, split each cell into $(i,k,\text{spectator})$ with $1\le k\le d_i$. Exchange $(i,k)$ between the two middle slots and leave the spectators in place. This is a height-zero bijection from $M$ to $L$ on each leg. It preserves a product weight if the exchanged variables have the same law independent of the spectators. A native implementation still requires the relevant arrows. The factorization assumed the count law.
+
+\subh{A more economical target for the matter dynamics}
+Study the transition of p.~6 before designing an address swap. Choose independently specified matter regions and use the boundary observables they actually generate. Test whether a coherent change of a boundary label at one cut carries the same change on its matter copy and the reverse changes at the other cut. Determine whether these matrix elements survive time averaging and connect all labels. Check the pointer frequency and any spent auxiliary resources. The error estimate on p.~7 states the contrast required under refinement.
+
+The feedback experiment on pp.~17--18 attains an entropy limit operationally once its controller and retained output are specified. The unconditioned product reference on the \emph{output bank} is exact. The controller can retain which exchanges occurred. The joint preparation need not preserve either the complete product state or arbitrary quantum superpositions.
+
+A connected stationary interaction of the form on p.~6 would determine the reference-weighted response on the resolved spectral family. It could do this even if coherent conversion of all the microscopic pairs were too costly. Replacing the finite spectral experiment by a noncommuting local field algebra, and identifying a physical horizon area, remain independent problems.
+
+\smallskip
+\textsf{\small Reproducibility}\quad \code{exchange.py}{Exchange} \enspace
+\code{rates.py}{Sector rates} \enspace \code{charges.py}{Valuations} \enspace
+\code{depth.py}{Depth} \enspace \code{alignment.py}{Two banks} \enspace \code{figure.py}{Figures}
+\end{document}
