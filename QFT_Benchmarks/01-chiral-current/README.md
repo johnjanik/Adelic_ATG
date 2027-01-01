@@ -25,6 +25,10 @@ The input covariance includes the prescribed added noise in the entropy calculat
 
 For the sign mixture the one-mode density matrices are mixed before taking the logarithm. A Gaussian formula applied just to the averaged first moments would give a false zero. The [field theorem](../../Black_Hole_Information/modular-response/README.md) gives suppression of the quadratic term at a fixed cut. The finite-mode calculation cannot establish a field-wide fourth-order bound.
 
+## What the missing entropy measures
+
+The [entropy study](entropy/README.md) identifies the missing term in the fair-sign control as a limit of von Neumann entropy differences. In a centered Gaussian mixture at variance 0.0001, the weighted profile error was 90.75% using relative entropy alone and 0.383% after restoring the entropy change. The [signed perturbation](entropy/entropy.pdf#page=7) tests a proposed geometric entropy response without assuming an area coefficient.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.

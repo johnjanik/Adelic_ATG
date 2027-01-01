@@ -6,6 +6,8 @@ This is the source and verification package for a standalone 13-page research no
 
 The note tests the continuous fluctuation representation with residue labels. The original recurrent arithmetic clock and this particular limiting experiment have different modular properties. Pages 2–5 give the response and its dependence on preparation. Pages 6–7 show how an arbitrary response coefficient can be built into a family of metrics. Pages 8–11 test propagation and its sensitivity to finite arithmetic resolution. Page 12 states what an independent gravity calculation would have to establish. The references and oscillator example are on page 13.
 
+The [later chiral study](../../QFT_Benchmarks/01-chiral-current/entropy/README.md) identifies the sign-mixture Holevo term on page 4 as a limit of ordinary entropy differences and constructs a pure perturbation with signed stress. The [conditional theorem](../../QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf#page=9) tests the geometric response against the generalized second law.
+
 ## Reproduce the checks
 
 Run these commands inside a writable copy of this folder with Python 3.10 or newer, NumPy and SciPy. Keep assertions enabled. The script regenerates the four CSV tables.

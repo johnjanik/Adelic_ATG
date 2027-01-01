@@ -26,6 +26,8 @@ For a coherent pulse, the relative entropy $D(a)$ on the **right half-line** sho
 
 **Control.** Forget a fair random sign on the pulse. The energy stays the same while the leading quadratic term of the relative entropy disappears at a fixed cut. This [known distinction](modular-response/README.md) tests any proposal to use distinguishability alone as the source of gravity. See [Bostelmann, Cadamuro and Del Vecchio](https://arxiv.org/abs/2012.14401).
 
+**Entropy correction** · The [third study](../QFT_Benchmarks/01-chiral-current/entropy/README.md) shows how to recover the missing energy from the entropy change in the sign control. It also gives a conditional test of geometric entropy for signed perturbations. Deriving the physical area response remains open.
+
 ### 2. [Critical Ising and XX chains](../QFT_Benchmarks/02-critical-chains/README.md) — can the replicas actually compare quantum states?
 
 Use these spin chains as lattice regulators for the Majorana and Dirac conformal field theories. Take the XX chain at half filling. Compare the [arithmetic replica operations](../atg/replicas/README.md) with an independent calculation from the spin ground state. For a single contiguous block $A$ of length $L$ in a large periodic chain of length $N$, the exact quantum swap between two independent copies has expectation $P(L)=\mathrm{Tr}\,\rho_A^2$. In the ground-state scaling regime $1\ll L\ll N$,
