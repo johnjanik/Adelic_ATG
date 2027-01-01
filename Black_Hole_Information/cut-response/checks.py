@@ -163,8 +163,144 @@ def flips():
     print("All pairs of position events: flip estimates at unit duration and at eight.")
 
 
+def matrix_model():
+    """Finite diagnostic with allowed overlapping paths and nontrivial order-two character."""
+    import numpy as np
+    from scipy.linalg import expm
+
+    labels = tuple(map(Q,("1","3/2","9/4","27/8","2","3")))
+    b = Q(3,2)
+    n = len(labels)
+    dims = n**3
+    eye = np.eye(n)
+    I = np.eye(dims)
+
+    def prod(x,y,z):
+        return np.kron(np.kron(x,y),z)
+
+    def shift(q):
+        return np.array([[float(y==q*x) for x in labels] for y in labels])
+
+    ratios = sorted({x/y for x in labels for y in labels if x>y})
+    G = np.zeros_like(I)
+    for q in ratios:
+        w = shift(q)
+        J = prod(w,w,w.T)
+        G += (w.sum()/n)**3*(J+J.T)
+    x = np.array(list(map(float,labels)))
+    rho = np.kron(np.kron(1/x,np.ones(n)),1/x**2)
+    rho /= rho.sum()
+    K = G + np.diag(np.log(rho))
+    bits = [np.diag(prod(a,d,f)).copy() for a,d,f in (
+        (np.diag(x/4<=.5),eye,eye),
+        (eye,np.diag(x/4<=.5),eye),
+        (eye,eye,np.diag(x**2/12<=.5)))]
+
+    def v2(a):
+        return (a&(-a)).bit_length()-1
+
+    char = np.diag([(-1.)**(v2(y.numerator)-v2(y.denominator)) for y in labels])
+    H = np.diag(prod(char,char,eye))
+    # The two blocks keep the third-unit sign +1 or -1.
+    # The control is I in the first block and H in the second.
+    def reflect(A):
+        return H[:,None]*A*H[None,:]
+    W = prod(shift(b),eye,eye)
+    require(np.array_equal(reflect(K),K) and np.array_equal(reflect(W),-W),
+            "joint generator fixed, individual shift changed")
+    require(all(np.array_equal(reflect(np.diag(v)),np.diag(v)) for v in bits),"positions fixed")
+    graph_rows = []
+    for t in (.01,.125,1.,2.,4.,8.):
+        U = expm(-1j*t*K)
+        prob = abs(U)**2
+        require(np.max(abs(U-U.T))<1.e-13,"symmetric kernel")
+        for i,a in enumerate(bits):
+            X = U.conj().T@(a[:,None]*U)
+            require(np.max(abs(reflect(X)-X))<1e-13,"driven positions fixed")
+            direct = float(a@(prob@rho-rho))
+            change = (a[:,None]-a[None,:])*(rho[None,:]-rho[:,None])*prob
+            require(abs(np.triu(change,1).sum()-direct)<5e-14,"edge formula")
+            require(np.min(change*(1 if i<2 else -1))>-1e-17,"common sign")
+            require(abs(direct)>1e-12,"nonzero transfer")
+            for j,d in enumerate(bits):
+                B = np.diag(d)
+                comm = X@B-B@X
+                def weight(A):
+                    return (abs(A)**2).sum(axis=0)@rho
+                expected = 2*weight(comm)
+                branches = sum(weight((I-C)@A@C) for C in (B,I-B) for A in (X,I-X))
+                require(abs(expected-branches)<1e-14 and branches>0,"four branch flip")
+                # Compare to any commuting reader Y (here the unevolved bit).
+                Y = np.diag(a)
+                repeat_loss = sum(weight((X-Y)@C) for C in (B,I-B))
+                require(2*repeat_loss+1e-14>=branches,"dephased mismatch")
+                graph_rows.append([fmt(t),i+1,j+1,fmt(direct),fmt(branches),fmt(repeat_loss)])
+    table("graph","duration read repeat probability_change flip dephased_mismatch",graph_rows)
+    print("216 states per unit sign: all entries, three transfers and nine flip probabilities checked.")
+    print("Parity control fixes K and every evolved position and reverses the single 3/2 arrow.")
+
+
+def rare_branch():
+    """Checks for an exactly recoverable but weak direction."""
+    import numpy as np
+
+    rng = np.random.default_rng(37)
+    def haar(n):
+        u,_ = np.linalg.qr(rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)))
+        return u
+
+    def projection(n):
+        u = haar(n)
+        return u[:,:2]@u[:,:2].conj().T
+    n=5
+    P = projection(n)
+    Q0 = projection(n)
+    V = haar(n)
+    Q1 = V@Q0@V.conj().T
+    e = np.eye(n)
+    D = np.diag([1.,0.])
+    def place(Qv):
+        return np.kron(D,np.kron(e,Qv))+np.kron(np.eye(2)-D,np.kron(P,e))
+    A,B = place(Q0),place(Q1)
+    omega = np.ones(n)/np.sqrt(n)
+    p = np.vdot(omega,P@omega).real
+    baseline = np.linalg.norm((Q0-Q1)@omega)**2
+    rows=[]
+    for k in (1,2,4,8,12,16,20):
+        eps = 2.**(-k)
+        h = np.kron([np.sqrt(eps),np.sqrt(1-eps)],omega)
+        f = np.kron(h,omega)
+        mean = np.einsum("a,b,acbd->cd",h,h,A.reshape((2*n,n,2*n,n)))
+        mismatch = np.linalg.norm((A-B)@f)**2
+        require(abs(mismatch-eps*baseline)<1e-14,"weak readout")
+        reconstructed = (mean-p*(1-eps)*e)/eps
+        require(np.max(abs(reconstructed-Q0))<2e-9,"recovered v projection")
+        rows.append([k,fmt(eps),fmt(1/eps),fmt(mismatch),fmt(mismatch/baseline)])
+    table("weak","k epsilon inverse_gain mismatch ratio",rows)
+    print("Rare placement: mismatch scales with epsilon and reconstruction with its reciprocal.")
+
+
+def statistics():
+    rows = []
+    for ntests,gap,noise in ((3,.256,0),(6,.256,.01),(1,5e-6,0),(6,5e-6,0)):
+        if noise==0:
+            n = ceil(log(.05/ntests)/log(1-gap))
+            rule = "any"
+            require(ntests*(1-gap)**n <= .05,"ideal union")
+        else:
+            n = ceil(log(ntests/.05)/(2*(gap/2-noise)**2))
+            rule = fmt(gap/2)
+            require(ntests*exp(-2*n*(gap/2-noise)**2)<=.05,"noisy union")
+        rows.append([ntests,fmt(gap),fmt(noise),rule,n])
+    table("statistics","tests floor error threshold shots_per_setting",rows)
+    print("Independent-trial sample guarantees checked at 95% simultaneous confidence.")
+
+
 if __name__ == "__main__":
     directions()
     finite_channels()
     transfer()
     flips()
+    matrix_model()
+    rare_branch()
+    statistics()
