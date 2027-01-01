@@ -1,0 +1,454 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Autonomous alignment of arithmetic records},
+pdfsubject={Modular energy, information cost and an entropy response in two arithmetic banks},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.I}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Autonomous alignment of arithmetic records\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{9816634}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.045}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/9816634802253dc8ebf5bfbbaeb916ec1759947c/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\resp}{\prev{Black_Hole_Information/modular-response/modular-response.pdf}{Modular response}}
+\newcommand{\emerge}{\prev{atg/emergence/atg-emergence.pdf}{Foundations 38}}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/autonomous-alignment/#1}{#2}}
+\begin{document}
+\color{ink}
+
+\newcommand{\prior}[1]{\prev{QFT_Benchmarks/01-chiral-current/entropy/entropy.pdf}{Current entropy, #1}}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\SSS}{\mathscr S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+
+
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/second-law/second-law.pdf}{Nested observations, #1}}
+\newcommand{\horizon}[1]{\prev{Black_Hole_Information/horizon-test/horizon.pdf}{Horizon study, #1}}
+\newcommand{\der}{\partial}
+\newcommand{\iotaI}{\mathcal I}
+\newcommand{\eq}{\mathcal Q}
+\newcommand{\did}[2]{\href{https://doi.org/#1}{\textsf{\small #2}}}
+
+\newcommand{\bdy}[1]{\prev{QFT_Benchmarks/01-chiral-current/boundary/boundary.pdf}{Boundary study, #1}}
+\newcommand{\prevflow}{\prev{Black_Hole_Information/overlap/overlap.pdf}{Overlapping modular clocks}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\I}{\mathrm I}
+\newcommand{\dif}{\Delta}
+\newcommand{\hx}{\mathbb H}
+\newcommand{\dlog}{\mathcal D}
+
+\newcommand{\old}[1]{\prev{QFT_Benchmarks/01-chiral-current/overlaps/overlaps.pdf}{Overlapping cuts, #1}}
+\newcommand{\M}{\preceq_{\rm M}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\refine}[1]{\prev{QFT_Benchmarks/01-chiral-current/refinement/refinement.pdf}{Refinement, #1}}
+\newcommand{\silent}[1]{\prev{Black_Hole_Information/silence/silence.pdf}{Equality detector, #1}}
+\newcommand{\Mod}{\operatorname{mod}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\e}{\mathrm{e}}
+
+\newcommand{\match}[1]{\prev{QFT_Benchmarks/01-chiral-current/matched-pairs/matched-pairs.pdf}{Matched pairs, #1}}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\kl}{D_{\rm bit}}
+\newcommand{\diss}{\mathcal L}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\qref}{\sigma}
+\pg{01}{Can the records align autonomously?}{QUESTION AND MAIN RESULTS}
+\boxx{\tagline{A fixed interaction can do it with a prepared resource.}The original arithmetic clock and modular conservation alone do not select a direction for the exchange. If the first record stays readable in place and the whole blank product is stationary, the second record receives no signal.}
+
+The preceding experiment used an external sequence of equality tests and exchanges. We replace the sequence with fixed rates, then ask what a physical realization would consume. Throughout, the signal is a measured binary level. The target is a difference of entropy changes in the chiral-current benchmark.
+
+\subh{Three results that separate the issues}
+\textbf{Time.} A time-independent open evolution clears opposite disagreements using only allowed level changes. In the two-site model, recovering the entropy requires a vanishing reverse fraction and a growing observation time. Clearing every remaining pair with high probability requires much more. We compute both thresholds.
+
+\textbf{Information.} At the original upper probability $2/3$, alignment while retaining the first bank costs at least $0.918296$ bits of reference-relative information per position asymptotically. A reservoir prepared by the original pulse contains a calculable amount. We give conditional ways to spend it.
+
+\textbf{Coherence.} One time-independent reflection can perform the exact matching at a chosen instant with a suitable coherent input. A reversible permutation with ordinary inputs can match the \emph{old} record by changing it. That distinction is measurable.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Pages & Results\\\midrule
+\slink{02}{2--5} & Reference, entropy test and the price of a persistent record\\
+\slink{06}{6--9} & Autonomous rates, completion theorem and numerical controls\\
+\slink{10}{10--13} & Arithmetic contacts, collective supplies and spectator records\\
+\slink{14}{14--16} & Coherent preparation and reversible alternatives\\
+\slink{17}{17--18} & Scope, verification and the next dynamical test\\
+\bottomrule
+\end{tabularx}
+\end{center}
+No gravitational area, geometric coupling or continuum field entropy is inferred from this finite experiment.
+\pg{02}{The measured experiment and its clocks}{WHAT IS KEPT FIXED}
+In \silent{pp.~2--3}, a marked arithmetic triple carries levels $0,1$ related by a compressed doubling arrow. Their normalized reference probabilities are $(1-q,q)$ with $q=2/3$. Opposite arrows give the level exchange between two copies, and its square detects unequal levels. Use those levels as classical records, as in \match{pp.~16--18}.
+
+\subh{Two independent banks}
+Let $X,Y$ have $N$ sites each. At reference every bit is independent with upper probability $q$. The signal changes only $I=X_1$ to upper probability $p$. Keep $X$ intact and write $Z$ for the updated $Y$. Require
+\[
+ J=|X|,\qquad K=|Y|=|Z| .
+\]
+Here $|\cdot|$ counts ones. With $v=q(1-q)$ write $a,b,c,e$ for the numbers of pairs $(X_i,Z_i)$ equal to $10,01,11,00$. One corrective exchange changes $10,01$ into $11,00$. Therefore
+\[
+ d=|J-K|,\quad m=\min(a,b),\quad d_H(X,Z)=d+2m .
+\]
+Completion means $m=0$. The remaining $d$ disagreements cannot be removed by any rearrangement of $Y$.
+
+\subh{Three different claims about time}
+The reference modular Hamiltonian on the two banks is
+\[
+ H_0=-\log\sigma_{XY}=-2N\log(1-q)-(J+K)\log\frac{q}{1-q}.
+\]
+Preserving both counts preserves this energy. Its own Tomita--Takesaki flow fixes the level projectors. A Hamiltonian commuting with $H_0$ can act inside a degenerate energy space. An open semigroup can also preserve energy while changing the state inside that space. Neither choice follows just from writing $H_0$.
+
+Use natural logarithms in proofs unless bits are indicated. The rate $\gamma$ sets the unit of elapsed interaction time. It has no derived conversion to laboratory or modular time here. A fixed semigroup, a closed Hamiltonian evaluated at a tick, and the actual modular automorphisms of the prepared state will be tested separately.
+\pg{03}{Why a closed equilibrium apparatus fails}{A JOINT REFERENCE IS STRONGER THAN TWO MARGINALS}
+The ordinary marked term $J_s=w_s\otimes w_s\otimes w_{1/s^2}$ obeys $hJ_s=sJ_sh$ for the heterogeneous reference density $h$ of $\psi\otimes\tau\otimes\psi$. It is neutral under the simultaneous arithmetic clock on three $\psi$ arms. See \prev{Black_Hole_Information/matter/matter.pdf}{Matter, pp.~2--4}. The pulse can \emph{prepare} a departure from the heterogeneous reference. Its independent action on different triples cannot correlate two independent banks.
+
+\subh{Exact obstruction}
+Suppose the banks and an independent apparatus start at their product reference. Any unitary commuting with the sum of their modular Hamiltonians leaves that product invariant. The same conclusion for the banks holds under any channel preserving their joint reference. At reference the output probability of no opposite disagreements is then
+\[
+ \Prb(m=0)=2(1-v)^N-(1-2v)^N
+          =2(7/9)^N-(5/9)^N .
+\]
+Exclude $10$ or exclude $01$ and subtract the intersection. This probability decays exponentially. Changing the first input bit multiplies it by at most three, by the bound on the initial likelihood ratio.
+
+If $X$ stays readable in place, the output law of $Z$ is exactly the same for every $p$. Indeed the signal reweights the reference by $p/q$ on $I=1$ and $(1-p)/(1-q)$ on $I=0$. That bit is retained. Under the unchanged joint reference it is independent of $Z$.
+
+\boxx{\tagline{Where the obstruction applies}A fresh reservoir in equilibrium with the conserved product modular Hamiltonian cannot help, regardless of size. The result allows changes in both marginal states under other preparations, including a spent coherent supply. Keeping just the two marginal reference laws allows correlations to build.}
+
+An explicitly chosen neutral operation can move relative entropy between records. A stationary product input has none to move. The distinction persists if the observation time is allowed to grow with $N$.
+\pg{04}{How much alignment does entropy require?}{A NECESSARY AND SUFFICIENT STATISTICAL TEST}
+Assume permutation equivariance on the paired sites and preservation of $K$. At reference $Z$ is uniform given $K$, hence exactly product. Write $P_Z,Q_Z$ for its signal and reference laws. As on \match{p.~18}, take $Z$ as earlier readout and the original signal bit as later readout. Since $\log Q_Z$ is affine in $K$, the entropy excess of $Z$ is $-D(P_Z\Vert Q_Z)$. Thus
+\[
+ \begin{aligned}
+ L&=(q-p)\log 2,\qquad F=H(p)-H(q)+D(P_Z\Vert Q_Z),\\
+ G&=L-F=\kl(p\Vert q)-D(P_Z\Vert Q_Z)\ge0 .
+ \end{aligned}
+\]
+$H$ and $\kl$ denote binary entropy and divergence. Let $\delta=\Prb_q(I\ne Z_1)$. Both marginals have mean $q$, so at signal the mean of $Z_1$ is $q+(1-\delta/(2v))(p-q)$. Reading this site bounds $D(P_Z\Vert Q_Z)$ below by the associated binary divergence. Thus $\delta\to0$ suffices for $G\to0$ uniformly in $p$.
+
+\subh{Converse even for one fixed signal}
+For $p\ne q$, put $R=\max(p/q,(1-p)/(1-q))$ and $z=\Prb_q(I=1\mid Z)$. The input likelihood has slope $(p-q)/v$ as a function of $I$. Conditional Jensen for $s\log s$ with curvature at least $1/R$ gives
+\[
+ G\ge\frac{(p-q)^2}{2Rv^2}\E_q[z(1-z)] .
+\]
+The Bayes error of estimating $I$ is at most twice this last expectation. By symmetry the estimator uses only $K,Z_1$. Conditional on $K=k$, $I$ has mean $q$ and $Z_1$ mean $k/N$. If $|k/N-q|\le1/6$, either constant decision costs at least $1/3$ and reversal costs at least $|q+k/N-1|\ge1/6$. Hence conditional mismatch is at most six times Bayes error there. The other $k$ have vanishing probability. Thus $G\to0$ requires $\delta\to0$ at $q=2/3$.
+
+For $p=1/2$ a completely blank $Z$ gives $F=0.0817042$ bit from the later bit alone. The required $L=1/6$ bit is larger by $\kl(1/2\Vert2/3)/\log2=0.0849625$ bit. This separates a partial entropy change from full transmission.
+\pg{05}{The missing information has an extensive cost}{LOWER BOUND FOR A RETAINED PHYSICAL RECORD}
+At blank input keep $X$ unchanged. By the binary error bound,
+\[
+ I(X:Z)\ge N[H(q)-H(\delta)] .
+\]
+Indeed $H(X\mid Z)\le\sum_i H(X_i\mid Z_i)\le NH(\delta)$. For an independent reservoir $\eta$ of reference $\sigma_R$, any operation preserving the full product reference has
+\[
+ D(\eta\Vert\sigma_R)\ \ge\
+ D(\rho_{XZ}\Vert\sigma_X\otimes\sigma_Y)\ \ge\ I(X:Z).
+\]
+These inequalities follow by data processing and measuring the records. A unitary commuting with the total modular Hamiltonian conserves global divergence. A reservoir returned with its original marginal cannot supply positive divergence, even if correlations with it are permitted.
+
+\includegraphics[width=\linewidth]{information.pdf}
+
+\subh{How tight is the count?}
+Fix $X=x$, $J=j$ and $K=k$. There are $D_k=\binom Nk$ input words and
+\[
+ f_{jk}=\begin{cases}
+ \binom jk & k\le j,\\
+ \binom{N-j}{k-j}& k>j
+ \end{cases}
+\]
+nearest words. With uniform choices among them the information gained at blank is $\E\log_2(D_K/f_{JK})$ bits. This follows by conditioning the entropy of $Z$ on $X,K$, since $K$ is independent of $X$. Its rate tends to $H(q)/\log2=0.918296$ by p.~4 or the mismatch bound above.
+
+For success on \emph{every} input, choose $j=k=\lfloor N/2\rfloor$ and $Y$ uniform on that shell. The only output is $x$. Relative entropy against the product blank therefore increases by $\log_2 D_k$ bits, which the reservoir must cover. A pure neutral memory of dimension $D_{\lfloor N/2\rfloor}$ suffices. At each $x,k$ swap the bad inputs at memory zero with distinct nearest words carrying nonzero memory. There is room since $f_{jk}D_{\lfloor N/2\rfloor}\ge D_k$. These information prices differ from ATG direct-copy rates.
+\pg{06}{A time-independent open alignment process}{A CONSTRUCTION WITH NO PAIR SCHEDULE}
+For each ordered $i\ne j$ use the correction
+\[
+ B_{ij}=\one_{\{X_i=1,X_j=0\}}\otimes |10\rangle\langle01|_{Y_iY_j}.
+\]
+It is the exchange restricted to two opposite disagreements. Take the finite-dimensional Lindblad generator
+\[
+ \diss(\rho)=\frac{\gamma}{N}\sum_{i\ne j}
+   \left(\mathcal D[B_{ij}]\rho+r\,\mathcal D[B_{ij}^*]\rho\right),\qquad
+ \mathcal D[B]\rho=B\rho B^*-\tfrac12\{B^*B,\rho\}.
+\]
+Every jump commutes with both bank occupations and fixes $X$ as a position record. Relative to $H_0$ its modular frequency is zero. For $r=1$ the joint reference is stationary. For $r<1$ the adjoint edges are suppressed, a dynamical input that energy conservation leaves open.
+
+\subh{An exact reduction to one integer}
+At fixed $j,k$ let $A=\min(j,k)$, $B=N-\max(j,k)$ and $M=\min(A,B)$. The initial distribution of $0\le m\le M$ is proportional to the word counts
+\[
+ g_m=\binom{j}{A-m}\binom{N-j}{k-A+m}.
+\]
+Counting the available pairs gives the downward and upward rates
+\[
+ D_m=\frac\gamma N m(m+d),\qquad
+ U_m=\frac{\gamma r}N(A-m)(B-m).
+\]
+Thus at $r=0$ all initial configurations reach $m=0$ almost surely. Conditional on $X,K$ the terminal law is uniform on the nearest words by permutation symmetry within the two $X$ classes. This is precisely the feedback law of \match{p.~17}, with autonomous waiting times.
+
+At $r>0$ the stationary probabilities are proportional to $g_m r^m$, by adjacent rate ratios. The dynamics is open and all pairs can meet. The factor $1/N$ bounds the contact rate per site. Finite spatial range has not been derived.
+\pg{07}{When the entropy response converges}{THE EFFECT OF REVERSE EXCHANGES}
+\boxx{\tagline{Theorem}For the generator on p.~6, $0\le r_N\le1$, and any one fixed $p\ne q=2/3$, the entropy gap at deterministic time $t_N$ tends to zero exactly when
+\[
+       \gamma t_N\longrightarrow\infty,\qquad r_N\longrightarrow0 .
+\]
+The same conditions give convergence uniform in $p$.}
+For $z=\E_q m/N$, the rate equations and Jensen give
+$z'\le\gamma(r/4-z^2)$. Comparison with the scalar equation gives $z\le\sqrt r/2+1/(\gamma t)$. Hence
+\[
+ \delta_t\le \sqrt{2v/N}+\sqrt r+2/(\gamma t).
+\]
+The first term bounds $\E|J-K|/N$. Conversely the initial mismatches survive if their sites receive no contact. An independent proposal clock of rate $\gamma/N$ per unordered pair suffices, thinning reverse proposals. Thus $\delta_t\ge2v\e^{-\gamma t}$.
+
+\subh{A lower bound beyond constant rates}
+Fix $0<\rho\le1$. Suppose each reverse rate is at least $\rho$ times its correcting rate. Assume a permutation-equivariant Markov process of single exchanges, with $X,K$ fixed and no other motion changing $m$. Its aggregate rates obey
+\[
+ U_{m-1}\ge \rho(g_m/g_{m-1})D_m .
+\]
+Use the same deaths and equality in this bound for a comparison chain. Its invariant law is $\nu_m\propto g_m\rho^m$ with $0<\rho\le1$. The initial law dominates $\nu$ because their likelihood ratio is increasing. Couple the two chains in order, sharing deaths and common births when they meet. Single steps cannot cross from distinct states. Hence $m_t$ dominates $\nu$ at every time.
+
+For typical $j/N,k/N\to q$, the adjacent ratio of $\nu$ decreases through one at $m/N\to s_\rho$, where $s_\rho^2=\rho(q-s_\rho)(1-q-s_\rho)$. Outside any fixed neighborhood the ratios bound the tails geometrically. Thus $\liminf\delta_t\ge2s_\rho>0$. Apply p.~4 on any subsequence with reverse fraction bounded below.
+\pg{08}{Clearing the last opposite pair takes longer}{SHARP COMPLETION CRITERION FOR THE TWO-SITE PROCESS}
+For p.~6, completion at a deterministic observation time with probability tending to one requires and suffices that
+\[
+ \boxed{\quad N^{3/2} r_N\longrightarrow0,\qquad
+ \frac{\gamma t_N}{\sqrt N\log N}\longrightarrow\infty .\quad}
+\]
+This statement concerns $m(t_N)=0$. At positive $r$ the chain can leave that state. Permanent absorption occurs for the directed rule.
+
+\subh{Time needed for the final steps}
+Under the blank, $D=d/\sqrt N$ converges in law to $|{\cal N}(0,2v)|$, and the initial $m_0/N\to v$. For $r=0$ the hitting time is a sum of independent exponential holding times. For $d>0$ its conditional mean is
+\[
+ \frac{N}{\gamma d}\big(H_{m_0}+H_d-H_{m_0+d}\big)
+\]
+with $H_j$ the harmonic numbers. For $d=0$ it is $(N/\gamma)\sum_{\ell=1}^{m_0}\ell^{-2}$. When $D$ stays in a compact subinterval of $(0,\infty)$, the variance is $O(N/\gamma^2)$ by summing squared holding means. In units $\sqrt N\log N/\gamma$ the time therefore concentrates at $1/(2D)$, also when started at the maximal $M$ in typical sectors.
+
+\subh{How often can reverse contacts undo the result?}
+At $N^{3/2}r_N\to a<\infty$, adjacent stationary ratios at fixed $\ell\ge1$ tend to $av/(\ell D)$. They are bounded by $C/\ell$ on those compact intervals. Thus $m$ at stationarity tends conditionally to a Poisson law of mean $av/D$.
+
+Couple two copies at the same $j,k$ using common jumps. Death rates increase and birth rates decrease with $m$. Their ordered distance $z$ contracts at rate at least $\gamma z(z+d)/N$. Hence the directed hitting time from $M$ dominates the time to couple to stationarity. Before the threshold, even the directed process typically has not finished. Page 9 combines the two bounds.
+\pg{09}{A small entropy error can hide many failures}{THE CRITICAL LIMIT AND FINITE CHECKS}
+Let $\gamma t_N/(\sqrt N\log N)\to b$ and $N^{3/2}r_N\to a$. For finite $a$ the two estimates on p.~8 give the completion probability
+\[
+ \Prb(m(t_N)=0)\ \longrightarrow\
+ \int_{1/(2b)}^\infty
+ \exp\left(-\frac{D^2}{4v}-\frac{av}{D}\right)
+ \frac{\dd D}{\sqrt{\pi v}} .
+\]
+Use lower endpoint zero for $b=\infty$ and infinity for $b=0$. Indeed the boundary $2bD=1$ has limiting mass zero, and the omitted small and large $D$ tails can be made arbitrarily small. If $a=\infty$, compare with stationary tilts at any fixed $a'>0$ as on p.~7, then increase $a'$. This gives limit zero. Subsequence limits prove the criterion on p.~8. The initial likelihood ratios are bounded, so high-probability success transfers to all signal inputs.
+
+\includegraphics[width=\linewidth]{experiments.pdf}
+
+\tagline{Experiment}Both plots use the exact stationary sector recursion, with $p=1/2$ for the entropy response. The curves label the reverse fraction. At $N=1,024$ and $r=1/N$, the response is $0.154441$ of the target $1/6$ bit while only $0.1881\%$ of runs clear all opposite pairs. At $r=1/N^2$, the response is $0.160621$ bit and $97.47\%$ clear them.
+
+At $a=b=1$ the limiting probability is $0.343873$. The \code{timing.csv}{finite-time check} gives $0.494322$ at $N=64$. The limiting curve is a poor quantitative approximation at this size. See \code{limits.csv}{the stationary table} for the separate large-time experiment.
+\pg{10}{Can a fresh arithmetic pair supply direction?}{A MODULARLY NEUTRAL CONTACT}
+Condition two identical active pulsed records on one upper level. On the measured marks with a retained exchange coherence, \silent{p.~2} gives
+\[
+ \rho_x=\tfrac12\begin{pmatrix}1&x\\x&1\end{pmatrix},\qquad
+ x=|z|^2/(a_0 d_0).
+\]
+Here $a_0,d_0,z$ are the two populations and off-diagonal entry of the active pulse. The unpulsed modular energy is scalar on this sector. Its symmetric and antisymmetric vectors have probabilities $(1+x)/2$ and $(1-x)/2$. For $x>0$ these are different. The \prev{Black_Hole_Information/coherent-loading/coherent-loading.pdf}{earlier calibration, p.~22} establishes reachability of $x=1/81$ on the first doubling edge.
+
+\subh{One contact and its reverse}
+For a candidate pair with opposite $X$ bits, transpose the states
+\[
+ |\text{two disagreements},+\rangle
+ \ \longleftrightarrow\
+ |\text{two agreements},-\rangle .
+\]
+Leave the other states fixed. The operation commutes with bank occupations and the unpulsed reservoir energy. A fresh pair per Poisson encounter yields p.~6 on the level populations with $r=(1-x)/(1+x)$. The incident rate per pair is rescaled to give correcting rate $\gamma/N$. A single calibrated pair gives $r=40/41$. Page 7 rules out convergence even with unlimited time. Interchanging the sign assignments reverses the preference at the same preparation cost.
+
+\boxx[alert]{\warn{The energy distinction}The sign supply is out of equilibrium for the reference used to define the conserved energy. If $\rho_x$ itself defines the auxiliary modular Hamiltonian, its two signs are split. This transposition then fails to conserve the new sum. The pulsed state cannot act simultaneously as a free stationary bath and a source of direction.}
+
+Conditioning, arrival statistics, refreshed supplies and the sign coupling are inputs to this construction. The original pulse provides the imbalance. Its independent action does not specify these contacts.
+\pg{11}{How much bias can the pulse deliver?}{A WORKING OPEN IMPLEMENTATION AND ITS PRICE}
+Take an odd number $k$ of independent accepted pairs at each encounter. In the sign basis, match every word with a strict plus majority to its complement. Apply the transposition on p.~10 with these matched words in place of the single signs. This reversible contact conserves the same reference energy. Its correcting and reverse weights are $1-\epsilon_k$ and $\epsilon_k$, where
+\[
+ \epsilon_k=\Prb\left(\bin(k,(1+x)/2)<k/2\right)
+ \le \exp(-kx^2/2).
+\]
+Thus $r=\epsilon_k/(1-\epsilon_k)$. For fixed $x>0$, any $k_N\to\infty$ and $\gamma t_N\to\infty$ suffice for the entropy limit. Taking $k_Nx^2-3\log N\to\infty$ suffices for the bias part of the stronger completion criterion.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Desired reverse fraction or smaller & Accepted pairs per encounter\\\midrule
+$1/2$ & 1,217\\
+$1/100$ & 35,619\\
+$1/1,024$ & 62,947\\
+$1/1,024^{3/2}$ & 105,429\\
+$1/1,024^2$ & 148,833\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the least odd sizes for this rule at $x=1/81$, computed by \code{resources.py}{binomial tails}. The resource consumed if every proposal receives a new block is $k\gamma (N-1)t/[2(1-\epsilon_k)]$ accepted pairs on average. Raw triple preparation and routing cost extra.
+
+\subh{Why a fixed finite contact can fail}
+In an isolated collision switching only between the two active orientations with a full-rank ancilla, the two off-diagonal unitary blocks have equal squared Hilbert--Schmidt norm by unitarity. Their transition probabilities with a fresh state are therefore in ratio at least $\lambda_{\min}/\lambda_{\max}$ in either direction whenever nonzero. A fixed positive floor falls under p.~7. Extra transitions, hidden memory or changing the ancilla change the hypotheses.
+\pg{12}{A sharp rate for a collective reservoir}{INFORMATION AVAILABLE FROM THE PULSED SIGNS}
+Measure information in bits on this page. Each accepted pair supplies $d_x=1-h_2((1+x)/2)$ bits relative to its neutral trace. For $x=1/81$ this is $0.000109948$ bit. Page 5 requires at least $h_2(q)/d_x\simeq8,352.13$ accepted pairs per position asymptotically. This is a total supply rate, distinct from the per-encounter table.
+
+\subh{An achievable threshold with arbitrary collective control}
+Take $s$ fresh pairs, $s/N\to R$. At fixed $X,K$ the input $Y$ is uniform on $D_K$ words and the desired subspace has size $f_{JK}$. The sign reservoir has $2^s$ words. For typical $J,K$,
+\[
+ \log_2(D_K/f_{JK})=N h_2(q)+o(N),
+\]
+since $J/N,K/N\to q$ and $f_{JK}\le\binom N{|J-K|}$. A set of sign words of total probability $1-o(1)$ has size at most $2^{s(1-d_x)+o(s)}$ by the law of large numbers.
+
+If $R d_x>h_2(q)$, all inputs with typical sign words fit inside the target space of dimension $f_{JK}2^s$. Pair bad typical inputs injectively with good atypical ones and transpose them, fixing the others. The count inequality guarantees enough room. The resulting involution $W$ preserves $X,K$ and the neutral energy. The fixed evolution $\exp(-itW)$ implements it up to phase at $t=\pi/2$. Conjugate the generator by a uniform simultaneous permutation controlled by the ranks of independent continuous reference positions. The averaged rule is equivariant and preserves the exact blank on the output bank.
+
+Conversely outside a set of probability $o(1)$ the input eigenvalues in the block are at most $2^{-s(1-d_x)+o(s)}/D_K$. Multiplying by the target rank proves success tends to zero below the threshold. These arguments identify the infimal rate. The chosen collective permutation costs no energy change on the stated sectors, but the rate gives no bound on its circuit size, locality or readout timing.
+\pg{13}{Can other records help at a fixed interaction size?}{A FOUR-SITE EXAMPLE AND THE HIDDEN COST}
+One can change the generator by letting a candidate swap depend on two other paired sites. Using current counts $a,b,c,e$ on p.~2, assign per eligible pair the correcting and undoing rates
+\[
+ f=\frac{\gamma}{N^3}(c+1)(e+1),\qquad
+ g=\frac{\gamma}{N^3}\eta(a+1)(b+1),\quad 0<\eta<1 .
+\]
+Each factor counts a spectator of one type or a dummy choice. Expanding the products gives a sum of terms on at most four paired sites. For a correction, neither active site is of type $11$ or $00$. For the reverse, neither is of type $10$ or $01$. All-to-all contacts and a choice of direction remain.
+
+\subh{The stationary law is elementary}
+At distance $m$ there are $ab$ possible corrections. Just after a correction there are $(c+1)(e+1)$ possible reverse moves. The total reverse rate at $m-1$ divided by the total correcting rate at $m$ is exactly $\eta$. The stationary law of $m$ is a truncated geometric distribution with mean at most $\eta/(1-\eta)$. Its mismatch fraction vanishes. At fixed $\eta$ the probability of clearing every pair tends to $1-\eta$. For instance the \code{spectators.csv}{illustrative choice} $\eta=1/2$ gives $0.159934$ bit at $N=1,024$ after equilibration.
+
+\subh{The microscopic prices still matter}
+For a particular exchange the actual reverse to forward ratio is
+\[
+ \frac{\eta\, m(m+d)}{(A-m+1)(B-m+1)} .
+\]
+For the last step in a typical sector this can be of order $N^{-3/2}$. With $d=0$ in a central sector it is of order $N^{-2}$. Consequently these rates cannot come from a fixed pair supply with a uniform microscopic reverse floor. The opposite rates count different spectators. Writing them as a bounded-size sum of dissipators does not explain the required dissipative environment. The $\eta=40/41$ table row is a mathematical control, not the one-pair contact on p.~10.
+\pg{14}{One closed interaction with a coherent bank}{A CONDITIONAL EXACT CONSTRUCTION}
+Can a different initial state of $Y$ replace the stream of fresh pairs? Keep its entire measured blank distribution, but prepare coherence within each occupation $k$. Let $|D_k\rangle$ be the uniform unit vector on its $D_k$ words. Use the phase-averaged state
+\[
+ \rho_Y=\sum_k\Prb_q(K=k)|D_k\rangle\langle D_k|.
+\]
+It commutes with the reference energy. Its level statistics are exactly product. Its quantum entropy is lower than that of the reference.
+
+Let $P$ project onto permutation-symmetric vectors of $Y$, tensored with identity on $X$. Let $M$ project onto words having no opposite pair. This is a product of the complements of the pair tests. Set
+\[
+ H_*=\one_{(0,1)}(P+M).
+\]
+In each fixed $X,k$ block write $|G\rangle=M|D_k\rangle/\sqrt{f_{Jk}/D_k}$. For $f_{Jk}<D_k$ the two vectors $|D_k\rangle\pm|G\rangle$ have eigenvalues $1\pm\sqrt{f_{Jk}/D_k}$ for $P+M$. All remaining eigenvalues are zero or one. Hence $\e^{-\ii\pi H_*}$ sends $|D_k\rangle$ to $|G\rangle$. If already aligned the operation is the identity there.
+
+\boxx{\tagline{Result}The single Hamiltonian fixes $X$ and occupation and gives the exact earlier matching law on position readout. It uses neither input probability. The code checks \code{controls.py}{384 occupation blocks}.}
+
+The entropy statement refers to the measured register. Without dephasing, superpositions of nearest words generally remain. Moreover the projector threshold resolves distances as small as $\binom N{\lfloor N/2\rfloor}^{-1/2}$ from one. A bounded generator norm conceals an exponentially fine spectral selection in this prescription. The evolution is periodic, and its readout time is chosen. None of these facts selects this Hamiltonian as the original modular flow.
+\pg{15}{How far is the pulse from that coherent input?}{A SHARP COST AND A LESS WASTEFUL RESERVOIR}
+With no additional memory, let a unitary preserve every $X$ word and every $K$ shell. Assume the independent $Y$ input has the blank count law. For exact success on all inputs, take $|X|=k$. Only the output word $Y=X$ is acceptable in shell $k$, so its incoming density block must have rank one. Pinching over $K$ can only increase entropy. Thus the minimum relative entropy in bits against the original product blank is
+\[
+ N h_2(q)-H_2(\bin(N,q)).
+\]
+The symmetric bank on p.~14 attains it. This bank supplies the measured $Y$ input itself. The cost in p.~5 for an auxiliary in addition to an ordinary product bank concerns a different task.
+
+\subh{Access to active qubits before pairing}
+For an active pulsed qubit $\rho$ with upper probability $u$ and squared normalized coherence $x$, the information per copy relative to its diagonal state is
+\[
+ d_{\rm coh}=h_2(u)-h_2\!\left(
+ \tfrac12[1+\sqrt{(2u-1)^2+4u(1-u)x}]\right).
+\]
+Pinching $s$ copies by their total occupation loses at most $\log_2(s+1)$ bits, as the pinching is a mixture of $s+1$ phase rotations. Within each shell, arbitrary neutral operations can therefore use the coherence at leading order. More precisely, a typical spectral space has rank at most $2^{s S_2(\rho)+o(s)}$. Project it into each typical count shell of dimension $2^{s h_2(u)+o(s)}$. The sum of the projected spaces captures probability $1-o(1)$ and each has at most the original rank. The dimension argument of p.~12 applies with $d_{\rm coh}$ if this extra count is conserved.
+
+For illustration $u=2/3,x=1/81$ gives $0.0082472$ bit per active qubit. This is a parameter check, without asserting that the calibrated pulse has exactly that diagonal. Extracting the active qubits and synthesizing the collective controls remain preparation tasks. See \code{coherence.csv}{pinched information} and \code{resources.py}{54 small sector spectra}.
+
+For a full-rank fixed $\rho$, $N$ such qubits used directly as the only $Y$ bank cannot give exact alignment with $X$ retained by a closed occupation-preserving unitary. Every populated shell is then full rank. The collective supply argument uses extra qubits beyond the two measured banks.
+\pg{16}{What changes if the first bank can be rewritten?}{A REVERSIBLE CONTROL WITH ORDINARY INPUTS}
+There is an instructive exception to the retained-record obstruction. Put the paired sites in cyclic order. Remove equal sites from the working list. Mark each remaining sign $10$ or $01$. Call the less frequent sign plus, breaking ties by a fixed convention. Repeatedly strike out adjacent plus-minus pairs on the circle until none remain. Exchange the two bank bits at every struck site.
+
+Each struck pair preserves the two occupations. Unstruck disagreements are all of one sign. Thus for output $(X',Z)$,
+\[
+ d_H(X,Z)=|J-K|,\qquad
+ d_H(X',Z)=d_H(X,Y).
+\]
+The first relation compares $Z$ with the original input. The second compares the two banks actually left on the table.
+
+\subh{Why it is a permutation}
+Available adjacent plus-minus pairs are disjoint. Their deletions commute, so induction gives the same remaining indices in any order. To invert, strike minus-plus pairs instead. The forward deletion sequence works in reverse orientation because both signs of every deleted pair flipped and unstruck signs stayed fixed. The minority convention is unchanged. The \code{controls.py}{enumeration} verifies $87,380$ input pairs up to size eight.
+
+Write this permutation as $U$. On a neutral two-level orientation register, use $W=|1\rangle\langle0|\otimes U+|0\rangle\langle1|\otimes U^\dagger$. Since $W^2=1$, evolution for $\pi/2$ implements one of the two directions up to phase. Either works, even with a tracial orientation bit. At blank the product state on the banks stays fixed. Cyclic symmetry gives the first-site mismatch against the \emph{old} input as $\E|J-K|/N$. This suffices for the entropy upper and lower bounds on p.~4.
+
+\boxx[alert]{\warn{Scope}The old input can be decoded from the joint reversible output with its direction record. It no longer occupies the first bank. This example uses a selected many-body permutation and read time, and leaves all simultaneous disagreements present.}
+\pg{17}{What the model would still need}{LOCALITY, QUANTUM INPUTS AND THE CLOCK}
+\subh{A sparse contact graph can trap errors}
+On a fixed graph of degree at most $\Delta$, permit only the exchanges of p.~6 along its edges. If the $X$ bit at a site equals every neighboring $X$ bit, no such contact can touch its $Y$ bit. Under the independent blank the mismatch probability at that site is therefore at least
+\[
+ v\big[q^\Delta+(1-q)^\Delta\big].
+\]
+This obstruction applies at all times, including with spectators changing the rates. Exchanges between equal $X$ levels, moving records or growing connectivity could remove it. A uniformly bounded encounter rate is distinct from finite spatial range.
+
+\subh{A position signal is only part of a quantum input}
+If the first word is preserved in its original orthogonal basis, the transmitted $Y$ channel cannot see its off-diagonal elements after tracing out $X$. The Stinespring images of distinct words still have orthogonal $X$ factors. For a coherent one-bit input $\rho$ against the diagonal reference $\sigma$, the difference between quantum and measured divergence is
+\[
+ D(\rho\Vert\sigma)-D(\diag\rho\Vert\sigma)
+      =S(\diag\rho)-S(\rho).
+\]
+For example a pure state with the blank diagonal gives no output signal in the open level experiment. If the later entropy were the input qubit's quantum entropy, the measured calculation would miss this coherence term. Pages 4--13 concern the measured record.
+
+\subh{Autonomy has several meanings here}
+The semigroup on p.~6 has no switching schedule. Its realization on pp.~10--11 presumes fresh records and Poisson encounters. The closed constructions have fixed Hamiltonians but require a chosen readout time. A finite unitary group recurs arbitrarily near its initial value by simultaneous approximation of its eigenphases. It cannot make permanent absorption of initially present errors an attractor. An infinite reservoir or a scaling limit requires independent justification. See \prev{Black_Hole_Information/autonomous-cycle/autonomous-cycle.pdf}{the autonomous clock study, pp.~6, 16--18}.
+\pg{18}{What follows without a new axiom?}{VERDICT AND REPRODUCIBILITY}
+\boxx{\tagline{No intrinsic selection has been established.}The pulse supplies the level comparison and a computable imbalance in a neutral sector. A closed equilibrium apparatus retaining the original record is ruled out. Open alignment is possible without scheduling the individual exchanges, if a physical source of direction and fresh information is supplied.}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.39\linewidth}X@{}}
+\toprule
+Condition & What follows\\\midrule
+Joint reference preserved with $X$ retained & No transmission to the other bank.\\\addlinespace[4pt]
+Both occupations preserved, fresh biased signs supplied & A time-independent open process with computable reverse fraction.\\\addlinespace[4pt]
+Two-site process with $r_N\to0$, $\gamma t_N\to\infty$ & Entropy recovery. Complete elimination needs the stronger bounds on p.~8.\\\addlinespace[4pt]
+Permutation symmetry and a retained measured input & Even recovery for one nontrivial signal needs an extensive information supply.\\\addlinespace[4pt]
+Coherent bank or a rewritten first record & Exact alignment at a chosen time, with different meanings of the input record.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subh{The next physical test}
+Can the original pulse bring in and use its own coherent records at a sufficient rate while keeping track of the full energy budget? The meaningful test would compute incoming and outgoing states on the actual arms, include any preparation and reset, and derive the ratio of reverse to forward transitions. Its sign must emerge from the coupling. Modular conservation permits both assignments. A robust entropy response does not by itself certify that every opposite pair was removed.
+
+\subh{Checks}
+The \code{checks.txt}{run log} compares 27 complete generators to the reduced process, the directed limits at all 14 earlier bank sizes, hitting-time moments, small sector spectra and two reversible controls. The \code{dynamics.py}{equilibrium sums} use the full binomial range or omit single-bank tails bounded by $2\e^{-50}$, well below plot precision. The input revision appears in the footer. The calculations derive no physical area law.
+\end{document}
