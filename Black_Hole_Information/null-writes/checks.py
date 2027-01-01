@@ -166,16 +166,20 @@ def echo():
         envelope = sinc_low(t)**2
         unchanged = common*d2*(envelope*cos_low(t)-err(t,t,d2,dp))
         odd = common*lower_edge*(envelope*sin_low(t)-err(t,t,lower_edge,dp))
-        rows.append([fmt(x) for x in (t,unchanged,odd,2*odd)])
+        clock = common*d2*(envelope*sin_low(t)-err(t,t,d2,dp))
+        rows.append([fmt(x) for x in (t,unchanged,odd,2*odd,clock,sin_low(1)*clock)])
         if t == 1:
             require(unchanged > Q("8.6e-10") and odd > Q("3e-10"), "unit-time reply")
-    table("return", "duration minus_original odd_part two_phase_difference", rows)
+    table("return", "duration minus_original odd_part two_phase_difference modular_odd unit_shift_min", rows)
     for eta in (Q(".25"), Q(".5"), Q(".75"), Q("1")):
         r = ratio(Q(1))
         require(err(eta, eta, lower_edge, dp) <= eta*err(1, 1, lower_edge, dp), "error scaling")
     q = lam**2*a1*a3**2*dp
     sign = q*d2*(sinc_low(1)**2*cos_low(1)-err(1,1,d2,dp))
     derivative = q*lower_edge*(sinc_low(1)**2*sin_low(1)-err(1,1,lower_edge,dp))
+    clock_floor = q*d2*(sinc_low(1)**2*sin_low(1)-err(1,1,d2,dp))
+    require(clock_floor>Q("3.6e-10") and clock_floor*sin_low(1)>Q("1.4e-10"), "phase probes")
+    print("Odd part at quadrature and at a unit modular shift, per cubic duration:", fmt(clock_floor), fmt(clock_floor*sin_low(1)))
     print("For equal legs up to one, floors divided by t^2 and t^3:", fmt(sign), fmt(derivative))
     require(sign > Q("8.6e-10") and derivative > Q("3e-10"), "short-time bounds")
 
@@ -260,6 +264,7 @@ def graph_check():
         return (-1j*weight(b)*scale*D*at/4)*(z*directed-z.conjugate()*directed.T)
 
     rows = []
+    clock_rows = []
     for t in (.002, .01, .05, .25, .5, 1., 2., 3.):
         u = expm(1j*t*(K+G))
         inv = u.conj().T
@@ -287,6 +292,30 @@ def graph_check():
         odd = (pulse(np.pi/2)-pulse(-np.pi/2))/2
         require(abs(odd-brackets(middle,reads[1],e))<1e-14, "odd commutator")
         require(abs((pulse(.71)-pulse(-.71))/2-odd*np.sin(.71))<1e-14, "one sine")
+        def clock(u1, u2, early3, late3):
+            def turn(density, amount):
+                diagonal = np.exp(1j*amount*np.diag(R))
+                return diagonal[:,None]*density*diagonal.conj()[None,:]
+
+            stated = product(turn(delta,u1),bias,turn(third,2*early3))
+            first = inv@stated@u
+            kept = np.einsum('abcaec->be',first.reshape((n,)*6))
+            final = inv@product(X,turn(kept,u2),turn(third,2*late3))@u
+            return np.trace(product(C,I,I)@final).real
+
+        omega = np.log(1.5)
+        quadrature = clock(0,np.pi/(2*omega),0,0)
+        require(abs(quadrature-2*np.trace((reads[1]*w)@middle).imag*(-1))<1.e-13,
+                "signed orientation")
+        for shifts in [(1.,0,0,0),(0,1.,0,0),(0,0,1.,0),(0,0,0,1.),
+                       (1.,1.,0,0),(0,0,.8,.8),(.3,-.4,.1,-.51)]:
+            phase = omega*np.dot(shifts,[-1,1,2,-2])
+            plus = clock(*shifts)
+            minus = clock(*(-a for a in shifts))
+            even, response = (plus+minus)/2, (plus-minus)/2
+            require(abs(even-plain*np.cos(phase))<1e-13 and
+                    abs(response-quadrature*np.sin(phase))<1e-13, "clock phase law")
+            clock_rows.append([fmt(z) for z in (t,*shifts,phase,even,response,quadrature)])
         if t <= 1:
             require(means[0]>0 and means[1]<0 and means[2]<0 and means[3]<0 and min(means[4:])>0 and odd>0 and plain<0, "directions")
         for x,y,st,m in zip(writers,reads,states,means):
@@ -296,6 +325,8 @@ def graph_check():
             require(abs(prob(x+1j*y)-prob(x-1j*y)-2*m)<1e-13,"binary commutator")
         rows.append([fmt(x) for x in (t, *means, plain, odd, odd/t**3)])
     table("graph", "duration first second third joint23 joint12 joint13 original odd cubic", rows)
+    table("clock","duration first middle third_in third_reload phase even odd quadrature",clock_rows)
+    print("All four modular phase weights, two null responses and a joint shift verified.")
     print("216-state model: signs, two grades, two-phase identity and direct density calculation checked.")
 
 
