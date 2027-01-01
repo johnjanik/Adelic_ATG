@@ -133,7 +133,38 @@ def transfer():
     print("The magnitude on every arm exceeds 1e-6 at t=8, uniformly in the cutoff.")
 
 
+def flips():
+    """Write B, test X, repeat B. For projections the flip is twice the commutator square."""
+    h,m,k = [pair[0] for pair in win.mass(b)]
+    h3,m3,k3 = [pair[0] for pair in win.mass(b*b)]
+    lam = h*h*h3
+    full = (m,h,m3/b**2)
+    cross = (k,1/(12*win.V[1]),k3/b**2)
+    rows = []
+    for t in map(Q, (".01",".1",".5","1","2","4","6","7","7.75","8")):
+        # A norm estimate per directed degree after one insertion.
+        error = 2*L*t+Q(4,3)*S*M*t*t/(1-M*t/2)
+        rate = lam*sinc_lower(t)-error
+        require(rate>0, "commutator main term")
+        for i in range(3):
+            for j in range(i,3):
+                mass = Q(1)
+                for k in range(3):
+                    mass *= cross[k] if k in (i,j) else full[k]
+                floor = 2*(1+b)*mass*rate**2
+                require(floor>Q("7.8e-8"), "eight-unit range")
+                if t<=1:
+                    require(floor>Q("2.3e-7"), "unit range")
+                if t==8:
+                    require(floor*t*t>Q("5e-6"), "common flip probability")
+                rows.append([fmt(t),i+1,j+1,fmt(mass),fmt(rate),fmt(floor),
+                             fmt(floor*t*t),fmt(floor*t*t/2)])
+    table("flips","time read repeat crossing rate per_t2 flip mismatch",rows)
+    print("All pairs of position events: flip estimates at unit duration and at eight.")
+
+
 if __name__ == "__main__":
     directions()
     finite_channels()
     transfer()
+    flips()
