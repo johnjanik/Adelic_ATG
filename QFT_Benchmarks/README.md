@@ -36,4 +36,6 @@ The [matched-pair study](01-chiral-current/matched-pairs/README.md) tests the ar
 
 The [autonomous alignment study](01-chiral-current/autonomous-alignment/README.md) derives two kinetic thresholds and an information lower bound for retaining the first record. It tests the sign bias of the original pulsed pairs and a separate coherent preparation.
 
+The [replenishment study](01-chiral-current/replenishment/README.md) derives neutral coherence from a shared trace arm and proves its relaxation under repeated arithmetic encounters. It accounts for the entropy of the entire emitted stream and determines the information rate with collective control.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

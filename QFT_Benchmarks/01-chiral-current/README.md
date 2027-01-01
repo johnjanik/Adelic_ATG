@@ -53,6 +53,10 @@ The [matched-pair study](matched-pairs/README.md) identifies a missing microscop
 
 The [autonomous alignment study](autonomous-alignment/README.md) finds different thresholds for entropy recovery and complete removal of opposite disagreements. It prices the information required to preserve the original record and tests how a fresh pulsed pair can bias a neutral contact.
 
+## Can the pulse replenish the reservoir?
+
+The [shared-arm study](replenishment/README.md) constructs neutral coherence from two copies of the original interaction sharing one trace arm. Repeated encounters with fresh equilibrium partners exhaust that arm. A separate rate theorem bounds the supply for collective comparison.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.

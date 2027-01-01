@@ -24,6 +24,10 @@ At $p=1/2$ the target is $1/6$ bit. For $N=1024$ and $r_N=1/N$ the stationary re
 
 The distinction between the reference modular energy and the pulsed preparation is essential. The one-upper sector is energy-degenerate in the original reference. The two exchange signs have different weights after the pulse. Using that changed state to define the auxiliary modular generator would split their energies. The calculation concerns measured binary records. It gives no autonomous physical clock calibration or geometric area law.
 
+## Where does the bias come from?
+
+The [next study](../replenishment/README.md) follows one shared trace arm through successive pulses. It derives the emitted neutral signal, proves convergence of the arm to equilibrium and computes the supply rate with collective control.
+
 ## Reproduction
 
 Use Python with NumPy, SciPy and ReportLab, plus pdfLaTeX. Keep [the previous alignment table](../matched-pairs/alignment.csv) in its sibling folder. From this directory run
