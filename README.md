@@ -18,6 +18,8 @@
 
 [Read the sixty-one gravity studies](Black_Hole_Information/README.md#gravity-and-the-area-law) · [Latest manuscript](Black_Hole_Information/coherent-cuts/coherent-cuts.pdf) · [Earlier interactive clock](Black_Hole_Information/direction/direction.html) · [Reproduce the transition tests](Black_Hole_Information/coherent-cuts/README.md)
 
+[Eleven QFT benchmarks](Black_Hole_Information/QFT_BENCHMARKS.md) rank proposed tests from a single current pulse to an evaporating black hole in two-dimensional gravity. The critical spin chains give a direct check of whether replica comparisons detect coherence.
+
 The marked-prime model admits a static constraint with a $1/R$ potential. The [Ward study](Black_Hole_Information/ward/ward.pdf) finds a symmetry test for the linearized Einstein operator. The [trace study](Black_Hole_Information/trace-test/trace-test.pdf) shows that the original positions can miss a coherent signal. A [matter exchange](Black_Hole_Information/matter/matter.pdf) using $2\cdot 2=4$ changes their probabilities beyond what a unitary on the target alone can achieve.
 
 The [detector study](Black_Hole_Information/detectors/detectors.pdf#page=13) recovers the real coordinate of the arithmetic window from one coupling containing sufficiently many rational exchanges. Finite prime divisibility determines which real dilations are available. Once placed in a local interval, this coupling determines a moving family of real measurements. Its physical placement and a common causal metric remain open.

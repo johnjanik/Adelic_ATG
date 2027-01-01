@@ -2,6 +2,8 @@
 
 [Adelic ATG](../README.md) · [Foundations](../Foundations/README.md) · [Original notes 1–54](../atg/README.md)
 
+[QFT benchmark roadmap](QFT_BENCHMARKS.md) · Eleven proposed tests, from free fields to a gravitational model with a bath.
+
 ## Gravity and the area law
 
 Can one dynamics predict both a long-range force and the focusing of a horizon by a light pulse? These studies follow BHI-14. The comparison with four-dimensional gravity is a test of the arithmetic constructions. A physical event horizon, a common Newton constant and a count of black-hole states still need a derivation.

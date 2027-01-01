@@ -2,6 +2,12 @@
 
 Eleven proposed problems, ordered by the amount of new physics and computation needed to get a meaningful answer. The first two are the best starting pair. The sixth is the strongest test of what the modular observations actually identify.
 
+| Problems | What we already have | What the test adds |
+| --- | --- | --- |
+| 1–4 | Current pulses, finite replica operations, modular spectra and stress fluctuations | Independent energy, purity, detector and thermal measurements |
+| 5–7 | Candidate null translations, interval algebras and relative entropy | A competing field realization, disjoint regions or an imposed radiating boundary |
+| 8–11 | Correlation tests, information bounds and recovery criteria | A gauge theory, transverse spacetime, scattering theory or dynamical gravity |
+
 The starting point is the [selected continuous fluctuation representation](../atg/emergence/README.md), where one normalized channel realizes a chiral current on a light ray. The finite arithmetic clock alone is recurrent. Recovering a familiar property after choosing the current representation checks the construction. To make a prediction from arithmetic, fix the observable map, resource limits and time convention before examining the quantity being tested.
 
 ## I. Start with calculations we can check independently
