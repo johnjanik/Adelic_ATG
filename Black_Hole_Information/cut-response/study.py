@@ -1,0 +1,279 @@
+from pathlib import Path
+import csv, tempfile
+scratch=tempfile.TemporaryDirectory(prefix='atg-cut-response-')
+tmp=Path(scratch.name)
+import io, os
+os.environ['MPLCONFIGDIR']=str(tmp/'mpl')
+os.environ['XDG_CACHE_HOME']=str(tmp/'cache')
+import matplotlib
+matplotlib.use('Agg')
+matplotlib.rcParams.update({'pdf.fonttype':42,'mathtext.fontset':'stix','font.family':'DejaVu Serif'})
+from matplotlib.mathtext import math_to_image
+from matplotlib.font_manager import FontProperties
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase import pdfmetrics
+import fitz
+
+base=Path('/usr/share/fonts/truetype')
+for k,v in [('Ser','liberation/LiberationSerif-Regular'),('SerB','liberation/LiberationSerif-Bold'),('SerI','liberation/LiberationSerif-Italic'),('Sans','dejavu/DejaVuSans'),('SB','dejavu/DejaVuSans-Bold'),('Math','dejavu/DejaVuSerif'),('Mono','dejavu/DejaVuSansMono')]:
+    pdfmetrics.registerFont(TTFont(k,str(base/(v+'.ttf'))))
+pdfmetrics.registerFontFamily('Ser',normal='Ser',bold='SerB',italic='SerI',boldItalic='SerB')
+pdfmetrics.registerFontFamily('Sans',normal='Sans',bold='SB',italic='Sans',boldItalic='SB')
+W,H=A4
+c=canvas.Canvas(str(tmp/'body.pdf'),pagesize=A4,invariant=1)
+c.setTitle("Which cut moves a record?")
+c.setAuthor("Adelic ATG · black hole information")
+c.setSubject('Position measurements, reconstructed translations and direction of a record')
+M=48; R=W-M; U=R-M
+ink='#142D42'; teal='#096B63'; orange='#97411F'; grey='#435E70';line='#C9DAD9';pale='#EDF6F4';faint='#F5F7F9';light='#F9EFE8'
+formulas=[]
+revision='36e3c850ae115c3a75598f16c743c3e0a4d20e95'
+url='https://github.com/johnjanik/Adelic_ATG/blob/'+revision+'/'
+def note_link(name,page_num):
+    if name in ('emergence','bekenstein','growth','modular','marking','inclusions'):
+        path='atg/'+name+'/atg-'+name
+    else:
+        path='Black_Hole_Information/'+name+'/'+name
+    return url+path+'.pdf#page='+str(page_num)
+
+def text(x,y,s,font='Sans',size=9,col=ink,align='left'):
+    w=pdfmetrics.stringWidth(s,font,size)
+    ll=x if align=='left' else x-w if align=='right' else x-w/2
+    if ll<M-2 or ll+w>R+2:raise ValueError((ll,w,s))
+    c.setFillColor(HexColor(col));c.setFont(font,size)
+    c.drawString(ll,H-y,s)
+    return w
+def bar(x,t,w,h,color):
+    c.setFillColor(HexColor(color));c.rect(x,H-t-h,w,h,fill=1,stroke=0)
+def segment(x,y,x2,y2,col=line,lw=0.7):
+    c.setLineWidth(lw);c.setStrokeColor(HexColor(col));c.line(x,H-y,x2,H-y2)
+def paragraph(s,x,t,width,font='Ser',size=12.6,leading=16.7,col=ink):
+    q=Paragraph(s,ParagraphStyle('s',fontName=font,fontSize=size,leading=leading,textColor=HexColor(col),spaceAfter=0))
+    _,h=q.wrap(width,1000);q.drawOn(c,x,H-t-h);return h
+def p(s,dy=9,size=12.6,lead=16.7):
+    global y
+    y+=paragraph(s,M,y,U,size=size,leading=lead)+dy
+def heading(s):
+    global y
+    y+=16;text(M,y,s,'SB',12,teal);y+=7
+def begin(i,section,title,sub):
+    global y,page
+    page=i
+    c.bookmarkPage('p'+str(i));c.addOutlineEntry(title,'p'+str(i),level=0)
+    text(M,36,'ADELIC  ATG     /     BLACK HOLE INFORMATION','SB',8.1,teal)
+    text(R,36,'CUT RESPONSE    /   %02d  OF  21'%i,'SB',8.1,grey,'right')
+    segment(M,48,R,48,ink,1.15)
+    text(M,72,section.upper(),'SB',8.4,orange)
+    text(M,104,title,'SerB',26.8)
+    h=paragraph(sub,M,116,U,'Sans',10.2,14.2,grey)
+    y=116+h+16
+def equation(s,size=15,dy=9,top=2):
+    global y
+    bio=io.BytesIO()
+    math_to_image('$'+s+'$',bio,prop=FontProperties(size=size),dpi=72,format='pdf',color=ink)
+    pdf=bio.getvalue()
+    with fitz.open(stream=pdf,filetype='pdf') as f: w,h=f[0].rect.width,f[0].rect.height
+    scale=min(1,(U-9)/w)
+    if scale<.95:print('eqscale',page,round(scale,2))
+    w*=scale;h*=scale;y+=top
+    formulas.append((page-1,fitz.Rect((W-w)/2,y,(W+w)/2,y+h),pdf));y+=h+dy
+def note(tag,s,neg=False):
+    global y
+    shade=light if neg else pale
+    col=orange if neg else teal
+    style=ParagraphStyle('s',fontName='Ser',fontSize=12.5,leading=16.4,textColor=HexColor(ink))
+    q=Paragraph(s,style)
+    _,h=q.wrap(U-31,1000)
+    bar(M,y,U,h+36,shade);bar(M,y,2.5,h+36,col)
+    text(M+14,y+15,tag.upper(),'SB',8.3,col)
+    q.drawOn(c,M+14,H-y-h-24);y+=h+46
+def table(rows,widths,right=None,row=22):
+    global y
+    if right is None:right=list(range(1,len(widths)))
+    pos=[M+sum(widths[:i]) for i in range(len(widths))]
+    for j,r in enumerate(rows):
+        bar(M,y,U,row,ink if not j else faint if j%2 else '#FFFFFF')
+        for i,a in enumerate(r):
+            w=text(pos[i]+(widths[i]-9 if i in right else 9),y+row/2+3.2,a,'SB' if not j else 'Sans',8.4 if j==0 else 9.45,'#FFFFFF' if j==0 else ink,'right' if i in right else 'left')
+            if w>widths[i]-14:print('Column warning',page,w,widths[i],a)
+        y+=row
+    segment(M,y,R,y);y+=10
+def end(links):
+    print('Page',page,'bottom',round(y,1))
+    if y>759: print('overflow',page,round(y-759))
+    segment(M,770,R,770)
+    x=M
+    for label,target in links:
+        ww=text(x,787,label,'Sans',8.25,teal)
+        segment(x,789,x+ww,789,teal,.4)
+        c.linkURL(target,(x,H-792,x+ww,H-777),relative=0)
+        x+=ww+14
+    text(M,807,'Adelic ATG   /   Which cut moves a record?','Sans',8.1,grey)
+    text(R,807,'Baseline   '+revision[:7],'Mono',8.1,grey,'right')
+    c.linkURL('https://github.com/johnjanik/Adelic_ATG/tree/'+revision,(R-104,H-812,R,H-797),relative=0)
+    c.showPage()
+
+em=lambda pg:note_link('emergence',pg)
+window=lambda pg:note_link('modular',pg)
+detect=lambda pg:note_link('detectors',pg)
+front=lambda pg:note_link('fronts',pg)
+prior=lambda pg:note_link('causal-contact',pg)
+cut=lambda pg:note_link('second-cut',pg)
+origin=lambda pg:note_link('common-origin',pg)
+paired=lambda pg:note_link('paired-cuts',pg)
+bound=lambda pg:note_link('null-bound',pg)
+mark=lambda pg:note_link('marking',pg)
+takesaki='https://doi.org/10.1016/0022-1236(72)90004-3'
+az='https://arxiv.org/abs/math/0412061'
+def data(filename):
+    with open(filename+'.csv',encoding='utf8') as fd:
+        return list(csv.DictReader(fd))
+
+def arrow(x0,x1,t,col):
+    segment(x0,t,x1,t,col,1.3)
+    segment(x1-4,t+3,x1,t,col,1.3)
+    segment(x1-4,t-3,x1,t,col,1.3)
+
+
+rec=lambda pg:note_link('record-region',pg)
+
+write=lambda pg:note_link('null-writes',pg)
+
+begin(1,'Result   /   Identifying a direction from measurements','Which cut moves a record?','Given two independently reconstructed families of modular cuts, can the arithmetic positions determine which null direction each record occupies, with a signal that survives refinement?')
+note('The answer depends on what constitutes the record','The cut responses identify the directions used by a measured position projection. If that projection occupies just one line, a repeat of the original half-window test gives a large, uniform gap. The data alone leave the location of the individual coherent shifts undetermined.')
+p('A position bit can be measured twice with one cut displacement between the readings. In the product current model, a shift of two interval widths gives the following bounds for a bit confined to one line. The instruments here are ideal projective measurements.')
+table([('Original test on each arm','Along its line','Along the other line'),
+       ('Arms 1 and 3, arithmetic state','Above 36.9%','Zero'),
+       ('Arm 2, normalized trace','Above 25.6%','Zero')],[218,126,U-344],right=[1,2],row=25)
+heading('The same matter interaction reaches both lines conditionally')
+p('Interpose a measurement of one position evolved by the interacting modular clock. At duration eight the probability that the first bit flips exceeds 5 × 10<super>−6</super> for every choice of the two arms. If the measured bits occupy both directions, this one reader must reach both. No placement of the complete records is needed for this implication.')
+heading('Two independent failures of uniqueness')
+p('A conserved arithmetic sign changes the location of a single transition while preserving every position, every joint interaction and both cut families. Separately, an arbitrarily rare real position cell can generate a proper second cut with an arbitrarily weak response on all original position projections.')
+note('Guide','Pages 2–8 derive the direction test. Pages 9–12 give the arithmetic pulse and the flip experiment. Pages 13–17 treat hidden transitions and weak cuts. Pages 18–21 distinguish the resolution limits, present the checks and state what remains open.')
+end([('Previous problem',write(21)),('Cut reconstruction',cut(4)),('Complementary clocks',paired(4)),('Position event',front(5))])
+
+
+begin(2,'Observations   /   What it means to compare two cuts','Two clocks must act on the same probes','The physical input is access to displacements computed from modular comparisons on the original measurements. Two unrelated Hilbert spaces would give no such comparison.')
+p('Let Ω denote the common reference vector. For a half-line with origin dilation V(s) and a second cut at d, the vacuum modular groups of the two algebras give the translation identity below, in the orientation with length multiplier exp(s).')
+equation(r'V(s)=\Delta_0^{-is/(2\pi)},\qquad V(s)\Delta_d^{is/(2\pi)}=T((e^s-1)d).',16.5)
+p('For a marked affine family this follows by conjugating V by the translation to d. A standard half-sided modular inclusion gives the intrinsic group in units set by its first step. The sign for a left ray is reversed. Compositions and inverses give arbitrary displacements.')
+heading('What we grant for the identification test')
+p('Use two named, strongly commuting groups T<sub>u</sub>, T<sub>v</sub> with positive generators, fixing Ω. Use the orientation u = T + X, v = T − X. Under the common boost their parameters scale by opposite factors. Allow each translation to act on the same measured projections. No calibration of the relative length units is needed to decide whether a response is zero.')
+equation(r'V(s)T_u(a)T_v(c)V(s)^*=T_u(e^s a)T_v(e^{-s}c).',16.5)
+p('Granting this comparison is stronger than knowing two separately reconstructed spectra. The arithmetic state on the finite factor is recurrent. The continuous current representation, its vacuum and the placement of arithmetic operations enter separately.')
+heading('Where a line assignment has a precise meaning')
+p('Most results use the product net below, with independent marked current channels on each line, a product vacuum, locality on each line and a unique translation-invariant vector per line. The vacuum separates bounded local algebras.')
+equation(r'\mathcal{D}(I,J)=\mathcal{A}_u(I)\,\overline{\otimes}\,\mathcal{B}_v(J).',17)
+p('An operator is purely on u if it belongs to the first factor, and conversely for v. A mixed operator can use both. The labels are meaningful relative to the two cut families. Exchanging all names together changes no physics.')
+end([('Affine identity',front(11)),('Observed space',cut(3)),('Product currents',em(17)),('Clock freedom',paired(3))])
+
+
+begin(3,'Arithmetic data   /   An event already present at finite height','Use the original doubling test','A single coarse question about position has a probability bounded away from zero and one. This avoids relying on a sequence of cells whose probabilities tend to zero.')
+p('Let L<sub>m</sub> be the least common multiple of the integers up to m. On the arithmetic window use normalized finite-coordinate Haar measure dy. The trace τ and the arithmetic state ψ both read the identity coefficient first.')
+equation(r'0<x\leq 1,\quad y\in L_{\lfloor 1/x\rfloor}\widehat{\mathbb{Z}},\qquad d\tau=\frac{dx\,dy}{V},\qquad d\psi=\frac{dx\,dy}{Zx}.',16.3)
+p('Write w<sub>q</sub> for simultaneous multiplication by a positive rational q, restricted to starts and ends in the window. Let P<sub>q</sub> = w<sub>q</sub>*w<sub>q</sub>. The doubling test is exactly')
+equation(r'B=P_2=\mathbf{1}_{\{x\leq 1/2\}}.',19)
+p('The real endpoint requires x ≤ 1/2. Conversely doubling preserves integrality and moves into a shell with no stronger divisibility requirements. The complement is the entire first shell. Denote the copy of B on arm j by B<sub>j</sub>. The vacuum restriction is ψ tensor τ tensor ψ in the placement under study.')
+table([('Law','Probability p of yes','Approximation','Variance p(1 − p)'),
+       ('Arithmetic ψ','1 − log(2)/Z','0.28436351','0.20350090'),
+       ('Trace τ','1 − 1/(2V)','0.16999897','0.14109932')],[115,134,114,U-363],row=24)
+p('Using this real event on the third arm assumes the original position measurements of the question. The third factor of the bare joint interaction uses square labels. A source test for its q = 2 term alone would test a different threshold there.')
+heading('Which measurements are given?')
+p('A one-time position histogram in the vacuum cannot distinguish any translations, since the vacuum is invariant. The first experiment uses two ordered readings with the ordinary Lüders state update. An ordered two-point function also suffices. More general reset instruments with the same single-time effects need not give this statistic.')
+note('Refining a measurement','Keep the binary test available as a coarse operation. Measuring every fine cell and then forgetting its name can dephase additional coherences. Page 18 separates these procedures.',True)
+end([('Window',window(3)),('Original receiver',front(5)),('Real reconstruction',detect(13)),('Embedding',detect(20))])
+
+
+begin(4,'Identification theorem   /   One displacement on each axis','An exact test for an unused direction','For a local projection B, first measure B in the vacuum, then measure its translate along one named line. Count the runs in which the outcomes differ.')
+equation(r'B_j(a)=T_j(a)B T_j(a)^*,\qquad j\in\{u,v\}.',16)
+p('Here the subscript denotes a direction. Write ω for the vacuum. Summing the two mismatch branches gives an exact identity even when the measurements fail to commute.')
+equation(r'D_j(a)=\omega\left(B(1-B_j(a))B+(1-B)B_j(a)(1-B)\right)')
+equation(r'=\omega((B-B_j(a))^2)=\Vert (T_j(a)-1)B\Omega\Vert^2=2p-2\,{\rm Re}\,\omega(BB_j(a)).',15.2)
+note('Theorem in the product current net','For every nonzero displacement a, D<sub>v</sub>(a) vanishes exactly when B is purely on u. Exchange u and v for the converse test. A nonconstant projection with two nonzero answers is mixed.')
+heading('Why a single exact zero suffices')
+p('Zero mismatch means the translated vector agrees with the initial one. The spectral measure of BΩ would have to be supported on the multiples of 2π/|a|. There is no positive eigenvalue. Dilation would generate an uncountable orthogonal set of eigenvectors in a separable space. Hence the vector lies in the kernel of the v generator.')
+p('That kernel consists of all u vectors tensored with the v vacuum. Projecting BΩ onto it is the same as acting on Ω with the vacuum slice E<sub>u</sub>(B) on u, with identity on v. Both operators are in a common local rectangle. Separation implies B = E<sub>u</sub>(B). The reverse implication is immediate.')
+heading('What one bit tells us')
+p('A pure nonconstant bit determines the direction of its record if the whole record is already known to be on one line. Otherwise it determines its own direction. Apply the zero test to all generators of a measured position algebra to locate that algebra. A fixed zero direction passes to products and strong closure.')
+p('An exact zero is a mathematical condition. A finite experiment needs a gap for the alternatives under consideration. The next page derives one without knowing the shape of the projection.')
+end([('Current support',em(12)),('Independent currents',em(17)),('Translation spectrum',rec(15))])
+
+
+begin(5,'Quantitative theorem   /   A projection confined to one line','A finite shift with a uniform gap','Suppose B is purely on one line and localized in an interval of length at most ℓ in that line’s cut units. Translate it along that line by a distance a greater than ℓ.')
+equation(r'D(a)\geq 2p(1-p)\left[1-\frac{1}{\pi}\log\frac{a^2}{a^2-\ell^2}\right].',19)
+p('The bound is useful once the bracket is positive. It uses only locality, positive energy and absence of an invariant component after centering. An independent width bound is needed to specify a finite shift. Page 17 gives an intrinsic instance of such a bound.')
+heading('Proof from the translation spectrum')
+p('Let μ be the positive spectral measure of (B − p)Ω. Its mass is v = p(1 − p) and there is no atom at zero. Let S(t) be the imaginary part of the corresponding correlation. It equals the sine transform of μ. Local commutation implies S(t) = 0 for |t| ≥ ℓ, and |S(t)| ≤ v.')
+equation(r'S(t)=\int_0^\infty \sin(tp)\,d\mu(p),\qquad \frac{d\mu}{dp}=\frac{2}{\pi}\int_0^\ell S(t)\sin(tp)\,dt\quad(p>0).',15.5)
+p('The second statement follows by Fourier inversion of the odd extension of μ, whose transform has compact support. The spectral variable in the integral is momentum. Insert a factor exp(−εp) in the cosine transform and let ε decrease to zero. Since a &gt; ℓ the denominators stay away from zero.')
+equation(r'\int_0^\infty\cos(ap)\,d\mu(p)=-\frac{2}{\pi}\int_0^\ell\frac{t S(t)}{a^2-t^2}\,dt.',17.2)
+p('Taking absolute values gives the logarithmic error in the theorem. The mismatch is twice the mass minus twice this real correlation.')
+table([('Displacement','Relative error cap','ψ mismatch above','τ mismatch above'),
+       ('2 widths','0.09158','0.3697','0.2563'),
+       ('4 widths','0.02055','0.3986','0.2763'),
+       ('8 widths','0.00502','0.4049','0.2807')],[108,120,136,U-364],row=22)
+p('These are lower bounds on probabilities, independent of the number of rational exchange labels. The orthogonal line gives zero for all displacements.')
+end([('Spectral inversion',rec(15)),('Current locality',em(12)),('Cut units',front(11))])
+
+
+begin(6,'Mixed observables   /   What the responses determine','Separate the two directional weights','A projection may act on both line factors. Measuring two directional responses recovers three squared norms because their sum is known from the one-time probability.')
+p('Decompose the centered vector (B − p)Ω into its parts exciting only u, only v, and both. Denote their squared norms by x, y and z. For a direction j let d<sub>j</sub> be half the mean mismatch under uniform translations from zero to A, in the limit of large A.')
+equation(r'd_j=\lim_{A\to\infty}\frac{1}{2A}\int_0^A D_j(a)\,da=\Vert(1-\mathbf{1}_{\{0\}}(P_j))B\Omega\Vert^2.',16.2)
+p('This is the mean ergodic theorem. It requires no decay rate. Set v<sub>B</sub> = p(1 − p). From d<sub>u</sub> = x + z, d<sub>v</sub> = y + z and x + y + z = v<sub>B</sub> one obtains')
+equation(r'x=v_B-d_v,\qquad y=v_B-d_u,\qquad z=d_u+d_v-v_B.',17.2)
+p('In particular d<sub>v</sub> is the squared vacuum-vector distance to the u slice. Small values have a state-dependent meaning. They need not control operator norm or the behavior on a rare prepared input.')
+heading('A finite test without assuming purity')
+p('Let the widths be bounded by L<sub>u</sub> and L<sub>v</sub>. Translate along the diagonal with positive generator L<sub>u</sub>P<sub>u</sub> + L<sub>v</sub>P<sub>v</sub>. The only joint invariant vector is the vacuum. For parameters above one both interval projections are disjoint. The product net then gives commutation even for this timelike comparison.')
+equation(r'\sqrt{D_u(2L_u)}+\sqrt{D_v(2L_v)}\geq \Vert(T_u(2L_u)T_v(2L_v)-1)B\Omega\Vert.')
+p('The triangle inequality gives this relation. Applying page 5 to the right side shows that at least one axial mismatch is at least one fourth of the corresponding pure bound. For the half-window event it exceeds 0.064 on every arm.')
+note('A useful check on the model','Commutation for disjoint projections on both lines is stronger than ordinary spacelike locality. The diagonal argument uses the product net. It does not apply automatically to a field carrying reciprocal momenta.',True)
+end([('Product net',em(17)),('One-field alternative',paired(3)),('Two-line test',write(10))])
+
+
+begin(7,'Finite resolution   /   A quantitative estimate with a spectator','How far must a mixed probe move?','For m independent current channels on the translated line there is an explicit finite-distance error estimate. The untouched line may contain arbitrarily many additional degrees of freedom.')
+p('Use interval width one by scaling. At distance d &gt; 1 define the quantities below. For z &lt; 1 the error in estimating d<sub>u</sub> on page 6 by one half-mismatch is bounded as follows, with e the base of the natural logarithm.')
+equation(r'\rho=\frac{4m}{\pi^2(d-1)^2},\qquad z=e^2\rho,\qquad \left|\frac{D_u(d)}{2}-d_u\right|\leq\rho+\frac{z^2}{1-z}.',17.2)
+heading('Separate the covariance of disjoint current intervals')
+p('Use waves ξ<sub>f</sub>(p) = ip times the Fourier transform of a real smear on [−1/2,1/2], in measure dp/p. The unshifted test against a translate of ξ<sub>g</sub> has real inner product')
+equation(r'-\int\!\!\int\frac{f(x)g(y)}{(d+y-x)^2}\,dx\,dy.',17.5)
+p('Damp the Fourier integral by exp(−εp) and pass to the limit at separated supports. Expand in (x−y)/d. For unit waves, moments of degree k are bounded by (2/π)2<super>−k</super> by the Fourier estimate of the previous study. Thus order n costs at most 4(n+1)/(π²d<super>n+2</super>) per channel after the binomial sum. Summation gives ρ.')
+heading('Keep the other line inside the estimate')
+p('Expand B first in finite Weyl sums with bounded coefficients on the other line. The vacuum product differs from the product of the two partial vacuum slices by the nonconstant terms in the exponential of minus this inner product. Each separated order n term costs at most ρ<super>n</super>(ne)<super>n</super>/n! for a contraction. Order one has the sharper cost ρ.')
+p('Indeed the moment estimates proved in the previous study hold for operator coefficients by taking arbitrary unit-vector matrix elements before applying the scalar inequality. Products of these moments stay bounded on the entire spectator. Use n! ≥ (n/e)<super>n</super> and sum from order two. Bounded strong approximation extends the result to the local algebra. The constant term is ‖E<sub>v</sub>(B)Ω‖².')
+p('For three translated currents, sixteen widths give absolute error below 0.0071. This estimate deteriorates if the channel count grows at fixed distance.')
+end([('Fourier estimate',write(15)),('Moment proof',write(16)),('Vacuum products',em(7)),('Smears',em(12))])
+
+
+begin(8,'Experimental precision   /   A rule and its limits','A finite decision when a bit is pure','Consider the three original position events. Suppose each is known to occupy just one direction. The ideal model permits a simple finite experiment even before any matter pulse.')
+p('For every arm use independent runs on the two axes. Compare at twice the respective width bounds. On the inactive axis the mismatch probability is zero. On the active axis use 0.256 as a conservative lower bound. One mismatch identifies that direction under the stated hypothesis.')
+bar(M,y,U,111,faint)
+for i,(lbl,a,b0) in enumerate([('Arms 1 and 3',.369,teal),('Arm 2',.256,teal),('Inactive axis',0,grey)]):
+    yp=y+21+33*i
+    text(M+12,yp,lbl,'Sans',9.7,ink)
+    segment(M+131,yp-3,R-78,yp-3,line,.6)
+    bar(M+131,yp-8,(U-209)*a/.4,10,b0)
+    text(R-11,yp,'> %.1f%%'%(100*a) if a else '0%','SB',9.7,b0,'right')
+y+=123
+p('At fourteen trials per arm per axis, the probability of missing any active direction is bounded by 3 × (1 − 0.256)<super>14</super> &lt; 0.05. There are six settings and 84 trials. A mismatch on both axes contradicts purity in the ideal model.')
+heading('Allow bounded errors on both axes')
+p('Suppose systematic errors change each mismatch probability by at most 0.01. Use a threshold of 0.128. Each wrong classification then requires a one-sided sampling error of at least 0.118. With independent identically prepared trials the failure probability for all six decisions together is at most')
+equation(r'6\exp(-2n\cdot 0.118^2)<0.05\qquad (n=172).',17.5)
+note('The promise matters','A small nonzero response cannot be distinguished uniformly from zero by finite sampling without some lower bound. The decision rule separates the two pure alternatives. It cannot certify purity against arbitrary mixed competitors.',True)
+p('If the cut comparison does not give a width bound, exact zeros still have the meaning on page 4. A distance-doubling search can find a strong active response on a pure interval, with no universal stopping distance in uncalibrated units.')
+end([('Resolution caveat',cut(17)),('Earlier trial counts',write(8)),('Calibration issue',front(13))])
+c.save()
+with fitz.open(tmp/'body.pdf') as pdf:
+    for pg,rect,data in formulas:
+        with fitz.open(stream=data,filetype='pdf') as src:
+            pdf[pg].show_pdf_page(rect,src,0)
+    pdf.save('cut-response.pdf',garbage=4,deflate=True,use_objstms=1)
+with fitz.open('cut-response.pdf') as pdf:
+    for pg in pdf:
+        assert len(pg.get_links())>=3 and '\ufffd' not in pg.get_text()
+        assert all(ch[1] for span in pg.get_texttrace() for ch in span['chars']),pg.number+1
+scratch.cleanup()
