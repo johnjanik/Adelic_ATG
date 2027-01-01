@@ -25,6 +25,27 @@ def invisible(n,k):
     return min(n//2,max(0,3*k-2*n))
 
 
+def relative_test():
+    # Three reference spectra pulled back to the four common flags.
+    ref=((4,2,2,1),(2,1,2,1),(1,1,1,1))
+    common=(3,1,7,4)
+    checked=0
+    for x,y in ((0,1),(1,2),(0,2)):
+        for power in (0,1,2):
+            mx=[3*d*z**power for d,z in zip(common,ref[x])]
+            my=[5*d*z**power for d,z in zip(common,ref[y])]
+            u=[m*z for m,z in zip(my,ref[x])]
+            v=[m*z for m,z in zip(mx,ref[y])]
+            a,b=ranks(u,v)
+            # The residual is constant over all point masses iff gain is one.
+            residual={Fraction(i,j) for i,j in zip(u,v)}
+            assert (a==b)==(len(residual)==1)==(power==1)
+            if a==b:
+                assert residual=={Fraction(5,3)}
+            checked+=1
+    print(f"{checked} relative rank tests, common label factors cancel at gain one")
+
+
 def test_prefix():
     for n in range(256):
         for k in range(n+1):
@@ -71,6 +92,7 @@ def tests():
         a,b=ranks(m,r)
         print(f"Counts {m}, rank ratio {a}/{b}, price {log(a/b,2):.9f} bits")
     assert ranks((2,1),r)==(25,25)
+    relative_test()
     test_prefix()
     data=[tower(2**k) for k in range(1,13)]
     for n,price,_,__,gap in data:
