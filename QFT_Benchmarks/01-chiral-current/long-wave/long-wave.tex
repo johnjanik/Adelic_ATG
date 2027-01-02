@@ -1,0 +1,508 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Long wavelengths and the arithmetic cone},
+pdfsubject={Effective locality, transport, the velocity body and a conditional wave geometry},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.Q}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Long wavelengths and the arithmetic cone\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{ef23f56}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/ef23f56b7af1c90fca04eca02979f42537bb2fe3/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/long-wave/#1}{#2}}
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared pulses, #1}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/three-record/three-record.pdf}{Three records, #1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\mt}[1]{\prev{QFT_Benchmarks/01-chiral-current/marked-transfer/marked-transfer.pdf}{Marked transfer, #1}}
+\newcommand{\Af}{\mathbb A_f}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\flow}[1]{\prev{QFT_Benchmarks/01-chiral-current/valuation-flow/valuation-flow.pdf}{Closed pulse, #1}}
+\newcommand{\tran}[1]{\prev{atg/transverse/atg-transverse.pdf}{ATG distance, #1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\egraph}{\mathcal E}
+\newcommand{\Vlog}{V_{\log}}
+\newcommand{\fr}[1]{\prev{QFT_Benchmarks/01-chiral-current/relational-frame/relational-frame.pdf}{Relational frames, #1}}
+\newcommand{\inc}[1]{\prev{atg/inclusions/atg-inclusions.pdf}{Inclusions, #1}}
+\newcommand{\mclock}[1]{\prev{atg/modular/atg-modular.pdf}{Modular clock, #1}}
+\newcommand{\sg}{\sigma}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Trho}{\widetilde\rho}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\reg}[1]{\prev{QFT_Benchmarks/01-chiral-current/regional-current/regional-current.pdf}{Regional current, #1}}
+\newcommand{\At}{\mathsf A}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Grp}{\Gamma}
+\newcommand{\Vv}{\mathbf V}
+\newcommand{\vx}{\boldsymbol{\nu}}
+\newcommand{\EEv}{\mathcal E}
+\newcommand{\ed}{\mathsf d}
+\newcommand{\graphD}{\mathscr D}
+\begin{document}
+\color{ink}
+\pg{01}{Does a universal causal cone emerge?}{THE ANSWER DEPENDS ON WHICH LIMIT IS TAKEN}
+\boxx{\tagline{The original pulse has an effective local transport law.}
+Long arithmetic moves become negligible and broad measurements still detect an energy current. A sharp finite speed controls propagation for this generator. The lowest energy waves slow to zero in the same time units.}
+
+Two experiments explain the distinction. One widens the detector around a moving, finite-energy preparation. The other prepares waves near the bottom of the spectrum. They test different parts of the same dispersion.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.275\linewidth}X@{}}
+\toprule
+Experiment & Conclusion\\\midrule
+\hyperref[sec03]{Smooth regional energy} & At scale $L$ and time $20L$ a height cutoff $\log 4096$ costs less than $8.87\,10^{-7}$ in the unit-norm test on p.~3.\\
+\hyperref[sec06]{Stationary readout} & The energy-weighted signed velocity remains above $4.52\,10^{-5}$ after the earlier frame reading.\\
+\hyperref[sec07]{Fastest onset} & The sharp threshold in relative depth $R_3-R_7$ is between $0.01804$ and $0.02066$ levels per pulse time.\\
+\hyperref[sec08]{Shape of the front} & A parallelogram test excludes a quadratic velocity body in the two marked coordinates.\\
+\hyperref[sec11]{Energy below $E$} & The velocity body contracts like $\sqrt E$. After division by $2\sqrt E$ it approaches an ellipsoid fixed by the arithmetic weights.\\
+\hyperref[sec16]{Wave equation} & A graph Dirac construction gives that ellipsoid as a genuine wave cone. The choice of evolution remains open.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\boxx[alert]{\warn{Physical scope}
+The speeds concern arithmetic displacements under pulse time. The full reference modular flow fixes all positions. There is no identification here with a spacetime metric, a universal speed of light or a relativistic quantum field. Page 17 gives an explicit obstruction to deriving a massless mode even from a graded extension of the position calculus.}
+\pg{02}{The closed pulse and its energy}{INPUTS FROM THE THREE PRECEDING STUDIES}
+The rational translation group is $\Grp=\Q_{>0}^{\times}\simeq\bigoplus_p\Z$. Write $\vx(q)=(\nu_p(q))_p$ and $H(q)=\log\max(a,b)$ for reduced $q=a/b$. The product formula gives
+\[
+ H(q)=\tfrac12\big(|\log q|+\sum_p|\nu_p(q)|\log p\big).
+\]
+On three copies of the Haar crossed product for positive rational multiplication on $(0,\infty)\times\Af$, $T_q$ translates the arms by $(q,q,q^{-2})$. It includes the phase
+$\exp(\ii\eps\ell\log q)$ with $\ell=\log(x_1/x_2)$ and $\eps=\pm1$. A product gauge removes this phase. Each rational orbit carries the regular representation. We use \reg{p.~2},
+\[
+ h=\sum_q\lambda_q(1-T_q),\qquad
+ \EE(F)=\tfrac12\sum_q\lambda_q(1-T_q)^*F(1-T_q).
+\]
+Here $\lambda_1=0$, $\lambda_q=\lambda_{1/q}>0$ otherwise. For $q>1$, $\lambda_q=b_q^2b_{q^2}$, where $b_q$ is the fraction of the trace window retained by $q$. In particular $\lambda_q\le V^{-3}\exp(-4H(q))$ with window volume $V=0.60240889\ldots$. Thus $\Lambda=\sum_q\lambda_q$ lies between $0.022269$ and $0.023387$. The positive map has $\EE(1)=h$ and $\|\EE\|\le2\Lambda$.
+
+\subh{The preparation}
+Write $v=1/x$, $L_j=\operatorname{lcm}(1,\ldots,j)$. The window consists of $v\ge1$ and $y\in L_{\lfloor v\rfloor}\Zhat$. On it $\tau,\psi$ are the normalized position measures proportional to $\dd v\,\dd y/v^2$ and $\dd v\,\dd y/v$ respectively, extended by retaining the identity arrow. Thus $b_q=\tau(1_{\{(qx,qy)\text{ in window}\}})$.
+The full reference modular flow fixes each $T_q$ because $q\cdot q\cdot q^{-2}=1$.
+
+\subh{Fourier variables}
+Use independent Haar angles $\theta_p$ on the dual torus, $\chi_q=\exp(\ii\vx(q)\cdot\theta)$. The position-diagonal product preparation $\rho_0=\psi\otimes\tau\otimes\psi$ gives exactly Haar on these shifts. Put
+\[
+ h(\theta)=\sum_q\lambda_q(1-\Re\chi_q),\quad
+ \Vv=-\nabla h,\quad \alpha_s(A)=\e^{\ii sh}A\e^{-\ii sh}.
+\]
+For the first level $N_p=\nu_p(y_{1,p})$ we have $\alpha_s(N_p)=N_p+s V_p$ on its domain. The other arms have velocities $V_p,-2V_p$. This follows by differentiating once since the first commutator is a shift multiplier. See \flow{pp.~2--4}. All height moments are summable.
+\pg{03}{How far do we have to look?}{A LOCALITY ESTIMATE UNIFORM IN THE OBSERVATION SCALE}
+Let $t_{ip}=(-N_{ip})_+$ be denominator depths. Define the two moving readings and their relative displacement by
+\[
+ R_p=\max(t_{1p},t_{2p})+\lceil t_{3p}/2\rceil,\qquad Q=R_3-R_7 .
+\]
+This agrees with the absolute minimum-return exponent on the original orbit. The two terms in $R_p$ change in opposite directions, so a move $q$ changes $Q$ by at most $r_q=|\nu_3(q)|+|\nu_7(q)|\le2H(q)$. These measurements use the marked primes and the integral origin.
+
+\subh{Energy of a broad region}
+Write $H_L(f)=\EE(f(Q/L))$. Use a subscript $N$ to retain precisely the reduced labels with both parts at most $N$. For $N\ge2$ the omitted weight and its first displacement moment satisfy
+\[
+ d_N\le V^{-3}/N^2,\qquad
+ b_N\le2V^{-3}(\log N+1/2)/N^2.
+\]
+Count at most $2n$ labels of maximum part $n$ and bound the tails by integrals. The bound in the \code{locality.csv}{table} uses the sharper estimate on p.~18. For every bounded Lipschitz $f$ and every $L>0$,
+\[
+ \boxed{\ \|\alpha_{tL}(H_L(f))-\alpha^{N}_{tL}(H_{L,N}(f))\|
+ \le2d_N\|f\|_\infty+2\Lambda |t| b_N\|f'\|_\infty .\ }
+\]
+Indeed $h_N$ and $h-h_N$ commute. Removing the omitted part of the energy map costs the first term. In evolving the rest, the commutator of $h-h_N$ with $f(Q/L)$ costs at most $b_N\|f'\|_\infty/L$. The map commutes with conjugation by the shifts' functional calculus. Integrate for time $|t|L$.
+
+\boxx{\tagline{A fixed neighborhood at fixed tolerance}
+For norms at most one and $|t|\le20$, cutoff 4096 gives error below $8.87\,10^{-7}$. The maximum jump is 11 cells, or $11/L$ on the observed scale. Taking $N\to\infty$ slowly with $\log N=o(L)$ makes both errors vanish. This concerns smooth energy tests under a single free evolution.}
+\pg{04}{What flows at large distances?}{A LOCAL CONSERVATION LAW}
+Set $X=Q/L$, $B=\ii[h,Q]$ and $J_L(f)=\EE(\{f(X),B\}/2)$, using $\{A,B\}=AB+BA$. The commutator defining $B$ is bounded by $\sum\lambda_q r_q$. For a bounded smooth function with bounded derivatives,
+\[
+ \big\|L\ii[h,H_L(f)]-J_L(f')\big\|
+ \le\frac{\|\EE\|\,\|f'''\|_\infty}{12L^2}
+            \sum_q\lambda_q r_q^3 .
+\]
+On each edge apply the trapezoidal rule to the integral of $f'$ between the two scaled endpoints. The endpoint average gives exactly the anticommutator. Bimodularity over shift multipliers puts the result inside $\EE$.
+
+\subh{The original, unread preparation}
+Put $W=|V_3|-|V_7|$. For $t>0$ the limiting density and current, tested on $f$, are
+\[
+ \begin{aligned}
+ \mathcal U_t(f)&=\lim_{L\to\infty}\rho_0(\alpha_{tL}(H_L(f)))
+                 =\E[h(\theta) f(tW)],\\
+ \mathcal J_t(f)&=\lim_{L\to\infty}\rho_0(\alpha_{tL}(J_L(f)))
+                 =\E[h(\theta) W f(tW)].
+ \end{aligned}
+\]
+In particular $\partial_t\mathcal U_t(f)=\mathcal J_t(f')$, the weak continuity equation. The energy at scale zero is $\Lambda$ at the origin. At positive time each velocity carries its own share along $x=tW$.
+
+For the proof, the scaled first-arm levels converge jointly in strong resolvent sense under evolution to $tV_p$ by p.~2. By \flow{p.~4}, $V_3,V_7$ and $V_3\pm V_7$ have no atom at zero. On the tails the slope of $R_p$ in the first-arm displacement is $\sgn V_p$. Thus $X$ tends to $tW$ and the bounded finite-shift differences in $B$ give $W$. Truncate the absolutely summable series, take the strong limits for each term and restore the tails. The limiting multipliers commute, so applying $\EE$ multiplies them by $h$.
+
+{\small Stationary measurements of repeating cells and expansion of the unwrapped distribution are compatible. A fixed compact interval captures vanishing probability at late times.}
+\pg{05}{What survives the frame reading?}{A STATIONARY STATE WITH A DISTRIBUTION OF VELOCITIES}
+Use the 42-bit instrument of \reg{pp.~6--7}. At each of $2,3,7$ read the first denominator depth and the third half-depth rounded up. Each pointer is cyclic of period 128 with amplitude
+\[
+ f(u)=\sqrt{2/16}\sin((u+1)\pi/16)\quad(0\le u<15)
+\]
+and zero elsewhere. Denote its cyclic autocorrelation by $c(n)$. On either moving tail only one depth changes at each prime, by $\pm\nu_p(q)$. Forgetting the labels multiplies the net shift coefficient by $\prod_{p=2,3,7}c(\nu_p(q))$. Equivalently introduce independent angles $\xi_p$ at these primes with probabilities $|\sum_u f(u)\exp(2\pi\ii ju/128)|^2/128$ at $2\pi j/128$. Put $\xi=0$ at all other primes.
+
+\subh{The order of limits}
+First read once late in the pulse, average over outcomes and take the stationary limit $\omega$ of the preceding study. For any fixed period one may then test an arbitrarily long but fixed delay. Shift symbols are evaluated at $\vartheta=\theta+\xi$, but the outgoing slopes were fixed by $\theta$. Define
+\[
+ b=(\sgn V_3(\theta),-\sgn V_7(\theta)),\qquad
+ U=b\cdot(V_3(\vartheta),V_7(\vartheta)).
+\]
+Only coordinates three and seven are used in this dot product. The preceding all-mark bound, \reg{pp.~10, 18} and its \prev{QFT_Benchmarks/01-chiral-current/regional-current/motion.csv}{table}, gives
+\[
+ \omega(\EE(B))=\E[h(\vartheta)U]>4.522\,10^{-5},
+ \qquad \omega(h)=\Lambda .
+\]
+The same conservative lower bound applies without the reading. In that case $U=W$. The 01.P entanglement tests are still available on $\omega$.
+
+\boxx[alert]{\warn{A distinct experiment}
+If one reads a fresh pointer at the endpoint of each run on p.~4, its scaled density becomes $\E[h(\vartheta) f(tW)]$ and its instantaneous current uses $U$ instead of $W$. Differentiating the density still uses $W$. A conservation law between different readout times cannot be inferred by ignoring the intervening measurement.}
+\pg{06}{A detectable long-wavelength response}{ORDERED MEASUREMENTS IN THE STATIONARY STATE}
+Choose an integer period $M$, put $L=M/(2\pi)$ and $Z_L=\exp(\ii Q/L)$. Define the ordered, energy-weighted response
+\[
+ C_L(t)=\omega\big(h\,\alpha_{tL}(Z_L)Z_L^*\big)/\Lambda.
+\]
+This complex correlation can be tested by its Hermitian parts. It is not a probability of a trajectory. A sharp residue readout of $Q\bmod M$ alone takes $\lceil\log_2 M\rceil$ bits. A fixed accuracy for the phase can instead use rounded values on the circle. This concerns outcome precision and leaves the cost of implementing the ordered product open. The operator tests of $h$ can use the earlier initial phase calibration at fixed accuracy.
+
+For a fixed delay, conjugation by $Z_L$ changes every finite shift by $\exp(\ii b\cdot\vx(q)/L)$ away from the sign boundaries, with $b$ extended by zero. On the tail sectors these signs are central. Approximate the propagators in norm by finite shift polynomials before the stationary limit for each $M$. Hence
+\[
+ C_L(t)=\frac1\Lambda\E\left[h(\vartheta)
+  \exp\{\ii tL[h(\vartheta)-h(\vartheta+b/L)]\}\right].
+\]
+Define $\At[u]=\frac12\sum_q\lambda_q(u\cdot\vx(q))^2$. Taylor's bound gives
+\[
+ |C_L(t)-\E[h(\vartheta)\e^{\ii tU}]/\Lambda|
+ \le |t|\max_b\At[b]/L < 0.012528 |t|/L\quad(t\ne0).
+\]
+Using $|U|\le0.02066$ from p.~7 and $|\sin z-z|\le|z|^3/6$ gives $\liminf\Im C_L(20)>0.0269$. At period 256 the bound still exceeds $0.0207$.
+
+\begin{center}\includegraphics[width=.91\linewidth]{readings.pdf}\end{center}
+{\small The \code{response.csv}{bounds} test transport in a finite-energy state. Finite period, bounded transverse precision and bounded physical range are separate cost conditions. The last is not assumed.}
+\pg{07}{A sharp outer cone for the pulse}{UNIFORM IN THE STARTING REGION}
+For a real two-direction covector $u$ put $c(u)=\max_\theta|u\cdot(V_3,V_7)|$ and let $K$ be the convex hull of the joint velocities. It is compact and centrally symmetric, with support function $c$. In the folded reading $Q$ the sharp uniform threshold is
+\[
+ \boxed{c_Q=\max\{c(1,1),c(1,-1)\}
+          =\max_\theta(|V_3|+|V_7|).}
+\]
+For every $v>c_Q$ the propagator between $Q$ sets separated by $d$ has norm at most $C_v\exp[-\mu_v(d-v|s|)]$ for some $\mu_v>0$.
+
+\subh{Proof of the upper bound}
+Group the propagator by net exponent increments $n\in\Z^2$ at three and seven. Each part can move $Q$ by at most $|n|_1$. Fourier inversion in these two angles and a contour displacement of size $\gamma$ in the signs of $n$ bound its operator norm by
+\[
+ \exp(-\gamma|n|_1+|s|\Omega(\gamma)),\qquad
+ \Omega(\gamma)=\max_{\theta,\ b_i=\pm1}|\Im h(\theta+\ii\gamma b)|.
+\]
+Uniform convergence in a strip follows from $r_q\le2H(q)$ and the height tail. We have $\Omega(\gamma)=\gamma c_Q+O(\gamma^3)$. Sum over $|n|_1\ge d$ with a slightly smaller exponent. For any signed linear chart the same deformation in direction $u$ gives the half-space bound at $c(u)$.
+
+\subh{Why the threshold cannot be reduced}
+Begin a time-$L$ run by translating the original seed by $3^{a m}7^{-b m}$ with $a,b=\pm1$, $m=\lfloor CL\rfloor$ and $C$ larger than both component speed bounds. The starting $Q/L$ tends to zero. The final $Q/L$ has limiting law $aV_3+bV_7$ by p.~4, since the two depths stay on the specified tails at observation. Every neighborhood of the maximum has positive Haar probability. Projecting to a small initial interval costs vanishing mass. This defeats any smaller uniform bound.
+
+{\small This sharpness test uses starting positions of growing height. The fixed original seed sees $|V_3|-|V_7|$ and need not attain the uniform edge.}
+\pg{08}{The front fails a quadratic metric test}{A FINITE CERTIFICATE WITH THE INFINITE TAIL INCLUDED}
+If $K$ were an ellipsoid, $c(u)^2$ would be a quadratic form and the following ratio would equal one for all nonzero $x,y$. For $x=(1,0)$ and $y=(0,10)$ the \code{cone.py}{directed calculation} gives
+\[
+ \frac{c(x+y)^2+c(x-y)^2}{2c(x)^2+2c(y)^2}>1.198 .
+\]
+This excludes every centered ellipsoid in these coordinates, including after an invertible linear change of units. A finite anisotropic propagation bound still exists.
+
+\begin{center}\small
+\begin{tabular}{@{}crr@{}}
+\toprule
+Direction & Lower bound on $c$ & Upper bound on $c$\\\midrule
+$(1,0)$ & $0.017153$ & $0.018882$\\
+$(0,1)$ & $0.001793$ & $0.001896$\\
+$(1,1)$ & $0.017086$ & $0.018774$\\
+$(1,-1)$ & $0.018047$ & $0.020658$\\
+$(1,10)$ & $0.028499$ & $0.035561$\\
+$(1,-10)$ & $0.030049$ & $0.037714$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\includegraphics[width=.98\linewidth]{fronts.pdf}\end{center}
+{\small Left, illustrative convex hull from a $32^4$ grid in the first four prime angles, other angles zero. Right, the projected ellipsoid on p.~11 after rescaling by $2\sqrt E$. Both plots truncate at numerator 64 and use separate axis scales. The proof uses the unrounded \code{separation.csv}{ratio bound} at numerator 192 and no grid optimization. This shape test concerns the sharp hull, not the possibility of a larger quadratic upper bound.}
+\pg{09}{What is local inside this cone?}{ENERGY OPERATORS AND THE FULL HEIGHT DISTANCE}
+For effects $F,B$ supported on $Q$ sets at distance $d$, put $C_\eta=\sum_q\lambda_q \exp(\eta r_q)$. The same decomposition gives
+\[
+ \|[\alpha_s(\EE(F)),\EE(B)]\|
+ \le8 C_\eta^2 \coth^2((\gamma-\eta)/2)
+       \exp[-\eta d+|s|\Omega(\gamma)]
+\]
+for $0<\eta<\gamma$ in the strip. In a product involving two edges and net displacement $n$ between them one needs $d\le r_q+|n|_1+r_z$. Expand both energy operators, use this bound and sum the two geometric series. Taking $\eta/\gamma$ close to one gives every speed above $c_Q$. Consequently these commutators vanish in the scaling limit at fixed positive separation outside the cone.
+
+\subh{An intrinsic height version}
+In each rational orbit use $H$ from p.~2. Extend it to real vectors with finite weighted $\ell^1$ norm by the same formula. The sharp threshold from a height ball to the exterior of a larger concentric ball is
+\[
+ v_H=\max_\theta H(\Vv(\theta)) .
+\]
+To see this, write $H(n)=\max_{\sg=\pm1}\sum_p(\sg n_p)_+\log p$. For primes up to $P$ replace positive parts by a maximum over subsets. This gives a finite maximum of functions $F=l+f$, where $l$ is a signed sum of selected coordinates and $f$ contains the remaining large-prime positive parts.
+
+Conjugate the hopping sum by $\exp(\mu F)$. Its difference from the conjugate using $l$ alone has norm at most
+\[
+ \mu\sum_q\lambda_q\e^{\mu H(q)}
+      \sum_{p>P}|\nu_p(q)|\log p .
+\]
+Both increments are bounded by $H(q)$. The linear conjugate's skew part has norm at most $\mu v_H+O(\mu^3)$ uniformly. Choose $P$ large and $\mu$ small, then use exponential growth controlled by that skew part. Each conjugation is justified entrywise by the weighted absolutely convergent exponential series. A finite union gives the exterior bound. For sharpness start at the orbit origin. The argument of \flow{p.~5} gives the limiting law $H(\Vv)$, using finite projections first and the displayed tail sum at $\mu=0$ to control the omitted coordinates.
+
+{\small These statements apply to position propagation and localized energy effects. The unrestricted exterior diagonal shared by the regional algebras in 01.P prevents identifying them directly with a spacelike commuting field net.}
+\pg{10}{Low spectral energy is a different experiment}{THE INTRINSIC QUADRATIC FORM}
+Long wavelengths of the state itself probe the minimum of $h$. For a finitely supported covector $u$, or any $u$ with $|u_p|\le C\log p$, put
+\[
+ \At[u]=\sum_{q>1}\lambda_q(u\cdot\vx(q))^2,\quad
+ M_4[u]=\sum_{q>1}\lambda_q(u\cdot\vx(q))^4.
+\]
+The form is strictly positive for $u\ne0$ since each pure prime is present. Globally,
+\[
+ 0\le\epsilon^2\At[u]-h(\epsilon u)\le\epsilon^4 M_4[u]/12,
+ \qquad
+ \boxed{|u\cdot\Vv(\theta)|^2\le4h(\theta)\At[u].}
+\]
+The first estimate follows from the cosine remainder. The second is Cauchy--Schwarz using $\sin^2 z\le2(1-\cos z)$. It applies even to phases far from zero in some large-prime coordinates. In particular
+\[
+ \sup_{h\le E} (|V_3|+|V_7|)\le 2\sqrt{0.012528 E}.
+\]
+A low-energy spectral window therefore has vanishing velocity in the same pulse units. This bound concerns group velocities. Applying a sharp spectral projector to a compactly supported state can itself create position tails.
+
+\subh{The first two tested directions}
+The \code{cone.csv}{quadratic estimates} and \code{separation.csv}{cross term} give
+\[
+ \begin{aligned}
+ 0.010215&<\At_{33}<0.010354,\\
+ 0.000932&<\At_{77}<0.000964,\\
+ -0.000606&<\At_{37}<-0.000474 .
+ \end{aligned}
+\]
+Thus the limiting form has a genuine mixed coefficient. Different primes enter a single geometry even though the coefficient in each direction depends on the prime.
+
+\boxx{\tagline{Regularity matters}
+Even the weaker condition $\sum\lambda_q|u\cdot\vx(q)|<\infty$ implies $h(\epsilon u)=o(|\epsilon|)$ by dominated convergence. Merely having a continuous one-parameter subgroup of the torus does not impose this moment condition. Page 14 gives an example.}
+\pg{11}{An ellipsoid after removing the speed scale}{ALL PRIME COORDINATES AT ONCE}
+Let $K_E$ be the closed convex hull of the velocities with $h\le E$. In $\ell^2$ of prime indices let $\At$ denote the operator of p.~10. It is positive, injective and trace class since $\sum\lambda_q\|\vx(q)\|_2^2<\infty$. Write $\mathbb B$ for the closed unit ball. Then
+\[
+ \boxed{\quad (2\sqrt E)^{-1}K_E\ \longrightarrow\
+ \At^{1/2}\mathbb B\quad\text{in Hausdorff distance}.\quad}
+\]
+In particular the limiting projection to any finite list is a nondegenerate ellipsoid. The full body has infinitely many axes and empty interior in $\ell^2$.
+
+\subh{Proof by directional supports}
+Let $c_E(u)=\sup_{h\le E}|u\cdot\Vv|$. The upper bound is p.~10. Conversely take $\theta=\sqrt{E/\At[u]}\,u$ modulo $2\pi$. Then $h\le E$ by the cosine inequality. Using $|\sin z-z|\le |z|^3/6$ gives
+\[
+ 0\le\sqrt{\At[u]}-\frac{c_E(u)}{2\sqrt E}
+ \le\min\left\{\sqrt{\At[u]},
+              \frac{E M_4[u]}{6\At[u]^{3/2}}\right\}.
+\]
+For $\|u\|_2\le1$, the fourth-moment estimate on p.~13 implies $M_4[u]\le C\At[u]$. The minimum is $O(\sqrt E)$ uniformly. Uniform convergence of support functions gives the stated convergence. For every fixed nonzero direction the error is $O_u(E)$.
+
+\subh{A numerical consequence}
+The maximal folded velocity below $E$, divided by $2\sqrt E$, tends to
+$\sqrt{\At_{33}+\At_{77}+2|\At_{37}|}$. The certified interval is $(0.11057,0.11193)$. The limit is taken in the unprojected momentum space before looking at those two velocities. No selection of a two-dimensional physical space was used.
+
+{\small The same support argument gives convergence in the height norm on p.~9. Its dual unit vectors satisfy $|u_p|\le\log p$, so $M_4[u]$ is uniformly bounded. The displayed minimum then gives a uniform $O(E^{1/4})$ upper bound. The limiting body is the same set, compact there by the weighted second moment.}
+\pg{12}{The time scale of the original motion}{A QUADRATIC DISPERSION AND A LOCAL EQUATION}
+View finitely many prime components of momentum as $k/L$, the others initially zero. For bounded $k$, p.~10 gives uniformly
+\[
+ \e^{-\ii t L h(k/L)}\longrightarrow1,\qquad
+ \e^{-\ii t L^2 h(k/L)}\longrightarrow \e^{-\ii t\At[k]} .
+\]
+At the first time scale these waves freeze. At the second the envelope satisfies the anisotropic Schrödinger equation
+\[
+ \ii\partial_t u=-\sum_{ij}\At_{ij}\partial_i\partial_j u .
+\]
+It is a local differential equation. Its free kernel at every $t\ne0$ has constant nonzero modulus $(4\pi |t|)^{-d/2}(\det\At_S)^{-1/2}$ in a fixed $d$-prime chart $S$. Compact support of all initial data cannot be preserved inside any finite cone. The original ballistic bound is compatible with this result since the second time scale is longer by a factor of $L$.
+
+\subh{These packets can be normal states}
+Freezing the infinitely many unused angles exactly would give a Haar-null slice. Instead embed band-limited envelopes in Fourier space with the usual Jacobian for $\theta_S=k/L$ and normalized constant amplitudes on a small cylinder outside $S$. Restrict all other angles up to prime $L^2$ to $|\theta_p|\le L^{-4}$ and leave the rest free.
+
+For marks of height at most $2\log L$ the error is at most $L^{-4}\sum_q\lambda_q\|\vx(q)\|_1$. All larger labels cost $O(L^{-4})$ by p.~3. Thus even after multiplication by $L^2$ the additional error vanishes uniformly. The cylinder has positive measure for each $L$. This proves the multiplier limits on normal packets, with no assertion of a bounded preparation cost.
+
+\boxx[alert]{\warn{How much energy is carried?}
+For a normalized state in $h\le E$, its total energy is at most $E$. A directional Fourier energy current $h\,u\cdot\Vv$ has absolute mean at most $2E^{3/2}\sqrt{\At[u]}$. On ballistic scales the finite-energy current on p.~5 cannot be inherited unchanged by a cooling sequence.}
+\pg{13}{An arithmetic estimate for every prime}{WHY THE WEIGHTS SCALE AS INVERSE CUBES}
+For a torus point let $d(n)=|1-\chi_n|$. Alternatively take $d(n)=|u\cdot\vx(n)|$. In both cases $d(ab)\le d(a)+d(b)$ and $d(1/a)=d(a)$. For $j=2,4$ with finite right side,
+\[
+ \sum_{q>1}\lambda_q d(q)^j\asymp\sum_p p^{-3}d(p)^j .
+\]
+The constants are independent of the angles or covector. This gives a global comparison for $h$ even far from zero.
+
+\subh{Upper bound}
+Use $\lambda_{a/b}\le V^{-3}a^{-4}$ and sum first over the other integer to reduce the left side to at most $C_j\sum_n n^{-3}d(n)^j$. Remove one largest prime factor $P$ from $n>1$. The contribution of $d(P)^j$ is bounded by $\zeta(3)\sum_p p^{-3}d(p)^j$ before the constant. All primes in $n/P$ are at most $\sqrt n$. By the power mean inequality their contribution to $d(n/P)^j$ is at most $(\log_2 n)^j\sum_{p\mid n/P} d(p)^j$. For each $p$ sum over multiples of $p$ with $n\ge p^2$. The coefficient is $O_j(p^{-5}\log^j p)=O_j(p^{-3})$. These estimates also apply to infinite sums by nonnegativity.
+
+\subh{Lower bound}
+For $p\ge5$ and $4p/5\le b<p$ use the marks $q=p/b$. In the window with reciprocal real coordinate $v$ restrict to $q\le v<2$ and finite coordinate in $b\Zhat$. Then $b_q\ge(1-q/2)/(Vp)$ and similarly for $q^2$. Consequently
+\[
+ \lambda_{p/b}\ge\frac{63}{2048V^3 p^4}.
+\]
+Average $d(p)^j\le2^{j-1}(d(p/b)^j+d(b)^j)$ over these $b$. For $p>P_0$ the remainder from $d(b)$ costs at most
+$C_j\sum_{b>4P_0/5}d(b)^j\sum_{b<p\le5b/4}p^{-4}$.
+By the prime counting upper bound the inner sum is $O(b^{-3}/\log b)$. Absorb this remainder using the preceding upper estimate with large $P_0$. The finitely many small primes are controlled by their pure marks.
+\pg{14}{How the cone changes across primes}{THE ORDER OF THE LIMITS MATTERS}
+For a single prime the previous estimate gives $\At_{pp}\asymp p^{-3}$ and $M_4[e_p]\asymp p^{-3}$. At unrestricted energy,
+\[
+ c(e_p)\asymp p^{-3},\qquad
+ c_E(e_p)\asymp\min\{p^{-3},\sqrt E\,p^{-3/2}\}.
+\]
+Indeed the upper speed follows by counting numerator and denominator multiples of $p^l$. For a fixed $d=p^l$ their total $a^{-4}$ weight is at most $(\zeta(3)+1/2)d^{-3}$ by summing multiples of $d$ and then using $\lfloor a/d\rfloor\le a/d$. Sum over $l$ and use p.~10.
+
+For the lower bound use p.~11 at energy $\min(E,c_0\At_{pp})$ for a sufficiently small universal $c_0$. The remainder there is at most half the main term. This proves both estimates, including the change in behavior near $p\asymp E^{-1/3}$. In particular the relative ellipsoid approximation fails uniformly in the prime. Take a prime between $K E^{-1/3}$ and $2K E^{-1/3}$ with large fixed $K$. The support deficit after rescaling is at least a constant times $\sqrt E$, proving the order of the p.~11 error is sharp in $\ell^2$.
+
+\subh{A warning about rough momentum paths}
+For $u_p=p^2\log p$, the torus path $\theta_p=t u_p$ is continuous in the product topology. The energy along this path has linear order, $h(tu)\asymp |t|$. Indeed take $X^2\log X=1/|t|$. The comparison on p.~13 bounds the small primes by
+$C t^2\sum_{p\le X}p\log^2p=O(|t|)$
+and the large primes by $O(1/(X^2\log X))$. The block $X/2\le p\le X$ supplies the matching lower bound by the prime number theorem.
+
+\boxx[alert]{\warn{Which directions are physical?}
+This path has infinite quadratic cost and its one-step displacements are unbounded relative to log height. A linear energy order along a selected rough path gives no finite causal speed in the controlled coordinates. Nothing in the calculation singles out a finite set of spatial dimensions.}
+\pg{15}{How rare are the cold packets?}{SPECTRAL WEIGHT AND MEASUREMENT DISTURBANCE}
+Let $N(E)=\Pr_{\rm Haar}(h\le E)$, the spectral weight for the initial diagonal preparation. The stationary measurement on p.~5 has the same unconditioned energy law. As $E\downarrow0$,
+\[
+ \boxed{\quad -\log N(E)\asymp
+  E^{-1/2}[\log(1/E)]^{-3/2} .\quad}
+\]
+By p.~13, $h$ is comparable to $\sum p^{-3}|1-\chi_p|^2$. Choose $X$ a constant times $[E\log(1/E)]^{-1/2}$. For a sufficiently large constant, imposing $|\theta_p|\le(p/X)^{3/2}$ up to $X$ suffices. The head and tail cost $O(1/(X^2\log X))$ by prime counting. The loss of log probability is
+$\pi(X)\log\pi+\tfrac32\int_2^X\pi(t)\dd t/t=O(X/\log X)$, where $\pi(t)$ counts primes.
+
+For a sufficiently small constant the event $h\le E$ requires fewer than a quarter of the primes in $(X,2X]$ to have $|1-\chi_p|^2\ge2$. These are independent fair events. A binomial tail bound gives the reverse inequality. This calculation uses the prime number theorem and the global comparison. A finite certificate on p.~19 already gives $N(1.15\,10^{-11})<10^{-61}$.
+
+\subh{The same pointer need not preserve cold preparations}
+In the outgoing translation-invariant channel the conditional angular mean of the measured energy has minimum
+\[
+ \min_\theta\E_\xi h(\theta+\xi)=\sum_q\lambda_q(1-C_q)
+ \ge2\lambda_{3/2}\sin^2(\pi/16)>0.000427 ,
+\]
+where $C_q=\prod c(\nu_p(q))$ over the measured primes. All coefficients are nonnegative. Haar averaging hides this floor by preserving the entire marginal energy law. The calculation applies on the tails, without a claim about arbitrary packets near the folds.
+
+To keep this disturbance of order $E$ with analogous sine pointers the width must grow at least as $E^{-1/2}$. This order also suffices for the angular mean error by the unit-translation bound of \reg{p.~18} and the finite second moment. The cyclic period must grow with the width.
+\pg{16}{A wave dynamics with the same energy form}{A CONDITIONAL POSITIVE CONSTRUCTION}
+Let the edge space have one copy of the vertex space for each directed mark. Define
+\[
+ (\ed u)_q=\sqrt{\lambda_q/2}(1-T_q)u,\qquad
+ \graphD_0=\begin{pmatrix}0&\ed^*\\ \ed&0\end{pmatrix}.
+\]
+Then $\ed^*\ed=h$ and $\ed^*\diag(F)\ed=\EE(F)$ for the very same regional energy assignment. This graph Dirac operator is a construction for the pulse. Its identification with the foundational self-dual adelic Dirac operator has not been derived.
+
+\subh{What the new dynamics does}
+Starting in the vertex component, $\exp(-\ii s\graphD_0)$ has vertex response $\cos(s\sqrt h)$. A wave displacement $u$ satisfies $\ddot u+hu=0$ and conserves $(\|\dot u\|^2+\|\ed u\|^2)/2$. The small-momentum limit on p.~12 now gives, at time $tL$,
+\[
+ \partial_t^2 u=\sum_{ij}\At_{ij}\partial_i\partial_j u .
+\]
+In any fixed finite chart the cone is $x^\top\At_S^{-1}x\le t^2$ in displacement coordinates. The two bands $\pm\sqrt h$ carry the moving modes. The transverse edge kernel has zero speed. A positive-frequency half-wave alone need not preserve compact support.
+
+\subh{Sharp speed for this choice}
+If $N_u$ is the position in direction $u$, acting on both components, then
+$\|[\graphD_0,N_u]\|=\sqrt{\At[u]}$ because the squared shift norms sum to a scalar. Exponential conjugation by $\exp(\mu N_u)$ changes $\graphD_0$ in norm by at most
+\[
+ |\mu|\left(\tfrac12\sum_q\lambda_q(u\cdot\vx(q))^2
+      \e^{2|\mu|\,|u\cdot\vx(q)|}\right)^{1/2}.
+\]
+This yields exponential decay beyond every speed greater than $\sqrt{\At[u]}$ for height-controlled $u$. The band derivative bound on p.~10 attains the threshold in the limit $\theta=\epsilon u$. Narrow packets about nearby nonzero momenta approach it. Thus a wave completion can realize a common ellipsoid for its propagating modes. Its time evolution has changed.
+\pg{17}{Why the cone is not uniquely selected}{A GRADED COUNTEREXAMPLE AND A WEIGHT TEST}
+Use a common enlarged space with components vertex, edge, edge, vertex. Let $P$ select the first component and let a position function $F$ act in the same way on all copies. Set
+\[
+ D_m=\begin{pmatrix}
+ 0&\ed^*&0&0\\
+ \ed&0&mI&0\\
+ 0&mI&0&\ed\\
+ 0&0&\ed^*&0
+ \end{pmatrix},\qquad m\ge0 .
+\]
+Every $D_m$ anticommutes with grading $(+,-,+,-)$ and respects the reference modular symmetry. Every position commutator is identical for all $m$. So are $PD_m^2P=h$ and $PD_m F D_m P=\EE(F)$ on the first vertex copy.
+
+On the range of the gradient the Fourier chain has consecutive weights $\sqrt h,m,\sqrt h$. Its four bands are
+\[
+ \pm\tfrac12(\sqrt{m^2+4h}+m),\qquad
+ \pm\tfrac12(\sqrt{m^2+4h}-m).
+\]
+At $m=0$ the low modes are linear in momentum. For any $m>0$ the low positive band is $h/m+O(h^2)$, quadratic in momentum. On the first vertex the spectral weight of the high pair is at most $h/m^2$ by compression. Thus the slow band is visible to the original inputs. Requiring $D_m^2$ to leave the first component invariant would exclude the latter choices. That requirement goes beyond compression, grading and position commutators.
+
+\subh{Even a common quadratic germ allows distinct full fronts}
+For $\phi=\theta_3-\theta_2$ add to $h$ the term
+\[
+ \delta\{(1-\cos\phi)^2-(1-\cos\theta_2)^2\},\qquad \delta=6\,10^{-6}.
+\]
+This changes weights at $3/2,9/4,2,4$ by $\delta,-\delta/4,-\delta,\delta/4$ and their inverses equally. All remain positive and $\Lambda$ and $\At$ stay fixed. At a maximizer of $V_3$, $-\sin\phi>0.78$ by the bound $0.74$ on the other normalized harmonics in \flow{p.~8} and the lower speed on p.~8 here. The speed increases by more than $3.49\,10^{-6}$.
+
+{\small This comparison changes the specified weights. Even a pair of uncoupled probes with generators $h$ and $a h$ for $a>0$ respects the same reference clock and position cuts. Their sharp speeds differ by $a$. A common upper bound for such a family requires a uniform rate bound. Fixing the pulse on all probes gives such a bound by construction.}
+\pg{18}{Where the numbers come from}{FINITE WITNESSES FOR AN INFINITE FRONT}
+For $q=a/b>1$ the original trace overlap is evaluated by the \prev{Black_Hole_Information/direction/arithmetic.py}{window integrator}. The \code{cone.py}{support certificate} enumerates coprime pairs $a\le192$, using outward rational bounds for $\lambda_q$ and the two exponents $k=\nu_3(q),l=\nu_7(q)$. For direction $(x,y)$ an upper speed is $2\sum\lambda_q|kx+ly|$ for this orientation, including the tail. A lower speed is obtained by substituting one phase vector and subtracting the tail.
+
+\subh{A short list of phases}
+For increasing primes through 29 set $\theta_p$ to the listed multiple of $\pi/8$, all later angles zero. In particular the two mixed witnesses for the parallelogram test are
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ &2&3&5&7&11&13&17&19&23&29\\\hline
+ (1,10)&15&12&13&8&12&11&11&10&9&9\\
+ (1,-10)&15&12&13&0&12&11&11&10&10&10
+ \end{array}
+\]
+No assertion of optimality is needed. The sixteen sine values are enclosed using square roots of $2$ and $2\pm\sqrt2$. The witness sum allows $2\,10^{-12}$ absolute error per sine.
+
+\subh{Prime-specific tails}
+For $j=1,2$ bound $T_j(p)=\sum_{a>N,b<a}\lambda_{a/b}|\nu_p(a/b)|^j$ on reduced fractions. Set $m=\lfloor\log_p N\rfloor$, $d_i=i^j-(i-1)^j$. Then
+\[
+ V^3 T_j(p)\le
+ \frac{1}{N^2}\sum_{i\ge1}\frac{d_i}{p^i}
+ +\frac{m^j}{N^3}+\frac54\sum_{i>m}d_i p^{-3i}.
+\]
+Indeed denominators divisible by $p^i$ contribute at most $1/(2p^iN^2)$ before the factor $d_i$. For numerator multiples use the first term plus the integral if $i\le m$, and $\zeta(3)<5/4$ otherwise. This gives the first-moment tail for each linear witness. Cauchy--Schwarz bounds the missing mixed second moment by $\sqrt{T_2(3)T_2(7)}$.
+\pg{19}{Reproducibility and physical interpretation}{A FINITE RARITY CHECK AND BOUNDARIES OF THE RESULT}
+\subh{An explicit spectral probability bound}
+For $5\le p\le P$ group the marks $p/b$ of p.~13 and call their contribution to $h$ including inverses $Y_p$. The sum of their single-orientation weights is at least $c p^{-3}$, $c=63/(20480V^3)$, since $\lfloor p/5\rfloor\ge p/10$. Conditional on smaller prime angles, the weighted cosine sum has nonpositive real contribution with probability at least $1/2$ by the uniform angle at $p$. There $Y_p\ge2cP^{-3}$.
+
+Set $r=P^3/c$. Thus $\E[\exp(-rY_p)\mid\text{smaller primes}]<0.7$. Integrate in decreasing prime order. With $m$ retained primes, $N(E)\le\exp(rE)0.7^m<\exp(-m/4)$ for $E\le m/(10r)$. The \code{rarity.csv}{finite table} uses this bound. It pertains to the spectral law of the diagonal start, without a thermodynamic interpretation.
+
+\subh{Independent checks}
+The \code{scales.py}{scale calculation} evaluates smooth truncation bounds, spectral rarity, the angular noise floor and the ordered test. The \code{verify.py}{matrix checks} verify continuity, the correlation sign convention and the graded counterexample. The \code{figure.py}{plots} use the saved tables. See the \code{checks.txt}{recorded output}. Numerical illustrations are separate from all-mark inequalities.
+
+\subh{Which speed should be compared to experiment?}
+The earlier \prev{Black_Hole_Information/sectors/README.md}{matter-sector test} used a chiral translation with an internal velocity operator and a bare speed set to one. Its number near $1.0223$ cannot be compared directly to valuation cells per pulse time. Neither time nor distance has been matched across those models.
+
+\boxx{\tagline{A decisive next test}
+Can an existing arithmetic relation force a common kinetic energy for independent probes, with the wave equation on p.~16 as its linear response? A candidate must distinguish the graded family on p.~17, identify the physical clock and retain a finite nonzero signal in the same preparation. The marked modular clock alone fixes all positions.}
+\end{document}
