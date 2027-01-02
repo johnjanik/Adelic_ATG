@@ -54,6 +54,8 @@ For a coherent pulse, the relative entropy $D(a)$ on the **right half-line** sho
 
 **Energy exchange between moving regions** · The [sixteenth study](../QFT_Benchmarks/01-chiral-current/regional-current/README.md) proves positive energy circulation with a finite frame reading on the same stationary state that supports Bell reconstruction. It tests unwrapped transport, the two modular clocks and the obstruction to exact bounded support.
 
+**Long wavelengths and the arithmetic cone** · The [seventeenth study](../QFT_Benchmarks/01-chiral-current/long-wave/README.md) finds a local transport law and a finite pulse speed. It proves that the low-energy speeds vanish and tests which additional dynamics would turn the limiting quadratic form into a wave cone.
+
 ### 2. [Critical Ising and XX chains](../QFT_Benchmarks/02-critical-chains/README.md) — can the replicas actually compare quantum states?
 
 Use these spin chains as lattice regulators for the Majorana and Dirac conformal field theories. Take the XX chain at half filling. Compare the [arithmetic replica operations](../atg/replicas/README.md) with an independent calculation from the spin ground state. For a single contiguous block $A$ of length $L$ in a large periodic chain of length $N$, the exact quantum swap between two independent copies has expectation $P(L)=\mathrm{Tr}\,\rho_A^2$. In the ground-state scaling regime $1\ll L\ll N$,

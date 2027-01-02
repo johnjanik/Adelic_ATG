@@ -50,4 +50,6 @@ The [relational frame study](01-chiral-current/relational-frame/README.md) const
 
 The [regional current study](01-chiral-current/regional-current/README.md) finds stationary circulation and a surviving Bell witness on a moving difference of arithmetic depths. It bounds long jumps and distinguishes the reference modular inclusions from those of the observed state.
 
+The [long-wavelength study](01-chiral-current/long-wave/README.md) proves effective locality and measures transport under the closed pulse. It distinguishes the sharp arithmetic front from the ellipsoid obtained by rescaling low-energy velocities.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

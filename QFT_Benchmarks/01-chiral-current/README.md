@@ -81,6 +81,10 @@ The [relational frame study](relational-frame/README.md) tracks two modular disp
 
 The [regional current study](regional-current/README.md) uses the denominator depth at seven as a moving reference for the depth at three. The stationary readout carries a positive current and retains a Bell pair. The exact pulse energy extends outside every fixed neighborhood, with a controlled error for finite regions.
 
+## Does a causal cone emerge at long wavelengths?
+
+The [long-wavelength study](long-wave/README.md) bounds the effect of distant marks uniformly as the detector widens. The current survives and the pulse has a sharp finite propagation speed. Its full front fails a quadratic metric test. Near zero energy the rescaled velocities approach an ellipsoid, while the original speeds vanish. A graph wave equation realizes that ellipsoid as a cone under a different evolution.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.

@@ -42,6 +42,10 @@ Current units come from the pulse. The observables weight jumps differently. All
 - A region computed only from the fully returned point has [zero asymptotic current](regional-current.pdf#page=16). Retaining the relative readings matters. Reversing their order reverses the current.
 - The exact pulse has [arbitrarily long edges](regional-current.pdf#page=17). No split into position blocks of uniformly bounded diameter sums to this Hamiltonian on the unwrapped line. A cutoff at 4096 yields a controlled 24-cell neighborhood on the 64-cycle. Current measurement at fixed accuracy can use an extra initial phase calibration. The transverse precision and retained arrow heights are independent of time, while detector range remains unbounded.
 
+## What happens as the regions widen?
+
+The [next study](../long-wave/README.md) proves a local conservation law, bounds the fastest propagation between regions and tests the same frame reading on low-energy waves.
+
 ## Reproduction
 
 Use Python with NumPy, ReportLab and pdfLaTeX. The scripts import [01.O](../relational-frame/), [01.N](../valuation-flow/) and the [window integrator](../../../Black_Hole_Information/direction/arithmetic.py). Keep assertions enabled. From this folder run
