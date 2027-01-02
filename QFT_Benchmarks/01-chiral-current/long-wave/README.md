@@ -35,6 +35,10 @@ The [limit](long-wave.pdf#page=11) has infinitely many axes and a strictly negat
 
 A [graph Dirac operator](long-wave.pdf#page=16) with gradient $d$ satisfying $d^*d=h$ gives a wave equation with this ellipsoid as the cone in each finite projection. A [graded family](long-wave.pdf#page=17) has identical position commutators and identical regional energies on the original vertices, yet can change linear low bands into quadratic ones. This tests how much the measured geometry fixes. The graph construction has no established identification with the calibrated self-dual adelic Dirac operator. A common wave dynamics for independent matter probes remains to be derived.
 
+## Discussion
+
+[How might fields and spacetime emerge together?](fields-and-spacetime.md) considers a possible three-dimensional response of two coupled modes and tests the idea against the protected arithmetic qubit.
+
 ## Reproduction
 
 Use Python with NumPy, SciPy and ReportLab, plus pdfLaTeX. Keep assertions enabled. The scripts use [01.P](../regional-current/), [01.O](../relational-frame/), [01.N](../valuation-flow/) and the [window integrator](../../../Black_Hole_Information/direction/arithmetic.py). From this folder run
