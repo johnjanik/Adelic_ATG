@@ -1,0 +1,484 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Can two probes share a modular cone?},
+pdfsubject={Kinetic energy and common observation in an arithmetic doublet},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}WEYL DOUBLET\hspace{9pt}/\hspace{9pt}12.B}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Can two probes share a modular cone?\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{b6a00f6}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/b6a00f645231a300b321ad7304264a22ea41780e/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/12-weyl-doublet/common-cone/#1}{#2}}
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared pulses, #1}}
+\newcommand{\lw}[1]{\prev{QFT_Benchmarks/01-chiral-current/long-wave/long-wave.pdf}{Long waves, #1}}
+\newcommand{\vv}{\boldsymbol{\nu}}
+\newcommand{\bs}{\boldsymbol{\sigma}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\RR}{\mathbf R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\HHh}{\widehat{\Gamma}}
+\newcommand{\lam}{\lambda}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/three-record/three-record.pdf}{Three records, #1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\mt}[1]{\prev{QFT_Benchmarks/01-chiral-current/marked-transfer/marked-transfer.pdf}{Marked transfer, #1}}
+\newcommand{\Af}{\mathbb A_f}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\flow}[1]{\prev{QFT_Benchmarks/01-chiral-current/valuation-flow/valuation-flow.pdf}{Closed pulse, #1}}
+\newcommand{\tran}[1]{\prev{atg/transverse/atg-transverse.pdf}{ATG distance, #1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\egraph}{\mathcal E}
+\newcommand{\Vlog}{V_{\log}}
+\newcommand{\fr}[1]{\prev{QFT_Benchmarks/01-chiral-current/relational-frame/relational-frame.pdf}{Relational frames, #1}}
+\newcommand{\inc}[1]{\prev{atg/inclusions/atg-inclusions.pdf}{Inclusions, #1}}
+\newcommand{\mclock}[1]{\prev{atg/modular/atg-modular.pdf}{Modular clock, #1}}
+\newcommand{\sg}{\sigma}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Trho}{\widetilde\rho}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\reg}[1]{\prev{QFT_Benchmarks/01-chiral-current/regional-current/regional-current.pdf}{Regional current, #1}}
+\newcommand{\At}{\mathsf A}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Grp}{\Gamma}
+\newcommand{\Vv}{\mathbf V}
+\newcommand{\vx}{\boldsymbol{\nu}}
+\newcommand{\EEv}{\mathcal E}
+\newcommand{\ed}{\mathsf d}
+\newcommand{\graphD}{\mathscr D}
+\newcommand{\base}[1]{\prev{QFT_Benchmarks/12-weyl-doublet/weyl-doublet.pdf}{Benchmark 12, #1}}
+\newcommand{\diagD}[1]{\prev{atg/diagonal/atg-diagonal.pdf}{Diagonal calibration, #1}}
+\newcommand{\varD}[1]{\prev{atg/variation/atg-variation.pdf}{Variation, #1}}
+\newcommand{\bit}{S}
+\newcommand{\all}{\mathrm{all}}
+\newcommand{\per}{\perp}
+\newcommand{\obs}{\mathcal B}
+\newcommand{\alg}{\mathcal N}
+\begin{document}
+\color{ink}
+\pg{01}{Can two probes share a modular cone?}{ARITHMETIC DOUBLETS AND COMMON OBSERVATIONS}
+\textbf{Yes for a specified common observation. The arithmetic data studied here leave both the observation and the physical kinetic energy undetermined.} We keep the calibrated self-dual operator, the marked interactions and the initial preparation fixed. We change which transfers two probes can resolve in the same experiment.
+
+\boxx{\tagline{A common wave is possible without naming a lost path.}
+Tie the two-level transition to a residue of the rational transfer modulo three. The three equally weighted alternatives produce a linear crossing. Reversing the residue rule leaves its entire quadratic kinetic form unchanged and reverses its chirality. The shared algebra of the two rules loses the transition.}
+
+\subh{Three independent tests}
+\textbf{Shared records.} In the earlier four-path experiment each probe can see eight crossings. When they lose different paths the common relative modular generator has an open gap of at least $\log(1.05)$ about zero in absolute value. Further restrictions retaining the address projections cannot close it.
+
+\textbf{Common momentum.} Even with the same lost path the speed along one fixed arithmetic direction changes by a factor greater than $1.67$ along one surface of crossings. Using the measured detuning as a coordinate gives a common formula for the energy. Its conversion to additive transfer momentum varies.
+
+\textbf{Dirac calibration.} In the regular realization the low modular packets escape every fixed calibrated Dirac energy bound. The two spectral selections do different jobs.
+
+\subh{Guide}
+\slink{02}{Setup and wave equation, pp.~2--4}\quad
+\slink{05}{Shared records, pp.~5--8}
+
+\slink{09}{Symmetric constructions, pp.~9--12}\quad
+\slink{13}{Speed and scaling, pp.~13--15}
+
+\slink{16}{Dirac test, pp.~16--17}\quad
+\slink{18}{What would decide the question, p.~18}
+
+{\small All energies here are dimensionless. We study local propagation of transfer amplitudes. No physical spacetime, particle content or speed of light is assumed.}
+\pg{02}{One preparation, many probes}{THE FIXED DATA}
+Use the arithmetic window and eight arms of \base{pp.~4--6}. A dressed move on three arms multiplies by $(q,q,q^{-2})$ and supplies the phase $\exp(\ii\log(x_1/x_2)\log q)$ using real positions. The four triples $(B,I_j,C)$, $0\le j\le3$, intersect the fifth triple $(D_1,D_2,B)$ on $B$. Only $C$ is window compressed during the pulse.
+
+The four middle arms $I_j$ and $D_2$ start in the trace preparation. The others start in the arithmetic state. For each rational $q>1$ use the same coefficient $\lambda_q=b_q^2 b_{q^2}$ on each move and its adjoint, where $b_q$ is the trace fraction retained by the window under $q$. Write $G$ for their sum. Put
+\[
+ r=3/2,\qquad c=\log r,\qquad \lambda=\lambda_r=0.0056134598999\ldots .
+\]
+The pulse is $\exp(\ii sG)$, usually at $s=140$. Its dimensionless threshold in the one-omission experiment is $s_c=\pi/(4\lambda)$. The parameter $t$ of subsequent modular evolution is independent of $s$.
+
+\subh{A concrete transfer algebra}
+On the reducing event of \base{p.~5}, divisibility leaves two addresses on $C$. The conditional weights are $(4,9)/13$ under the arithmetic preparation and $(1,1)/2$ under the trace. Only $r$ links the addresses. Write $A_j$ for the corresponding lower-to-upper move, and $L_q$ for the fifth move. Relative paths $W_j=A_j A_0^*$ on the upper address have lower versions $A_0^*A_j$.
+
+With $A_0$ defining the matrix unit, independent relative transfers have Fourier angles $\alpha,\beta,\phi$. Fifth moves have prime angles $x$ centred as in \base{p.~8}. Thus, with $\Gamma=\Q_{>0}^\times$,
+\[
+ \alg=M_2\,\bar\otimes\,L^\infty(\TT^3\times\HHh).
+\]
+Use Haar measure and normalized matrix trace $\tau$. A probe specifies a von Neumann subalgebra of this same $\alg$. Two probes share its literal intersection with the other probe's algebra. Abstract isomorphism allows more identifications.
+\pg{03}{What the modular clock measures}{THE DENSITY IS RESTRICTED BEFORE TAKING THE LOGARITHM}
+Let $\vv(q)$ be the vector of prime exponents. Introduce
+\[
+ \begin{aligned}
+ u&=1+\e^{\ii\alpha}+\e^{\ii\beta}+\e^{\ii\phi},&
+ c_q&=\frac{2\lambda_q}{\lambda}\sin(c\log q),\\
+ z(x)&=\sum_{q>1}c_q\sin(\vv(q)\cdot x),&
+ H&=\begin{pmatrix}z&\bar u\\u&-z\end{pmatrix}.
+ \end{aligned}
+\]
+The relative phase $A_j L_q=\e^{-2\ii c\log q}L_q A_j$ gives $z$. The scalar part of $G$ drops out and its traceless part is $\lambda H$. Write $S=\sigma_z$, $\mu=-5/13$, $a=2s\lambda$, $X=|u|^2$, $w^2=X+z^2$. Then
+\[
+ d_{\all}=\e^{\ii aH/2}(I+\mu S)\e^{-\ii aH/2}=I+\mu\RR\cdot\bs,\quad |\RR|=1 .
+\]
+Matrix multiplication gives, with continuous values at zero,
+\[
+ \begin{aligned}
+ h_a(v)&=(1-\cos(a\sqrt v))/v,& A(X,z)&=z h_a(w^2)+\ii\sin(aw)/w,\\
+ Z(X,z)&=1-X h_a(w^2),& R_x+\ii R_y&=u A(X,z),\quad R_z=Z(X,z).
+ \end{aligned}
+\]
+We use $|z|<0.57$ from \base{p.~9}. Throughout $139.8\le s\le140.01$ one has $|a-1.57177|\le0.0023$.
+
+\subh{A restriction has its own modular flow}
+For a probe $\obs$, let $E_{\obs}$ be trace-preserving conditional expectation. Pairing with every observable in $\obs$ identifies its density and relative generator,
+\[
+ d_{\obs}=E_{\obs}d_{\all},\qquad K_{\obs}=\log d_{\obs},\qquad
+ 8I/13\le d_{\obs}\le18I/13 .
+\]
+The relative cocycle against the trace acts on columns by $\exp(\ii tK_{\obs})$. Ordinary modular evolution acts by conjugation. Its rates on a matrix fibre always include zero. The gap results below concern the relative generator.
+\pg{04}{What would have to agree?}{KINETIC FORM, ORIENTATION AND OBSERVABLE TRANSITIONS}
+For a matrix density $d=I+\mu\overline{\RR}\cdot\bs$ obtained by averaging, suppose $\overline{\RR}=0$ at $k_*$ in three oriented transfer angles $k$. At that point put $J=\mu\,\partial_k\overline{\RR}$. Then
+\[
+ K(k_*+h)=(Jh)\cdot\bs+O(|h|^2),\qquad Q=J^\top J .
+\]
+The scalar part starts at second order. Pauli anticommutation gives $((Jh)\cdot\bs)^2=h^\top Qh\,I$. For $J$ invertible the two slopes are $\pm\sqrt{h^\top Qh}$ and the local degree is $\sgn\det J$.
+
+\subh{The arithmetic wave equation}
+At momentum $k_*+\kappa/L$ and time $Lt$, the unitary error from using the linear generator is $O(|t||\kappa|^2/L)$ on bounded sets by Taylor expansion and Duhamel's formula. The rational tails allow two angular derivatives (\slink{12}{p.~12}). With positive Fourier exponents on transfers, the limiting envelope satisfies
+\[
+ \partial_t U=-\sum_{a,j}\sigma_a J_{aj}\partial_j U,\qquad
+ \boxed{\quad\partial_t^2 U=\sum_{i,j}Q_{ij}\partial_i\partial_j U.\quad}
+\]
+Its domain of dependence is bounded by $y^\top Q^{-1}y\le t^2$ in scaled transfer coordinates. This follows by a linear change of variables in the wave equation. The estimate concerns the scaling limit. No sharp microscopic light cone follows.
+
+\boxx{\tagline{Two tests beyond matching speeds}
+The two probes must compare covectors in the same transfer coordinates. They must also see the two components in their common algebra. Equal $Q$ permits opposite orientation because a reflection on the Pauli vector preserves $Q$. Unitary changes of matrix basis give proper rotations only.}
+
+{\small Ordinary conjugation on $M_2$ carries the scalar and adjoint representations. To measure columns as actual transitions one may use the additional inactive address of \base{p.~14}. That construction independently specifies a reference and a frequency origin.}
+\pg{05}{One hidden path per probe}{A SHARP CRITERION WITHIN THE FOUR NAMED OMISSIONS}
+Let $\obs_j$ consist of transfers leaving $I_j$ untouched. We compare independent access to one ambient preparation. A separate tensor copy for each probe with no identified observables would give no shared record to start with.
+
+\subh{Agreement}
+For $\obs_3$ average over $\phi$. At $F=1+\e^{\ii\alpha}+\e^{\ii\beta}=0$ the transverse component vanishes. The remaining component is
+\[
+ Z_1(z)=Z(1,z)=\frac{z^2+\cos(a\sqrt{1+z^2})}{1+z^2}.
+\]
+At $s=140$ the signed targets are $\pm z_*$, $0.06725<z_*<0.06726$. The two cancellations $(\alpha,\beta)=\pm(2\pi/3,-2\pi/3)$ and two preimages in $x_3$ per signed target give eight simple nodes per choice of other prime angles. The rank, exclusion and tail estimates are in \base{pp.~9--12}. Any other single omission gives the same result by relabelling.
+
+\subh{Disagreement}
+For two different omissions retain a common path as path zero. We can take the hidden paths to be 2 and 3. Their shared algebra uses only $\alpha,x$ and the matrix bit. The two expectations commute. Its longitudinal component is
+\[
+ \overline Z=\E Z(|f+U+V|^2,z),\qquad f=|1+\e^{\ii\alpha}|,
+\]
+where $U,V$ are independent Haar phases. The next page proves $\overline Z<-0.13$ uniformly. Hence $|\mu\overline Z|>0.05$ and the two eigenvalues of the density are at least $0.05$ away from one.
+
+\boxx{\tagline{Intersection theorem}
+At $s=140$ the full intersection of two single-omission algebras has rank-three crossings exactly when the omissions agree. Otherwise $|K_{\obs_j\cap\obs_k}|\ge\log(1.05)I$. The gap estimate holds on the whole pulse interval of \slink{03}{p.~3}.}
+
+{\small Intersecting the algebras and then computing their clock is essential. We never intersect two sets of numerical energy levels.}
+\pg{06}{A gap at every prime angle}{DIRECTED BOUNDS FOR THE FULL SERIES}
+With $p=f^2$, $b=z^2$, $X=|f+U+V|^2$, rotational invariance of $U+V$ and extraction of the constant term give
+\[
+ \E X^m=\sum_{\ell=0}^m\binom m\ell^2 p^\ell
+               \binom{2(m-\ell)}{m-\ell}.
+\]
+At $a_0=1.57177$ evaluate $1-\E Xh_{a_0}(X+b)$ using the terms $(-1)^j a_0^{2j+2}(X+b)^j/(2j+2)!$ of $h$ through $j=16$. Since $X\le16$ and $X+b<17$, the error is at most $32\cdot17^{17}a_0^{36}/36!<10^{-9}$ by a geometric bound. Also $|\partial_a Z|\le\sqrt X\le4$.
+
+The \code{overlap.py}{rational calculation} expands the polynomial in the Bernstein basis on four rectangles $[i,i+1]\times[0,0.57^2]$. Nonnegative basis functions sum to one. The largest coefficients, with $4(0.0023)$ and the series error added, give the following upper bounds rounded up.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$p$ interval &$[0,1]$ &$[1,2]$ &$[2,3]$ &$[3,4]$\\\midrule
+$\overline Z$ at most &$-0.1990$ &$-0.2294$ &$-0.1934$ &$-0.1386$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\includegraphics[width=.93\linewidth]{gap.pdf}\end{center}
+{\small The shaded range samples 51 detunings with $40^2$ phase pairs at $s=140$. The horizontal line uses the weaker uniform inequality proved above. See \code{overlap.csv}{enclosures} and \code{averages.csv}{phase samples}.}
+\pg{07}{The gap survives imperfect invisibility}{STABILITY UNDER FURTHER LOSS AND APPROXIMATE ACCESS}
+Let $E_j,E_k$ denote different single omissions, $d_0=E_j E_k d_{\all}$ and $S=\sigma_z$. The matrix inequality
+\[
+ \{S,d_0-I\}=2\mu\overline Z I\ \ge\ 0.10 I
+\]
+uses the sign of $\mu$ and the common longitudinal bias. Let $P$ be the trace expectation onto any further subalgebra containing $S$. Bimodularity gives the same inequality with $Pd_0$ in place of $d_0$. For each unit vector $v$,
+\[
+ 0.05\le\Re\ip{Sv,(Pd_0-I)v}\le\|(Pd_0-I)v\| .
+\]
+So $|\log(Pd_0)|\ge\log(1.05)I$ even if the subalgebra mixes the retained coordinates or loses other observables. Keeping the address matters. Restriction to scalars would give density one and a trivial zero clock.
+
+\subh{Imperfectly shared records}
+Now take an arbitrary probe with expectation $P$ and put
+\[
+ \delta=\|S-PS\|,\qquad
+ \epsilon_i=\|P(1-E_i)\|_{\infty\to\infty},\quad i=j,k .
+\]
+These are uniform operator tests, stronger than small mean error in a few measured probabilities. From $1-E_jE_k=(1-E_j)+(1-E_k)E_j$ and $\|d_{\all}-I\|=|\mu|$,
+\[
+ \|Pd_{\all}-Pd_0\|\le|\mu|(\epsilon_j+\epsilon_k).
+\]
+Replacing $S$ by $PS$ inside $P\{S,d_0-I\}$ costs at most $2|\mu|\delta$. Pull $PS$ outside and use $\|PS\|\le1$. The same unit-vector argument gives
+\[
+ \boxed{\quad |\log(Pd_{\all})|\ge\log(1+\gamma)I,\quad
+ \gamma=|\mu|(0.13-\delta-\epsilon_j-\epsilon_k)>0 \quad}
+\]
+whenever the indicated margin is positive. We have used $-\log(1-\gamma)\ge\log(1+\gamma)$. Small uniform leakage of the hidden records cannot restore the crossing.
+\pg{08}{Can the clock choose the lost path?}{SYMMETRY AND SUFFICIENCY}
+Each permutation of the four $I_j$ preserves the pulse, preparation, replicated arithmetic clocks and identically replicated calibrated operators. The permutation exchanges the four $\obs_j$ transitively. A unique choice of one of them, equivariant under automorphisms of these data, is impossible. A permutation-invariant random choice need not synchronize independent probes.
+
+For example, two independent uniform choices agree with probability $1/4$. Perfectly matched uniform choices have mutual information $\log_2 4=2$ bits. This quantifies a correlation in this model of choice. It gives no lower bound on the ATG cost of a physical mechanism supplying it.
+
+\subh{Two intrinsic restrictions that keep the gap}
+Passing to the fixed algebra under permutations alone keeps $d_{\all}$, because the full pulse and $S$ are invariant. Although writing $u$ uses path zero, a permutation changes the matrix frame as well. Both eigenvalues stay fixed, with splitting $\log(9/4)$.
+
+More generally, if a trace expectation $P$ also preserves the postpulse state then $\tau(P(d_{\all})A)=\tau(d_{\all}P(A))=\tau(d_{\all}A)$ for all $A$. Faithfulness forces $P(d_{\all})=d_{\all}$. Such simultaneous sufficiency for the trace and state excludes the required loss of polarization.
+
+\boxx[alert]{\warn{Which modular consistency?}
+Every observation here has a faithful restricted state and its own Tomita--Takesaki group. The single omissions are compatible with the initial bit density, but fail the stronger two-state condition after the pulse. Requiring postpulse invariance alone is a different condition from preserving both states with the same expectation.}
+
+\subh{A remaining possibility}
+The loss might involve a collective phase, leaving every path equivalent. We first exhaust one class that keeps all fifth moves. We then exhibit a different, fully permutation-symmetric construction that uses a prime residue and does produce a wave.
+\pg{09}{Symmetric restrictions on paths alone}{A CLASSIFICATION FOR INDIVIDUALLY MARKED TRANSFERS}
+Consider permutation-invariant subalgebras generated by individual Fourier monomials with matrix units. Retain the bit projections, every fifth translation in both corners and some off-diagonal monomial. The four path exponents lie in $\Z^4$. Diagonal transfers have sum zero, lower-to-upper transfers sum one. Products and adjoints give the same diagonal subgroup $L\le A_3=\{v:\sum v_i=0\}$ in each corner and one off-diagonal coset $\delta+L$ with $\sum\delta_i=1$.
+
+\subh{The possibilities}
+Transposing two coordinates of $\delta$ shows $(\delta_i-\delta_j)A_3\subset L$ by permutation symmetry. Some difference is nonzero. Let $m$ generate the ideal $\{d\in\Z:d A_3\subset L\}$. Thus all $\delta_i$ are congruent modulo $m$, so $4\delta_1\equiv1$ and $m$ is odd. The same argument on $v\in L$ gives $4v_i\equiv0$, hence $L=mA_3$. If $m=1$ we recover the full algebra.
+
+For $m\ge3$, the diagonal expectation averages over independent $m$th roots multiplying the four path phases. For $X=|\sum_{i=0}^3\e^{\ii\theta_i}|^2$ after this randomization, constant terms give
+\[
+ \E X=4,\qquad \E X^2=28,\qquad \E X^3\ge252 .
+\]
+The third moment is $256$ for $m>3$. At $m=3$ add $|\sum_i\e^{3\ii\theta_i}|^2-4$ using the original angles, from triples of equal indices.
+
+\subh{A sign that survives all these averages}
+For $0\le X\le16$ the \code{masks.csv}{bounds} give $Z\le1+Xq(X)$ with
+$q(X)=-0.95+0.1485X-0.00555X^2$. Thus $\E Z\le-0.0406$ and \slink{07}{p.~7} gives a gap. Without off-diagonal monomials there is no doublet transition.
+
+{\small To check the bound, $q\ge0$ on $[11,16]$ by concavity. Below 11, $h_a(X+z^2)$ is bounded below by the smaller endpoint-in-$a$ value at $X+0.36$, by the squared sinc formula below $2\pi$. Its degree-nine alternating lower sum plus $q$ has Bernstein coefficients above $0.0027$ on both half intervals. See \code{overlap.py}{overlap.py}.}
+\pg{10}{A symmetric alternative that works}{A THREE-ELEMENT PHASE GROUP}
+Keep the original pulse. Choose the following homomorphism and one sign,
+\[
+ \chi(q)=\nu_2(q)+\nu_3(q)+\nu_7(q)\pmod 3,\qquad
+ \epsilon=\pm1,\qquad \omega=\e^{2\pi\ii/3}.
+\]
+Write $\Delta$ for the angle shift $2\pi/3$ on these three primes and zero elsewhere. The automorphism
+\[
+ \beta_\epsilon(T)(x)=V_\epsilon T(x+\Delta)V_\epsilon^*,\qquad
+ V_\epsilon=\diag(1,\omega^{-\epsilon})
+\]
+leaves the relative paths fixed. Take the fixed algebra $\obs_\epsilon^{\rm res}$ and the trace expectation $(1+\beta_\epsilon+\beta_\epsilon^2)/3$. Each path from lower to upper carries the same phase. Each fifth transfer carries $\omega^{\chi(q)}$.
+
+\subh{An implementation using existing labels}
+Write $g_i$ for the positive rational slot on arm $i$ in the regular calibrated representation (\slink{16}{p.~16}). Multiply by
+\[
+ \omega^{\chi(g_{D_1})-\epsilon(\nu_3(g_B)+2\nu_3(g_{D_1}))}.
+\]
+A fifth move changes the two exponents in parentheses by cancelling amounts. A path changes their sum by one. Conjugation therefore implements $\beta_\epsilon$ on $\alg$. This multiplier commutes with the calibrated operators and the initial position weights. Fourier inversion exchanges it with its inverse, preserving the averaging subgroup. It need not commute with the pulse. All permutations of the four paths commute with the rule.
+
+\boxx{\tagline{The two sign choices have a small intersection}
+A retained lower-to-upper transfer must satisfy $\chi(q)=\epsilon$. The opposite choices have disjoint transition supports. The common algebra has only diagonal entries with $\chi(q)=0$. It is abelian.}
+
+{\small The character, its order and its sign specify an observation, with no change to $\lambda_q$. Two smooth equally weighted images of a unit Bloch vector cannot give a simple crossing. At cancellation they are antipodal, so both derivatives lie in the same two-plane. Three is minimal among such regular equal-weight averages.}
+\pg{11}{Equal cones with opposite orientation}{A LOCAL EXISTENCE THEOREM FOR BOTH SIGNS}
+Take $h_q\in\{0,\pm1\}$ representing $\chi(q)$, and $\theta_q=\vv(q)\cdot x$. Write
+\[
+ m=\sum_{h_q=0} c_q\sin\theta_q,\qquad
+ W=\sum_{h_q\ne0}c_q h_q\e^{\ii h_q\theta_q},\qquad
+ z_j=z(x+j\Delta)=m+\Im(\omega^jW).
+\]
+In a local matrix frame for the three-point orbits, the averaged components are
+\[
+ \overline R_z=\tfrac13\sum_{j=0}^2 Z(X,z_j),\qquad
+ \overline R_{\per,\epsilon}=\tfrac u3\sum_{j=0}^2\omega^{-j\epsilon}A(X,z_j).
+\]
+The next page gives a regular zero of $W$ in $(x_3,x_5)$. There $z_j=m$ and both transverse components vanish. For $f=|u|$ solve
+\[
+ m^2+f^2\cos(a\sqrt{f^2+m^2})=0 .
+\]
+At $f=0.8$ the cosine is positive and at $1.3$ it is below $-0.4$ for $|m|\le0.57$. The angle stays below $\pi$. Once the cosine is nonpositive the left side decreases strictly. Thus the unique root in this interval is simple. Take $\alpha=\pi$, $\beta=\pi/2$ and $\phi=\pi/2+2\arccos(f/2)$, so $\partial_\phi f\ne0$.
+
+\subh{Derivatives at this common point}
+With $A_z=\partial_z A(f^2,m)$ the differentials are
+\[
+ \dd\overline R_z=\dd Z(f^2,m),\qquad
+ \dd\overline R_{\per,+}=\frac{u A_z}{2\ii}\dd W,\qquad
+ \dd\overline R_{\per,-}=-\frac{u A_z}{2\ii}\dd\overline W .
+\]
+Here $\Re A_z=((f^2-m^2)(1-\cos aw)+am^2 w\sin aw)/w^4>0$. Thus the transverse maps differ by a real reflection. The common longitudinal differential has a nonzero path derivative. In $(\phi,x_3,x_5)$ both ranks are three, $Q_+=Q_-$ and $\det J_+=-\det J_-\ne0$.
+
+{\small In the full tangent space both forms use one independent path variation. The single-omission form uses two. The two constructions therefore retain different directions.}
+\pg{12}{A regular zero with all primes included}{CERTIFIED CONTRACTION IN TWO PRIME ANGLES}
+Set all prime angles except $x_3,x_5$ to zero. For $q=d/e>1$ reduced, use $\lambda_q\le V^{-3}d^{-4}$, $V=0.60240889\ldots$ the trace window volume. With $B=2\log r/(V^3\lambda)$,
+\[
+ |c_q|\le B d^{-4}\log(d/e),\qquad
+ \sum_{e<d}\log(d/e)\le d.
+\]
+The bound follows by integration from zero. Including two powers of $\log d$ still gives convergence. Truncate at $d\le N=320$. For $W$ or $z$ the value tail is bounded by $B/(2N^2)<0.00323$. For the $x_p$ derivative, $j=\lfloor\log_p N\rfloor$, a bound is
+\[
+ B\left(\frac{1}{(p-1)N^2}+\frac{j}{N^3}+
+       \frac{5}{4p^{3j}(p^3-1)}\right).
+\]
+Indeed each $p^i$ dividing $e$ costs at most $d/p^i$ in the inner sum. Numerator multiples for $i\le j$ contribute at most $N^{-3}+1/(2p^i N^2)$ after removing $B$. For $i>j$ use $\zeta(3)p^{-3i}$. The resulting bounds are $0.00333,0.00168$ at three and five.
+
+\subh{A fixed point for the full series}
+At $x_0=(2.9044,0.77865)$ the \code{witness.py}{directed tests} give $|W_N|<0.0001$, smallest singular value of $T=\partial W_N$ above $0.050$, and $\|\partial^2 W_N\|<0.160$ everywhere. For the last bound use the largest eigenvalue of $\sum_{h_q\ne0}|c_q|v_qv_q^\top$ in the finite sum, $v_q=(\nu_3,\nu_5)$, and Cauchy--Schwarz. On the closed radius-$0.10$ ball the map $x\mapsto x-T^{-1}W(x)$ has
+\[
+ \begin{aligned}
+ \text{distance from } x_0&\le(0.0001+0.00323+0.160\cdot0.1^2/2)/0.050<0.083,\\
+ \text{Lipschitz constant}&\le(0.00333+0.00168+0.160\cdot0.1)/0.050<0.421.
+ \end{aligned}
+\]
+This proves existence, uniqueness in the ball and invertibility there of the full derivative. The zero persists for nearby spectator angles by uniform continuity of the series and its derivatives.
+\pg{13}{What survives in a common experiment}{WINDING, OBSERVATION AND THE LOCAL WAVE}
+The phase action on $x$ is free. Around the zero from \slink{12}{p.~12} choose a neighbourhood disjoint from its two translates. Every matrix function supported there extends to an equivariant one by copying to the translates with the prescribed conjugations. This gives a genuine local $M_2$ fibre for either sign. Packets can be extended the same way, with their norm adjusted for three copies.
+
+The estimates on the zero persist on an open set of spectator angles, of positive Haar measure. Localizing there gives square-integrable packets with the limit on \slink{04}{p.~4}. Using the same sign and the same patch, two observers can therefore recover the same local wave. They could also impose permutation invariance locally near the chosen path angles. The unordered four unit phases there have no nontrivial rotational stabilizer, so the same extension argument applies in a moving matrix frame.
+
+\begin{center}\includegraphics[width=.94\linewidth]{turns.pdf}\end{center}
+{\small The curves are the first two Pauli components of $J(0,\cos t,\sin t)$ for $0\le t\le2\pi$. Dots mark $t=0$. The \code{linked.csv}{finite matrix calculation} at cutoff 320 and $s=140$ gives determinants $-8.6382\cdot10^{-5}$ and $+8.6382\cdot10^{-5}$. The longitudinal path slope contributes the additional sign. The full-series proof uses the reflection on \slink{11}{p.~11}.}
+
+\subh{If the probes require ordinary observables}
+One may extend the group action by giving the inactive address of \base{p.~14} phase one. Its link from the lower address changes only $C,I_0$, so it commutes with the multiplier on \slink{10}{p.~10}. The averaged density becomes $\diag(d_\epsilon,1)$, and both transitions to the pair are available locally for the same sign. Opposite rules lose the upper transition in the intersection. The extra reference measurement itself uses a chosen arm and residue split.
+\pg{14}{A common energy in response coordinates}{WHAT THE SINGLE OMISSION FIXES}
+Return to $\obs_3$ at $s=140$. At $F=0$ the averaged transverse component is rotation equivariant in $F$. Its linear part is $M(z)\dd F$. Differentiate $\E_\phi[(F+\e^{\ii\phi})A(|F+\e^{\ii\phi}|^2,z)]$ and integrate the phase,
+\[
+ M(z)=A(1,z)+\partial_X A(1,z).
+\]
+For $w^2=1+z^2$,
+\[
+ \Re M=z\left[\frac{z^2(1-\cos aw)}{w^4}+
+                    \frac{a\sin aw}{2w^3}\right],\qquad
+ \Im M\ \text{is even in }z .
+\]
+The modulus agrees at the two targets and exceeds $0.16$ by \base{p.~10}. There is no first-order path dependence of $\overline R_z$ at $F=0$ by rotational invariance. Since $\cos(\beta-\alpha)=-1/2$ there, the squared linearized energy at every node is
+\[
+ \boxed{\ \mu^2\left[
+ |M(z_*)|^2(\delta\alpha^2+\delta\beta^2-\delta\alpha\,\delta\beta)
+       + Z_1'(z_*)^2(\delta z)^2\right].\ }
+\]
+In ordered coordinates $(\alpha,\beta,x_3)$ its underlying first-order operator has degree $\sgn[\mu\sin(\beta-\alpha)\,z\,\partial_3 z]$. There are four nodes of each orientation. The squared equation alone cannot retrieve these signs.
+
+\subh{The conversion to additive momenta}
+For finitely supported changes of prime angles, use
+\[
+ \delta z=\sum_p \partial_p z(x_*)\,\delta x_p .
+\]
+This is a differential at a particular point of the crossing surface. The observable $z$ is a periodic sum of sines. Its values cannot be used as a global additive transfer coordinate. In particular a common dispersion written in $(\delta\alpha,\delta\beta,\delta z)$ need not assign one speed to a unit change of $x_3$. The next test keeps that arithmetic unit fixed.
+\pg{15}{Two speeds on the same surface}{A FIXED TRANSFER UNIT AND A FIXED CHIRALITY}
+Fix the same cancellation of $F$, the target $z_*$ and the increasing branch. Write $x_3=x_2+v$ and take $x_p=0$ for $p\ne2,3$. The dominant sine and the error bound of \base{p.~9} put the unique increasing root in $(-\pi/2,\pi/2)$ for every $x_2$. Its velocity along the $x_3$ covector has magnitude $|\mu Z_1'(z_*)|\partial_3 z$.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+$x_2$ & Root interval for $v$ & Bounds on $\partial_3 z$ & Speed at cutoff 320\\\midrule
+$0$ & $[0.275,0.287]$ & $(0.226,0.239)$ & $0.0025864$\\
+$\pi$ & $[0.161,0.168]$ & $(0.400,0.411)$ & $0.0045126$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\code{speeds.csv}{The intervals} include the full tail. At these angles each sine is $\pm\sin(\nu_3(q)v)$. The value tail costs at most $0.00333|v|$ by \slink{12}{p.~12}. The finite second derivative is bounded by $\sum |c_q|\nu_3(q)^2<0.483$. Applying these bounds at endpoints and midpoints gives a full speed ratio above $1.67$. By continuity the difference holds on neighbourhoods of positive measure.
+
+Moreover $v(x_2)$ is periodic and nonconstant. Differentiating the root equation gives $\partial_2 z/\partial_3 z=-1-v'(x_2)$. The prime normal itself varies. A single invertible linear change of transfer coordinates cannot identify unequal forms or distinct kernels.
+
+These inequalities distinguish the individual characteristic cones. A common \emph{upper bound} is much weaker. For these sections $|\partial_3 z|<0.57$ gives a finite enclosing cone by \slink{14}{p.~14}, without requiring any two probes to propagate at its boundary.
+
+\subh{A consequence for unresolved prime angles}
+The increasing-branch speed has an absolutely continuous distribution under spectator Haar measure. Indeed it is real analytic in each finite block by the height tail with a small complex strip and implicit differentiation. Its $x_2$ derivative is nonzero somewhere. The zero set of that derivative has probability zero or one, since on each finite block it is null or the whole block by analyticity, hence is a tail event modulo null sets. Continuity excludes probability one.
+
+{\small Conditioning on the other angles now gives absolute continuity by one-variable change of variables. An integrable average of the corresponding linear velocity phases decays at long scaled times by Riemann--Lebesgue. This concerns dephasing of a component, without dissipation of the full wave.}
+\pg{16}{The calibrated operator sees height}{A TEST IN THE ACTUAL REGULAR REPRESENTATION}
+Use $D_\Delta$ from \diagD{pp.~4--13} on each arm. In both its index and geometric summands, multiplication acts in position and positive dilations shift the positive rational slot $g$ to $qg$. The signed operator preserves each slot. In the index summand this follows from the cutoff projections, isometry, real multiplier and bit flips all preserving the slot. The Fourier copies invert the slot twice in conjugating the operator. In the geometric summand each block is already diagonal in $g$.
+
+\subh{Put the wave and the energy in the same space}
+Start with a unit vector $\Omega_0$ in identity slots supported on the lower address. For the regular realization of the initial weights see \varD{pp.~2--5}. In the one-omission experiment the vectors
+\[
+ W_1^{n_1}W_2^{n_2}A_0^b L_q\Omega_0,\qquad
+ n_i\in\Z,\quad b=0,1,\quad q\in\Gamma,
+\]
+are orthonormal. Their slots on $I_1,I_2,C,D_1$ are $r^{n_1},r^{n_2},r^{-2b},q$. Relative moves are unitary on the reducing event and $A_0$ is isometric on its lower half. This embeds the column space of \slink{04}{p.~4}. We need no assumption that the embedded space reduces $D_\Delta$.
+
+\subh{A lower bound on arm one}
+On $g=r^n$ set $M(n)=\max(1,\lceil\log_4\max(1,|n|)\rceil)$. Then
+\[
+ |D_{\Delta,I_1}|\ \ge\ \tfrac12+2^{-20}(\sqrt{M(n)}-1).
+\]
+Indeed even after inversion the numerator is at least $2^{|n|}$. The corrected numerator is no smaller. On the index seed the resolution cutoffs $2^{4^j}$ require $j\ge M(n)$ for $n\ne0$. The complementary height cutoff also bounds both numerator and denominator. The real contribution covers $n=0$. Apply the signed calibration to the magnitudes.
+
+The geometric summand has the stronger bound $1+|n|\log_2 3$ from the rational height. These are slot bounds, uniform in the position wave function and the auxiliary copies.
+\pg{17}{Low modular energy spreads in height}{AN UNCERTAINTY ESTIMATE FOR THE DOUBLETS}
+Take any normalized column $\Psi_E$ supported on $|K_{\obs_3}|\le E$ at $s=140$ in the preceding embedding. For sufficiently small $E$ its $\alpha$ support is contained in two intervals of total length $O(E)$, uniformly in other angles. Indeed $|K|$ small on either eigenbranch implies $|\overline{\RR}|=O(E)$. Compactness and \base{p.~10} then give $|F|=O(E)$. Both zeros of $F$ are regular.
+
+For each $n_1$ apply Cauchy--Schwarz to the partial Fourier coefficient in $\alpha$, then Parseval in the remaining variables. With $P_N$ selecting $|n_1|\le N$,
+\[
+ \|P_N\Psi_E\|^2\le C(2N+1)E .
+\]
+By \slink{16}{p.~16}, for every fixed finite $B$,
+\[
+ \boxed{\quad \|\one_{[0,B]}(|D_{\Delta,I_1}|)\Psi_E\|^2\longrightarrow0 .\quad}
+\]
+Taking $N=\lfloor c_0/E\rfloor$ with $c_0$ small leaves at least half the norm squared outside. Thus the mean of $D_{\Delta,I_1}^2$ grows at least as $\log(1/E)$, or as $E^{-2}$ on the geometric summand. Forms may already be infinite. Any positive sum of squared arm energies with fixed positive weight on this arm inherits the obstruction.
+
+\subh{A local version for the residue experiment}
+Use the full transfer basis with $W_3^{n_3}$ included. On a sufficiently small patch of \slink{11}{p.~11}, $\partial_\phi\overline R_z$ is bounded away from zero. Thus the low-energy $\phi$ support has length $O(E)$ at fixed other angles, also on the two translated patches. The same proof on $I_3$ applies to these local packets.
+
+\boxx[alert]{\warn{Scope}
+A fixed Dirac cutoff cannot supply these waves as its low-energy subspace in the indicated realization. This estimate does not rule out a different collective Hamiltonian, a running rescaling or a relation through commutators. Each would need its own derivation.}
+\pg{18}{What the geometry still has to select}{CONCLUSIONS AND REPRODUCIBILITY}
+\textbf{A wave follows locally.} Once a probe observes a regular crossing, linear response and the Pauli relations force the equation of \slink{04}{p.~4}. Matching the observation, the crossing and the momentum frame suffices for a shared cone there. The original pulse fixes all entries of that form.
+
+\textbf{A universal sector does not follow.} Losing different paths gaps the overlap. Symmetric residue choices can have identical quadratic forms and opposite chiralities with no shared transition. Even the same observation admits different speeds along the same marked direction. The replicated height operator respects arm symmetry. Its fixed energy windows lose these packets in the scaling limit.
+
+\subh{A sharper test for a proposed dynamics}
+For each physical probe, derive the observable transfers from its interaction with the preparation. On the overlap, test whether the actual common algebra contains a noncommuting pair of transitions and whether its own restricted density has a regular zero. Then transport its three normal covectors by the \emph{same} marked translations between patches. Check both the quadratic forms and the sign of the determinant. A separate change of momentum coordinates for every probe would meet a weaker test.
+
+\boxx{\tagline{Open question}
+Can the matter interaction itself impose a common residue constraint on all probe transitions, and identify a shared additive momentum frame along the resulting crossing surface? The construction here supplies a test case. Its chosen character and measurement rule remain extra inputs.}
+
+\subh{Computational record}
+{\small \code{overlap.py}{overlap.py} certifies the uniform gaps. \code{marks.py}{marks.py} groups the rational coefficients through numerator 320 by their exponents at three and five, residue and parity. It uses outward rounding of the window integrals and sine series. \code{witness.py}{witness.py} checks the roots, speeds and contraction with rational inequalities before decimal display. Its trigonometric polynomials through degree 110 have input magnitude below 20 and an overall allowance of $10^{-8}$ including rounding and grouped weights.
+
+\code{simulate.py}{simulate.py} independently exponentiates the two-level matrices for the winding check, using the same finite coefficients. \code{figure.py}{figure.py} draws the panels. The footer identifies the code revision. The full-series claims use the separate analytic bounds.}
+\end{document}
