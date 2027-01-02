@@ -1,0 +1,28 @@
+Relativistic Weyl fermions emerge universally near topologically protected band-touching points (Weyl nodes) in 3+1 dimensions, where a two-component complex spinor (\(\mathbb{C}^{2}\)) and an effective Lorentzian metric naturally govern low-energy information propagation.
+Even when the underlying microscopic system is non-relativistic, purely real (such as Majorana networks), or lattice-bound, linearizing the low-energy Green's function or Hamiltonian around a Weyl point forces the excitations into chiral, relativistic modes.
+
+How Relativistic Structure Emerges from a Weyl Point
+
+1. Topological Protection & The Atiyah–Bott–Shapiro Construction. In 3D momentum space, a Weyl point is a Fermi surface of codimension \(p=3\) carrying a nonzero topological invariant in \(\pi_3(\mathrm{GL}(n, \mathbb{C})) \cong \mathbb{Z}\). Around this point, any multi-band system reduces at low energies to a two-component complex fermion field \(\Psi \in \mathbb{C}^2\). Notably, even if the microscopic theory consists solely of real Majorana fermions, the imaginary unit \(i = \sqrt{-1}\) and the complex \(\mathbb{C}^{2}\) structure emerge dynamically as low-energy collective properties near the node.
+2. Emergent Vierbein, Metric, and Light Cones. Expanding the inverse Green's function near the Weyl node \(\mathbf{p}^{(0)}\) yields the covariant Weyl operator:
+\(D=e_{a}^{\mu }\sigma ^{a}\left(p_{\mu }-p_{\mu }^{(0)}\right)\)
+Here, the \(4 \times 4\) expansion coefficients \(e_{a}^{\mu }\) act as an emergent tetrad (vierbein). This induces an effective spacetime metric \(g^{\mu\nu} = \eta^{ab} e^\mu_a e^\nu_b\) and an effective "speed of light" (the Fermi velocity \(v_{F}\)), defining the causal light cone along which wave packets and quantum information propagate.
+3. Emergent Gauge and Gravitational Fields. Space-time variations in the node's position \(p^{(0)}_\mu(x)\) act on the two-component spinor as an emergent \(\mathrm{U}(1)\) electromagnetic gauge field \(F_{\mu\nu} = \partial_\mu p^{(0)}_\nu - \partial_\nu p^{(0)}_\mu\). Similarly, spatial variations in the hopping parameters or lattice strain deform \(e^\mu_a(x)\), making the propagating fermions behave as if moving through curved spacetime.
+4. Renormalization Group (RG) Infrared Lorentz Invariance. When emergent Weyl fermions interact with bosonic order parameters or gauge fields, RG flows often drive the fermion and boson velocities to a single shared terminal velocity in the deep infrared, restoring full Lorentz symmetry dynamically even when the microscopic lattice breaks it.
+
+Key Literature Connecting These Concepts
+
+• Foundational Topology & Emergent Gravity (Volovik & Zubkov)
+	• G. E. Volovik, The Universe in a Helium Droplet (Oxford University Press, 2003) — The foundational monograph establishing the "Fermi-point scenario," showing how chiral two-component Weyl fermions, Lorentz invariance, gauge bosons, and effective gravity emerge near topological nodes in \(^3\text{He-A}\) and quantum vacua.
+	• G. E. Volovik & M. A. Zubkov, "Emergent Weyl spinors in multi-fermion systems," Nuclear Physics B 881, 514 (2014) — Proves via K-theory and the Atiyah–Bott–Shapiro construction how arbitrary multi-fermion systems reduce to two-component Weyl spinors coupled to emergent vierbeins and gauge fields.
+	• G. E. Volovik & M. A. Zubkov, "Emergent Weyl fermions and the origin of \(i=\sqrt{-1}\) in quantum mechanics," JETP Letters 99, 481 (2014) — Demonstrates how the complex \(\mathbb{C}^{2}\) structure of Weyl spinors emerges from an underlying real Majorana system.
+• Emergent Causal Structure & Information Propagation
+	• J. Nissinen & G. E. Volovik, "Type-III and IV interacting Weyl points," JETP Letters 105, 442 (2017) — Classifies the emergent spacetime metrics (\(g_{\mu \nu }\)) around tilted Weyl cones, showing how tilting the dispersion mimics black hole event horizons (\(g_{00}\) sign change) and alters causal propagation.
+	• C.-H. Hsu, H. Lin, A. Bansil, & S.-M. Huang (or Chiu et al.), "Causal structure of interacting Weyl fermions in condensed matter systems," Nature Communications 14, 2228 (2023) — Maps the spacetime light cone onto the energy-momentum Weyl cone, proving that two Weyl nodes can only interact and exchange information to open a gap if they lie within each other's emergent causal cones.
+	• A. Westström & T. Ojanen, "Designer Curved-Space Geometry for Relativistic Fermions in Weyl Metamaterials," Physical Review X 7, 041026 (2017) — Formulates how inhomogeneous strain or magnetization steers propagating Weyl wave packets along geodesics of an artificial curved spacetime.
+• Dynamic Lorentz Symmetry & Condensed Matter Realizations
+	• B. Roy, V. Juričić, & I. F. Herbut, "Emergent Lorentz symmetry near fermionic quantum critical points in two and three dimensions," JHEP 04, 018 (2016) — Uses renormalization group analysis to show how interacting massless fermions and bosons dynamically flow to a common light cone in the infrared.
+	• N. P. Armitage, E. J. Mele, & A. Vishwanath, "Weyl and Dirac semimetals in three-dimensional solids," Reviews of Modern Physics 90, 015001 (2018) — The standard comprehensive review covering Berry monopoles, chiral anomalies, and topological surface transport in solid-state Weyl materials.
+If you'd like to dive deeper into any of these directions, let me know:
+• Mathematical derivation (e.g., deriving the emergent vierbein \(e_{a}^{\mu }\) and metric from a tight-binding Hamiltonian or Green's function)
+• Specific sub-topic (e.g., how real Majorana modes generate complex \(\mathbb{C}^{2}\) spinors, or analogue black hole horizons in Type-II/III Weyl cones)
