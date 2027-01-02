@@ -27,6 +27,10 @@ Fidelity above one half excludes biseparable states. The local hidden-variable b
 
 The [entropy bound](valuation-flow.pdf#page=14) gives at most $O((1+S)^{1/3})$ nats in distinct neutral outputs for the stated regular seeds and controls, with $S$ the total absolute marked pulse strength. A different [internal shift](valuation-flow.pdf#page=16) moves nearly pure high-prime registers into a receiver, with unbounded arithmetic access. The original pulse does not specify this shift or its orientation.
 
+## Can a bounded-precision observer follow the pulse?
+
+The [next study](../relational-frame/README.md) uses denominator depths to follow the motion. It recovers an entangled pair at bounded transverse precision, proves that reading the frame preserves the limiting pulse energy law and distinguishes graph energy from independent arm energies.
+
 ## Reproduction
 
 Use Python with NumPy, SciPy and ReportLab plus pdfLaTeX. Keep assertions enabled. The scripts use the [directed window integrator](../../../Black_Hole_Information/direction/arithmetic.py). From this directory run

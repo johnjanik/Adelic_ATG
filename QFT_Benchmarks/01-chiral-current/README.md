@@ -73,6 +73,10 @@ The [marked interaction study](marked-transfer/README.md) computes a phase aroun
 
 The [valuation study](valuation-flow/README.md) lifts all three arms of one marked pulse, proves a stationary limit on a noncommuting algebra, and certifies three-party entanglement. It distinguishes this readout from a compact detector and from delivery to fresh systems.
 
+## Can a frame follow the moving valuations?
+
+The [relational frame study](relational-frame/README.md) tracks two modular displacement coordinates with 49 bits per triple while preserving a stationary entanglement witness. The full pulse has positive energy on its configuration graph. Exact conservation of a sum of separate semibounded arm energies forces each term to be conserved individually.
+
 ## Arithmetic cost and the finite experiment
 
 The [earlier integral](../../Black_Hole_Information/null-bound/README.md) used all 5,100,019 primitive labels through numerator 4,096. With the same 64 probes, the real covariance on that band has condition number at least $2.35\times10^{31}$. The [proof and alternative weights](chiral-current.pdf#page=5) explain why the main test uses a sparse, much wider set of ratios. The 16,384 rational labels reach nearly $2^{2048}$. Normalizing rare sources in the calculation does not demonstrate affordable preparation. Half-line localization refers to continuum probe functions. The finite grid need not give exact local inclusions.

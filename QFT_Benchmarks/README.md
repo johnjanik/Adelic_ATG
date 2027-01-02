@@ -46,4 +46,6 @@ The [marked interaction study](01-chiral-current/marked-transfer/README.md) deri
 
 The [closed valuation study](01-chiral-current/valuation-flow/README.md) derives a stationary quantum limit and finite three-arm entanglement tests for the full pulse. All prime totals are conserved, compact detectors lose the signal, and the information available to new outputs grows sublinearly in total pulse strength.
 
+The [relational frame study](01-chiral-current/relational-frame/README.md) constructs a finite cyclic readout that retains a stationary Bell witness. It derives a positive configuration energy and an obstruction to exchange of separate semibounded arm energies.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

@@ -50,6 +50,8 @@ For a coherent pulse, the relative entropy $D(a)$ on the **right half-line** sho
 
 **Closed valuation dynamics** · The [fourteenth study](../QFT_Benchmarks/01-chiral-current/valuation-flow/README.md) keeps a fixed set of full arms. A noncommuting valuation readout retains three-party entanglement while the position distribution spreads. The study also bounds the cost of replenishing distinct outputs.
 
+**Relational measurements and energy** · The [fifteenth study](../QFT_Benchmarks/01-chiral-current/relational-frame/README.md) follows the pulse with a finite denominator record while retaining entanglement. It proves preservation of the limiting pulse energy law under this readout and tests where positive energy can be localized.
+
 ### 2. [Critical Ising and XX chains](../QFT_Benchmarks/02-critical-chains/README.md) — can the replicas actually compare quantum states?
 
 Use these spin chains as lattice regulators for the Majorana and Dirac conformal field theories. Take the XX chain at half filling. Compare the [arithmetic replica operations](../atg/replicas/README.md) with an independent calculation from the spin ground state. For a single contiguous block $A$ of length $L$ in a large periodic chain of length $N$, the exact quantum swap between two independent copies has expectation $P(L)=\mathrm{Tr}\,\rho_A^2$. In the ground-state scaling regime $1\ll L\ll N$,
