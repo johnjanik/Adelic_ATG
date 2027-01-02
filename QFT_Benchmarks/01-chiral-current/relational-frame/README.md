@@ -37,6 +37,10 @@ The generator normalized at its spectral infimum has a [positive density and a c
 
 An [additive energy obstruction](relational-frame.pdf#page=13) applies to this full pulse. If a sum of separate semibounded arm Hamiltonians is exactly conserved as an operator, each arm Hamiltonian is conserved individually. Positive energy exchange would need a different localization, interaction terms or a different dynamics. Physical spacetime energy has yet to be derived.
 
+## What if the regions overlap?
+
+The [next study](../regional-current/README.md) uses two moving prime depths to define overlapping cuts. It derives a nonzero circulation from positive regional energy operators, checks unwrapped transport and identifies the limits of modular and spatial localization.
+
 ## Reproduction
 
 Use Python with NumPy and ReportLab, then pdfLaTeX. Keep the neighboring [valuation calculations](../valuation-flow/README.md) and [directed integrator](../../../Black_Hole_Information/direction/arithmetic.py) in place. To recheck the inherited all-mark sign estimate run the preceding study’s [spectrum script](../valuation-flow/spectrum.py) from its directory. From this directory run
