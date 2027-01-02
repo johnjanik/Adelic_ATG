@@ -1,0 +1,440 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Relational frames and local energy},
+pdfsubject={Tracking denominators, reading entanglement and locating pulse energy},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.O}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Relational frames and local energy\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{50566dc}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/50566dcfa5c3e96d5f258fb10fdceb9f7b0bec07/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/relational-frame/#1}{#2}}
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared pulses, #1}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/three-record/three-record.pdf}{Three records, #1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\mt}[1]{\prev{QFT_Benchmarks/01-chiral-current/marked-transfer/marked-transfer.pdf}{Marked transfer, #1}}
+\newcommand{\Af}{\mathbb A_f}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\flow}[1]{\prev{QFT_Benchmarks/01-chiral-current/valuation-flow/valuation-flow.pdf}{Closed pulse, #1}}
+\newcommand{\tran}[1]{\prev{atg/transverse/atg-transverse.pdf}{ATG distance, #1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\egraph}{\mathcal E}
+\newcommand{\Vlog}{V_{\log}}
+\begin{document}
+\color{ink}
+\pg{01}{Can a frame follow the arithmetic motion?}{RESULTS FOR THE CLOSED PULSE}
+\boxx{\tagline{The denominators follow the motion.}
+At each prime a positive displacement makes the third arm less integral. A negative displacement makes both forward arms less integral. The ATG distance resolves both effects even at arbitrarily large depth. On the original preparation this gives a frame with uniformly bounded mean error.}
+
+The construction needs the marked rational action, the integral lattice and the three roles of the pulse. The transverse metric explains why the readout works. Its isometries alone leave the labels undetermined.
+
+\subh{Can we still see entanglement?}
+Yes. Record a coarse frame once at a late observation time. Two forward arms keep an entangled pair after the third arm reports a phase. No detector has to resolve ever smaller positive digits. The bounds below are for width seven at two and eight phase outcomes. They include every rational mark.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Accepted test & Probability above & Bell fidelity above\\\midrule
+One triple, local phase axes & $32.22\%$ & $0.5102$\\
+Two triples, neutral local axes & $3.11\%$ & $0.5160$\\\bottomrule
+\end{tabularx}
+\end{center}
+A separable pair has fidelity at most $1/2$. The finite witness uses bounded transverse Lipschitz constants and fixed rational heights. A \slink{16}{49-bit frame} reads two phases of the motion. Reporting the entire displacement uses a growing record. The correlations are late-time statistics of a closed preparation. Continuous monitoring is a different dynamics.
+
+\subh{Where does positive energy live?}
+The pulse has a positive energy density on its configuration graph. Reading the coarse frame preserves the \slink{14}{limiting energy distribution}. For independent additive arm energies there is a rigidity theorem. If the energies are bounded below and the sum is conserved, every individual energy is conserved separately.
+
+\boxx[alert]{\warn{Physical scope}
+These results give neither a preferred spacetime observer nor a positive local stress tensor. They distinguish three questions that a physical interpretation must answer. See \slink{05}{tracking cost}, \slink{09}{local neutrality} and \slink{13}{energy exchange}.}
+\pg{02}{The motion being followed}{INPUTS FROM THE PRECEDING EXPERIMENT}
+Use three copies of the positive chart $(0,\infty)\times\Af$ of the adelic crossed product. The unitary $U_q$ sends position $(x,y)$ to $(qx,qy)$ for positive rational $q$. Write $N_{ip}=\nu_p(y_{i,p})$ and $k_i=-\log x_i$. The initial state is diagonal in position, $\rho_0=\psi\otimes\tau\otimes\psi$. With $v=1/x$ its support and measures are
+\[
+ W=\{v\ge1,\ y\in L_{\lfloor v\rfloor}\Zhat\},\quad
+ L_j=\operatorname{lcm}(1,\ldots,j),\qquad
+ \frac{\dd v\,\dd y}{Zv},\quad\frac{\dd v\,\dd y}{Vv^2}.
+\]
+Here $Z,V$ normalize the two measures and $\Zhat$ has Haar mass one.
+
+\subh{The specified matter evolution}
+Use $b_q=\tau((1_W U_q1_W)^*(1_W U_q1_W))$ and $\lambda_q=b_q^2b_{q^2}$ for $q>1$. Put $\ell=\log(x_1/x_2)$ and $\eps=\pm1$. Then
+\[
+ \begin{aligned}
+ J_q&=U_q\otimes U_q\otimes U_{q^{-2}},\qquad
+ T_q=\e^{\ii\eps\ell\log q}J_q,\\
+ G&=\sum_{q>1}\lambda_q(T_q+T_q^*),\qquad
+ \rho_s(A)=\rho_0(\e^{-\ii sG}A\e^{\ii sG}).
+ \end{aligned}
+\]
+The phase is invariant under $J_q$. The $T_q$ are a unitary representation, conjugate to $J_q$ by the product $D_0=\exp(\ii\eps(k_1^2-k_2^2)/2)$. All $\lambda_q$ are positive and for reduced $q=a/b>1$ they are at most $a^{-4}V^{-3}$. See \flow{pp.~2--4}.
+
+\boxx{\tagline{A single observation time}
+For position probabilities draw one label $q$ independently of the initial point. Its law is the squared modulus of the coefficient of $T_q$ in $\exp(\ii sG)$. All off-diagonal arrow terms drop out for position tests. At every prime, writing $u_i$ for the initial valuations and $d=\nu_p(q)$, the final triple is
+\[
+ (n_1,n_2,n_3)=(u_1+d,u_2+d,u_3-2d).
+\]
+This coupling of probability laws assigns no classical path to a coherent superposition. The marked modular flow itself fixes positions.}
+\pg{03}{What the distance can resolve}{THE METRIC AND THE ARITHMETIC MARKS}
+For a difference $(\delta x,\delta y)$ use the normalized \tran{pp.~2--3} distance
+\[
+ d_{\rm ATG}=\frac{1}{1+\min\{[-\log|\delta x|]_+,\,
+        \inf_p[1+\nu_p(\delta y_p)]_+\log p\}}.
+\]
+Use the maximum across arms. For a rational move $a/b$ in lowest terms the reversible height is $H(a/b)=\log\max(a,b)$. We state separate bounds for coefficient Lipschitz constants, rational heights, record sizes and range. A bound on the first two leaves circuit complexity and implementation resources open.
+
+\subh{Two different kinds of precision}
+The entire denominator vector $t_p=(-N_p)_+$ has finite support. If two such vectors differ, there is a prime with unequal valuations, the smaller negative. Their difference has that negative valuation. The distance is exactly one. Thus \emph{every} $[0,1]$-valued test of these vectors is 1-Lipschitz.
+
+For positive levels $n$ and $n+2$ at three, take equal other coordinates. The distance is $1/(1+(n+1)\log 3)$. A uniform contrast $\delta$ between these levels needs Lipschitz constant at least $\delta(1+(n+1)\log 3)$. Bringing level $n$ down to a fixed $C$ by rational dilation costs at least $(n-C)\log 3$ for $n>C$. This affects the third bit of the \flow{p.~7} GHZ test. It is a bound for uniform level discrimination. Tests that exploit other coordinates need separate analysis.
+
+\subh{Why the metric alone cannot label the frame}
+Each pair of different cosets of $\Zhat$ in $\Af$ has mutual distance one. Permute the cosets by translations within the chosen charts, leaving the integral coset fixed pointwise and keeping $x$ unchanged. This preserves the metric, Haar measure and the original preparation. It can exchange a coset of denominator three with one of denominator nine.
+
+\boxx[alert]{\warn{Which symmetries?}
+This is a counterexample to reconstruction from metric and seed data alone. It need not commute with the marked shifts. The next construction uses those shifts and the integral origin explicitly.}
+\pg{04}{A frame from the three denominators}{EXACT COVARIANCE AND A STABLE ESTIMATOR}
+At a prime, an integer $e$ returns the triple to the integral lattice by the inverse move precisely when
+\[
+ L=-\lfloor n_3/2\rfloor\ \le e\le\ U=\min(n_1,n_2).
+\]
+The interval translates by $\nu_p(r)$ under $J_r$. On the seed orbit it is $d+[-\lfloor u_3/2\rfloor,\min(u_1,u_2)]$. Either endpoint gives an exactly covariant rational coordinate almost surely. For instance $C(X)=\prod_p p^{U_p}$ obeys $C(J_r X)=rC(X)$, so $J_{1/C(X)}X$ is constant on each orbit. Here $J$ on points denotes its position action.
+
+\subh{The denominator choice}
+Project zero onto each interval. The result, expressed entirely with $t_i=(-n_i)_+$, is
+\[
+ \boxed{\quad\hat d_p=\lceil t_3/2\rceil-\max(t_1,t_2),\qquad
+ \hat q=\prod_p p^{\hat d_p}.\quad}
+\]
+This uniquely minimizes $\sum_p |e_p|\log p$ among integral returns. It also minimizes $H$ since each alternative is a multiple in both numerator and denominator. The latter minimum alone may have ties. The rule is generally only approximately covariant. Every event of its discrete output is 1-Lipschitz.
+
+\subh{Uniform tracking theorem}
+Put $g_0=\prod p^{\min(u_1,u_2)}$ and $b_0=\prod p^{\lfloor u_3/2\rfloor}$, taking the indicated initial valuations at each prime. With $D(q,r)=\sum_p|\nu_p(q/r)|\log p$,
+\[
+ H(q/\hat q)\le D(q,\hat q)\le\log(g_0b_0),\qquad
+ \sup_s\E D(q,\hat q)<1.934 .
+\]
+The interval proves the pointwise bound. The seed estimate on \slink{17}{p.~17} proves finiteness, including for the endpoint products. With probability above $26.59\%$ the interval is a singleton at every prime, simultaneously for any displacement.
+
+\boxx{\tagline{What is tracked?}
+The recentered finite coordinates are integral. The residual changes of the three real log positions are bounded by $D,D,2D$. Thus their distributions are tight uniformly in time. This is a change of description.}
+\pg{05}{The cost of following the frame}{THREE OBSTRUCTIONS}
+\subh{An exact clock cannot be uniformly Lipschitz}
+Fix $r=3/2$. Suppose $F(J_r X)=F(X)+1$ on the full chart, even almost everywhere. Make all real coordinates small. At every prime up to a large cutoff choose all finite coordinates sufficiently divisible that $(r^{\beta_i}-1)y_{i,p}$ is as small as desired, where $(\beta_i)=(1,1,-2)$ here denotes the three exponents. At larger primes take integral coordinates. This gives positive-measure sets with $d_{\rm ATG}(X,J_r X)$ arbitrarily small. A uniform Lipschitz constant is impossible. The same argument works for any uniformly separated clock labels. This is a global statement. It permits the approximate readout on the original ensemble.
+
+\subh{A fixed number of bits loses the displacement}
+Under the one-time law of \slink{02}{p.~2}, the \flow{pp.~4--5} spreading theorem gives
+\[
+ \frac{\nu_3(q)}s\Rightarrow V_3,\qquad
+ \frac{H(q)}s\Rightarrow B=\tfrac12\left(|V_{\log}|+
+                  \sum_p |V_p|\log p\right)>0\quad\text{a.s.}
+\]
+The velocities are defined on \slink{07}{p.~7}. $V_3$ has no atoms. Even time-dependent lists of $M$ candidate values capture vanishing probability within any fixed error in $\nu_3(q)$. Indeed after division by $s$ any one such interval has vanishing mass uniformly in its center, by tightness, subsequences and absence of atoms. Sum over the $M$ candidates. This concerns a numerical estimate from a standalone record, without the moving system as side information.
+
+\subh{An active return costs height}
+The triangle inequality gives $|H(\hat q)-H(q)|\le D(q,\hat q)$. Thus the height of an actual compensating rational move has the same leading law as the original height. The conclusion holds for every uniformly tight error. Fixed compact detectors and detectors confined to $o(s)$ log height also lose all the mass.
+
+\boxx{\tagline{Remaining possibility}
+Keep the frame as a relation on the moving arms, and read a few bounded functions of it. This avoids transmitting a large rational or physically applying its inverse.}
+\pg{06}{Reading a frame without resolving a step}{ONE LOCAL MEASUREMENT AT THE END OF THE PULSE}
+A sharp record of all the denominators separates a point from its $J_{3/2}$ neighbor on the outgoing negative branch at three. Tracing over such a record removes the tested coherence. Instead use the following local instruments. Outcomes are stored classically. The quantum test averages over them.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Away from two and three, record $t_i=(-n_i)_+$ exactly. These data are invariant under $J_{3/2}$.
+\item At three, record $\lceil t_i/2\rceil$ on each arm. Forward levels $-2j$ and $-2j+1$ have the same report. Deep on this branch the third arm reports zero at both endpoints. Estimate forward depths by twice their reports.
+\item At two, read $t_1,t_2$ once each, and $\lceil t_3/2\rceil$ twice, with the instrument below. Two independent pointers on arm three equalize the attenuation for the two possible signs of the displacement.
+\end{itemize}
+
+\subh{A finite width $w$ with integer outcomes}
+For input depth $t$, the Kraus multiplier for outcome $a\in\Z$ is $f(t-a)$ where
+\[
+ f(j)=\sqrt{\frac2{w+1}}\sin\frac{(j+1)\pi}{w+1},\quad
+ 0\le j<w,
+ \qquad f=0\ \text{elsewhere}.
+\]
+The squares sum to one. Read $t$ as $\max(a,0)$, using only the first copy on the third arm. Each underestimate is at most $w-1$. In the difference on p.~4 both terms are underestimated, so the error there is at most $w-1$. The resulting frame $\tilde q$ satisfies
+\[
+ \sup_s\E D(q,\tilde q)<1.934+(w-1)\log2+\log3 .
+\]
+It need not return the point exactly to the lattice. All event probabilities and individual Kraus amplitudes have Lipschitz constant at most one.
+
+\boxx{\tagline{Optimal adjacent overlap in this family}
+Tracing a pointer multiplies a one-level coherence by $\sum_j f(j)f(j+1)=\cos(\pi/(w+1))$. This is the top eigenvalue of the length-$w$ path with edge weights $1/2$. It maximizes the real overlap among normalized translates supported on $w$ consecutive levels.}
+\pg{07}{Which coherences survive?}{A LIMIT WITH EVERY RATIONAL MARK}
+On independent Haar angles $\theta_p$ write $\chi_q=\exp(\ii\sum_p\nu_p(q)\theta_p)$, $g=2\sum_{q>1}\lambda_q\Re\chi_q$ and
+\[
+ V_p=-2\sum_{q>1}\lambda_q\nu_p(q)\Im\chi_q,\qquad
+ V_{\log}=\sum_p(\log p)V_p .
+\]
+These norm convergent series represent $G$ and its signed velocities in the $T_q$ coordinates. Put $r=3/2$, $\phi=\theta_3-\theta_2$. We use the all-mark estimate from \flow{pp.~6--8},
+\[
+ m=\E[\sgn(-V_3)\sin\phi]>0.545,\qquad
+ \E[\chi_r\,1_{V_3<0}]=\ii m/2.
+\]
+The second identity follows by angle inversion. In particular the complex phase can be retained without approximating the walk by one rational move.
+
+\subh{The averaging rule}
+For signs and periodic valuation predicates at finitely many primes, average their initial values shifted by $(d_p,d_p,-2d_p)$. Use signs of $(V_p,V_p,-2V_p)$ and independent uniform $d_p$ modulo the respective periods. For a net shift $T_q$ insert $\chi_q$ in this same integral. A bare $J_q$ also contributes the invariant seed phase $\exp(-\ii\eps\ell\log q)$. Net shifts outside the subgroup of the $J_q$ give zero, by the diagonal start.
+
+Indeed the sign operators converge strongly after evolution since the scaled levels converge in strong resolvent sense and the velocities have no zero atom. For periodic Fourier modes with combined twist $\eta_p=\alpha_{1p}+\alpha_{2p}-2\alpha_{3p}$ the residual multiplier is
+$\exp(\ii s[g(\theta+\eta)-g(\theta)])$.
+A nontrivial twist changes a prime coefficient. The phase difference has absolutely continuous law. It is analytic in any finite set of angles by the height decay. For a nonconstant partial derivative the zero set has conditional measure zero or one given the complement of any finite set of angles, by analytic uniqueness. It is therefore a tail event and has measure zero. On slices with a nonzero derivative use one-variable change of variables. Riemann--Lebesgue then kills this term. The zero twists give precisely the uniform average.
+
+The same proof works with invariant functions of $\ell$. Norm closure including the phase characters of $\ell$ and all local shifts contains $G$. The limiting state there is stationary by a fixed shift of $s$.
+\pg{08}{A pair visible at bounded precision}{BARE RATIONAL SHIFTS AND A PHASE REPORT}
+On the forward arms group the negative levels at three as $-2j+a$ with $j\ge1$, $a=0,1$. Report $j\bmod4$, accepting equal reports. The bit raise on either arm is $U_r P_0$ with $P_0$ its zero-bit projector in that label. The single-arm arrows are bare. This avoids assuming uniform precision for real log phases.
+
+On the third arm take $U=U_{r^{-2}}$, $J=8$, $\theta_h=2\pi h/J$ and
+\[
+ E_h=\frac1J A_h^*A_h,\quad A_h=\sum_{l=0}^{J-2}
+  \sqrt{2/J}\sin((l+1)\pi/J)\,\e^{-\ii l\theta_h}U^l .
+\]
+Root orthogonality gives $\sum E_h=I$, $\sum\e^{\ii\theta_h} E_h=\kappa U$, $\kappa=\cos(\pi/J)$. Apply the reported phase to the first raise in the readout. The largest third-arm height is $2(J-2)\log3$. All eight outcomes count. A finite pointer realizes these effects. Prepare the displayed sine amplitudes on $l=0,\ldots,J-2$, padded by zero at $J-1$. Control $U^l$ by that label, then measure the pointer in the Fourier basis.
+
+\subh{The limiting two-bit matrix}
+Let $A,B$ now denote the two initial forward valuation laws modulo eight at three. For $a,b=0,1$ put
+\[
+ W_{ab}=\sum_{j\bmod8}A_{a-j}B_{b-j},\quad
+ z=\E_0[1_{u_1=u_2\bmod8}\e^{-\ii\eps\ell\log r}].
+\]
+Matching needs $a-u_1=b-u_2\bmod8$, a displacement with that parity and the negative branch. Hence the unnormalized diagonal is $W_{ab}/4$. Only the $00,11$ entry and its conjugate survive off the diagonal. Their tested raise is $J_r$ on the matched $00$ event. By p.~7,
+\[
+ \rho_{00,11}=\ii\kappa\eta m z/4,\qquad
+ \eta=\cos^2(\pi/(w+1)).
+\]
+For the packet readout on p.~6, both forward depths at two change by one if $V_2<0$. Otherwise the two third-arm reports each see a one-step change. All other reported depths coincide across the tested entry. The exceptional bounded levels have vanishing mass, also for shifted terms by Cauchy--Schwarz. This proves the common factor $\eta$. Set $\eta=1$ if the frame is left unread.
+\pg{09}{A neutral test with two copies}{PHASE CANCELLATION AT EACH SITE}
+Write $(W_{00},W_{01},W_{10},W_{11})=(a,b,c,a)$, $S=2a+b+c$. On one triple the probability of success is $S/4$. The fidelity with $(|00\rangle-\ii|11\rangle)/\sqrt2$ is $(a+\kappa\eta m\Re z)/S$. The target phase uses the chosen sign of pulse time.
+
+\subh{Each site can respect its own modular clock}
+Run two independent copies with the same conventions. Match the two forward reports within each copy. Locally keep only $01$ and $10$ across copies, in that order as logical zero and one. A logical raise uses $U_r\otimes U_{1/r}$. On the two third arms use a \emph{single} phase report with $U=U_{r^{-2}}\otimes U_{r^2}$. Both operations commute with the sum of log coordinates at their own site. This assumes a common clock within each site. No phase standard between sites is needed.
+
+The two original coherences occur with opposite orientations. Before normalization the diagonal is $(a^2,bc,bc,a^2)/16$, and the $00,11$ entry is $\kappa(\eta m)^2|z|^2/16$. Only one phase report is used, so $\kappa$ enters once. For $S_2=2(a^2+bc)$ the acceptance and fidelity with $(|00\rangle+|11\rangle)/\sqrt2$ are
+\[
+ P_2=S_2/16,\qquad F_2=(a^2+\kappa(\eta m)^2|z|^2)/S_2 .
+\]
+\begin{center}\includegraphics[width=.93\linewidth]{tradeoff.pdf}\end{center}
+{\small Points are lower bounds from the \code{readout.csv}{directed calculation}, joined as a guide. Width six already certifies entanglement in both tests. A bound below $1/2$ is inconclusive. The phase report localizes entanglement between the forward arms. Simply discarding arm three removes that entry.}
+\pg{10}{A stronger test with an early record}{HERALDING, NEUTRAL CHSH AND THREE SITES}
+At the start retain the event $u_1=u_2=0$ at three. These two local unit tests cost at most $1+\log3$ in Lipschitz norm. The seed is diagonal, so recording the answers leaves the unconditioned preparation unchanged. Conditioning selects an explicit subensemble. The later negative levels on the two arms agree exactly.
+
+Write $p_0$ for this early success probability. Both forward reciprocal coordinates are then below three. The conditional seed phase mean $z_0$ has
+\[
+ \Re z_0\ge1-\tfrac12(\log r\,\log3)^2>0.9007 .
+\]
+Each copy subsequently accepts the negative branch with probability $1/2$. For the neutral code on p.~9 the opposite-bit condition costs a further $1/2$ across copies. On the logical $00,11$ support the resulting pair is
+\[
+ P=p_0^2/8>0.01980,\qquad
+ \rho_{\rm pair}=\tfrac12\begin{pmatrix}1&v\\v&1\end{pmatrix},\quad
+ v=\kappa\eta^2 m^2|z_0|^2 .
+\]
+For $w=7$, $v>0.1622$. The CHSH expectation for $Z,X$ on one side and $(Z\pm tX)/\sqrt{1+t^2}$ on the other is $2(1+tv)/\sqrt{1+t^2}$. Use any certified lower value $t$ for $v$. The \code{neutral.py}{checked choice} gives more than $2.0261$. Herald before choosing axes. This is a statement about matrix observables, without a spacelike separation claim.
+
+\subh{Can three sites share entanglement again?}
+Make independent neutral links $AB$ and $BC$ by assigning the forward roles accordingly. At $B$ apply logical controlled-NOT from its first qubit to its second, measure the target in $Z$, and flip $C$ for outcome one. Both outcomes give the $000,111$ density with coherence $v^2/2$. The GHZ fidelity exceeds $0.5131$, with joint acceptance above $0.0392\%$. Logical gates preserve local modular energy because their matrix units do.
+
+\boxx[alert]{\warn{Additional resources}
+This uses four original triples, assigned roles, early flags and local gates. It establishes a replicated protocol. It leaves the original one-triple GHZ readout problem distinct.}
+\pg{11}{A limit on a single triple}{A SEPARABILITY RESULT FOR VALUATION TESTS}
+Consider the separate arm algebras generated by bare rational shifts and single-prime functions of $N_p$ with a constant limit at $+\infty$ and a periodic limit at $-\infty$. Take finite products, sums and norm closure. These include the local tests on p.~8. Positive-tail convergence is necessary for uniformly Lipschitz functions of one valuation alone, by comparison with the zero coordinate.
+
+\boxx{\tagline{Restricted theorem}
+The stationary limit on these algebras is separable across $12\mid3$. A measurement at site three can select entangled states of sites one and two. Genuine three-party entanglement requires resources outside this test class.}
+
+\subh{Proof on finite sets of generators}
+Fix a finite set of tested primes and common periods. Split the limiting state by the signs of their velocities. These sectors are positive conditional states because the corresponding sign cuts become central for the tests. Finite valuation intervals have limiting probability zero even after fixed translations. Errors vanishing at both ends disappear by truncation and Cauchy--Schwarz.
+
+On a sign sector, each prime has either the two forward periodic tails and a constant third tail, or two constant forward tails and a periodic third tail. In the second case the uniform average on p.~7 retains only third frequencies with $2\alpha_3=0\bmod 2\pi$. Thus only parity can remain at that prime. In every sector a third arrow must be a rational square, since the net arrow must be a $J_q$.
+
+These reductions act on the third algebra by positive unital maps. At the chosen ends take periodic boundary values, which intertwine integer translations. This equivariant quotient extends to the crossed product since the rational group is amenable. Average the arrow characters trivial on squares to remove nonsquare shifts. Average translates by even steps modulo each period to retain just the parity functions. The last two averages are averages of automorphisms, and they preserve the sector expectations against every forward test. Surviving square shifts commute with all the parity functions and with one another.
+
+Consequently the state factors on the third side through an abelian algebra. Conditioning on its spectrum gives a mixture of product states across the stated split. Mixing the signs preserves separability. Finite tests suffice by norm approximation and weak-star closure of the convex hull of product states.
+
+{\small This proof allows fixed shifts and the stated tails. It makes no assertion about all Lipschitz functions on the full adèles, arbitrary growing families of controls or nonlocal measurements.}
+\pg{12}{A positive energy on the configuration graph}{A NORMALIZATION FIXED BY THE PULSE}
+Extend $\lambda_q$ by inversion and omit $q=1$. Put $\Lambda=2\sum_{q>1}\lambda_q$. The following Hamiltonian generates the same state evolution up to scalar phase, with its spectral infimum at zero.
+\[
+ h=\Lambda I-G=\tfrac12\sum_{q\ne1}\lambda_q(I-T_q)^*(I-T_q)\ge0.
+\]
+Indeed the Fourier symbol $\Lambda-g$ vanishes at the trivial character and Haar measure has full support. For any position region with effect $0\le F\le I$ define
+\[
+ \boxed{\quad \En(F)=\tfrac12\sum_{q\ne1}\lambda_q(I-T_q)^*F(I-T_q).\quad}
+\]
+This positive, normal map sums to $h$ on partitions. The diagonal seed has $\rho_s(h)=\Lambda$ at all times. Directed bounds give $0.022269<\Lambda<0.023387$ in inverse pulse-time units. Other splittings of the edge energy are possible.
+
+\subh{The continuity equation}
+In a regular orbit fiber remove the product gauge. Let $u_X$ be the wave amplitude and $\lambda_{XY}$ the weight of an edge $Y=J_q X$. For $\ii\dot u=hu$ set
+\[
+ e_X=\tfrac12\sum_Y\lambda_{XY}|u_X-u_Y|^2,\quad
+ j_{XY}=\lambda_{XY}\Re[(\bar u_X-\bar u_Y)(\dot u_X+\dot u_Y)].
+\]
+Then $j_{YX}=-j_{XY}$ and $\dot e_X+\sum_Y j_{XY}=0$. Differentiating leaves $2\Re(\overline{(hu)_X}\dot u_X)=0$. The degree sum is finite.
+
+\subh{Energy follows the displacement}
+For bounded continuous $f$, the limit of $\rho_s(\En(f(N_{1p}/s)))$ is
+$\E[(\Lambda-g)f(V_p)]$. Use strong convergence from p.~7 and the norm summable edge expansion. For an invariant relational region $F$, for example a region of $J_{1/C(X)}X$, one has exactly $\En(F)=Fh$ and $\rho_s(\En(F))=\Lambda\rho_0(F)$.
+
+{\small Graph locality means incidence to a joint configuration. Edges can have arbitrarily large rational height. Gauge removal is a unitary equivalence. For an operational way to account for the gauge see \slink{15}{p.~15}.}
+\pg{13}{Why positive arm energies cannot exchange}{A RIGIDITY THEOREM FOR THIS GENERATOR}
+Suppose $H_i$ are self-adjoint, bounded below and act on the three separate arms. Assume $H_1+H_2+H_3$ strongly commutes with $G$. Then each $H_i$ separately strongly commutes with $G$. This includes unbounded energies. The full group of the sum must be a symmetry, beyond conservation of one expectation in one preparation.
+
+\subh{Step 1. Recover the shift algebra on one arm}
+Conjugate by the product gauge on p.~2. For each arm let $\mathcal A_i$ be the von Neumann algebra generated by all normal slices of the undressed generator on the other two arms. This is precisely the abelian algebra generated by $U_{q^{\beta_i}}$, with $(\beta_i)=(1,1,-2)$. Indeed each slice belongs to it by the norm sum. Conversely matrix coefficients between rational slots of the other arms isolate each term. The labels are injective there and every weight is positive.
+
+Invariance of the generator under the product group implies that $\e^{\ii tH_i}$ normalizes $\mathcal A_i$ in the corresponding gauge. Conjugation of the other arms only changes the slicing functionals.
+
+\subh{Step 2. A lower bound forces trivial action}
+Let $H$ be bounded below and its group normalize an abelian von Neumann algebra. Take a bounded self-adjoint element and smooth its orbit by convolution with a real smooth compactly supported kernel. The result $A$ belongs to the algebra and has norm differentiable orbit, by $L^1$ differentiability of translations of the kernel. Thus $D=\ii[H,A]$ is bounded in the same algebra and commutes with $A$. On the invariant domain of $H$,
+\[
+ \e^{-\ii n A}H\e^{\ii n A}=H+nD,\qquad n\in\Z .
+\]
+The common lower bound for both signs of $n$ forces every quadratic form of $D$ to vanish. An approximate identity gives strong convergence to the original element, which is therefore fixed. Apply this to each $\mathcal A_i$ and undo the gauge.
+
+\boxx[alert]{\warn{Scope}
+Static positive charges are allowed. The conserved sum of the three $\log x_i$ escapes this argument because the separate terms have no lower bound. Interaction energy, moving subalgebras and effective theories after scaling require independent tests.}
+\pg{14}{Does reading the frame inject energy?}{THE AVERAGE COST OF THE DIAGONAL INSTRUMENT}
+Let $\Phi$ be the Heisenberg channel of the measurements on p.~6 when all frame labels are ignored. This test ends before the phase analyzer or any conditional gates. The pointer can retain position information while preserving the limiting distribution of pulse energy.
+
+\boxx{\tagline{Energy law theorem}
+For every fixed integer $w\ge1$ and the original seed, for every continuous function $f$ on $[0,2\Lambda]$,
+\[
+ \lim_{s\to\infty}\rho_s(\Phi(f(h))-f(h))=0 .
+\]
+Each multiplier also commutes with the three log coordinates, so the instrument preserves their joint distribution exactly.}
+
+\subh{Proof by the support of each arrow}
+For $T_q$ the \code{disturbance.py}{readout inserts} the real overlap of its two endpoint records. With $f_w$ the amplitude on p.~6, write $c_k=\sum_j f_w(j)f_w(j+k)$, with zero extension, and $k=\nu_2(q)$. The limiting contribution from two is $c_k^2$ on both signs, because either two forward depths change by $k$ up to sign or the repeated third depth changes by $k$. The other depths at two stay zero.
+
+If any prime outside two and three divides the numerator or denominator, some exactly recorded negative depth there changes on either velocity branch. The overlap vanishes in the limit. Only $q=2^k3^l$ remain. At three the averaged overlap is
+\[
+ \begin{cases}
+ 1 & l=0,\\
+ \tfrac12 P_{\rm same}\,1_{V_3<0} & |l|=1,\\
+ 0 & |l|\ge2.
+ \end{cases}
+\]
+Here $P_{\rm same}=\Pr_0(u_1=u_2\bmod2)$. At $|l|=1$ the third depth changes on the positive branch. On the negative branch both forward levels must stay within their respective pairs. This requires equal initial parities and one of the two displacement parities, before any comparison modulo four.
+
+For $l=0$ the nonidentity character integrates to zero. For $|l|=1$, inversion exchanges the two velocity branches while preserving $\Re\chi_q$, so its real integral on either branch is half its zero full integral. Page 7 applies for each fixed $q$. Thus every $T_q+T_q^*$ has unchanged limiting mean. Powers of $h$ are norm limits of inversion-even finite Fourier sums, since $T_qT_z=T_{qz}$. Uniform polynomial approximation proves the assertion.
+
+{\small This is weak convergence of energy laws. Individual outcomes can change conditional energies. The readout can alter inversion-odd observables such as current. Work for storage and reset and the effects of continuous monitoring remain outside this calculation.}
+\pg{15}{Can the graph energy be read?}{A FINITE INITIAL CALIBRATION FOR EACH TOLERANCE}
+The phase of $T_q$ depends on $\ell=\log(x_1/x_2)$. Direct evaluation late in the pulse can be expensive because both real coordinates can become tiny. But $\ell$ is conserved. For the prescribed seed, a finite initial record suffices for uniformly accurate \emph{mean} energies of the form $\rho_s(\En(F))$, for denominator effects $0\le F\le1$. This also works after the frame measurement with outcomes ignored.
+
+\subh{A local protocol}
+Initially approximate $k_1,k_2$ separately on $[0,R]$ at mesh $\delta$ and flag overflow. Use overlapping sine and cosine amplitudes on each adjacent grid interval so their squared responses sum to one. Fade to an overflow label on the last interval and extend constantly beyond the ends. The ordinary labels can be chosen within $\delta$ of the input and the overflow probability is at most $\Pr_0(\max_{i=1,2} k_i>R-\delta)$ over these two arms. Each amplitude has finite Lipschitz constant of order $\e^R/\delta$ in the original coordinates. The diagonal preparation is unchanged on forgetting the record.
+
+On each ordinary output let $\hat\ell$ be the inferred difference, with $|\hat\ell-\ell|\le 2\delta$. This support condition persists under $G$ and the packet multipliers. In the energy sum keep reduced marks with numerator and denominator at most $N$ and replace each phase by $\e^{\ii\eps\hat\ell\log q}$. Use zero on overflow. The resulting positive observables need only finitely many bare rational shifts and bounded position effects.
+
+\subh{An error bound independent of observation time}
+A phase replacement changes a unitary on the supported invariant subspace by at most $2\delta|\log q|$. Expanding the two factors of the energy gives a total mean error bounded by
+\[
+ \frac{2}{V^3N^2}
+ +4\delta\sum_{q\ne1}\lambda_q|\log q|
+ +2\Lambda\Pr_0(\max(k_1,k_2)>R-\delta).
+\]
+All terms can be made small with fixed choices independent of $s$. Each retained normalized positive summand can be tested as a binary effect. A desired sample precision also has a finite cost because the norms sum to at most $2\Lambda$.
+
+\boxx[alert]{\warn{Locality of the test}
+This uses a chosen early record and joint access to the three-arm edge operators. It does not implement an energy observable on one isolated arm or provide a uniform operator-norm estimate on arbitrary inputs.}
+\pg{16}{A 49-bit frame for two primes}{FINITE RECORDS WITH THE SAME BELL AND ENERGY BOUNDS}
+One can retain a finite frame without an absolute counter in the measurement model. Fix $M=128$ and $w=7$. Ignore primes other than two and three. At three read the three values $\lceil t_i/2\rceil\bmod M$. At two use four pointers as on p.~6, replacing each translated amplitude with
+\[
+ K_a(t)=\sum_{j\equiv t-a\bmod M} f_w(j),\qquad a\in\Z/M\Z .
+\]
+At most one term is nonzero. The squared amplitudes sum to one. These seven reports use 49 bits per triple, separate from the later witness outcomes. All are functions of denominator depths. There is no measurement of the winding number.
+
+\subh{How much motion do the reports reveal?}
+Use the first and third arms. At two subtract the forward packet label from the first third-arm label. At three subtract twice the forward report from the third-arm report. These estimates of $\nu_2(q),\nu_3(q)$ have simultaneous circular errors at most $15,5$ levels respectively with probability above $99.5\%$, uniformly in time in the position coupling of p.~2.
+
+Indeed $\lceil t_3/2\rceil=(d-\lfloor u_3/2\rfloor)_+$ and $t_1=(-d-u_1)_+$. Their difference misses $d$ by at most $\max(u_1,\lfloor u_3/2\rfloor)$. At two, pointer offsets add at most six. At three, rounding the forward depth up to even changes the negative-branch error from $u_1$ to $u_1$ or $u_1-1$ when $t_1>0$. Require $u_1<K$ and $u_3<2K$ for $(p,K)=(2,10),(3,6)$. Given shell $j$, $\Pr(u_i\ge K)\le j/p^K$. Both arms use $\psi$ and $\E j\le 2/Z$. The \code{cyclic.py}{union bound} is below $0.00486$.
+
+\subh{Why the quantum tests still work}
+The cyclic overlap for a step of one equals the original overlap since $M>w$. No tested pair at three crosses a label boundary. Thus pp.~8--10 apply unchanged. For a general mark the contribution at two is a squared cyclic autocorrelation, the same for both signs. At three the period average gives a constant on each sign. The real part of any nonidentity character integrates to zero on either sign by inversion. The energy law on p.~14 follows again.
+
+{\small These estimates concern residues of the displacement. They supply no absolute origin, unwrapped count or simultaneous sharp observation of the coherent arrow.}
+\pg{17}{Where the constants come from}{THE ORIGINAL PREPARATION AND DIRECTED BOUNDS}
+On reciprocal shell $j$ put
+\[
+ P_j=\frac{\log((j+1)/j)}{ZL_j},\qquad
+ Q_j=\frac1{Vj(j+1)L_j}.
+\]
+The conditional finite coordinate is $L_j z$ with Haar $z$ on $\Zhat$. For three such independent $z$'s let $g_*$ be the gcd of the first two and $b_*$ the largest integer whose square divides the third. Each has probability $n^{-2}$ of divisibility by $n$. Their mean logarithms are both $\sum_p\log p/(p^2-1)$. Shells $j,k,l$ give $g_0\mid L_jL_k g_*$ and $b_0\le L_l b_*$. Hence the \code{tracker.py}{tracking bound} uses
+\[
+ \E\log(g_0b_0)\le \sum_j(2P_j+Q_j)\log L_j
+                  +2\sum_p\frac{\log p}{p^2-1}<1.934.
+\]
+For omitted primes above $1000$ bound the sum over prime powers by the integral of $\log t/t^2$ from $1000$. For shell $j\ge56$ use $L_j\ge2^{j-1}$, $\log L_j\le j^2$ and unnormalized shell mass at most $1/(jL_j)$. These bounds also cover the first two log moments.
+
+\subh{When is there exactly one possible move?}
+Let $R_j=\zeta(2)^{-1}\prod_{p\le j} p/(p+1)$. The probability that $g_0=b_0=1$ equals
+\[
+ \left(\sum_{\min(j,k)=1} P_j Q_k R_{\max(j,k)}\right)
+ \left(\sum_{l=1}^3 P_l R_l\right)>0.2659 .
+\]
+Indeed if both forward shells include two the gcd is even, and if $l\ge4$ a square is forced. Otherwise each imposed prime replaces the no-collision factor $1-p^{-2}$ by $1-p^{-1}$. This gives the displayed product.
+
+\subh{The bare phase}
+Shell integration gives $\E_0\ell^2<0.253$ using independence and the \code{seed.csv}{two log moments}. Thus $\Re z\ge W_{00}-(\log r)^2\E_0\ell^2/2>0.44536$. For p.~10 the early probability is $p_0=4(P_1+P_2)(Q_1+Q_2)/9$.
+\pg{18}{What a bounded detector can claim}{COST ACCOUNTING AND REPRODUCTION}
+\subh{The finite part of the experiment}
+For the pair witness each forward site reports rejection or one of four labels. The third site reports one of eight phases. Only the neutral version needs two copies. The selected bit observables are finite sums of bounded-height arrows with bounded transverse coefficients. Pulling a fixed shift through a denominator predicate changes its precision by at most a fixed amount. This follows from the reversible height bound on the change of first detection scale.
+
+These observables span unbounded positions in the measured algebra. At a specified late time one can approximate them by compact support on the full adèles. Keep denominator height below $Cs$, cut off $|x|$ at $\exp(Cs)$ with a unit taper, and take $C$ above the bounded limiting speeds on every arm. These coefficients have uniformly bounded Lipschitz constants. The lost probability tends to zero by p.~5, and Cauchy--Schwarz controls the lost coherences. The range still grows.
+
+\subh{What has to be paid separately}
+The full packet record has countably many possible labels and can require inspection of arbitrarily many primes. Its events have bounded transverse cost. An observer interested only in the entanglement can use the cyclic instrument on p.~16. Omitting the instrument entirely gives the stronger bounds $0.5356$ and $0.5456$. The lower bounds with the record average over its outcomes. Stationarity refers to late-time readout statistics. The state after measurement may evolve further. Conditioning on individual frame outcomes or repeatedly observing the pulse requires separate analysis.
+
+\subh{Checks and further tests}
+The \code{bell.py}{residue calculation} uses the shifted geometric law from \meas{p.~18}. It gives $W=(0.466162,0.168630,0.187869,0.466162)$ to six decimals. Missing residue mass is below $10^{-14}$ per arm. The code uses a $10^{-12}$ denominator allowance and rational lower cosine bounds. The \code{energy.py}{energy estimate} bounds the omitted doubled sum above numerator $N$ by $V^{-3}/N^2$. See \code{checks.txt}{check output} and the \code{neutral.py}{logical gate tests}.
+
+\boxx{\tagline{Next physical question}
+Can a moving algebra with overlapping regions retain a positive energy current with bounded transverse readout? It must avoid the fixed tensor decomposition on p.~13 and specify which graph edges become short in physical space.}
+\end{document}
