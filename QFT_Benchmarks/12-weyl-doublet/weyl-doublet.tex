@@ -1,0 +1,486 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={A Weyl crossing in an arithmetic modular clock},
+pdfsubject={Two-state modular response after one unobserved contact},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}WEYL DOUBLET\hspace{9pt}/\hspace{9pt}12}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}A Weyl crossing in an arithmetic modular clock\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{fecaad9}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/fecaad9a229a399652b3b9191e43f22c7e737614/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/12-weyl-doublet/#1}{#2}}
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared pulses, #1}}
+\newcommand{\lw}[1]{\prev{QFT_Benchmarks/01-chiral-current/long-wave/long-wave.pdf}{Long waves, #1}}
+\newcommand{\vv}{\boldsymbol{\nu}}
+\newcommand{\bs}{\boldsymbol{\sigma}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\RR}{\mathbf R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\HHh}{\widehat{\Gamma}}
+\newcommand{\lam}{\lambda}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/three-record/three-record.pdf}{Three records, #1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\mt}[1]{\prev{QFT_Benchmarks/01-chiral-current/marked-transfer/marked-transfer.pdf}{Marked transfer, #1}}
+\newcommand{\Af}{\mathbb A_f}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\flow}[1]{\prev{QFT_Benchmarks/01-chiral-current/valuation-flow/valuation-flow.pdf}{Closed pulse, #1}}
+\newcommand{\tran}[1]{\prev{atg/transverse/atg-transverse.pdf}{ATG distance, #1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\egraph}{\mathcal E}
+\newcommand{\Vlog}{V_{\log}}
+\newcommand{\fr}[1]{\prev{QFT_Benchmarks/01-chiral-current/relational-frame/relational-frame.pdf}{Relational frames, #1}}
+\newcommand{\inc}[1]{\prev{atg/inclusions/atg-inclusions.pdf}{Inclusions, #1}}
+\newcommand{\mclock}[1]{\prev{atg/modular/atg-modular.pdf}{Modular clock, #1}}
+\newcommand{\sg}{\sigma}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Trho}{\widetilde\rho}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\reg}[1]{\prev{QFT_Benchmarks/01-chiral-current/regional-current/regional-current.pdf}{Regional current, #1}}
+\newcommand{\At}{\mathsf A}
+\newcommand{\Vc}{\mathcal V}
+\newcommand{\Grp}{\Gamma}
+\newcommand{\Vv}{\mathbf V}
+\newcommand{\vx}{\boldsymbol{\nu}}
+\newcommand{\EEv}{\mathcal E}
+\newcommand{\ed}{\mathsf d}
+\newcommand{\graphD}{\mathscr D}
+\begin{document}
+\color{ink}
+\pg{01}{A Weyl crossing in an arithmetic modular clock}{A CONDITIONAL EXISTENCE RESULT}
+\boxx{\tagline{The original arithmetic couplings suffice in a specified experiment.}
+Four equal contacts use a common two-level arithmetic record. A fifth supplies a relative phase. If the observer omits one of the four paths, the logarithm of the observed density develops a rank-three crossing. Keeping all four paths leaves a constant nonzero gap.}
+
+Use the original pulse strength $s=140$ from \res{pp.~17--18}. The time of the resulting wave is modular time $t$. The strength $s$ is fixed before this clock is read.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
+\toprule
+Test & Result\\\midrule
+\slink{05}{Arithmetic doublet} & A sector of probability above $6.52\%$ has exactly two compact addresses under the complete rational pulse.\\
+\slink{07}{All paths retained} & The two log-density eigenvalues differ by $\log(9/4)$ at every momentum.\\
+\slink{11}{One path omitted} & Crossings appear above $s_c=\pi/(4\lambda_{3/2})\simeq139.91338$. The result holds on an open interval about 140.\\
+\slink{12}{Topological test} & Every transverse three-torus studied here has eight simple zeros. Four have each sign. The other prime angles are arbitrary.\\
+\slink{13}{Modular time} & A two-component relative modular wave has zero linear tilt. A further measurement realizes an ordinary modular transition on \slink{14}{p.~14}.\\
+\slink{16}{Mode count} & The Haar weight within energy $E$ of zero has order $E^3$. Wave packets propagate in the Fourier indices of transfers.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\boxx[alert]{\warn{What remains a choice}
+The contact pattern, which arms are uncompressed, and which observations to retain are supplied. The nodes are transverse to infinitely many other parameters. The calculation determines neither physical spacetime dimension nor a universal light cone.}
+\pg{02}{What would qualify as a doublet?}{THE CRITERION FROM THE WEYL REVIEW}
+The \prev{atg/weyl-points-review.md}{review in the repository} suggests looking for a stable two-level crossing before introducing a spacetime Clifford algebra. We test this in actual modular spectra. In a common pair of complex amplitudes let the Hermitian generator be
+\[
+ K(k)=b_0(k)I+\bb(k)\cdot\bs,\qquad
+ \bs=(\sigma_x,\sigma_y,\sigma_z).
+\]
+Use $\sigma_z=\diag(1,-1)$ and $(\sigma_y)_{12}=-\ii$. At a crossing $\bb=0$. On a chosen three-dimensional section write $J=\partial_k\bb$. A simple Weyl crossing requires $\det J\ne0$. Then the leading squared splitting from the mean is $\delta k^\top J^\top J\,\delta k$.
+
+On a small sphere the map $\bb/|\bb|$ has degree $\sgn\det J$. Indeed the quadratic remainder can be turned off without a zero on the sphere. We count this oriented degree for the generator of $\exp(\ii tK)$. Changing the generator sign reverses all degrees.
+
+\subh{Which claims need separate evidence?}
+A pair of measured matrix entries could show an apparent splitting even if the amplitudes immediately leave the measured space. We require actual closed evolution and give a packet estimate. A rank-three derivative fixes the number of \emph{normal} directions. Tangent directions to the degeneracy can still carry additional physics.
+
+\subh{Primary sources checked}
+\source{1510.07698}{Witten, Lecture One, equations (1.13)--(1.21)} discusses the two-band linearization, its metric and the orientation determinant. \source{1404.4084}{Volovik and Zubkov, discussion after (5)} explicitly supply the alignment of chemical potential with a crossing. Here equality with the arithmetic trace fixes the relative modular zero. A physical chemical potential would require its own argument.
+
+{\small The starting observable algebra already uses complex scalars. No emergence of the imaginary unit from real dynamics, fermionic anticommutation relations, spin statistics or Lorentz covariance of interactions is claimed.}
+\pg{03}{Why the single pulse is insufficient}{CONTROLS BEFORE ADDING CONTACTS}
+In the full three-arm model of \flow{pp.~2--5}, the dressed translations $T_q$ commute. The generator on their dual torus is scalar. The protected qubit commutes with every $T_q$, so both components have identical evolution. At the minimum of the positive energy $h$ the first derivative is zero. Its Hessian has infinite rank by \lw{pp.~10--13}.
+
+Even a signed frequency difference does not resolve this problem. For a displacement $\epsilon u$ the multiplier
+\[
+ [h(\theta+\epsilon u)-h(\theta)]/\epsilon
+   =u\cdot\nabla h(\theta)+O(\epsilon)
+\]
+is linear to first order with commuting coefficients. Use a fixed finite set of prime directions. The remainder is uniform there for bounded $u$.
+
+\subh{A test robust against projection}
+Suppose a common two-column isometry compresses commuting unitary propagators to a proposed Weyl wave. Along three directions choose the time and the displacements so that, after removal of scalar phases, the three targets are $\sigma_j$. An invertible linear response allows this by making the three rotation angles $\pi/2$. The actual three propagators still commute.
+
+Their joint spectral measure compressed to the columns has the form
+$(I+\mathbf r\cdot\bs)\dd\rho$, with $\rho$ a probability and $|\mathbf r|\le1$ by positivity. Let $C_j$ be the compressed unitaries. For unit complex spectral values $u_j$,
+\[
+ \sum_j\tfrac12\Re\Tr(\sigma_j C_j)
+ =\int\sum_j r_j\Re u_j\dd\rho\le\sqrt3 .
+\]
+At least one error $\|C_j-\sigma_j\|$ is at least $1-1/\sqrt3$. This holds at every scale, even for a scale-dependent common pair. A continuously varying frame tending to one common pair adds only a vanishing error.
+
+\boxx{\tagline{Scope}
+This excludes a common closed spinor obtained by compressing these commuting propagators. It leaves open the modular logarithm of a state restricted after noncommuting contacts. That is the experiment below.}
+\pg{04}{Five contacts on eight arithmetic arms}{WHAT IS SUPPLIED TO THE EXPERIMENT}
+A full arm has positive real coordinate $x$ and finite adèle $y$, with $U_q$ multiplying both by the positive rational $q$. Use the window and the two diagonal preparations of \mt{p.~2}. For $v=1/x$ and $L_j=\operatorname{lcm}(1,\ldots,j)$ set
+\[
+ W=\{v\ge1,\ y\in L_{\lfloor v\rfloor}\Zhat\},\qquad
+ \dd\psi=\frac{\dd v\,\dd y}{Zv},\qquad
+ \dd\tau=\frac{\dd v\,\dd y}{Vv^2}.
+\]
+Both measures are supported on $W$. Here $V=0.60240889\ldots$, $Z=0.96857439\ldots$. Put $w_q=1_W U_q1_W$, $b_q=\tau(w_q^*w_q)$ and $\lambda_q=b_q^2 b_{q^2}$ for $q>1$.
+
+On any ordered triple $(a,b,c)$ the dressed move multiplies the arms by $(q,q,q^{-2})$, with phase $\exp(\ii\log(x_a/x_b)\log q)$. Fix the positive dressing. Compress only the arm $C$ to $W$. On every other arm use full translations, as in \flow{p.~2}.
+
+\begin{center}\includegraphics[width=.98\linewidth]{paths.pdf}\end{center}
+
+Take $A_j(q)$ on $(B,I_j,C)$ for $0\le j\le3$, and $D_q$ on $(D_1,D_2,B)$. The subscript of $D_q$ denotes a move, while $D_1,D_2$ in the diagram name arms. Prepare the $I_j$ and second $D$ arm in $\tau$, the others in $\psi$. Thus every contact sees $\psi\otimes\tau\otimes\psi$. Evolve by $\exp(\ii sG)$ with
+\[
+ G=\sum_{q>1}\lambda_q\left(\sum_{j=0}^3 A_j(q)+D_q+\text{adjoints}\right).
+\]
+All moves conserve the total logarithm and every total valuation. Each is neutral for the full product reference weight with density $\prod x_i^{-1}$. The preparation uses different weights on the middle slots.
+\pg{05}{Two levels selected by divisibility}{A REDUCING EVENT FOR THE FULL INFINITE SERIES}
+Write $r=3/2$, $c=\log r$ and $\lambda=\lambda_r$. On $C$ consider lower addresses
+\[
+ 1<v<4/3,\qquad y=9\ell,\qquad
+ \ell\in\Zhat\ \text{squarefree}.
+\]
+Squarefree means that no prime square divides $\ell$. A net move on $C$ has the form $(v,y)\mapsto (v q^2,y/q^2)$. For $q=a/b$ reduced, integrality forces $a^2\mid9\ell$, hence $a=1$ or $3$. The lower bound $vq^2\ge1$ forces $b\le a$ in either case.
+
+The candidate $q=3$ gives $y'=\ell$ at $v'>9$, impossible since the required finite lattice includes divisibility by four. Exactly $q=1,r$ remain. The upper addresses are
+\[
+ 9/4<v'<3,\qquad y'=4\ell .
+\]
+Every subsequent path gives another rational net move from the lower address. Thus the union reduces the complete generator. Selection can be made on either side of the pulse. No transition is deleted inside the union.
+
+\subh{The state and the trace give different weights}
+The two masses for $\psi$ are respectively
+\[
+ \frac{\log(4/3)}{9\zeta(2)Z},\qquad
+ \frac{\log(4/3)}{4\zeta(2)Z}.
+\]
+Their sum exceeds $0.0652$. The trace masses both equal $1/(36\zeta(2)V)$. Conditional on the union, the ordinary two-level probability matrices are
+\[
+ p_\psi=\tfrac1{13}\diag(4,9),\qquad p_\tau=I/2 .
+\]
+The calculation uses Haar probability $1/\zeta(2)$ for squarefree elements by independent prime divisibility. It makes no change to the other seven arms.
+
+\boxx[alert]{\warn{A limit on accessibility}
+This positive-measure event uses every prime. Testing squarefreeness only through $P$ misses probability at most $\sum_{p>P}p^{-2}$ in the uniform $\ell$ law. A finite test is an approximation. An exact finite-cost spectral isolation protocol is not assumed.}
+\pg{06}{Two paths do not commute}{THE ORIGIN OF THE THIRD COMPONENT}
+For the shift relations temporarily undo the compression of $C$ and write $A_j=A_j(r)$. All $A_j$ commute since each changes the other path's log ratio by the same $c$. A $D_q$ move changes every $\log(x_B/x_{I_j})$ by $-2\log q$. Thus
+\[
+ A_j D_q=\e^{-2\ii c\log q}D_q A_j .
+\]
+This relative phase follows from the original dressing. It survives changes of phase convention on position vectors.
+
+\subh{Fourier representation}
+The differences $W_j=A_j A_0^*$, $j=1,2,3$, commute with $D_q$. They leave $C$ fixed. Their restrictions to the lower and upper levels are $A_0^*A_j$ and $A_j A_0^*$ respectively with the compressed moves. On the restricted union, a lower-to-upper move $A_0$ and its adjoint give matrix units. Using a lower address as origin, label a basis by
+\[
+ W_1^{n_1}W_2^{n_2}W_3^{n_3}A_0^b D_q|o\rangle,
+ \qquad n\in\Z^3,\ b\in\{0,1\},\ q\in\Gamma=\Q^\times_{>0}.
+\]
+The $I_j$ and first $D$ arm moves distinguish all labels. Powers of $W_j$ are realized by excursions between levels. In this gauge $D_w$ shifts $q$ to $wq$ with phase $\exp(2\ii b c\log w)$. The constant net translations give the regular representation, with possible multiplicity from initial addresses.
+
+Fourier transform with positive exponents. Write $\alpha,\beta,\phi$ for the integer angles, $\theta\in\HHh$ for the prime angles, $L=(\log p)_p$, and
+\[
+ g(\theta)=2\sum_{q>1}\lambda_q\cos(\vv(q)\cdot\theta),\qquad
+ F=1+\e^{\ii\alpha}+\e^{\ii\beta},\qquad u=F+\e^{\ii\phi}.
+\]
+Here $\vv(q)$ lists the prime exponents of $q$. The full generator on this sector is
+\[
+ \boxed{\quad G=\begin{pmatrix}
+  g(\theta)&\lambda\bar u\\
+  \lambda u&g(\theta+2c L)
+ \end{pmatrix}.\quad}
+\]
+The off-diagonal entries come from paths. The diagonal difference comes from transport through the shared arm.
+\pg{07}{The choice of records changes the clock}{TWO ACTUAL MODULAR GROUPS FOR ONE PREPARATION}
+Let $\mathcal N$ be the von Neumann algebra of the bit matrix units and the four sets of translations in the basis of p.~6. The bit projections remove the extra phase of $D_q$. Thus
+\[
+ \mathcal N=L^\infty(\TT^3\times\HHh)\,\bar\otimes\,M_2 .
+\]
+Each nonidentity shift has zero diagonal expectation, so the starting state is Haar times $p_\psi$. Replacing the compact preparation by $\tau$ gives Haar times normalized trace $\tr_2=\Tr/2$. This second state stays tracial through the pulse. Use densities relative to it.
+
+\subh{With every path}
+Put $\mu=-5/13$, $U=\exp(\ii sG)$. The postpulse density and its modular action are
+\[
+ d_{\rm all}=U(I+\mu\sigma_z)U^*,\qquad
+ \sigma_t(A)=d_{\rm all}^{\ii t} A d_{\rm all}^{-\ii t}.
+\]
+The eigenvalues $8/13,18/13$ are fixed everywhere. No momentum can close this gap.
+
+\subh{With one arm unobserved}
+Retain only the algebra $\mathcal B$ independent of $\phi$. A power $W_3^n$ with $n\ne0$ moves $I_3$ by $r^n$ and has zero expectation there. All the other generating shifts act trivially on $I_3$. The postpulse expectation of any retained test follows by moving the test against the density and integrating this unused angle. Thus the density on $\mathcal B$ is
+\[
+ d=\int d_{\rm all}\,\frac{\dd\phi}{2\pi}
+   =I+\mu\,\RR\cdot\bs,\qquad
+ K=\log d .
+\]
+It is faithful, with $8I/13\le d\le18I/13$. Its own modular action is $\Ad(\e^{\ii tK})$.
+
+\boxx[alert]{\warn{The order of operations matters}
+We average the state and then take its logarithm. The retained algebra generally fails to be invariant under the postpulse modular group of $\mathcal N$ because the rotating axis depends on $\phi$. No state-preserving modular inclusion between these two clocks is presumed. This study uses the specified transfer observables, a subalgebra of the remaining arms.}
+\pg{08}{The response after forgetting one path}{EXACT REDUCTION TO TWO REAL VARIABLES AND ONE PHASE}
+Centre the prime angles at $x=\theta+cL$. Remove the scalar part of $G$, which cancels in the density. In units of $\lambda$ its traceless part is
+\[
+ H=\begin{pmatrix}z&\bar u\\u&-z\end{pmatrix},\qquad
+ z(x)=\frac{2}{\lambda}\sum_{q>1}\lambda_q
+       \sin(c\log q)\sin(\vv(q)\cdot x).
+\]
+Thus the longitudinal parameter is a signed, coherent sum over the original rational interactions. Set $a=2s\lambda$, $w=\sqrt{|u|^2+z^2}$, $S=\sin(aw/2)/w$ and $C=\cos(aw/2)$. Values at $w=0$ are continuous. Direct multiplication of $CI+\ii S H$ and its adjoint about $\sigma_z$ gives
+\[
+ R_x+\ii R_y=\E_\phi[2u(zS^2+\ii SC)],\qquad
+ R_z=1-2\E_\phi[|u|^2 S^2].
+\]
+Rotating $F$ rotates the transverse component by the same phase. At $F=0$ that component vanishes, and
+\[
+ \boxed{\quad R_z(0,z)=\frac{z^2+\cos(a\sqrt{1+z^2})}{1+z^2}.\quad}
+\]
+The zeros of $F$ are $(\alpha,\beta)=(2\pi/3,-2\pi/3)$ and its negative. These are cancellations of three equal paths, independent of the prime angles.
+
+\subh{Why the modular energy vanishes here}
+With $r_b=|\RR|$,
+\[
+ K=\tfrac12\log(1-\mu^2r_b^2)I+
+       \frac{\operatorname{atanh}(\mu r_b)}{r_b}\RR\cdot\bs .
+\]
+The density has normalized trace one at each momentum. Equal levels therefore give $d=I$ and $K=0$ automatically. The scalar part has no linear tilt. The Pauli derivative at a zero is $\mu\,\partial\RR$. No subtraction of a fitted carrier energy enters this result.
+\pg{09}{Why the infinite tail cannot close the cone}{A UNIFORM TRANSVERSE COORDINATE AT THREE}
+Fix every prime angle other than $x_3$. Use a prime on $z$ for the $x_3$ derivative. The mark $r=3/2$ contributes $A\sin(x_3-x_2)$ with $A=2\sin(c^2)$. The \code{series.py}{directed bound} gives
+\[
+ 0.3273<A<0.3274,\qquad
+ \left\|\binom{z}{z'}-A\binom{\sin(x_3-x_2)}{\cos(x_3-x_2)}\right\|_2<0.242 .
+\]
+Indeed each remaining term costs at most $2\lambda_q|\sin(c\log q)|\max(1,|\nu_3(q)|)/\lambda$. For reduced $q=m/n>1$ with $m\le256$ use $|\sin(c\log q)|\le c\log q$. The sum is below $0.22422$.
+
+\subh{Tail proof}
+For $m>N$, $\lambda_q\le V^{-3}m^{-4}$. Count one copy per label and an additional copy whenever $3^i$ divides $m$ or $n$ for each $i\ge2$. With $l=\lfloor\log_3N\rfloor$ the resulting tail is bounded by
+\[
+ \frac{2}{\lambda V^3}\left[
+ \frac{2}{3N^2}+\frac{l-1}{N^3}
+ +\frac54\frac{27^{-(l+1)}}{1-1/27}\right].
+\]
+The first term includes $1/(2N^2)$ for all marks and $1/(2\cdot3^i N^2)$ for each progression on either side. This integral suffices for denominator multiples at every $i$. Numerator multiples cost an extra $N^{-3}$ for $i\le l$. For larger $i$ bound their whole sum by $\zeta(3)3^{-3i}$. This gives less than $0.01698$ at 256.
+
+\boxx{\tagline{Two roots per level for every spectator angle}
+We have $|z|<0.57$. At each $|z|\le0.075$, $|z'|>\sqrt{(0.3273-0.242)^2-0.075^2}>0.040$. The estimates hold while turning on the remainder continuously. Every such level has exactly two preimages of opposite derivative signs, as for the initial sine.}
+\pg{10}{Excluding other degeneracies}{A GLOBAL TWO-VARIABLE CERTIFICATE}
+By rotation take $F=f\ge0$, $p=f^2\in[0,9]$, $b=z^2\le0.36$. Write $X=|f+\e^{\ii\phi}|^2$. Two components from p.~8 suffice,
+\[
+ I=\frac{R_y}{f}=\E_\phi\frac{f+\cos\phi}{f}
+           \frac{\sin(a\sqrt{X+b})}{\sqrt{X+b}},\qquad
+ Z_b=1-\E_\phi X\frac{1-\cos(a\sqrt{X+b})}{X+b}.
+\]
+Use the continuous limit at $f=0$. Here $Z_b=R_z$. For $139.8\le s\le140.01$, the rational \code{exclusion.csv}{bounds} are
+\[
+ \begin{array}{c|ccc}
+ p &[0,1]&[1,4]&[4,9]\\\hline
+ \text{certificate}& I>0.16 & Z_b<-0.18 & I<-0.056
+ \end{array}
+\]
+Thus every zero must have $F=0$. At $F=0$ the transverse derivative is complex multiplication by a number of modulus above $0.16$.
+
+\subh{How to reproduce the inequalities}
+Set $a_0=1.57177$. At this value expand the two quotients through degree 16 in $X+b$. Extract constant terms with
+\[
+ \E X^m=\sum_{j=0}^m \binom mj^2p^j,\qquad
+ \E \frac{f+\cos\phi}{f}X^m=
+ \sum_{j=0}^m \binom mj\binom{m+1}{j+1}p^j .
+\]
+The first omitted terms in absolute value are at most
+$18\cdot17^{17}a_0^{35}/35!$ and $16\cdot17^{17}a_0^{36}/36!$, respectively. Later ratios are below $1/2$. For the first bound use the second moment formula above term by term with coefficient ratio at most $m+1$.
+
+The \code{exclusion.py}{calculation} converts each polynomial to the Bernstein basis on its rectangle. Positive basis functions sum to one, so the extreme coefficients enclose all values. Add the tail and allow $|a-a_0|\le0.0023$. The $a$ derivatives are bounded by $8,5$ respectively. For $I$ differentiate the numerator with respect to $f$ after differentiating in $a$ and use its zero at $f=0$.
+\pg{11}{A change at a calculable pulse strength}{GAPPED, CRITICAL AND LINEAR RESPONSES}
+The numerator $N(b)=b+\cos(a\sqrt{1+b})$ on p.~8 has
+\[
+ N'(b)=1-\frac{a\sin(a\sqrt{1+b})}{2\sqrt{1+b}}>0.21 .
+\]
+The value $N(0)$ changes sign as $s$ passes
+\[
+ s_c=\frac{\pi}{4\lambda_{3/2}}=139.9133827269\ldots
+\]
+Within the certified interval, $s<s_c$ gives a gap. At $s=s_c$ the longitudinal response is quadratic with coefficient $1-\pi/4$ in $z$. Above $s_c$ there are two roots $z=\pm z_*(s)$, which split as $\sqrt{2\lambda(s-s_c)/(1-\pi/4)}$ to leading order.
+
+\begin{center}\includegraphics[width=.98\linewidth]{transition.pdf}\end{center}
+
+{\small The ordinate is $1000 R_z(0,z)$. The actual state polarization has the additional factor $\mu=-5/13$. The sines and cosines use the full weight of the $3/2$ contact.}
+
+For $139.99\le s\le140.01$ the roots satisfy $0.060<z_*<0.075$. At $s=140$,
+\[
+ \boxed{0.06725<z_*<0.06726.}
+\]
+The bounds follow by evaluating $N$ at the endpoints with rational Taylor enclosures. Monotonicity in $s$ holds in this range. At the two roots $|\partial_z R_z|>0.024$ for the smaller interval about 140.
+
+{\small The use of 140 precedes the present dispersion calculation. The choice of contacts and which arm to omit was exploratory. This is a conditional prediction for a specified preparation.}
+\pg{12}{Eight crossings on every section}{RANK AND ORIENTATION FOR ALL REMAINING PRIME ANGLES}
+Fix $139.99\le s\le140.01$ and all $x_p$ except $x_3$. Use
+$k=(\alpha,\beta,x_3)$ with this orientation. There are two cancellations of $F$, two target values of $z$, and two solutions in $x_3$ for each target by p.~9. Page 10 excludes other solutions.
+
+\subh{The determinant}
+At the cancellations, $\det\partial(\Re F,\Im F)/\partial(\alpha,\beta)=\sin(\beta-\alpha)=\pm\sqrt3/2$. By rotation symmetry the transverse derivative in $F$ is complex multiplication by some $M$ and the mixed derivatives of the transverse and longitudinal parts vanish at $F=0$. Therefore
+\[
+ \det J = \mu^3 |M|^2 \sin(\beta-\alpha)
+              (\partial_z R_z)\,(\partial_{x_3} z).
+\]
+In particular
+\[
+ |\det J|>(5/13)^3(0.86)(0.1)^2(0.024)(0.040)>4.6\,10^{-7}.
+\]
+The two $x_3$ preimages of each level give opposite signs. The count is four of each chirality. It extends down to $s_c<s$ since the longitudinal derivative stays nonzero at each split root. A small smooth change in the measured density preserves each transverse zero of the traceless part by the inverse function theorem. A scalar perturbation could move its energy.
+
+\begin{center}\includegraphics[width=.98\linewidth]{degrees.pdf}\end{center}
+
+{\small The two rows correspond to the two zeros of $F$. The \code{nodes.csv}{illustration} sets the other centred prime angles to zero and truncates at numerator 64. The \code{verify.py}{numerical check} integrates oriented solid angles of the normalized Pauli vector over eight small spheres. The all-mark count above uses no discretization.}
+\pg{13}{Which clock carries two complex amplitudes?}{THE TRACE, THE STATE AND THE ADJOINT ACTION}
+On the retained algebra $\mathcal B$ write $\tau_{\mathcal B}$ for the tracial preparation of p.~7 and $\omega$ for the observed state. In the matrix Hilbert space with Haar integration and tracial inner product,
+\[
+ \Delta_{\omega\mid\tau_{\mathcal B}}^{\ii t} X=d^{\ii t} X,
+ \qquad
+ \Delta_\omega^{\ii t} X=d^{\ii t} X d^{-\ii t}.
+\]
+These follow from the relative formula $L_d R_{d_{\rm ref}^{-1}}$ for densities over a trace, or by diagonalizing the left and right matrices separately. The cocycle against $\tau_{\mathcal B}$ is $d^{\ii t}$.
+
+\subh{The relative clock}
+Each column is an exact two-component complex wave. The generator is $K$ on p.~8. It is fixed once the experiment and the two preparations are fixed. There is no additional matrix evolution fitted to reproduce a dispersion.
+
+\subh{The ordinary observable clock}
+On $M_2$ itself the generator $[K,\,\cdot\,]$ has rates $0,0,\pm2|\bb|$. Its first derivatives at the crossing span the adjoint action of the three Pauli matrices. The identity is invariant, and the other three complex components form the irreducible spin-one representation. There is no common invariant two-plane. This prevents counting the two relative amplitudes as a pair of ordinary observables on that same algebra.
+
+Nevertheless, the traceless part of $K$ can be recovered from the actual modular derivation $\delta(A)=\ii[K,A]$ by
+\[
+ K-\tr_2(K)I=\frac{1}{8\ii}\sum_{j=1}^3[\delta(\sigma_j),\sigma_j].
+\]
+Use $\sum_j\sigma_j K\sigma_j=2\Tr(K)I-K$. This also gives the generator of the determinant-one lift of the modular action continuous from the identity.
+
+\boxx{\tagline{A stronger experiment}
+One additional arithmetic address lets us test a closed column under ordinary modular conjugation. The next page states the choice needed to set its frequency origin.}
+\pg{14}{An observable doublet on the same eight arms}{AN OPTIONAL ARITHMETIC REFERENCE}
+Refine the lower addresses of p.~5 to $1<v<10/9$, with $\ell$ coprime to $2,3,5,13$. Keep their upper partners. For each lower address take also a third address on $C$ by multiplying $(x,y)$ by $u$, where
+\[
+ u=2/3\text{ on seven nonzero residues of }\ell\bmod13,\qquad
+ u=5/9\text{ on the remaining five}.
+\]
+These choices give $6\ell$ or $5\ell$ with $1<v/u<2$. Both are squarefree. The numerator of any allowed square move must be one and its denominator must also be one. Consequently none of the four $A$ contacts acts on this address. The $D$ contact acts there independently of $C$.
+
+\subh{The linking measurement}
+Map the lower addresses to the third by this piecewise rational move and compensate on $I_0$ by $1/u$. This partial isometry preserves total rational charge and commutes with $D_q$. Together with $A_0$ from lower to upper it supplies matrix units. Copy each lower translation to the other two corners by these isometries. This represents the same shift algebra with three levels. In this basis $G$ is the block of p.~6 plus $g(\theta)$ on the third. The three sets are disjoint by divisibility. No pulse connects the third set to the active pair.
+
+The diagonal input kills all off-diagonal and nonidentity shift terms. The relative masses of the three corners are
+\[
+ 1,\qquad 9/4,\qquad
+ \tfrac7{12}\cdot\tfrac32+\tfrac5{12}\cdot\tfrac95=\tfrac{13}8 .
+\]
+Indeed the $\psi$ mass scales by $1/u$ on $C$ and the full $I_0$ is integrated out. The residue is uniform and left unread. After the same pulse and omission the density relative to normalized matrix trace is $\diag(d,1)$. Thus for an observable column $X$ from the third corner to the pair,
+\[
+ \boxed{\quad\sigma_t(X)=d^{\ii t} X .\quad}
+\]
+{\small The residue split balances the zero explicitly. Using only $u=2/3$ gives the same derivative at a carrier $\log(13/12)$. The balanced union has probability
+$\frac{39}{8}\frac{\log(10/9)}{9\zeta(2)Z}\prod_{p=2,3,5,13}\frac{p}{p+1}\simeq1.386\%$. It is a different, deliberately selected experiment.}
+\pg{15}{Propagation at long modular times}{A CLOSED WAVE PACKET IN TRANSFER COORDINATES}
+At a node $k_*$ of p.~12 use the three transverse momenta $\kappa/L$. By p.~8 and the derivative bounds, uniformly for $\kappa$ in compact sets and bounded $t$,
+\[
+ \left\|\exp\big(\ii t L K(k_*+\kappa/L)\big)
+       -\exp\big(\ii t (J\kappa)\cdot\bs\big)\right\|
+ \le C|t|\,|\kappa|^2/L .
+\]
+Indeed the second derivatives of $K$ are bounded. The series for $z$ remains summable after two powers of $\log m$ by p.~9, and $d$ is uniformly positive. Taylor expansion and the integral formula for the difference of unitary groups prove the estimate. It applies to either column on pp.~13--14.
+
+\subh{The limiting equation}
+Use Fourier characters $\exp(\ii n\cdot k)$ for transfers $n$. With this convention the envelope obeys
+\[
+ \partial_t U=-\sum_{a,j}\sigma_a J_{aj}\partial_j U,\qquad
+ \partial_t^2 U=\sum_{i,j}(J^\top J)_{ij}\partial_i\partial_j U .
+\]
+The cone is $y^\top(J^\top J)^{-1} y\le t^2$ in scaled transfer coordinates $y$. A linear change of variables reduces the second equation to the usual wave equation. Nonzero characteristic speeds follow from p.~12.
+
+\subh{Normal packets and the meaning of distance}
+For each fixed choice of the remaining angles use the corresponding root and a compactly supported envelope in $\kappa$, multiplied by $L^{3/2}$ with the Haar normalization. Multiply by any normalized square-integrable amplitude in the other angles. The estimates hold in the resulting direct integral, without concentrating on a Haar-null momentum slice. A small fixed neighborhood in those angles approximates a single $J$ by continuity. Distinct $J$'s need not agree.
+
+{\small The coordinates dual to $(\alpha,\beta,x_3)$ count two relative transfers and the exponent of three in $q$. Conjugation by position phases on $I_1,I_2$ and the first $D$ arm shifts these angles since $\nu_3(r)=1$. The wave moves in the Fourier coefficients of arithmetic arrows. This leaves open physical propagation between spatially separated detectors.}
+\pg{16}{How many low-energy modes are there?}{A THREE-DIMENSIONAL COUNT WITH ALL PRIMES PRESENT}
+Use the energy magnitude of the two relative modular levels. Write $\eta$ for all the remaining angles with product Haar probability, and $m(\dd k)=\dd^3k/(2\pi)^3$. For the $2\times2$ matrix trace normalized to one define
+\[
+ \mathcal N(E)=\int\tr_2\big(\one_{[-E,E]}(K(k,\eta))\big)\,m(\dd k)\dd\eta.
+\]
+This count excludes the identity and the stationary modes of the adjoint action. At each fixed $s_c<s\le140.01$,
+\[
+ \boxed{\quad
+ \mathcal N(E)=\frac{E^3}{6\pi^2}
+   \int\sum_{j=1}^{8}\frac{1}{|\det J_j(\eta)|}\dd\eta
+   +O(E^4).\quad}
+\]
+
+\subh{Proof}
+Near a zero use $\bb$ as the three integration variables. The two energies are $\pm|\bb|+O(|\bb|^2)$ by p.~8, with no linear tilt. For either sign the region lies between balls of radii $E\pm C E^2$. The volume element is $|\det J_j|^{-1}+O(E)$ times Lebesgue measure. Multiply the ball volume by $(2\pi)^{-3}$ and sum over the zeros.
+
+At each fixed $s$ the argument on p.~12 gives a positive lower bound using $z_*(s)>0$. This and bounded second derivatives give uniform local charts. Outside these charts there is a uniform gap by compactness of the angle product and continuity. Thus the same expansion survives integration over $\eta$. Weighting by $d$ instead of the trace changes no leading coefficient.
+
+\subh{A second prediction at the threshold}
+At $s=s_c$ the transverse response has size comparable to $|F|$, while the longitudinal part is $(1-\pi/4)z^2+O(z^4+|F|^2)$. Hence $|\bb|$ is comparable to $|F|+z^2$ near its zeros. The local coordinates $(\Re F,\Im F,z)$ are still regular. Two widths scale as $E$ and the third as $\sqrt E$, giving $\mathcal N(E)\asymp E^{5/2}$. Immediately below threshold the count vanishes for sufficiently small $E$.
+
+{\small A cubic mode count diagnoses the codimension here. The zero set still extends over infinitely many spectator angles.}
+\pg{17}{What has the arithmetic selected?}{CONTROLS AND OPEN QUESTIONS}
+\subh{A small family with a sharp distinction}
+Within this pattern take $m$ equal paths through $C$, keeping $l\ge1$ of them. The retained coordinates are $l-1$ relative angles and the single function $z$ from the fifth type of contact. Each omitted path contributes an independent uniform phase. Three visible paths are necessary for rank three. Keeping every path leaves the constant gap of p.~7. Therefore four paths are minimal for this mechanism. At four, dropping any one gives equivalent results by permutation of the identically prepared middle arms.
+
+Removing the dressing gives $z=0$ and loses one direction. Preparing $C$ with the trace gives $d=I$ and loses all three. Holding the preparation and the observed algebra fixed while varying $s$ through the threshold tests the predicted change from a gap to a quadratic contact to simple crossings.
+
+\subh{The intrinsic claim}
+There is a conditional existence theorem using the original arithmetic coefficients. No momentum-dependent Pauli coupling, chemical potential or finite prime truncation was supplied. Once the indicated algebra and preparation are fixed, Tomita--Takesaki theory gives its clock.
+
+The original data also permit the measurement keeping all four paths. The reference weight respects both choices. Invariance under the actual full postpulse clock would generally exclude this particular reduction. Neither arithmetic neutrality nor permutation symmetry requires a forgotten record. No selection principle for the eight-arm pattern or a common metric across physical probes follows here.
+
+\subh{Two observers do not share all three directions}
+If one observer omits $I_3$ and another omits $I_2$, their transfer algebras are independent of $\phi$ and $\beta$ respectively. Their intersection depends only on $\alpha$ and the prime angles. Its restricted density, obtained by averaging both omitted angles, uses only $(\alpha,z)$. Its Pauli derivative has rank at most two. Indeed the first observer sees variation along $\beta$ at a crossing where the second is insensitive to it. Relabelling the arms identifies the experiments but does not transmit this missing direction.
+
+\boxx{\tagline{A next test}
+Can the same dynamics define an accessible algebra of transfers shared by independent matter probes that preserves the full rank without assigning a common hidden arm?}
+
+{\small \tagline{Checks}
+\code{series.py}{series.py} and \code{exclusion.py}{exclusion.py} provide the rational bounds. \code{verify.py}{verify.py} checks the matrix evolution, degrees and wave approximation on a finite section. \code{figure.py}{figure.py} draws the panels. A finite numerical test is separate from the uniform proofs.}
+\end{document}
