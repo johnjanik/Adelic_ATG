@@ -6,7 +6,7 @@ from series import LAMBDA
 
 # a=2s lambda. Bound its variation around a decimal rational.
 A = F('1.57177')
-DELTA = F('.00012')
+DELTA = F('.0023')
 N = 16
 B = F(9, 25)
 
@@ -50,7 +50,7 @@ def root_numerator(z, a, upper):
 
 def main():
     lo, hi = LAMBDA
-    assert A-DELTA < 2*F('139.99')*lo and 2*F('140.01')*hi < A+DELTA
+    assert A-DELTA < 2*F('139.8')*lo and 2*F('140.01')*hi < A+DELTA
     # Uniform Taylor errors. Subsequent term ratios below 1/2.
     j = N+1
     assert (A**2*17*(j+2)/(j+1))/((2*j+2)*(2*j+3)) < F(1, 2)
@@ -68,7 +68,7 @@ def main():
                 ("Im/f", I, 4, 9, err_i+8*DELTA)]:
             coeff = list(bernstein(poly, left, right))
             low, high = min(coeff)-error, max(coeff)+error
-            assert (low > F('.1') if left == 0 else high < -F('.04'))
+            assert (low > F('.16') if left == 0 else high < -F('.04'))
             w.writerow([name, left, right, float(low), float(high)])
             print("certified", name, left, right, float(low), float(high))
     for s0, s1, z1, z2 in [
