@@ -149,6 +149,8 @@ The entropy of a field state, information accessible to a receiver and the gener
 
 Keep the original arithmetic coefficients and compare the observed spectra before and after omitting a transfer path. The [calculation](../QFT_Benchmarks/12-weyl-doublet/weyl-doublet.pdf) predicts the pulse threshold, transverse node count and cubic low-energy weight of a particular observation. The full transfer algebra retains a fixed gap. An additional arithmetic address turns the relative doublet into an ordinary modular transition. Test whether independent observers can identify the same translations without first specifying which arm they both omit.
 
+The [two-probe study](../QFT_Benchmarks/12-weyl-doublet/common-cone/README.md) finds a uniform gap for different omissions and a symmetric alternative using an arithmetic residue. Opposite residue choices produce the same leading kinetic form but lose the shared transition. A further test is whether the matter interaction itself selects a common residue and an additive momentum frame.
+
 ## What to record for every run
 
 1. Fix the state, accessible algebra and clock. List every external control, including a replica swap, acceleration, cut separation or coupling.

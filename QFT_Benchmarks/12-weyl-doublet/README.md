@@ -29,6 +29,10 @@ The [orientation test](weyl-doublet.pdf#page=12) gives four positive and four ne
 
 **What remains open?** The calculation supplies the overlapping contacts, the window placement and the omitted arm. Two observers omitting different arms have a [common transfer algebra](weyl-doublet.pdf#page=17) with response rank at most two. Propagation in transfer indices, a cubic count and an oriented crossing do not establish three physical spatial dimensions, a universal cone, a physical Fermi energy, or fermionic statistics. The construction starts with complex quantum mechanics. The cost of sharply preparing the sector and observing long modular evolution also remains open.
 
+## Do independent probes share a cone?
+
+[Study 12.B](common-cone/README.md) strengthens the overlap test. When the omitted paths differ the common relative generator has a uniform gap of at least $\log(1.05)$ in absolute value. A symmetric alternative ties the two-level transition to a residue of the fifth transfer. Two choices have equal quadratic kinetic forms and opposite chirality at the same crossing, while their intersection loses the transition. The [Dirac comparison](common-cone/common-cone.pdf#page=16) shows why a fixed calibrated energy cutoff cannot select these modular packets in the regular realization.
+
 ## Reproduce
 
 Use Python with NumPy, SciPy and ReportLab, and a LaTeX installation with pdfLaTeX. Keep the repository layout for the [arithmetic window integrator](../../Black_Hole_Information/direction/arithmetic.py). Run in a writable copy with assertions enabled.

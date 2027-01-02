@@ -55,4 +55,6 @@ The [long-wavelength study](01-chiral-current/long-wave/README.md) proves effect
 
 The [Weyl doublet study](12-weyl-doublet/README.md) derives eight transverse crossings per section in a specified eight-arm preparation. Retaining an additional path preserves a constant gap. Two observations omitting different paths share at most two linear directions in their common transfer algebra.
 
+The [common cone study](12-weyl-doublet/common-cone/README.md) proves a gap when two probes omit different paths. It constructs a wave using a permutation-symmetric residue rule and tests chirality, velocity and calibrated Dirac energy separately.
+
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.
