@@ -2,7 +2,7 @@
 
 [Adelic ATG](../README.md) · [Benchmark roadmap and references](../Black_Hole_Information/QFT_BENCHMARKS.md) · [Arithmetic fluctuation representation](../atg/emergence/README.md)
 
-The roadmap orders eleven tests by the amount of new theory and computation they need. Each folder holds one study. Comparisons 02 and 06 separate the model calculations into subfolders so a reference calculation can be checked independently.
+The roadmap orders the first eleven tests by the amount of new theory and computation they need. Study 12 follows the question of dimension raised by the chiral current series. Each folder holds one study. Comparisons 02 and 06 separate the model calculations into subfolders so a reference calculation can be checked independently.
 
 | Study | Quantity to predict |
 | --- | --- |
@@ -17,10 +17,11 @@ The roadmap orders eleven tests by the amount of new theory and computation they
 | [09 · Transverse scalar field](09-transverse-scalar/README.md) | Separation and enclosing radius of two packets |
 | [10 · Sinh-Gordon theory](10-sinh-gordon/README.md) | Scattering phase and three-particle factorization |
 | [11 · JT gravity with a bath](11-jt-bath/README.md) | Radiation entropy and information recovery during evaporation |
+| [12 · Weyl doublet](12-weyl-doublet/README.md) | Rank, charge and low-energy mode count of the observed modular generator |
 
 ## Reading the results
 
-[01 · Chiral current](01-chiral-current/chiral-current.pdf) passed its held-out profile test at 0.383% weighted absolute error. A [fixed-budget follow-up](01-chiral-current/budget/README.md) passed in 320 of 320 simulated reconstructions with 0.611% median error. It supplies the vacuum calibration separately. The later study briefs describe proposed tests. Their target formulas come from the reference theories.
+[01 · Chiral current](01-chiral-current/chiral-current.pdf) passed its held-out profile test at 0.383% weighted absolute error. A [fixed-budget follow-up](01-chiral-current/budget/README.md) passed in 320 of 320 simulated reconstructions with 0.611% median error. It supplies the vacuum calibration separately. Studies 02 through 11 describe proposed tests. Their target formulas come from the reference theories.
 
 The [chiral entropy study](01-chiral-current/entropy/README.md) treats mixed sources and pure perturbations with signed stress. It gives a conditional prediction for the change of geometric entropy between two cuts.
 
@@ -51,5 +52,7 @@ The [relational frame study](01-chiral-current/relational-frame/README.md) const
 The [regional current study](01-chiral-current/regional-current/README.md) finds stationary circulation and a surviving Bell witness on a moving difference of arithmetic depths. It bounds long jumps and distinguishes the reference modular inclusions from those of the observed state.
 
 The [long-wavelength study](01-chiral-current/long-wave/README.md) proves effective locality and measures transport under the closed pulse. It distinguishes the sharp arithmetic front from the ellipsoid obtained by rescaling low-energy velocities.
+
+The [Weyl doublet study](12-weyl-doublet/README.md) derives eight transverse crossings per section in a specified eight-arm preparation. Retaining an additional path preserves a constant gap. Two observations omitting different paths share at most two linear directions in their common transfer algebra.
 
 For each run record the input state, available operations, calibration data and withheld prediction. Compare the arithmetic answer with an independent reference and a control that could fail. Report arithmetic resolution, physical regulator, measurement precision and preparation cost separately. Keep the code, checks, results and reproduction instructions in the relevant study folder.

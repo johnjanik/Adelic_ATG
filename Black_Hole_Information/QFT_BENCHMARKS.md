@@ -2,7 +2,7 @@
 
 [Browse all model folders](../QFT_Benchmarks/README.md)
 
-Eleven proposed problems, ordered by the amount of new physics and computation needed to get a meaningful answer. The first two are the best starting pair. The sixth is the strongest test of what the modular observations actually identify.
+The first eleven problems are ordered by the amount of new physics and computation needed to get a meaningful answer. The twelfth grew out of the first study. The first two are the best starting pair. The sixth is the strongest test of what the modular observations actually identify.
 
 | Problems | What we already have | What the test adds |
 | --- | --- | --- |
@@ -142,6 +142,12 @@ The present Gaussian fluctuations give a free baseline. A nontrivial phase requi
 This final problem adds dynamical gravity to QFT. Choose a specified evaporating model with a non-gravitating bath. Supply the gravitational action, dilaton normalization, bath coupling and initial state. Compare the time dependence of the radiation entropy and the recovery of an interior perturbation by an exterior observer with the [island calculation](https://arxiv.org/abs/1911.12333).
 
 The entropy of a field state, information accessible to a receiver and the generalized entropy of a gravitational region are different quantities. Report each separately. Agreement in this model would test the information machinery with given gravitational inputs. Deriving Newton’s constant and the four-dimensional area coefficient would remain separate tasks.
+
+## IV. Follow the low-energy geometry of the arithmetic pulse
+
+### 12. [Weyl doublet](../QFT_Benchmarks/12-weyl-doublet/README.md) — can modular dynamics generate three propagation directions?
+
+Keep the original arithmetic coefficients and compare the observed spectra before and after omitting a transfer path. The [calculation](../QFT_Benchmarks/12-weyl-doublet/weyl-doublet.pdf) predicts the pulse threshold, transverse node count and cubic low-energy weight of a particular observation. The full transfer algebra retains a fixed gap. An additional arithmetic address turns the relative doublet into an ordinary modular transition. Test whether independent observers can identify the same translations without first specifying which arm they both omit.
 
 ## What to record for every run
 

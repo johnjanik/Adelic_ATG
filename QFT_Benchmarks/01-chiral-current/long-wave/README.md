@@ -39,6 +39,8 @@ A [graph Dirac operator](long-wave.pdf#page=16) with gradient $d$ satisfying $d^
 
 [How might fields and spacetime emerge together?](fields-and-spacetime.md) considers a possible three-dimensional response of two coupled modes and tests the idea against the protected arithmetic qubit.
 
+The [Weyl doublet benchmark](../../12-weyl-doublet/README.md) develops this proposal with overlapping arithmetic contacts. It tests the rank and propagation of the modular response with and without an unobserved path.
+
 ## Reproduction
 
 Use Python with NumPy, SciPy and ReportLab, plus pdfLaTeX. Keep assertions enabled. The scripts use [01.P](../regional-current/), [01.O](../relational-frame/), [01.N](../valuation-flow/) and the [window integrator](../../../Black_Hole_Information/direction/arithmetic.py). From this folder run
