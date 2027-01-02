@@ -1,0 +1,483 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,mathrsfs}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier,microtype,booktabs,tabularx,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{066B64}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{tint}{HTML}{EDF6F4}
+\definecolor{alert}{HTML}{F9EFE8}
+\definecolor{grey}{HTML}{435F72}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,
+pdftitle={Energy exchange between moving arithmetic regions},
+pdfsubject={Overlapping inclusions, current and entanglement},
+pdfauthor={Adelic ATG research study}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ADELIC ATG\hspace{9pt}/\hspace{9pt}QFT BENCHMARKS}
+\fancyhead[R]{\sffamily\footnotesize\color{grey}CHIRAL CURRENT\hspace{9pt}/\hspace{9pt}01.P}
+\fancyfoot[L]{\sffamily\footnotesize\color{grey}Energy exchange between moving arithmetic regions\hspace{10pt}\textcolor{teal}{\textbar}\hspace{10pt}Adelic\_ATG \texttt{86d29db}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ink}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.105}\raggedbottom\emergencystretch=1.5em
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}\phantomsection\label{sec#1}%
+{\sffamily\bfseries\footnotesize\color{rust}#1\hspace{8pt}/\hspace{8pt}#3\par}
+\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries\raggedright\hyphenpenalty=10000 #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\tagline}[1]{\textsf{\bfseries\color{teal}#1}\enspace}
+\newcommand{\warn}[1]{\textsf{\bfseries\color{rust}#1}\enspace}
+\newcommand{\boxx}[2][tint]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\slink}[2]{\hyperref[sec#1]{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/johnjanik/Adelic_ATG/blob/86d29db303e3a838a5386b4f442aac67fca284a5/#1}{\textsf{\small #2}}}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{\textsf{\small #2}}}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\En}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vac}{\omega}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\code}[2]{\prev{QFT_Benchmarks/01-chiral-current/regional-current/#1}{#2}}
+\newcommand{\res}[1]{\prev{QFT_Benchmarks/01-chiral-current/replenishment/replenishment.pdf}{Shared pulses, #1}}
+\newcommand{\meas}[1]{\prev{atg/measured/atg-measured.pdf}{Measured geometry, #1}}
+\newcommand{\flux}[1]{\prev{QFT_Benchmarks/01-chiral-current/flux/flux.pdf}{Stationary flux, #1}}
+\newcommand{\last}[1]{\prev{QFT_Benchmarks/01-chiral-current/three-record/three-record.pdf}{Three records, #1}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\mt}[1]{\prev{QFT_Benchmarks/01-chiral-current/marked-transfer/marked-transfer.pdf}{Marked transfer, #1}}
+\newcommand{\Af}{\mathbb A_f}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\flow}[1]{\prev{QFT_Benchmarks/01-chiral-current/valuation-flow/valuation-flow.pdf}{Closed pulse, #1}}
+\newcommand{\tran}[1]{\prev{atg/transverse/atg-transverse.pdf}{ATG distance, #1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\egraph}{\mathcal E}
+\newcommand{\Vlog}{V_{\log}}
+\newcommand{\fr}[1]{\prev{QFT_Benchmarks/01-chiral-current/relational-frame/relational-frame.pdf}{Relational frames, #1}}
+\newcommand{\inc}[1]{\prev{atg/inclusions/atg-inclusions.pdf}{Inclusions, #1}}
+\newcommand{\mclock}[1]{\prev{atg/modular/atg-modular.pdf}{Modular clock, #1}}
+\newcommand{\sg}{\sigma}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Trho}{\widetilde\rho}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Jc}{\mathcal J}
+\begin{document}
+\color{ink}
+\pg{01}{Can moving regions exchange positive energy?}{A CONSTRUCTION AND ITS LIMITS}
+\boxx{\tagline{Yes for a specified relational measurement.}
+Use the denominator depth at seven as a moving reference for the depth at three. Four overlapping regions on this difference carry a circulating energy current. Their mean energies remain constant. An entangled pair can be recovered from the same stationary state.}
+
+No external trajectory, time-dependent cut or stream of new systems is needed. Both depths move under the one closed pulse of \flow{p.~2}. We use the positive graph energy of \fr{p.~12}. The observer chooses the two primes, their order, the overlap and the readout. The modular inclusions allow these choices and also allow zero current.
+
+\subh{Quantitative results for one triple}
+The results hold after a single 42-bit frame measurement, averaged over its outcomes in the late-time limit. Bounds include all rational moves.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Quantity & Lower bound\\\midrule
+\hyperref[sec09]{Sum of four oriented energy currents} & $1.31\,10^{-5}$\\
+\hyperref[sec10]{Current before reducing positions modulo a period} & $4.52\,10^{-5}$\\
+\hyperref[sec11]{Signed current on a cycle of 64 cells} & $4.31\,10^{-5}$\\
+\hyperref[sec13]{Accepted Bell fidelity, one triple} & $0.5290$\\
+\hyperref[sec13]{Accepted Bell fidelity, two locally neutral copies} & $0.5375$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Currents use pulse units. The three current observables have different normalizations. The two Bell fidelities exceed the separability threshold $1/2$. Current and Bell tests may be made on separate repetitions of the same preparation.
+
+\boxx[alert]{\warn{What has yet to emerge}
+The exact graph energy has tails outside every bounded neighborhood. We bound the error of a local replacement. The reference modular clock fixes the energy and the position cuts. The matter pulse generates transport. Requiring the overlapping blocks to respect the actual state's own clock creates an obstruction on \slink{15}{p.~15}. These results do not give a spacetime stress tensor.}
+\pg{02}{One closed system and two clocks}{THE SPECIFIED MODEL}
+Use three copies of the Haar crossed product of $(0,\infty)\times\Af$ by positive rational multiplication. Let $U_q$ move a point $(x,y)$ to $(qx,qy)$. Put $\ell=\log(x_1/x_2)$, $\eps=\pm1$ and
+\[
+ J_q=U_q\otimes U_q\otimes U_{q^{-2}},\qquad
+ T_q=\e^{\ii\eps\ell\log q}J_q.
+\]
+The log ratio is invariant. The $T_q$ form a representation, equivalent to $J_q$ by the product gauge $\exp(\ii\eps((\log x_1)^2-(\log x_2)^2)/2)$.
+
+\subh{One preparation}
+Write $v=1/x$ and $L_j=\operatorname{lcm}(1,\ldots,j)$. In the window
+$W=\{v\ge1,\ y\in L_{\lfloor v\rfloor}\Zhat\}$ the states $\psi,\tau$ integrate the identity coefficient against $\dd v\,\dd y/(Zv)$ and $\dd v\,\dd y/(Vv^2)$, respectively. Start with $\rho_0=\psi\otimes\tau\otimes\psi$ by compression. The normalizers are $Z=0.96857439\ldots$, $V=0.60240889\ldots$.
+
+\subh{Matter evolution}
+For $q>1$ put $w_q=1_W U_q1_W$, $b_q=\tau(w_q^*w_q)$ and $\lambda_q=b_q^2 b_{q^2}$. Set $\lambda_{1/q}=\lambda_q$, $\lambda_1=0$. Then
+\[
+ G=\sum_q\lambda_q T_q,\quad \Lambda=\sum_q\lambda_q,\quad
+ h=\Lambda I-G\ge0,\quad
+ \rho_s(A)=\rho_0(\e^{\ii s h} A\e^{-\ii s h}).
+\]
+All sums run over positive rationals unless indicated. At height $H(q)=\log n$, $n$ the larger reduced part, $0<\lambda_q\le V^{-3}n^{-4}$ for $n>1$. In particular $\Lambda$ and every log moment are finite.
+
+\boxx{\tagline{Reference modular motion}
+The faithful product weight with Haar density $1/(x_1 x_2 x_3)$ multiplies an arrow $(a,b,c)$ by $(abc)^{-\ii t}$. It fixes every $T_q$, every position function and $h$. The state $\rho_0$ has restricted support. Its role differs from that of the faithful weight. See \mclock{pp.~2--7}.}
+\pg{03}{Let one prime supply the moving cut}{NO PRESCRIBED TRAJECTORY}
+At a prime $p$ set $N_{ip}=\nu_p(y_{i,p})$, $t_{ip}=(-N_{ip})_+$ and define
+\[
+ R_p=\left|\lceil t_{3p}/2\rceil-\max(t_{1p},t_{2p})\right|,
+ \qquad Q=R_3-R_p,\qquad p=7\ \text{unless specified}.
+\]
+Here $R_p$ is the magnitude of the minimum-return exponent in \fr{p.~4}. On the union of rational pulse translates of the seed only one of the two nonnegative terms can be nonzero. Extend $R_p$ elsewhere by the sum of these terms. Their changes have opposite signs, so the one-step bound below still holds.
+
+\subh{How far can one mark move a boundary?}
+For initial nonnegative valuations $u_i$, put $d=\nu_p(q)$ for the displacement. The triple becomes $(u_1+d,u_2+d,u_3-2d)$. Thus $R_p$ is the distance of $d$ from the interval
+$[-\min(u_1,u_2),\lfloor u_3/2\rfloor]$. A further move by $z$ changes $R_p$ by at most $|\nu_p(z)|$. Both depths are available on the same triple. A change of $R_p$ slides every selected band of $R_3$ by the same amount.
+
+\begin{center}\includegraphics[width=.98\linewidth]{cuts.pdf}\end{center}
+
+For a period $M$ let $P_j=1_{\{Q=j\bmod M\}}$ and $F_j=(P_j+P_{j+1})/2$. The $F_j$ sum to the identity. An actual interval of $Q$ gives an unwrapped region. A cyclic region is a repeated union of intervals, with unbounded spatial range.
+
+{\small Different denominator vectors have distance one in the \tran{pp.~2--3} metric. Every $[0,1]$-valued test of these vectors has Lipschitz constant at most one, including the overlapping coefficients above.}
+\pg{04}{The overlapping modular inclusions}{REFERENCE WEIGHT AND CONDITIONAL EXPECTATIONS}
+Let $\Mcal$ be the full three-arm algebra and $\mathcal D$ its position diagonal. For any position region with projection $P$ define
+\[
+ \mathcal N_P=P\Mcal P\ \oplus\ (1-P)\mathcal D,\qquad
+ E_P(A)=PAP+(1-P)E_{\mathcal D}(A).
+\]
+Here $E_{\mathcal D}$ retains the identity arrow. The observer has coherent operations within the region and position information elsewhere. For the four regions use $P=P_j+P_{j+1}$, distinguishing the support projection from the half-weight $F_j$.
+
+\subh{Why these are genuine inclusions}
+The two summands give a normal faithful conditional expectation. Both the Haar trace and the reference weight depend only on the diagonal and are preserved. Finite-weight diagonal projections exhaust the identity, so the restrictions are semifinite. Each $\mathcal N_P$ is invariant under the reference modular group and the restricted clock agrees with the ambient one. For two projections $P,B$ in the diagonal,
+\[
+ P\le B\ \Longrightarrow\ \mathcal N_P\subseteq\mathcal N_B,\qquad
+ E_PE_B=E_BE_P=E_{PB},\qquad
+ \mathcal N_P\cap\mathcal N_B=\mathcal N_{PB}.
+\]
+Indeed the off-diagonal part surviving both compressions is exactly the part with both endpoints in the intersection. The standard comparison and gluing tests therefore work for any number of regions.
+
+\subh{What moves?}
+These are fixed relational rules on the joint system. Conditional on a reference reading they describe moving regions on the other coordinate. The reference weight also admits conjugated nets $\e^{-\ii sh}\mathcal N_P\e^{\ii sh}$ since $h$ belongs to its centralizer. Carrying an observable by this exact motion cancels its evolution in the moving expectation.
+
+\boxx[alert]{\warn{No half-sided propagation from this clock}
+The countable rational phases recur simultaneously along a sequence of forward times tending to infinity, by successive finite torus recurrence. Their implementations converge strongly to the identity in the regular representation. Hence forward invariance implies both-sided invariance by strong closure. See \inc{p.~3}. The present inclusions use the two-sided action.}
+\pg{05}{Energy exchanged between positive terms}{THE CONTINUITY EQUATION}
+Use the positive normal map of \fr{p.~12}, now applied to the overlapping partition on p.~3,
+\[
+ \EE(F)=\tfrac12\sum_q\lambda_q(I-T_q)^*F(I-T_q),\qquad
+ H_j=\EE(F_j),\quad H_j\ge0,\quad \sum_j H_j=h.
+\]
+It is bimodular over the commuting shift algebra. Convergence in norm for finite partitions follows from summability. This assignment splits each edge energy between its endpoints. Its spectral zero agrees with that of $h$ since the Fourier symbol of $h$ vanishes at the trivial character.
+
+\subh{The current of the split itself}
+Define positive orientation from $a$ to $b$ by
+\[
+ \boxed{\quad J_{ab}=\ii[H_a,H_b]=-J_{ba},\qquad
+ \frac{\dd}{\dd s}\rho_s(H_a)=-\sum_b\rho_s(J_{ab}).\quad}
+\]
+This follows by inserting $\sum_b H_b=h$ in the Heisenberg derivative. Positive regional energies allow signed currents. For any union of labels only crossings of its boundary contribute. The current uses neutral joint moves and their products. No arm Hamiltonian is being exchanged separately.
+
+If the observer also adjusts $F_a(s)$ with an external schedule, the right side acquires $\rho_s(\EE(\partial_s F_a))$. The difference $Q$ already includes the reference motion through its own commutator, so no such term is needed here.
+
+\subh{A circulation test}
+On the four-cycle measure
+\[
+ I_4=\sum_{a=0}^3 J_{a,a+1},\quad
+ K=\sum_{a=0}^3\ii^a H_a,\qquad I_4=\tfrac12[K^*,K].
+\]
+Expanding the commutator cancels opposite pairs and counts each oriented neighbor twice. Its expectation could in principle vanish. Pages 8--9 prove a positive value in the specified direction.
+
+\boxx{\tagline{Locality still needs proof}
+$H_j$ involves both endpoints even if only one lies inside the region. It need not belong to $\mathcal N_{P_j+P_{j+1}}$. Pages 11--12 give a controlled neighborhood and explain the obstruction to exact support.}
+\pg{06}{The stationary experiment}{THE LATE-TIME RULE FOR ALL PRIMES USED HERE}
+On the compact dual of the positive rationals use independent Haar angles $\theta_p$, $\chi_q=\exp(\ii\sum_p\nu_p(q)\theta_p)$, and write
+\[
+ g=\sum_q\lambda_q\chi_q,\quad h(\theta)=\Lambda-g,\quad
+ V_p=\partial_{\theta_p} g=-2\sum_{q>1}\lambda_q\nu_p(q)\Im\chi_q .
+\]
+By \flow{pp.~3--6}, the three evolved levels divided by $s$ tend in strong resolvent sense to $(V_p,V_p,-2V_p)$. Each $V_p$ has no atoms. In particular $R_p/s$ tends in law to $|V_p|$. The reference at seven genuinely moves. No independence of $V_3$ and $V_7$ is assumed.
+
+\subh{Evaluating a finite word}
+Use position functions of signs and periodic levels at finitely many primes, local rational arrows, the invariant log phase characters of $\ell$ and bounded functions of $N_{1p}-N_{2p}$. These generate the late-time test algebra. Move arrows to the right. Only net arrows $J_q$ can contribute on the diagonal start. For $T_q$ insert $\chi_q$ in the angle integral. For $J_q$ include also the seed phase $\exp(-\ii\eps\ell\log q)$.
+
+In the position part use the velocity signs. Average initial levels translated by $(d_p,d_p,-2d_p)$ over independent uniform displacement residues at the required periods, independent of the angles. Forward differences are exactly invariant under every $T_q$ and may be evaluated on the seed. Their sign selects the maximum on p.~3. The rule includes fixed offsets. For denominator functions involving half a level use twice the period.
+
+This is the limit proved in \fr{p.~7}. Sign cuts converge strongly outside the velocity zero sets. Nontrivial combined periodic twists give oscillatory phases $s(g(\theta+\eta)-g(\theta))$. The difference has absolutely continuous law by finite-variable analyticity, the independent tail law and a nonzero prime coefficient. Only zero twists survive, giving the uniform residue average. Norm approximation covers the summable series.
+
+\boxx{\tagline{Tail slopes}
+Write $\sigma=\sgn(-V_3)$ and $\tau'=\sgn(-V_p)$. For fixed $q$, $k=\nu_3(q)$, $t=\nu_p(q)$, the change in $Q$ becomes
+$-\sigma k+\tau' t$. The finite set of exceptions near the change of each slope has vanishing weight, including in shifted expectations by Cauchy--Schwarz.}
+\pg{07}{A stationary state after a finite reading}{SIX POINTERS ON A SINGLE TRIPLE}
+At each of $2,3,p$ read $t_{1p'}$ and $\lceil t_{3p'}/2\rceil$ where $p'$ denotes the prime being measured. Each pointer has 128 outcomes. For an integer input $x$ the amplitude for outcome $j$ is $f(x-j\bmod128)$, where
+\[
+ f(u)=\sqrt{2/16}\sin((u+1)\pi/16),\quad 0\le u<15,
+ \qquad f(u)=0\quad\text{otherwise}.
+\]
+The squared responses sum to one. There are 42 bits of reports. Every effect has bounded transverse precision. The reference and the arms are all internal. The instrument is a specified measurement.
+
+\subh{The limiting channel}
+Let $\Phi$ forget the reports after recording them and $\omega(A)=\lim_{s\to\infty}\rho_s(\Phi(A))$. Put $c(n)=\sum_u f(u)f(u+n)$ with cyclic indices. For each mark $q$, exactly one of the two depths at each measured prime is active in the limit. Its displacement equals $\pm\nu_{p'}(q)$. Hence the averaging rule on p.~6 simply acquires the factor
+\[
+ C_q=c(\nu_2(q))c(\nu_3(q))c(\nu_p(q)).
+\]
+This factor is independent of the signs, initial levels and displacement residues. The cyclic autocorrelation is the characteristic function of an independent discrete angle at each measured prime, with probabilities $|\sum_u f(u)\exp(2\pi\ii ju/128)|^2/128$. In shift symbols one can therefore replace $\theta$ by $\theta+\xi$, keeping the original branch signs.
+
+\subh{Why stationarity survives}
+Conjugating a test by $T_z$ leaves its net arrow and invariant phase unchanged for contributing words. The translated periodic factors simply permute the uniform displacement residues. All other words still vanish. Thus $\omega$ is invariant under each such conjugation. The $T_z$ centralize $\omega$, hence so do $h$ and its exponential. The same argument gives stationarity without readout. Haar invariance also preserves the full law of $h$.
+
+\boxx[alert]{\warn{Quantifiers}
+This statement concerns the limiting state after one frame reading, averaged over outcomes, on the stated algebra. It covers any subsequent fixed time delay. It does not assert stationarity under continuous monitoring.}
+\pg{08}{The four-region current in Fourier variables}{A COMPUTABLE SIGN TEST}
+Put $\alpha=\pi/2$, $Z_Q=\exp(\ii\alpha Q)$ and $\gamma_q=\alpha(\sigma k-\tau' t)$ with the signs on p.~6. On a fixed sign sector the finite-shift identities can be used inside limiting expectations. There $Z_Q T_q Z_Q^*=\exp(-\ii\gamma_q)T_q$. The limit ignores all bounded-level boundary terms.
+
+\subh{A difference of squares}
+For sharp cells first use $K_0=\EE(Z_Q)$. Moving $Z_Q$ left gives $K_0=Z_Q A_+$ with
+\[
+ A_\pm=\tfrac12\sum_q\lambda_q(1-\e^{\mp\ii\gamma_q}\bar\chi_q)(1-\chi_q).
+\]
+Both symbols are real by inversion. Thus $K_0^*K_0=A_+^2$ and $K_0K_0^*=A_-^2$. For the overlapping cells $K=(1-\ii)K_0/2$. Consequently
+\[
+ \omega(I_4)=\tfrac12\E[D S],\quad
+ D=\sum_q\lambda_q\sin\gamma_q\Im\chi_q,\quad
+ S=\sum_q\lambda_q\frac{1+\cos\gamma_q}{2}(1-\Re\chi_q).
+\]
+Here $D=A_+-A_-$ and $S=(A_++A_-)/2$. Evaluate characters at $\theta+\xi$ after the reading and at $\theta$ before. The original signs are always used.
+
+\subh{Keep the dependence between primes}
+Let $s_k=\sin(\alpha k)$ and $u_k=\cos(\alpha k)$. For each mark set
+\[
+ a=s_ku_t,\quad b=u_ks_t,\quad c=(1+u_ku_t)/2,\quad e=s_ks_t/2.
+\]
+Define $D_a=\sum\lambda_q a\Im\chi_q$ and $S_c=\sum\lambda_q c(1-\Re\chi_q)$, and likewise for $b,e$. Then
+\[
+ D=\sigma D_a-\tau' D_b,\qquad S=S_c+\sigma\tau' S_e .
+\]
+The estimates below keep the mixed term $S_e$. The uniform displacement residues also give invariance under rotation of all four labels by one. Hence each neighbor current equals $\omega(I_4)/4$ and each opposite current vanishes by antisymmetry.
+\pg{09}{Certifying the direction of exchange}{A LOWER BOUND WITH THE FULL SERIES}
+Write $\lambda=\lambda_{3/2}$. With $\phi=\theta_3-\theta_2$,
+\[
+ \E|V_3|\ge\E[-V_3\sgn(\sin\phi)]\ge4\lambda/\pi
+ >\mu=14(0.0056134)/11 .
+\]
+Indeed only odd powers of $3/2$ and their inverses survive. Each contributes with the same sign since $\E[\sgn(\sin\phi)\sin(n\phi)]=2/(n\pi)$ for positive odd $n$. The \flow{p.~8} bounds give $\E V_3^2<0.0000695$. Write $s_*=\sqrt{0.0000695-\mu^2}$.
+
+Set $C=\E S_c$, $s_c=\operatorname{sd}(S_c)$ and $\delta=\|D_a+V_3(\theta)\|_2$. By Cauchy--Schwarz, using $\sigma(-V_3)=|V_3|$,
+\[
+ \begin{aligned}
+ 2\omega(I_4)\ \ge\ &
+ C\mu-s_c s_*\\
+ &-\sqrt{C^2+s_c^2}\,(\delta+\|D_b\|_2)\\
+ &-(\|D_a\|_2+\|D_b\|_2)\|S_e\|_2.
+ \end{aligned}
+\]
+The first line bounds $\E[|V_3|S_c]$. The next bounds the velocity and reference errors. The last covers the mixed term without factoring any sign probabilities.
+
+\begin{center}\small
+\begin{tabularx}{.94\linewidth}{@{}Xr@{}}
+\toprule
+For $p=7$ after the 42-bit reading & Directed bound\\\midrule
+First line & $>7.0735\,10^{-5}$\\
+Absolute cost of second line & $<3.8779\,10^{-5}$\\
+Absolute cost of third line & $<0.5746\,10^{-5}$\\
+\midrule
+Sum of the four neighbor currents & $\boldsymbol{>1.310\,10^{-5}}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The \code{motion.py}{directed computation} uses Parseval with independent angular noise, as detailed on \slink{18}{p.~18}. The same inequalities hold without the reading because the upper noise estimate also covers zero noise. Every region has mean energy $\Lambda/4$ in the limit. The equal incoming and outgoing currents cancel exactly.
+\pg{10}{Does the current survive unwrapping?}{TRANSPORT BEFORE ANY RESIDUE IDENTIFICATION}
+A four-cycle can conceal long jumps. Use the unbounded relative depth $Q$ itself and its bounded energy transport operator
+\[
+ B=\EE(\ii[h,Q]).
+\]
+Here $\ii[h,Q]$ is defined first on finite orbit supports. The displacement bound on p.~3 gives norm convergence with majorant $\sum_q\lambda_q(|k|+|t|)$. For the unbounded first moment use the quadratic form on that core, where $\ii[h,\EE(Q)]=B$. The bounded commutator also follows by limits of clipped coordinates in the strong topology.
+
+On the two tails, p.~6 gives
+\[
+ \omega(B)=\E\big[h(\theta+\xi)
+  \{-\sigma V_3(\theta+\xi)+\tau' V_p(\theta+\xi)\}\big].
+\]
+Without the reading the braces equal $|V_3|-|V_p|$. The angle perturbation keeps Haar measure. With $\delta_V=\|V_3(\theta+\xi)-V_3(\theta)\|_2$,
+\[
+ \omega(B)\ge\Lambda\mu-\|g\|_2s_*
+  -\sqrt{\Lambda^2+\|g\|_2^2}\,(\delta_V+\|V_p\|_2).
+\]
+At seven this exceeds $4.52\,10^{-5}$. The positive direction therefore survives before folding the coordinate.
+
+\begin{center}\includegraphics[width=.96\linewidth]{rates.pdf}\end{center}
+{\small Values in the \code{motion.csv}{comparison} are lower bounds. Their ordering need not rank the true currents. Exchanging the two depths negates $B$. A specific bounded interval of $Q$ loses its mass since $V_3\pm V_p$ have no atoms by the same analytic argument as on p.~6. Thus $B$ describes integrated transport, with no sustained deposit in a fixed interval.}
+\pg{11}{A current on genuinely overlapping neighborhoods}{CONTROL OF LONG JUMPS}
+Use $M=64$ cells and let $d_{ab}$ be the shortest signed integer congruent to $b-a\bmod M$, with zero for antipodes. Define $I_M^{\rm dist}=\tfrac12\sum_{a,b}d_{ab}J_{ab}$. This signed moment counts a jump over several boundaries once per crossing. For the numerical example truncate all reduced numerators and denominators at $N=4096$, keeping the original weights. Use subscript $N$ for the truncated map, Hamiltonian and currents.
+
+\subh{Finite propagation of the energy operators}
+A mark changes $Q$ by at most $r=\lfloor\log_3 N\rfloor+\lfloor\log_7 N\rfloor=11$. Thus $H_{a,N}$ is supported on bins $a-r$ through $a+1+r$, a proper 24-cell neighborhood. It belongs to the corresponding algebra on p.~4 on the pulse support. Disjoint neighborhoods commute. Since $2r+1<32$, every contributing pair has unambiguous signed distance and
+\[
+ I_{M,N}^{\rm dist}=\EE_N(\ii[h_N,Q]).
+\]
+To prove this, first lift labels to the integer line. There $\sum H_{a,N}=h_N$ and $\sum a H_{a,N}=\EE_N(Q-1/2)$. Expanding the commutator of these sums gives the signed moment. Only terms separated by at most $2r+1$ survive, so folding preserves every weight. Work first on finite orbit supports and use the bounded commutator.
+
+\subh{Restoring all marks}
+Write $d=V^{-3}/N^2$, $b=2d(\log N+1/2)$, upper bounds on the omitted weight and its $|k|+|t|$ moment by integration. With $L=0.023387>\Lambda$,
+\[
+ \|B-B_N\|\le 2d(2L\log N+b)+2Lb,\qquad
+ \|I_M^{\rm dist}-I_{M,N}^{\rm dist}\|\le4MLd.
+\]
+The first inequality uses $\|\EE\|\le2L$. For the second expand $I_M^{\rm dist}=\ii\sum d_{ab}H_aH_b$. For fixed marks each of the 16 shift products has translated weights $F_a(X')F_b(X'')$ summing to one. Use $|d_{ab}|\le M/2$, the factor $1/4$ and omitted pair mass at most $2Ld$.
+\pg{12}{What locality and measurement cost mean}{FROM THE 64-CELL TEST TO THE FULL GRAPH}
+The \code{range.csv}{two errors} on p.~11 total less than $2.07\,10^{-6}$. The full 64-cell current exceeds $4.31\,10^{-5}$. By simultaneous rotation invariance the mean signed flow across each directed boundary exceeds $6.73\,10^{-7}$ when shortest paths route the jumps and antipodes use the symmetric split. This value is a current through a repeated set of cuts. It includes long jumps.
+
+\subh{A local approximation with a controlled error}
+The truncated operators have the exact continuity equation under $h_N$. Under $h$ the derivative of each truncated regional energy differs from that equation by at most $2\|h-h_N\|\|H_{a,N}\|\le8Ld$. The limiting state and the error bounds always use the original evolution. No replacement of the state by a long-time approximation to the truncated walk is justified or needed.
+
+For any fixed precision the estimates permit a finite choice of height and a sufficiently large period. A finite current is a sum of terms with at most two net rational factors from the two energy operators, each with label at height at most $\log N$ before the third arm's exponent is applied. Translated denominator predicates have finite Lipschitz bounds from the distortion of the first detection scale. The bounds are independent of pulse time.
+
+\subh{How to measure a dressed current}
+The invariant phase $\ell$ can be calibrated initially as on \fr{p.~15}. Read each $-\log x_i$ for the forward arms on a fixed finite mesh, using overlapping amplitudes and an overflow flag. Forgetting these records leaves the initial diagonal preparation unchanged. If the mesh is $\delta$ and no overflow occurs, a product with net log label at most $2\log N$ incurs phase error at most $4\delta\log N$. Multiply by the finite sum of coefficient norms and add the overflow error, at most twice that sum times the overflow probability. Both errors can be made smaller than a given margin independently of time.
+
+\boxx[alert]{\warn{Resource boundary}
+This is joint access to bounded-height operators at a specified accuracy. A compact detector of fixed range still loses the signal. No uniform gate count as precision increases or spatially separated implementation follows. The calibration is an extra early measurement for estimating dressed currents.}
+\pg{13}{The same stationary state retains entanglement}{HERALDED PAIRS AFTER THE REGIONAL READING}
+Use the pair experiment of \fr{pp.~8--9} on $\omega$. At three group each forward negative level as $-2j+a$ with $a=0,1$, $j\ge1$. Compare $j\bmod4$ on the two arms, keeping matching reports. The bit raise is the bare shift $U_{3/2}$ on bit zero. The third arm uses an eight-outcome phase analyzer for $U=U_{(3/2)^{-2}}$. It measures effects $A_h^*A_h/8$ with
+\[
+ A_h=\sum_{l=0}^6\tfrac12\sin((l+1)\pi/8)\e^{-2\pi\ii hl/8}U^l .
+\]
+Multiplying the forward raise by the reported phase yields first moment $\kappa U$, $\kappa=\cos(\pi/8)$. This uses only fixed arrows and denominator predicates.
+
+\subh{How much coherence remains?}
+Let $A,B$ now be the original forward valuation laws modulo eight at three, and $W_{ab}=\sum_j A_{a-j}B_{b-j}$ over those residues. Write $(W_{00},W_{01},W_{10},W_{11})=(a,b,c,a)$. The matched diagonal is $(a,b,c,a)/4$. Its only possible off-diagonal pair is $00,11$ and the conjugate. By p.~7 the original matrix element becomes
+\[
+ \frac{\ii\kappa\eta m z}{4},\quad
+ \eta=\cos^2(\pi/16),\qquad
+ z=\E_0[1_{u_1=u_2\bmod8}\e^{-\ii\eps\ell\log(3/2)}].
+\]
+Indeed only two and three change on that mark. Here $m=\E[\sigma\sin\phi]>0.545$, $\Re z>0.44536$, and $a>0.4661$ by \flow{p.~8} and \fr{p.~17}. The Bell fidelity $(a+\kappa\eta m\Re z)/(2a+b+c)$ exceeds $0.5290$ with acceptance above $32.22\%$.
+
+On two copies keep local words $01,10$. Use the opposite third-arm arrows in a single analyzer. The sitewise log charges cancel. The fidelity $(a^2+\kappa|\eta m z|^2)/(2a^2+2bc)$ exceeds $0.5375$ with acceptance above $3.11\%$. This certifies entanglement between arms with assistance. A tensor factorization of the overlapping regions is not implied.
+\pg{14}{Does the earlier 49-bit readout also pass?}{A SEPARATE CHECK OF THE PREVIOUS INSTRUMENT}
+The \fr{p.~16} instrument measures paired levels modulo 128 at three and uses width seven at two, with two pointers on the third arm there. For direct comparison use the one-prime cycle $Q=R_3$. Keep the forward negative event and matched reports modulo four before the Bell analyzer. We bound the current in this accepted sample. This check does not assume that this sharper postselection gives a stationary state.
+
+\subh{All aliases of the paired labels}
+Write $k=\nu_3(q)$ and orient odd marks by $k=1\bmod4$. Equality of the third-prime records across the shift requires $k=0,\pm1\bmod256$ on the negative branch. For $k=1\bmod256$ both forward levels must start on bit zero. Matching then costs $a/2$ from the initial residues and displacement parity. The negative sign branch is still to be integrated. The remaining attenuation $A_q$ is a squared cyclic autocorrelation at two in $[0,1]$ with $A_{3/2}=\cos^2(\pi/8)$. Set $A_q=0$ for the other oriented odd labels.
+
+Let $\lambda_j$ be the coefficient vector on the class $k=j\bmod4$ and $L_j'=\|\lambda_j\|_1$. In the $DS$ expansion on p.~8, products of two odd modes of the same orientation have degree two modulo four and are erased. Opposite orientations cancel in degree zero. The odd coefficient for the sine series is
+\[
+ b=(L_0'+L_1')\lambda_1-\lambda_1*\lambda_0 .
+\]
+Thus the unnormalized circulation is
+$a\sum b_q A_q m_q/4$, where $m_q=\E[\sigma\Im\chi_q]$. This uses $\E[1_{V_3<0}\Im\chi_q]=m_q/2$.
+
+\subh{Lower bound}
+Parseval gives $\sum m_q^2\le1/2$ on these representatives. Outside $3/2$ the coefficient norm of $\lambda_1$ is at most $\lambda\sqrt{0.1+(0.17/3)^2}$ by \flow{p.~8}. Apply Cauchy--Schwarz to that remainder and Young's inequality to the convolution. Explicitly put $u=\sqrt{0.1+(0.17/3)^2}$ and $z_*=\cos^2(\pi/8)0.545-u\sqrt{1/2-0.545^2}$. The resulting lower bound is
+\[
+ \frac{a\lambda}{4}\left[z_*(L_0'+L_1')-\sqrt{(1+u^2)/2}\,L_0'\right].
+\]
+The \code{bounds.py}{directed sums} give $L_0'<0.00485$, $L_1'>0.00859$. The current exceeds $4.6\,10^{-7}$ before normalization and $1.43\,10^{-6}$ conditionally.
+\pg{15}{Which modular clock can preserve these cuts?}{THE REFERENCE WEIGHT VERSUS THE OBSERVED STATE}
+The overlapping algebras on p.~4 respect the common arithmetic weight. Suppose instead that a faithful normal state on the full factor makes all these same inclusions modularly invariant under its own clock. For the four support projections $B_j=P_j+P_{j+1}$ this implies that the $B_j$ belong to its centralizer. Indeed they are central in their respective subalgebras, and the restricted modular action fixes the center. Intersections $B_j B_{j-1}=P_j$ then centralize the state too.
+
+\subh{A detectable contradiction}
+Take a position projection $P$ onto the events
+\[
+ N_{1,3}\le-2,\qquad N_{2,3}\le-2,\qquad N_{3,3}\ge2 .
+\]
+On $P$ the bare move $J_r$, $r=3/2$, lowers $R_3$ by one and leaves $R_7$ fixed. Thus $P_j J_r P P_j=0$ for every cell. The hypothetical state must have zero expectation on $J_rP$.
+
+The late experiment on p.~7 instead gives
+\[
+ \omega(J_rP)=\tfrac{\ii}{2}\eta m\,\E_0[\e^{-\ii\eps\ell\log r}].
+\]
+The absolute value exceeds $0.256$ since $\E_0\ell^2<0.253$. Before the reading it exceeds $0.266$. The level cuts have bounded transverse precision, even the fixed positive threshold at two levels. The gap is a norm lower bound against any state centralizing the cells. A projective readout of the exact four cells with discarded outcomes would enforce this loss. The pointer on p.~7 deliberately leaves adjacent alternatives partly coherent.
+
+\boxx[alert]{\warn{Scope of the contradiction}
+The limiting state is singular on unrestricted positions. We use a measured matrix element to rule out approximation by faithful normal states with those exact centralizer identities. This argument does not assign a faithful normal modular operator to the singular limit. Other choices of region algebras can have different centers.}
+
+Consequently modular consistency with the reference is achievable. Requiring these same sharp boundaries to remain central for the actual state loses an observed coherence. The pulse is a neutral matter evolution in the reference centralizer. Its dynamics is additional information beyond the reference modular group.
+\pg{16}{Why a fully comoving frame loses the current}{EXACT AND ASYMPTOTIC CANCELLATION}
+An exact frame on the seed orbit is $C(X)=\prod_p p^{\min(N_{1p},N_{2p})}$, finite almost surely by \fr{pp.~4, 17}. It satisfies $C(J_q X)=qC(X)$. Each position effect depending only on $J_{1/C(X)}X$ commutes with every $T_q$. Its energy is $Fh$, and all such energies commute. Every pair current between these regions vanishes identically.
+
+\subh{The minimum-return frame has the same limit}
+Let $\hat q$ be the least absolute-exponent return of \fr{p.~4}, using the signed expression inside the absolute value of $R_p$ at each prime. For a fixed $z$, the endpoints of the permissible interval at a prime are
+\[
+ L_p=-\lfloor N_{3p}/2\rfloor,\qquad
+ U_p=\min(N_{1p},N_{2p}).
+\]
+They shift by $\nu_p(z)$ together. Unless the interval approaches zero within $|\nu_p(z)|$ or straddles it, the nearest endpoint translates exactly. Both endpoints divided by $s$ converge jointly to $V_p$, with no atom at zero. The exception therefore has vanishing probability. Only finitely many primes divide $z$. Thus
+\[
+ \Pr_s\{\hat q(J_zX)\ne z\hat q(X)\}\longrightarrow0.
+\]
+The conclusion holds after any fixed additional shift, by the same argument.
+
+For any $[0,1]$-valued functions $f_s$ on the returned positions let $F_s(X)=f_s(J_{1/\hat q(X)}X)$. Its differences under fixed marks are bounded by the corresponding exceptional indicators. In any finite product of shifted coefficients and arrows one may therefore move $F_s$ past the shifts in expectation at vanishing cost, by Cauchy--Schwarz, also after the diagonal frame reading. Truncate the norm summable energy series and then restore the tails. All commutator currents for a fixed finite number of these returned regions tend to zero.
+
+\boxx{\tagline{What supplies the motion?}
+$R_3-R_7$ retains a difference of two moving readings. It cannot be computed from the fully returned point alone. Complete removal of the orbit label also removes the relative displacement that carried the current.}
+\pg{17}{Why the exact energies extend outside a region}{AN OPERATOR SUPPORT TEST}
+Work in a regular orbit fiber after the product gauge is removed. Write $i,j$ for rational labels and set $\lambda_{ij}=\lambda_{i/j}$. A diagonal effect $F$ gives the exact matrix entries
+\[
+ 2\EE(F)_{ij}=-(F_i+F_j)\lambda_{ij}\quad(i\ne j),\qquad
+ 2\EE(F)_{ii}=\Lambda F_i+\sum_j\lambda_{ij}F_j .
+\]
+The formula follows by expanding the four factors of the edge expression. Every nonidentity weight is strictly positive. If $F_i>0$ then $\EE(F)$ joins this point to every other point of the orbit.
+
+\subh{Two tests of exact localization}
+First, any algebra on this fiber containing the full position diagonal and $\EE(F)$ for a nonzero $F$ contains all matrix units. Corner the displayed entries by the individual position projections and multiply through the common point $i$. This rules out strict containment of this exact energy in a proper position block intersecting that orbit. In the direct integral the statement applies on the orbit saturation of the support.
+
+Second, let $E_i$ be the energy of a single vertex. For distinct $i,j,k$, direct multiplication gives
+\[
+ 4[E_i,E_j]_{ik}
+ =\lambda_{ij}(\lambda_{ik}+\lambda_{jk})-\lambda_{ik}\lambda_{jk}.
+\]
+Indeed the row of $E_i$ outside its center and the diagonal at $k$ of $E_j$ supply the two terms. Pick $k$ so far away that $\lambda_{ik}<\lambda_{ij}$. The expression is positive. Even distinct singleton labels fail to give commuting exact energy observables.
+
+\boxx[alert]{\warn{Consequence for the construction}
+The region algebras have exact reference conditional expectations. The full positive energies have exact conservation. These properties coexist with quantitative approximate localization, as on p.~11. They do not give exact commutativity outside a fixed radius.}
+
+\subh{Even changing the split has a limit}
+On the unwrapped coordinate, a sum of operators each belonging to a block algebra on p.~4 of diameter at most $D$ cannot equal $h$. All summands have zero matrix elements across larger gaps, a property closed under weak limits. Yet the powers of three give arbitrarily large gaps in $Q$ on an orbit, and the corresponding entries of $h$ are nonzero. This argument allows any splitting and does not need positivity. It is specific to strict support in these position blocks.
+\pg{18}{How the numerical certificate works}{DIRECTED ESTIMATES AND FINITE RECORDS}
+For $l=\nu_2(q)$, let $d_q=1-C_q$ with $C_q$ from p.~7. The cyclic sine amplitudes give $c(1)=\cos(\pi/16)$ and $0\le c(n)\le1$. Telescoping unit translations in the pointer Hilbert space yields
+\[
+ 0\le d_q\le\min\{1,(l^2+k^2+t^2)(1-\cos(\pi/16))\}.
+\]
+Using the coefficients on p.~8 and Parseval on Haar angles, with the sum taken over one orientation $q>1$,
+\[
+ \begin{aligned}
+ C&=2\sum\lambda_q c,\quad s_c^2=2\sum\lambda_q^2 c^2,\quad
+ \|D_b\|_2^2=2\sum\lambda_q^2 b^2,\\
+ \delta^2&=2\sum\lambda_q^2((k-a)^2+2ka\,d_q),\qquad
+ \delta_V^2=4\sum\lambda_q^2 k^2 d_q .
+ \end{aligned}
+\]
+For an upper bound replace $ka$ by its positive part. For $\|S_e\|_2^2$ use the variance plus $(2\sum\lambda_q|e|)^2$. Similar sums give the remaining norms. The \code{motion.py}{implementation} uses rational enclosures of all weights through numerator 128 and a lower cosine polynomial at $(355/113)/16$.
+
+\subh{Infinite tails}
+The omitted total weight is at most $U=V^{-3}/128^2$ and each omitted weight at most $P=V^{-3}/129^4$. Thus the squared tail is bounded by $PU$. For $k^2$ multiply the directed first-power tail of \flow{p.~8} by $2P$, accounting for inverses. Since $|t|\le\log n$ for $p\ge5$, the corresponding squared tail is at most $2PV^{-3}\int_{128}^\infty(\log x)^2 x^{-3}\dd x$. The code uses the expanded integral.
+
+\subh{What 42 bits resolve}
+Subtract the first-arm pointer from the third-arm pointer at each prime. The displacement errors modulo 128 are at most $23,19,18$ levels together with probability above $99.5\%$ at $2,3,7$. In the position coupling of p.~3, require $u_1<K$, $u_3<2K$ for $K=10,6,5$. Each error is at most $K-1+14$. These finite reports track two-sided displacement residues. They do not sharply measure the region label $Q$. The shell union bound is $2\sum(p^{-K}+p^{-2K})/Z$ by \fr{p.~16}.
+\pg{19}{What the geometry determines}{INTERPRETATION AND REPRODUCTION}
+\subh{Three levels of the claim}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item The original arithmetic labels supply the relative positions and their metric resolution. Modular compatibility holds for arbitrary position blocks under the same reference weight.
+\item Once the full pulse, the positive edge density, the overlap and the instrument are specified, energy transfer, its sign and the entanglement bounds are consequences. Only the arithmetic motion changes the relative positions. The measurement uses no new dynamical reservoir.
+\item The modular inclusions alone leave the observer's choice open. Fully returned regions give zero. The ordered pair $(3,7)$ gives a positive oriented current, and interchanging the two labels reverses the convention. Following the opposite time limit reverses the outward current. An intrinsic physical orientation would require further structure.
+\end{enumerate}
+
+\subh{A falsifiable next step}
+Does the same pulse admit a positive energy assignment to the overlaps that commutes outside a finite radius, retains a nonzero unwrapped current and approaches the original density on increasingly coarse measurements? Page 17 forces any such proposal beyond strict bounded position blocks if it is to sum exactly to $h$. A successful alternative must specify how it redistributes the long edges and bound the resulting error in conservation.
+
+\subh{How to check this study}
+The \code{bounds.py}{single-prime calculation} verifies the inherited harmonic bounds and compares the old and smooth instruments. Suppressing the third measured prime in the smooth instrument uses 28 bits and yields the \code{smooth.csv}{one-prime table}. For the moving test see \code{motion.py}{the two-prime calculation} and \code{motion.csv}{its five references}. The \code{regions.py}{finite tests} check positivity, current signs, continuity and both folding identities on periodic matrices. See also the \code{range.csv}{neighborhood estimates} and \code{checks.txt}{recorded checks}.
+
+\boxx{\tagline{Physical interpretation}
+The result is a stationary quantum transport model on arithmetic readings. Its energy units come from the matter pulse. The construction supplies no independently calibrated spatial distance between the regions, causal cone, gravitational source term or horizon area.}
+\end{document}
